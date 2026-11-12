@@ -31,6 +31,7 @@
 #include "snes/snes.h"
 #include "soe_frame_driver.h"
 #include "soe_combat_rng.h"
+#include "soe_convenience.h"
 #include "soe_debug_overlay.h"
 #include "soe_hud.h"
 #include "soe_widescreen.h"
@@ -409,7 +410,7 @@ static void SaveStateForTest(void) {
 
 void GameRunOneFrame(void) {
     AnchorApuAtPowerOn();
-    soe_frame_driver_run_frame();
+    SoeLoadsRunFrame(soe_frame_driver_run_frame);   /* one field; more during a load with "Instant loads" (src/soe_convenience.c) */
     CmpFrame();
     SaveStateForTest();
 }

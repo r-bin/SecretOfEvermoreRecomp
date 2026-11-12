@@ -32,6 +32,7 @@
 #include "soe_ws_alive.h"
 #include "soe_cheats.h"
 #include "soe_combat_rng.h"
+#include "soe_convenience.h"
 
 #ifdef SOE_RECONSTRUCTED_C
 #define SOE_COST
@@ -77,7 +78,7 @@ uint16_t soe_multiply(uint16_t factors) {
 enum {
     RNG, PLANE, TILE, POOL, DEPTH, RAY, SPARE, WAIT, DMA, ANIM, OAM_INSERT, SPRITE_SORT, DIR_PAIR, ANIM_START, WAYPOINT_POLL,
     AUDIO_FADE, SHEAR_STEP, MANHATTAN_DIST, COMPASS_DIR, SLEEP_WAKE, FREE_BEGIN, FREE_END, PICK_TARGET, CHECK_AGGRO, STATIONARY_PLAYER, SPAWNER, SPAWN_STEP,
-    BINDINGS
+    FIELD_TICK, RUN_STEP, BINDINGS
 };
 static struct { const char *name; unsigned long long c, across, compiled; bool mutate; } s_bind[BINDINGS] = {
     { "random_number_generator" }, { "update_entity_plane" }, { "eval_tile_collision" },
@@ -90,6 +91,7 @@ static struct { const char *name; unsigned long long c, across, compiled; bool m
     { "elevation_manhattan_distance_eval" }, { "elevation_compass_direction_resolve" }, { "entity_sleep_wake" },
     { "field_tick_free_begin" }, { "field_tick_free_end" },
     { "ai_pick_target" }, { "enemy_ai_check_aggro" }, { "ai_stationary_player" }, { "spawner" }, { "spawner_spawn_step" },
+    { "per_frame_field_tick" }, { "run_step" },
 };
 static int s_stats = -1;
 static void print_stats(void) {
@@ -1254,6 +1256,7 @@ RecompReturn HleEntitySleepWake(CpuState *cpu) {
 RecompReturn HleFieldTickFreeBegin(CpuState *cpu) {
     stats_init();
     SoeCheatsFieldFrame();   /* the practice hotkeys (src/soe_cheats.c); nothing while that mod is off */
+    SoeRunFieldFrame();      /* run without mashing (src/soe_convenience.c); likewise */
     SoeAliveFrame((uint16_t)(g_ram[(uint16_t)(cpu->D + 0x59)] | g_ram[(uint16_t)(cpu->D + 0x5A)] << 8),
                   (uint16_t)(g_ram[(uint16_t)(cpu->D + 0x5B)] | g_ram[(uint16_t)(cpu->D + 0x5C)] << 8));
     if (SoeAliveFreeTime()) { soe_frame_driver_free_time(true); s_bind[FREE_BEGIN].c++; }
@@ -1263,6 +1266,55 @@ RecompReturn HleFieldTickFreeEnd(CpuState *cpu) {
     stats_init();
     soe_frame_driver_free_time(false);
     return run_rom_bytes(cpu, FREE_END, 0xE4B0, 0xE4B4, NULL);
+}
+
+/* $8E:E41E, first instruction: PHB. */
+static void phb_first(CpuState *cpu) {
+    Cost c = { 0 };
+    insn(&c, 3, 1);
+    c.data += extra(cpu->S);
+    g_ram[cpu->S] = cpu->DB;
+    cpu->open_bus = cpu->DB;
+    cpu->S = (uint16_t)(cpu->S - 1);
+    charge(cpu, &c);
+}
+
+/*
+ * $8E:E41E, per_frame_field_tick's entry (RTL; the field loop and the dialogue's button waits call it once a frame).
+ * The convenience mod (src/soe_convenience.c) is told the caller, the JSL's return address at S+1: "Hold to talk"
+ * acts in the dialogue's waits, "Run without mashing" in the field loop's tick. Then the ROM routine.
+ */
+RecompReturn HleFieldTick(CpuState *cpu) {
+    stats_init();
+    const uint16_t s = cpu->S;
+    SoeTextFieldTick((uint32_t)g_ram[(uint16_t)(s + 3)] << 16 | (uint32_t)g_ram[(uint16_t)(s + 2)] << 8 | g_ram[(uint16_t)(s + 1)]);
+    return run_rom_bytes(cpu, FIELD_TICK, 0xE41E, 0xE41F, cpu->emulation ? NULL : phb_first);
+}
+
+/* $90:82A8, first instruction: LDY $4C. */
+static void ldy_4c_first(CpuState *cpu) {
+    Cost c = { 0 };
+    dp16(&c, cpu, 0x4C);
+    const uint16_t a = (uint16_t)(cpu->D + 0x4C);
+    cpu->Y = (uint16_t)(g_ram[a] | g_ram[(uint16_t)(a + 1)] << 8);
+    set_nz16(cpu, cpu->Y);
+    cpu->open_bus = (uint8_t)(cpu->Y >> 8);
+    charge(cpu, &c);
+}
+
+/*
+ * $90:82A8, the run step (JML from the Boy's control at $8F:CE85 and the Dog's; ends in the run animation). With the
+ * convenience mod's "Run without mashing" and the Jaguar Ring the ROM code goes on at $90:8279, the run animation,
+ * past the stamina part (src/soe_convenience.c). Otherwise the ROM's routine.
+ */
+RecompReturn HleRunStep(CpuState *cpu) {
+    stats_init();
+    if (SoeRunWithoutStamina() && interp_bridge_in_lle_scheduler()) {
+        s_bind[RUN_STEP].c++;
+        return interp_bridge_lle_yield_unwind(cpu, (uint32_t)cpu->PB << 16 | 0x8279);
+    }
+    const bool plain = !cpu->emulation && !cpu->x_flag && dp_in_wram(cpu, 0x4D);
+    return run_rom_bytes(cpu, RUN_STEP, 0x82A8, 0x82AA, plain ? ldy_4c_first : NULL);
 }
 
 /* $8F:D879, first instruction: LDX $0F42. */

@@ -50,6 +50,7 @@ add_executable(SecretOfEvermoreSNESRecomp
     src/soe_ws_sprites.c
     src/soe_ws_alive.c
     src/soe_cheats.c
+    src/soe_convenience.c
     src/soe_hud.c
     src/soe_debug_overlay.c
     src/soe_anim_walk.c

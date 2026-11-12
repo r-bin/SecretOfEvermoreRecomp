@@ -53,3 +53,5 @@ commands, the page template) and the table of every mod; read it and the mod's p
 - Hook inside the game's tick through an existing `hle` entry (`src/soe_bindings.c`); a new one is a
   `recomp/seed-exclusions.txt` line and goes through everscript-vscode's export (recomp skill).
 - A save state holds guest memory, not plugin state: toggles kept in C are off after a load. Say so on the page.
+- A headless `press b N` lets go for a frame after it: N-frame presses in a row are new presses each time. A test of a
+  held button needs one long `press`.

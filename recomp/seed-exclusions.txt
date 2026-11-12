@@ -41,3 +41,5 @@ hle 8FD69B HleEnemyAiCheckAggro body=8FD69E enemy_ai_check_aggro: widescreen E6'
 hle 8FD715 HleAiStationaryPlayer body=8FD718 ai_stationary_player: widescreen E6's aggro cap goes on at its "no aggro" exit $D766; else the ROM's
 hle 8FDDBB HleSpawner body=8FDDBE the spawner: during a room's load widescreen E6 picks the record (every one whose 4:3 box is not full) and the ROM spawns it from $DE43; else the ROM's
 hle 8FDE43 HleSpawnerSpawn body=8FDE44 the spawner's spawn step: widescreen E6 skips a record whose 4:3 box is full or while the player's 4:3 view is crowded (on at $DE3B, the loop's next record); else the ROM's
+hle 8EE41E HleFieldTick body=8EE41F per_frame_field_tick's entry: the convenience mod is told the caller (src/soe_convenience.c: a held talk button in the dialogue's waits); the ROM routine, PHB here
+hle 9082A8 HleRunStep body=9082AA the run step (JML from the Boy's and the Dog's control): with the convenience mod's run and the Jaguar Ring on at $90:8279, past the stamina part; else the ROM's
