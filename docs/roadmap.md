@@ -89,7 +89,9 @@ Three goals, in this order, each resting on the one before: **WRAM sync** (the r
 
 | | Task | Done when |
 |---|---|---|
-| 🟡 | **First instruction of bound routines:** calls reaching a bound entry at a deadline. The largest interpreted item | Compiled code exists at those entries |
+| ✅ | **Region-paced handbacks** (2026-11-12, PR 8 draft, [pr/08](pr/08-compiled-io.md)): I/O accesses, resolved `(abs,X)` jump tables and bodies entered near the stack top ran interpreted, 94 % of all interpreted instructions; now compiled with the interpreter's bus timing. Replay 01: 94.06 % → 99.51 % (tier statistic), both replays still in sync | Done |
+| 🟡 | **First instruction of bound routines:** calls reaching a bound entry at a deadline, now the largest interpreted item (about 0.2 M of 0.3 M on 01). A resume entry at the HLE stub parts sync at NMI 362 (our widescreen hooks at `$8E:E45C`/`$E4B0` sit inside a routine), so the fix belongs in `src/soe_bindings.c` | Compiled code or C runs at those entries |
+| 🟡 | **Block moves and the NMI path:** `mvn`/`mvp` (`$8F:9E70`, `$9E9B`, about 0.07 M on 01), `jml [$0125]` and `rti` (`$80:84BE`, `$84C8`, one each per frame) are still unmodeled in region-paced code | A paced recipe each, or left interpreted with the reason written down |
 | 🟡 | **Single steps around the NMI:** about 3 % run interpreted, cause open | Traced inside snesrecomp and explained |
 | 🟡 | **74 interpreter-only variants.** The `$8E:9EBE`-`$8E:AD3D` dispatchers need `noreturn_jsr` for `jsr (abs,x)`; `$91:B7FA` and `$91:BB72` dispatch through 16-byte records, which `idx:X` cannot describe | Compiled, or left interpreted with the reason written down |
 | 🟢 | **Code the CDL never recorded** (about 10 % of the ROM, assets included) | Seeds from later replays; speed only, not correctness |

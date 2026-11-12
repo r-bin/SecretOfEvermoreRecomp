@@ -18,6 +18,7 @@ again, below).
 | 5 | [05-brightness-rule.md](05-brightness-rule.md) | [#281](https://github.com/RetroPortingToolKit/snesrecomp/pull/281) | **open** 2026-11-10 (no longer a draft on 2026-11-11), fork branch `brightness-rule-main` | — | Wait for the answer to its question (in the PR) |
 | 6 | [06-frame-driver.md](06-frame-driver.md) | [#284](https://github.com/RetroPortingToolKit/snesrecomp/pull/284) | **open** 2026-11-11, fork branch `frame-rules-main` (`f749659e`, 5 commits on main `80a41241`); this repo runs on it | 1 (merged); conflicts with 2 (#278) in `snes_beam_at` | Wait for review; rebase onto #278 if it merges first (resolution as on `pr6-rp`) |
 | 7 | [07-hd-mode7-apple-gl.md](07-hd-mode7-apple-gl.md) | [#279](https://github.com/RetroPortingToolKit/snesrecomp/pull/279) | **open** 2026-11-10, fork branch `hd-mode7-no-fp64-main` | — | A non-Mac GL4 run (asked in the PR) |
+| 8 | [08-compiled-io.md](08-compiled-io.md) | — | **draft** 2026-11-12, local fork branch `compiled-io-main` (not pushed) | — (performance, like 4) | Owner's OK to push and open |
 
 **Why each one, and the doubts:**
 
@@ -30,11 +31,14 @@ again, below).
 | 5 | **No.** The picture only: 289 (01) and 948 (02) NMIs differ without it, none with it | A switch for parity with one emulator; upstream chose bsnes's rule on purpose |
 | 6 | Yes: each switch off alone parts replay 01 by NMI 180 | Measured on one game; a separate exact driver path, so reviewers must accept two paths |
 | 7 | **No.** HD Mode 7 on macOS only (black without it) | Single precision is not bit-exact at texel edges (0.03 % of samples); checked on one Mac |
+| 8 | **No.** Only the native share: region-paced 94.06 % → 99.51 % on replay 01 (tier statistic), 447 → 471 frames/s | Measured on one game; the I/O window reuses the interpreter's bus, so it is as exact as that bus |
 
 State values: draft, open, conflicts, merged, closed, obsolete (upstream solved it another way; never opened). Update this table when a state changes, and the file's Status line with it.
 
 The framework side of all of them is `framework/snesrecomp.patch` in this repository: the tree of `develop` in our fork
 https://github.com/r-bin/snesrecomp against main ([../framework.md](../framework.md)). A reviewer needs only this repository.
+**2026-11-12:** `develop` also merges `compiled-io-main` (PR 8, merge `288b7e88`; the previous `develop` is
+`backup/develop-2026-11-12`), and the patch was regenerated from it: ctest 8/8 after a fresh regen.
 **Since 2026-11-11 (evening)** `framework/snesrecomp.patch` is the local fork branch `develop`, rebuilt from upstream main
 `80a41241` (pin, the newest) by merging every open PR branch as it is: `ppu-render-reads-main` (#278), `hd-mode7-no-fp64-main`
 (#279), `brightness-rule-main` (#281), `aot-resume-main` (#283), `frame-rules-main` (PR 6; its one conflict with #278 in

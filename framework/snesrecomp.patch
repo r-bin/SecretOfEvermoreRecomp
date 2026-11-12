@@ -69,7 +69,7 @@ index f94ddc43..bae87a08 100644
              const_z_fold_collector=const_z_fold_collector,
              dispatch_target_suppressed_collector=
 diff --git a/recompiler/v2/emit_function.py b/recompiler/v2/emit_function.py
-index 82598b41..c779de0b 100644
+index 82598b41..5943ab27 100644
 --- a/recompiler/v2/emit_function.py
 +++ b/recompiler/v2/emit_function.py
 @@ -538,6 +538,7 @@ def emit_function(rom: bytes, bank: int, start: int,
@@ -96,10 +96,18 @@ index 82598b41..c779de0b 100644
      # Debug bisection guard (codegen-flag gated): after the prologue has
      # established the ACTUAL invocation's _entry_s/_hrv (incl. tail-call
      # context), tier the whole body to the interpreter if this node's PC is in
-@@ -2183,6 +2193,10 @@ def emit_function(rom: bytes, bank: int, start: int,
+@@ -2182,7 +2192,17 @@ def emit_function(rom: bytes, bank: int, start: int,
+             f'cpu, {_transfer_target_expr(fn_entry_pc, False)}, 0x{fn_entry_pc:06X}u, _entry_s, _hrv, false); }}')
      src.append(f'  uint32 _host_return_pc24 = 0xFFFFFFFFu;')
      if region_paced:
-         src.append('  if (cpu->emulation || (cpu->S >= 0x1FFBu && cpu->S < 0x6005u)) { RecompStackPop();')
+-        src.append('  if (cpu->emulation || (cpu->S >= 0x1FFBu && cpu->S < 0x6005u)) { RecompStackPop();')
++        # The prologue samples the paired return frame (_entry_s + 1 up to
++        # + _hrv) with plain, unpaced reads: fall back only when those bytes
++        # reach the I/O window. Every compiled instruction that touches the
++        # stack carries its own guard (region_pacing.mmio_guard), so a stack
++        # near $1FFF alone does not send the whole body to the interpreter.
++        src.append('  if (cpu->emulation || ((_hrv == 2 || _hrv == 3) && (uint16)(_entry_s + _hrv) >= 0x2000u && '
++                   '(uint16)(_entry_s + 1u) < 0x6000u)) { RecompStackPop();')
 +        if resume:
 +            # A resumed frame goes on at the instruction it stopped at, not at
 +            # the variant's entry, which it has already run past.
@@ -107,7 +115,7 @@ index 82598b41..c779de0b 100644
          src.append(f'    return interp_tier_dispatch_tail(cpu, {_transfer_target_expr(fn_entry_pc, False)}, '
                     f'0x{fn_entry_pc:06X}u, _entry_s, _hrv); }} /* native-mode pacing only */')
      src.append(f'  if (_hrv == 2 || _hrv == 3) {{')
-@@ -2219,6 +2233,19 @@ def emit_function(rom: bytes, bank: int, start: int,
+@@ -2219,6 +2239,19 @@ def emit_function(rom: bytes, bank: int, start: int,
      # resolved to a SKIP_N non-local return (cpu_resolve_ancestor_skip).
      # Index by the just-pushed g_recomp_stack_top; pop is implicit (top--).
      src.append(f'  if (g_recomp_stack_top >= 1) g_cpu_entry_s[g_recomp_stack_top - 1] = _entry_s;')
@@ -127,7 +135,27 @@ index 82598b41..c779de0b 100644
      # `entry_hook`: observational host callbacks (docs/ENTRY_HOOK.md).
      for hook_name in sorted({hook_by_pc24[(bank << 16) | (key.pc & 0xFFFF)]
                               for key in block_order
-@@ -2304,6 +2331,9 @@ def emit_function(rom: bytes, bank: int, start: int,
+@@ -2279,6 +2312,7 @@ def emit_function(rom: bytes, bank: int, start: int,
+         # code-region speed) into cpu->master_cycles, which paces the SPC700.
+         _cyc_const = _block_cycle_const(block_per_insn_ir.get(key, []))
+         _paced_plan = None
++        _io = None
+         if region_paced:
+             from v2.region_pacing import plan, mmio_guard
+             _pairs = block_per_insn_ir.get(key, [])
+@@ -2299,11 +2333,21 @@ def emit_function(rom: bytes, bank: int, start: int,
+                 src.append('    ' + _prefix_line.replace('@FALLBACK@', _pointer_fallback))
+             _guard = mmio_guard(_insn)
+             if _guard:
++                from v2.region_pacing import io_fetch
++                _fetch = io_fetch(_insn, _paced_plan[1])
++                if _fetch is not None:
++                    _io = f'_io_{_label_for(key)}'
++                    src.append(f'    const int {_io} = {_guard};')
++                    src.append(f'    if ({_io}) interp_bridge_aot_io_begin(cpu, {_fetch}, {_insn.length}u); /* I/O: timed as interpreted */')
++            if _guard and _io is None:
+                 src.append(f'    if ({_guard}) {{ RecompStackPop();')
+                 src.append(f'      return interp_tier_dispatch_tail(cpu, {_transfer_target_expr(block_pc24, False)}, '
                             f'0x{block_pc24:06X}u, _entry_s, _hrv); }} /* MMIO remains authoritative LLE */')
              _fetch_last = rom_offset(bank, (_insn.addr + _insn.length - 1) & 0xFFFF)
              src.append(f'    cpu->open_bus = 0x{rom[_fetch_last]:02X}u; /* last opcode/operand fetch */')
@@ -137,6 +165,27 @@ index 82598b41..c779de0b 100644
          if _cyc_const:
              src.append(f'    cpu->cycles += {_cyc_const};')
              _spd_expr, _spd_const = _block_speed(bank, key.pc)
+@@ -2313,7 +2357,11 @@ def emit_function(rom: bytes, bank: int, start: int,
+                 src.append(f'    cpu->master_cycles += {_cyc_const * _spd_const};')
+             else:
+                 src.append(f'    cpu->master_cycles += {_cyc_const} * {_spd_expr};')
++        _io_open = _paced_plan is not None and _io is not None
+         for ln in (_paced_plan[1] if _paced_plan is not None else block_lines[key]):
++            if _io_open and ln.strip().startswith('goto '):
++                src.append(f'    if ({_io}) interp_bridge_aot_io_end(cpu);')
++                _io_open = False
+             # Inject a stack-auditor pop before any return so the shadow
+             # stack stays balanced. An LLE yield unwind is NOT a return: the
+             # bounce site resumes the interpreter mid-routine with pushed
+@@ -2326,6 +2374,8 @@ def emit_function(rom: bytes, bank: int, start: int,
+                         else "RecompStackPop")
+                 src.append(f"    {_pop}();")
+             src.append(f"    {ln}")
++        if _io_open:
++            src.append(f'    if ({_io}) interp_bridge_aot_io_end(cpu);')
+     # Defensive trailing return so a missing terminator doesn't fall off
+     # the end of the function in the C compiler's view.
+     src.append("  RecompStackPop();")
 diff --git a/recompiler/v2/emitter_helpers.py b/recompiler/v2/emitter_helpers.py
 index 90cd16d7..dfd64e35 100644
 --- a/recompiler/v2/emitter_helpers.py
@@ -258,6 +307,96 @@ index 6a750a02..4c91f7f5 100644
          write_if_changed(
              staging / "unresolved_stubs_v2.c",
              "/* Manifest-driven generation: unresolved execution remains LLE. */\n")
+diff --git a/recompiler/v2/region_pacing.py b/recompiler/v2/region_pacing.py
+index fe36132d..6be3b50a 100644
+--- a/recompiler/v2/region_pacing.py
++++ b/recompiler/v2/region_pacing.py
+@@ -53,6 +53,8 @@ def plan(insn, lines, cpu_cycles, *, live_operand=False):
+     dispatch/pointer/control helpers deliberately remain authoritative LLE.
+     """
+     from v2.region_pointers import MODES, plan as pointer_plan
++    if getattr(insn, "dispatch_entries", None):
++        return None if live_operand else _dispatch_plan(insn, lines, cpu_cycles)
+     if insn.mode in MODES and not live_operand:
+         return pointer_plan(insn, lines, cpu_cycles)
+     count = data_bytes(insn)
+@@ -78,6 +80,46 @@ def plan(insn, lines, cpu_cycles, *, live_operand=False):
+     return " + ".join(costs), paced, []
+ 
+ 
++# JMP (abs,X) and JSR (abs,X) with a resolved target table: the stack bytes
++# the emitted body writes (JSR's return address).
++_DISPATCH_X = {0x7C: 0, 0xFC: 2}
++
++
++def _dispatch_plan(insn, lines, cpu_cycles):
++    """A resolved (abs,X) jump table. The emitted body switches on X; only its
++    fallback lines (an index outside the table, handed to the interpreter at
++    the loaded target) read the pointer. The two pointer bytes (program bank,
++    at abs+X) are charged here at their region speed, as the interpreter's bus
++    charges them, unless the main path reads them itself; the fallback reads
++    stay unpaced so they are not charged twice."""
++    stack = _DISPATCH_X.get(insn.opcode)
++    # A JSR pointer-call pushes its own frame like any JSR; a JMP pointer-call
++    # enters the frame a PEA pushed before it: the instruction's own bus work
++    # is the same either way.
++    if stack is None or getattr(insn, "dispatch_terminal", False):
++        return None
++    main = [l for l in lines if "interp_tier_" not in l]
++    actual = sum(int(bits) // 8 for bits in _BUS_CALL.findall("\n".join(main)))
++    pointer = 0 if actual == stack + 2 else 2
++    internal = cpu_cycles - insn.length - stack - 2
++    if actual != stack + 2 - pointer or internal < 0:
++        return None
++    pc, table = insn.addr & 0xFFFF, insn.operand & 0xFFFF
++    costs = [f"cpu_region_speed(((uint32)cpu->PB << 16) | 0x{(pc + n) & 0xFFFF:04X}u)"
++             for n in range(insn.length)]
++    costs += [f"cpu_region_speed(((uint32)cpu->PB << 16) | (uint16)(0x{table:04X}u + cpu->X + {n}u))"
++              for n in range(pointer)]
++    if internal:
++        costs.append(str(internal * 6))
++    paced = []
++    for line in lines:
++        if "interp_tier_" not in line:
++            line = re.sub(r"\bcpu_(read|write)(8|16)\(", r"cpu_\1\2_paced(", line)
++            line = re.sub(r"cpu->master_cycles\s*\+=\s*([^;]+);", r"cpu_add_aot_master_cycles(cpu, \1);", line)
++        paced.append(line)
++    return " + ".join(costs), paced, []
++
++
+ def mmio_guard(insn):
+     """Pure address predicates only; never perform a data/pointer read."""
+     count = data_bytes(insn)
+@@ -107,3 +149,29 @@ def mmio_guard(insn):
+         adr = f"(({ea}) + {n}u)"
+         terms.append(f"((({adr} >> 16) & 0x7Fu) < 0x40u && ({adr} & 0xFFFFu) >= 0x2000u && ({adr} & 0xFFFFu) < 0x6000u)")
+     return " || ".join(terms)
++
++
++_STACK = {"PHA", "PLA", "PHX", "PLX", "PHY", "PLY", "PHP", "PLP", "PHB", "PLB",
++          "PHK", "PHD", "PLD", "PEA", "PER", "JSR", "JSL", "RTS", "RTL"}
++
++
++def io_fetch(insn, body):
++    """Fetch clocks for running a guarded instruction compiled on the I/O bus, or None.
++
++    When mmio_guard's predicate holds, the instruction can stay compiled if its
++    body is straight-line data access (at most a final fall-through goto): the
++    runtime then times it as the interpreter does (interp_bridge_aot_io_begin).
++    Stack operations and 16-bit read-modify-writes keep the interpreter: a
++    stack in the I/O window is not a game's, and the interpreter writes an RMW
++    word high byte first, which the compiled body does not.
++    """
++    if insn.mnem in _STACK or (insn.mnem in _RMW and not insn.m_flag):
++        return None
++    lines = [l.strip() for l in body if l.strip()]
++    for i, l in enumerate(lines):
++        if re.search(r"\b(return|goto)\b", l) and not (i == len(lines) - 1 and l.startswith("goto ")):
++            return None
++    pc = insn.addr & 0xFFFF
++    return " + ".join(f"cpu_region_speed(((uint32)cpu->PB << 16) | 0x{(pc + n) & 0xFFFF:04X}u)"
++                      for n in range(insn.length))
++
 diff --git a/runner/runner.cmake b/runner/runner.cmake
 index 40c5539a..368af823 100644
 --- a/runner/runner.cmake
@@ -807,7 +946,7 @@ index ca145807..80a2f6e0 100644
    if (reg >= 0x3000 && reg < 0x3300 && g_snes->cart->type == CART_SUPERFX) {
      cart_sync_coprocessors(g_snes->cart, g_cpu.master_cycles);
 diff --git a/runner/src/cpu_state.c b/runner/src/cpu_state.c
-index 72515994..68fbcc26 100644
+index 72515994..0604a1e2 100644
 --- a/runner/src/cpu_state.c
 +++ b/runner/src/cpu_state.c
 @@ -31,6 +31,7 @@
@@ -818,7 +957,50 @@ index 72515994..68fbcc26 100644
  #include "snes/snes.h"
  #include "snes/cart.h"
  #include "snes/cx4.h"
-@@ -1374,6 +1375,72 @@ RecompReturn cpu_dispatch_pc_paired(CpuState *cpu, uint32 pc24, uint8 frame_size
+@@ -780,13 +781,18 @@ void cpu_aot_instruction_boundary(CpuState *cpu) {
+         g_cpu_aot_instruction_boundary_hook(cpu);
+ }
+ 
++const CpuAotIoBus *g_cpu_aot_io = NULL;
++uint64 g_cpu_aot_io_deferred = 0;
++
+ void cpu_add_aot_master_cycles(CpuState *cpu, uint64 clocks) {
++    if (g_cpu_aot_io) { g_cpu_aot_io_deferred += clocks; return; }
+     cpu->master_cycles += clocks;
+     if (g_cpu_aot_master_credit_hook)
+         g_cpu_aot_master_credit_hook(cpu, clocks);
+ }
+ 
+ uint8_t cpu_read8_paced(CpuState *cpu, uint8_t bank, uint16_t addr) {
++    if (g_cpu_aot_io) return g_cpu_aot_io->read8(cpu, bank, addr);
+     uint32_t _sp = cpu_region_speed(((uint32_t)bank << 16) | addr);
+     cpu_add_aot_master_cycles(cpu, _sp);
+     {
+@@ -808,6 +814,7 @@ uint8_t cpu_read8_paced(CpuState *cpu, uint8_t bank, uint16_t addr) {
+ }
+ 
+ uint16_t cpu_read16_paced(CpuState *cpu, uint8_t bank, uint16_t addr) {
++    if (g_cpu_aot_io) return g_cpu_aot_io->read16(cpu, bank, addr);
+     uint32_t _sp = cpu_region_speed(((uint32_t)bank << 16) | addr) +
+         cpu_region_speed(((uint32_t)bank << 16) | (uint16_t)(addr + 1));
+     cpu_add_aot_master_cycles(cpu, _sp);
+@@ -830,6 +837,7 @@ uint16_t cpu_read16_paced(CpuState *cpu, uint8_t bank, uint16_t addr) {
+ }
+ 
+ void cpu_write8_paced(CpuState *cpu, uint8_t bank, uint16_t addr, uint8_t v) {
++    if (g_cpu_aot_io) { g_cpu_aot_io->write8(cpu, bank, addr, v); return; }
+     uint32_t _sp = cpu_region_speed(((uint32_t)bank << 16) | addr);
+     cpu_add_aot_master_cycles(cpu, _sp);
+     {
+@@ -845,6 +853,7 @@ void cpu_write8_paced(CpuState *cpu, uint8_t bank, uint16_t addr, uint8_t v) {
+ }
+ 
+ void cpu_write16_paced(CpuState *cpu, uint8_t bank, uint16_t addr, uint16_t v) {
++    if (g_cpu_aot_io) { g_cpu_aot_io->write16(cpu, bank, addr, v); return; }
+     uint32_t _sp = cpu_region_speed(((uint32_t)bank << 16) | addr) +
+         cpu_region_speed(((uint32_t)bank << 16) | (uint16_t)(addr + 1));
+     cpu_add_aot_master_cycles(cpu, _sp);
+@@ -1374,6 +1383,72 @@ RecompReturn cpu_dispatch_pc_paired(CpuState *cpu, uint32 pc24, uint8 frame_size
      return fp(cpu);
  }
  
@@ -892,7 +1074,7 @@ index 72515994..68fbcc26 100644
   * Mirrors cpu_dispatch_pc_from's lookup + LoROM bank-mirror fallback so
   * the interpreter bounce never leaves LLE for a NULL manifest variant. */
 diff --git a/runner/src/cpu_state.h b/runner/src/cpu_state.h
-index 66a16c5a..b336ec6f 100644
+index 66a16c5a..405df193 100644
 --- a/runner/src/cpu_state.h
 +++ b/runner/src/cpu_state.h
 @@ -427,6 +427,9 @@ uint32_t  cpu_region_speed(uint32_t adr);
@@ -905,7 +1087,29 @@ index 66a16c5a..b336ec6f 100644
  /* Called only at architectural boundaries by opt-in paced emission. This
   * reports completion, not elapsed time, and must never credit clocks again. */
  extern void (*g_cpu_aot_instruction_boundary_hook)(CpuState *cpu);
-@@ -654,6 +657,33 @@ RecompReturn cpu_dispatch_call_pc_pushed(CpuState *cpu, uint32 pc24,
+@@ -442,6 +445,21 @@ uint8  cpu_read8_paced (CpuState *cpu, uint8 bank, uint16 addr);
+ uint16 cpu_read16_paced(CpuState *cpu, uint8 bank, uint16 addr);
+ void   cpu_write8_paced (CpuState *cpu, uint8 bank, uint16 addr, uint8  v);
+ void   cpu_write16_paced(CpuState *cpu, uint8 bank, uint16 addr, uint16 v);
++/* A region-paced instruction that may reach an I/O register stays compiled
++ * and is timed as the interpreter times it: between
++ * interp_bridge_aot_io_begin and _end its accesses go through this bus (the
++ * interpreter's, which tells each device the clock of its own bus cycle), and
++ * the clocks it credits wait for the instruction's end, so every access sees
++ * the instruction's start plus its lead, as an interpreted one does. NULL
++ * outside such an instruction. */
++typedef struct CpuAotIoBus {
++    uint8  (*read8)  (CpuState *cpu, uint8 bank, uint16 addr);
++    uint16 (*read16) (CpuState *cpu, uint8 bank, uint16 addr);
++    void   (*write8) (CpuState *cpu, uint8 bank, uint16 addr, uint8  v);
++    void   (*write16)(CpuState *cpu, uint8 bank, uint16 addr, uint16 v);
++} CpuAotIoBus;
++extern const CpuAotIoBus *g_cpu_aot_io;
++extern uint64 g_cpu_aot_io_deferred;   /* clocks credited inside it, charged at its end */
+ 
+ /* ── Interrupt-frame ABI (Option-1 cpu->S model) ────────────────────────── */
+ 
+@@ -654,6 +672,33 @@ RecompReturn cpu_dispatch_call_pc_pushed(CpuState *cpu, uint32 pc24,
   * is a registered function entry). Returns the callee's value. */
  RecompReturn cpu_dispatch_pc_paired(CpuState *cpu, uint32 pc24, uint8 frame_size);
  
@@ -939,9 +1143,14 @@ index 66a16c5a..b336ec6f 100644
  /* Read-only exact-AOT probe used by interpreter bounce and RTS rewriting.
   * A known LLE-only row intentionally returns false. */
  int cpu_dispatch_has_entry(CpuState *cpu, uint32 pc24);
-@@ -780,6 +810,10 @@ int interp_bridge_in_lle_scheduler(void);
+@@ -779,7 +824,15 @@ RecompReturn interp_tier_dispatch_bank_miss(CpuState *cpu, uint32 addr_pc24,
+ int interp_bridge_in_lle_scheduler(void);
  int interp_bridge_lle_master_deadline_reached(const CpuState *cpu);
  int interp_bridge_lle_unwind_pending(void);
++/* Region-paced code around an instruction that may reach an I/O register
++ * (CpuAotIoBus): `fetch` is the region speed of its opcode and operand bytes. */
++void interp_bridge_aot_io_begin(CpuState *cpu, uint32 fetch, unsigned fetch_bytes);
++void interp_bridge_aot_io_end(CpuState *cpu);
  RecompReturn interp_bridge_lle_yield_unwind(CpuState *cpu, uint32 resume_pc24);
 +/* A compiled RTI. Under a host-delivered interrupt (interp_bridge_run_interrupt) the RTI is the host boundary:
 + * RECOMP_RETURN_NORMAL. Under the scheduler (an NMI run as an ordinary slice) it goes on at the popped PB:PC, as
@@ -1222,10 +1431,80 @@ index bbc1c1c5..a3ed6ee3 100644
  void SnesHdGpuReset(SnesHdGpu *gpu);
  /* No full-resolution staging image. Allocation belongs to the host; this
 diff --git a/runner/src/snes/interp_bridge.c b/runner/src/snes/interp_bridge.c
-index 53e0b70a..227eec4d 100644
+index 53e0b70a..dc56c258 100644
 --- a/runner/src/snes/interp_bridge.c
 +++ b/runner/src/snes/interp_bridge.c
-@@ -769,6 +769,8 @@ uint32_t g_interp_wlog_pc24 = 0;
+@@ -511,6 +511,69 @@ static bool bridge_bus_write_word(void *mem, uint32_t adrl, uint32_t adrh,
+     return true;
+ }
+ 
++/* Region-paced compiled code, one instruction that may reach an I/O register
++ * (cpu_state.h CpuAotIoBus). It runs compiled, but on this bus and inside the
++ * window the interpreter opens around each of its opcodes: the clock stays at
++ * the instruction's start, every transfer adds its region speed to
++ * s_interp_bus_master, and each access tells the devices its own lead
++ * (bridge_note_access), so a PPU, APU or $4212 read sees the clock it sees when
++ * the opcode is interpreted. A word access is claimed and split as
++ * interp816_readWord / _writeWord do it. The generated code calls _begin after
++ * its deadline check and _end once its body is done. */
++static uint8 bridge_aot_io_read8(CpuState *cpu, uint8 bank, uint16 addr) {
++    return bridge_bus_read(cpu, (uint32_t)bank << 16 | addr);
++}
++static uint16 bridge_aot_io_read16(CpuState *cpu, uint8 bank, uint16 addr) {
++    const uint32_t lo = (uint32_t)bank << 16 | addr, hi = (uint32_t)bank << 16 | (uint16_t)(addr + 1);
++    uint16_t v;
++    if (bridge_bus_read_word(cpu, lo, hi, &v)) return v;
++    v = bridge_bus_read(cpu, lo);
++    return (uint16)(v | bridge_bus_read(cpu, hi) << 8);
++}
++static void bridge_aot_io_write8(CpuState *cpu, uint8 bank, uint16 addr, uint8 v) {
++    bridge_bus_write(cpu, (uint32_t)bank << 16 | addr, v);
++}
++static void bridge_aot_io_write16(CpuState *cpu, uint8 bank, uint16 addr, uint16 v) {
++    const uint32_t lo = (uint32_t)bank << 16 | addr, hi = (uint32_t)bank << 16 | (uint16_t)(addr + 1);
++    if (bridge_bus_write_word(cpu, lo, hi, v, false)) return;
++    bridge_bus_write(cpu, lo, (uint8_t)v);
++    bridge_bus_write(cpu, hi, (uint8_t)(v >> 8));
++}
++static const CpuAotIoBus s_aot_io_bus = {
++    bridge_aot_io_read8, bridge_aot_io_read16, bridge_aot_io_write8, bridge_aot_io_write16,
++};
++static uint64_t s_aot_io_fetch;
++static int s_aot_io_apu_driving;
++
++/* `fetch`: the region speeds of the instruction's opcode and operand bytes,
++ * the transfers the interpreter has made before its first data access. */
++void interp_bridge_aot_io_begin(CpuState *cpu, uint32_t fetch, unsigned fetch_bytes) {
++    (void)cpu;
++    /* An interpreted opcode runs with the bridge driving the APU (no per-touch
++     * catch-up, no synthetic $4212 beam step); a compiled bounce clears it. */
++    s_aot_io_apu_driving = g_interp_apu_driving;
++    g_interp_apu_driving = 1;
++    s_interp_bus_master = fetch;
++    s_interp_bus_cycles = fetch_bytes;
++    s_access_adr = 0;
++    s_interp_bus_timing_active = 1;
++    s_aot_io_fetch = fetch;
++    g_cpu_aot_io_deferred = 0;
++    g_cpu_aot_io = &s_aot_io_bus;
++}
++
++/* The instruction's clocks: what the compiled code credited (its fetch and
++ * internal precharge, the dynamic cycles) plus the data transfers made on the
++ * bus, charged as compiled code charges, then synced as an interpreted opcode
++ * leaves the machine. */
++void interp_bridge_aot_io_end(CpuState *cpu) {
++    s_interp_bus_timing_active = 0;
++    s_access_adr = 0;
++    g_cpu_aot_io = NULL;
++    g_interp_apu_driving = s_aot_io_apu_driving;
++    cpu_add_aot_master_cycles(cpu, g_cpu_aot_io_deferred + (s_interp_bus_master - s_aot_io_fetch));
++}
++
+ #ifdef SNESRECOMP_APU_PORT_DIAG_TEST
+ void interp_bridge_test_apu_port_diag_probe(CpuState *cpu, int apu_port) {
+     uint16_t value;
+@@ -769,6 +832,8 @@ uint32_t g_interp_wlog_pc24 = 0;
  static uint32_t s_lle_bounce_exclusions[16];
  static size_t   s_lle_bounce_exclusion_count;
  
@@ -1234,7 +1513,7 @@ index 53e0b70a..227eec4d 100644
  bool interp_bridge_guest_scope_idle(void) {
      return !s_interp_bridge_depth && !s_lle_sched_depth &&
             !s_interp_bounce_owner_depth && !s_lle_unwind_active;
-@@ -783,6 +785,7 @@ void interp_bridge_guest_scope_unwind(void) {
+@@ -783,6 +848,7 @@ void interp_bridge_guest_scope_unwind(void) {
      s_lle_unwind_active = s_lle_unwind_owner_depth = 0;
      s_lle_unwind_pc24 = 0;
      s_lle_unwind_is_deadline = s_lle_next_unwind_is_deadline = 0;
@@ -1242,7 +1521,7 @@ index 53e0b70a..227eec4d 100644
      g_interp_wlog_pc24 = 0;
  }
  
-@@ -1056,6 +1059,7 @@ void interp_bridge_rb_state_load(const void *in) {
+@@ -1056,6 +1122,7 @@ void interp_bridge_rb_state_load(const void *in) {
      s_lle_resume_pc24             = s->lle_resume_pc24;
      s_lle_wai_yield               = s->lle_wai_yield;
      s_lle_master_deadline         = s->lle_master_deadline;
@@ -1250,7 +1529,7 @@ index 53e0b70a..227eec4d 100644
      memcpy(s_bridge_dynamic_values, s->dynamic_values,
             sizeof(s_bridge_dynamic_values));
  }
-@@ -1079,6 +1083,204 @@ void interp_bridge_set_master_deadline(uint64_t master_clock) {
+@@ -1079,6 +1146,204 @@ void interp_bridge_set_master_deadline(uint64_t master_clock) {
      s_lle_master_deadline = master_clock;
  }
  
@@ -1455,7 +1734,7 @@ index 53e0b70a..227eec4d 100644
  int interp_bridge_lle_master_deadline_reached(const CpuState *cpu) {
      /* SNESRECOMP_DEADLINE_DIAG=1: report why the bound is not firing.
       *
-@@ -1126,6 +1328,15 @@ int interp_bridge_lle_master_deadline_reached(const CpuState *cpu) {
+@@ -1126,6 +1391,15 @@ int interp_bridge_lle_master_deadline_reached(const CpuState *cpu) {
      return reached;
  }
  
@@ -1471,7 +1750,7 @@ index 53e0b70a..227eec4d 100644
  RecompReturn interp_bridge_lle_yield_unwind(CpuState *cpu, uint32 resume_pc24) {
      /* DIAGNOSTIC (SNESRECOMP_TRAP_YIELD=<lo>-<hi> hex pc24 range): print every
       * LLE yield unwind whose resume PC falls in the range, with the live guest
-@@ -1164,6 +1375,10 @@ RecompReturn interp_bridge_lle_yield_unwind(CpuState *cpu, uint32 resume_pc24) {
+@@ -1164,6 +1438,10 @@ RecompReturn interp_bridge_lle_yield_unwind(CpuState *cpu, uint32 resume_pc24) {
       * never takes it (the hle wrapper has no prologue). Swallow it here so
       * the NEXT emitted function entered (the next bounce) can't adopt a
       * stale _entry_s/_hrv. */
@@ -1482,7 +1761,7 @@ index 53e0b70a..227eec4d 100644
      cpu_take_tailcall_return_context(NULL, NULL);
      lle_unwind_arm(resume_pc24, s_interp_bounce_owner_depth,
                     s_lle_next_unwind_is_deadline,
-@@ -1667,6 +1882,32 @@ static void interp_hist_init(void) {
+@@ -1667,6 +1945,32 @@ static void interp_hist_init(void) {
  }
  #endif
  
@@ -1515,7 +1794,7 @@ index 53e0b70a..227eec4d 100644
  static int _interp_run_core(CpuState *cpu, uint32_t entry_pc24,
                                   uint16_t s_exit, uint32_t *out_landing,
                                   uint32_t *out_return_pc,
-@@ -2753,6 +2994,58 @@ static int _interp_run_core(CpuState *cpu, uint32_t entry_pc24,
+@@ -2753,6 +3057,58 @@ static int _interp_run_core(CpuState *cpu, uint32_t entry_pc24,
          const int call_len = (op == 0x22) ? 4 : 3;
          const int is_ret   = (op == 0x60 || op == 0x6B);
  
@@ -1574,7 +1853,7 @@ index 53e0b70a..227eec4d 100644
          const uint8_t coverage_mx = (uint8_t)((in.mf << 1) | in.xf);
          const uint8_t coverage_e = in.e;
          const uint16_t dp_before = in.dp;
-@@ -2810,6 +3103,10 @@ static int _interp_run_core(CpuState *cpu, uint32_t entry_pc24,
+@@ -2810,6 +3166,10 @@ static int _interp_run_core(CpuState *cpu, uint32_t entry_pc24,
                                 ? (unsigned)_cyc - s_interp_bus_cycles : 0;
              uint64_t _master = s_interp_bus_master + (uint64_t)_internal * 6u;
              g_interp_bridge_steps++;
@@ -1585,7 +1864,7 @@ index 53e0b70a..227eec4d 100644
              cpu->cycles        += (uint64_t)_cyc;
              cpu->master_cycles += _master;
              /* DRAM refresh tax — shared watermark with the AOT tier's
-@@ -2943,7 +3240,7 @@ static int _interp_run_core(CpuState *cpu, uint32_t entry_pc24,
+@@ -2943,7 +3303,7 @@ static int _interp_run_core(CpuState *cpu, uint32_t entry_pc24,
               * and set pc to the target. If the target has a compiled body for
               * the current (m,x), run it compiled. */
              sync_interp_to_cpu(&in, cpu);          /* expose (m,x) + frame to AOT */
@@ -1594,7 +1873,7 @@ index 53e0b70a..227eec4d 100644
              /* Cooperative-scheduler (yield_pc) mode bounces too (fiber-free
               * rich-LLE, docs/LLE_SCHEDULER.md): a bounced body that reaches a
               * yield primitive no longer corrupts the paired-call stack — its
-@@ -2964,8 +3261,10 @@ static int _interp_run_core(CpuState *cpu, uint32_t entry_pc24,
+@@ -2964,8 +3324,10 @@ static int _interp_run_core(CpuState *cpu, uint32_t entry_pc24,
                   * on the popped return addr — and over-pop whenever that addr is
                   * itself a registered function entry (e.g. $90:EB55 sub_90EB55
                   * right after HandleChargingBeamGfxAudio's JSR), the Samus-draw
@@ -1607,7 +1886,7 @@ index 53e0b70a..227eec4d 100644
                  uint16_t _sp_pre = in.sp;
                  /* Compiled body paces its own APU (RtlApuRead/Write); un-suppress
                   * the per-touch catch-up for its duration, then restore the
-@@ -3007,7 +3306,9 @@ static int _interp_run_core(CpuState *cpu, uint32_t entry_pc24,
+@@ -3007,7 +3369,9 @@ static int _interp_run_core(CpuState *cpu, uint32_t entry_pc24,
                  interp_edge_note(pc_before, target, INTERP_EDGE_AOT_CALL, op,
                                   (uint16_t)_sp_pre);
                  g_interp_wlog_pc24 = 0;
@@ -1618,7 +1897,7 @@ index 53e0b70a..227eec4d 100644
                  if (s_apu_pending_master) {
                      snes_refresh_charge();
                      cpu_aot_instruction_boundary(cpu);
-@@ -3015,6 +3316,11 @@ static int _interp_run_core(CpuState *cpu, uint32_t entry_pc24,
+@@ -3015,6 +3379,11 @@ static int _interp_run_core(CpuState *cpu, uint32_t entry_pc24,
                  s_interp_bounce_owner_depth = _saved_bounce_owner;
                  s_interp_bounce_recomp_base = _saved_bounce_base;
                  g_interp_apu_driving = _apu_drv;
@@ -1630,7 +1909,7 @@ index 53e0b70a..227eec4d 100644
                  sync_cpu_to_interp(cpu, &in);
                  if (_ibrw)
                      fprintf(stderr, "[ibr] call op=$%02X pc=$%06X -> $%06X "
-@@ -3023,9 +3329,13 @@ static int _interp_run_core(CpuState *cpu, uint32_t entry_pc24,
+@@ -3023,9 +3392,13 @@ static int _interp_run_core(CpuState *cpu, uint32_t entry_pc24,
                              (unsigned)_sp_pre, (int)_air, (unsigned)in.sp);
                  /* Sequential code and inline arguments advance the 16-bit
                   * PC within the caller's program bank. */
@@ -1647,7 +1926,7 @@ index 53e0b70a..227eec4d 100644
                  edge_expect = ret;
                  if (_air != RECOMP_RETURN_NORMAL) {
                      if (s_lle_unwind_active) {
-@@ -3384,12 +3694,15 @@ static int interp_bridge_run_ex2(CpuState *cpu, uint32_t entry_pc24,
+@@ -3384,12 +3757,15 @@ static int interp_bridge_run_ex2(CpuState *cpu, uint32_t entry_pc24,
      const char *_scope_name = interp_scope_name(entry_pc24);
      g_last_recomp_func = _scope_name;
      RecompStackPushInterpreter(_scope_name);
@@ -1663,7 +1942,7 @@ index 53e0b70a..227eec4d 100644
      RecompStackPop();
      g_last_recomp_func = _saved_func;
      s_interp_bridge_depth--;
-@@ -3803,8 +4116,11 @@ RecompReturn interp_tier_dispatch_tail_ex(CpuState *cpu, uint32_t target_pc24,
+@@ -3803,8 +4179,11 @@ RecompReturn interp_tier_dispatch_tail_ex(CpuState *cpu, uint32_t target_pc24,
       * sentinel to unwind to the owning interpreter and resume there at the tail
       * target.  The guest S/register state is untouched, and ordinary top-level
       * AOT tail fallbacks retain the balanced nested-interpreter path below. */
@@ -2765,10 +3044,25 @@ index 00000000..9ff84aec
 +  return 0;
 +}
 diff --git a/tests/interp816/bridge_test.c b/tests/interp816/bridge_test.c
-index 982adaf1..00fb0f8a 100644
+index 982adaf1..db7eae53 100644
 --- a/tests/interp816/bridge_test.c
 +++ b/tests/interp816/bridge_test.c
-@@ -100,6 +100,22 @@ void ppudma_note_interrupt(int is_nmi) { (void)is_nmi; }
+@@ -35,6 +35,14 @@
+ CpuState g_cpu;
+ void (*g_cpu_aot_master_credit_hook)(CpuState *cpu, uint64 clocks);
+ void (*g_cpu_aot_instruction_boundary_hook)(CpuState *cpu);
++/* Region-paced I/O window (cpu_state.c): the bridge's _begin/_end set and
++ * charge these; the cases here never open it. */
++const CpuAotIoBus *g_cpu_aot_io;
++uint64 g_cpu_aot_io_deferred;
++void cpu_add_aot_master_cycles(CpuState *cpu, uint64 clocks) {
++    cpu->master_cycles += clocks;
++    if (g_cpu_aot_master_credit_hook) g_cpu_aot_master_credit_hook(cpu, clocks);
++}
+ 
+ /* This fixture supplies the CPU runtime surface itself. Keep the nullable
+  * boundary relay identical to cpu_state.c so the real bridge callback still
+@@ -100,6 +108,22 @@ void ppudma_note_interrupt(int is_nmi) { (void)is_nmi; }
  uint32_t cpu_region_speed(uint32_t addr24) {
      return (uint32_t)snes_region_speed(addr24, g_memsel);
  }
@@ -3139,11 +3433,50 @@ index 1a3cc2b3..ebb8a2e7 100644
  int cpu_dispatch_has_entry(CpuState *cpu, uint32 pc24) {
    (void)cpu; (void)pc24; return 0;
  }
+diff --git a/tests/v2/test_region_apu_boundary.py b/tests/v2/test_region_apu_boundary.py
+index c209d271..d2e0671b 100644
+--- a/tests/v2/test_region_apu_boundary.py
++++ b/tests/v2/test_region_apu_boundary.py
+@@ -80,6 +80,8 @@ static void snes_catchupApu(Snes *snes) {
+ }
+ void (*g_cpu_aot_master_credit_hook)(CpuState *cpu, uint64 clocks);
+ void (*g_cpu_aot_instruction_boundary_hook)(CpuState *cpu);
++const CpuAotIoBus *g_cpu_aot_io;
++uint64 g_cpu_aot_io_deferred;
+ #define SNES_COSIM 1
+ '''
+     source += timeline
 diff --git a/tests/v2/test_region_pacing.py b/tests/v2/test_region_pacing.py
-index f701f0cb..9eb304fc 100644
+index f701f0cb..e7dd3a83 100644
 --- a/tests/v2/test_region_pacing.py
 +++ b/tests/v2/test_region_pacing.py
-@@ -89,6 +89,13 @@ static int g_balanced_calls, s_interp_bounce_owner_depth;
+@@ -37,7 +37,16 @@ def test_all_region_master_charges_use_origin_credit_api(code):
+     assert "cpu->master_cycles +=" not in source
+ 
+ 
+-@pytest.mark.parametrize("code", ["AD 40 21 60", "B1 10 60", "02 01 60", "54 7E 7F 60", "FB 60"])
++def test_possible_mmio_access_stays_compiled_on_the_io_bus():
++    source = _emit("AD 40 21 60")
++    block = source.split("L_8000_M1X1:", 1)[1].split("L_8003_M1X1:", 1)[0]
++    begin = block.index("interp_bridge_aot_io_begin(cpu,")
++    assert begin < block.index("cpu->cycles +=") < block.index("cpu_read8_paced(")
++    assert block.index("cpu_read8_paced(") < block.index("interp_bridge_aot_io_end(cpu)")
++    assert "MMIO remains authoritative LLE" not in block
++
++
++@pytest.mark.parametrize("code", ["B1 10 60", "02 01 60", "54 7E 7F 60", "FB 60"])
+ def test_mmio_or_unmodeled_instruction_falls_back_before_charge(code):
+     source = _emit(code)
+     block = source.split("L_8000_M1X1:", 1)[1]
+@@ -69,6 +78,7 @@ def run_region_cases(tmp_path, cases=None, *, extra_main="", extra_emitted="", c
+     paced += _c_function(runtime, "is_hw_reg")
+     paced += "void (*g_cpu_aot_master_credit_hook)(CpuState *cpu, uint64 clocks);\n"
+     paced += "void (*g_cpu_aot_instruction_boundary_hook)(CpuState *cpu);\n"
++    paced += "const CpuAotIoBus *g_cpu_aot_io;\nuint64 g_cpu_aot_io_deferred;\n"
+     paced += "\n".join(_c_function(runtime, name) for name in (
+         "cpu_aot_instruction_boundary", "cpu_add_aot_master_cycles", "cpu_region_speed", "cpu_read8_paced", "cpu_read16_paced",
+         "cpu_write8_paced", "cpu_write16_paced"))
+@@ -89,6 +99,13 @@ static int g_balanced_calls, s_interp_bounce_owner_depth;
  static uint64 credited_master;
  static void record_credit(CpuState *cpu, uint64 clocks) { (void)cpu; credited_master += clocks; }
  int cpu_interrupt_context_active(void) { return 0; }
@@ -3157,6 +3490,60 @@ index f701f0cb..9eb304fc 100644
  RecompReturn interp_tier_dispatch_interrupt(CpuState *cpu, uint32 pc) {
    (void)cpu; (void)pc; return 0;
  }
+@@ -98,6 +115,20 @@ RecompReturn interp_tier_dispatch_balanced(CpuState *cpu, uint32 pc,
+   (void)cpu; (void)site; (void)entry; (void)hrv; (void)tail;
+   g_other_exits++; g_other_target = pc; g_balanced_calls++; return 0;
+ }
++/* The bridge's I/O bus (interp_bridge.c): here it counts, and charges each
++ * data byte at the I/O speed, as the interpreter's bus does for $2140. */
++static int g_io_begins, g_io_ends; static uint64 g_io_bytes;
++static uint8 io_read8(CpuState *c, uint8 b, uint16 a) { (void)b; (void)a; g_mmio_reads++; g_io_bytes++; return c->open_bus; }
++static uint16 io_read16(CpuState *c, uint8 b, uint16 a) { (void)b; (void)a; g_mmio_reads++; g_io_bytes += 2; return c->open_bus; }
++static void io_write8(CpuState *c, uint8 b, uint16 a, uint8 v) { (void)c; (void)b; (void)a; (void)v; g_io_bytes++; }
++static void io_write16(CpuState *c, uint8 b, uint16 a, uint16 v) { (void)c; (void)b; (void)a; (void)v; g_io_bytes += 2; }
++static const CpuAotIoBus io_bus = { io_read8, io_read16, io_write8, io_write16 };
++void interp_bridge_aot_io_begin(CpuState *cpu, uint32 fetch, unsigned n) {
++  (void)cpu; (void)fetch; (void)n; g_io_begins++; g_io_bytes = 0; g_cpu_aot_io_deferred = 0; g_cpu_aot_io = &io_bus;
++}
++void interp_bridge_aot_io_end(CpuState *cpu) {
++  g_io_ends++; g_cpu_aot_io = NULL; cpu_add_aot_master_cycles(cpu, g_cpu_aot_io_deferred + 6u * g_io_bytes);
++}
+ static unsigned bus_count; static uint64_t bus_master;
+ static uint8_t reference_read(void *opaque, uint32_t address) {
+   bus_count++; bus_master += cpu_region_speed(address);
+@@ -223,21 +254,24 @@ int cosim_apu_shared_clock(void) { return shared_on; }
+                  f' for (int fast=0; fast<2; fast++) fails += check("{name}", {name}_M{m}X{x}, code, sizeof code, {m}, {x}, {dp}, fast); }}']
+     main += [r'''
+   { CpuState cpu; const uint8 code[] = {0xad,0x40,0x21,0x60};
++    /* An I/O access stays compiled: one window on the bridge's bus, its
++     * clocks charged once, at the instruction's end. */
+     s_interp_bounce_owner_depth = 1;
+-    prepare(&cpu, code, sizeof code, 1, 1, 0); cpu.DB = 0;
++    prepare(&cpu, code, sizeof code, 1, 1, 0); cpu.DB = 0; g_io_begins = g_io_ends = 0;
+     Mmio_M1X1(&cpu);
+-    if (cpu.cycles || cpu.master_cycles || cpu.S != 0x01FD ||
+-        credited_master || g_mmio_reads || g_balanced_calls || g_other_exits != 1 || g_other_target != 0x008000) fails++;
+-    prepare(&cpu, code, sizeof code, 1, 1, 0); cpu.D = 0x2140;
++    if (g_other_exits || g_balanced_calls || g_mmio_reads != 1 || g_io_begins != 1 || g_io_ends != 1 ||
++        g_cpu_aot_io || !cpu.cycles || credited_master != cpu.master_cycles) fails++;
++    prepare(&cpu, code, sizeof code, 1, 1, 0); cpu.D = 0x2140; g_io_begins = g_io_ends = 0;
+     DpMmio_M1X1(&cpu);
+-    if (cpu.cycles || cpu.master_cycles || g_mmio_reads || g_balanced_calls || g_other_exits != 1) fails++;
++    if (g_other_exits || g_mmio_reads != 1 || g_io_begins != 1 || g_io_ends != 1) fails++;
++    /* Off the I/O window both stay off the bus. */
++    prepare(&cpu, code, sizeof code, 1, 1, 0); g_io_begins = g_io_ends = 0;
++    Mmio_M1X1(&cpu);
++    if (g_other_exits || g_mmio_reads || g_io_begins || g_io_ends) fails++;
+     prepare(&cpu, code, sizeof code, 1, 1, 0); cpu.emulation = 1;
+     Mmio_M1X1(&cpu);
+     if (cpu.cycles || cpu.master_cycles || g_mmio_reads || g_balanced_calls || g_other_exits != 1) fails++;
+     s_interp_bounce_owner_depth = 0;
+-    prepare(&cpu, code, sizeof code, 1, 1, 0); cpu.DB = 0;
+-    Mmio_M1X1(&cpu);
+-    if (cpu.cycles || cpu.master_cycles || g_mmio_reads || g_balanced_calls != 1 || g_other_exits != 1) fails++;
+   }
+   { CpuState cpu; memset(&cpu, 0, sizeof cpu);
+     FakeApu apu = {0}; Snes snes = {0, &apu}; g_snes = &snes;
 diff --git a/tools/generation_recipe.py b/tools/generation_recipe.py
 index 7bfa2424..acfcc39b 100644
 --- a/tools/generation_recipe.py
