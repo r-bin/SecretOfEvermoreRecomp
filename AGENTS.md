@@ -25,6 +25,9 @@ These rules apply to every AI agent working in this repository.
    the room id, `$7E0B19` advancing, a picture that matches the game.
 8. **Branches and the shared checkout.** Work on `develop`; `main` holds releases. Several agents may share this checkout:
    stage only your own files by path, never `git add -A` or `git commit -a`.
+   `c-binding` is the helper branch for binding work done in parallel to `develop` (its worktree is
+   `c-binding/`, git-excluded): merge `develop` into it, run the tests, merge it back, then
+   `git merge --ff-only develop` so it is empty (equal to `develop`) again. Nothing lives on it.
 
 ## Where things are
 
