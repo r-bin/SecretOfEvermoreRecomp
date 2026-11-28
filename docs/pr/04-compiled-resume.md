@@ -1,8 +1,6 @@
 # 4. Compiled resume on region-paced code
 
-**Status:** open, https://github.com/RetroPortingToolKit/snesrecomp/pull/283 (2026-11-11), from the fork's branch `aot-resume-main`: one commit, `e8c37cc1`, and a merge of
-main `80a41241` (`ef46b5da`; one conflict: paired continuations now keep the caller's bank, kept beside resume's return paths).
-Rechecked on that main: replays 01 and 02 in sync native and interpreted, 94.05 % native, pytest 638 passed. **Kind: performance
+**Status:** open, https://github.com/RetroPortingToolKit/snesrecomp/pull/283 (2026-11-11). Upstream #296 (`fbe18e39`, merged on `main` `4175d146`) adopted the suspended-frame resume path and left out frameless entry from arbitrary interpreted addresses. Dropped from `framework/snesrecomp.patch` on 2026-11-28: on `main` `4175d146` + PR 8 (`compiled-io-main`), replay 01 and replay 02 still pass `ctest` (8/8) and MesenCE parity (replay 01: 8,592 / 8,592), with replay 01 running **57.88 % native** (36,724,412 compiled / 26,723,707 interpreted) at **383 frames/s** (22.4 s; vs 99.51 % / 471 frames/s with `#283` + PR 8). Previously from the fork's branch `aot-resume-main`: `e8c37cc1` + merge `ef46b5da` on main `80a41241` (rechecked there: replays 01 and 02 in sync native and interpreted, 94.05 % native before PR 8, pytest 638 passed). **Kind: performance
 only**: no emulated state changes (identical with resume on, off and all-interpreted); more of region-paced code runs compiled.
 Related open PR: [#276](https://github.com/RetroPortingToolKit/snesrecomp/pull/276) (pogoflow: region-paced code yields at H/V IRQ
 latches, more stops that resume continues after); not yet run together. Depends on

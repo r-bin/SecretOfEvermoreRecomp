@@ -1,8 +1,6 @@
 # 7. HD Mode 7 on Apple's OpenGL (no double precision)
 
-**Status:** open, https://github.com/RetroPortingToolKit/snesrecomp/pull/279 (2026-11-10). CI: `Native analyzer` / `Linux x86-64` / `Run C runtime tests` fails, as it does on main
-`e9c20732` itself and on every PR since (run 42715630813); `tests/run_c_tests.sh` builds none of the files this PR
-changes. Windows and macOS jobs pass.
+**Status:** merged, https://github.com/RetroPortingToolKit/snesrecomp/pull/279 (2026-11-20, `3d8f2094`, "Merge PR #279 into the tested SNESRecomp batch"; dropped from `framework/snesrecomp.patch` on 2026-11-28). Previously opened 2026-11-10 (`hd-mode7-no-fp64-main`).
 
 Branch: `hd-mode7-no-fp64-main` in the fork, `4e838c47` on main `e9c20732` (2026-11-10; the older `hd-mode7-no-fp64` is on `816bc5ac`);
 on `develop` as `30c4fb1f`.

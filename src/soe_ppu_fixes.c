@@ -112,35 +112,62 @@ static void vram_dma_write(uint32_t byte_addr, uint8_t value) {
 
 static uint64_t dma_first_byte(uint64_t start) { return start + (8u - (start & 7u)) + 24u; } /* setup, channel, the byte itself */
 
+static bool s_in_dma;
+
+static bool arm_dma_fix(const DmaChannel *c, uint64_t start, uint64_t total) {
+    if (c->bAdr == 0x18 || c->bAdr == 0x19) {
+        if (vram_writable(start) && vram_writable(start + total) && total < LINE_CLOCKS * (262u - VBLANK_LINE)) return true;
+        s_vram_dma.left = c->size ? c->size : 0x10000u;
+        s_vram_dma.t = dma_first_byte(start);
+        memcpy(s_vram_dma.vram, g_ppu->vram, sizeof s_vram_dma.vram);
+        return true;
+    }
+    if (c->bAdr != 0x22 || c->mode != 0 || !c->size) return false;
+    s_cgram_dma.pending = true;
+    s_cgram_dma.second = g_ppu->cgramSecondWrite;
+    s_cgram_dma.pointer = g_ppu->cgramPointer;
+    s_cgram_dma.size = c->size;
+    s_cgram_dma.start = start;
+    memcpy(s_cgram_dma.cgram, g_ppu->cgram, sizeof s_cgram_dma.cgram);
+    return true;
+}
+
 static void charge_dma(Snes *snes, uint64_t clocks) {
-    const uint64_t start = g_cpu.master_cycles + CGRAM_DMA_LEAD;
-    s_vram_dma.left = 0;
-    for (int i = 0; i < 8 && !PPU_forcedBlank(g_ppu); i++) {
-        const DmaChannel *c = &snes->dma->channel[i];
-        /* The hook is not told the channels and old sizes stay in the others: this one, alone, is what the charge fits. */
-        const uint64_t body = 16u + 8u * (c->size ? (uint64_t)c->size : 0x10000u);
-        if (c->fromB || clocks < body || clocks > body + 32u * (1u + clocks / LINE_CLOCKS)) continue;
-        if (c->bAdr == 0x18 || c->bAdr == 0x19) {
-            if (vram_writable(start) && vram_writable(start + clocks) && clocks < LINE_CLOCKS * (262u - VBLANK_LINE)) break;
-            s_vram_dma.left = c->size ? c->size : 0x10000u;
-            s_vram_dma.t = dma_first_byte(start);
-            memcpy(s_vram_dma.vram, g_ppu->vram, sizeof s_vram_dma.vram);
-            break;
+    if (!snes->cpuClockSyncing) {
+        if (!snes->dma->dmaBusy) {
+            const bool ending_timed = s_in_dma;
+            s_in_dma = false;
+            s_vram_dma.left = 0;
+            if (!ending_timed) {
+                const uint64_t start = g_cpu.master_cycles + CGRAM_DMA_LEAD;
+                for (int i = 0; i < 8 && !PPU_forcedBlank(g_ppu); i++) {
+                    const DmaChannel *c = &snes->dma->channel[i];
+                    /* The hook is not told the channels and old sizes stay in the others: this one, alone, is what the charge fits. */
+                    const uint64_t body = 16u + 8u * (c->size ? (uint64_t)c->size : 0x10000u);
+                    if (c->fromB || clocks < body || clocks > body + 32u * (1u + clocks / LINE_CLOCKS)) continue;
+                    if (arm_dma_fix(c, start, clocks)) break;
+                }
+            }
+        } else if (!s_in_dma || clocks != 8u) {
+            /* Per-slot DMA (snes.c dma_runDmaTimed): dma_startup (9..16 clocks) arrives first while dmaBusy is set,
+             * followed by 8-clock channel/byte slots before each byte. Only arm on the startup slot. */
+            s_in_dma = true;
+            s_vram_dma.left = 0;
+            const uint64_t start = g_cpu.master_cycles + CGRAM_DMA_LEAD;
+            for (int i = 0; i < 8 && !PPU_forcedBlank(g_ppu); i++) {
+                const DmaChannel *c = &snes->dma->channel[i];
+                if (!c->dmaActive || c->fromB) continue;
+                const uint64_t count = c->size ? (uint64_t)c->size : 0x10000u;
+                if (arm_dma_fix(c, start, clocks + 8u + 8u * count)) break;
+            }
         }
-        if (c->bAdr != 0x22 || c->mode != 0 || !c->size) continue;
-        s_cgram_dma.pending = true;
-        s_cgram_dma.second = g_ppu->cgramSecondWrite;
-        s_cgram_dma.pointer = g_ppu->cgramPointer;
-        s_cgram_dma.size = c->size;
-        s_cgram_dma.start = start;
-        memcpy(s_cgram_dma.cgram, g_ppu->cgram, sizeof s_cgram_dma.cgram);
-        break;
     }
     g_cpu.master_cycles += clocks;
     snes_sync_master_clock(snes, g_cpu.master_cycles);
 }
 
 void soe_ppu_fixes_slice_end(void) {
+    s_in_dma = false;
     if (!s_cgram_dma.pending) return;
     s_cgram_dma.pending = false;
     uint64_t t = dma_first_byte(s_cgram_dma.start);

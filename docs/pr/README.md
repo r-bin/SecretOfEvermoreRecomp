@@ -4,20 +4,19 @@ Every change we made to snesrecomp, as the pull requests they should become. One
 required and how to reproduce it. A change stays only if it is required, not game specific and useful to future games; the
 rest is in [Not proposed](#not-proposed).
 
-Upstream: https://github.com/RetroPortingToolKit/snesrecomp. Measured 2026-11-07 on main `816bc5ac` plus our stack; since 2026-11-10 the pin is main `e9c20732`, which has #241 (replay 01 checked
-again, below).
+Upstream: https://github.com/RetroPortingToolKit/snesrecomp. Measured 2026-11-07 on main `816bc5ac` plus our stack; pinned on main `e9c20732` (2026-11-10), then `80a41241` (2026-11-11), and since 2026-11-28 pinned on main `4175d146` (which includes #278, #279, #284, and #296).
 
 ## Tracker
 
 | # | File | PR | State | Depends on | Next step |
 |---|---|---|---|---|---|
 | 1 | [01-access-exact-timing.md](01-access-exact-timing.md) | [#241](https://github.com/RetroPortingToolKit/snesrecomp/pull/241) | **merged** 2026-11-09, squashed as `c1f84f61` | — | Trim the [Not proposed](#not-proposed) parts in a follow-up PR |
-| 2 | [02-ppu-reads-during-rendering.md](02-ppu-reads-during-rendering.md) | [#278](https://github.com/RetroPortingToolKit/snesrecomp/pull/278) | **open** 2026-11-10, fork branch `ppu-render-reads-main` | 1 (merged) | Game-neutral test in `tests/ppu/` |
+| 2 | [02-ppu-reads-during-rendering.md](02-ppu-reads-during-rendering.md) | [#278](https://github.com/RetroPortingToolKit/snesrecomp/pull/278) | **merged** 2026-11-21 (`80f6adfb`; test `tests/ppu/ppu_render_reads_test.c` added in `#296` / `fbe18e39`), dropped from `framework/snesrecomp.patch` | 1 (merged) | Done |
 | 3 | [03-bus-exact-compiled-code.md](03-bus-exact-compiled-code.md) | — | **obsolete** (2026-11-10): upstream's region-paced emission (#250/#251) keeps both replays in sync | — | — |
-| 4 | [04-compiled-resume.md](04-compiled-resume.md) | [#283](https://github.com/RetroPortingToolKit/snesrecomp/pull/283) | **open** 2026-11-11, fork branch `aot-resume-main` (performance) | — | Run it together with #276; fill in the recipe link |
-| 5 | [05-brightness-rule.md](05-brightness-rule.md) | [#281](https://github.com/RetroPortingToolKit/snesrecomp/pull/281) | **open** 2026-11-10 (no longer a draft on 2026-11-11), fork branch `brightness-rule-main` | — | Wait for the answer to its question (in the PR) |
-| 6 | [06-frame-driver.md](06-frame-driver.md) | [#284](https://github.com/RetroPortingToolKit/snesrecomp/pull/284) | **open** 2026-11-11, fork branch `frame-rules-main` (`f749659e`, 5 commits on main `80a41241`); this repo runs on it | 1 (merged); conflicts with 2 (#278) in `snes_beam_at` | Wait for review; rebase onto #278 if it merges first (resolution as on `pr6-rp`) |
-| 7 | [07-hd-mode7-apple-gl.md](07-hd-mode7-apple-gl.md) | [#279](https://github.com/RetroPortingToolKit/snesrecomp/pull/279) | **open** 2026-11-10, fork branch `hd-mode7-no-fp64-main` | — | A non-Mac GL4 run (asked in the PR) |
+| 4 | [04-compiled-resume.md](04-compiled-resume.md) | [#283](https://github.com/RetroPortingToolKit/snesrecomp/pull/283) | **open** (suspended-frame resume adopted in `#296` / `fbe18e39`; frameless entry left out — replay 01 on `4175d146` + PR 8 runs 57.88 % native / 383 frames/s vs 99.51 % / 471 frames/s with `#283` + PR 8) | — | Report the `4175d146` + PR 8 numbers on #283; decide on frameless entry |
+| 5 | [05-brightness-rule.md](05-brightness-rule.md) | [#281](https://github.com/RetroPortingToolKit/snesrecomp/pull/281) | **open** 2026-11-10 (no longer a draft on 2026-11-11), fork branch `brightness-rule-main` | — | Answer the renderer scope question on the PR |
+| 6 | [06-frame-driver.md](06-frame-driver.md) | [#284](https://github.com/RetroPortingToolKit/snesrecomp/pull/284) | **merged** 2026-11-21 (`b8b55672`, plus short-line field-end fix `402e853f` on 2026-11-23), dropped from `framework/snesrecomp.patch` | 1 (merged) | Done |
+| 7 | [07-hd-mode7-apple-gl.md](07-hd-mode7-apple-gl.md) | [#279](https://github.com/RetroPortingToolKit/snesrecomp/pull/279) | **merged** 2026-11-20 (`3d8f2094`), dropped from `framework/snesrecomp.patch` | — | Done |
 | 8 | [08-compiled-io.md](08-compiled-io.md) | — | **draft** 2026-11-12, local fork branch `compiled-io-main` (not pushed) | — (performance, like 4) | Owner's OK to push and open |
 
 **Why each one, and the doubts:**
@@ -37,6 +36,16 @@ State values: draft, open, conflicts, merged, closed, obsolete (upstream solved 
 
 The framework side of all of them is `framework/snesrecomp.patch` in this repository: the tree of `develop` in our fork
 https://github.com/r-bin/snesrecomp against main ([../framework.md](../framework.md)). A reviewer needs only this repository.
+**2026-11-28:** Bumped the `snesrecomp` pin to upstream `main` `4175d146` (previous `develop` backed up as
+`backup/develop-2026-11-28`), dropping the merged PRs #278 (`80f6adfb` + `tests/ppu/ppu_render_reads_test.c` in
+`fbe18e39`), #279 (`3d8f2094`), and #284 (`b8b55672` + `402e853f`), plus #283 (whose suspended-frame resume landed in
+#296 / `fbe18e39`), from `framework/snesrecomp.patch`. Only three non-merged commits remain in the patch (11 files,
++301/-12): PR #281 (`g_ppu_brightness_truncate`), `SNESRECOMP_TIER_STATS`, and PR 8 (`compiled-io-main`). Adapted
+`src/soe_ppu_fixes.c` for upstream `dc60b3e4` per-slot `dma_runDmaTimed` charging (`!snes->cpuClockSyncing`, arming on
+`dma_startup` while `dmaBusy` is set). Verified after a fresh regen and Release build: upstream `ppu_render_reads_test.c`
+passes (`on` and `off`), replay 01 vs MesenCE 2.2.1 stays in sync through all 8,592 NMIs (`SNESRECOMP_PPU_RENDER_READS=0`
+ablation parts WRAM at NMI 5998), `native-vs-interp.mts` matches on all 8,592 NMIs, `ctest` passes 8/8, and `run-stats.mts`
+measures 57.88 % native at 383 frames/s on replay 01 (without #283's frameless entry).
 **2026-11-12:** `develop` also merges `compiled-io-main` (PR 8, merge `288b7e88`; the previous `develop` is
 `backup/develop-2026-11-12`), and the patch was regenerated from it: ctest 8/8 after a fresh regen.
 **Since 2026-11-11 (evening)** `framework/snesrecomp.patch` is the local fork branch `develop`, rebuilt from upstream main

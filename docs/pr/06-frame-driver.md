@@ -1,6 +1,6 @@
 # 6. The beam: MesenCE's field and interrupt timing
 
-**Status:** open, https://github.com/RetroPortingToolKit/snesrecomp/pull/284 (2026-11-11), from the fork branch
+**Status:** merged, https://github.com/RetroPortingToolKit/snesrecomp/pull/284 (2026-11-21, `b8b55672`, "Merge reviewed #284 with current shared beam ownership", plus short-line field-end fix `402e853f` on 2026-11-23; dropped from `framework/snesrecomp.patch` on 2026-11-28). Previously from the fork branch
 `frame-rules-main` (`f749659e`, five commits on main `80a41241`). The owner's opening note: part 2 of the mid-frame RNG work
 after #278, minor conflicts with #278 expected, three dependent PRs were suggested and one was chosen for simplicity. The text
 below is the body as posted (after that note). On the fork's stack it is merged into `develop` (main + every open PR,

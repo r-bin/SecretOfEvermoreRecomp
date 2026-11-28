@@ -1,9 +1,16 @@
 # 2. OAM and CGRAM reads during rendering
 
-**Status:** open, https://github.com/RetroPortingToolKit/snesrecomp/pull/278 (2026-11-10), from the fork's branch `ppu-render-reads-main`: main `e9c20732` + `d6e7b60d` (the change) +
-`e4001e81` (test stub). [#241](01-access-exact-timing.md), which it needs for the master-clock timeline, is merged. Still required on that
-main (2026-11-10, replay 01 vs MesenCE 2.2.1): with `SNESRECOMP_PPU_RENDER_READS=0` WRAM parts at 5998, native and interpreted; on, in
-sync through 8592.
+**Status:** merged, https://github.com/RetroPortingToolKit/snesrecomp/pull/278 (2026-11-21, `80f6adfb`, "Merge reviewed #278 with current shared beam ownership"; dropped from `framework/snesrecomp.patch`). Upstream added the requested game-neutral test `tests/ppu/ppu_render_reads_test.c` in PR #296 (`fbe18e39`, co-authored). Previously opened 2026-11-10 from the fork's branch `ppu-render-reads-main`: main `e9c20732` + `d6e7b60d` (the change) + `e4001e81` (test stub). [#241](01-access-exact-timing.md), which it needs for the master-clock timeline, is merged.
+
+## Verification on upstream `main` (`4175d146`, 2026-11-28)
+
+- **Code audit (`e4001e81..4175d146`):** `ppu_renderOamAddress`, `ppu_renderCgramAddress`, `g_ppu_beam_hook`, `snes_ppu_beam`, and `ppu_read` cases `$38`/`$3B` in `runner/src/snes/ppu.c` and `snes.c` match our PR #278 implementation (`snes_beam_at` shares `snes_beam_at_clock` from #284).
+- **Upstream unit fixture (`tests/ppu/ppu_render_reads_test.c`):** compiled and run directly on plain `main` for both `on` (`SNESRECOMP_PPU_RENDER_READS=1`) and `off` (`SNESRECOMP_PPU_RENDER_READS=0`), covering active display, forced blank, free H/V windows, subscreen-disabled vs subscreen-enabled scope, `$2138` range phase, and CPU latch/address progression (time-phase OAM is exercised end-to-end by replay 01).
+- **Without our custom PR #278 patch** (`framework/snesrecomp.patch` contains zero PR #278/#279/#284 hunks):
+  - Replay 01 vs MesenCE 2.2.1 (`--regions wram,vram,cgram,oam --verbose`): `in sync through counter $0100 = 8592`, 8,592 checkpoints.
+  - Ablation (`SNESRECOMP_PPU_RENDER_READS=0`): `wram differ at counter $0100 = 5998` (confirms upstream's PR #278 path is active and required).
+  - `native-vs-interp.mts` on replay 01: 8,592 / 8,592 NMIs and WRAM keys identical.
+  - `ctest`: 8/8 passed (`compare_units`, `import_units`, `reset_equals_boot`, `save_state_resume`, `replay_01_recorded`, `replay_01_widescreen`, `replay_02_recorded`, `replay_02_widescreen`).
 
 Branch: `ppu-render-reads` in the fork, `bc980ee9` (first written as `3b73e98c` on an older main, not published; one conflict with `mstan`'s `s_latch_snes`, resolved their way).
 
