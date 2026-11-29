@@ -136,7 +136,8 @@ These issues should be submitted to the [RetroPortingToolKit/snesrecomp](https:/
    with snesrecomp's own `ppu_hd_gpu_test` on an M4.
    **Fix:** framework patch [pr/07](pr/07-hd-mode7-apple-gl.md): on Apple the coordinate plane is computed on the CPU and
    the affine shader runs in single precision. The flight in replay 02 now shows in HD at 8x. `SoeHdMode7Off` is removed.
-   Upstream: [#279](https://github.com/RetroPortingToolKit/snesrecomp/pull/279) (open).
+   Upstream: [#279](https://github.com/RetroPortingToolKit/snesrecomp/pull/279), merged 2026-11-20 (`3d8f2094`), no longer
+   in our patch; `ppu_hd_gpu_test` re-checked on main `f970cbfb` (2026-11-29, M4): same result as the PR.
    **Lesson:** a GL path that "succeeds" can still draw nothing. Run the framework's GPU test on the platform before
    blaming the data, and read the driver's stderr (Apple logs its software fallback there).
 

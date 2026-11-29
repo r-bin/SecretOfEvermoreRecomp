@@ -11,12 +11,21 @@ Checked on main `e9c20732`, Apple M4 (2026-11-10). snesrecomp has no build rule 
 `GPU mismatch scale2 pixel0,0 cpu424242 gpu000000`. Branch: `affine single + CPU plane`, 301 of 927,376 samples differ at texel
 edges, 660 ROI comparisons at 1-64x pass.
 
-## To do before opening
+Re-checked 2026-11-29 on main `f970cbfb` (Apple M4): no commit since the merge touches `runner/src/desktop/hd_gpu.c`, `hd_gpu.h`,
+`ppu_hd_gpu_test.c` or `validate_hd_glsl.py`. The sources now live under `runner/src/`; the hand build is the same list with
+`-Irunner/src -Irunner/src/desktop -Ithird_party/gl_core -Itests/ppu` (upstream still has no build rule for the test, so CI does not
+run it). Result unchanged: `affine single + CPU plane`, 301 of 927,376 samples at texel edges, 660 ROI comparisons pass, exit 0.
+
+## To do before opening (closed)
 
 1. Done 2026-11-10: `tests/ppu/validate_hd_glsl.py --validator glslangValidator` (Khronos glslang 16.6.0, Homebrew) passes all four
    programs on the branch: register, affine single, affine double, coordinate (main: its three).
 2. Run `ppu_hd_gpu_test` on a GL4 host that is not a Mac, also with `SNESRECOMP_HD_NO_FP64=1`: the double path must stay
    exact and the single path must stay under the 0.1 % bound there too.
+   Not run by us. The maintainer's batch [#291](https://github.com/RetroPortingToolKit/snesrecomp/pull/291) that landed it says its
+   focused tests "covered ... the HD Mode 7 shader precision paths" (the same list names Windows path tests, so probably not on a Mac);
+   no numbers were posted. The PR got
+   no review comments.
 
 ## PR title
 
