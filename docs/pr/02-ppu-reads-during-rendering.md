@@ -14,11 +14,19 @@
 
 Branch: `ppu-render-reads` in the fork, `bc980ee9` (first written as `3b73e98c` on an older main, not published; one conflict with `mstan`'s `s_latch_snes`, resolved their way).
 
-## To do before opening
+**Re-checked 2026-11-29** on the same pin and build (`build/SecretOfEvermoreSNESRecomp` of 2026-11-28): the upstream fixture,
+linked as `tests/run_c_tests.sh` links `ppu_sprite_limit_test` (`ppu.c`, `ppu_legacy.c`, `hd_jobs.c`), passes `on` and `off`;
+replay 01 is in sync through 8,592; with `SNESRECOMP_PPU_RENDER_READS=0` it parts WRAM at 5998.
 
-1. Add a game-neutral test: a PPU harness that reads `$2138` and `$213B` at chosen H/V positions, in `tests/ppu/`.
-2. Carry the test stub, `4c10057c` on the fork's `develop` (`g_ppu_beam_hook` in `tests/dma/hdma_timing_test.c`).
-3. Open it stacked on #241.
+## Review
+
+`mstan` requested changes on 2026-11-20 (on `e4001e81`): define `$213B` with sub screen layers on, or document the narrower
+scope; add `$2138`/`$213B` fixtures for active display and forced blank, sub screen on and off; keep the address and byte-latch
+progression across consecutive reads. They answered it themselves before merging: `tests/ppu/ppu_render_reads_test.c` (#296)
+covers every case asked for and states the scope ("sub-screen palette fetches are not modeled"). No reply is owed; the
+review's "changes requested" state simply stays on the merged PR. Upstream's `tests/run_c_tests.sh` does not run the fixture.
+
+The earlier to-do list (test, stub, open on #241) is done: test upstream, stub `e4001e81` merged with the PR.
 
 ## PR title
 
