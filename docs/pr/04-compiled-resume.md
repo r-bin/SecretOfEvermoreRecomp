@@ -1,6 +1,6 @@
 # 4. Compiled resume on region-paced code
 
-**Status:** open, https://github.com/RetroPortingToolKit/snesrecomp/pull/283 (2026-11-11). Upstream #296 (`fbe18e39`, merged on `main` `4175d146`) adopted the suspended-frame resume path and left out frameless entry from arbitrary interpreted addresses. Dropped from `framework/snesrecomp.patch` on 2026-11-28: on `main` `4175d146` + PR 8 (`compiled-io-main`), replay 01 and replay 02 still pass `ctest` (8/8) and MesenCE parity (replay 01: 8,592 / 8,592), with replay 01 running **57.88 % native** (36,724,412 compiled / 26,723,707 interpreted) at **383 frames/s** (22.4 s; vs 99.51 % / 471 frames/s with `#283` + PR 8). Previously from the fork's branch `aot-resume-main`: `e8c37cc1` + merge `ef46b5da` on main `80a41241` (rechecked there: replays 01 and 02 in sync native and interpreted, 94.05 % native before PR 8, pytest 638 passed). **Kind: performance
+**Status:** open, https://github.com/RetroPortingToolKit/snesrecomp/pull/283 (2026-11-11). **2026-11-29:** answered mstan's question (does #296's narrower path keep both replays' output and speed?) with measurements, [below](#296-on-our-replays-2026-11-29): output yes, speed no; reply drafted, not posted. Upstream #296 (`fbe18e39`, merged on `main` `4175d146`) adopted the suspended-frame resume path and left out frameless entry from arbitrary interpreted addresses. Dropped from `framework/snesrecomp.patch` on 2026-11-28: on `main` `4175d146` + PR 8 (`compiled-io-main`), replay 01 and replay 02 still pass `ctest` (8/8) and MesenCE parity (replay 01: 8,592 / 8,592), with replay 01 running **57.88 % native** (36,724,412 compiled / 26,723,707 interpreted) at **383 frames/s** (22.4 s; vs 99.51 % / 471 frames/s with `#283` + PR 8). Previously from the fork's branch `aot-resume-main`: `e8c37cc1` + merge `ef46b5da` on main `80a41241` (rechecked there: replays 01 and 02 in sync native and interpreted, 94.05 % native before PR 8, pytest 638 passed). **Kind: performance
 only**: no emulated state changes (identical with resume on, off and all-interpreted); more of region-paced code runs compiled.
 Related open PR: [#276](https://github.com/RetroPortingToolKit/snesrecomp/pull/276) (pogoflow: region-paced code yields at H/V IRQ
 latches, more stops that resume continues after); not yet run together. Depends on
@@ -32,6 +32,54 @@ code with resume had 99.65 % native: region-paced code hands MMIO and some point
 Sync with this commit: replays 01 and 02 identical to MesenCE 2.2.1 at every NMI (WRAM, VRAM, CGRAM, OAM), native, with resume
 off, and all-interpreted. `ctest` (8 tests) passes. Upstream's `pytest tests/v2 tests/test_snes_cycles.py`: 637 passed (main: 622,
 plus the region tests' new stubs and `test_aot_resume.py`).
+
+## #296 on our replays (2026-11-29)
+
+mstan (2026-11-22) kept the suspended-frame resume in #296 and left out frameless entry (an FFV check ran 15 % slower with it),
+then asked whether the narrower path keeps both Evermore replays' output and speed. Measured with the build of 2026-11-28: main
+`4175d146` (which includes #296) + PR 8 (`compiled-io-main`) + tier stats, `--instruction-blocks --region-paced --aot-resume`,
+`-O1`, M4, nothing else running. The #283 column is the same stack on main `80a41241` with #283 instead of #296 (2026-11-12,
+[08-compiled-io.md](08-compiled-io.md)), so the bases differ.
+
+| Replay | Output vs MesenCE 2.2.1 (WRAM, VRAM, CGRAM, OAM, every NMI) | Native share, #296 → #283 | Speed, #296 → #283 |
+|---|---|---|---|
+| `01-no-inputs-1-loop` (8,592 NMIs) | in sync through 8,592 (2026-11-28) | **57.88 %** → 99.51 % | **392** frames/s (21.9 s) → 471 |
+| `02-new-game-to-flowers` (23,756 NMIs) | in sync through 23,756, 23,756 checkpoints | **55.51 %** → 99.40 % | **318** frames/s (74.6 s) → 349 |
+
+So #296 keeps the output and loses speed: about 17 % on replay 01 and 9 % on replay 02. With #296, the interpreted instructions
+are spread over many entry points in banks `$8F` and `$80` (the largest, `$80:C289`, is 1.34 %): addresses where a slice stopped
+after the frame that would have resumed there had already returned, or where no frame was recorded. Frameless entry is what
+covers these. Commands:
+```sh
+node tools/compare/compare.mts mesen recomp <rom> --replay tools/compare/replays/02-new-game-to-flowers.mmo --regions wram,vram,cgram,oam --verbose
+node tools/compare/probes/run-stats.mts <rom> tools/compare/replays/02-new-game-to-flowers.mmo --stats   # native share
+node tools/compare/probes/run-stats.mts <rom> tools/compare/replays/02-new-game-to-flowers.mmo           # speed
+```
+Not done: an A/B on the same base (frameless entry ported onto `4175d146`), and a #296 run without resume as a baseline (#296
+has no run-time switch; it needs a regen without `--aot-resume`).
+
+Next: owner's OK to post the reply below; then decide whether to port frameless entry onto main as a smaller opt-in follow-up
+(an extra flag such as `SNESRECOMP_AOT_RESUME=1` vs `=2`, so FFV keeps #296's behaviour).
+
+## Answer for mstan (draft, not posted)
+
+```markdown
+Thanks for landing the suspended-frame part in #296. I ran both Evermore replays on main `4175d146` (with #296), plus our
+compiled-I/O change and tier counters, generated with `--instruction-blocks --region-paced --aot-resume`:
+
+| Replay | Output vs MesenCE 2.2.1 | Native share #296 / #283 | Speed #296 / #283 |
+|---|---|---|---|
+| 01 (8,592 NMIs) | identical at every NMI | 57.9 % / 99.5 % | 392 / 471 frames/s |
+| 02 (23,756 NMIs) | identical at every NMI | 55.5 % / 99.4 % | 318 / 349 frames/s |
+
+WRAM, VRAM, CGRAM and OAM were compared at every NMI, with nothing masked. So the narrower path keeps the output, but on
+Evermore it is 9-17 % slower than with frameless entry: about 45 % of the instructions are still interpreted, spread over many
+addresses where a slice stopped after the resuming frame was gone. The #283 numbers come from main `80a41241`, so the bases
+differ.
+
+Evermore gains from frameless entry and your FFV check loses from it, so it fits as an opt-in. I'd be glad to rebase only that
+part onto main behind its own switch, off by default. Would that work for you, or would you rather close #283?
+```
 
 ## PR title
 
