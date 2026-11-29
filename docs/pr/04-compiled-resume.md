@@ -58,10 +58,23 @@ node tools/compare/probes/run-stats.mts <rom> tools/compare/replays/02-new-game-
 Not done: an A/B on the same base (frameless entry ported onto `4175d146`), and a #296 run without resume as a baseline (#296
 has no run-time switch; it needs a regen without `--aot-resume`).
 
-Next: owner's OK to post the reply below; then decide whether to port frameless entry onto main as a smaller opt-in follow-up
-(an extra flag such as `SNESRECOMP_AOT_RESUME=1` vs `=2`, so FFV keeps #296's behaviour).
+**What mstan asks:** not whether something broke (nothing did: output stays identical, and #296 is faster than no resume), but
+whether Evermore still needs the broader path, after it cost FFV 15 %. Our answer so far: yes, 9-17 % speed and ~42 points of
+native share, but measured on two different bases.
 
-## Answer for mstan (draft, not posted)
+**Plan (2026-11-29, decided):** start fresh from main, do not rebase #283. `aot-resume-main` sits on `80a41241` and its resume
+code is what #296 rewrote (mirror identity, alternate content, save/load), so a rebase would mostly be conflict resolution
+against code that is already upstream. Instead:
+1. New fork branch from current upstream main: only frameless entry on top of #296, opt-in at run time, off by default, so FFV
+   keeps #296's behaviour; same mirror rule as #296 (`dispatch_has_rom_mirror`), with the fixture mstan asked for on 2026-11-20
+   (a valid ROM mirror and a non-mirrored pair).
+2. Same-base A/B on replays 01 and 02: #296 alone vs #296 + frameless entry (output vs MesenCE, native share, frames/s), plus
+   resume off as a baseline.
+3. Put that branch under #283 (force-push `aot-resume-main`, owner's OK; keeps the thread mstan kept open), rewrite the PR
+   text for the smaller change, and post one reply with the same-base numbers instead of the draft below.
+
+
+## Answer for mstan (draft, not posted; superseded by step 3 of the plan once the same-base numbers exist)
 
 ```markdown
 Thanks for landing the suspended-frame part in #296. I ran both Evermore replays on main `4175d146` (with #296), plus our
