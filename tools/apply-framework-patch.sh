@@ -9,6 +9,8 @@ case "$FRAMEWORK" in /*) ;; *) FRAMEWORK="$ROOT/$FRAMEWORK" ;; esac
 
 if [ "$FRAMEWORK" != "$ROOT/snesrecomp" ]; then
   echo "== Framework from $FRAMEWORK, not patched =="
+elif [ ! -s "$PATCH" ]; then
+  echo "== No framework patch: snesrecomp runs as pinned =="
 elif git -C "$FRAMEWORK" apply --reverse --check "$PATCH" 2>/dev/null; then
   echo "== Framework patch already applied =="
 elif git -C "$FRAMEWORK" apply --check "$PATCH" 2>/dev/null; then

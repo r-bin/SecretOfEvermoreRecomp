@@ -76,6 +76,12 @@ foreach(f ${SOE_BOUND_C})
 endforeach()
 target_include_directories(SecretOfEvermoreSNESRecomp PRIVATE "${SOE_RECONSTRUCTED_C}/include")
 target_compile_definitions(SecretOfEvermoreSNESRecomp PRIVATE SOE_RECONSTRUCTED_C)
+# MesenCE's brightness rule for picture compares (SOE_COMPARE_FADE) needs a framework that has the switch
+# (docs/imperfections/fade-rounding.md); plain upstream main rounds as bsnes does.
+file(READ "${SNESRECOMP_ROOT}/runner/src/snes/ppu_brightness.h" _soe_ppu_brightness_h)
+if(_soe_ppu_brightness_h MATCHES "g_ppu_brightness_truncate")
+    target_compile_definitions(SecretOfEvermoreSNESRecomp PRIVATE SOE_HAVE_BRIGHTNESS_TRUNCATE)
+endif()
 
 # Tests (docs/testing.md). compare_units needs node only; the others your own ROM: -DSOE_TEST_ROM=/path/to/rom.sfc.
 enable_testing()

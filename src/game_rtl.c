@@ -194,7 +194,11 @@ static void CmpInit(void) {
      * a cartridge's is the 3rd MB, as ours. $80:D113 reads there (docs/imperfections/mesen-rom-mirror.md). */
     /* SOE_COMPARE_FADE: brightness scaled as MesenCE scales it (truncated, not rounded as snesrecomp does), so the picture
      * shows what else differs (docs/imperfections/fade-rounding.md). Before the first frame: the renderer caches it. */
+#ifdef SOE_HAVE_BRIGHTNESS_TRUNCATE
     if (getenv("SOE_COMPARE_FADE")) g_ppu_brightness_truncate = 1;
+#else
+    if (getenv("SOE_COMPARE_FADE")) fprintf(stderr, "SOE_COMPARE_FADE: this framework has no g_ppu_brightness_truncate; picture keeps its rounding\n");
+#endif
     Cart *cart = g_snes->cart;
     if (getenv("SOE_COMPARE_MESEN_ROM_MIRROR") && cart->romSize == 0x400000)
         for (uint32_t o = 0x300000; o < 0x400000; o += 0x1000) memcpy(cart->rom + o, cart->rom + 0x200000, 0x1000);
