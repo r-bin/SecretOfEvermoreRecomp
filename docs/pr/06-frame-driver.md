@@ -8,7 +8,62 @@ below is the body as posted (after that note). On the fork's stack it is merged 
 
 Our frame driver (`src/soe_frame_driver.c`) used to hold these rules, patched in from outside (it moved the beam after each
 field, walked it 20 clocks ahead of the CPU at the vblank edges, topped up the refresh after each slice). Now each rule is where
-it belongs, behind its own switch, each on by default only with `RtlApuUseMasterClock`, so no other game changes:
+it belongs, behind its own switch, each on by default only with `RtlApuUseMasterClock`, so no other game changes.
+
+## Re-checked on upstream `main` `f970cbfb` (2026-11-29)
+
+How it was merged: not as posted. `mstan` merged `f749659e` by hand into main after #278 (`b8b55672`, 16 files,
++998/-28), resolving the conflicts their way, and #296 (`02a19b13`, same day) carries it on. What the merge changed against our
+branch (`git show --remerge-diff b8b55672`):
+
+- `run_frame_exact` runs on the CPU-owned beam: HDMA and PPU line state on the beam (`snes_set_hdma_beam_enabled(true)`,
+  `snes_set_ppu_beam_enabled(true)`, `ppu_rasterBeginPicture`); the field-edge `ppu_checkOverscan`/`ppu_handleVblank` moved
+  into `snes_picture_field_boundary`.
+- Each slice sets the mutable IRQ deadline (`interp_bridge_set_irq_deadline(next_irq_latch)`); an interrupt is entered
+  through the same slice function (`run_slice_at(vector, ...)`), so an RTI that runs on into main-line code keeps the IRQ
+  deadline and the last-instruction observer.
+- `snes_beam_at` uses `snes_beam_at_clock` (the #278/#284 conflict); the short line's H-dot rule kept as ours.
+- `tests/test_beam_events.py` keeps every case of ours next to #278's.
+
+After it, pogoflow's #309 (`402e853f`, 2026-11-23) fixed a fault in our short line: with the beam exactly on V=225 H=0 (CPU in
+WAI or parked on a poll; `run_frame` always) both drivers fell back to 357,368 clocks, so every other field was 4 clocks too
+long. `clocks_to_field_end()` now measures the field from the beam; `BFD_MASTER_CYCLES_PER_FIELD` is gone. Evermore's idle
+loop executes instructions across V=225, which is why our replays never showed it.
+
+| Check | Result |
+|---|---|
+| The review's failing job (`tests/test_beam_events.py`, Linux, run 43091552325) | fixed: upstream Linux CI green from #309's merge (`b9f494ff`) through `c8ef5e17` (2026-11-26) |
+| Upstream Linux CI now | red since #332 (`39746829`, 2026-11-27, trace/hash writers), step "Run Python tests"; no beam, driver or test file of #284 changed since `c8ef5e17`, so not ours (logs need a login) |
+| `pytest tests/test_beam_events.py tests/test_beam_frame_state.py` on `f970cbfb` (macOS) | 18 passed: short line on/off, `hvbjoy_refresh`, `last_cycle`, `exact_rules`, refresh charge on/off, #309's field end (plain, exact, exact-wai) |
+| `4175d146..f970cbfb` in the runtime | diagnostics only (`SnesReplaySessionRomLoaded`, `SnesReplaySessionStateLoaded`): the pinned build stands for main |
+| Replay 01 vs MesenCE 2.2.1, `--verbose`, pinned build (`4175d146`, 2026-11-28), glue = hooks only | in sync through 8,592, 8,592 checkpoints |
+| Each switch off alone, replay 01, `--verbose` | `SHORT_LINE=0` WRAM at NMI 1; `RESET_CLOCK=0` 1; `HVBJOY_EXACT=0` 3; `REFRESH_AT_BEAM=0` 1 (every key checked, so earlier than the 60/180 of every 60th key in the PR text). `BEAM_EXACT=0` runs the old path, which calls no hooks: the compare gets no sample and waits (stopped after 6 min), as on 2026-11-11 |
+
+So upstream's code is what keeps Evermore in sync: each rule is live and each is required.
+
+## Review
+
+`mstan` requested changes on 2026-11-20 (on `f749659e`): bring it onto current main, get `tests/test_beam_events.py` green
+(the Linux job failed building six cases: short line on/off, `$4212`/refresh, the frame driver, refresh charge on/off); for
+the next review a built title route that exercises the rules with exact timing on, beside a default-mode run, naming the timing
+options and the IRQ or NMI boundary exercised. They did it themselves the next day: the merge onto main, the tests green, and
+#296's validation ("Final exact-rule run matches 2,146 trace rows and 112 sampled outputs", Doom). The owner answered on
+2026-11-22 (thanks, will confirm each one working). The "changes requested" state stays on the merged PR.
+
+Reply drafted, not posted (owner's OK; `gh` is not logged in on this machine):
+
+```markdown
+Confirmed working on main `f970cbfb`: Secret of Evermore runs on the merged rules with our host down to the hooks. Replay 01
+(power-on, attract demo) matches MesenCE 2.2.1 in WRAM, VRAM, CGRAM and OAM at all 8,592 NMIs, every NMI checked. Each
+switch still matters: with `SNESRECOMP_SHORT_LINE`, `SNESRECOMP_RESET_CLOCK` or `SNESRECOMP_REFRESH_AT_BEAM` at 0 WRAM differs
+at NMI 1, with `SNESRECOMP_HVBJOY_EXACT=0` at NMI 3. `tests/test_beam_events.py` passes (macOS), including #309's field-end
+cases. Thanks for the merge and the beam-ownership rework, and thanks @pogoflow for #309: Evermore never waits out V=225 in
+WAI, so we would not have found it.
+```
+
+## The PR as opened
+
+The rest of this file is the PR as opened on 2026-11-11.
 
 | Commit | Where | Switch | Rule |
 |---|---|---|---|
