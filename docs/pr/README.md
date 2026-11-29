@@ -14,7 +14,7 @@ Upstream: https://github.com/RetroPortingToolKit/snesrecomp. Measured 2026-11-07
 | 2 | [02-ppu-reads-during-rendering.md](02-ppu-reads-during-rendering.md) | [#278](https://github.com/RetroPortingToolKit/snesrecomp/pull/278) | **merged** 2026-11-21 (`80f6adfb`; test `tests/ppu/ppu_render_reads_test.c` added in `#296` / `fbe18e39`), dropped from `framework/snesrecomp.patch` | 1 (merged) | Done |
 | 3 | [03-bus-exact-compiled-code.md](03-bus-exact-compiled-code.md) | — | **obsolete** (2026-11-10): upstream's region-paced emission (#250/#251) keeps both replays in sync | — | — |
 | 4 | [04-compiled-resume.md](04-compiled-resume.md) | [#283](https://github.com/RetroPortingToolKit/snesrecomp/pull/283) | **open** (suspended-frame resume adopted in `#296` / `fbe18e39`; frameless entry left out — replay 01 on `4175d146` + PR 8 runs 57.88 % native / 383 frames/s vs 99.51 % / 471 frames/s with `#283` + PR 8) | — | Report the `4175d146` + PR 8 numbers on #283; decide on frameless entry |
-| 5 | [05-brightness-rule.md](05-brightness-rule.md) | [#281](https://github.com/RetroPortingToolKit/snesrecomp/pull/281) | **open** 2026-11-10 (no longer a draft on 2026-11-11), fork branch `brightness-rule-main` | — | Answer the renderer scope question on the PR |
+| 5 | [05-brightness-rule.md](05-brightness-rule.md) | [#281](https://github.com/RetroPortingToolKit/snesrecomp/pull/281) | **changes requested** (mstan: the GLSL shader ignores the switch); re-checked 2026-11-29 on main `f970cbfb`, fork branch `brightness-rule-main` | — | Owner's OK: push the tested shader follow-up and post the drafted answer (file) |
 | 6 | [06-frame-driver.md](06-frame-driver.md) | [#284](https://github.com/RetroPortingToolKit/snesrecomp/pull/284) | **merged** 2026-11-21 (`b8b55672`, plus short-line field-end fix `402e853f` on 2026-11-23), dropped from `framework/snesrecomp.patch` | 1 (merged) | Done |
 | 7 | [07-hd-mode7-apple-gl.md](07-hd-mode7-apple-gl.md) | [#279](https://github.com/RetroPortingToolKit/snesrecomp/pull/279) | **merged** 2026-11-20 (`3d8f2094`), dropped from `framework/snesrecomp.patch` | — | Done |
 | 8 | [08-compiled-io.md](08-compiled-io.md) | — | **draft** 2026-11-12, local fork branch `compiled-io-main` (not pushed) | — (performance, like 4) | Owner's OK to push and open |
@@ -32,7 +32,7 @@ Upstream: https://github.com/RetroPortingToolKit/snesrecomp. Measured 2026-11-07
 | 7 | **No.** HD Mode 7 on macOS only (black without it) | Single precision is not bit-exact at texel edges (0.03 % of samples); checked on one Mac |
 | 8 | **No.** Only the native share: region-paced 94.06 % → 99.51 % on replay 01 (tier statistic), 447 → 471 frames/s | Measured on one game; the I/O window reuses the interpreter's bus, so it is as exact as that bus |
 
-State values: draft, open, conflicts, merged, closed, obsolete (upstream solved it another way; never opened). Update this table when a state changes, and the file's Status line with it.
+State values: draft, open, changes requested, conflicts, merged, closed, obsolete (upstream solved it another way; never opened). Update this table when a state changes, and the file's Status line with it.
 
 The framework side of all of them is `framework/snesrecomp.patch` in this repository: the tree of `develop` in our fork
 https://github.com/r-bin/snesrecomp against main ([../framework.md](../framework.md)). A reviewer needs only this repository.

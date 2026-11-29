@@ -1,0 +1,45 @@
+# The Picture Differs While Memory Is Equal
+
+**Status:** open, found 2026-11-29. On the pin `4175d146` + `framework/snesrecomp.patch`, some pictures differ from MesenCE even
+with MesenCE's brightness rule (`--fade`), although every RAM the PPU draws from is identical at those NMIs. On main `e9c20732`
+(2026-11-10), replay 01's picture was identical at every NMI with the rule, and replay 02's was too on 2026-11-07, so this
+difference appeared later.
+
+## Measured (2026-11-29)
+A clean build of `011db38` (scratch worktree, the pin plus the patch, Release), compared with MesenCE 2.2.1 at every NMI, picture
+only, with each brightness rule:
+
+| Replay | NMIs | Differ, snesrecomp's rule | Differ, `--fade` | Of those, equal to MesenCE's picture one NMI earlier |
+|---|---|---|---|---|
+| 01 | 8,592 | 428 | 140 (NMI 1494-7647, 104 runs, mostly single frames) | 49 |
+| 02 | 23,756 | 1,006 | 58 (NMI 5935-22862, 44 runs) | 12 |
+
+Every frame in the `--fade` column also differs without `--fade`. `compare.mts --full --picture` on replay 01 finds WRAM, VRAM,
+CGRAM, OAM, SRAM, ARAM and the S-DSP identical at every NMI with both rules. For replay 01 the shared `build/` gives the same counts.
+
+Examples (picture dumps viewed locally, not kept):
+- Replay 01, NMI 1494 (attract intro, lightning over the machines): 886 pixels, rows 151-175, columns 165-218. MesenCE draws the
+  glowing objects on the right machine; the recomp draws them dark.
+- Replay 02, NMI 5935 (a town street, the theatre): 788 pixels, rows 75-111, columns 73-95. MesenCE draws the left door open; the recomp
+  still draws it closed. VRAM is equal at that NMI, so the two sides disagree about when the tile change reached the lines being
+  drawn.
+- Replay 02, NMI 7787: 11 pixels (rows 124-135, columns 113-118); NMI 16168: 388 pixels (rows 93-116, columns 113-142). Not
+  looked at.
+
+## What it is not
+Not the brightness rule ([fade-rounding.md](fade-rounding.md)): the colours differ by much more than a 5-bit step, and they also
+differ with the rule switched. Not memory: the compare hashes are equal. PPU registers (`$2100-$2133`) are not hashed, so a register
+written at a different beam position, or a renderer change, would both fit.
+
+## Where to look
+Picture-side commits between `e9c20732` and `4175d146` (renderer and beam): `d6e7b60d` (#278, reads during rendering), `842f9b7f`,
+`7cc6e1a8`, `159fbdf1` (#284 beam rules), `2d23d5e7` and `89b92dbf` (beam-owned HDMA picture memory), `dc60b3e4` (general DMA through
+the live HDMA beam; our `src/soe_ppu_fixes.c` was adapted to it on 2026-11-28), `f3f70531`, `a238759b`, `30c5f2bc`, `f9df381b`,
+`e5b86f83`, `334a80cc`. Next step: bisect with `--picture --fade` on replay 01 up to NMI 1500. These are candidates only; none has
+been tested.
+
+## Reproduce
+`node tools/compare/compare.mts mesen recomp --replay tools/compare/replays/01-no-inputs-1-loop.mmo --full --picture --keep-going --fade`
+reports the first differing NMI and the region counts. The per-NMI lists above came from a scratch probe over `runMesen` and
+`runRecomp` (`tools/compare/mesen.mts`, `recomp.mts`) that hashes the picture at stride 1 and runs the recomp with and without
+`fade`.

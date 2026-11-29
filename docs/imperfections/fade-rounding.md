@@ -1,7 +1,8 @@
 # Fades Round Differently
 
-**Status:** explained. Two brightness rules, snesrecomp's and MesenCE's; a compare run can switch the recomp to MesenCE's
-(`--fade`), and then the picture of both committed replays is identical at every NMI. Play keeps snesrecomp's rule.
+**Status:** explained. There are two brightness rules, snesrecomp's and MesenCE's, and a compare run can switch the recomp to
+MesenCE's (`--fade`). That removes every brightness difference. On the pin `4175d146` (2026-11-29) some pictures still differ with
+it, for another reason ([picture-with-equal-memory.md](picture-with-equal-memory.md)). Play keeps snesrecomp's rule.
 
 ## What happens
 Below full brightness (INIDISP `$2100` bits 0-3 under 15) a colour component `c` (5 bits) is scaled by the brightness `l`:
@@ -26,9 +27,21 @@ rewrite modelled it. Against the new rounding that rewrite was wrong, which is w
 | snesrecomp's rule | 289 differ | 948 differ |
 | `--fade`: MesenCE's rule | **0** | **0** |
 
+Again on 2026-11-29, on the pin `4175d146` + patch (clean build of `011db38`), picture at every NMI:
+
+| Picture | Replay 01 (8,592 NMIs) | Replay 02 (23,756 NMIs) |
+|---|---|---|
+| snesrecomp's rule | 428 differ | 1,006 differ |
+| `--fade`: MesenCE's rule | 140 | 58 |
+
+Each frame that differs with `--fade` also differs without it, and none of them is off by a brightness step: 288 (01) and 948 (02)
+frames are fixed by the rule, and the rest is [picture-with-equal-memory.md](picture-with-equal-memory.md).
+
 ## How `--fade` works
 `SOE_COMPARE_FADE` sets `g_ppu_brightness_truncate`, a switch in snesrecomp's `ppu_brightness_level` (the framework patch,
-[../pr/05-brightness-rule.md](../pr/05-brightness-rule.md), upstream [#281](https://github.com/RetroPortingToolKit/snesrecomp/pull/281)), before the first frame. Every renderer path then scales as MesenCE does.
+[../pr/05-brightness-rule.md](../pr/05-brightness-rule.md), upstream [#281](https://github.com/RetroPortingToolKit/snesrecomp/pull/281)), before the first frame. Every software renderer path then scales as MesenCE does. The HD Mode 7 GLSL shader does
+not follow it yet; upstream's review asks for that ([../pr/05-brightness-rule.md](../pr/05-brightness-rule.md)). Compare runs use the
+software renderer.
 Nothing is rewritten after drawing, so a brightness change in the middle of a frame is drawn as it happens.
 
 ## Still open
