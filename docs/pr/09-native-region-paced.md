@@ -62,22 +62,36 @@ switch keeps #296's behaviour for everyone else; a game whose host stops the CPU
 
 ## Evidence
 
-Secret of Evermore, Apple M4, round2 build plus the tier statistic, `run-stats.mts --stats`. All runs under the heat
-governor, so frames/s are only comparable within one row:
+Secret of Evermore, Apple M4, `run-stats.mts --stats` (tier statistic: compiled against interpreted instructions, C
+counted in neither). Measured 2026-11-30:
 
 | Replay | Plain main | + compiled I/O | + frameless entry | + map anim seed (glue) |
 |---|---|---|---|---|
-| `01-no-inputs-1-loop` native share | 38.08 % | 57.88 % | 99.51 % | **99.65 %** |
-| `02-new-game-to-flowers` native share | 34.50 % | 55.51 % | 99.40 % | see progress |
-| 01 frames/s (stats on, same session) | — | 151 | — | 213 |
+| `01-no-inputs-1-loop` | 38.08 % | 57.88 % | 99.51 % | **99.65 %** |
+| `02-new-game-to-flowers` | 34.50 % | 55.51 % | 99.40 % | **99.56 %** |
 
-Sync against MesenCE 2.2.1, every NMI, WRAM, VRAM, CGRAM, OAM and SRAM, nothing copied or masked:
+On plain main the map anim seed changes nothing (38.08 % before and after, the same 24,161,229 compiled instructions):
+the routine's body becomes compiled code, but nothing enters it there without frameless entry.
+
+Speed without stats, the same session, the machine shared with other emulators under the heat governor (so only the
+ratio means something): replay 01 126 frames/s on plain main + seed vs **157** with this branch + seed (+25 %); replay
+02 109 vs 113 (+4 %).
+
+Sync against MesenCE 2.2.1, every NMI, WRAM, VRAM, CGRAM, OAM and SRAM, nothing copied or masked (MesenCE recorded once
+per replay with `--record`, later runs against that recording):
 
 | Replay | Build | Native | All-interpreted |
 |---|---|---|---|
-| 01 (8,592 NMIs) | compiled I/O + frameless | in sync through 8,592 | in sync through 8,592 |
-| 01 (8,592 NMIs) | + map anim seed | see progress | see progress |
-| 02 (23,756 NMIs) | + map anim seed | see progress | not run |
+| 01 (8,592 NMIs) | this branch + frameless on | in sync through 8,592 | in sync through 8,592 |
+| 01 (8,592 NMIs) | this branch + frameless on + map anim seed | in sync through 8,592 | in sync through 8,592 |
+| 01 (8,592 NMIs) | plain main behaviour (`SNESRECOMP_AOT_FRAMELESS=0`, main's emitter) + map anim seed | in sync through 8,592 | not run |
+| 02 (23,756 NMIs) | this branch + frameless on + map anim seed | in sync through 23,756 | not run |
+
+Upstream tests on the branch: `pytest tests/v2/test_region_pacing.py test_aot_resume.py test_region_pointers.py
+test_instruction_block_deadline.py test_region_apu_boundary.py tests/test_timing_generation_identity.py` 50 passed;
+`tests/interp816/bridge_test.c` PASS (fused ROM read 0 and 1, native yield budget 14/14);
+`tests/runtime_dispatch/known_lle_entry_test.c` PASS. On macOS the two C tests need
+`external/shared-cores/recomp-mod-core/src/rmod_sha256.c` and its include directory on the command line, as on main.
 
 ## What is left interpreted (replay 01, 0.35 %, 208,687 instructions)
 
