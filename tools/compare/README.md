@@ -139,6 +139,9 @@ entry runs to the next NMI and holds that stretch's refresh stalls. MesenCE's SP
 `emu.cpuType.spc, emu.memType.spcMemory` and report a frozen `masterClock` (the SPC runs in catch-up batches):
 time them with `spc.cycle / spc.clockRatio`.
 
+`bgmode.mts <rom> <replay> [K]` lists, on MesenCE alone, the ranges of keys by BG mode and room: where a replay shows Mode 7
+(`docs/testing.md`, Mode 7 and HD Mode 7). `COMPARE_REPORT_RUNS=all` makes a report list every run of differing keys, not 12.
+
 `spc-trace.mts <rom> <replay> <K> [n] [context]` compares the SPC700's instruction stream from NMI K for n NMIs: in sync the
 recomp's cycles read 1 above MesenCE's (where each logs). Bisect K to find where sound parts.
 

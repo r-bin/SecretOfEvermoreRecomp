@@ -129,6 +129,74 @@ node tools/compare/probes/ablate.mts tools/compare/replays/01-no-inputs-1-loop.m
 - `src/gen-*/` is ignored by git like `src/gen/`: it comes from the ROM and is never committed.
 - Measured 2026-11-10 (M4): a variant with a cache hit takes about 2 minutes to build and 25 s to run replay 01.
 
+## Mode 7 and HD Mode 7
+
+Evermore's one Mode 7 scene is the flight over Prehistoria (room `$46`, BGMODE 7). Replay 02 shows it at NMIs
+**19534-20199** (666 fields), the local replay 05 at **2992-3657**; replay 01 and the local 06 and 07 have none (replay 03 and
+04 not probed). Found on MesenCE with `tools/compare/probes/bgmode.mts <rom> <replay>`: the PPU's BG mode at each EndFrame
+(the field a key's picture holds) and the room `$7E0ADB`, as ranges.
+
+**Software renderer** (what every compare run draws: `SDL_VIDEO_DRIVER=dummy` makes the presenter fall back to SDL, so
+the HD path never runs there). Memory in the flight is identical on main. The picture, with `COMPARE_REPORT_RUNS=all` so
+the report lists every differing key:
+
+```sh
+COMPARE_REPORT_RUNS=all node tools/compare/compare.mts mesen recomp /path/to/rom.sfc \
+  --replay tools/compare/replays/02-new-game-to-flowers.mmo --frames 20300 \
+  --regions wram,vram,cgram,oam,picture --verbose --keep-going [--fade]
+```
+
+| Replay, Mode 7 keys | picture keys that differ in Mode 7, rounded (main) | with `--fade` |
+|---|---|---|
+| 02, 19534-20199 | 496 (19694-20189) of 666 | 0 |
+| 05, 2992-3657 | 497 (2992, 3152-3647) | 0 |
+
+The rounded differences are the brightness rule alone (the flight runs at brightness `$0E`,
+[imperfections/fade-rounding.md](imperfections/fade-rounding.md)): with MesenCE's truncating rule every Mode 7 field is
+identical. `--fade` needs a framework with `g_ppu_brightness_truncate` (snesrecomp branch `round2/brightness-rule`;
+plain main only prints that it cannot). Measured 2026-11-30 on main `f970cbfb` and on `round2/brightness-rule`
+`4dada827` (without `--fade` both give the same 989 differing keys up to 20300).
+
+**HD Mode 7** (`[Graphics] Mode7Enabled`, `Mode7Scale`, `Mode7Supersample` in `config.ini` beside the executable; it is on
+by default, and the Auto renderer then picks the OpenGL presenter). It only runs with a real window and OpenGL output, so a
+compare run needs its own folder: copy the executable there with a `config.ini` holding `Mode7Enabled = 1`,
+`Mode7Scale = 4`, `OutputMethod = OpenGL`, `Renderer = opengl`, and run it in place with `--mods` (no mod catalog is in that
+folder, so it stays vanilla) and a window:
+
+```sh
+SDL_VIDEO_DRIVER=cocoa node tools/compare/compare.mts mesen=/path/to/rom.sfc recomp:/tmp/hd4/SecretOfEvermoreSNESRecomp=/path/to/rom.sfc \
+  --mods --replay tools/compare/replays/02-new-game-to-flowers.mmo --frames 20300 --regions wram,vram,cgram,oam,sram --verbose
+```
+
+`last_run_report.json` in that folder says what the run used (`SDL init ok: video=cocoa`, `renderer initialized: opengl`).
+Result 2026-11-30, main `f970cbfb`, M4, two windows at once (`Mode7Scale` 4 and 2): **in sync through 20300, 20300
+checkpoints**, both. The presenter changes no emulated state.
+
+The HD picture is checked by eye: run the executable in that folder with the replay's input (`SOE_COMPARE_PADS`, a pad
+word per field as `tools/compare/recomp.mts` writes it) and a script `turbo on`, `wait 20500`, `turbo off`, `wait 100`,
+`screenshot`, `quit` (host frames run about 900 ahead of the NMI key here; the flight is host frames ~20450-21110). The
+screenshot lands in `screenshots/` beside the executable; never commit it. stderr shows the presenter starting at the
+first Mode 7 field: `SNES HD GPU available: Apple M4, ..., affine single + CPU plane` and
+`[snes-hd] mode=visible-samples requested=4x raster=1024x896`. Seen 2026-11-30 at 4x and 2x: the full flight, ground
+rotated with fine texel edges, not black (bugs-and-todos §3 item 12 stays fixed).
+
+Upstream's own test, built by hand as [pr/07](pr/07-hd-mode7-apple-gl.md) lists (no build rule upstream), in `snesrecomp/`:
+
+```sh
+D=../build/_deps
+cc -O2 -std=gnu11 -DSNESRECOMP_SDL3=1 -DSNESRECOMP_HD_GPU=1 -Irunner/src -Irunner/src/desktop -Ithird_party/gl_core -Itests/ppu \
+  -I$D/sdl3-src/include -I$D/sdl3-build/include -I$D/sdl3-build/include-revision \
+  tests/ppu/ppu_hd_gpu_test.c runner/src/desktop/hd_gpu.c runner/src/snes/hd_jobs.c runner/src/snes/ppu.c \
+  runner/src/snes/ppu_legacy.c third_party/gl_core/gl_core_3_1.c $D/sdl3-build/libSDL3.a -lc++ -liconv \
+  -framework Cocoa -framework IOKit -framework CoreVideo -framework CoreAudio -framework AudioToolbox -framework Carbon \
+  -framework ForceFeedback -framework GameController -framework Metal -framework QuartzCore -framework CoreHaptics \
+  -framework UniformTypeIdentifiers -framework OpenGL -framework AVFoundation -framework CoreMedia -o /tmp/ppu_hd_gpu_test
+/tmp/ppu_hd_gpu_test
+```
+
+2026-11-30 on `f970cbfb`, M4: `affine single + CPU plane`, 301 of 927,376 samples differ at texel edges, 660 ROI
+comparisons at 1-64x pass, exit 0.
+
 ## The framework's own tests
 
 The patched framework passes upstream's test suites: `pytest tests/v2 tests/test_snes_cycles.py` in `snesrecomp/` (596 passed,
