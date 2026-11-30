@@ -24,8 +24,9 @@ native only).
   them take their C path on these replays (`anim_start_record` falls back to compiled bytes). Per routine: `run-stats.mts --stats`.
 
 **What differs, and why**
-- **S-DSP state at NMIs 1-320** on both: the boot and the Squaresoft logo, which plays no sound. Until a voice is first keyed on
-  (the intro's music, loaded right after NMI 319) its BRR offset is 0 here and 1 on MesenCE; harmless
+- **S-DSP state at NMIs 1-320** on both (fixed in our glue 2026-11-30, the columns above predate it): the boot and the
+  Squaresoft logo, which plays no sound. Until a voice is first keyed on (the intro's music, loaded right after NMI 319) its
+  BRR offset was 0 here and 1 on MesenCE; the glue now sets the power-on value 1
   ([imperfections/dsp-brr-offset-reset.md](imperfections/dsp-brr-offset-reset.md)).
 - **S-DSP state at single NMIs later, and replay 02's ARAM and S-DSP registers from NMI 18,503:** a voice's end flag (ENDX,
   `$7C`) reads differently. At the single NMIs a clock early; on 02 from 18,503 the read is on the same clock on both sides and
