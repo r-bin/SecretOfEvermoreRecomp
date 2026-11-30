@@ -146,7 +146,7 @@ void soe_compare_ready(void) { if (!s_cmp.state) CmpInit(); }
 void soe_compare_start_memory(void) {
     load_start("SOE_COMPARE_WRAM", g_ram, 0x20000);
     load_start("SOE_COMPARE_SRAM", g_sram, (size_t)g_sram_size);
-    soe_mesen_state_load_apu();
+    soe_mesen_state_load_reset();
     /* FastROM on. */
     uint8_t hw;
     if (!getenv("SOE_COMPARE_HW")) return;
