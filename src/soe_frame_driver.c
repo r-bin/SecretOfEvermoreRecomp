@@ -216,10 +216,14 @@ uint32_t soe_frame_driver_last_pc(void) { return snes_beam_frame_driver_last_pc(
 static uint64_t s_bank_insns[256];
 static int s_bank_stats = -1;
 static uint32_t *s_pc_counts; /* SOE_PC_COUNTS=<file>: runs per PC, written at exit as "<pc24> <count>" lines */
+/* SOE_PC_COUNTS_INTERP=1: count only the instructions the interpreter runs (it publishes the PC it is at in
+ * g_interp_wlog_pc24 before the hook; compiled code calls the hook with another PC there). */
+static bool s_pc_counts_interp;
+extern uint32_t g_interp_wlog_pc24;
 static void count_pc(uint32_t pc24, int m_flag, int x_flag) {
     (void)m_flag; (void)x_flag;
     s_bank_insns[(pc24 >> 16) & 0xFF]++;
-    if (s_pc_counts) s_pc_counts[pc24 & 0xFFFFFF]++;
+    if (s_pc_counts && (!s_pc_counts_interp || g_interp_wlog_pc24 == (pc24 & 0xFFFFFFu))) s_pc_counts[pc24 & 0xFFFFFF]++;
 }
 static void print_bank_stats(void) {
     for (int b = 0; b < 256; b++)
@@ -237,6 +241,7 @@ static void bank_stats_init(void) {
     s_bank_stats = e && e[0] == '1';
     if (!s_bank_stats) return;
     if (getenv("SOE_PC_COUNTS")) s_pc_counts = calloc(0x1000000u, sizeof *s_pc_counts);
+    s_pc_counts_interp = getenv("SOE_PC_COUNTS_INTERP") && getenv("SOE_PC_COUNTS_INTERP")[0] == '1';
     g_interp_bridge_pc_hook = count_pc;
     atexit(print_bank_stats);
 }

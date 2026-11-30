@@ -178,6 +178,10 @@ A binding must not be told apart from the ROM routine, so the helper runs the C 
   the helper does the first instruction and yields at the second, a compiled root (`body=` on the `hle` line,
   since `hle_func` replaces the entry in every mirror). A deadline already reached at the entry stops there, and
   the interpreter then runs that one first instruction: no compiled code exists at a bound entry.
+  When only DRAM refresh stops lie behind that deadline, the first instruction (registers and WRAM only) still runs
+  and the yield lands at `body`. Before any yield the helper gives its recomp-stack slot the frame a generated
+  prologue records (the call's or the tail transfer's), so compiled resume continues the callers compiled
+  ([research/bound-c-on-main.md](research/bound-c-on-main.md); `SOE_HLE_FRAMES=0`, `SOE_HLE_FIRST_ACROSS=0` turn it off).
 - **Same cycles.** It charges what bus-exact code charges on the path taken: 6 master clocks per CPU cycle, each
   code fetch and data access at its speed. The path is worked out before the C runs.
 - **Same state.** Registers, flags, S (the RTL's pop) and the open bus (the RTL's last read) as the asm leaves them;
@@ -202,7 +206,7 @@ charged. `RAY_STEP_BOUND` is an upper limit on a step, not its cost.
 Without the reconstructed C (no sibling checkout) every helper runs the ROM bytes: the build stays exact.
 `SOE_HLE_STATS=1` counts both paths; `SOE_HLE_MUTATE=<helper's name>` (`1`: all) corrupts the C path's result, the
 control that shows the sync replays catch a wrong binding. To pick the next routine: `SOE_BANK_STATS=1
-SOE_PC_COUNTS=<file>` writes how often each PC ran.
+SOE_PC_COUNTS=<file>` writes how often each PC ran (`SOE_PC_COUNTS_INTERP=1`: only the interpreted ones).
 
 | Routine | C | Proof |
 |---|---|---|
