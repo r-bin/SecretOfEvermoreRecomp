@@ -82,6 +82,18 @@ file(READ "${SNESRECOMP_ROOT}/runner/src/snes/ppu_brightness.h" _soe_ppu_brightn
 if(_soe_ppu_brightness_h MATCHES "g_ppu_brightness_truncate")
     target_compile_definitions(SecretOfEvermoreSNESRecomp PRIVATE SOE_HAVE_BRIGHTNESS_TRUNCATE)
 endif()
+# The PPU and register rules src/soe_ppu_fixes.c applies from outside, each skipped when the framework has it
+# (docs/pr/09-ppu-register-fidelity.md); plain upstream main has none of them.
+file(READ "${SNESRECOMP_ROOT}/runner/src/snes/ppu.c" _soe_ppu_c)
+file(READ "${SNESRECOMP_ROOT}/runner/src/snes/snes.c" _soe_snes_c)
+foreach(_rule CGRAM_15BIT PPU2_OPEN_BUS PPU_RENDER_CGRAM_WRITES PPU_RENDER_VRAM_WRITES)
+    if(_soe_ppu_c MATCHES "SNESRECOMP_${_rule}")
+        target_compile_definitions(SecretOfEvermoreSNESRecomp PRIVATE SOE_FW_${_rule})
+    endif()
+endforeach()
+if(_soe_snes_c MATCHES "SNESRECOMP_HVBJOY_OPEN_BUS")
+    target_compile_definitions(SecretOfEvermoreSNESRecomp PRIVATE SOE_FW_HVBJOY_OPEN_BUS)
+endif()
 
 # Tests (docs/testing.md). compare_units needs node only; the others your own ROM: -DSOE_TEST_ROM=/path/to/rom.sfc.
 enable_testing()
