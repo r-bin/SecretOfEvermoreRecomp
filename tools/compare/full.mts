@@ -30,7 +30,7 @@ for (const path of replays) {
     } catch (e) { code = (e as { status: number }).status ?? 1; }
     bad += code ? 1 : 0;
     const done = existsSync(out);
-    console.log(`\n${replay}: ${!done ? 'NO RESULT (the run failed)' : code ? 'DIFFERS' : 'identical'} (${Math.round((Date.now() - t0) / 1000)} s)`);
+    console.log(`\n${replay}: ${!done ? 'NO RESULT (the run failed)' : readFileSync(out, 'utf8').includes('MISSING KEYS') ? 'MISSING KEYS (a side lost keys; the report says which)' : code ? 'DIFFERS' : 'identical'} (${Math.round((Date.now() - t0) / 1000)} s)`);
     if (done) console.log(readFileSync(out, 'utf8').split('\n').filter(l => l.startsWith('| ') && !l.includes('offset')).slice(0, 12).join('\n'));
 }
 process.exit(bad ? 1 : 0);

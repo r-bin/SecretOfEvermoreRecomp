@@ -168,6 +168,13 @@ targets.forEach((s, i) => {
 if (recorded) for (const [k, c] of recorded.keys) onRef(k, c);
 else refKill = start(ref, { stride }, onRef, () => {}, m => { console.error(`reference: ${m}`); targets.forEach((_, i) => kills[i]()); });
 await Promise.all(runs);
+// Every key both sides should have hashed, up to where the target stopped: one that either never sent fails the run.
+const missingKeys = (r: { missing: { reference: number[]; target: number[] } }) => r.missing.reference.length + r.missing.target.length;
+targets.forEach((_, i) => {
+    if (errors[i]) return;
+    const f = tracker.results[i].first;
+    tracker.checkMissing(i, f && !keepGoing ? f.key : frames, frames);
+});
 if (building) saveRecorded(resolve(opt('record')!), { regions, keys: building, stride });
 
 // --- the first divergence of each target, in detail -----------------------------------------------------------------
@@ -210,7 +217,7 @@ writeFileSync(out, md);
 console.log(`reference ${ref.label}${recorded ? ' (recorded)' : building ? ' (recording written)' : ''}; ${((Date.now() - t0) / 1000).toFixed(1)} s`);
 for (const t of reports) console.log(summaryLine(run, t));
 console.log(`report: ${relative(REPO, out)}`);
-process.exit(reports.every(t => !t.error && !t.result.first && t.result.compared) ? 0 : 1);
+process.exit(reports.every(t => !t.error && !t.result.first && t.result.compared && !missingKeys(t.result)) ? 0 : 1);
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {

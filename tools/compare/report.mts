@@ -79,7 +79,25 @@ function detailLines(d: Detail): string[] {
     return [...out, ''];
 }
 
+const keyRuns = (keys: number[]) => {
+    const all = runs(keys).map(([a, b]) => a === b ? `${a}` : `${a}-${b}`);
+    return all.slice(0, RUNS_SHOWN).join(', ') + (all.length > RUNS_SHOWN ? `, … (${all.length} runs)` : '');
+};
+
+/** The keys a side never sent, as a failure: '' when none is missing. */
+export function missingText(t: TargetReport): string {
+    const m = t.result.missing, parts: string[] = [];
+    if (m?.reference.length) parts.push(`${m.reference.length} from the reference (${keyRuns(m.reference)})`);
+    if (m?.target.length) parts.push(`${m.target.length} from the target (${keyRuns(m.target)})`);
+    return parts.length ? `MISSING KEYS, not compared: ${parts.join('; ')}` : '';
+}
+
 export function summaryLine(run: RunInfo, t: TargetReport): string {
+    const missing = missingText(t);
+    return summaryOf(run, t) + (missing ? `; ${missing}` : '');
+}
+
+function summaryOf(run: RunInfo, t: TargetReport): string {
     if (t.error) return `${t.setup.label}: error: ${t.error}`;
     const r = t.result;
     if (!r.compared) return `${t.setup.label}: nothing compared (ran to key ${t.ended})`;

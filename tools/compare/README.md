@@ -44,7 +44,9 @@ Comparing everything, MesenCE against the recomp:
 4. Then, for each target that parted from the reference, both setups run again to that checkpoint and hand over their memory in
    RAM: the differing bytes, with names from `src/bound-c/include/soe_ram.h`. A recorded reference has no memory to hand over.
 5. Report: a summary on the terminal and `out/compare/<setups>.md`. Exit code 0 only when every target stayed in sync for the
-   whole run.
+   whole run and every key was compared: a key either side never sent (each multiple of the stride and the last key, up to
+   where the target stopped) is listed as `MISSING KEYS, not compared: … from the reference (…) / from the target (…)` and
+   fails the run (`Tracker.checkMissing`). Before 2026-12-01 such a key was skipped and only the count of checkpoints shrank.
 
 | File | What |
 |---|---|
@@ -157,14 +159,30 @@ A probe's Lua `print` lines reach `onLine` only when they do not start with the 
 - `sound` is the S-DSP's state once per key, not the sample stream: MesenCE's Lua has no audio access. That state holds
   the output sample, every voice's position and buffers and the echo history, and the echo buffer is in ARAM, so samples
   between keys can only differ if the two S-DSPs compute them differently from the same state.
-- A Lua error in a callback ends the script but not MesenCE, so a run then waits for its limit with no message: `sound_bytes`
-  reports a missing state field and stops. `envMode` is not in `emu.getState()`, so it is not compared.
+- A Lua error in a MesenCE callback goes to the script window's log, never to stdout, and the emulation goes on without
+  what the callback had left to do (a key's line, a pad, a frame count). So every callback of the generated script runs
+  under `guard`: `pcall`, then a `LUAERR <where> at NMI n, frame f: <error>` line and `emu.stop(3)`; `mesen.mts` fails the
+  run with it. A probe's own `lua` is not guarded. `sound_bytes` reports a missing state field and stops. `envMode` is not
+  in `emu.getState()`, so it is not compared.
+- **A paused MesenCE lost keys (the heat governor).** MesenCE aborts a Lua callback after `Debug.ScriptWindow.ScriptTimeout`
+  seconds (default 1) of *wall* time, paused time included. With `--verbose` the Lua hashing at every NMI is a large share
+  of a run's time, so a governor pause (`govern.mts` SIGSTOPs the whole process group for seconds) often lands inside a
+  callback, and each such pause cost that key's `H` line, silently: governed runs lost 6 of 8,592 keys (replay 01), 5-6 of
+  23,756 (02), 4 of 6,400 (02-boy); an ungoverned run compared all 8,592. The recomp side keeps every key under pauses (no wall clock in its compare
+  path: 14 forced 2-s pauses, 8,592 of 8,592). The setting has no command-line switch (MesenCE ignores a uint switch
+  without bounds), so `mesen.mts` runs MesenCE with `HOME=out/compare/mesen-home`, holding the owner's newest
+  `settings.json` with only `ScriptTimeout` raised to a day (`harnessSettings`), under both `Library/Application Support/Mesen2`
+  and `.config/Mesen2`. MesenCE extracts its core there at each start (as it did in the owner's home); saves land there.
+  `MESEN_OWN_HOME=1` uses the owner's home again: never govern such a run. If a pause still cuts a callback short, the run
+  fails with `LUAERR` and the report lists the missing keys.
 - A recomp or MesenCE child outlives a killed `compare.mts`, even with its process group killed (MesenCE was seen orphaned at full speed): after a timeout check `pgrep -f 'Mesen --testrunner'`.
 - MesenCE's testrunner Lua has no `io` library: its dumps come over stdout as hex lines; a Mesen run hashes
   ~150 keys per second.
-- MesenCE's testrunner ends a run after 100 s of wall time by default, wherever it is: `mesen.mts` passes
-  `--timeout=3600` (`MESEN_TIMEOUT` sets it). Before 2026-11-03 a long replay stopped at a key that depended on the
-  machine's speed (the old replay 01 at 10,100-11,000 of its 14,424), with no warning.
+- MesenCE's testrunner ends a run after 100 s of wall time by default, wherever it is, with exit code 255 (the code
+  `emu.stop(0)` gives too): `mesen.mts` passes `--timeout=86400` (`MESEN_TIMEOUT` sets it; wall time counts while a
+  governed run is paused) and fails a run that ends with neither `DONE`/`D` nor a kill of its own. Before 2026-11-03 a long
+  replay stopped at a key that depended on the machine's speed (the old replay 01 at 10,100-11,000 of its 14,424), with
+  no warning.
 - A replay that rewinds (`L` events) is refused.
 - Checkpoints are every 60 keys (~1 s), so the first divergence is known to within that window. The
   write watch covers the whole window.
