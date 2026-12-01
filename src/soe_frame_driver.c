@@ -281,6 +281,7 @@ static void on_frame_start(uint64_t frame_end, bool booting) {
 static void on_interrupt_entry(bool nmi) { if (nmi) soe_ppu_fixes_nmi_entry(); }
 
 static void on_nmi_taken(void) {
+    soe_compare_pad(g_snes->beamMasterLast);
     soe_ppu_fixes_nmi_taken();
     if (soe_frame_driver_nmi_hook) soe_frame_driver_nmi_hook();
 }

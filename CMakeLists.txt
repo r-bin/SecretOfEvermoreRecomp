@@ -82,6 +82,12 @@ file(READ "${SNESRECOMP_ROOT}/runner/src/snes/ppu_brightness.h" _soe_ppu_brightn
 if(_soe_ppu_brightness_h MATCHES "g_ppu_brightness_truncate")
     target_compile_definitions(SecretOfEvermoreSNESRecomp PRIVATE SOE_HAVE_BRIGHTNESS_TRUNCATE)
 endif()
+# A framework that reads PPU2's undriven bits from its open bus (snesrecomp branch round2/ppu-register-fidelity):
+# a MesenCE state's open bus is loaded into it (docs/imperfections/mmo-reset-start.md). Plain upstream main reads those bits as 0.
+file(READ "${SNESRECOMP_ROOT}/runner/src/snes/ppu.h" _soe_ppu_h)
+if(_soe_ppu_h MATCHES "ppu2OpenBus")
+    target_compile_definitions(SecretOfEvermoreSNESRecomp PRIVATE SOE_HAVE_PPU2_OPEN_BUS)
+endif()
 
 # Tests (docs/testing.md). compare_units needs node only; the others your own ROM: -DSOE_TEST_ROM=/path/to/rom.sfc.
 enable_testing()
