@@ -397,10 +397,22 @@ static void CmpFrame(void) {
  * started at the game's first port access and the upload waited 46,700 master clocks for $BBAA that MesenCE does not
  * (docs/imperfections/apu-time-in-long-frames.md). Writing port 0's power-on value 0 at guest cycle 0 anchors it.
  */
+/*
+ * A voice's BRR offset counts the odd bytes 1, 3, 5, 7 of a block, and key-on sets it to 1. A reference S-DSP (blargg's,
+ * bsnes, MesenCE) holds 1 from power-on as well; snesrecomp's per-clock S-DSP resets it to 0, so every voice differed
+ * in `compare --sound` until its first key-on (keys 1-320 of every replay from power-on). The value is unobservable by
+ * the game and makes no sound. Set at power-on and after a console reset, both before the S-DSP runs a clock
+ * (docs/imperfections/dsp-brr-offset-reset.md; the framework fix is round2/dsp-voice-fidelity, docs/pr/09-sdsp-sync.md).
+ */
+static void DspVoicesAtPowerOn(void) {
+    for (int v = 0; v < 8; v++) g_snes->apu->dsp->clk.v[v].brrOff = 1;
+}
+
 static void AnchorApuAtPowerOn(void) {
     static bool done;
     if (done) return;
     done = true;
+    DspVoicesAtPowerOn();
     apu_schedulePortWrite(g_snes->apu, 0, 0, 0);
 }
 
@@ -441,6 +453,7 @@ static void GameHardwareReset(void) {
     g_cpu.DB = 0;
     g_cpu.PB = 0;
     g_cpu.host_return_valid = 0;
+    DspVoicesAtPowerOn();
     soe_frame_driver_reset();
 }
 
