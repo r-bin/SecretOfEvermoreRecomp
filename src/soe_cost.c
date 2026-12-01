@@ -180,8 +180,10 @@ void soe_cost_take(SoeCostTrace *out) {
 }
 
 /* SOE_COST_TRACE=1: each walked instruction and what it costs, against the interpreter's SNESRECOMP_CYC_WATCH lines. */
+uint64_t g_soe_cost_insns;   /* instructions walked: the ROM instructions the C ran in their place (SOE_HLE_STATS) */
 static void walk_traced(void) {
     static int on = -1;
+    g_soe_cost_insns++;
     if (on < 0) on = getenv("SOE_COST_TRACE") != NULL;
     if (!on) { walk_one(); return; }
     const uint32_t pc = s_t.pc;
