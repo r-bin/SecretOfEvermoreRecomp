@@ -3,6 +3,8 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { hex, REPO } from './paths.mts';
 import { runs, SOUND_FIELDS, type ByteDiff, type Region, type TargetResult } from './diff.mts';
+/** Runs listed per region in the table; COMPARE_REPORT_RUNS=all (or a number) lists more, to find which keys a range holds. */
+const RUNS_SHOWN = process.env.COMPARE_REPORT_RUNS === 'all' ? Infinity : Number(process.env.COMPARE_REPORT_RUNS) || 12;
 
 const FPS = 60.0988;
 
@@ -32,7 +34,7 @@ function regionLines(run: RunInfo, t: TargetReport): string[] {
     const L = ['| region | keys that differ | of | first | runs |', '|---|---|---|---|---|'];
     run.regions.forEach((r, j) => {
         const x = t.result.byRegion[j];
-        const text = x ? x.runs.slice(0, 12).map(([a, b]) => a === b ? `${a}` : `${a}-${b}`).join(', ') + (x.runs.length > 12 ? `, … (${x.runs.length} runs)` : '') : '';
+        const text = x ? x.runs.slice(0, RUNS_SHOWN).map(([a, b]) => a === b ? `${a}` : `${a}-${b}`).join(', ') + (x.runs.length > RUNS_SHOWN ? `, … (${x.runs.length} runs)` : '') : '';
         L.push(`| ${r} | ${x?.differing ?? 0} | ${t.result.compared} | ${x?.runs[0][0] ?? '—'} | ${text} |`);
     });
     return L;
