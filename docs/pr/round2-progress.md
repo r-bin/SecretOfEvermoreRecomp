@@ -20,40 +20,48 @@ This file is the running log. Newest state first in each table; details stay in 
 
 | Branch | What | Needed for | State |
 |---|---|---|---|
-| `round2/native-region-paced` | compiled I/O, (abs,X) jump tables, top-of-stack prologue; opt-in frameless entry | native share (main alone: ~38-42 % compiled, ~70 % with C) | review 2026-12-01: 2 blocking, fixes in progress |
-| `round2/dsp-voice-fidelity` | BRR offset 1 after reset; SPC700 RAM accesses meet the S-DSP on their own cycle | ARAM, S-DSP registers and state | review: should-fix (reads, register writes, cost); fixes in progress |
-| `round2/register-fidelity` | PPU/CPU register rules (15-bit CGRAM, PPU2/$4212 open bus, DMA beam per byte, CGRAM/VRAM write rules) + late auto-joypad enable | WRAM/VRAM/CGRAM on 04 (reset start) and later | review: should-fix (docs, tests, reset of the enable clock); fixups in progress |
+| `round2/native-region-paced` | compiled I/O, (abs,X) jump tables, top-of-stack prologue; opt-in frameless entry | native share (main alone: ~38-42 % compiled, ~70 % with C) | ready: review fixed, tests pass (PR 09) |
+| `round2/dsp-voice-fidelity` | BRR offset 1 after reset; SPC700 RAM accesses meet the S-DSP on their own cycle | ARAM, S-DSP registers and state | ready: review fixed, tests pass (PR 10) |
+| `round2/register-fidelity` | PPU/CPU register rules (15-bit CGRAM, PPU2/$4212 open bus, DMA beam per byte, CGRAM/VRAM write rules) + late auto-joypad enable | WRAM/VRAM/CGRAM on 04 (reset start) and later | ready: review fixed, tests pass (PR 11) |
 | `round2/brightness-rule` (#281) | MesenCE's truncating brightness as an option | the picture only (fades) | open upstream, shader fix done |
 
-## Sync on the combined build (`build-dev`, native)
+## Result on the round 2 build (2026-12-03)
 
-Run 2026-12-01 (`compare.mts --full --picture --sound`, every key). "—" = identical at every NMI.
+Framework: main `f970cbfb` + PRs 09, 10, 11 and #281 (`round2/develop` `1156f02a` = `framework/snesrecomp.patch`); glue
+`integrate` incl. the replay-03 harness fix and the CGRAM sub screen fix. MesenCE 2.2.1, every NMI, `--full --picture
+--sound --fade`, native. Native = tier statistic (compiled against interpreted; bound-C instructions counted in neither,
+`round2/develop` + `SNESRECOMP_TIER_STATS`, never part of a PR).
 
-| Replay | NMIs | WRAM/VRAM/CGRAM/OAM/SRAM | ARAM, S-DSP, sound | Picture | Native |
+| Replay | NMIs | WRAM, VRAM, CGRAM, OAM, SRAM | ARAM, S-DSP registers, S-DSP state | Picture (MesenCE's brightness) | Native |
 |---|---|---|---|---|---|
-| 01-no-inputs-4m | 14,424 | — | — | fades only (no #281 in build) | ? |
-| 01-no-inputs-1-loop | 8,592 | — | — | fades only | ? |
-| 02-new-game-to-flowers | 23,756 | **WRAM parts at 17,109** (regression: was identical) | parts at 17,111 | fades + after 17,109 | ? |
-| 04-newgame-flowers | 25,923 | — | — | fades only | ? |
-| 05-flowers-from-state | 8,434 | CGRAM 2,992-3,065 (Mode 7 flight start) | — | fades | ? |
-| 06-flowers-raptors | 4,683 | — | — | fades | ? |
-| 07-alchemy-boy-dog-from-state | 4,446 | — | — | 3 keys | ? |
-| 03-intro-to-thrax-dies-at-magmar | 75,966 | not run: harness error "mods: plan rejected: cannot publish mod state" | | | |
+| 01-no-inputs-1-loop | 8,592 | **identical at every NMI** | **identical** | 140 NMIs ([picture-with-equal-memory.md](../imperfections/picture-with-equal-memory.md)) | **99.70 %** |
+| 02-new-game-to-flowers | 23,756 | **identical at every NMI** | **identical** | 58 NMIs (same) | not measured (big) |
+| 05-flowers-from-state (local) | 8,434 | **identical** (with the CGRAM sub screen fix; without: CGRAM 2,992-3,065) | **identical** | 18 NMIs | **99.76 %** |
+| 06-flowers-raptors (local) | 4,683 | **identical** | **identical** | 35 NMIs | **99.70 %** |
+| 07-alchemy-boy-dog-from-state (local) | 4,446 | **identical** | **identical** | 3 NMIs | **99.73 %** |
 
-Mode 7 / HD Mode 7: passed on plain main 2026-12-01 (02 flight NMIs 19,534-20,199, 05 2,992-3,657); to recheck on
-the final combined build.
+02 was compared before the owner asked to skip big replays (it had finished); 04, `01-no-inputs-4m`,
+`02-newgame-boy-available` and 03-intro-to-thrax were skipped (owner, 2026-12-03: skip all big replays). 02's split at
+17,109 on 2026-12-01 was the harness (runs sharing one executable folder), not the framework: gone with `1840772`.
+
+**Mode 7:** 05's flight (NMIs 2,992-3,657) identical in every memory with the software renderer. **HD Mode 7** (Mode7Scale 4,
+OpenGL, cocoa window, `--mods` folder with its own `config.ini`): every memory identical to 3,700; the HD path drew
+(`SNES HD GPU available: Apple M4 … affine single + CPU plane`, `[snes-hd] … requested=4x raster=1024x896`); screenshots
+in the flight show the ship over the rotated, scaled ground, the room before it normal; two black frames are the fade between
+(viewed, then deleted).
+
+**Picture:** the remaining differences are older than round 2 (plain main has the same set on 01) and not PR 11's CGRAM rule
+(ablation). Open, outside the memory goal.
 
 ## Open work
 
-1. Finish the review fixes on the three PR branches (2026-12-01 review, interrupted).
-2. 02-new-game-to-flowers: find which branch parts WRAM at 17,109 and fix it.
-3. 05: CGRAM 2,992-3,065 at the Mode 7 flight start.
-4. 03: harness mod-staging error, then a full run.
-5. Native share per replay on the combined build.
-6. Mode 7 + HD Mode 7 on the final build.
-7. Rebuild `round2/develop`, regenerate `framework/snesrecomp.patch`, sweep, commit to recomp `develop`.
+1. The picture-only differences ([picture-with-equal-memory.md](../imperfections/picture-with-equal-memory.md)): bisect the
+   renderer/beam commits on replay 01 to NMI 1,500.
+2. Native share left: 0.24-0.30 %, mostly `MVN`/`MVP` and the first instruction of bound routines (PR 09, "What is left").
+3. Owner's OK to push the four snesrecomp branches and open the PRs (09, 10, 11; #281 update); nothing is pushed.
+4. Big replays when wanted (04, 01-4m, 02-boy, 03-intro-to-thrax).
 
-## State (2026-12-03, evening): PRs prepared, final test next
+## PR branches (2026-12-03)
 
 | Branch | Head | Tests (ROM-free, 2026-12-03) | PR text |
 |---|---|---|---|
@@ -66,12 +74,9 @@ the final combined build.
 `framework/snesrecomp.patch` regenerated from it (`baee68a`). `integrate` also has the harness fix for replay 03
 (`r2glue/harness-03`). On macOS `run_c_tests.sh` stops at the `recomp-net` lobby section on main too (not ours).
 
-Not merged yet: `r2glue/cgram-sub-screen` (glue workaround for 05's CGRAM at 2,992-3,065, unverified).
-
-Next: full sweep on `build-dev` (all replays, every region incl. picture), native share per replay, 05 with and
-without the CGRAM workaround, 03 once, Mode 7 + HD Mode 7; then fill the result tables and commit to recomp `develop`.
-
 ## Log
+
+- 2026-12-03 evening: PRs prepared; final build compared on 01, 02, 05, 06, 07 (above); native measured; Mode 7 and HD Mode 7 checked; CGRAM sub screen fix merged.
 
 - 2026-12-03: resumed. State recovered from the 2026-12-01 session (sweep `out/compare/dev-b`, review findings,
   four interrupted fix agents: native, dsp, register, harness-keys — harness-keys committed `4393b9c`).

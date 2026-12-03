@@ -26,6 +26,11 @@ Examples (picture dumps viewed locally, not kept):
 - Replay 02, NMI 7787: 11 pixels (rows 124-135, columns 113-118); NMI 16168: 388 pixels (rows 93-116, columns 113-142). Not
   looked at.
 
+**2026-12-03, round 2 build** (main `f970cbfb` + PRs 09, 10, 11 and #281, glue `integrate`): unchanged, the same frames
+(01: 140 from NMI 1494; 02: 58 from 5935), with every memory identical; 05: 18, 06: 35, 07: 3 (05-07 first keys 346, 70,
+4283). Plain main gives the same set on 01. `SNESRECOMP_PPU_RENDER_CGRAM_WRITES=0` changes none of it (01 to 1600: 37 frames
+either way), so it is not PR 11's render-time CGRAM rule.
+
 ## What it is not
 Not the brightness rule ([fade-rounding.md](fade-rounding.md)): the colours differ by much more than a 5-bit step, and they also
 differ with the rule switched. Not memory: the compare hashes are equal. PPU registers (`$2100-$2133`) are not hashed, so a register

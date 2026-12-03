@@ -2,7 +2,10 @@
 
 **Status:** fixed for DMA in our glue (`src/soe_ppu_fixes.c`: `charge_dma`, `soe_ppu_fixes_slice_end`), with colour 0 as the target (Limits). snesrecomp
 `round2/register-fidelity` has the same partial rule for every write ([../pr/11-register-fidelity.md](../pr/11-register-fidelity.md),
-`SNESRECOMP_PPU_RENDER_CGRAM_WRITES`); with it the glue steps aside.
+`SNESRECOMP_PPU_RENDER_CGRAM_WRITES`); with it the glue steps aside for the case the framework knows (backdrop, no sub
+screen layer on) and still takes a CGRAM DMA while a sub screen layer is on (branch `r2glue/cgram-sub-screen`): replay 05's
+fade DMA at key 2,991 (the first Mode 7 field) went to colour 0 on MesenCE. With it 05's CGRAM is identical at 2,992-3,065
+and every memory at all 8,434 keys (2026-12-03); replay 01 unchanged.
 
 ## What MesenCE does
 `SnesPpu::Write` `$2122`: outside vblank, forced blank and H-blank (`CanAccessCgram`: H<88, H>=1096), a write goes to the colour

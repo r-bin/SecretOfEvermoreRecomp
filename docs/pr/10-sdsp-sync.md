@@ -88,9 +88,10 @@ Native unless noted, MesenCE 2.2.1, compared at every NMI (`--verbose`). Reports
 | Replay | Build | ARAM | S-DSP registers | `sound` | WRAM, VRAM, CGRAM, OAM, SRAM | Report |
 |---|---|---|---|---|---|---|
 | 01-no-inputs-1-loop, 8,592 keys | plain main `f970cbfb` + glue | identical | identical | 325 keys: 1-320, 2671, 2746, 2786, 2815, 3105 | identical | `main-native/01-no-inputs-1-loop.md` |
-| | this branch + glue | pending: final sweep | | | pending: final sweep | `dsp-after/` |
+| | round 2 build (this branch + 09, 11, #281) + glue, 2026-12-03 | identical | identical | identical | identical | `final/01-no-inputs-1-loop.md` |
 | 02-new-game-to-flowers, 23,756 keys | plain main + glue | 81 keys from 18504 | 77 keys from 18503 | 579 keys from 1 | identical | `main-native/02-new-game-to-flowers.md` |
-| | combined round-2 build (earlier draft of this branch) | identical to 17124 | identical to 17142 | identical to 17110 | WRAM differs from 17109 (CPU side, not this PR) | `dev-b/02-new-game-to-flowers.md` |
+| | round 2 build (final), 2026-12-03 | identical | identical | identical | identical | `final/02-new-game-to-flowers.md` |
+| | combined round-2 build (earlier draft, shared exe folder: a harness fault) | identical to 17124 | identical to 17142 | identical to 17110 | WRAM differs from 17109 | `dev-b/02-new-game-to-flowers.md` |
 | 04-newgame-flowers (local), 25,923 keys | plain main + glue | 25,604 keys from 320 | 25,408 from 320 | 25,644 from 3 | WRAM differs from key 1: main cannot run this replay, so it says nothing about the S-DSP | `main-native/04-newgame-flowers.md` |
 | | combined round-2 build (earlier draft) | identical | identical | identical | identical | `dev-b/04-newgame-flowers.md` |
 
