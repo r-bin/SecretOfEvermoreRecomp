@@ -3,11 +3,12 @@
 // replays hold input and settings only, nothing from a ROM. No ROM, no game.
 // Run: node tests/compare-units.test.mts
 import assert from 'node:assert';
-import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { Tracker, combined, byteDiff, runs, inOrder, ALL_RAM, REGION_SIZE, SOUND_FIELDS, SPC_SIDE } from '../tools/compare/diff.mts';
-import { generateMesenLua } from '../tools/compare/mesen.mts';
+import { Tracker, combined, byteDiff, runs, inOrder, ALL_RAM, REGION_SIZE, SOUND_FIELDS, SPC_SIDE, expectedKeys } from '../tools/compare/diff.mts';
+import { generateMesenLua, harnessSettings, harnessHome } from '../tools/compare/mesen.mts';
+import { summaryLine, type RunInfo } from '../tools/compare/report.mts';
 import { parseArgs } from '../tools/compare/compare.mts';
 import { nmiKey } from '../tools/compare/game.mts';
 import { parseEvsmv, parseMesenMovie, zipNames, unzipText } from '../tools/compare/movie.mts';
@@ -71,6 +72,78 @@ test('runs of keys follow the stride', () => {
     const t = new Tracker(1, 60);
     for (const k of [60, 120, 240]) { t.addRef(k, [k]); t.addTarget(0, k, [0]); }
     assert.deepStrictEqual(t.results[0].byRegion[0].runs, [[60, 120], [240, 240]]);
+});
+
+test('the keys a run hashes: each multiple of the stride and the run\'s end', () => {
+    assert.deepStrictEqual(expectedKeys(5, 5, 1), [1, 2, 3, 4, 5]);
+    assert.deepStrictEqual(expectedKeys(200, 150, 60), [60, 120, 150]);
+    assert.deepStrictEqual(expectedKeys(130, 150, 60), [60, 120]);
+});
+
+test('a key one side never sent is named, not skipped', () => {
+    // MesenCE lost keys 4 and 7 (a Lua callback cut short), the recomp key 9: 7 of 10 were compared, and that was all the
+    // report used to say.
+    const t = new Tracker(1);
+    for (let k = 1; k <= 10; k++) if (k !== 4 && k !== 7) t.addRef(k, [k]);
+    for (let k = 1; k <= 10; k++) if (k !== 9) t.addTarget(0, k, [k]);
+    assert.strictEqual(t.results[0].compared, 7);
+    assert.deepStrictEqual(t.checkMissing(0, 10, 10), { reference: [4, 7], target: [9] });
+    const run: RunInfo = { reference: { label: 'm', backend: 'mesen', rom: 'r' }, replay: null, frames: 10, align: 'nmi', regions: ['wram'], stride: 1, keepGoing: true };
+    const line = summaryLine(run, { setup: { label: 'r', backend: 'recomp', rom: 'r' }, result: t.results[0], ended: 10, details: [] });
+    assert.match(line, /MISSING KEYS, not compared: 2 from the reference \(4, 7\); 1 from the target \(9\)/);
+});
+
+test('a target that stopped at its divergence owes no keys past it', () => {
+    const t = new Tracker(1, 2);
+    for (let k = 2; k <= 6; k += 2) { t.addRef(k, [k]); t.addTarget(0, k, [k === 6 ? 0 : k]); }
+    const f = t.results[0].first!;
+    assert.strictEqual(f.key, 6);
+    assert.deepStrictEqual(t.checkMissing(0, f.key, 100), { reference: [], target: [] });
+    assert.deepStrictEqual(t.checkMissing(0, 100, 100).target.slice(0, 2), [8, 10]);
+    assert.deepStrictEqual(t.checkMissing(0, 100, 7).target, [7]);
+});
+
+test('every MesenCE callback runs guarded: a Lua error is a LUAERR line, not a lost key', () => {
+    const lua = generateMesenLua({ rom: 't.sfc', to: 10, align: 'nmi', regions: ['wram', 'aram'], stride: 1, atNmi: true }, '', null,
+        { fresh: false, midGame: false, state: new Uint8Array([1]), fields: new Uint8Array(), wram: new Uint8Array(), sram: new Uint8Array(), hw: new Uint8Array() } as never);
+    assert.match(lua, /pcall\(fn, \.\.\.\)/);
+    assert.match(lua, /print\(string.format\("LUAERR /);
+    for (const where of ['state', 'spc', 'input', 'endFrame', 'nmi']) assert.ok(lua.includes(`guard("${where}", function()`), where);
+    assert.doesNotMatch(lua, /add(Event|Memory)Callback\(function/);
+    assert.ok(lua.indexOf('local function guard') < lua.indexOf('guard("state"'), 'guard is defined before the start state uses it');
+});
+
+test('MesenCE runs with the owner\'s settings and a Lua timeout that a paused run cannot reach', () => {
+    const owner = { Snes: { Region: 'Ntsc' }, Debug: { ScriptWindow: { ScriptTimeout: 1, Font: 'x' }, Other: 2 } };
+    const h = harnessSettings(owner) as typeof owner;
+    assert.ok(h.Debug.ScriptWindow.ScriptTimeout >= 3600);
+    assert.deepStrictEqual({ ...h, Debug: { ...h.Debug, ScriptWindow: { ...h.Debug.ScriptWindow, ScriptTimeout: 1 } } }, owner);
+    assert.strictEqual(owner.Debug.ScriptWindow.ScriptTimeout, 1, 'the owner\'s object is not changed');
+    assert.ok(((harnessSettings({}) as typeof owner).Debug.ScriptWindow.ScriptTimeout) >= 3600);
+});
+
+test('MesenCE runs portable: its executable linked beside the harness settings.json', () => {
+    // A HOME of our own was ignored (MesenCE finds ~/Library/Application Support/Mesen2 without it); a settings.json beside
+    // the executable makes that folder its home.
+    const dir = mkdtempSync(join(tmpdir(), 'mesen-exe-'));
+    const exe = join(dir, 'Mesen');
+    writeFileSync(exe, 'not MesenCE');
+    const saved = process.env.MESEN_OWN_HOME;
+    delete process.env.MESEN_OWN_HOME;
+    try {
+        const h = harnessHome(exe);
+        assert.notStrictEqual(h.exe, exe);
+        assert.strictEqual(readFileSync(h.exe, 'utf8'), 'not MesenCE');
+        assert.deepStrictEqual(h.homes, [join(h.exe, '..')]);
+        const settings = JSON.parse(readFileSync(join(h.homes[0], 'settings.json'), 'utf8'));
+        assert.ok(settings.Debug.ScriptWindow.ScriptTimeout >= 3600);
+        assert.strictEqual(harnessHome(exe).exe, h.exe, 'a second run reuses the link');
+        assert.strictEqual(statSync(h.exe).ino, statSync(exe).ino);
+        rmSync(h.homes[0], { recursive: true, force: true });
+    } finally {
+        if (saved !== undefined) process.env.MESEN_OWN_HOME = saved;
+        rmSync(dir, { recursive: true, force: true });
+    }
 });
 
 test('a job hashes the CPU side first, whatever order it was asked in', () => {

@@ -1,6 +1,6 @@
 // The snesrecomp backend: the recomp repository's game run headless from a script, hashing through its
 // glue (src/game_rtl.c there, SOE_COMPARE_*), which writes to fd 3. Keys are always the NMI counter $0100.
-import { mkdtempSync, writeFileSync, rmSync, existsSync, mkdirSync, statSync, linkSync, copyFileSync, renameSync, symlinkSync } from 'node:fs';
+import { mkdtempSync, writeFileSync, rmSync, existsSync, mkdirSync, statSync, linkSync, copyFileSync, renameSync, symlinkSync, utimesSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { basename, dirname, join } from 'node:path';
 import { spawn } from 'node:child_process';
@@ -37,28 +37,38 @@ export interface RecompJob {
     onStderr?: (chunk: Buffer) => void;
     /** Run with the mods selected beside the executable (a mod's parity check). Off: a copy with no mod catalog. */
     mods?: boolean;
+    /** The run's script after `turbo on` (a probe: screenshots); by default it waits for the glue to end the run. */
+    script?: string[];
 }
 
 /**
  * The executable without mods. The game reads its mod catalog and selection (mods/preloaded/state.toml) beside the
  * executable: the launcher's choice in build/, which may turn on drawing (debug overlay, HUD) or game-changing mods
- * no switch covers. A hard link (a copy across volumes) in out/compare/vanilla/ has no catalog, so no mod is active.
+ * no switch covers. A hard link (a copy across volumes) in out/compare/vanilla/<exe folder>/ has no catalog, so no mod
+ * is active. Each run gets a folder of its own beside it (run-<pid>-<n>, a hard link of that copy, removed when the run
+ * ends): the executable writes mods/preloaded/state.toml (through state.toml.tmp), rom.cfg and last_run_report.json
+ * beside itself at start, and two runs of one folder starting together lost that rename ("mods: plan rejected: cannot
+ * publish mod state: No such file or directory", replay 03 next to 02-boy, 2026-12-01).
  */
-function vanillaExe(exe: string): string {
+let vanillaRuns = 0;
+function vanillaExe(exe: string): { exe: string; cleanup(): void } {
     const dir = join(REPO, 'out', 'compare', 'vanilla', dirname(exe).replace(/[^A-Za-z0-9]+/g, '_'));
     const staged = join(dir, basename(exe));
     const src = statSync(exe);
-    if (existsSync(staged)) {
-        const st = statSync(staged);
-        if (st.ino === src.ino || (st.size === src.size && st.mtimeMs === src.mtimeMs)) return staged;
+    const st = existsSync(staged) ? statSync(staged) : null;
+    if (!st || !(st.ino === src.ino || (st.size === src.size && st.mtimeMs === src.mtimeMs))) {
+        mkdirSync(dir, { recursive: true });
+        const tmp = `${staged}.${process.pid}`;
+        try { linkSync(exe, tmp); } catch { copyFileSync(exe, tmp); utimesSync(tmp, src.atime, src.mtime); }
+        renameSync(tmp, staged);
     }
-    mkdirSync(dir, { recursive: true });
-    const tmp = `${staged}.${process.pid}`;
-    try { linkSync(exe, tmp); } catch { copyFileSync(exe, tmp); }
-    renameSync(tmp, staged);
+    const run = join(dir, `run-${process.pid}-${vanillaRuns++}`);
+    rmSync(run, { recursive: true, force: true });
+    mkdirSync(run);
+    linkSync(staged, join(run, basename(exe)));
     const assets = join(dirname(exe), 'assets');
-    if (existsSync(assets) && !existsSync(join(dir, 'assets'))) symlinkSync(assets, join(dir, 'assets'));
-    return staged;
+    if (existsSync(assets)) symlinkSync(assets, join(run, 'assets'));
+    return { exe: join(run, basename(exe)), cleanup: () => rmSync(run, { recursive: true, force: true }) };
 }
 
 const h = (n: number) => n.toString(16).toUpperCase();
@@ -75,7 +85,7 @@ export function runRecomp(job: RecompJob, onCp: (key: number, crcs: Crcs) => voi
     if (job.replay) replay = readReplay(job.replay);   // the input goes by field (SOE_COMPARE_PADS, below)
 
     // The key is an NMI count, not the raw $0100 (the attract demo zeroes it), so the glue ends the run itself.
-    lines.push(`wait ${job.to * 3 + 2000}`, 'quit');
+    lines.push(...(job.script ?? [`wait ${job.to * 3 + 2000}`, 'quit']));
     writeFileSync(join(dir, 'compare.txt'), lines.join('\n') + '\n');
     // SRAM from the run's own empty folder: cleared, as on MesenCE (mesen.mts isolatedRom), and the player's
     // saves/ stay untouched (the glue's SOE_COMPARE_SAVE_ROOT).
@@ -101,7 +111,8 @@ export function runRecomp(job: RecompJob, onCp: (key: number, crcs: Crcs) => voi
     if (job.stride) env.SOE_COMPARE_STRIDE = String(job.stride);
     if (job.dumpAt !== undefined) env.SOE_COMPARE_DUMP = String(job.dumpAt);
     if (job.peek?.length) env.SOE_COMPARE_PEEK = job.peek.map(h).join(',');
-    const child = spawn(job.mods ? job.exe : vanillaExe(job.exe), ['--no-launcher', '--script', join(dir, 'compare.txt'), job.rom], { env, stdio: ['ignore', 'ignore', 'pipe', 'pipe'] });
+    const vanilla = job.mods ? null : vanillaExe(job.exe);
+    const child = spawn(vanilla ? vanilla.exe : job.exe, ['--no-launcher', '--script', join(dir, 'compare.txt'), job.rom], { env, stdio: ['ignore', 'ignore', 'pipe', 'pipe'] });
     let log = '';
     child.stderr!.on('data', (d: Buffer) => { log = (log + d).slice(-4000); job.onStderr?.(d); });
     let buf = Buffer.alloc(0), dump: Uint8Array[] | null = null;
@@ -128,6 +139,7 @@ export function runRecomp(job: RecompJob, onCp: (key: number, crcs: Crcs) => voi
     });
     const done = new Promise<Uint8Array[] | null>((resolve, reject) => child.on('close', code => {
         rmSync(dir, { recursive: true, force: true });
+        vanilla?.cleanup();
         if (code && code !== 0 && child.signalCode === null) reject(new Error(`recomp exited with ${code}: ${log.trim().split('\n').slice(-3).join(' | ')}`));
         else resolve(dump);
     }));

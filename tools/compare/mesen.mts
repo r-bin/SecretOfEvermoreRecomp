@@ -1,16 +1,26 @@
 // The MesenCE backend: Mesen run headless from a generated Lua testrunner script.
 // Mesen is the cycle-accurate reference emulator for WRAM comparisons (reference-emulators skill).
 // Keys are aligned on the NMI frame counter $7E0100 when mixed with the recomp, or frame numbers.
-import { mkdtempSync, writeFileSync, rmSync, existsSync, symlinkSync } from 'node:fs';
+import { mkdtempSync, writeFileSync, rmSync, existsSync, symlinkSync, readFileSync, statSync, mkdirSync, renameSync, linkSync, copyFileSync, utimesSync } from 'node:fs';
 import { tmpdir, homedir } from 'node:os';
 import { join, basename, extname, resolve } from 'node:path';
 import { spawn } from 'node:child_process';
 import { REGION_SIZE, SPC_SIDE, SOUND_FIELDS, type Region, type Crcs } from './diff.mts';
 import { readReplay, type Replay } from './replay.mts';
+import { REPO } from './paths.mts';
 
 // The testrunner ends a run after 100 s of wall time unless told otherwise, so a long replay used to stop part way at
-// a key that depended on the machine's speed. The Lua script ends the run itself at its target key.
-const TESTRUNNER_TIMEOUT = `--timeout=${process.env.MESEN_TIMEOUT ?? 3600}`;
+// a key that depended on the machine's speed. The Lua script ends the run itself at its target key. Wall time counts
+// while the run is paused (the heat governor SIGSTOPs it), so the limit is a day: it only ends a run that hangs.
+const TESTRUNNER_TIMEOUT = `--timeout=${process.env.MESEN_TIMEOUT ?? 86400}`;
+
+// MesenCE aborts a Lua callback that has run longer than its script timeout (Debug.ScriptWindow.ScriptTimeout,
+// default 1 s) of WALL time: the callback raises "Maximum execution time exceeded", the error goes to the script
+// window's log only, and the emulation goes on. A paused process (the heat governor's SIGSTOP, ~seconds) whose pause
+// lands inside a callback (most of a run's time: hashing at every NMI) so lost that key's line: governed runs compared
+// 8,586 of 8,592 keys with no message. The setting has no command-line switch (a uint switch without bounds is
+// ignored), so MesenCE runs portable (harnessHome): the owner's settings.json with this one value raised.
+const SCRIPT_TIMEOUT_S = 86400;
 
 export const MESEN_REGIONS: Region[] = ['wram', 'vram', 'cgram', 'oam', 'sram', 'picture', 'aram', 'dsp', 'sound'];
 
@@ -28,12 +38,56 @@ export function defaultMesenExe(): string {
 // writes for it is removed afterwards. The owner's saves are never read or written.
 const MESEN_HOMES = [join(homedir(), 'Library/Application Support/Mesen2'), join(homedir(), '.config/Mesen2')];
 
-function isolatedRom(dir: string, rom: string): { rom: string; cleanup(): void } {
+function isolatedRom(dir: string, rom: string, homes: string[]): { rom: string; cleanup(): void } {
     const name = basename(dir) + extname(rom);
     const link = join(dir, name);
     symlinkSync(resolve(rom), link);
     const srm = name.slice(0, -extname(name).length || undefined) + '.srm';
-    return { rom: link, cleanup: () => { for (const h of MESEN_HOMES) rmSync(join(h, 'Saves', srm), { force: true }); } };
+    return { rom: link, cleanup: () => { for (const h of homes) rmSync(join(h, 'Saves', srm), { force: true }); } };
+}
+
+/** The owner's MesenCE settings (the most recently written settings.json of MESEN_HOMES), with a BOM or without. */
+function ownerSettings(): Record<string, unknown> {
+    const files = MESEN_HOMES.map(h => join(h, 'settings.json')).filter(f => existsSync(f)).sort((a, b) => statSync(b).mtimeMs - statSync(a).mtimeMs);
+    return files.length ? JSON.parse(readFileSync(files[0], 'utf8').replace(/^\uFEFF/, '')) : {};
+}
+
+/** The owner's settings with the Lua script timeout raised (SCRIPT_TIMEOUT_S): everything else as the owner has it. */
+export function harnessSettings(owner: Record<string, unknown>): Record<string, unknown> {
+    const debug = { ...(owner.Debug as Record<string, unknown> | undefined) };
+    debug.ScriptWindow = { ...(debug.ScriptWindow as Record<string, unknown> | undefined), ScriptTimeout: SCRIPT_TIMEOUT_S };
+    return { ...owner, Debug: debug };
+}
+
+/**
+ * Where MesenCE runs: a portable copy in out/compare/mesen-portable/<exe path>/, the executable hard-linked (copied
+ * across volumes) beside harnessSettings as settings.json. MesenCE takes the folder of its executable as its home when a
+ * settings.json is there (portable mode), and ~/Library/Application Support/Mesen2 otherwise: it finds that folder
+ * without HOME, so a HOME of our own was ignored (2026-12-03: the 1 s timeout still hit, the owner's home was used).
+ * MesenCE extracts its core and libraries into the portable folder at each start; saves land there, the owner's are
+ * never touched. The link is renewed when the executable changes. MESEN_OWN_HOME=1 runs the executable as it is, with
+ * the owner's home (1 s Lua timeout: never govern such a run).
+ */
+export function harnessHome(exe: string): { exe: string; homes: string[] } {
+    if (process.env.MESEN_OWN_HOME) return { exe, homes: MESEN_HOMES };
+    const home = join(REPO, 'out', 'compare', 'mesen-portable', resolve(exe).replace(/[^A-Za-z0-9]+/g, '_'));
+    mkdirSync(home, { recursive: true });
+    const staged = join(home, basename(exe));
+    const src = statSync(exe);
+    const st = existsSync(staged) ? statSync(staged) : null;
+    if (!st || !(st.ino === src.ino || (st.size === src.size && st.mtimeMs === src.mtimeMs))) {
+        const tmp = `${staged}.${process.pid}`;   // runs start side by side: each links whole and renames
+        try { linkSync(exe, tmp); } catch { copyFileSync(exe, tmp); utimesSync(tmp, src.atime, src.mtime); }
+        renameSync(tmp, staged);
+    }
+    const f = join(home, 'settings.json');
+    const text = JSON.stringify(harnessSettings(ownerSettings()), null, 2);
+    if (!existsSync(f) || readFileSync(f, 'utf8') !== text) {
+        const tmp = `${f}.${process.pid}`;
+        writeFileSync(tmp, text);
+        renameSync(tmp, f);
+    }
+    return { exe: staged, homes: [home] };
 }
 
 export interface MesenJob {
@@ -88,10 +142,10 @@ end`;
 do
   local state = ("${Buffer.from(start.state).toString('hex')}"):gsub("%x%x", function(c) return string.char(tonumber(c, 16)) end)
   local id
-  id = emu.addMemoryCallback(function()
+  id = emu.addMemoryCallback(guard("state", function()
     emu.removeMemoryCallback(id, emu.callbackType.exec, 0, 0xFFFFFF)
     if not emu.loadSavestate(state) then print("the movie's save state did not load"); emu.stop(1) end
-  end, emu.callbackType.exec, 0, 0xFFFFFF)
+  end), emu.callbackType.exec, 0, 0xFFFFFF)
 end`;
 }
 
@@ -138,7 +192,6 @@ local dsp = emu.memType.spcDspRegisters
 local MEM = { wram = { wram, 0x20000 }, vram = { vram, 0x10000 }, cgram = { cgram, 0x200 }, oam = { oam, 0x220 },
               sram = { sram, 0x2000 }, aram = { aram, 0x10000 }, dsp = { dsp, 0x80 } }
 
-${start ? startLua(start) : ''}
 local f = 0
 local frames = 0
 local at_nmi = ${job.atNmi ? 'true' : 'false'}
@@ -146,6 +199,20 @@ local nmi_log = ${job.onNmi ? 'true' : 'false'}
 local nmi_taken = 0
 local raw_last, nmis = -1, 0
 local last_key = -1
+
+-- A callback's error (MesenCE's script timeout among them) goes to the script window's log, not stdout, and the
+-- emulation goes on without what the callback had left to do: a key's line, a pad, a frame count. So every callback
+-- runs guarded: an error is a LUAERR line and the run stops (mesen.mts fails it).
+local function guard(where, fn)
+  return function(...)
+    local ok, err = pcall(fn, ...)
+    if not ok then
+      print(string.format("LUAERR %s at NMI %d, frame %d: %s", where, nmi_taken, frames, tostring(err)))
+      emu.stop(3)
+    end
+  end
+end
+${start ? startLua(start) : ''}
 
 -- CRC32 IEEE 802.3 table
 local crc_table = {}
@@ -240,22 +307,22 @@ local function at_spc(fn)
   m = m + math.floor((st["spc.cycle"] / ratio - m) / 4294967296 + 0.5) * 4294967296
   local target = (math.floor(m * ratio) + 1) // 2 * 2 + 32
   local id
-  id = emu.addMemoryCallback(function()
+  id = emu.addMemoryCallback(guard("spc", function()
     if emu.getState()["spc.cycle"] < target then return end
     emu.removeMemoryCallback(id, emu.callbackType.exec, 0, 0xFFFF, emu.cpuType.spc, emu.memType.spcMemory)
     fn()
-  end, emu.callbackType.exec, 0, 0xFFFF, emu.cpuType.spc, emu.memType.spcMemory)
+  end), emu.callbackType.exec, 0, 0xFFFF, emu.cpuType.spc, emu.memType.spcMemory)
 end
 
 -- Inject pad inputs
-emu.addEventCallback(function()
+emu.addEventCallback(guard("input", function()
   local v = pads[frames + 1] or 0  -- by emulated frame: f stands still while NMI is off
   local inp = {}
   for _, b in ipairs(buttons) do
     if (v & b[1]) ~= 0 then inp[b[2]] = true end
   end
   emu.setInput(inp, 0)
-end, emu.eventType.inputPolled)
+end), emu.eventType.inputPolled)
 
 local function sample(key)
   -- Checkpoint hash
@@ -291,7 +358,7 @@ local function sample(key)
 end
 
 -- End of frame processing: check counter and compute checkpoints
-emu.addEventCallback(function()
+emu.addEventCallback(guard("endFrame", function()
   if want_picture then read_picture() end
   -- The key is the NMI count since the reset code's 0: the attract demo zeroes $0100 when it loops,
   -- so a drop counts as a restart from 0 (the recomp glue's SOE_COMPARE key does the same).
@@ -321,11 +388,11 @@ emu.addEventCallback(function()
   if not at_nmi and sample(key) then return end
 
   f = f + 1
-end, emu.eventType.endFrame)
+end), emu.eventType.endFrame)
 
 -- at_nmi: sample as each NMI is taken (after its frame is pushed); the key is the NMI's number since power-on.
 if at_nmi then
-  emu.addEventCallback(function()
+  emu.addEventCallback(guard("nmi", function()
     nmi_taken = nmi_taken + 1
     if nmi_log then
       local st = emu.getState()
@@ -334,7 +401,7 @@ if at_nmi then
       print(string.format("N %d %d %06x", nmi_taken, st["masterClock"], pc))
     end
     sample(nmi_taken)
-  end, emu.eventType.nmi)
+  end), emu.eventType.nmi)
 end
 ${job.lua ?? ''}
 `;
@@ -358,9 +425,10 @@ export function runMesen(job: MesenJob, onCp: (key: number, crcs: Crcs) => void)
     const script = generateMesenLua(job, dumpPath, pads, replay?.start);
     writeFileSync(luaPath, script);
 
-    const iso = isolatedRom(dir, job.rom);
+    const home = harnessHome(exe);
+    const iso = isolatedRom(dir, job.rom, home.homes);
     // Frame skipping would leave stale pictures in the buffer at the testrunner's unlimited speed.
-    const child = spawn(exe, ['--testrunner', iso.rom, luaPath, '--snes.ramPowerOnState=AllZeros', '--snes.disableFrameSkipping=true', TESTRUNNER_TIMEOUT], {
+    const child = spawn(home.exe, ['--testrunner', iso.rom, luaPath, '--snes.ramPowerOnState=AllZeros', '--snes.disableFrameSkipping=true', TESTRUNNER_TIMEOUT], {
         cwd: dir,
         stdio: ['ignore', 'pipe', 'pipe'],
     });
@@ -369,7 +437,8 @@ export function runMesen(job: MesenJob, onCp: (key: number, crcs: Crcs) => void)
     child.stderr?.on('data', d => { log = (log + d).slice(-4000); });
     let dump: Uint8Array[] | null = null;
     const hex: string[] = [];
-    let sawDone = false;
+    let sawDone = false, killed = false;
+    const luaErrors: string[] = [];
 
     let rest = '';
     child.stdout?.on('data', (d: Buffer) => {
@@ -402,6 +471,8 @@ export function runMesen(job: MesenJob, onCp: (key: number, crcs: Crcs) => void)
                 });
             } else if (trimmed.startsWith('DONE ')) {
                 sawDone = true;
+            } else if (trimmed.startsWith('LUAERR ')) {
+                luaErrors.push(trimmed.slice(7));
             } else job.onLine?.(trimmed);
         }
     });
@@ -410,14 +481,17 @@ export function runMesen(job: MesenJob, onCp: (key: number, crcs: Crcs) => void)
         child.on('close', code => {
             rmSync(dir, { recursive: true, force: true });
             iso.cleanup();
-            // Mesen testrunner can exit 255 even on emu.stop(0) (reference-emulators skill trap)
-            if (code !== 0 && code !== 255 && !sawDone && !dump && child.signalCode === null) {
-                reject(new Error(`Mesen exited with ${code}: ${log.trim().split('\n').slice(-3).join(' | ')}`));
+            // Mesen testrunner can exit 255 even on emu.stop(0) (reference-emulators skill trap), and its --timeout
+            // ends a run with 255 too: a run that neither reached its target key nor was killed here failed.
+            if (luaErrors.length) {
+                reject(new Error(`MesenCE's Lua failed (${luaErrors.length}x), the run is incomplete: ${luaErrors[0]}`));
+            } else if (!sawDone && !dump && !killed) {
+                reject(new Error(`Mesen exited with ${code ?? child.signalCode} before its target key ${job.dumpAt ?? job.to} (testrunner ${TESTRUNNER_TIMEOUT}?): ${log.trim().split('\n').slice(-3).join(' | ')}`));
             } else {
                 resolve(dump);
             }
         });
     });
 
-    return { done, kill: () => { if (child.exitCode === null) child.kill(); } };
+    return { done, kill: () => { if (child.exitCode === null) { killed = true; child.kill(); } } };
 }

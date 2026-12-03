@@ -51,16 +51,28 @@ export interface TargetResult {
     first: Divergence | null;
     /** By index into `regions`. */
     byRegion: RegionResult[];
+    /** Keys the run should have compared but one side never sent (Tracker.checkMissing); either list fails the run. */
+    missing: { reference: number[]; target: number[] };
+}
+
+/** The keys a run of `stride` that ends at `last` hashes up to `upTo`: each multiple of the stride, and `last` itself. */
+export function expectedKeys(upTo: number, last: number, stride: number): number[] {
+    const keys: number[] = [];
+    for (let k = stride; k <= Math.min(upTo, last); k += stride) keys.push(k);
+    if (last <= upTo && last % stride !== 0) keys.push(last);
+    return keys;
 }
 
 /**
  * Compares targets with one reference as checkpoints arrive, in any order between setups but in rising key order
- * within one. A key either side lacks is not compared.
+ * within one. A key only one side has sent waits for the other; checkMissing then names every key that never got both
+ * sides, so a lost key fails the run instead of shrinking it (a MesenCE Lua callback cut short lost keys that way).
  */
 export class Tracker {
     readonly ref = new Map<number, Crcs>();
     private readonly pending: Map<number, Crcs>[];
     private readonly lastMatch: number[];
+    private readonly sent: Set<number>[];
     readonly results: TargetResult[];
     private readonly stride: number;
 
@@ -68,7 +80,8 @@ export class Tracker {
         this.stride = stride;
         this.pending = Array.from({ length: targets }, () => new Map());
         this.lastMatch = new Array(targets).fill(0);
-        this.results = Array.from({ length: targets }, () => ({ lastCompared: 0, compared: 0, differing: 0, first: null, byRegion: [] }));
+        this.sent = Array.from({ length: targets }, () => new Set());
+        this.results = Array.from({ length: targets }, () => ({ lastCompared: 0, compared: 0, differing: 0, first: null, byRegion: [], missing: { reference: [], target: [] } }));
     }
 
     /** Returns the targets that diverged for the first time at this key. */
@@ -86,9 +99,21 @@ export class Tracker {
 
     /** True when this target diverged for the first time at this key. */
     addTarget(i: number, key: number, crcs: Crcs): boolean {
+        this.sent[i].add(key);
         const r = this.ref.get(key);
         if (!r) { this.pending[i].set(key, crcs); return false; }
         return this.check(i, key, crcs);
+    }
+
+    /**
+     * After the run: the expected keys up to `upTo` (the target's first divergence when it stopped there, else the run's
+     * end `last`) that the reference or this target never sent. Stored in the result and returned.
+     */
+    checkMissing(i: number, upTo: number, last: number): TargetResult['missing'] {
+        const keys = expectedKeys(upTo, last, this.stride);
+        const missing = { reference: keys.filter(k => !this.ref.has(k)), target: keys.filter(k => !this.sent[i].has(k)) };
+        this.results[i].missing = missing;
+        return missing;
     }
 
     private check(i: number, key: number, crcs: Crcs): boolean {
