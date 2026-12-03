@@ -37,6 +37,8 @@ export interface RecompJob {
     onStderr?: (chunk: Buffer) => void;
     /** Run with the mods selected beside the executable (a mod's parity check). Off: a copy with no mod catalog. */
     mods?: boolean;
+    /** The run's script after `turbo on` (a probe: screenshots); by default it waits for the glue to end the run. */
+    script?: string[];
 }
 
 /**
@@ -83,7 +85,7 @@ export function runRecomp(job: RecompJob, onCp: (key: number, crcs: Crcs) => voi
     if (job.replay) replay = readReplay(job.replay);   // the input goes by field (SOE_COMPARE_PADS, below)
 
     // The key is an NMI count, not the raw $0100 (the attract demo zeroes it), so the glue ends the run itself.
-    lines.push(`wait ${job.to * 3 + 2000}`, 'quit');
+    lines.push(...(job.script ?? [`wait ${job.to * 3 + 2000}`, 'quit']));
     writeFileSync(join(dir, 'compare.txt'), lines.join('\n') + '\n');
     // SRAM from the run's own empty folder: cleared, as on MesenCE (mesen.mts isolatedRom), and the player's
     // saves/ stay untouched (the glue's SOE_COMPARE_SAVE_ROOT).
