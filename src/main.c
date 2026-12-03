@@ -25,6 +25,8 @@
  * complete list of hooks and what each is for.
  */
 
+#include <stdlib.h>
+
 #include "host_main.h"
 #include "game_rtl.h"
 #include "soe_combat_rng.h"
@@ -88,5 +90,11 @@ static const SnesDesktopHostGame kGameHost = {
 #endif
 int main(int argc, char **argv)
 {
+    /* Compiled resume with frameless entry (round2/native-region-paced, docs/pr/09-native-region-paced.md): where a
+     * CPU slice stopped and no suspended frame is known, the scheduler enters compiled code as a frame one below S.
+     * Off in snesrecomp by default; this game's frame driver stops the CPU often (refresh, vblank edges), so without
+     * it most of the field loop runs interpreted. SNESRECOMP_AOT_FRAMELESS=0 in the environment turns it off. On
+     * a framework without frameless entry the variable is read by nobody. */
+    setenv("SNESRECOMP_AOT_FRAMELESS", "1", 0);
     return snesrecomp_desktop_main(&kGameHost, argc, argv);
 }

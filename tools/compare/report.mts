@@ -3,6 +3,8 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { hex, REPO } from './paths.mts';
 import { runs, SOUND_FIELDS, type ByteDiff, type Region, type TargetResult } from './diff.mts';
+/** Runs listed per region in the table; COMPARE_REPORT_RUNS=all (or a number) lists more, to find which keys a range holds. */
+const RUNS_SHOWN = process.env.COMPARE_REPORT_RUNS === 'all' ? Infinity : Number(process.env.COMPARE_REPORT_RUNS) || 12;
 
 const FPS = 60.0988;
 
@@ -32,7 +34,7 @@ function regionLines(run: RunInfo, t: TargetReport): string[] {
     const L = ['| region | keys that differ | of | first | runs |', '|---|---|---|---|---|'];
     run.regions.forEach((r, j) => {
         const x = t.result.byRegion[j];
-        const text = x ? x.runs.slice(0, 12).map(([a, b]) => a === b ? `${a}` : `${a}-${b}`).join(', ') + (x.runs.length > 12 ? `, … (${x.runs.length} runs)` : '') : '';
+        const text = x ? x.runs.slice(0, RUNS_SHOWN).map(([a, b]) => a === b ? `${a}` : `${a}-${b}`).join(', ') + (x.runs.length > RUNS_SHOWN ? `, … (${x.runs.length} runs)` : '') : '';
         L.push(`| ${r} | ${x?.differing ?? 0} | ${t.result.compared} | ${x?.runs[0][0] ?? '—'} | ${text} |`);
     });
     return L;
@@ -77,7 +79,25 @@ function detailLines(d: Detail): string[] {
     return [...out, ''];
 }
 
+const keyRuns = (keys: number[]) => {
+    const all = runs(keys).map(([a, b]) => a === b ? `${a}` : `${a}-${b}`);
+    return all.slice(0, RUNS_SHOWN).join(', ') + (all.length > RUNS_SHOWN ? `, … (${all.length} runs)` : '');
+};
+
+/** The keys a side never sent, as a failure: '' when none is missing. */
+export function missingText(t: TargetReport): string {
+    const m = t.result.missing, parts: string[] = [];
+    if (m?.reference.length) parts.push(`${m.reference.length} from the reference (${keyRuns(m.reference)})`);
+    if (m?.target.length) parts.push(`${m.target.length} from the target (${keyRuns(m.target)})`);
+    return parts.length ? `MISSING KEYS, not compared: ${parts.join('; ')}` : '';
+}
+
 export function summaryLine(run: RunInfo, t: TargetReport): string {
+    const missing = missingText(t);
+    return summaryOf(run, t) + (missing ? `; ${missing}` : '');
+}
+
+function summaryOf(run: RunInfo, t: TargetReport): string {
     if (t.error) return `${t.setup.label}: error: ${t.error}`;
     const r = t.result;
     if (!r.compared) return `${t.setup.label}: nothing compared (ran to key ${t.ended})`;

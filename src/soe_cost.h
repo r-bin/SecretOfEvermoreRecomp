@@ -19,4 +19,5 @@ void soe_cost_begin(uint32_t pc24, uint16_t d, uint8_t db, bool m16, bool x16, u
 void soe_cost_take(SoeCostTrace *out);
 void soe_at(uint16_t pc);
 void soe_cost_end(SoeCostTrace *out);
+extern uint64_t g_soe_cost_insns;
 #endif

@@ -1,47 +1,58 @@
-# ENDX Seen a Clock Early
+# S-DSP and SPC700 Meeting in Audio RAM a Few Clocks Apart
 
-**Status:** open, in snesrecomp's per-clock S-DSP or its SPC700 access timing. The cause of the isolated `sound` keys is
-proven for two keys; the rest are the same pattern, not traced one by one. Replay 02's stretch from NMI 18503 is traced to its first
-read (below): there the read is on time and voice 7's state differs.
+**Status:** cause found and fixed on the snesrecomp PR branch `round2/dsp-voice-fidelity` (2026-11-30,
+[../pr/10-sdsp-sync.md](../pr/10-sdsp-sync.md)). Not fixable from our glue: the timing is inside snesrecomp's SPC700 core
+(`spc.c`) and its bus (`apu.c`), which the glue has no hook into. On plain main the differences below stay.
 
-## What happens
-At single keys, one voice differs around the end or start of a sample, and the next key matches again. The first rows name the
-replays of 2026-11-04 (now local); the last is the committed replay 02:
+Before 2026-11-30 this file was "ENDX seen a clock early": the ENDX read was the visible symptom, not the cause.
 
-| Replay, key | What differs |
-|---|---|
-| 02, 5990 | ARAM `$54` 80 / 88 (MesenCE / recomp), voice 3 `brrAddress` 792 / 54 |
-| 04, 19074 | S-DSP `$7C` (ENDX) 131 / 135, voice 2 `brrAddress` 81 / 27, four BRR samples |
-| 01, 2671 and 8685; 02, 653; 04, 663 | one voice's BRR samples only (at 04's 663 by about 30 of 32768) |
-| `02-new-game-to-flowers.mmo`, 18503 (2026-11-07) | S-DSP `$7C` (ENDX) `00` / `80`: voice 7. Not a single key: S-DSP registers differ at 77 keys and ARAM at 81 from there, in about 35 short runs, while WRAM, VRAM, CGRAM, OAM and SRAM stay identical |
+## What happened
+At single keys one voice's state differed around the start or end of a sample, and the next key matched again. On some
+replays ARAM and the S-DSP registers then differed for a stretch, because the sound driver stores what it reads from ENDX
+(`$7C`). WRAM, VRAM, CGRAM, OAM and SRAM never differed.
 
-`tools/compare/probes/spc-trace.mts` on 02 from NMI 5989: both SPC700s run 265,484 instructions alike, then the read at
-`$081D` gives `$50` on MesenCE and `$58` here. Bit 3 is voice 3, and 04's `$7C` differs in voice 2's bit the same way: the
-ENDX bit is visible to that read here and not yet on MesenCE. The driver stores the value (`$54`), so its path differs
-for a moment, and the two meet again before the next key.
+| Replay (plain main f970cbfb, native) | ARAM | S-DSP registers | `sound` after key 320 |
+|---|---|---|---|
+| 01 | identical | identical | 2671, 2746, 2786, 2815, 3105 |
+| 02 | 81 keys from 18504 | 77 keys from 18503 | many short runs |
+| 02-boy (local) | 5990 | identical | 653, 703, 1019, ... |
+| 03 | 50 keys from 1040 | 43 keys from 1039 | 769, 977, 1026, 1038-1055, ... |
 
-### Replay 02, NMI 18503 (2026-11-07)
-`tools/compare/probes/spc-trace.mts` from NMI 18502: the SPC700s run the same 4,328 instructions (pc, a, y, cycle). That does not
-clear the reads, because the driver can move a `$F3` value with `MOV dp,dp`, past a and y. `tools/compare/probes/dsp-reads.mts`
-compares the reads themselves: 226 reads alike, then at SPC cycle 328,301,057, the same cycle on both, the driver reads ENDX:
+At replay 01's key 2671 only voice 4's decoded BRR samples differed; its BRR address, offset, position and envelope matched.
+So the voice decoded the same block at the same time, and the bytes it read were different.
 
-| Read | MesenCE | Recomp |
-|---|---|---|
-| `$7C` at 328,301,057 | `00` | `80` (voice 7) |
-| `$7C` at 328,301,068 | `00` | `80` |
+## Cause
+snesrecomp's SPC700 core runs an opcode whole at its first clock. The S-DSP runs one step per SPC700 clock beside it, and
+reads audio RAM on its own steps (BRR samples, the sample directory, the echo buffer) and writes it (echo). Two rules were
+missing:
 
-The last reads before it (voice volumes `$00`-`$70`, at 328,300,333-328,300,666) agree. So here the read is on the same clock on both
-sides, and it is the S-DSP that differs: voice 7 reached a sample end in snesrecomp's S-DSP within those ~400 cycles and not in
-MesenCE's (or MesenCE's cleared it). "A clock early" fits the single keys above; it is not shown for this one.
+1. **Plain RAM accesses did not meet the S-DSP at their cycle.** Accesses to `$F3` and the timers already ran the S-DSP up to
+   the access's own cycle first (`apu_dspTo`). A plain RAM write did not: it landed before the S-DSP clocks of the opcode's
+   earlier cycles, so the S-DSP could decode a byte up to an opcode's length of clocks before the S-SMP stored it.
+2. **Accesses after an idle cycle were a cycle or two early.** The core has no idle cycles, and a write's cycle was its access
+   number. Where the S-SMP idles (or reads twice) before a write, that is early: PUSH (opcode, dummy read, write, idle),
+   CALL, PCALL, TCALL, BRK, the dp+X / abs+X/Y / (X) / (X)+ / [dp+X] / [dp]+Y stores, read-modify-writes on dp+X and
+   (X),(Y), TSET1, TCLR1, MOV1 m.b,C, and INCW/DECW's low byte.
 
-**Next:** voice 7's state per sample (BRR address, offset, `keyOnDelay`) from NMI 18502 on both sides: MesenCE through
-`emu.getState()["spc.dsp.voices[7]..."]` in an SPC exec callback, the recomp through a print in `dsp_clock.c` under a probe build.
+Rule 1 alone fixed 01 to key 3200 and 02's ARAM and S-DSP registers. 02 then still differed at 19547-19549 (voice 0's
+samples): the driver uploads a sample with `MOV [dp]+Y,A` while voice 0 plays, and that store is rule 2.
 
-## Effect
-WRAM, VRAM, CGRAM, OAM and SRAM stay identical at every key of all five replays, and the sound state matches again one key
-later. How this sounds has not been measured: at worst a voice starts a few samples apart for one frame. Count per
-replay: [../progress-internal.md](../progress-internal.md), "Picture and sound".
+## How it was found
+- `tools/compare/probes/dsp-reads.mts` with `DSP_STEPS=1` prints, for every `$F3` access, the S-DSP step it meets on both
+  sides. On replay 01 at key 2670 all 236 accesses met the same step: the `$F3` timing was right.
+- `tools/compare/probes/aram-steps.mts` does the same for every SPC700 write to audio RAM. On 01 at key 400 it showed the
+  writes that met a step one less than MesenCE's, by opcode and access number: PUSH (`2D`, `4D` c1), CALL (`3F` c3, c4),
+  `DEC dp+X` (`9B` c3), `MOV abs+X/Y,A` (`D5`, `D6` c4). After rule 2 all 1003 writes met the same step, and on 02 at keys
+  19544-19547 all 4012 (a sample upload: `MOV dp,Y` and `MOV [dp]+Y,A` 2000 times each).
+- Both probes need the diagnostic log lines of [../pr/10-sdsp-diagnostics.patch](../pr/10-sdsp-diagnostics.patch) in the
+  framework build (not part of the PR). MesenCE's write callback also reports the S-DSP's own echo writes; the probe skips
+  those.
 
-## What would fix it
-Find which side of the clock an SPC700 read of `$F3` falls on when ENDX is set in the same cycle (`dspAhead` in `apu.c`,
-`Dsp::Read` on MesenCE). A framework change, for upstream.
+## Result
+With the branch (native, MesenCE 2.2.1, regions with `sound` = the S-DSP's state): see the table in
+[../pr/10-sdsp-sync.md](../pr/10-sdsp-sync.md).
+
+## What is still open
+- Nothing known on the S-DSP side. Since 2026-12-01 reads take their hardware cycle as well (one table for reads and
+  writes, [../pr/10-sdsp-sync.md](../pr/10-sdsp-sync.md)); before, reads after an idle cycle (for example `MOV A,!abs+X`)
+  used the core's access number. No replay showed a difference from that.

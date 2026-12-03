@@ -17,7 +17,10 @@ Upstream: https://github.com/RetroPortingToolKit/snesrecomp. Measured 2026-11-07
 | 5 | [05-brightness-rule.md](05-brightness-rule.md) | [#281](https://github.com/RetroPortingToolKit/snesrecomp/pull/281) | **changes requested** (mstan: the GLSL shader ignores the switch); fix `1bb9ba19` committed and tested on 2026-11-29 (local `brightness-rule-main`, merged onto main `f970cbfb`: GPU test passes under both rules) | — | Owner's OK: push `brightness-rule-main`, post the drafted reply (file) |
 | 6 | [06-frame-driver.md](06-frame-driver.md) | [#284](https://github.com/RetroPortingToolKit/snesrecomp/pull/284) | **merged** 2026-11-21 (`b8b55672`, plus short-line field-end fix `402e853f` on 2026-11-23), dropped from `framework/snesrecomp.patch`. 2026-11-29 re-checked on main `f970cbfb`: the review's failing `test_beam_events.py` is green (18 passed; Linux CI green 11-23 to 11-26, red since #332, not ours); replay 01 in sync through 8,592, each switch off parts it by NMI 3; confirmation reply drafted | 1 (merged) | Owner's OK: post the drafted confirmation (file) |
 | 7 | [07-hd-mode7-apple-gl.md](07-hd-mode7-apple-gl.md) | [#279](https://github.com/RetroPortingToolKit/snesrecomp/pull/279) | **merged** 2026-11-20 (`3d8f2094`), dropped from `framework/snesrecomp.patch` | — | Done |
-| 8 | [08-compiled-io.md](08-compiled-io.md) | — | **draft** 2026-11-12, local fork branch `compiled-io-main` (not pushed) | — (performance, like 4) | Owner's OK to push and open |
+| 8 | [08-compiled-io.md](08-compiled-io.md) | — | **draft** 2026-11-12, local fork branch `compiled-io-main` (not pushed) | — (performance, like 4) | Superseded by 9 (2026-11-30): same commit, combined with frameless entry |
+| 9 | [09-native-region-paced.md](09-native-region-paced.md) | — | **draft** 2026-11-30, local branch `round2/native-region-paced` on main `f970cbfb` (PR 8 + frameless entry, not pushed) | — (performance) | Owner's OK: push, open (or put it under #283), close #283's old text |
+| 10 | [10-sdsp-sync.md](10-sdsp-sync.md) | — | **draft** 2026-12-01, local branch `round2/dsp-voice-fidelity` on main `f970cbfb` (not pushed) | — (sync, S-DSP side) | Owner's OK: push, open |
+| 11 | [11-register-fidelity.md](11-register-fidelity.md) | — | **draft** 2026-12-03, local branch `round2/register-fidelity` on main `f970cbfb` (7 commits, review fixes of 2026-12-01 done; not pushed). Replaces the drafts `round2/ppu-register-fidelity` and `round2/auto-joypad-enable` | — | Owner's OK: push, open |
 
 **Why each one, and the doubts:**
 
@@ -31,6 +34,9 @@ Upstream: https://github.com/RetroPortingToolKit/snesrecomp. Measured 2026-11-07
 | 6 | Yes: each switch off alone parts replay 01 by NMI 180 | Measured on one game; a separate exact driver path, so reviewers must accept two paths |
 | 7 | **No.** HD Mode 7 on macOS only (black without it) | Single precision is not bit-exact at texel edges (0.03 % of samples); checked on one Mac |
 | 8 | **No.** Only the native share: region-paced 94.06 % → 99.51 % on replay 01 (tier statistic), 447 → 471 frames/s | Measured on one game; the I/O window reuses the interpreter's bus, so it is as exact as that bus |
+| 9 | **No.** Only the native share: main 38.08 % → 99.51 % on replay 01, 34.50 % → 99.40 % on 02 (99.65 % on 01 with the glue's map anim seed) | Measured on one game; frameless entry is opt-in because it cost FFV 15 % upstream |
+| 10 | Yes, for the S-DSP state (`--sound`) and, on some replays, ARAM and the S-DSP registers; never the CPU-side memories | Measured on one game; the access-cycle table is from the documented cycle order; reaches every port (both switches default on) |
+| 11 | Yes: replay 04 (reset start) parts at key 2 without the auto-joypad rule; the PPU rules replace what the glue did from outside for DMA | Two timings measured on MesenCE (auto-joypad decision, DMA tie); the CGRAM-write rule is partial; measured on one game |
 
 State values: draft, open, changes requested, conflicts, merged, closed, obsolete (upstream solved it another way; never opened). Update this table when a state changes, and the file's Status line with it.
 

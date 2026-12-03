@@ -186,6 +186,9 @@ static void load_ppu(void) {
     ppu->hCountSecond = num("ppu.horizontalLocToggle") != 0;
     ppu->vCountSecond = num("ppu.verticalLocationToggle") != 0;
     ppu->countersLatched = num("ppu.locationLatched") != 0;
+#ifdef SOE_HAVE_PPU2_OPEN_BUS
+    ppu->ppu2OpenBus = (uint8_t)num("ppu.ppu2OpenBus");
+#endif
 }
 
 static void load_dma(void) {
@@ -214,6 +217,16 @@ static void load_dma(void) {
     }
 }
 
+/* The multiplier and divider, and the $2180 WRAM port's address: a reset keeps them. */
+static void load_alu_and_wram_port(void) {
+    Snes *snes = g_snes;
+    snes->multiplyA = (uint8_t)num("internalRegisters.aluMulDiv.multOperand1");
+    snes->multiplyResult = (uint16_t)num("internalRegisters.aluMulDiv.multOrRemainderResult");
+    snes->divideA = (uint16_t)num("internalRegisters.aluMulDiv.dividend");
+    snes->divideResult = (uint16_t)num("internalRegisters.aluMulDiv.divResult");
+    snes->ramAdr = (uint32_t)num("memoryManager.registerHandlerB.wramPosition");
+}
+
 static void load_registers(void) {
     Snes *snes = g_snes;
     g_memsel = (uint8_t)num("internalRegisters.enableFastRom");
@@ -225,11 +238,7 @@ static void load_registers(void) {
     snes->vTimer = (uint16_t)num("internalRegisters.verticalTimer");
     snes->autoJoyRead = num("internalRegisters.enableAutoJoypadRead") != 0;
     snes->autoJoyTimer = 0;
-    snes->multiplyA = (uint8_t)num("internalRegisters.aluMulDiv.multOperand1");
-    snes->multiplyResult = (uint16_t)num("internalRegisters.aluMulDiv.multOrRemainderResult");
-    snes->divideA = (uint16_t)num("internalRegisters.aluMulDiv.dividend");
-    snes->divideResult = (uint16_t)num("internalRegisters.aluMulDiv.divResult");
-    snes->ramAdr = (uint32_t)num("memoryManager.registerHandlerB.wramPosition");
+    load_alu_and_wram_port();
     snes->inVblank = true;
     snes->vPos = (uint16_t)num("ppu.scanline");
     snes->hPos = (uint16_t)num("memoryManager.hClock");
@@ -399,11 +408,16 @@ uint32_t soe_mesen_state_load(void) {
     return pc;
 }
 
-/* A movie's state at the reset vector: its SPC700 and S-DSP, which a reset leaves part way between power-on and running,
- * and the PPU's memories (SOE_COMPARE_MESEN_APU, the same field stream; docs/imperfections/mmo-reset-start.md). */
-void soe_mesen_state_load_apu(void) {
+/* A movie's state at the reset vector (SOE_COMPARE_MESEN_APU, the same field stream; docs/imperfections/mmo-reset-start.md):
+ * what a reset leaves of the running console. The SPC700 and S-DSP, part way between power-on and running; the PPU's
+ * memories, registers and latches ($2138, $2139, $213B, $213C/$213D and their flip-flops: the reset code mixes their
+ * reads into the RNG seeds); the DMA channels; the multiplier, divider and WRAM port. Not the CPU, the beam or the
+ * interrupt state: the state sits at the reset vector at the clock a power-on reaches it too. */
+void soe_mesen_state_load_reset(void) {
     if (!read_fields(getenv("SOE_COMPARE_MESEN_APU"))) return;
     load_apu();
-    load_ppu_memory(g_ppu);
+    load_ppu();
+    load_dma();
+    load_alu_and_wram_port();
     free_fields();
 }

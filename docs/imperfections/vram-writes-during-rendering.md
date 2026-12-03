@@ -1,7 +1,8 @@
 # VRAM Writes During Rendering
 
-**Status:** fixed for DMA in our glue (`src/soe_ppu_fixes.c`: `charge_dma`, `vram_dma_write`). snesrecomp still stores them (`TODO: vram access
-during rendering`).
+**Status:** fixed for DMA in our glue (`src/soe_ppu_fixes.c`: `charge_dma`, `vram_dma_write`). Plain snesrecomp main still stores them (`TODO: vram access
+during rendering`); `round2/register-fidelity` drops them itself ([../pr/11-register-fidelity.md](../pr/11-register-fidelity.md),
+`SNESRECOMP_PPU_RENDER_VRAM_WRITES`), and the glue steps aside.
 
 ## What MesenCE does
 `SnesPpu::Write` `$2118`/`$2119`: outside vblank and forced blank (`CanAccessVram`) the byte is dropped; the address still counts.

@@ -9,12 +9,15 @@
  * - CGRAM writes during rendering go to the colour being read (cgram-writes-during-rendering.md);
  * - VRAM writes outside vblank and forced blank are dropped (vram-writes-during-rendering.md).
  * The beam position of a DMA's bytes comes from the frame driver: its line 225 and its DRAM refresh points.
+ * A framework that has a rule itself (SOE_FW_*, found by CMakeLists.txt) does it for CPU accesses too, and the fix here
+ * steps aside: with the framework's switch off, neither does it (docs/pr/11-register-fidelity.md).
  */
 #include "soe_ppu_fixes.h"
 #include "soe_frame_driver.h"
 
 #include <stdbool.h>
 #include <stdint.h>
+#include <stdlib.h>
 #include <string.h>
 
 #include "common_rtl.h"
@@ -41,6 +44,9 @@ static bool refresh_between(uint64_t from, uint64_t to) {
  * handler pushes A, the frame P, while the value still sits in A (docs/imperfections/vblank-flag-at-access.md).
  */
 void soe_ppu_fixes_nmi_entry(void) {
+#ifdef SOE_FW_HVBJOY_OPEN_BUS
+    return;
+#endif
     uint32_t pc = soe_frame_driver_last_pc();
     if (!pc || !g_cpu.m_flag) return;
     const uint8_t op = snes_read(g_snes, pc);
@@ -52,6 +58,9 @@ void soe_ppu_fixes_nmi_entry(void) {
 }
 
 void soe_ppu_fixes_nmi_taken(void) {
+#ifdef SOE_FW_CGRAM_15BIT
+    return;
+#endif
     for (int i = 0; i < 256; i++) g_ppu->cgram[i] &= 0x7FFF; /* 15 bits; snesrecomp stores the high byte's bit 7 */
 }
 
@@ -60,6 +69,7 @@ void soe_ppu_fixes_nmi_taken(void) {
  * read just set; snesrecomp returns 0 and has no such bus. The game reads CGRAM back by DMA, whose stores into WRAM pass
  * this hook after they landed (docs/imperfections/cgram-read-open-bus.md).
  */
+#ifndef SOE_FW_PPU2_OPEN_BUS
 static void cgram_dma_open_bus(uint32_t wram, uint8_t value, const char *via) {
     static uint8_t low;
     wlog_addr_note_direct(wram, value, via);
@@ -69,6 +79,7 @@ static void cgram_dma_open_bus(uint32_t wram, uint8_t value, const char *via) {
     if (g_ppu->cgramSecondWrite) low = value; /* the read has already moved the latch on */
     else g_snes->ram[wram] = (uint8_t)(value | (low & 0x80));
 }
+#endif
 
 /*
  * A DMA to $2122 during rendering. Outside vblank, forced blank and H<88, H>=1096 MesenCE writes a colour to the one the
@@ -114,8 +125,30 @@ static uint64_t dma_first_byte(uint64_t start) { return start + (8u - (start & 7
 
 static bool s_in_dma;
 
+#ifdef SOE_FW_PPU_RENDER_VRAM_WRITES
+static const bool s_vram_fix = false;
+#else
+static const bool s_vram_fix = true;
+#endif
+/*
+ * The framework's CGRAM rule (SOE_FW_PPU_RENDER_CGRAM_WRITES) moves a write during rendering to the backdrop only while no
+ * sub screen layer is on, and leaves every other one at the CPU's address. MesenCE moved the 349 bytes of replay 05's fade
+ * DMA (key 2991, first Mode 7 field) to colour 0 with a sub screen layer on, so the fix here still takes a DMA the framework
+ * leaves; with the framework's switch off, neither does it (docs/imperfections/cgram-writes-during-rendering.md).
+ */
+static bool cgram_fix_for_dma(void) {
+#ifdef SOE_FW_PPU_RENDER_CGRAM_WRITES
+    static int fw = -1;
+    if (fw < 0) { const char *e = getenv("SNESRECOMP_PPU_RENDER_CGRAM_WRITES"); fw = !(e && e[0] == '0'); }
+    return fw && (g_ppu->screenEnabled[1] & 0x1f) != 0;
+#else
+    return true;
+#endif
+}
+
 static bool arm_dma_fix(const DmaChannel *c, uint64_t start, uint64_t total) {
     if (c->bAdr == 0x18 || c->bAdr == 0x19) {
+        if (!s_vram_fix) return true;
         if (vram_writable(start) && vram_writable(start + total) && total < LINE_CLOCKS * (262u - VBLANK_LINE)) return true;
         s_vram_dma.left = c->size ? c->size : 0x10000u;
         s_vram_dma.t = dma_first_byte(start);
@@ -123,6 +156,7 @@ static bool arm_dma_fix(const DmaChannel *c, uint64_t start, uint64_t total) {
         return true;
     }
     if (c->bAdr != 0x22 || c->mode != 0 || !c->size) return false;
+    if (!cgram_fix_for_dma()) return true;
     s_cgram_dma.pending = true;
     s_cgram_dma.second = g_ppu->cgramSecondWrite;
     s_cgram_dma.pointer = g_ppu->cgramPointer;
@@ -185,7 +219,9 @@ void soe_ppu_fixes_slice_end(void) {
 }
 
 void soe_ppu_fixes_install(void) {
+#ifndef SOE_FW_PPU2_OPEN_BUS
     snes_set_wram_write_log_hook(cgram_dma_open_bus);
+#endif
     snes_set_master_clock_charge_hook(charge_dma);
-    ppu_set_vram_write_log_hook(vram_dma_write);
+    if (s_vram_fix) ppu_set_vram_write_log_hook(vram_dma_write);
 }

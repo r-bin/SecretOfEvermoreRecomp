@@ -102,7 +102,9 @@ static uint32_t CmpCrc(uint32_t c, const uint8_t *p, size_t n) {
  * holding two fields moves nothing (docs/imperfections/host-frames-and-fields.md). MesenCE polls at line 225 of each
  * field, master clock 306900 + n * 357368 (a field's length varies by a few clocks; the rounding absorbs it), and
  * takes word n + 1 there: the file has the layout of the Lua script's pads. A word is the "BYsSudlrAXLR" pad, bit 15
- * first; the host's input word has B in bit 0. */
+ * first; the host's input word has B in bit 0. Set at each host frame's start and again as each NMI is taken: a host
+ * frame that a long DMA carried over two fields gave the second field's NMI the first field's input (replay 03, NMI
+ * 69,701; docs/imperfections/host-frames-and-fields.md). */
 static uint64_t s_first_poll = 306900;
 void soe_compare_pad_first(uint64_t clock) { s_first_poll = clock; }
 
@@ -146,7 +148,7 @@ void soe_compare_ready(void) { if (!s_cmp.state) CmpInit(); }
 void soe_compare_start_memory(void) {
     load_start("SOE_COMPARE_WRAM", g_ram, 0x20000);
     load_start("SOE_COMPARE_SRAM", g_sram, (size_t)g_sram_size);
-    soe_mesen_state_load_apu();
+    soe_mesen_state_load_reset();
     /* FastROM on. */
     uint8_t hw;
     if (!getenv("SOE_COMPARE_HW")) return;
@@ -194,7 +196,11 @@ static void CmpInit(void) {
      * a cartridge's is the 3rd MB, as ours. $80:D113 reads there (docs/imperfections/mesen-rom-mirror.md). */
     /* SOE_COMPARE_FADE: brightness scaled as MesenCE scales it (truncated, not rounded as snesrecomp does), so the picture
      * shows what else differs (docs/imperfections/fade-rounding.md). Before the first frame: the renderer caches it. */
+#ifdef SOE_HAVE_BRIGHTNESS_TRUNCATE
     if (getenv("SOE_COMPARE_FADE")) g_ppu_brightness_truncate = 1;
+#else
+    if (getenv("SOE_COMPARE_FADE")) fprintf(stderr, "SOE_COMPARE_FADE: this framework has no g_ppu_brightness_truncate; picture keeps its rounding\n");
+#endif
     Cart *cart = g_snes->cart;
     if (getenv("SOE_COMPARE_MESEN_ROM_MIRROR") && cart->romSize == 0x400000)
         for (uint32_t o = 0x300000; o < 0x400000; o += 0x1000) memcpy(cart->rom + o, cart->rom + 0x200000, 0x1000);
@@ -393,10 +399,22 @@ static void CmpFrame(void) {
  * started at the game's first port access and the upload waited 46,700 master clocks for $BBAA that MesenCE does not
  * (docs/imperfections/apu-time-in-long-frames.md). Writing port 0's power-on value 0 at guest cycle 0 anchors it.
  */
+/*
+ * A voice's BRR offset counts the odd bytes 1, 3, 5, 7 of a block, and key-on sets it to 1. A reference S-DSP (blargg's,
+ * bsnes, MesenCE) holds 1 from power-on as well; snesrecomp's per-clock S-DSP resets it to 0, so every voice differed
+ * in `compare --sound` until its first key-on (keys 1-320 of every replay from power-on). The value is unobservable by
+ * the game and makes no sound. Set at power-on and after a console reset, both before the S-DSP runs a clock
+ * (docs/imperfections/dsp-brr-offset-reset.md; the framework fix is round2/dsp-voice-fidelity, docs/pr/09-sdsp-sync.md).
+ */
+static void DspVoicesAtPowerOn(void) {
+    for (int v = 0; v < 8; v++) g_snes->apu->dsp->clk.v[v].brrOff = 1;
+}
+
 static void AnchorApuAtPowerOn(void) {
     static bool done;
     if (done) return;
     done = true;
+    DspVoicesAtPowerOn();
     apu_schedulePortWrite(g_snes->apu, 0, 0, 0);
 }
 
@@ -437,6 +455,7 @@ static void GameHardwareReset(void) {
     g_cpu.DB = 0;
     g_cpu.PB = 0;
     g_cpu.host_return_valid = 0;
+    DspVoicesAtPowerOn();
     soe_frame_driver_reset();
 }
 

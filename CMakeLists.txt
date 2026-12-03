@@ -76,6 +76,30 @@ foreach(f ${SOE_BOUND_C})
 endforeach()
 target_include_directories(SecretOfEvermoreSNESRecomp PRIVATE "${SOE_RECONSTRUCTED_C}/include")
 target_compile_definitions(SecretOfEvermoreSNESRecomp PRIVATE SOE_RECONSTRUCTED_C)
+# MesenCE's brightness rule for picture compares (SOE_COMPARE_FADE) needs a framework that has the switch
+# (docs/imperfections/fade-rounding.md); plain upstream main rounds as bsnes does.
+file(READ "${SNESRECOMP_ROOT}/runner/src/snes/ppu_brightness.h" _soe_ppu_brightness_h)
+if(_soe_ppu_brightness_h MATCHES "g_ppu_brightness_truncate")
+    target_compile_definitions(SecretOfEvermoreSNESRecomp PRIVATE SOE_HAVE_BRIGHTNESS_TRUNCATE)
+endif()
+# A framework that reads PPU2's undriven bits from its open bus (snesrecomp branch round2/register-fidelity):
+# a MesenCE state's open bus is loaded into it (docs/imperfections/mmo-reset-start.md). Plain upstream main reads those bits as 0.
+file(READ "${SNESRECOMP_ROOT}/runner/src/snes/ppu.h" _soe_ppu_h)
+if(_soe_ppu_h MATCHES "ppu2OpenBus")
+    target_compile_definitions(SecretOfEvermoreSNESRecomp PRIVATE SOE_HAVE_PPU2_OPEN_BUS)
+endif()
+# The PPU and register rules src/soe_ppu_fixes.c applies from outside, each skipped when the framework has it
+# (docs/pr/11-register-fidelity.md); plain upstream main has none of them.
+file(READ "${SNESRECOMP_ROOT}/runner/src/snes/ppu.c" _soe_ppu_c)
+file(READ "${SNESRECOMP_ROOT}/runner/src/snes/snes.c" _soe_snes_c)
+foreach(_rule CGRAM_15BIT PPU2_OPEN_BUS PPU_RENDER_CGRAM_WRITES PPU_RENDER_VRAM_WRITES)
+    if(_soe_ppu_c MATCHES "SNESRECOMP_${_rule}")
+        target_compile_definitions(SecretOfEvermoreSNESRecomp PRIVATE SOE_FW_${_rule})
+    endif()
+endforeach()
+if(_soe_snes_c MATCHES "SNESRECOMP_HVBJOY_OPEN_BUS")
+    target_compile_definitions(SecretOfEvermoreSNESRecomp PRIVATE SOE_FW_HVBJOY_OPEN_BUS)
+endif()
 
 # Tests (docs/testing.md). compare_units needs node only; the others your own ROM: -DSOE_TEST_ROM=/path/to/rom.sfc.
 enable_testing()

@@ -10,11 +10,15 @@ figures are the tier statistic, compiled against interpreted, with instructions 
 
 | Replay | NMIs | WRAM, VRAM, CGRAM, OAM, SRAM | ARAM | S-DSP registers | S-DSP state | Picture, MesenCE's brightness rule | Native |
 |---|---|---|---|---|---|---|---|
-| `01-no-inputs-1-loop` | 8,592 | **identical at every NMI** | **identical** | **identical** | 325 NMIs differ | **identical** (289 NMIs differ with snesrecomp's) | 99.69 % |
-| `02-new-game-to-flowers` | 23,756 | **identical at every NMI** | 81 NMIs differ, from 18,503 | 77 NMIs differ, from 18,503 | 579 NMIs differ | **identical** (948 NMIs differ with snesrecomp's) | 99.72 % |
+| `01-no-inputs-1-loop` | 8,592 | **identical at every NMI** | **identical** | **identical** | **identical** | 140 NMIs differ ([picture-with-equal-memory.md](imperfections/picture-with-equal-memory.md)) | 99.70 % |
+| `02-new-game-to-flowers` | 23,756 | **identical at every NMI** | **identical** | **identical** | **identical** | 58 NMIs differ (same) | not measured |
 
 Native and all-interpreted runs give the same result in every memory and sound column (the picture with `--fade` was measured
 native only).
+
+**2026-12-03 (round 2):** the rows above are measured on main `f970cbfb` + `framework/snesrecomp.patch` = PRs 09, 10, 11 and
+#281 ([pr/round2-progress.md](pr/round2-progress.md)): every memory, ARAM and the S-DSP included, identical at every NMI; the
+picture with `--fade` still differs in a few frames that plain main has too. Native here is the tier statistic.
 
 **Columns**
 - **S-DSP state:** output samples, voices, envelopes, BRR buffers and echo, once per NMI; not the audio stream.
@@ -24,8 +28,9 @@ native only).
   them take their C path on these replays (`anim_start_record` falls back to compiled bytes). Per routine: `run-stats.mts --stats`.
 
 **What differs, and why**
-- **S-DSP state at NMIs 1-320** on both: the boot and the Squaresoft logo, which plays no sound. Until a voice is first keyed on
-  (the intro's music, loaded right after NMI 319) its BRR offset is 0 here and 1 on MesenCE; harmless
+- **S-DSP state at NMIs 1-320** on both (fixed in our glue 2026-11-30, the columns above predate it): the boot and the
+  Squaresoft logo, which plays no sound. Until a voice is first keyed on (the intro's music, loaded right after NMI 319) its
+  BRR offset was 0 here and 1 on MesenCE; the glue now sets the power-on value 1
   ([imperfections/dsp-brr-offset-reset.md](imperfections/dsp-brr-offset-reset.md)).
 - **S-DSP state at single NMIs later, and replay 02's ARAM and S-DSP registers from NMI 18,503:** a voice's end flag (ENDX,
   `$7C`) reads differently. At the single NMIs a clock early; on 02 from 18,503 the read is on the same clock on both sides and

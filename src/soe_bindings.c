@@ -94,10 +94,14 @@ static struct { const char *name; unsigned long long c, across, compiled; bool m
     { "per_frame_field_tick" }, { "run_step" },
 };
 static int s_stats = -1;
+static unsigned long long s_frames_call, s_frames_tail, s_frames_none, s_first_past;
 static void print_stats(void) {
     for (int i = 0; i < BINDINGS; i++)
         fprintf(stderr, "[hle] %s: %llu in C (%llu across a refresh stop), %llu compiled\n", s_bind[i].name,
                 s_bind[i].c, s_bind[i].across, s_bind[i].compiled);
+    fprintf(stderr, "[hle] instructions run as C: %llu\n", (unsigned long long)g_soe_cost_insns);
+    fprintf(stderr, "[hle] yields with their frame: %llu called, %llu tail, %llu without; %llu first instructions past a refresh stop\n",
+            s_frames_call, s_frames_tail, s_frames_none, s_first_past);
 }
 static void stats_init(void) {
     if (s_stats >= 0) return;
@@ -192,16 +196,108 @@ static bool fits_more(uint64_t master) {
  * compiled root behind it, between the same two instructions as any compiled code. A deadline already reached at
  * the entry stops there first. `first` is NULL when the widths or the operand's place are not the ones it handles:
  * the interpreter then runs from the entry, as it does outside the scheduler (a nested run). */
+/*
+ * The frame a helper's yield leaves behind (docs/research/bound-c-on-main.md). A yield unwinds every compiled frame,
+ * and snesrecomp's compiled resume re-enters them from the entry frames on its recomp stack (aot_resume_walk). A generated
+ * hle stub clears its own slot's entry frame (cpu_take_tailcall_return_context(NULL, NULL)), so a yield from a helper
+ * ended that walk at once: the routine's caller and every frame above it ran interpreted until the next slice. Before
+ * a yield the helper gives its slot back the frame a generated prologue records, where the machine proves which one:
+ *  - a routine entry called by JSL (JSR): the call's return frame at entry_s + 1 points behind a JSL (JSR) to this
+ *    routine, and the caller said so (host_return_valid 3 or 2); entry S is the S at the routine's entry;
+ *  - a point inside a routine (`inside`), reached by a compiled tail transfer: the frame below the stub is the
+ *    routine's own and the tail context the stub swallowed is that frame's, so the slot becomes a tail frame of it.
+ * Otherwise the slot stays empty, as before. Which tier runs an instruction does not change the run.
+ */
+extern const char *g_recomp_stack[];   /* common_cpu_infra.c: the recomp stack's names */
+static int rom_byte(uint8_t bank, uint16_t addr) {
+    if (!(bank & 0x40) && !(addr & 0x8000)) return -1;
+    if ((bank & 0x3F) >= 0x30) return -1;
+    return g_rom[(uint32_t)(bank & 0x3F) << 16 | addr];
+}
+/* The return frame at entry_s + 1 is the one a JSL (JSR) to this routine left, and the caller said so. */
+static bool called_here(const CpuState *cpu, uint16_t entry_s, uint32_t entry24) {
+    const uint8_t hrv = cpu->host_return_valid;
+    const uint16_t ret = (uint16_t)(g_ram[(uint16_t)(entry_s + 1)] | g_ram[(uint16_t)(entry_s + 2)] << 8);
+    const int lo = (int)(entry24 & 0xFF), hi = (int)((entry24 >> 8) & 0xFF);
+    if (hrv == 3) {
+        const uint8_t rb = g_ram[(uint16_t)(entry_s + 3)];
+        const uint16_t site = (uint16_t)(ret - 3);
+        const int bank = rom_byte(rb, (uint16_t)(site + 3));
+        return rom_byte(rb, site) == 0x22 && rom_byte(rb, (uint16_t)(site + 1)) == lo
+            && rom_byte(rb, (uint16_t)(site + 2)) == hi && bank >= 0 && (bank & 0x3F) == (int)((entry24 >> 16) & 0x3F);
+    }
+    if (hrv == 2) {
+        const uint8_t pb = (uint8_t)(entry24 >> 16);
+        const uint16_t site = (uint16_t)(ret - 2);
+        return rom_byte(pb, site) == 0x20 && rom_byte(pb, (uint16_t)(site + 1)) == lo && rom_byte(pb, (uint16_t)(site + 2)) == hi;
+    }
+    return false;
+}
+/* SOE_HLE_FRAMES=0 turns own_frame off (the A/B lever); SOE_HLE_STATS=1 counts what it did. */
+static int s_frames_on = -1;
+static void own_frame(const CpuState *cpu, uint16_t entry_s, uint32_t entry24, bool inside) {
+    if (s_frames_on < 0) { const char *e = getenv("SOE_HLE_FRAMES"); s_frames_on = !(e && e[0] == '0'); }
+    if (!s_frames_on || g_recomp_stack_top < 1) return;
+    const int top = g_recomp_stack_top;
+    const char *name = g_recomp_stack[top - 1];
+    if (!inside && called_here(cpu, entry_s, entry24)) {
+        RecompStackPopYield();
+        RecompStackPush(name);                       /* a valid slot: S now, the caller's host_return_valid */
+        g_cpu_entry_s[g_recomp_stack_top - 1] = entry_s;
+        s_frames_call++;
+        return;
+    }
+    /* A tail transfer: the frame below the stub is the one that transferred (its own tail context, which the stub
+     * swallowed, still names it). A frame that was itself tail-entered could match a stale context: not taken. */
+    uint16_t e; uint8_t h; int t;
+    CpuTailcallContextSave tc;
+    cpu_tailcall_context_save(&tc);
+    if (top < 2 || !cpu_entry_frame(top - 2, &e, &h, &t) || (h != 2 && h != 3) || (!inside && t)
+        || tc.valid || tc.entry_s != e || tc.hrv != h) {
+        s_frames_none++;
+        return;
+    }
+    RecompStackPopYield();
+    RecompStackPush(name);
+    cpu_tailcall_inherit_return_context(e, h);
+    uint16_t e2; uint8_t h2;
+    cpu_take_tailcall_return_context(&e2, &h2);      /* the slot becomes a tail frame of the one below */
+    g_cpu_entry_s[g_recomp_stack_top - 1] = e;
+    s_frames_tail++;
+}
+static RecompReturn yield_in_frame(CpuState *cpu, uint32_t pc24, uint16_t entry_s, uint32_t entry24, bool inside) {
+    own_frame(cpu, entry_s, entry24, inside);
+    return interp_bridge_lle_yield_unwind(cpu, pc24);
+}
+/* The hle points inside a routine: the loop heads, the JSLs of per_frame_field_tick, the spawner's spawn step. */
+static bool inside_routine(int which) {
+    return which == SPARE || which == WAIT || which == FREE_BEGIN || which == FREE_END || which == SPAWN_STEP;
+}
+/* An upper bound on any `first` instruction here, in master clocks. SOE_HLE_FIRST_ACROSS=0 turns its use off. */
+#define FIRST_BOUND 120u
+static int s_first_across = -1;
+static bool first_across(void) {
+    if (s_first_across < 0) { const char *e = getenv("SOE_HLE_FIRST_ACROSS"); s_first_across = !(e && e[0] == '0'); }
+    return s_first_across;
+}
+
 static RecompReturn run_rom_bytes_frame(CpuState *cpu, int which, uint16_t entry16, uint16_t body16, void (*first)(CpuState *), int frame) {
     const uint32_t bank = (uint32_t)cpu->PB << 16, entry = bank | entry16;
+    const uint16_t entry_s = cpu->S;
     s_bind[which].compiled++;
     if (!interp_bridge_in_lle_scheduler()) return interp_tier_run_call_frame(cpu, entry, entry, frame, NULL);
-    if (!first || interp_bridge_lle_master_deadline_reached(cpu)) return interp_bridge_lle_yield_unwind(cpu, entry);
+    /* A deadline reached at the entry stops there, unless only DRAM refresh stops lie behind it and the first
+     * instruction ends before the next stop that is not one, with no IRQ to take: the first instruction touches only
+     * registers and WRAM, so as for the C path (fits()) it cannot tell. Then the yield lands at `body`, which has a
+     * compiled resume case; the entry, an hle point, has none, and the interpreter would run on from it. */
+    if (!first || (interp_bridge_lle_master_deadline_reached(cpu) && !(first_across() && fits_more(FIRST_BOUND))))
+        return yield_in_frame(cpu, entry, entry_s, entry, inside_routine(which));
+    if (interp_bridge_lle_master_deadline_reached(cpu)) s_first_past++;
     cpu_aot_insn_begin(cpu, entry16);
     cpu_mirrors_to_p(cpu);
     first(cpu);
     cpu_p_to_mirrors(cpu);
-    return interp_bridge_lle_yield_unwind(cpu, bank | body16);
+    return yield_in_frame(cpu, bank | body16, entry_s, entry, inside_routine(which));
 }
 static RecompReturn run_rom_bytes(CpuState *cpu, int which, uint16_t entry16, uint16_t body16, void (*first)(CpuState *)) {
     return run_rom_bytes_frame(cpu, which, entry16, body16, first, 3);
