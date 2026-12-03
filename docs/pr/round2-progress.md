@@ -14,7 +14,7 @@ This file is the running log. Newest state first in each table; details stay in 
 | snesrecomp PR branches (local, not pushed) | `round2/native-region-paced`, `round2/dsp-voice-fidelity`, `round2/register-fidelity`, plus the open `round2/brightness-rule` (#281) |
 | Combined framework | snesrecomp `round2/develop` = `origin/main` `f970cbfb` + the PR branches |
 | Recomp glue | branch `integrate` (merges the six `r2glue/*` branches); built with `SNESRECOMP_ROOT=<round2/develop worktree>` into `build-dev` |
-| PR texts | [README.md](README.md) (09 native-region-paced, 10 S-DSP sync), [round2-auto-joypad-enable.md](round2-auto-joypad-enable.md) |
+| PR texts | [README.md](README.md): [09](09-native-region-paced.md) native-region-paced, [10](10-sdsp-sync.md) S-DSP sync, [11](11-register-fidelity.md) register fidelity, [05](05-brightness-rule.md) brightness (#281) |
 
 ## PR set
 

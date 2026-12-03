@@ -1,6 +1,6 @@
 # 9. Region-paced code that stays native: compiled I/O and frameless resume
 
-**Status:** draft, not opened (2026-11-30). Kind: **performance only**: no emulated state changes; more of the game runs
+**Status:** draft, not opened (2026-11-30; review findings of 2026-12-01 fixed 2026-12-03). Kind: **performance only**: no emulated state changes; more of the game runs
 compiled. It replaces PR 8 ([08-compiled-io.md](08-compiled-io.md)) and the frameless part of #283
 ([04-compiled-resume.md](04-compiled-resume.md)): one branch, because neither reaches the goal alone.
 
@@ -8,10 +8,15 @@ Branch: `round2/native-region-paced` in the local snesrecomp clone (not pushed),
 
 | Commit | What |
 |---|---|
-| `cfbb5b43` | PR 8 as it was (`64476798`): I/O accesses, resolved `(abs,X)` jump tables and a top-of-stack prologue stay compiled |
-| `cbc181e4` | Frameless entry (`a48cfbfd`), opt-in at run time: `SNESRECOMP_AOT_FRAMELESS=1` |
+| `728849dd` | I/O accesses, resolved `(abs,X)` jump tables and a top-of-stack prologue stay compiled (PR 8, reworked after review) |
+| `018a4160` | Frameless entry, opt-in at run time: `SNESRECOMP_AOT_FRAMELESS=1` |
 
-Both applied without conflicts. Measured with a local branch `round2/native-region-paced-measure` that adds the tier
+Review fixes (2026-12-03): word accesses whose high byte would cross `$xx:FFFF` stay interpreted (the compiled accessors
+do not carry into the next bank); the I/O window opens only while a bridge owns the code, else the instruction falls back
+as on main (test restored); compiled I/O counts in the bridge's poll heuristics exactly as an interpreted read; `JSR
+(abs,X)` keeps its stack guard; tests for the paced tables, the prologue edges, `io_fetch`'s rejections, the window
+against the interpreted opcode (`bridge_test.c` `S_IO`) and the frameless decision (`bridge_test.c --frameless`, on and
+off, wired into `tests/run_c_tests.sh`). Measured with a local branch `round2/native-region-paced-measure` that adds the tier
 statistic (`SNESRECOMP_TIER_STATS`, never part of a PR) and an instruction classifier (below).
 
 ## Why plain main interprets 62 % of replay 01
@@ -55,8 +60,8 @@ the stops are the hardware's (refresh, vblank edges, IRQ).
    PC as a frame one below S. Its first RTS/RTL pops above that entry and hands back to the scheduler at the address it
    popped. A 1 MB bitset over the resume table filters the per-instruction lookup; #296's mirror rule decides.
 
-**Opt-in, not default-on behind `--aot-resume`.** Upstream left frameless entry out of #296 because a Final Fantasy V
-check ran 15 % slower with it. Turning it on for every `--aot-resume` project would bring that back for FFV. A run-time
+**Opt-in, not default-on behind `--aot-resume`.** Upstream left frameless entry out of #296: in mstan's review of #283
+(2026-11-22) a Final Fantasy V check ran 15 % slower with it ([04-compiled-resume.md](04-compiled-resume.md)). Turning it on for every `--aot-resume` project would bring that back for FFV. A run-time
 switch keeps #296's behaviour for everyone else; a game whose host stops the CPU often turns it on. Our glue does so in
 `src/main.c` (`setenv("SNESRECOMP_AOT_FRAMELESS", "1", 0)`; an explicit `=0` still turns it off).
 
@@ -87,11 +92,11 @@ per replay with `--record`, later runs against that recording):
 | 01 (8,592 NMIs) | plain main behaviour (`SNESRECOMP_AOT_FRAMELESS=0`, main's emitter) + map anim seed | in sync through 8,592 | not run |
 | 02 (23,756 NMIs) | this branch + frameless on + map anim seed | in sync through 23,756 | not run |
 
-Upstream tests on the branch: `pytest tests/v2/test_region_pacing.py test_aot_resume.py test_region_pointers.py
-test_instruction_block_deadline.py test_region_apu_boundary.py tests/test_timing_generation_identity.py` 50 passed;
-`tests/interp816/bridge_test.c` PASS (fused ROM read 0 and 1, native yield budget 14/14);
-`tests/runtime_dispatch/known_lle_entry_test.c` PASS. On macOS the two C tests need
-`external/shared-cores/recomp-mod-core/src/rmod_sha256.c` and its include directory on the command line, as on main.
+Upstream tests on the branch (2026-12-03): `pytest tests/v2/test_region_pacing.py tests/v2/test_aot_resume.py
+tests/v2/test_region_apu_boundary.py tests/v2/test_region_pointers.py` 58 passed; `tests/run_c_tests.sh`: interp816
+89/89, interp_bridge 572/572 (incl. `S_IO`), frameless 11/11 (on) and 9/9 (off). On macOS, `run_c_tests.sh` stops on
+main too: its sha256 links need recomp-mod-core's include directory plus a stand-in for `rmod_sha256_bytes` (defined in
+the C++ `runtime.cpp`), and the lobby section does not build (`recomp-net`: `NET_RT_FLAGS`); neither is from this branch.
 
 ## What is left interpreted (replay 01, 0.35 %, 208,687 instructions)
 
@@ -111,6 +116,9 @@ Per PC, with this branch and the map anim seed, classified as above (handed back
 Fixing the framework rows and the glue rows would leave about 0.07 %.
 
 ## Reproduce
+
+The commands below run in the SecretOfEvermoreRecomp repository (they need its tools, a Secret of Evermore ROM and
+MesenCE); a reviewer without the game uses the ROM-free tests above.
 
 ```sh
 # framework: the branch, or main + both commits

@@ -43,8 +43,8 @@ Three changes, all needed:
 | Change | Where | Without it |
 |---|---|---|
 | The state's PPU registers and latches, DMA channels, multiplier and WRAM port at the start (`soe_mesen_state_load_reset`) | glue | the seeds differ at key 1 |
-| PPU2's undriven bits read its open bus, and the state's open bus loaded into it | snesrecomp `round2/ppu-register-fidelity` (`084dc361`); glue loads `ppu.ppu2OpenBus` when the framework has it (`SOE_HAVE_PPU2_OPEN_BUS`) | the seeds differ at key 1 |
-| `$4212` bit 0 stays 0 in a field whose automatic read was turned on after the read began | snesrecomp `round2/auto-joypad-enable` ([../pr/round2-auto-joypad-enable.md](../pr/round2-auto-joypad-enable.md)) | NMI 1's handler waits one pass too many at `$80:8473`: NMIs 2-4 come 12, 22, 32 clocks early, the stack byte `$1FF2` differs at key 2 |
+| PPU2's undriven bits read its open bus, and the state's open bus loaded into it | snesrecomp `round2/register-fidelity` ([../pr/11-register-fidelity.md](../pr/11-register-fidelity.md)); glue loads `ppu.ppu2OpenBus` when the framework has it (`SOE_HAVE_PPU2_OPEN_BUS`) | the seeds differ at key 1 |
+| `$4212` bit 0 stays 0 in a field whose automatic read was turned on after the read began | snesrecomp `round2/register-fidelity` ([../pr/11-register-fidelity.md](../pr/11-register-fidelity.md)) | NMI 1's handler waits one pass too many at `$80:8473`: NMIs 2-4 come 12, 22, 32 clocks early, the stack byte `$1FF2` differs at key 2 |
 
 The third one: with FastROM on from the start (a reset of a running console), the game turns NMI and the automatic read on
 during line 226 of the first field. MesenCE decides 128 clocks after the read's start whether it runs (it does not); snesrecomp
@@ -52,5 +52,6 @@ only looked at the bit as it is now. The power-on replays turn it on in another 
 
 ## Left
 `SOE_MMO_FRESH=1` still powers both sides on with the movie's WRAM and SRAM, for a lockstep run that is not the recording.
-In a field with no automatic read MesenCE's `$4218` keeps the last read's bits; snesrecomp reads the pad as it is. Not met: no
-button is held in that field.
+In a field with no automatic read MesenCE's `$4218` keeps the last read's bits; snesrecomp with two pads answers `$4218` from
+the pad as it is (`joypad.c` keeps that for existing ports; `round2/register-fidelity` moves only the latch and the serial shift
+counters to the read's decision). Not met: no button is held in that field.

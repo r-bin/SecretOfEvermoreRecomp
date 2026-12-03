@@ -82,14 +82,14 @@ file(READ "${SNESRECOMP_ROOT}/runner/src/snes/ppu_brightness.h" _soe_ppu_brightn
 if(_soe_ppu_brightness_h MATCHES "g_ppu_brightness_truncate")
     target_compile_definitions(SecretOfEvermoreSNESRecomp PRIVATE SOE_HAVE_BRIGHTNESS_TRUNCATE)
 endif()
-# A framework that reads PPU2's undriven bits from its open bus (snesrecomp branch round2/ppu-register-fidelity):
+# A framework that reads PPU2's undriven bits from its open bus (snesrecomp branch round2/register-fidelity):
 # a MesenCE state's open bus is loaded into it (docs/imperfections/mmo-reset-start.md). Plain upstream main reads those bits as 0.
 file(READ "${SNESRECOMP_ROOT}/runner/src/snes/ppu.h" _soe_ppu_h)
 if(_soe_ppu_h MATCHES "ppu2OpenBus")
     target_compile_definitions(SecretOfEvermoreSNESRecomp PRIVATE SOE_HAVE_PPU2_OPEN_BUS)
 endif()
 # The PPU and register rules src/soe_ppu_fixes.c applies from outside, each skipped when the framework has it
-# (docs/pr/09-ppu-register-fidelity.md); plain upstream main has none of them.
+# (docs/pr/11-register-fidelity.md); plain upstream main has none of them.
 file(READ "${SNESRECOMP_ROOT}/runner/src/snes/ppu.c" _soe_ppu_c)
 file(READ "${SNESRECOMP_ROOT}/runner/src/snes/snes.c" _soe_snes_c)
 foreach(_rule CGRAM_15BIT PPU2_OPEN_BUS PPU_RENDER_CGRAM_WRITES PPU_RENDER_VRAM_WRITES)

@@ -10,7 +10,7 @@
  * - VRAM writes outside vblank and forced blank are dropped (vram-writes-during-rendering.md).
  * The beam position of a DMA's bytes comes from the frame driver: its line 225 and its DRAM refresh points.
  * A framework that has a rule itself (SOE_FW_*, found by CMakeLists.txt) does it for CPU accesses too, and the fix here
- * steps aside: with the framework's switch off, neither does it (docs/pr/09-ppu-register-fidelity.md).
+ * steps aside: with the framework's switch off, neither does it (docs/pr/11-register-fidelity.md).
  */
 #include "soe_ppu_fixes.h"
 #include "soe_frame_driver.h"

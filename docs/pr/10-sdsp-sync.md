@@ -1,6 +1,6 @@
 # 10. S-DSP state in sync: voice power-on, every SPC700 access on the S-SMP's cycle
 
-**Status:** draft, not opened (2026-12-01). Branch `round2/dsp-voice-fidelity` in the local snesrecomp clone, three
+**Status:** draft, not opened (2026-12-01; tests rechecked 2026-12-03: pytest 3 passed, both C sections PASS). Branch `round2/dsp-voice-fidelity` in the local snesrecomp clone, three
 commits on main `f970cbfb`, not pushed. Kind: **sync** (the S-DSP side only; WRAM, VRAM, CGRAM, OAM and SRAM were already
 identical on main). Renumbered from 09 (09 is [09-native-region-paced.md](09-native-region-paced.md)).
 
@@ -88,7 +88,7 @@ Native unless noted, MesenCE 2.2.1, compared at every NMI (`--verbose`). Reports
 | Replay | Build | ARAM | S-DSP registers | `sound` | WRAM, VRAM, CGRAM, OAM, SRAM | Report |
 |---|---|---|---|---|---|---|
 | 01-no-inputs-1-loop, 8,592 keys | plain main `f970cbfb` + glue | identical | identical | 325 keys: 1-320, 2671, 2746, 2786, 2815, 3105 | identical | `main-native/01-no-inputs-1-loop.md` |
-| | this branch + glue | GATE01_ARAM | | | GATE01_MEM | `dsp-after/` |
+| | this branch + glue | pending: final sweep | | | pending: final sweep | `dsp-after/` |
 | 02-new-game-to-flowers, 23,756 keys | plain main + glue | 81 keys from 18504 | 77 keys from 18503 | 579 keys from 1 | identical | `main-native/02-new-game-to-flowers.md` |
 | | combined round-2 build (earlier draft of this branch) | identical to 17124 | identical to 17142 | identical to 17110 | WRAM differs from 17109 (CPU side, not this PR) | `dev-b/02-new-game-to-flowers.md` |
 | 04-newgame-flowers (local), 25,923 keys | plain main + glue | 25,604 keys from 320 | 25,408 from 320 | 25,644 from 3 | WRAM differs from key 1: main cannot run this replay, so it says nothing about the S-DSP | `main-native/04-newgame-flowers.md` |

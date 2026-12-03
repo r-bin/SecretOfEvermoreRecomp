@@ -1,7 +1,8 @@
 # CGRAM Reads Leave Bit 7 of the High Byte at 0
 
 **Status:** fixed for DMA reads, the only reads the game uses for it, in our glue (`src/soe_ppu_fixes.c`: `cgram_dma_open_bus`). snesrecomp
-itself still returns 0.
+`round2/register-fidelity` reads PPU2 open bus itself for every read ([../pr/11-register-fidelity.md](../pr/11-register-fidelity.md),
+`SNESRECOMP_PPU2_OPEN_BUS`); with it the glue steps aside. Plain main still returns 0.
 
 ## What happens
 A CGRAM word has 15 bits. MesenCE (`SnesPpu.cpp`, `$213B`) returns bit 7 of the high byte from the PPU2 open bus, which

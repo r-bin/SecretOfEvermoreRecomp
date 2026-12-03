@@ -20,6 +20,7 @@ Upstream: https://github.com/RetroPortingToolKit/snesrecomp. Measured 2026-11-07
 | 8 | [08-compiled-io.md](08-compiled-io.md) | — | **draft** 2026-11-12, local fork branch `compiled-io-main` (not pushed) | — (performance, like 4) | Superseded by 9 (2026-11-30): same commit, combined with frameless entry |
 | 9 | [09-native-region-paced.md](09-native-region-paced.md) | — | **draft** 2026-11-30, local branch `round2/native-region-paced` on main `f970cbfb` (PR 8 + frameless entry, not pushed) | — (performance) | Owner's OK: push, open (or put it under #283), close #283's old text |
 | 10 | [10-sdsp-sync.md](10-sdsp-sync.md) | — | **draft** 2026-12-01, local branch `round2/dsp-voice-fidelity` on main `f970cbfb` (not pushed) | — (sync, S-DSP side) | Owner's OK: push, open |
+| 11 | [11-register-fidelity.md](11-register-fidelity.md) | — | **draft** 2026-12-03, local branch `round2/register-fidelity` on main `f970cbfb` (7 commits, review fixes of 2026-12-01 done; not pushed). Replaces the drafts `round2/ppu-register-fidelity` and `round2/auto-joypad-enable` | — | Owner's OK: push, open |
 
 **Why each one, and the doubts:**
 
@@ -35,6 +36,7 @@ Upstream: https://github.com/RetroPortingToolKit/snesrecomp. Measured 2026-11-07
 | 8 | **No.** Only the native share: region-paced 94.06 % → 99.51 % on replay 01 (tier statistic), 447 → 471 frames/s | Measured on one game; the I/O window reuses the interpreter's bus, so it is as exact as that bus |
 | 9 | **No.** Only the native share: main 38.08 % → 99.51 % on replay 01, 34.50 % → 99.40 % on 02 (99.65 % on 01 with the glue's map anim seed) | Measured on one game; frameless entry is opt-in because it cost FFV 15 % upstream |
 | 10 | Yes, for the S-DSP state (`--sound`) and, on some replays, ARAM and the S-DSP registers; never the CPU-side memories | Measured on one game; the access-cycle table is from the documented cycle order; reaches every port (both switches default on) |
+| 11 | Yes: replay 04 (reset start) parts at key 2 without the auto-joypad rule; the PPU rules replace what the glue did from outside for DMA | Two timings measured on MesenCE (auto-joypad decision, DMA tie); the CGRAM-write rule is partial; measured on one game |
 
 State values: draft, open, changes requested, conflicts, merged, closed, obsolete (upstream solved it another way; never opened). Update this table when a state changes, and the file's Status line with it.
 

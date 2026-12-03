@@ -1,6 +1,8 @@
 # CGRAM Writes During Rendering
 
-**Status:** fixed for DMA in our glue (`src/soe_ppu_fixes.c`: `charge_dma`, `soe_ppu_fixes_slice_end`), with colour 0 as the target (Limits).
+**Status:** fixed for DMA in our glue (`src/soe_ppu_fixes.c`: `charge_dma`, `soe_ppu_fixes_slice_end`), with colour 0 as the target (Limits). snesrecomp
+`round2/register-fidelity` has the same partial rule for every write ([../pr/11-register-fidelity.md](../pr/11-register-fidelity.md),
+`SNESRECOMP_PPU_RENDER_CGRAM_WRITES`); with it the glue steps aside.
 
 ## What MesenCE does
 `SnesPpu::Write` `$2122`: outside vblank, forced blank and H-blank (`CanAccessCgram`: H<88, H>=1096), a write goes to the colour
