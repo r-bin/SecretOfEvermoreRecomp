@@ -1,0 +1,38 @@
+diff --git a/runner/src/snes/apu.c b/runner/src/snes/apu.c
+index 1549bd64..52990afe 100644
+--- a/runner/src/snes/apu.c
++++ b/runner/src/snes/apu.c
+@@ -490,8 +490,9 @@ uint8_t apu_cpuRead(Apu* apu, uint16_t adr) {
+     case 0xf3: {
+       uint8_t v = dsp_read(apu->dsp, apu->dspAdr & 0x7f);
+       if (apu_dspLog() && !apu->spc->dry)
+-        fprintf(stderr, "[pl] SD %02X %llu %02X\n", v,
+-                (unsigned long long)(apu->portClock + apu->spc->accessCycle), apu->dspAdr);
++        fprintf(stderr, "[pl] SD %02X %llu %02X %u %02X %u %04X\n", v,
++                (unsigned long long)(apu->portClock + apu->spc->accessCycle), apu->dspAdr,
++                apu->dsp->clk.step, apu->spc->op, apu->spc->accessCycle, apu->spc->opPc);
+       return v;
+     }
+     case 0xf4:
+@@ -606,8 +607,9 @@ void apu_cpuWrite(Apu* apu, uint16_t adr, uint8_t val) {
+     }
+     case 0xf3: {
+       if (apu_dspLog())
+-        fprintf(stderr, "[pl] SE %02X %llu %02X\n", val,
+-                (unsigned long long)(apu->portClock + apu->spc->accessCycle), apu->dspAdr);
++        fprintf(stderr, "[pl] SE %02X %llu %02X %u %02X %u %04X\n", val,
++                (unsigned long long)(apu->portClock + apu->spc->accessCycle), apu->dspAdr,
++                apu->dsp->clk.step, apu->spc->op, apu->spc->accessCycle, apu->spc->opPc);
+       if(apu->dspAdr < 0x80) dsp_write(apu->dsp, apu->dspAdr, val);
+       break;
+     }
+@@ -642,5 +644,9 @@ void apu_cpuWrite(Apu* apu, uint16_t adr, uint8_t val) {
+     }
+   }
+ #endif
++  { static int lg = -1; if (lg < 0) lg = getenv("SNESRECOMP_ARAM_LOG") != NULL;
++    if (lg) fprintf(stderr, "[pl] AW %04X %02X %llu %u %02X %u %04X\n", adr, val,
++                    (unsigned long long)(apu->portClock + apu->spc->accessCycle), apu->dsp->clk.step,
++                    apu->spc->op, apu->spc->accessCycle, apu->spc->opPc); }
+   apu->ram[adr] = val;
+ }
