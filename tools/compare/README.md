@@ -170,11 +170,22 @@ A probe's Lua `print` lines reach `onLine` only when they do not start with the 
   callback, and each such pause cost that key's `H` line, silently: governed runs lost 6 of 8,592 keys (replay 01), 5-6 of
   23,756 (02), 4 of 6,400 (02-boy); an ungoverned run compared all 8,592. The recomp side keeps every key under pauses (no wall clock in its compare
   path: 14 forced 2-s pauses, 8,592 of 8,592). The setting has no command-line switch (MesenCE ignores a uint switch
-  without bounds), so `mesen.mts` runs MesenCE with `HOME=out/compare/mesen-home`, holding the owner's newest
-  `settings.json` with only `ScriptTimeout` raised to a day (`harnessSettings`), under both `Library/Application Support/Mesen2`
-  and `.config/Mesen2`. MesenCE extracts its core there at each start (as it did in the owner's home); saves land there.
-  `MESEN_OWN_HOME=1` uses the owner's home again: never govern such a run. If a pause still cuts a callback short, the run
+  without bounds), so `mesen.mts` runs MesenCE **portable** (`harnessHome`): its executable hard-linked into
+  `out/compare/mesen-portable/<exe path>/` beside the owner's newest `settings.json` with only `ScriptTimeout` raised to a
+  day (`harnessSettings`). With a `settings.json` beside its executable MesenCE takes that folder as its home; it extracts
+  its core and libraries there at each start, and saves land there. A `HOME` of our own (4393b9c, 2026-12-01) did not
+  work: MesenCE finds `~/Library/Application Support/Mesen2` without `HOME`, the 1 s timeout stayed, and with the guard
+  above a governed `--verbose` run of 05 stopped at key 41 (2026-12-03). The portable copy kept every key of a run
+  paused 6 times for 2 s. The first runs after a new folder or a MesenCE update extract the core at the same time: one of
+  three runs started together then sent no key (`MISSING KEYS`); start one run first. `MESEN_OWN_HOME=1` runs MesenCE as
+  installed, with the owner's home: never govern such a run. If a pause still cuts a callback short, the run
   fails with `LUAERR` and the report lists the missing keys.
+- **Two recomp runs of one executable collided.** Without `--mods` the recomp runs from a mod-free hard link
+  (`recomp.mts` `vanillaExe`), which writes `mods/preloaded/state.toml` (through `state.toml.tmp`), `rom.cfg` and
+  `last_run_report.json` beside itself at start. Two runs of one link starting together lost that rename: replay 03 next
+  to 02-boy failed after its 31-minute MesenCE half with `mods: plan rejected: cannot publish mod state: No such file or
+  directory` (2026-12-01). Each run now gets its own folder (`out/compare/vanilla/<exe folder>/run-<pid>-<n>`, removed
+  at its end). A run with `--mods` uses the executable's own folder: never two at once there.
 - A recomp or MesenCE child outlives a killed `compare.mts`, even with its process group killed (MesenCE was seen orphaned at full speed): after a timeout check `pgrep -f 'Mesen --testrunner'`.
 - MesenCE's testrunner Lua has no `io` library: its dumps come over stdout as hex lines; a Mesen run hashes
   ~150 keys per second.

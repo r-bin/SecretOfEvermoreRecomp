@@ -3,11 +3,11 @@
 // replays hold input and settings only, nothing from a ROM. No ROM, no game.
 // Run: node tests/compare-units.test.mts
 import assert from 'node:assert';
-import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { Tracker, combined, byteDiff, runs, inOrder, ALL_RAM, REGION_SIZE, SOUND_FIELDS, SPC_SIDE, expectedKeys } from '../tools/compare/diff.mts';
-import { generateMesenLua, harnessSettings } from '../tools/compare/mesen.mts';
+import { generateMesenLua, harnessSettings, harnessHome } from '../tools/compare/mesen.mts';
 import { summaryLine, type RunInfo } from '../tools/compare/report.mts';
 import { parseArgs } from '../tools/compare/compare.mts';
 import { nmiKey } from '../tools/compare/game.mts';
@@ -120,6 +120,30 @@ test('MesenCE runs with the owner\'s settings and a Lua timeout that a paused ru
     assert.deepStrictEqual({ ...h, Debug: { ...h.Debug, ScriptWindow: { ...h.Debug.ScriptWindow, ScriptTimeout: 1 } } }, owner);
     assert.strictEqual(owner.Debug.ScriptWindow.ScriptTimeout, 1, 'the owner\'s object is not changed');
     assert.ok(((harnessSettings({}) as typeof owner).Debug.ScriptWindow.ScriptTimeout) >= 3600);
+});
+
+test('MesenCE runs portable: its executable linked beside the harness settings.json', () => {
+    // A HOME of our own was ignored (MesenCE finds ~/Library/Application Support/Mesen2 without it); a settings.json beside
+    // the executable makes that folder its home.
+    const dir = mkdtempSync(join(tmpdir(), 'mesen-exe-'));
+    const exe = join(dir, 'Mesen');
+    writeFileSync(exe, 'not MesenCE');
+    const saved = process.env.MESEN_OWN_HOME;
+    delete process.env.MESEN_OWN_HOME;
+    try {
+        const h = harnessHome(exe);
+        assert.notStrictEqual(h.exe, exe);
+        assert.strictEqual(readFileSync(h.exe, 'utf8'), 'not MesenCE');
+        assert.deepStrictEqual(h.homes, [join(h.exe, '..')]);
+        const settings = JSON.parse(readFileSync(join(h.homes[0], 'settings.json'), 'utf8'));
+        assert.ok(settings.Debug.ScriptWindow.ScriptTimeout >= 3600);
+        assert.strictEqual(harnessHome(exe).exe, h.exe, 'a second run reuses the link');
+        assert.strictEqual(statSync(h.exe).ino, statSync(exe).ino);
+        rmSync(h.homes[0], { recursive: true, force: true });
+    } finally {
+        if (saved !== undefined) process.env.MESEN_OWN_HOME = saved;
+        rmSync(dir, { recursive: true, force: true });
+    }
 });
 
 test('a job hashes the CPU side first, whatever order it was asked in', () => {

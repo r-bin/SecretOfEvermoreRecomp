@@ -1,7 +1,7 @@
 // The MesenCE backend: Mesen run headless from a generated Lua testrunner script.
 // Mesen is the cycle-accurate reference emulator for WRAM comparisons (reference-emulators skill).
 // Keys are aligned on the NMI frame counter $7E0100 when mixed with the recomp, or frame numbers.
-import { mkdtempSync, writeFileSync, rmSync, existsSync, symlinkSync, readFileSync, statSync, mkdirSync, renameSync } from 'node:fs';
+import { mkdtempSync, writeFileSync, rmSync, existsSync, symlinkSync, readFileSync, statSync, mkdirSync, renameSync, linkSync, copyFileSync, utimesSync } from 'node:fs';
 import { tmpdir, homedir } from 'node:os';
 import { join, basename, extname, resolve } from 'node:path';
 import { spawn } from 'node:child_process';
@@ -19,7 +19,7 @@ const TESTRUNNER_TIMEOUT = `--timeout=${process.env.MESEN_TIMEOUT ?? 86400}`;
 // window's log only, and the emulation goes on. A paused process (the heat governor's SIGSTOP, ~seconds) whose pause
 // lands inside a callback (most of a run's time: hashing at every NMI) so lost that key's line: governed runs compared
 // 8,586 of 8,592 keys with no message. The setting has no command-line switch (a uint switch without bounds is
-// ignored), so MesenCE runs with a home of its own (HOME): the owner's settings.json with this one value raised.
+// ignored), so MesenCE runs portable (harnessHome): the owner's settings.json with this one value raised.
 const SCRIPT_TIMEOUT_S = 86400;
 
 export const MESEN_REGIONS: Region[] = ['wram', 'vram', 'cgram', 'oam', 'sram', 'picture', 'aram', 'dsp', 'sound'];
@@ -60,27 +60,34 @@ export function harnessSettings(owner: Record<string, unknown>): Record<string, 
 }
 
 /**
- * The HOME MesenCE runs with: out/compare/mesen-home, holding harnessSettings in both places a MesenCE build looks for
- * its home under HOME (macOS ~/Library/Application Support/Mesen2, older builds ~/.config/Mesen2). MesenCE extracts its
- * core there at each start, as it did in the owner's home; saves land there and the owner's are never touched.
- * MESEN_OWN_HOME=1 runs with the owner's home instead (1 s Lua timeout: never govern such a run).
+ * Where MesenCE runs: a portable copy in out/compare/mesen-portable/<exe path>/, the executable hard-linked (copied
+ * across volumes) beside harnessSettings as settings.json. MesenCE takes the folder of its executable as its home when a
+ * settings.json is there (portable mode), and ~/Library/Application Support/Mesen2 otherwise: it finds that folder
+ * without HOME, so a HOME of our own was ignored (2026-12-03: the 1 s timeout still hit, the owner's home was used).
+ * MesenCE extracts its core and libraries into the portable folder at each start; saves land there, the owner's are
+ * never touched. The link is renewed when the executable changes. MESEN_OWN_HOME=1 runs the executable as it is, with
+ * the owner's home (1 s Lua timeout: never govern such a run).
  */
-function harnessHome(): { env: NodeJS.ProcessEnv; homes: string[] } {
-    if (process.env.MESEN_OWN_HOME) return { env: process.env, homes: MESEN_HOMES };
-    const home = join(REPO, 'out', 'compare', 'mesen-home');
-    const homes = [join(home, 'Library/Application Support/Mesen2'), join(home, '.config/Mesen2')];
+export function harnessHome(exe: string): { exe: string; homes: string[] } {
+    if (process.env.MESEN_OWN_HOME) return { exe, homes: MESEN_HOMES };
+    const home = join(REPO, 'out', 'compare', 'mesen-portable', resolve(exe).replace(/[^A-Za-z0-9]+/g, '_'));
+    mkdirSync(home, { recursive: true });
+    const staged = join(home, basename(exe));
+    const src = statSync(exe);
+    const st = existsSync(staged) ? statSync(staged) : null;
+    if (!st || !(st.ino === src.ino || (st.size === src.size && st.mtimeMs === src.mtimeMs))) {
+        const tmp = `${staged}.${process.pid}`;   // runs start side by side: each links whole and renames
+        try { linkSync(exe, tmp); } catch { copyFileSync(exe, tmp); utimesSync(tmp, src.atime, src.mtime); }
+        renameSync(tmp, staged);
+    }
+    const f = join(home, 'settings.json');
     const text = JSON.stringify(harnessSettings(ownerSettings()), null, 2);
-    for (const h of homes) {
-        const f = join(h, 'settings.json');
-        if (existsSync(f) && readFileSync(f, 'utf8') === text) continue;
-        mkdirSync(h, { recursive: true });
-        const tmp = `${f}.${process.pid}`;   // runs start side by side: each writes whole and renames
+    if (!existsSync(f) || readFileSync(f, 'utf8') !== text) {
+        const tmp = `${f}.${process.pid}`;
         writeFileSync(tmp, text);
         renameSync(tmp, f);
     }
-    const env: NodeJS.ProcessEnv = { ...process.env, HOME: home };
-    delete env.XDG_CONFIG_HOME;
-    return { env, homes };
+    return { exe: staged, homes: [home] };
 }
 
 export interface MesenJob {
@@ -418,12 +425,11 @@ export function runMesen(job: MesenJob, onCp: (key: number, crcs: Crcs) => void)
     const script = generateMesenLua(job, dumpPath, pads, replay?.start);
     writeFileSync(luaPath, script);
 
-    const home = harnessHome();
+    const home = harnessHome(exe);
     const iso = isolatedRom(dir, job.rom, home.homes);
     // Frame skipping would leave stale pictures in the buffer at the testrunner's unlimited speed.
-    const child = spawn(exe, ['--testrunner', iso.rom, luaPath, '--snes.ramPowerOnState=AllZeros', '--snes.disableFrameSkipping=true', TESTRUNNER_TIMEOUT], {
+    const child = spawn(home.exe, ['--testrunner', iso.rom, luaPath, '--snes.ramPowerOnState=AllZeros', '--snes.disableFrameSkipping=true', TESTRUNNER_TIMEOUT], {
         cwd: dir,
-        env: home.env,
         stdio: ['ignore', 'pipe', 'pipe'],
     });
 
