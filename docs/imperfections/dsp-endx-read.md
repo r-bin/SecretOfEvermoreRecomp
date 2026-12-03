@@ -1,7 +1,7 @@
 # S-DSP and SPC700 Meeting in Audio RAM a Few Clocks Apart
 
 **Status:** cause found and fixed on the snesrecomp PR branch `round2/dsp-voice-fidelity` (2026-11-30,
-[../pr/09-sdsp-sync.md](../pr/09-sdsp-sync.md)). Not fixable from our glue: the timing is inside snesrecomp's SPC700 core
+[../pr/10-sdsp-sync.md](../pr/10-sdsp-sync.md)). Not fixable from our glue: the timing is inside snesrecomp's SPC700 core
 (`spc.c`) and its bus (`apu.c`), which the glue has no hook into. On plain main the differences below stay.
 
 Before 2026-11-30 this file was "ENDX seen a clock early": the ENDX read was the visible symptom, not the cause.
@@ -29,7 +29,7 @@ missing:
 1. **Plain RAM accesses did not meet the S-DSP at their cycle.** Accesses to `$F3` and the timers already ran the S-DSP up to
    the access's own cycle first (`apu_dspTo`). A plain RAM write did not: it landed before the S-DSP clocks of the opcode's
    earlier cycles, so the S-DSP could decode a byte up to an opcode's length of clocks before the S-SMP stored it.
-2. **Writes after an idle cycle were a cycle or two early.** The core has no idle cycles, and a write's cycle was its access
+2. **Accesses after an idle cycle were a cycle or two early.** The core has no idle cycles, and a write's cycle was its access
    number. Where the S-SMP idles (or reads twice) before a write, that is early: PUSH (opcode, dummy read, write, idle),
    CALL, PCALL, TCALL, BRK, the dp+X / abs+X/Y / (X) / (X)+ / [dp+X] / [dp]+Y stores, read-modify-writes on dp+X and
    (X),(Y), TSET1, TCLR1, MOV1 m.b,C, and INCW/DECW's low byte.
@@ -44,14 +44,15 @@ samples): the driver uploads a sample with `MOV [dp]+Y,A` while voice 0 plays, a
   writes that met a step one less than MesenCE's, by opcode and access number: PUSH (`2D`, `4D` c1), CALL (`3F` c3, c4),
   `DEC dp+X` (`9B` c3), `MOV abs+X/Y,A` (`D5`, `D6` c4). After rule 2 all 1003 writes met the same step, and on 02 at keys
   19544-19547 all 4012 (a sample upload: `MOV dp,Y` and `MOV [dp]+Y,A` 2000 times each).
-- Both probes need the diagnostic log lines of [../pr/09-sdsp-diagnostics.patch](../pr/09-sdsp-diagnostics.patch) in the
+- Both probes need the diagnostic log lines of [../pr/10-sdsp-diagnostics.patch](../pr/10-sdsp-diagnostics.patch) in the
   framework build (not part of the PR). MesenCE's write callback also reports the S-DSP's own echo writes; the probe skips
   those.
 
 ## Result
 With the branch (native, MesenCE 2.2.1, regions with `sound` = the S-DSP's state): see the table in
-[../pr/09-sdsp-sync.md](../pr/09-sdsp-sync.md).
+[../pr/10-sdsp-sync.md](../pr/10-sdsp-sync.md).
 
 ## What is still open
-- Reads after an idle cycle still use the core's access number (for example `MOV A,!abs+X`). No replay shows a difference
-  from it; `$F3` reads met the same S-DSP step on both sides in every window probed.
+- Nothing known on the S-DSP side. Since 2026-12-01 reads take their hardware cycle as well (one table for reads and
+  writes, [../pr/10-sdsp-sync.md](../pr/10-sdsp-sync.md)); before, reads after an idle cycle (for example `MOV A,!abs+X`)
+  used the core's access number. No replay showed a difference from that.

@@ -1,0 +1,137 @@
+# 10. S-DSP state in sync: voice power-on, every SPC700 access on the S-SMP's cycle
+
+**Status:** draft, not opened (2026-12-01). Branch `round2/dsp-voice-fidelity` in the local snesrecomp clone, three
+commits on main `f970cbfb`, not pushed. Kind: **sync** (the S-DSP side only; WRAM, VRAM, CGRAM, OAM and SRAM were already
+identical on main). Renumbered from 09 (09 is [09-native-region-paced.md](09-native-region-paced.md)).
+
+| Commit | What |
+|---|---|
+| `f19bdb21` | Start each S-DSP voice with BRR offset 1 after reset |
+| `0165a0f5` | Meet the S-DSP at the access cycle on every SPC700 RAM access |
+| `c60fad58` | Put every SPC700 access on the S-SMP's cycle, reads and writes alike |
+
+The first commit is independent of the other two and can go as its own PR if the reviewer prefers (it is trivial; our glue
+already sets the value itself, [../imperfections/dsp-brr-offset-reset.md](../imperfections/dsp-brr-offset-reset.md)).
+
+## Which problem on main it fixes
+On plain main, with our glue, MesenCE 2.2.1 and the recomp differ in the S-DSP's state (`compare --sound`), and on some
+replays in audio RAM and the S-DSP registers. The CPU side never sees it. Two causes:
+
+1. **BRR offset at power-on** ([../imperfections/dsp-brr-offset-reset.md](../imperfections/dsp-brr-offset-reset.md)):
+   every voice holds 0 until its first key-on, a reference S-DSP 1. Keys 1-320 of every replay from power-on.
+2. **Audio RAM shared at the wrong clock** ([../imperfections/dsp-endx-read.md](../imperfections/dsp-endx-read.md)): the
+   SPC700 core runs an opcode whole at its first clock. Plain RAM accesses did not run the per-clock S-DSP to their cycle
+   (only `$F3` and the timers did), and an access after an S-SMP idle cycle took the core's access number, a cycle or two
+   early. The S-DSP then decoded BRR bytes the S-SMP had not stored yet. Not fixable from the glue: it is inside `spc.c` and
+   `apu.c`.
+
+## PR text
+
+> **Title:** S-DSP: meet SPC700 accesses on their own cycle
+>
+> The per-clock S-DSP (`dsp_clock.c`) is stepped beside the SPC700 core, which runs an opcode whole at its first clock.
+> Accesses to `$F3` and the timers already bring the S-DSP to the access's own cycle first (`apu_dspTo`). This does the
+> same for audio RAM, which the S-DSP also reads (BRR samples, the directory, the echo buffer) and writes (echo), and puts
+> every access on the S-SMP's cycle:
+>
+> - `apu_cpuRead` / `apu_cpuWrite` run the S-DSP to `accessCycle` first, for every access, in one place. The two switches
+>   (`SNESRECOMP_DSP_PER_CLOCK`, `SNESRECOMP_SPC_ACCESS_CYCLES`) are cached in `Apu::dspAtAccess`, so an access the S-DSP
+>   has already reached costs a compare.
+> - One table in `spc.c` (`kAccessCycle` / `kAccessRow`) gives the hardware cycle of every access of every opcode, from
+>   the S-SMP's documented cycle order; `spc_read` and `spc_write` both use it (it replaces `spc_hwCycle`'s two read
+>   families). The core has no idle cycles, so accesses after one were early: indexed and indirect loads and stores,
+>   pushes, pulls, CALL/PCALL/TCALL/BRK pushes and vectors, RET/RETI, word reads, TSET1/TCLR1, MOV1 m.b,C and more (the
+>   commit message lists them). CMPW YA,dp's high byte, which has no idle before it, was mapped a cycle late.
+> - Where the core's order differed from the S-SMP's it now follows it (dp,dp reads the source before fetching the
+>   destination operand; dp,#imm fetches the immediate first; INCW/DECW write the low byte before reading the high one), so
+>   the table only moves accesses later and no access meets the S-DSP or the timers after a later one did. The port probe
+>   takes port write cycles from the same table.
+> - `dsp_clockReset` gives each voice BRR offset 1, the value key-on sets. The power-on value is neither documented nor
+>   observable from the S-SMP; 1 is the common reference convention.
+>
+> The cycle is the one every side effect uses: `$F3` register accesses, timer writes (`$F1`, `$FA`-`$FC`), timer reads
+> (`$FD`-`$FF`) and port accesses (`$F4`-`$F7`) made with the listed opcodes move as well. Both switches are on by default,
+> so this reaches every port; it was measured on one game only (below).
+>
+> **Tests, no ROM needed** (snesrecomp repository root):
+> ```sh
+> pytest tests/test_apu_ram_dsp_timing.py tests/test_dsp_clock_voice.py
+> CC=cc bash tests/run_c_tests.sh   # sections "Per-clock S-DSP voice state before key-on" and
+>                                   # "SPC700 / S-DSP shared RAM at the access cycle"
+> ```
+> `apu_ram_dsp_timing_test.c` runs one opcode per table row (27 stores, 16 loads, INCW's read) with an S-DSP echo read or
+> echo write on every cycle of the opcode, and checks which side saw which byte. On main `f970cbfb` it fails with 171
+> failures in 41 of its 44 cases; with only the first two commits, 48 failures in 33 cases (each opcode with an
+> access after an idle cycle). `dsp_clock_voice_test.c` fails on main with `voice 0: BRR offset 0 after reset, want 1`.
+> Both skip when the per-clock S-DSP or access cycles are off (`SNESRECOMP_DSP_PER_CLOCK=0`,
+> `SNESRECOMP_SPC_ACCESS_CYCLES=0`).
+>
+> **Cost:** `tests/audio/apu_native_test.c --bench` (APU component, 32,040,000 APU clocks, both executors, `-O3`,
+> Apple clang 21, MacBook Air M-series under a thermal governor), median of 7 interleaved rounds:
+>
+> | | scalar | native |
+> |---|---|---|
+> | main `f970cbfb` | 0.727 s | 0.647 s |
+> | earlier draft (RAM sync, switches tested on every access) | 0.794 s (+9 %) | 0.697 s (+8 %) |
+> | this PR | 0.705 s (-3 %) | 0.612 s (-5 %) |
+>
+> The per-access sync costs one compare of a cached flag and one of `dspAhead`; the port probe no longer counts writes.
+> The spread between rounds is about ±10 %, so "no slower than main" is the claim, not the 3-5 %.
+>
+> **Measured on Secret of Evermore** against MesenCE 2.2.1, at every NMI from power-on: audio RAM, S-DSP registers and
+> S-DSP state identical on the replays and ranges below.
+
+## Evidence on Secret of Evermore
+Native unless noted, MesenCE 2.2.1, compared at every NMI (`--verbose`). Reports are kept in this repository's
+`out/compare/` (not committed: they name local paths).
+
+| Replay | Build | ARAM | S-DSP registers | `sound` | WRAM, VRAM, CGRAM, OAM, SRAM | Report |
+|---|---|---|---|---|---|---|
+| 01-no-inputs-1-loop, 8,592 keys | plain main `f970cbfb` + glue | identical | identical | 325 keys: 1-320, 2671, 2746, 2786, 2815, 3105 | identical | `main-native/01-no-inputs-1-loop.md` |
+| | this branch + glue | GATE01_ARAM | | | GATE01_MEM | `dsp-after/` |
+| 02-new-game-to-flowers, 23,756 keys | plain main + glue | 81 keys from 18504 | 77 keys from 18503 | 579 keys from 1 | identical | `main-native/02-new-game-to-flowers.md` |
+| | combined round-2 build (earlier draft of this branch) | identical to 17124 | identical to 17142 | identical to 17110 | WRAM differs from 17109 (CPU side, not this PR) | `dev-b/02-new-game-to-flowers.md` |
+| 04-newgame-flowers (local), 25,923 keys | plain main + glue | 25,604 keys from 320 | 25,408 from 320 | 25,644 from 3 | WRAM differs from key 1: main cannot run this replay, so it says nothing about the S-DSP | `main-native/04-newgame-flowers.md` |
+| | combined round-2 build (earlier draft) | identical | identical | identical | identical | `dev-b/04-newgame-flowers.md` |
+
+"Earlier draft" is this branch before the 2026-12-01 review fixes: RAM sync on every access and writes on their hardware
+cycle, reads still on the core's access number except the dp,dp and word-read families. Only replay 01 was re-measured
+with the final table. Replays 05, 06 and 07 start from a save state and already had ARAM and S-DSP registers identical on
+main (`main-native/05-*.md`, `06-*.md`, `07-*.md`; 07 `sound` 3 keys: 10, 71, 105), and were not re-run. Replay 03 was
+compared to key 1,700 only with the earlier draft (identical there; on main ARAM from 1040), not kept.
+
+## How to reproduce on Secret of Evermore
+1. snesrecomp worktree on `round2/dsp-voice-fidelity`; this repository with the glue; `SNESRECOMP_ROOT=<worktree> bash
+   tools/regen.sh`, then build against it.
+2. `node tools/compare/compare.mts mesen recomp:build/SecretOfEvermoreSNESRecomp=<rom> --replay
+   tools/compare/replays/01-no-inputs-1-loop.mmo --regions aram,dsp,sound --verbose`.
+3. To see the S-DSP step each access meets: apply [10-sdsp-diagnostics.patch](10-sdsp-diagnostics.patch) to the framework
+   (log lines only, not part of the PR), rebuild, and run `tools/compare/probes/aram-steps.mts` (writes to audio RAM) or
+   `DSP_STEPS=1 tools/compare/probes/dsp-reads.mts` (`$F3` accesses) at a key: both print the S-DSP step each access
+   meets, MesenCE minus recomp, by opcode.
+
+## Review findings answered (2026-12-01)
+- *Reads meet the S-DSP early (dp+X RMW, abs+X/Y, [dp+X], [dp]+Y, vectors, INCW/DECW high byte):* fixed, one table for
+  reads and writes.
+- *A kCases row per family:* one row per table row with a moved access, plus plain rows; loads in a second table.
+- *Per-access cost:* switches cached in `Apu`; bench numbers above.
+- *Message must say `$F1`/`$F3`/`$FA`-`$FC` writes move too:* it does, with reads and ports.
+- *Only measured on Evermore:* still true; no other port's comparison was run (no reference runs for them here).
+- *Diagnostics patch missing:* committed as `10-sdsp-diagnostics.patch`, refreshed for the final code.
+- *ROM-free commands first, failures on main:* above.
+- *Claims wider than the table:* narrowed to the replays and key ranges in the table; 04's absence explained.
+- *Number collides with 09, no README row:* renumbered to 10, row added.
+- *C test fails instead of skipping with access cycles off:* skips now. *assert() in the voice test:* explicit checks.
+  *Unused `import sys`:* dropped. *Voice test not in `run_c_tests.sh`:* added.
+- *Comment cites MesenCE / push comment wrong / `apu_dspTo` comment stale / `$F3` synced twice:* reworded; the push is now
+  "a dummy read first"; one sync per access at the top of `apu_cpuRead` / `apu_cpuWrite`.
+- *Long PR title joining two changes:* shorter title; the BRR commit can be split off.
+
+## Doubts
+- The table comes from the documented cycle order, not from a logic analyser. One row is less certain than the rest:
+  `[dp]+Y` with the idle after the pointer (pointer on 2 and 3, data on 5); with the idle before it, the pointer reads would
+  be on 3 and 4 and the data access is on 5 either way.
+- The core still leaves out TSET1/TCLR1's second read of the operand and the dummy reads of the next opcode byte; neither
+  touches state the S-DSP shares unless the operand is `$F3` or a timer counter.
+- EI and DI take 3 cycles on the S-SMP and 2 in the core's `cyclesPerOpcode`; they make no access, so this PR leaves it.
+- Measured on one game.

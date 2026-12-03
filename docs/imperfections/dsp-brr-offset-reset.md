@@ -1,7 +1,7 @@
 # BRR Offset at Power-On
 
 **Status:** fixed in our glue (2026-11-30, `DspVoicesAtPowerOn` in `src/game_rtl.c`); the framework fix is on the PR branch
-`round2/dsp-voice-fidelity` ([../pr/09-sdsp-sync.md](../pr/09-sdsp-sync.md)). Showed in `compare --sound` only.
+`round2/dsp-voice-fidelity` ([../pr/10-sdsp-sync.md](../pr/10-sdsp-sync.md)). Showed in `compare --sound` only.
 
 ## What happened
 A voice's BRR offset starts at 1 on MesenCE and 0 in snesrecomp's per-clock S-DSP (`dsp_clock.c`, its reset). All 8 voices
