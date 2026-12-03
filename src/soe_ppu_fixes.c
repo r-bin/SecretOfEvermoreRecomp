@@ -17,6 +17,7 @@
 
 #include <stdbool.h>
 #include <stdint.h>
+#include <stdlib.h>
 #include <string.h>
 
 #include "common_rtl.h"
@@ -129,11 +130,21 @@ static const bool s_vram_fix = false;
 #else
 static const bool s_vram_fix = true;
 #endif
+/*
+ * The framework's CGRAM rule (SOE_FW_PPU_RENDER_CGRAM_WRITES) moves a write during rendering to the backdrop only while no
+ * sub screen layer is on, and leaves every other one at the CPU's address. MesenCE moved the 349 bytes of replay 05's fade
+ * DMA (key 2991, first Mode 7 field) to colour 0 with a sub screen layer on, so the fix here still takes a DMA the framework
+ * leaves; with the framework's switch off, neither does it (docs/imperfections/cgram-writes-during-rendering.md).
+ */
+static bool cgram_fix_for_dma(void) {
 #ifdef SOE_FW_PPU_RENDER_CGRAM_WRITES
-static const bool s_cgram_fix = false;
+    static int fw = -1;
+    if (fw < 0) { const char *e = getenv("SNESRECOMP_PPU_RENDER_CGRAM_WRITES"); fw = !(e && e[0] == '0'); }
+    return fw && (g_ppu->screenEnabled[1] & 0x1f) != 0;
 #else
-static const bool s_cgram_fix = true;
+    return true;
 #endif
+}
 
 static bool arm_dma_fix(const DmaChannel *c, uint64_t start, uint64_t total) {
     if (c->bAdr == 0x18 || c->bAdr == 0x19) {
@@ -145,7 +156,7 @@ static bool arm_dma_fix(const DmaChannel *c, uint64_t start, uint64_t total) {
         return true;
     }
     if (c->bAdr != 0x22 || c->mode != 0 || !c->size) return false;
-    if (!s_cgram_fix) return true;
+    if (!cgram_fix_for_dma()) return true;
     s_cgram_dma.pending = true;
     s_cgram_dma.second = g_ppu->cgramSecondWrite;
     s_cgram_dma.pointer = g_ppu->cgramPointer;
