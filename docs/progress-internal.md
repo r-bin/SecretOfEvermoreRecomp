@@ -12,6 +12,7 @@ committed replays never do, and most fixes of 2026-11-04 came from them (below).
 | `02-newgame-boy-available.evsmv` | power-on with a save file | battery RAM (`# sram:`) |
 | `04-newgame-flowers.mmo` | a reset of a running console | a save state |
 | `05-flowers-from-state.mmo`, `06-flowers-raptors.mmo`, `07-alchemy-boy-dog-from-state.mmo` (2026-11-10: items from the practice cheats in the state, much alchemy cast by the Boy and by the Dog) | a mid-game save state | a save state |
+| `08-mode7-from-state.mmo` (2026-12-03: 2,714 polls, ~45 s, for basic Mode 7 experiments) | a mid-game save state (with battery RAM) | a save state and battery RAM |
 | `03-complete-run-7h.evsmv` | power-on, 7 hours | does not stay in sync with MesenCE: never a parity or native-share test |
 
 Measured 2026-11-04/05 unless a section says otherwise; the native share, speed and bound C sections are the measurements behind
