@@ -53,21 +53,23 @@ the final combined build.
 6. Mode 7 + HD Mode 7 on the final build.
 7. Rebuild `round2/develop`, regenerate `framework/snesrecomp.patch`, sweep, commit to recomp `develop`.
 
-## Resume here (2026-12-03, stopped at the usage limit)
+## State (2026-12-03, evening): PRs prepared, final test next
 
-Workflow `wf_a8bfd474-b62` (5 agents) was cut off before any agent reported; nothing was verified. Its worktrees are
-in the session scratch `cbd5c737-…/scratchpad/` (`native-*`, `dsp-*`, `register-*`, `sync02-*`, `m7-*`). What each left:
+| Branch | Head | Tests (ROM-free, 2026-12-03) | PR text |
+|---|---|---|---|
+| `round2/native-region-paced` | `728849dd` + `018a4160` (squashed, review fixed) | pytest 58 passed; interp816 89/89, bridge 572/572, frameless 11/11 + 9/9 | [09](09-native-region-paced.md) |
+| `round2/dsp-voice-fidelity` | `f19bdb21`, `0165a0f5`, `c60fad58` | pytest 3 passed; both S-DSP C sections PASS; bench no slower than main | [10](10-sdsp-sync.md) (replay 01 row pending) |
+| `round2/register-fidelity` | 7 commits, `504cda2d`..`6356dc5c` | pytest 24 passed; register fidelity, beam events, DMA beam PASS | [11](11-register-fidelity.md) |
+| `round2/brightness-rule` (#281) | `4dada827` | (2026-11-29) GPU test under both rules | [05](05-brightness-rule.md) |
 
-| Line | State | Next |
-|---|---|---|
-| native | snesrecomp `round2/native-region-paced` rewritten to 2 commits (`728849dd` compiled I/O + tables + prologue, `018a4160` frameless entry); combined branch `round2/native-combined` (+ #281) | check both blocking findings are fixed, run the tests, measure 01 sync + native share |
-| dsp | snesrecomp `round2/dsp-voice-fidelity` still `c60fad58`; recomp `fx/dsp-sync`: PR doc renamed to 10 + diagnostics patch (WIP commits) | the remaining review findings (register-write timing, cost bench, tests), measure 01 + 04 |
-| register | snesrecomp `round2/register-fidelity` squashed to 7 commits (`504cda2d`…`6356dc5c`; auto-joypad rewritten as "decide each field's read once, at its own clock"); combined `round2/develop-register` | PR doc for all rules, run the tests, confirm 01 + 04 |
-| sync02 | **02 is in sync to its end** on the dev build when each run has its own folder: native, `--interpreted` and without frameless entry, all 23,756 keys (picture fades only). The 17,109 split was most likely the harness (shared exe/mod folder in the sweep). Without the register switches it parts at 20,197. Harness fix: recomp `r2glue/harness-03` `1840772` (each recomp run in a folder of its own) | confirm with a rerun after the fix |
-| mode7 / 05 / 03 | recomp `r2glue/harness-03` (`1840772` + WIP); `r2glue/cgram-sub-screen` WIP in `src/soe_ppu_fixes.c` for 05's CGRAM at 2,992-3,065 (unverified) | verify the CGRAM fix on 05, run 03 once, check Mode 7 + HD Mode 7 |
+`round2/develop` rebuilt from these four (`1156f02a`, old one `backup/round2-develop-2026-12-01`); recomp
+`framework/snesrecomp.patch` regenerated from it (`baee68a`). `integrate` also has the harness fix for replay 03
+(`r2glue/harness-03`). On macOS `run_c_tests.sh` stops at the `recomp-net` lobby section on main too (not ours).
 
-Then: rebuild `round2/develop` from the fixed branches (+ #281 for the picture), regenerate `framework/snesrecomp.patch`,
-sweep all replays, native share per replay, commit to recomp `develop`. Nothing is pushed.
+Not merged yet: `r2glue/cgram-sub-screen` (glue workaround for 05's CGRAM at 2,992-3,065, unverified).
+
+Next: full sweep on `build-dev` (all replays, every region incl. picture), native share per replay, 05 with and
+without the CGRAM workaround, 03 once, Mode 7 + HD Mode 7; then fill the result tables and commit to recomp `develop`.
 
 ## Log
 
