@@ -7,14 +7,42 @@ into as few `round2/*` PR branches as possible. Mode 7 and HD Mode 7 are checked
 
 This file is the running log. Newest state first in each table; details stay in the PR docs and imperfection files.
 
+## State (2026-12-05)
+
+Round 2 is **finished locally and delivered nowhere**. Each PR, and the fix that is not a PR:
+
+| # | Fix | Kind | Branch / commit | In combined build | Pushed | Upstream PR |
+|---|---|---|---|---|---|---|
+| [09](09-native-region-paced.md) | native share: compiled I/O, jump tables, opt-in frameless entry | snesrecomp PR | `round2/native-region-paced` | yes | no | none (replaces #283's old text, owner's OK) |
+| [10](10-sdsp-sync.md) | S-DSP sync: BRR offset, RAM accesses at their own cycle | snesrecomp PR | `round2/dsp-voice-fidelity` | yes | no | none |
+| [11](11-register-fidelity.md) | PPU/CPU register rules + late auto-joypad enable | snesrecomp PR | `round2/register-fidelity` | yes | no | none |
+| [12](12-vram-word-journal.md) | tiles drawn a frame late: 16-bit `STA $2118` went past the raster journal | snesrecomp PR | `round2/vram-word-journal` `96d560cf` | yes | no | none |
+| [05](05-brightness-rule.md) | MesenCE's brightness rule (+ shader fix) | snesrecomp PR | `round2/brightness-rule` | yes | no (fix not pushed) | #281, changes requested |
+| — | replay 07's 3 frames: compare runs keep the hardware sprite limit | recomp glue, not a PR ([sprite-limits-in-compare.md](../imperfections/sprite-limits-in-compare.md)) | `round2/to-develop` `89565f5` (`CmpInit`, `src/game_rtl.c`) | yes | no | — |
+
+- **Combined framework:** snesrecomp `round2/develop` `140e6eea` = main `f970cbfb` + 09, 10, 11, 12, #281.
+  `framework/snesrecomp.patch` is regenerated from it (`89565f5`).
+- **Recomp:** everything is on branch `round2/to-develop` (= `develop` + `integrate` + the 2026-12-05 picture fixes). It is
+  **not merged into `develop`**: the main checkout holds another session's uncommitted edits to files the merge touches
+  (`src/soe_bindings.c`, `docs/bugs-and-todos.md`, among others).
+- **Result:** see [Result with the picture fixed](#result-with-the-picture-fixed-2026-12-05). Replays 01, 02, 05, 06 and 07
+  have every memory and the picture identical at every NMI. ctest passes 8/8.
+
+**Next steps, each one waiting for the owner's OK:**
+
+1. Merge `round2/to-develop` into `develop` once the other session has committed.
+2. Push the five snesrecomp branches to the fork.
+3. Open 09, 10, 11 and 12. Answer on #281 and #283, close #283's old text.
+4. Then update the [tracker](README.md#tracker) with the PR numbers.
+
 ## Where things are
 
 | What | Where |
 |---|---|
-| snesrecomp PR branches (local, not pushed) | `round2/native-region-paced`, `round2/dsp-voice-fidelity`, `round2/register-fidelity`, plus the open `round2/brightness-rule` (#281) |
-| Combined framework | snesrecomp `round2/develop` = `origin/main` `f970cbfb` + the PR branches |
-| Recomp glue | branch `integrate` (merges the six `r2glue/*` branches); built with `SNESRECOMP_ROOT=<round2/develop worktree>` into `build-dev` |
-| PR texts | [README.md](README.md): [09](09-native-region-paced.md) native-region-paced, [10](10-sdsp-sync.md) S-DSP sync, [11](11-register-fidelity.md) register fidelity, [05](05-brightness-rule.md) brightness (#281) |
+| snesrecomp PR branches (local, not pushed) | `round2/native-region-paced`, `round2/dsp-voice-fidelity`, `round2/register-fidelity`, `round2/vram-word-journal`, plus the open `round2/brightness-rule` (#281) |
+| Combined framework | snesrecomp `round2/develop` `140e6eea` = `origin/main` `f970cbfb` + the PR branches |
+| Recomp glue | branch `integrate` (merges the `r2glue/*` branches), then `round2/to-develop` (+ the sprite-limit compare fix); built with `SNESRECOMP_ROOT=<round2/develop worktree>` into `build-dev` |
+| PR texts | [README.md](README.md): [09](09-native-region-paced.md) native-region-paced, [10](10-sdsp-sync.md) S-DSP sync, [11](11-register-fidelity.md) register fidelity, [12](12-vram-word-journal.md) VRAM word journal, [05](05-brightness-rule.md) brightness (#281) |
 
 ## PR set
 
@@ -23,6 +51,7 @@ This file is the running log. Newest state first in each table; details stay in 
 | `round2/native-region-paced` | compiled I/O, (abs,X) jump tables, top-of-stack prologue; opt-in frameless entry | native share (main alone: ~38-42 % compiled, ~70 % with C) | ready: review fixed, tests pass (PR 09) |
 | `round2/dsp-voice-fidelity` | BRR offset 1 after reset; SPC700 RAM accesses meet the S-DSP on their own cycle | ARAM, S-DSP registers and state | ready: review fixed, tests pass (PR 10) |
 | `round2/register-fidelity` | PPU/CPU register rules (15-bit CGRAM, PPU2/$4212 open bus, DMA beam per byte, CGRAM/VRAM write rules) + late auto-joypad enable | WRAM/VRAM/CGRAM on 04 (reset start) and later | ready: review fixed, tests pass (PR 11) |
+| `round2/vram-word-journal` | compiled 16-bit `STA $2118` as two byte writes through `ppu_write` (and so the raster journal) | the picture only (tiles a field late) | ready: test passes (PR 12) |
 | `round2/brightness-rule` (#281) | MesenCE's truncating brightness as an option | the picture only (fades) | open upstream, shader fix done |
 
 ## Result with the picture fixed (2026-12-05)
@@ -92,6 +121,9 @@ in the flight show the ship over the rotated, scaled ground, the room before it 
 (`r2glue/harness-03`). On macOS `run_c_tests.sh` stops at the `recomp-net` lobby section on main too (not ours).
 
 ## Log
+
+- 2026-12-05: state of every PR written down ([State](#state-2026-12-05)). Picture fixed earlier the same day: PR 12 and
+  the compare's sprite limits.
 
 - 2026-12-03 evening: PRs prepared; final build compared on 01, 02, 05, 06, 07 (above); native measured; Mode 7 and HD Mode 7 checked; CGRAM sub screen fix merged.
 

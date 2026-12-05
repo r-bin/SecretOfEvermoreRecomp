@@ -4,7 +4,7 @@ Every change we made to snesrecomp, as the pull requests they should become. One
 required and how to reproduce it. A change stays only if it is required, not game specific and useful to future games; the
 rest is in [Not proposed](#not-proposed).
 
-Upstream: https://github.com/RetroPortingToolKit/snesrecomp. Measured 2026-11-07 on main `816bc5ac` plus our stack; pinned on main `e9c20732` (2026-11-10), then `80a41241` (2026-11-11), and since 2026-11-28 pinned on main `4175d146` (which includes #278, #279, #284, and #296).
+Upstream: https://github.com/RetroPortingToolKit/snesrecomp. Measured 2026-11-07 on main `816bc5ac` plus our stack; pinned on main `e9c20732` (2026-11-10), then `80a41241` (2026-11-11), since 2026-11-28 on main `4175d146` (which includes #278, #279, #284, and #296), and since round 2 (2026-11-29) on main `f970cbfb`. Round 2 (PRs 09-12 and #281): the state of every PR and the next steps are in [round2-progress.md](round2-progress.md#state-2026-12-05).
 
 ## Tracker
 
