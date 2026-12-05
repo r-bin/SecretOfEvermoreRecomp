@@ -1,6 +1,6 @@
 # 10. S-DSP state in sync: voice power-on, every SPC700 access on the S-SMP's cycle
 
-**Status:** pushed, not opened (2026-12-05: branch `round2/dsp-voice-fidelity` `a9f74adc` on the fork r-bin/snesrecomp; create link: https://github.com/RetroPortingToolKit/snesrecomp/compare/main...r-bin:snesrecomp:round2/dsp-voice-fidelity?expand=1. Drafted 2026-12-01; tests rechecked 2026-12-05 on the branch: pytest 7 passed; the two new tests fail on main `11d58148`). Four
+**Status:** **open** as [#402](https://github.com/RetroPortingToolKit/snesrecomp/pull/402) (opened 2026-12-05: branch `round2/dsp-voice-fidelity` `a9f74adc` on the fork r-bin/snesrecomp; create link: https://github.com/RetroPortingToolKit/snesrecomp/compare/main...r-bin:snesrecomp:round2/dsp-voice-fidelity?expand=1. Drafted 2026-12-01; tests rechecked 2026-12-05 on the branch: pytest 7 passed; the two new tests fail on main `11d58148`). Four
 commits on main `11d58148` (rebased 2026-12-05 from `f970cbfb`, old tip `round2-f970/dsp-voice-fidelity`). Kind: **sync** (the S-DSP side only; WRAM, VRAM, CGRAM, OAM and SRAM were already
 identical on main). Renumbered from 09 (09 is [09-native-region-paced.md](09-native-region-paced.md)).
 

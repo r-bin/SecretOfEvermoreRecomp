@@ -1,6 +1,6 @@
 # 12. 16-bit VRAM stores through the byte path
 
-**Status:** pushed, not opened (2026-12-05: branch `round2/vram-word-journal` `f8e8d0d5` on the fork r-bin/snesrecomp;
+**Status:** **open** as [#404](https://github.com/RetroPortingToolKit/snesrecomp/pull/404) (opened 2026-12-05: branch `round2/vram-word-journal` `f8e8d0d5` on the fork r-bin/snesrecomp;
 create link: https://github.com/RetroPortingToolKit/snesrecomp/compare/main...r-bin:snesrecomp:round2/vram-word-journal?expand=1).
 One commit on main `11d58148` (still upstream's newest on 2026-12-05; 5 files, +83/-25; rebased 2026-12-05 from `96d560cf`
 on `f970cbfb`, unchanged). Kind: **picture** (no memory changes). Merged into `round2/develop` (`c9535fc5`, the one conflict with PR 11 resolved by

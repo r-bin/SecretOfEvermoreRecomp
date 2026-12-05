@@ -1,6 +1,6 @@
 # 11. PPU and CPU register fidelity
 
-**Status:** pushed, not opened (2026-12-05: branch `round2/register-fidelity` `0d83bd0a` on the fork r-bin/snesrecomp;
+**Status:** **open** as [#403](https://github.com/RetroPortingToolKit/snesrecomp/pull/403) (opened 2026-12-05: branch `round2/register-fidelity` `0d83bd0a` on the fork r-bin/snesrecomp;
 create link: https://github.com/RetroPortingToolKit/snesrecomp/compare/main...r-bin:snesrecomp:round2/register-fidelity?expand=1). Seven commits on main `11d58148` (still upstream's newest on 2026-12-05; 12 files, +616/-32;
 rebased 2026-12-05 from `f970cbfb` without conflicts or changes, old tip `round2-f970/register-fidelity`). Kind: **sync** (CPU-side memories). It replaces the drafts
 `round2/ppu-register-fidelity` (six PPU/register rules, review of 2026-12-01) and `round2/auto-joypad-enable` (the old

@@ -1,6 +1,6 @@
 # 5. MesenCE's brightness rule as an option
 
-**Status:** pushed, not opened (2026-12-05: branch `round2/brightness-rule` `4b194663` on the fork r-bin/snesrecomp, two
+**Status:** **open** as [#405](https://github.com/RetroPortingToolKit/snesrecomp/pull/405), replacing #281 (opened 2026-12-05: branch `round2/brightness-rule` `4b194663` on the fork r-bin/snesrecomp, two
 commits on main `11d58148`: `2e357aae` the switch, `4b194663` the shader follows it; create link:
 https://github.com/RetroPortingToolKit/snesrecomp/compare/main...r-bin:snesrecomp:round2/brightness-rule?expand=1).
 It answers mstan's review on https://github.com/RetroPortingToolKit/snesrecomp/pull/281 (changes requested: the HD Mode 7

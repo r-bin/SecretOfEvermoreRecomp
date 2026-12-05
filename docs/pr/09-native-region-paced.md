@@ -1,6 +1,6 @@
 # 9. Region-paced code that stays native: compiled I/O and frameless resume
 
-**Status:** pushed, not opened (2026-12-05: branch `round2/native-region-paced` `0aa8f1c6` on the fork r-bin/snesrecomp; create link: https://github.com/RetroPortingToolKit/snesrecomp/compare/main...r-bin:snesrecomp:round2/native-region-paced?expand=1. Drafted 2026-11-30; review findings of 2026-12-01 fixed 2026-12-03). Kind: **performance only**: no emulated state changes; more of the game runs
+**Status:** **open** as [#401](https://github.com/RetroPortingToolKit/snesrecomp/pull/401), replacing #283's frameless entry (opened 2026-12-05: branch `round2/native-region-paced` `0aa8f1c6` on the fork r-bin/snesrecomp; create link: https://github.com/RetroPortingToolKit/snesrecomp/compare/main...r-bin:snesrecomp:round2/native-region-paced?expand=1. Drafted 2026-11-30; review findings of 2026-12-01 fixed 2026-12-03). Kind: **performance only**: no emulated state changes; more of the game runs
 compiled. It replaces PR 8 ([08-compiled-io.md](08-compiled-io.md)) and the frameless part of #283
 ([04-compiled-resume.md](04-compiled-resume.md)): one branch, because neither reaches the goal alone.
 
