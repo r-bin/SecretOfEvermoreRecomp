@@ -51,7 +51,7 @@ Round 2 is **finished locally and delivered nowhere**. Each PR, and the fix that
 | [05](05-brightness-rule.md) | MesenCE's brightness rule (+ shader fix) | snesrecomp PR | `round2/brightness-rule` `4b194663` | yes | **yes** (fork, 2026-12-05) | #281, changes requested; replacement not opened yet (link in [05](05-brightness-rule.md)) |
 | — | replay 07's 3 frames: compare runs keep the hardware sprite limit | recomp glue, not a PR ([sprite-limits-in-compare.md](../imperfections/sprite-limits-in-compare.md)) | `round2/to-develop` `89565f5` (`CmpInit`, `src/game_rtl.c`) | yes | no | — |
 
-- **Combined framework:** snesrecomp `round2/develop` `c9535fc5` = main `11d58148` + 09, 10, 11, 12, #281 (before the
+- **Combined framework:** snesrecomp `develop` = `round2/develop` `c9535fc5` (local `develop` moved there 2026-12-05; the fork's `develop` still holds the old stack until pushed) = main `11d58148` + 09, 10, 11, 12, #281 (before the
   rebase: `140e6eea` on `f970cbfb`, kept as `round2-f970/develop`). `framework/snesrecomp.patch` is regenerated from it.
 - **Recomp:** `develop` fast-forwarded to `round2/to-develop` `bf4f6da` (2026-12-05): `integrate` + the 2026-12-05 picture
   fixes + pin `11d58148`. Another session's uncommitted convenience-mod edits (`src/soe_bindings.c`,
