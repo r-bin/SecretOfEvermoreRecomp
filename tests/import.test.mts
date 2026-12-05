@@ -8,6 +8,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { importSeeds, importBoundC } from '../tools/import.mts';
+import { generate, parseSelection, withHleBlock, HLE_BEGIN, HLE_END, type ManifestRow } from '../tools/bindings.mts';
 
 const scratch = mkdtempSync(join(tmpdir(), 'import-units-'));
 let passed = 0, failed = 0;
@@ -43,7 +44,7 @@ test('bound C: the CMake list and every header, old files gone, a missing file r
     write(join(source, '8F', '8FA914_plane.c'), 'plane\n');
     write(join(source, '8F', 'unbound.c'), 'not listed\n');
     write(join(source, 'include', 'soe_ram.h'), 'ram\n');
-    assert.deepStrictEqual(importBoundC(source, root), { files: 3 });
+    assert.deepStrictEqual(importBoundC(source, root), { files: 3, bindings: 0 });
     const bound = join(root, 'src', 'bound-c');
     assert.strictEqual(readFileSync(join(bound, '80', '80859B_rng.c'), 'utf8'), 'rng\n');
     assert.ok(existsSync(join(bound, 'include', 'soe_ram.h')) && existsSync(join(bound, 'README.md')));
@@ -51,6 +52,42 @@ test('bound C: the CMake list and every header, old files gone, a missing file r
     rmSync(join(source, '8F', '8FA914_plane.c'));
     assert.throws(() => importBoundC(source, root), /8FA914_plane/);
     assert.ok(existsSync(join(bound, '8F', '8FA914_plane.c')), 'a refused import leaves the old copy');
+});
+
+test('bound C: the manifest\'s files come too, and the manifest itself', () => {
+    const root = join(scratch, 'm-root'), source = join(scratch, 'm-c'), mf = join(scratch, 'bindings.json');
+    write(join(root, 'CMakeLists.txt'), 'set(SOE_BOUND_C 80/80859B_rng.c)\n');
+    write(join(source, '80', '80859B_rng.c'), 'rng\n');
+    write(join(source, '8F', '8FAB92_dog.c'), 'dog\n');
+    write(join(source, 'include', 'soe.h'), 'h\n');
+    write(mf, JSON.stringify({ format: 1, bindings: [{ file: 'reconstructed-c/8F/8FAB92_dog.c' }] }));
+    assert.deepStrictEqual(importBoundC(source, root, 'x', mf), { files: 3, bindings: 1 });
+    assert.ok(existsSync(join(root, 'src', 'bound-c', '8F', '8FAB92_dog.c')) && existsSync(join(root, 'src', 'bound-c', 'bindings.json')));
+});
+
+const row = (o: Partial<ManifestRow>): ManifestRow => ({ name: 'dog', file: 'reconstructed-c/8F/8FAB92_dog.c', entry: '8FAB92', body: '8FAB94',
+    ret: 'RTL', m8: false, x8: false, wdb: true, bound: 3200, blockers: [], ...o });
+
+test('bindings: a row, an hle line and the file per selected name; blockers, loops and unknown names refused', () => {
+    const sel = parseSelection('# c\ndog\nloop bound=900  # measured\nnoloop\nblocked\nghost\n');
+    const g = generate([row({}), row({ name: 'loop', entry: '90A000', body: '90A002', ret: 'RTS', m8: true, wdb: false, bound: null, file: 'reconstructed-c/90/90A000_loop.c' }),
+        row({ name: 'noloop', bound: null }), row({ name: 'blocked', blockers: ['3 branches and no SOE_AT marks'] })], sel);
+    assert.ok(g.inc.includes('X(LEAF_DOG, dog, 0xAB92, 0xAB94, true, false, true, 3200)'));
+    assert.ok(g.inc.includes('X(LEAF_LOOP, loop, 0xA000, 0xA002, false, true, false, 900)'));
+    assert.deepStrictEqual(g.hle.map(l => l.split(' ').slice(0, 4).join(' ')), ['hle 8FAB92 HleLeaf_dog body=8FAB94', 'hle 90A000 HleLeaf_loop body=90A002']);
+    assert.ok(g.hle[1].endsWith('(measured)'));
+    assert.ok(g.cmake.includes('set(SOE_GENERIC_C\n    8F/8FAB92_dog.c\n    90/90A000_loop.c)'));
+    assert.deepStrictEqual(g.refused.map(r => r.split(':')[0]), ['noloop', 'blocked', 'ghost']);
+    assert.throws(() => parseSelection('dog\ndog\n'), /twice/);
+    assert.throws(() => parseSelection('dog speed=1\n'), /unknown option/);
+});
+
+test('bindings: the generated hle block replaces itself and keeps the rest', () => {
+    const once = withHleBlock('# head\nfunc 8CF170 x\n', ['hle 1', 'hle 2']);
+    assert.ok(once.startsWith('# head\nfunc 8CF170 x\n\n' + HLE_BEGIN + '\nhle 1\nhle 2\n' + HLE_END));
+    const twice = withHleBlock(once + '# tail\n', ['hle 3']);
+    assert.strictEqual((twice.match(/^hle /gm) || []).length, 1);
+    assert.ok(twice.includes('# tail') && twice.includes('func 8CF170'));
 });
 
 test('annotate: routine and instruction comments, a second run replaces them', () => {

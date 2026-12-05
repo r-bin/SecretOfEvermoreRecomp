@@ -1,226 +1,81 @@
 ---
 name: c-bindings
-description: Use when integrating, adapting, or verifying routines bound to reconstructed C: what to check in the plugin repo, hle directives, src/soe_bindings.c glue, fast replay-01 verification, mutation controls, and updating progress-internal.md.
+description: Use when binding a routine to reconstructed C, changing src/soe_bindings.c, src/soe_cost.c or recomp/bindings.txt, or proving a binding (replays, mutation controls, progress-internal.md).
 applyTo: "**"
 ---
 
-# Skill: Reconstructed C Bindings Integration & Verification
+# Skill: C bindings
 
-Docs: `docs/game-rtl.md` §4b (architecture & proof rules), `docs/progress-internal.md` (metrics & Bound C table),
-`docs/testing.md` (replays & controls), `docs/setup.md` (import & regen).
+Docs: `docs/game-rtl.md` §4b (how a binding stays exact: admission, cost walk, calls, I/O), `docs/progress-internal.md`
+("Bound C": one row per binding and its proof), `docs/testing.md` (replays), `docs/setup.md` §4 (import and regen),
+`docs/c-port.md` (the plan: every routine as C).
 
----
+## 1. Who owns what
 
-## 1. Architecture & Division of Responsibility
+- **everscript-vscode** writes the C (`reconstructed-c/<bank>/`, skill `c-style`), proves it per routine (G1,
+  `tools/c-to-rom/g1.mts`), marks its blocks (`SOE_AT`), and exports the seeds and the **bindings manifest**
+  (`npm run recomp` → `out/recomp/asar/recomp/bindings.json`, `tools/c-to-rom/manifest.mts`: one row per `SOE_BIND`,
+  with entry, body, widths, DB gate, bound and its **blockers**).
+- **This repository** chooses what runs as C (`recomp/bindings.txt`), generates the glue from the manifest
+  (`tools/bindings.mts`), and proves it in the game (replays against MesenCE, mutation controls). The C is never edited
+  here: `src/bound-c/` is an imported copy.
 
-Routines run as reconstructed C instead of recompiled ROM code (`hle_func`, `docs/game-rtl.md` §4b).
+## 2. Bind a routine (the default: one line)
 
-- **Plugin Repo (`everscript-vscode` or `c-bindings`)**:
-  - Authorship of clean C under `reconstructed-c/<bank>/`.
-  - Reconstructed C quality standards (skill `c-style`): types, structs, enums, no magic numbers.
-  - G1 parity verification against ROM disassembly (`node tools/c-to-rom/g1.mts <name>`).
-  - `SOE_AT(pc)` marks for cycle costing.
-  - Seed export via `npm run recomp`.
-- **Recomp Repo (`SecretOfEvermoreRecomp`)**:
-  - Imports C code and seed directives via `node tools/import.mts --from <checkout>`.
-  - Configures `SOE_BOUND_C` in `CMakeLists.txt` and `hle` entries in `recomp/seed-exclusions.txt`.
-  - Implements the machine adapter in `src/soe_bindings.c` (CPU context <-> `soe_regs`, deadline gating, mutation checks, and fallback paths).
-  - Proves bit-for-bit behavioral and timing parity against MesenCE across replays.
-  - Documents metrics and verification proofs in `docs/progress-internal.md`.
+1. In everscript-vscode: the routine's C has `SOE_BIND(name, 0xBBAAAA, RTL|RTS)`, G1 passes, and the manifest lists no
+   blocker for it (`node tools/c-to-rom/manifest.mts --summary`). Blockers and their fixes:
+   - **branches and no `SOE_AT` marks / branch targets without a mark**: a mark at the entry and at every branch target
+     the C takes (`node tools/c-to-rom/check-marks.mts`). The walk takes a branch exactly when its target is the next
+     mark, so a mark at a target the asm did not take is as wrong as a missing one.
+   - **I/O not through `soe_io_*`**, **raw `IO8/IO16`**: every `$21xx/$42xx/$43xx` access as `soe_io_read8/16`,
+     `soe_io_write8/16` (the ROM build is the same volatile access).
+   - **8-bit X at the entry**: not supported by the generic helper yet.
+2. Here: add the name to `recomp/bindings.txt`. A routine that loops needs `bound=<master clocks>`: measure it
+   (§4, `SOE_HLE_MEASURE`), take a margin, and say so in the note. `bound=999999` never fits a slice: bound but never
+   admitted (safe while unmeasured).
+3. `npm run recomp` there, `node tools/import.mts --from <checkout>` here (it runs `tools/bindings.mts`). A new name
+   changes the `hle` block, which the seeds read: run `npm run recomp` and the import **once more**, then
+   `tools/regen.sh` and `cmake --build build`. A changed row (bound, C) needs only the import and a build.
+4. Prove it (§4) and add its row to progress-internal.md, "Bound C".
 
----
+What the generic helper (`hle_leaf`) admits, and what the C may do: game-rtl.md §4b. In short: WRAM and ROM directly
+(`ROM8/16` follow the bus: a system bank below `$2000` is the WRAM mirror), I/O through `soe_io_*`, ROM code through
+`soe_call_rtl/rts` (the C must have done exactly what the asm did before each call), pushes the walk cannot know
+through `SOE_PUSH`. The C must leave S balanced: the helper aborts when the walk's S disagrees with the RTL.
 
-## 2. Pre-flight Checks (Plugin Repo C Code)
+**Hand-written helpers** (`Hle*` in `src/soe_bindings.c`) are for loop heads (`wait_for_nmi`, `field_spare_time_loop`),
+the stepped raycast, the RNG's combat-mod hook and the mod hook points. Do not add one for an ordinary routine.
 
-Before integrating a routine into `SecretOfEvermoreRecomp`, verify its C source in the plugin repo meets all binding constraints:
+## 3. Traps
 
-1. **G1 Parity Rating**: Must be verified equal to the ROM routine in the plugin repo (`npm test` / `g1.mts`).
-2. **`SOE_AT(pc)` Basic Block Marks**:
-   - `src/soe_cost.c` charges cycles by walking ROM instructions between `SOE_AT(pc)` marks.
-   - Every branch target, basic block start, and fall-through target after a conditional branch MUST have a matching `SOE_AT(0xXXXX)` mark.
-   - Missing marks result in missed cycle charges and subtle replay desyncs!
-3. **Calls to ROM code** (`soe_call_rtl`/`soe_call_rts`) work in the generic helper (`hle_leaf`, game-rtl.md §4b): the callee runs
-   on the clock; if it yields, the ROM code finishes the routine from behind the call. So the C must have done exactly what the asm
-   did before each call. A callee that is bound C runs as C. Hand-written helpers do not support calls.
-4. **Hardware and the stack**: I/O registers only through `soe_io_read8/16`/`soe_io_write8/16` (timed at the asm's instruction);
-   pushes of values the walk cannot know need `SOE_PUSH(pc, value)` in the C (stats: "UNKNOWN PUSH"). Any other access outside WRAM
-   and ROM aborts in `soe_bus`. C that changes S itself is not supported.
-4a. **Marks and host-only defects** G1 cannot see: run everscript-vscode's `node tools/c-to-rom/check-marks.mts <name>` (every taken
-   branch target needs a `SOE_AT`), no raw `SOE_FAR` pointers, `LONG16` (not `ROM16`) for `$8E:00xx,x` WRAM records.
-5. **Macro Argument Side Effects Trap**:
-   - Host macros (`ROM16()`, `ABS16()`, etc.) evaluate arguments multiple times. Never write `ROM16(table + compute_index(r))` — store to a local variable first!
+- `ABS16`, `DP16`, `LONG16` are macros that evaluate their arguments more than once: store an index in a local first.
+  `ROM8/16` are functions.
+- A DB-relative operand (`LDA $0E94`) must be `ABS16(r, 0x0E94)`, not `RAM16(0x0E94)`: with DB `$7F` they differ. The
+  manifest sets `wdb` (DB `$7E`/`$7F` only) for any DB-relative operand in the routine or its callees.
+- `TDC` is `r->a = r->d`, not 0.
+- A callee that yields hands the rest of the routine to the ROM ("left to the ROM at a call" in the stats): not a
+  failure, but a routine that is always left there never proves its C after the call.
+- Never use replay 03 (it does not sync). Iterate with replay 01; run 02 (ctest) before committing a batch.
 
----
+## 4. Prove
 
-## 3. Step-by-Step Binding Workflow in Recomp
+All under everscript-vscode's governor (`npm run govern -- -- <cmd>`, `--jobs 4` at most).
 
-### Step 1: Register in `CMakeLists.txt`
-Add the relative path of the C file to `set(SOE_BOUND_C ...)`:
-```cmake
-set(SOE_BOUND_C
-    ...
-    8F/8FA963_elevation_vector_shear_step.c
-)
-```
+| What | Command |
+|---|---|
+| C path ran, per binding (`in C`, `left to the ROM at a call`, `longest N clocks`, `PAST ITS BOUND`) | `node tools/compare/probes/run-stats.mts <rom> tools/compare/replays/01-no-inputs-1-loop.mmo --stats` |
+| Replays against their stored MesenCE runs | `ctest --test-dir build --output-on-failure` (01 and 02, plain and widescreen) |
+| Which bindings break a replay | `node tools/compare/bindings-proof.mts bisect <rom> [--replay 02-new-game-to-flowers] [--names a,b]` |
+| Mutation controls (the C's WRAM writes dropped, A flipped: must be caught) | `node tools/compare/bindings-proof.mts mutate <rom> [--replay ...]` |
+| A loop's bound | `SOE_HLE_MEASURE=1` with the stats run above (not exact: a probe only), then `bound=` above `longest` |
+| The walk's cost per instruction | `SOE_COST_TRACE=1` |
+| One line per generic C run (`enter`, `done`, `left at a call`) | `SOE_HLE_LOG=1` |
 
-### Step 2: Add Exclusion Directive in `recomp/seed-exclusions.txt`
-Add an `hle` line:
-```text
-hle <pc24> <HleFunction> body=<pc24_second_insn> <routine_name>, reconstructed-c/<bank>/... (G1-rated); <reason>
-```
-*Crucial Rule on `body=`*:
-- Always define `body=<second instruction PC>`.
-- If the routine entry cannot fit before the current slice's deadline, the helper executes the first instruction manually and yields to the compiled code at `body=`.
-- Without `body=`, fallback calls would have to be interpreted, dropping the game's native execution share!
+A binding counts as proven when the replays stay in sync, its C ran on them, and its mutation is caught;
+"bound, unproven" otherwise. Record either in progress-internal.md with the replay, the counts and the key.
 
-### Step 3: Import into Recomp
-Run the importer from the root of `SecretOfEvermoreRecomp`:
-```sh
-node tools/import.mts --from /path/to/everscript-vscode
-```
-This updates `src/bound-c/` and the seeds in `recomp/`.
-*(Tip for rapid local iteration)*: You can configure CMake with `-DSOE_RECONSTRUCTED_C=/path/to/reconstructed-c` to compile against live edits without running `import.mts` every iteration, but run `import.mts` prior to final testing and committing.
+## 5. Commit
 
-### Step 4: Implement Glue in `src/soe_bindings.c`
-1. **Declare Prototype** (under `#ifdef SOE_RECONSTRUCTED_C`):
-   ```c
-   void <routine_name>_bind(soe_regs r);
-   ```
-2. **Add Enum & Stats Entry**:
-   ```c
-   enum {
-       ...,
-       MY_ROUTINE,
-       BINDINGS
-   };
-   static struct { const char *name; ... } s_bind[BINDINGS] = {
-       ...,
-       { "my_routine" },
-   };
-   ```
-3. **Implement Helper Function**:
-   ```c
-   void HleMyRoutine(CpuState *cpu) {
-   #ifdef SOE_RECONSTRUCTED_C
-       stats_init();
-       // Check if execution fits before slice deadline (estimate max cycles)
-       if (fits(cpu, 250)) {
-           s_bind[MY_ROUTINE].c++;
-           // 1. Pack CpuState into soe_regs
-           soe_regs r = {
-               .a = cpu->a,
-               .x = cpu->x,
-               .y = cpu->y,
-               .s = cpu->s,
-               .d = cpu->d,
-               .db = cpu->db,
-               .flags = cpu->flags
-           };
-           // 2. Run bound C
-           my_routine_bind(r);
-           // 3. Mutate control check (verifies tests catch broken binding)
-           if (s_bind[MY_ROUTINE].mutate) {
-               r.a ^= 0x00FF; // or corrupt output register / WRAM result
-           }
-           // 4. Unpack soe_regs back into cpu
-           cpu->a = r.a;
-           cpu->x = r.x;
-           cpu->y = r.y;
-           cpu->flags = r.flags;
-           // Charge cycles calculated via soe_cost
-           soe_cost_charge(cpu);
-           return;
-       }
-   #endif
-       // Fallback: run 1st instruction & resume compiled execution at body
-       s_bind[MY_ROUTINE].compiled++;
-       run_rom_bytes(cpu, BODY_PC);
-   }
-   ```
-
-### Step 5: Regenerate & Build
-```sh
-bash tools/regen.sh --rom <rom>
-cmake --build build -j
-```
-
----
-
-## 4. Verification Discipline (Speed & Quality)
-
-> [!IMPORTANT]
-> **Iterate ONLY with Replay 01 (`01-no-inputs-1-loop.mmo`)!**
-> Replay 01 runs in under 1 minute and exercises title sequence, intro demos, movement, raycasts, NMI, sorting, audio fade, and RNG.
-> Never run long full-game replays or Replay 02 during iterative development. Only use another replay if the target routine is provably uncalled during Replay 01.
-
-### 1. Activity Verification (`SOE_HLE_STATS=1`)
-Confirm the C implementation is actually taking the C path:
-```sh
-SOE_HLE_STATS=1 build/SecretOfEvermoreSNESRecomp --no-launcher --script tools/compare/replays/01-no-inputs-1-loop.mmo <rom>
-```
-Look for the stats line on exit:
-```text
-[hle] my_routine: 14502 in C (12 across a refresh stop), 430 compiled
-```
-- **If `in C` == 0**: The binding never ran in C! Check whether:
-  - The routine is actually hit in Replay 01.
-  - The deadline check `fits(cpu, cost)` is too conservative or failing.
-  - The routine was not listed in `CMakeLists.txt` or `recomp/seed-exclusions.txt`.
-
-### 2. Lockstep Parity Verification (MesenCE vs Recomp)
-Run the automated comparison against stored or live MesenCE runs:
-```sh
-ctest --test-dir build -R replay_01 --output-on-failure
-```
-Or run the full comparator:
-```sh
-node tools/compare/compare.mts mesen recomp tools/compare/replays/01-no-inputs-1-loop.mmo --rom <rom> --verbose
-```
-Must match 100% bit-for-bit at every single NMI checkpoint!
-
-### 3. Mutation Control Verification (`SOE_HLE_MUTATE=<name>`)
-A binding only counts as proven if intentionally corrupting its output causes a detected failure:
-```sh
-SOE_HLE_MUTATE=my_routine node tools/compare/compare.mts mesen recomp tools/compare/replays/01-no-inputs-1-loop.mmo --rom <rom> --verbose
-```
-- **Must desync** and report the exact checkpoint key where the failure was caught (e.g., `caught at key 363`).
-- If mutating `r.a` does not cause a desync:
-  - The register may be dead/overwritten immediately by the caller.
-  - Mutate the specific output register or WRAM variable modified by the routine.
-  - Record the key where it was caught.
-
-### 4. Cycle Cost Debugging
-If a desync occurs with the uncorrupted binding:
-- Set `SOE_COST_TRACE=1` to print each basic block mark and instruction charge.
-- Check if any branch in the C code lacks a corresponding `SOE_AT(pc)` mark in the source C file.
-
----
-
-## 5. End-Testing & Documentation Before Commit
-
-Before committing and merging the new C binding:
-
-1. **Verify Replay 01 Passes**:
-   ```sh
-   ctest --test-dir build -R replay_01 --output-on-failure
-   ```
-2. **Update `docs/progress-internal.md`**:
-   Add a row to the table in `## Bound C`:
-   ```markdown
-   | `$8F:A963` `elevation_vector_shear_step` | 12,450 / 320 | not measured | to 14424 | caught at key 363 |
-   ```
-   - Record exact counts from `SOE_HLE_STATS=1`.
-   - Leave Replay 02 as `not measured` unless specifically needed.
-   - Record the mutation control catch key.
-3. **Update `docs/game-rtl.md`**:
-   Add the routine to the table in §4b with its address, C file, and proof note.
-4. **Git Staging Hygiene**:
-   - Only stage and commit:
-     - `CMakeLists.txt`
-     - `recomp/seed-exclusions.txt`
-     - `src/soe_bindings.c`
-     - `src/bound-c/` (if imported)
-     - `docs/progress-internal.md`
-     - `docs/game-rtl.md`
-   - Never commit `src/gen/`, ROM files, or `.mmo` files.
-
+Stage by path: `recomp/bindings.txt`, the generated `src/soe_leaves.inc`, `src/soe_leaves.cmake`, the `hle` block of
+`recomp/seed-exclusions.txt`, `recomp/bank*.cfg`, `src/bound-c/`, the docs. Never `src/gen/`, ROMs, or a replay that
+holds a save state (AGENTS.md rule 1).

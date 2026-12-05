@@ -1,0 +1,62 @@
+# The generic C bindings (tools/bindings.mts writes src/soe_leaves.inc, src/soe_leaves.cmake and the hle block of
+# seed-exclusions.txt from this list and everscript-vscode's manifest, src/bound-c/bindings.json).
+#   <name> [bound=<master clocks>] [# note]
+# bound= overrides the manifest's bound (instructions x 80, callees included); a routine that loops needs one. Proof per
+# binding: docs/progress-internal.md, "Bound C".
+
+snes_install_dummy_irq_vector
+vram_oam_buffer_dma_commit_on_nmi
+font_shift_left_4
+sub_8CA4F4
+sub_8CD224
+sub_8CA58A
+script_queue_thread
+wram_word_or_mask_at_x_plus_9
+sub_8CD291
+script_op_17_write_word_immediate
+sub_8CD781
+script_op_27_fade_out
+sub_8CE73A
+sub_8F9D86
+sub_8F9D1A
+calc_8way_direction_from_coordinate_deltas
+collision_step_success_commit
+dispatch_hit_reaction_and_knockback
+ai_companion_evaluate_target_candidate
+anim_record_init_from_script_ref
+elevation_dominant_axis_direction
+anim_op_sprite
+anim_op_mode
+anim_op_loop
+animation_script_read_two_offset_words
+animation_script_store_high_pc_byte
+anim_op_sprite2
+sub_90D342
+sub_90DE7B
+sub_90DD26
+dialogue_window_init_line_wrap_table bound=23120  # loops: bound by hand (2026-12-05)
+oam_dynamic_sprite_palette_slot_release bound=92240  # loops: bound by hand (2026-12-05)
+projectile_cluster_sync_master_id bound=56400  # loops: bound by hand (2026-12-05)
+alchemy_inventory_slots_clear bound=20560  # loops: bound by hand (2026-12-05)
+script_op_43_teleport bound=1680  # loops: bound by hand (2026-12-05)
+activate_background_tile_animation bound=1280  # loops: bound by hand (2026-12-05)
+script_entity_operand bound=17840  # loops: bound by hand (2026-12-05)
+spawn_eval_tile_plane_elevation bound=720  # loops: bound by hand (2026-12-05)
+calc_8way_direction_with_random_jitter
+dog_forage_random_timer_reset
+party_member_entity_state_reset
+companion_idle_sniff_and_scratch_random_dice_roll
+combat_hitbox_tables_and_collision_init bound=4000  # loops: bound by hand (2026-12-05)
+entity_go_to_sleep bound=2000  # loops: bound by hand (2026-12-05)
+physical_damage_into_pending_0x76
+entity_hp_add_clamped bound=1600  # loops: bound by hand (2026-12-05)
+ai_companion_pick_target bound=5520  # loops: bound by hand (2026-12-05)
+animation_step_direction_if_flag_2000 bound=960  # loops: bound by hand (2026-12-05)
+cuttable_grass_drain_pending_swaps bound=2800  # loops: bound by hand (2026-12-05)
+palette_family_reload_queue_process bound=1840  # loops: bound by hand (2026-12-05)
+alchemy_all_slots_frame_tick bound=2640  # loops: bound by hand (2026-12-05)
+sub_8FA463
+sub_8FA468
+sub_8FA471
+sub_8FA476
+sub_8FA47F

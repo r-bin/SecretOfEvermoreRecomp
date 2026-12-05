@@ -2,8 +2,9 @@
 // It reads a plugin checkout after its `npm run recomp` and copies:
 //   - the seeds: its out/recomp/asar/recomp/cfg/bank8x..9x.cfg replace ours, its data regions become one block in
 //     recomp/bank00.cfg (committed);
-//   - the bound C: the files in our CMake list SOE_BOUND_C and every header, from its reconstructed-c/ into
-//     src/bound-c/ (committed);
+//   - the bound C: its bindings manifest (out/recomp/asar/recomp/bindings.json, one row per SOE_BIND) to
+//     src/bound-c/bindings.json, every C file the manifest or our CMake list SOE_BOUND_C names and every header, from
+//     its reconstructed-c/ into src/bound-c/ (committed); then tools/bindings.mts regenerates the generic bindings;
 //   - the names for the generated C: its annotations.tsv into imported/ (text from the user's ROM: never committed;
 //     tools/regen.sh hands it to tools/annotate.mts).
 // Nothing here runs the plugin's code. The seeds read our recomp/seed-exclusions.txt and src/gen/program_manifest.json
@@ -38,12 +39,19 @@ export function importSeeds(seedDir: string, root: string, from = 'everscript-vs
     return { banks, regions: regions.length };
 }
 
-/** The C we bind: the files in CMake's SOE_BOUND_C and all headers, from the plugin's reconstructed-c/ into src/bound-c/. */
-export function importBoundC(source: string, root: string, from = 'everscript-vscode'): { files: number } {
+/** The C we bind or could bind: the manifest's files, CMake's SOE_BOUND_C and all headers, from the plugin's
+ * reconstructed-c/ into src/bound-c/, with the manifest itself. */
+export function importBoundC(source: string, root: string, from = 'everscript-vscode', manifestFile?: string): { files: number; bindings: number } {
     const list = /set\(SOE_BOUND_C\s+([^)]+)\)/.exec(readFileSync(join(root, 'CMakeLists.txt'), 'utf8'));
     if (!list) throw new Error('no SOE_BOUND_C in CMakeLists.txt');
     const target = join(root, 'src', 'bound-c');
-    const files = [...list[1].trim().split(/\s+/), ...readdirSync(join(source, 'include')).map(f => join('include', f))];
+    const manifest = manifestFile && existsSync(manifestFile) ? readFileSync(manifestFile, 'utf8') : null;
+    const rows: { file: string }[] = manifest ? JSON.parse(manifest).bindings : [];
+    const files = [...new Set([...list[1].trim().split(/\s+/), ...rows.map(r => r.file.replace(/^reconstructed-c\//, '')),
+        ...readdirSync(join(source, 'include')).map(f => join('include', f))])];
+    // headers beside the C (90/tilemap_viewport.h): every .h of a folder a copied file comes from
+    for (const dir of new Set(files.map(f => dirname(f)).filter(d => d !== 'include' && existsSync(join(source, d)))))
+        for (const h of readdirSync(join(source, dir))) if (h.endsWith('.h') && !files.includes(join(dir, h))) files.push(join(dir, h));
     const missing = files.filter(f => !existsSync(join(source, f)));
     if (missing.length) throw new Error('not in ' + source + ': ' + missing.join(', '));
     rmSync(target, { recursive: true, force: true });
@@ -51,9 +59,10 @@ export function importBoundC(source: string, root: string, from = 'everscript-vs
         mkdirSync(dirname(join(target, f)), { recursive: true });
         copyFileSync(join(source, f), join(target, f));
     }
+    if (manifest) writeFileSync(join(target, 'bindings.json'), manifest);
     writeFileSync(join(target, 'README.md'), 'Imported from everscript-vscode\'s `reconstructed-c/` (' + from + ') by `tools/import.mts`. '
         + 'Do not edit here: change the source there and import again.\n');
-    return { files: files.length };
+    return { files: files.length, bindings: rows.length };
 }
 
 /** "everscript-vscode 0.398.0 @ f2e9e183" (plus " (dirty)"): which plugin state was imported. */
@@ -84,7 +93,11 @@ function main() {
     }
     const what = describe(plugin);
     const seeds = importSeeds(seedDir, ROOT, what);
-    const bound = importBoundC(join(plugin, 'reconstructed-c'), ROOT, what);
+    const manifestFile = join(plugin, EXPORT, 'bindings.json');
+    if (!existsSync(manifestFile)) { console.error('import: no bindings manifest in ' + manifestFile + ': run `npm run recomp` in ' + plugin); process.exit(1); }
+    const bound = importBoundC(join(plugin, 'reconstructed-c'), ROOT, what, manifestFile);
+    const gen = spawnSync(process.execPath, [join(ROOT, 'tools', 'bindings.mts')], { stdio: 'inherit' });
+    if (gen.status !== 0) process.exit(gen.status ?? 1);
     let annotations = 'none';
     const table = join(plugin, EXPORT, 'annotations.tsv');
     if (existsSync(table)) {
@@ -92,8 +105,10 @@ function main() {
         copyFileSync(table, join(ROOT, 'imported', 'annotations.tsv'));
         annotations = 'imported/annotations.tsv';
     }
-    console.log(`import from ${what}:\n  seeds: ${seeds.banks} bank cfgs, ${seeds.regions} data regions\n  bound C: ${bound.files} files in src/bound-c/\n  names for the generated C: ${annotations}`);
-    console.log('Commit recomp/bank*.cfg and src/bound-c/; run tools/regen.sh for the new seeds and names.');
+    console.log(`import from ${what}:\n  seeds: ${seeds.banks} bank cfgs, ${seeds.regions} data regions\n  bound C: ${bound.files} files in src/bound-c/, manifest of ${bound.bindings} bindings\n  names for the generated C: ${annotations}`);
+    console.log('Commit recomp/bank*.cfg, src/bound-c/ and the generated bindings (src/soe_leaves.*, the hle block of\n'
+        + 'recomp/seed-exclusions.txt); run tools/regen.sh for the new seeds and names. A changed hle block needs the plugin\'s\n'
+        + '`npm run recomp` once more before the regen (the seeds read it).');
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) main();

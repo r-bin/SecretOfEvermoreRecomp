@@ -9,10 +9,13 @@
  *  - it charges the cycles the asm would charge on the path taken (6 master clocks per CPU cycle plus each bus
  *    access at its region's speed, as bus-exact compiled code does) and leaves S, registers, flags and the open
  *    bus as the RTL does;
- *  - it touches only WRAM, so the moment of each access inside the routine cannot be seen.
- * Otherwise the helper runs the routine's first instruction itself and yields to the scheduler at the second, a
- * compiled root (`body=` in recomp/seed-exclusions.txt), so the ROM bytes run compiled, exactly. Without the
- * reconstructed C the same path always runs.
+ *  - it touches WRAM and ROM directly, whose access times inside the routine cannot be seen, and I/O only through
+ *    soe_io_* (timed on the bus at the asm's own instruction); calls into ROM code go through soe_call_rtl/rts.
+ * Otherwise the helper runs the routine's first instruction itself (when it has a `first`) and yields to the
+ * scheduler at the second, a compiled root (`body=` in recomp/seed-exclusions.txt), so the ROM bytes run compiled,
+ * exactly; without a `first` the yield lands at the entry and the interpreter runs that instruction.
+ * Most bindings are rows of SOE_LEAVES (one generic helper, hle_leaf); the hand-written helpers are the loop heads,
+ * the stepped raycast, the RNG and the routines with a `first` instruction.
  *
  * SOE_HLE_STATS=1 prints how often each helper took each path at exit. SOE_HLE_MUTATE=<helper's name> (1: all)
  * corrupts the C path's result: a control that shows the sync replays catch a wrong binding.
@@ -77,70 +80,16 @@ uint16_t soe_multiply(uint16_t factors) {
 #endif
 
 /*
- * Leaf bindings: routines whose ROM code calls nothing, pushes nothing and touches no I/O register, and whose C
- * (everscript-vscode, G1-rated) reads and writes only WRAM and ROM tables. One row each, one helper for all
- * (hle_leaf below): entry, body (the second instruction), RTS or RTL, the entry's A width as the CDL recorded it, and an
- * flag for asm with DB-relative operands that may lie outside WRAM (then the C runs only with DB $7E or $7F: soe_bus
- * reaches no I/O), and an upper bound of the path in master clocks for fits() (instructions x 10 cycles x 8 clocks;
- * SOE_HLE_STATS flags a routine whose path went past it). SOE_HLE_ONLY=<name>,<name> runs only those leaves as C (bisecting).
+ * Generic bindings (rows of SOE_LEAVES, written by tools/bindings.mts from recomp/bindings.txt and everscript-vscode's
+ * manifest src/bound-c/bindings.json): routines whose C (everscript-vscode, G1-rated) reads and writes WRAM and ROM,
+ * reaches I/O through soe_io_*, calls ROM code through soe_call_rtl/rts and names its pushes the walk cannot know
+ * (SOE_PUSH). One row each, one helper for all (hle_leaf below): entry, body (the second instruction), RTS or RTL,
+ * the entry's A width as the CDL recorded it, a flag for asm (callees included) with DB-relative operands (then the C
+ * runs only with DB $7E or $7F: soe_bus reaches no I/O), and an upper bound of the path in master clocks for fits()
+ * (instructions x 10 cycles x 8 clocks, callees included; a loop's bound is measured and set in bindings.txt;
+ * SOE_HLE_STATS flags a run past it). SOE_HLE_ONLY=<name>,<name> runs only those rows as C (bisecting).
  */
-#define SOE_LEAVES(X) \
-    X(LEAF_SNES_INSTALL_DUMMY_IRQ_VECTOR, snes_install_dummy_irq_vector, 0x857F, 0x8582, true, false, true, 480) \
-    X(LEAF_VRAM_OAM_BUFFER_DMA_COMMIT_ON_NMI, vram_oam_buffer_dma_commit_on_nmi, 0x8F85, 0x8F87, true, false, false, 1200) \
-    X(LEAF_FONT_SHIFT_LEFT_4, font_shift_left_4, 0x9D41, 0x9D42, false, false, false, 480) \
-    X(LEAF_SUB_8CA4F4, sub_8CA4F4, 0xA4F4, 0xA4F7, true, false, false, 400) \
-    X(LEAF_SUB_8CD224, sub_8CD224, 0xD224, 0xD225, false, false, true, 1360) \
-    X(LEAF_SUB_8CA58A, sub_8CA58A, 0xA58A, 0xA58D, true, false, false, 320) \
-    X(LEAF_SCRIPT_QUEUE_THREAD, script_queue_thread, 0xCE86, 0xCE87, true, false, false, 960) \
-    X(LEAF_WRAM_WORD_OR_MASK_AT_X_PLUS_9, wram_word_or_mask_at_x_plus_9, 0xCFF4, 0xCFF8, true, false, false, 320) \
-    X(LEAF_SUB_8CD291, sub_8CD291, 0xD291, 0xD294, false, false, true, 2960) \
-    X(LEAF_SCRIPT_OP_17_WRITE_WORD_IMMEDIATE, script_op_17_write_word_immediate, 0xD79D, 0xD7A0, false, false, false, 1040) \
-    X(LEAF_SUB_8CD781, sub_8CD781, 0xD781, 0xD783, false, false, false, 1360) \
-    X(LEAF_SCRIPT_OP_27_FADE_OUT, script_op_27_fade_out, 0xDC10, 0xDC13, false, false, true, 400) \
-    X(LEAF_SUB_8CE73A, sub_8CE73A, 0xE73A, 0xE73D, false, false, false, 6000) \
-    X(LEAF_SUB_8F9D86, sub_8F9D86, 0x9D86, 0x9D89, true, true, false, 320) \
-    X(LEAF_SUB_8F9D1A, sub_8F9D1A, 0x9D1A, 0x9D1D, true, true, false, 320) \
-    X(LEAF_CALC_8WAY_DIRECTION_FROM_COORDINATE_DELTAS, calc_8way_direction_from_coordinate_deltas, 0xAA05, 0xAA07, true, false, false, 3200) \
-    X(LEAF_COLLISION_STEP_SUCCESS_COMMIT, collision_step_success_commit, 0xAF0E, 0xAF11, true, false, false, 400) \
-    X(LEAF_DISPATCH_HIT_REACTION_AND_KNOCKBACK, dispatch_hit_reaction_and_knockback, 0xC0D3, 0xC0D6, true, false, true, 2400) \
-    X(LEAF_AI_COMPANION_EVALUATE_TARGET_CANDIDATE, ai_companion_evaluate_target_candidate, 0xD82F, 0xD832, false, false, false, 2800) \
-    X(LEAF_ANIM_RECORD_INIT_FROM_SCRIPT_REF, anim_record_init_from_script_ref, 0x817B, 0x817F, true, false, false, 1040) \
-    X(LEAF_ELEVATION_DOMINANT_AXIS_DIRECTION, elevation_dominant_axis_direction, 0xA9B1, 0xA9B3, true, true, false, 1920) \
-    X(LEAF_ANIM_OP_SPRITE, anim_op_sprite, 0x8418, 0x8419, false, true, false, 1120) \
-    X(LEAF_ANIM_OP_MODE, anim_op_mode, 0x8485, 0x8487, false, true, false, 800) \
-    X(LEAF_ANIM_OP_LOOP, anim_op_loop, 0x877D, 0x877F, false, true, false, 560) \
-    X(LEAF_ANIMATION_SCRIPT_READ_TWO_OFFSET_WORDS, animation_script_read_two_offset_words, 0x85A8, 0x85AA, false, true, false, 1200) \
-    X(LEAF_ANIMATION_SCRIPT_STORE_HIGH_PC_BYTE, animation_script_store_high_pc_byte, 0x8376, 0x8378, false, true, false, 320) \
-    X(LEAF_ANIM_OP_SPRITE2, anim_op_sprite2, 0x842F, 0x8431, false, true, false, 1120) \
-    X(LEAF_SUB_90D342, sub_90D342, 0xD342, 0xD344, true, true, false, 560) \
-    X(LEAF_SUB_90DE7B, sub_90DE7B, 0xDE7B, 0xDE7C, false, false, false, 320) \
-    X(LEAF_SUB_90DD26, sub_90DD26, 0xDD26, 0xDD29, true, false, false, 320) \
-    X(LEAF_DIALOGUE_WINDOW_INIT_LINE_WRAP_TABLE, dialogue_window_init_line_wrap_table, 0x9DE7, 0x9DE9, true, false, false, 23120) \
-    X(LEAF_OAM_DYNAMIC_SPRITE_PALETTE_SLOT_RELEASE, oam_dynamic_sprite_palette_slot_release, 0xCE20, 0xCE23, true, false, true, 92240) \
-    X(LEAF_PROJECTILE_CLUSTER_SYNC_MASTER_ID, projectile_cluster_sync_master_id, 0xD68F, 0xD692, false, false, true, 56400) \
-    X(LEAF_ALCHEMY_INVENTORY_SLOTS_CLEAR, alchemy_inventory_slots_clear, 0xCC15, 0xCC18, true, false, true, 20560) \
-    X(LEAF_SCRIPT_OP_43_TELEPORT, script_op_43_teleport, 0xE00D, 0xE011, false, false, true, 1680) \
-    X(LEAF_ACTIVATE_BACKGROUND_TILE_ANIMATION, activate_background_tile_animation, 0xDFCF, 0xDFD1, false, false, false, 1280) \
-    X(LEAF_SCRIPT_ENTITY_OPERAND, script_entity_operand, 0xEC8E, 0xEC92, true, false, true, 17840) \
-    X(LEAF_SPAWN_EVAL_TILE_PLANE_ELEVATION, spawn_eval_tile_plane_elevation, 0xA933, 0xA935, true, false, false, 720) \
-    X(LEAF_CALC_8WAY_DIRECTION_WITH_RANDOM_JITTER, calc_8way_direction_with_random_jitter, 0xAB6E, 0xAB72, true, false, false, 1280) \
-    X(LEAF_DOG_FORAGE_RANDOM_TIMER_RESET, dog_forage_random_timer_reset, 0xB28D, 0xB291, true, false, true, 720) \
-    X(LEAF_PARTY_MEMBER_ENTITY_STATE_RESET, party_member_entity_state_reset, 0xB3D4, 0xB3D8, false, false, false, 8000) \
-    X(LEAF_COMPANION_IDLE_SNIFF_AND_SCRATCH_RANDOM_DICE_ROLL, companion_idle_sniff_and_scratch_random_dice_roll, 0xAB92, 0xAB94, true, false, true, 3280) \
-    X(LEAF_COMBAT_HITBOX_TABLES_AND_COLLISION_INIT, combat_hitbox_tables_and_collision_init, 0xB1AC, 0xB1AD, true, false, true, 4000) \
-    X(LEAF_ENTITY_GO_TO_SLEEP, entity_go_to_sleep, 0xC514, 0xC517, false, false, true, 2000) \
-    X(LEAF_PHYSICAL_DAMAGE_INTO_PENDING_0X76, physical_damage_into_pending_0x76, 0xC067, 0xC069, true, false, false, 720) \
-    X(LEAF_ENTITY_HP_ADD_CLAMPED, entity_hp_add_clamped, 0xC0A5, 0xC0A8, true, false, false, 1600) \
-    X(LEAF_AI_COMPANION_PICK_TARGET, ai_companion_pick_target, 0xD787, 0xD788, false, false, true, 5520) \
-    X(LEAF_ANIMATION_STEP_DIRECTION_IF_FLAG_2000, animation_step_direction_if_flag_2000, 0x86A9, 0x86AB, false, true, false, 960) \
-    X(LEAF_CUTTABLE_GRASS_DRAIN_PENDING_SWAPS, cuttable_grass_drain_pending_swaps, 0xA6EF, 0xA6F2, true, false, false, 2800) \
-    X(LEAF_PALETTE_FAMILY_RELOAD_QUEUE_PROCESS, palette_family_reload_queue_process, 0xD55F, 0xD563, true, false, false, 1840) \
-    X(LEAF_ALCHEMY_ALL_SLOTS_FRAME_TICK, alchemy_all_slots_frame_tick, 0x98EE, 0x98EF, true, false, false, 2640) \
-    X(LEAF_SUB_8FA463, sub_8FA463, 0xA463, 0xA464, true, true, false, 1760) \
-    X(LEAF_SUB_8FA468, sub_8FA468, 0xA468, 0xA46A, true, true, false, 1760) \
-    X(LEAF_SUB_8FA471, sub_8FA471, 0xA471, 0xA472, true, true, false, 1760) \
-    X(LEAF_SUB_8FA476, sub_8FA476, 0xA476, 0xA478, true, true, false, 1760) \
-    X(LEAF_SUB_8FA47F, sub_8FA47F, 0xA47F, 0xA483, true, true, false, 1760)
+#include "soe_leaves.inc"   /* generated by tools/bindings.mts from recomp/bindings.txt */
 #define LEAF_ID(id, name, entry, body, rtl, m8, wdb, bound) id,
 #define LEAF_NAME(id, name, entry, body, rtl, m8, wdb, bound) { #name },
 
@@ -149,7 +98,7 @@ enum {
     AUDIO_FADE, SHEAR_STEP, MANHATTAN_DIST, COMPASS_DIR, SLEEP_WAKE, FREE_BEGIN, FREE_END, PICK_TARGET, CHECK_AGGRO, STATIONARY_PLAYER, SPAWNER, SPAWN_STEP,
     FIELD_TICK, RUN_STEP, SOE_LEAVES(LEAF_ID) BINDINGS
 };
-static struct { const char *name; unsigned long long c, across, compiled, over, abandoned, unknown_push; bool mutate; } s_bind[BINDINGS] = {
+static struct { const char *name; unsigned long long c, across, compiled, over, abandoned, unknown_push, max; bool mutate; } s_bind[BINDINGS] = {
     { "random_number_generator" }, { "update_entity_plane" }, { "eval_tile_collision" },
     { "init_entity_pool" }, { "entity_sprite_depth" }, { "companion_metatile_raycast_line_stepper" },
     { "field_spare_time_pass" }, { "wait_for_nmi_pass" },
@@ -166,8 +115,8 @@ static int s_stats = -1;
 static unsigned long long s_frames_call, s_frames_tail, s_frames_none, s_first_past;
 static void print_stats(void) {
     for (int i = 0; i < BINDINGS; i++)
-        fprintf(stderr, "[hle] %s: %llu in C (%llu across a refresh stop), %llu compiled%s%s%s\n", s_bind[i].name,
-                s_bind[i].c, s_bind[i].across, s_bind[i].compiled, s_bind[i].over ? " PAST ITS BOUND" : "",
+        fprintf(stderr, "[hle] %s: %llu in C (%llu across a refresh stop), %llu compiled, longest %llu clocks%s%s%s\n", s_bind[i].name,
+                s_bind[i].c, s_bind[i].across, s_bind[i].compiled, s_bind[i].max, s_bind[i].over ? " PAST ITS BOUND" : "",
                 s_bind[i].abandoned ? " (some left to the ROM at a call)" : "", s_bind[i].unknown_push ? " UNKNOWN PUSH" : "");
     for (int i = 0; i < BINDINGS; i++)
         if (s_bind[i].abandoned) fprintf(stderr, "[hle] %s: %llu C runs left to the ROM code at a call\n", s_bind[i].name, s_bind[i].abandoned);
@@ -375,9 +324,10 @@ static RecompReturn run_rom_bytes(CpuState *cpu, int which, uint16_t entry16, ui
     return run_rom_bytes_frame(cpu, which, entry16, body16, first, 3);
 }
 
-/* Registers the C sees and hands back. A, X and P are all a binding here changes. */
+/* Registers the C sees and hands back (A, X, Y and P), then the RTL: its result is the helper's (an unwind when a
+ * tail transfer from a frameless-resumed routine reached the helper, leave_rtl). */
 #ifdef SOE_RECONSTRUCTED_C
-static void run_c(CpuState *cpu, int which, void (*bind)(soe_regs), const Cost *c) {
+static RecompReturn run_c(CpuState *cpu, int which, void (*bind)(soe_regs), const Cost *c) {
     soe_regs_t r = { cpu->A, cpu->X, cpu->Y, cpu->D, cpu->DB, cpu->P };
     bind(&r);
     cpu->A = s_bind[which].mutate ? (uint16_t)(r.a ^ 1) : r.a;
@@ -385,15 +335,16 @@ static void run_c(CpuState *cpu, int which, void (*bind)(soe_regs), const Cost *
     cpu->Y = r.y;
     cpu->P = r.p;
     cpu_p_to_mirrors(cpu);
-    leave_rtl(cpu);
+    const RecompReturn ret = leave_rtl(cpu);
     charge(cpu, c);
     s_bind[which].c++;
+    return ret;
 }
 /* run_c with the marks' cost held against the one worked out by hand: they must agree on every call. */
-static void run_checked(CpuState *cpu, int which, void (*bind)(soe_regs), const Cost *c, uint32_t entry) {
+static RecompReturn run_checked(CpuState *cpu, int which, void (*bind)(soe_regs), const Cost *c, uint32_t entry) {
     SoeCostTrace t;
     soe_cost_begin(entry, cpu->D, cpu->DB, wide_a(cpu), !cpu->x_flag, cpu->S);
-    run_c(cpu, which, bind, c);
+    const RecompReturn ret = run_c(cpu, which, bind, c);
     soe_cost_end(&t);
     if (t.cycles != c->cycles || t.fetches != c->fetches || t.data != c->data) {
         fprintf(stderr, "soe_cost: %s %llu/%llu/%llu, by hand %llu/%llu/%llu\n", s_bind[which].name, (unsigned long long)t.cycles,
@@ -401,6 +352,7 @@ static void run_checked(CpuState *cpu, int which, void (*bind)(soe_regs), const 
                 (unsigned long long)c->fetches, (unsigned long long)c->data);
         abort();
     }
+    return ret;
 }
 static uint16_t dp_word(const CpuState *cpu, uint8_t offset) {
     const uint16_t a = (uint16_t)(cpu->D + offset);
@@ -451,8 +403,8 @@ RecompReturn HleRandomNumberGenerator(CpuState *cpu) {
         }
         rtl(&c, cpu);
         if (fits(cpu, master_of(&c, cpu), RNG)) {
-            run_c(cpu, RNG, random_number_generator_bind, &c);
-            return RECOMP_RETURN_NORMAL;
+            const RecompReturn ret = run_c(cpu, RNG, random_number_generator_bind, &c);
+            return ret;
         }
     }
 #endif
@@ -495,8 +447,8 @@ RecompReturn HleUpdateEntityPlane(CpuState *cpu) {
         }
         rtl(&c, cpu);
         if (fits(cpu, master_of(&c, cpu), PLANE)) {
-            run_checked(cpu, PLANE, update_entity_plane_bind, &c, 0x8FA914);
-            return RECOMP_RETURN_NORMAL;
+            const RecompReturn ret = run_checked(cpu, PLANE, update_entity_plane_bind, &c, 0x8FA914);
+            return ret;
         }
     }
 #endif
@@ -608,8 +560,8 @@ RecompReturn HleEvalTileCollision(CpuState *cpu) {
         tile_path(&c, cpu);
         rtl(&c, cpu);
         if (fits(cpu, master_of(&c, cpu), TILE)) {
-            run_checked(cpu, TILE, eval_tile_collision_bind, &c, 0x909DE8);
-            return RECOMP_RETURN_NORMAL;
+            const RecompReturn ret = run_checked(cpu, TILE, eval_tile_collision_bind, &c, 0x909DE8);
+            return ret;
         }
     }
 #endif
@@ -656,9 +608,9 @@ RecompReturn HleInitEntityPool(CpuState *cpu) {
         rtl(&c, cpu);
         if (fits(cpu, master_of(&c, cpu), POOL)) {
             g_ram[s] = cpu->DB; g_ram[(uint16_t)(s - 1)] = 0x7E; g_ram[(uint16_t)(s - 2)] = 0x7E;
-            run_c(cpu, POOL, init_entity_pool_bind, &c);
+            const RecompReturn ret = run_c(cpu, POOL, init_entity_pool_bind, &c);
             if (s_bind[POOL].mutate) g_ram[0x50AF + 2] ^= 8;                             /* A is dead here: corrupt a link */
-            return RECOMP_RETURN_NORMAL;
+            return ret;
         }
     }
 #endif
@@ -772,9 +724,9 @@ RecompReturn HleEntitySpriteDepth(CpuState *cpu) {
         depth_path(&c, cpu);
         rtl(&c, cpu);
         if (fits(cpu, master_of(&c, cpu), DEPTH)) {
-            run_checked(cpu, DEPTH, entity_sprite_depth_bind, &c, 0x8FC773);
+            const RecompReturn ret = run_checked(cpu, DEPTH, entity_sprite_depth_bind, &c, 0x8FC773);
             if (s_bind[DEPTH].mutate) g_ram[(uint16_t)(cpu->Y + 0x84)] ^= 1;             /* A is dead here: corrupt the depth */
-            return RECOMP_RETURN_NORMAL;
+            return ret;
         }
     }
 #endif
@@ -855,12 +807,11 @@ RecompReturn HleRaycast(CpuState *cpu) {
         const Cost c = { t.cycles, t.fetches, t.data };
         take_regs(cpu, &r);
         cpu->S = s0;
-        cpu->open_bus = g_ram[(uint16_t)(s0 + 2)];
-        cpu->S = (uint16_t)(s0 + 2);
+        const RecompReturn ret = leave_rts(cpu);
         charge(cpu, &c);
         if (s_bind[RAY].mutate) g_ram[(uint16_t)(cpu->D + 0x66)] ^= 1;
         s_bind[RAY].c++;
-        return RECOMP_RETURN_NORMAL;
+        return ret;
     }
 #endif
     return run_rom_bytes(cpu, RAY, 0x9F05, 0x9F07, ray_first);
@@ -1016,9 +967,9 @@ RecompReturn HleVramDmaUploadTileBlock(CpuState *cpu) {
         abs16(&c, db | 0x013D);                                                          /* STA $013D */
         rtl(&c, cpu);
         if (fits(cpu, master_of(&c, cpu), DMA)) {
-            run_checked(cpu, DMA, vram_dma_upload_tile_block_bind, &c, (uint32_t)cpu->PB << 16 | 0x8650);
+            const RecompReturn ret = run_checked(cpu, DMA, vram_dma_upload_tile_block_bind, &c, (uint32_t)cpu->PB << 16 | 0x8650);
             if (s_bind[DMA].mutate) g_ram[0x013D] ^= 8;
-            return RECOMP_RETURN_NORMAL;
+            return ret;
         }
     }
 #endif
@@ -1586,6 +1537,14 @@ RecompReturn HleSpawnerSpawn(CpuState *cpu) {
 }
 
 typedef struct { uint16_t entry, body; bool rtl, m8, wdb; uint32_t bound; } Leaf;
+/* SOE_HLE_MEASURE=1: a probe for a loop's bound, never a proof. Every generic row runs its C whenever the machine allows,
+ * deadline or not (so the run is not exact), and SOE_HLE_STATS reports each row's longest path ("longest N clocks"):
+ * recomp/bindings.txt then takes a bound= above it. */
+static bool measuring(void) {
+    static int on = -1;
+    if (on < 0) { const char *e = getenv("SOE_HLE_MEASURE"); on = e && e[0] == '1'; if (on) fprintf(stderr, "soe_bindings: SOE_HLE_MEASURE=1: the generic rows ignore the slice deadline; this run is not exact\n"); }
+    return on;
+}
 static bool leaf_on(int which) {
     static int only = -1;
     static const char *list;
@@ -1623,6 +1582,7 @@ static void c_leave(RecompReturn ret) {
 }
 static void call_rom(uint32_t target, soe_regs r) {
     CRun *run = s_run;
+    if (!run) { fprintf(stderr, "soe_bindings: a call to $%06X from C outside the generic helper (SOE_LEAVES)\n", (unsigned)target); abort(); }
     CpuState *cpu = run->cpu;
     uint32_t site; unsigned frame;
     soe_cost_call(target, &site, &frame);
@@ -1658,7 +1618,7 @@ static void call_rom(uint32_t target, soe_regs r) {
     r->a = cpu->A; r->x = cpu->X; r->y = cpu->Y; r->d = cpu->D; r->db = cpu->DB; r->p = cpu->P;
     soe_cost_returned(cpu->S, !cpu->m_flag, !cpu->x_flag, cpu->DB, cpu->D, cpu->A, cpu->X, cpu->Y, cpu->P);
     /* The C's next part must fit as its first did; else the ROM code takes over behind the call. */
-    if (interp_bridge_in_lle_scheduler() && !fits(cpu, run->bound, run->which))
+    if (interp_bridge_in_lle_scheduler() && !measuring() && !fits(cpu, run->bound, run->which))
         c_leave(interp_bridge_lle_yield_unwind(cpu, (uint32_t)cpu->PB << 16 | ((site + frame + 1) & 0xFFFF)));
 }
 void soe_call_rtl(uint32_t target, soe_regs r) { call_rom(target, r); }
@@ -1667,6 +1627,7 @@ void soe_call_rts(uint32_t target, soe_regs r) { call_rom(target, r); }
 /* An I/O register from C, timed as compiled code times it: the walk stops at the asm's instruction for it, the path
  * before is charged, then the instruction as region-paced code runs it (fetch, cycles, the paced bus access). */
 static uint32_t io_begin(uint16_t addr, unsigned *bytes) {
+    if (!s_run) { fprintf(stderr, "soe_bindings: I/O $%04X from C outside the generic helper (SOE_LEAVES)\n", (unsigned)addr); abort(); }
     CpuState *cpu = s_run->cpu;
     uint32_t pc; unsigned cycles, len;
     soe_cost_io(addr, &pc, &cycles, &len, bytes);
@@ -1717,15 +1678,17 @@ void soe_io_write16(uint32_t addr, uint16_t v) {
  * soe_io_*). The C runs when the entry has the A width the CDL recorded, 16-bit X, binary mode, the direct page in
  * low WRAM, DB in WRAM when the row says so, and the bound fits before the slice's deadline; it is charged from its
  * SOE_AT marks, the walk writing what the asm's pushes leave below S. Otherwise the scheduler yields at the entry and
- * the ROM code runs there. The mutation control flips A's low bit.
+ * the ROM code runs there. The mutation control (SOE_HLE_MUTATE=<name>) drops every WRAM write of the C outside the
+ * stack page below S and flips A's low bit: a replay that stays in sync with it cannot tell this routine apart.
  */
 static RecompReturn hle_leaf(CpuState *cpu, int which, const Leaf *l, void (*bind)(soe_regs)) {
     stats_init();
 #ifdef SOE_RECONSTRUCTED_C
     cpu_mirrors_to_p(cpu);
     if (!cpu->emulation && (bool)cpu->m_flag == l->m8 && !cpu->x_flag && cpu->D <= 0x1F00 && !(cpu->P & CPU_P_D)
-        && (!l->wdb || (cpu->DB & 0xFE) == 0x7E) && leaf_on(which) && fits(cpu, l->bound, which)) {
+        && (!l->wdb || (cpu->DB & 0xFE) == 0x7E) && leaf_on(which) && (measuring() || fits(cpu, l->bound, which))) {
         CRun run = { .cpu = cpu, .which = which, .bound = l->bound };
+        const uint16_t entry_s = cpu->S;          /* a call leaves cpu->S where the C's pushes put it: S at the RTL is this */
         CRun *outer = s_run;
         soe_regs_t r = { cpu->A, cpu->X, cpu->Y, cpu->D, cpu->DB, cpu->P };
         SoeCostTrace t;
@@ -1736,18 +1699,32 @@ static RecompReturn hle_leaf(CpuState *cpu, int which, const Leaf *l, void (*bin
         if (setjmp(run.jb)) {                 /* left at a call: the ROM code goes on behind it */
             s_run = outer;
             s_bind[which].abandoned++;
-            if (getenv("SOE_HLE_LOG")) fprintf(stderr, "[hlelog] resume at $%06X\n", (unsigned)interp_bridge_lle_resume_pc());
             run_log(which, "left at a call");
             return run.ret;
         }
+        static uint8_t *snap;                     /* the mutation control: the C's WRAM writes are dropped */
+        if (s_bind[which].mutate) { if (!snap) snap = malloc(0x20000); memcpy(snap, g_ram, 0x20000); }
         bind(&r);
         soe_cost_end(&t);
         s_run = outer;
+        if (s_bind[which].mutate) {               /* keep the stack page below S: what the asm's pushes leave there */
+            const uint16_t keep = (uint16_t)(entry_s - 0x100);
+            memcpy(g_ram, snap, keep);
+            memcpy(g_ram + entry_s + 1, snap + entry_s + 1, 0x20000 - entry_s - 1);
+        }
         const Cost c = { t.cycles, t.fetches, t.data };
-        if (master_of(&c, cpu) > l->bound) s_bind[which].over++;
+        const uint64_t cost = master_of(&c, cpu);
+        if (cost > l->bound) s_bind[which].over++;
+        if (cost > s_bind[which].max) s_bind[which].max = cost;
         if (t.unknown_pushes) s_bind[which].unknown_push++;
+        if (t.s != (uint16_t)(entry_s + (l->rtl ? 3 : 2))) {
+            fprintf(stderr, "soe_bindings: %s: the walk left S $%04X, the RTL from $%04X wants $%04X (a push or pull the C and the marks disagree on)\n",
+                    s_bind[which].name, t.s, entry_s, (uint16_t)(entry_s + (l->rtl ? 3 : 2)));
+            abort();
+        }
         take_regs(cpu, &r);
         cpu->D = r.d; cpu->DB = r.db;
+        cpu->S = entry_s;
         charge(cpu, &c);
         if (s_bind[which].mutate) cpu->A ^= 1;
         s_bind[which].c++;

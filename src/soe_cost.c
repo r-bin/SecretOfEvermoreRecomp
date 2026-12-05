@@ -19,6 +19,18 @@ static void walk_traced(void);
 
 static uint8_t rom8(uint32_t pc) { return g_rom[((pc & 0x3F0000u) | (pc & 0xFFFFu))]; }
 static uint16_t rom16(uint32_t pc) { return (uint16_t)(rom8(pc) | rom8(pc + 1) << 8); }
+static void stop_at(const char *why, uint32_t pc);
+/* A byte as the CPU reads it: WRAM (and its low mirror in the system banks) or ROM; I/O is not data the walk reads. */
+static uint8_t bus8(uint32_t a) {
+    a &= 0xFFFFFFu;
+    const uint32_t bank = a >> 16, off = a & 0xFFFF;
+    if (bank == 0x7E || bank == 0x7F) return g_ram[a & 0x1FFFF];
+    if (!(bank & 0x40) && off < 0x2000) return g_ram[off];
+    if ((bank & 0x40) || (off & 0x8000)) return rom8(a);
+    stop_at("pointer read from I/O", a);
+    return 0;
+}
+static uint16_t bus16(uint32_t a) { return (uint16_t)(bus8(a) | bus8(a + 1) << 8); }
 
 static void stop_at(const char *why, uint32_t pc) {
     fprintf(stderr, "soe_cost: %s at $%06X (next mark $%04X)\n", why, (unsigned)pc, (unsigned)s_t.want);
@@ -75,7 +87,7 @@ static void set_x(bool known, uint16_t v) { s_t.kx = known; s_t.x = s_t.x16 ? v 
 static void set_y(bool known, uint16_t v) { s_t.ky = known; s_t.y = s_t.x16 ? v : (uint16_t)(v & 0xFF); if (known) nz(v, s_t.x16 ? 2 : 1); else s_t.kp = false; }
 /* What an instruction the walk does not follow in detail does to the known registers. */
 static void forget(uint8_t op) {
-    if ((op & 0x03) == 0x01 || (op & 0x03) == 0x03) {                        /* the ALU group */
+    if ((op & 0x03) == 0x01 || (op & 0x03) == 0x03 || (op & 0x1F) == 0x12) {  /* the ALU group, (dp) included */
         const uint8_t g = op & 0xE0;
         if (g == 0x80) return;                                               /* STA: nothing */
         s_t.kp = false;
@@ -95,13 +107,22 @@ static void forget(uint8_t op) {
     }
 }
 
+/* The 16-bit pointer at a direct page offset, as an indirect mode reads it (the walk runs after the C's block, so
+ * the pointer is the one the C left there, which a G1-exact C has not changed after the instruction). */
+static uint16_t dp_word(uint16_t offset) {
+    const uint16_t a = (uint16_t)(s_t.d + offset);
+    return (uint16_t)(g_ram[a] | g_ram[(uint16_t)(a + 1)] << 8);
+}
 /* The read/write group: ORA AND EOR ADC STA LDA CMP SBC by the low bits of the opcode. */
 static void alu(uint8_t op, uint32_t pc, unsigned w) {
     const bool store = (op & 0xE0) == 0x80;
     const uint32_t db = (uint32_t)s_t.db << 16;
     const unsigned m = w - 1;
     switch (op & 0x1F) {
-    case 0x01: step(6 + m + dl(), 2); wram(w); break;                                    /* (dp,x) */
+    case 0x01:                                                                           /* (dp,x) */
+        step(6 + m + dl(), 2); wram(2);
+        if (s_t.kx) data(db | dp_word((uint16_t)(rom8(pc + 1) + s_t.x)), w); else wram(w);
+        break;
     case 0x03: step(4 + m, 2); wram(w); break;                                           /* sr,s */
     case 0x05: step(3 + m + dl(), 2); wram(w); break;                                    /* dp */
     case 0x07: case 0x17: {                                                              /* [dp], [dp],y */
@@ -112,9 +133,19 @@ static void alu(uint8_t op, uint32_t pc, unsigned w) {
     case 0x09: step(2 + m, 1 + w); break;                                                /* # */
     case 0x0D: step(4 + m, 3); data(db | rom16(pc + 1), w); break;                       /* abs */
     case 0x0F: step(5 + m, 4); data(rom16(pc + 1) | (uint32_t)rom8(pc + 3) << 16, w); break;   /* long */
-    case 0x11: step(6 + m + dl(), 2); wram(w + 2); break;                                /* (dp),y */
-    case 0x12: step(5 + m + dl(), 2); wram(w + 2); break;                                /* (dp) */
-    case 0x13: step(7 + m, 2); wram(w + 2); break;                                       /* (sr,s),y */
+    case 0x11:                                                                           /* (dp),y */
+        if (!s_t.x16 && !store) stop_at("8-bit index: its page cross needs the index", pc);
+        step(6 + m + dl(), 2); wram(2);
+        if (s_t.ky) data(((db | dp_word(rom8(pc + 1))) + s_t.y) & 0xFFFFFFu, w); else wram(w);
+        break;
+    case 0x12: step(5 + m + dl(), 2); wram(2); data(db | dp_word(rom8(pc + 1)), w); break;   /* (dp) */
+    case 0x13: {                                                                         /* (sr,s),y */
+        const uint16_t sp = (uint16_t)(s_t.s + rom8(pc + 1));
+        const uint16_t ptr = (uint16_t)(g_ram[sp] | g_ram[(uint16_t)(sp + 1)] << 8);
+        step(7 + m, 2); wram(2);
+        if (s_t.ky) data(((db | ptr) + s_t.y) & 0xFFFFFFu, w); else wram(w);
+        break;
+    }
     case 0x15: step(4 + m + dl(), 2); wram(w); break;                                    /* dp,x */
     case 0x19: case 0x1D:                                                                /* abs,y abs,x */
         if (!s_t.x16 && !store) stop_at("8-bit index: its page cross needs the index", pc);
@@ -175,7 +206,7 @@ static void walk_core(void) {
     const uint32_t db = (uint32_t)s_t.db << 16;
     uint32_t next = 0;
     unsigned len = 0;
-    if ((op & 0x03) == 0x01 || (op & 0x03) == 0x03) {
+    if ((op & 0x03) == 0x01 || (op & 0x03) == 0x03 || (op & 0x1F) == 0x12) {
         if (op == 0x89 || op == 0x0B || op == 0x2B || op == 0x4B || op == 0x6B || op == 0x8B || op == 0xAB || op == 0xCB || op == 0xEB
             || op == 0x1B || op == 0x3B || op == 0x5B || op == 0x7B || op == 0x9B || op == 0xBB || op == 0xDB || op == 0xFB) goto other;
         alu(op, pc, w);
@@ -287,6 +318,52 @@ other:
         }
         s_t.pc = s_t.ret[--s_t.depth];
         return;
+    case 0x6C: {                                                                         /* JMP (abs): pointer in bank 0 */
+        const uint16_t at = rom16(pc + 1);
+        step(5, 3); data(at, 2);
+        s_t.pc = bank | bus16(at);
+        return;
+    }
+    case 0xDC: {                                                                         /* JML [abs]: pointer in bank 0 */
+        const uint16_t at = rom16(pc + 1);
+        step(6, 3); data(at, 3);
+        s_t.pc = bus16(at) | (uint32_t)bus8((uint16_t)(at + 2)) << 16;
+        return;
+    }
+    case 0xFC: {                                                                         /* JSR (abs,x): table in the code bank */
+        const uint32_t at = bank | (uint16_t)(rom16(pc + 1) + s_t.x);
+        if (!s_t.kx && !s_t.want) stop_at("JSR (abs,x) with an unknown X and no mark", pc);
+        step(8, 3); wram(2); data(s_t.kx ? at : bank | rom16(pc + 1), 2);
+        if (s_t.depth == SOE_COST_DEPTH) stop_at("calls too deep", pc);
+        s_t.ret[s_t.depth++] = pc + 3;
+        push_byte((uint8_t)((pc + 2) >> 8));
+        push_byte((uint8_t)(pc + 2));
+        s_t.pc = bank | (s_t.kx ? bus16(at) : s_t.want);
+        return;
+    }
+    case 0xD4: {                                                                         /* PEI (dp) */
+        const uint16_t v = dp_word(rom8(pc + 1));
+        step(6 + dl(), 2); wram(4); push_val(true, v, 2);
+        s_t.pc = pc + 2;
+        return;
+    }
+    case 0x62:                                                                           /* PER */
+        step(6, 3); wram(2); push_val(true, (uint16_t)(pc + 3 + rom16(pc + 1)), 2);
+        s_t.pc = pc + 3;
+        return;
+    case 0x54: case 0x44: {                                                              /* MVN MVP: 7 cycles a byte */
+        if (!s_t.ka || !s_t.kx || !s_t.ky) stop_at("block move with an unknown count or address", pc);
+        const uint8_t dst = rom8(pc + 1), src = rom8(pc + 2);
+        const int dir = op == 0x54 ? 1 : -1;
+        const uint16_t im = s_t.x16 ? 0xFFFF : 0x00FF;
+        for (uint32_t n = (uint32_t)s_t.a + 1; n; n--) {
+            step(7, 3); data((uint32_t)src << 16 | s_t.x, 1); data((uint32_t)dst << 16 | s_t.y, 1);
+            s_t.x = (uint16_t)((s_t.x + dir) & im); s_t.y = (uint16_t)((s_t.y + dir) & im);
+        }
+        s_t.a = 0xFFFF; s_t.db = dst;
+        s_t.pc = pc + 3;
+        return;
+    }
     default: stop_at("opcode not modelled", pc);
     }
     if (next) { s_t.pc = bank | (next & 0xFFFF); return; }

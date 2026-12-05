@@ -69,6 +69,8 @@ add_executable(SecretOfEvermoreSNESRecomp
 # everscript-vscode's reconstructed-c is the source, tools/import.mts refreshes the copy. Point SOE_RECONSTRUCTED_C
 # at that folder to try C before exporting it.
 set(SOE_RECONSTRUCTED_C "${CMAKE_SOURCE_DIR}/src/bound-c" CACHE PATH "Folder with the bound routines' C and include/")
+# The hand-written helpers' C (src/soe_bindings.c); the generic rows' files and the whole manifest come from
+# src/soe_leaves.cmake, written by tools/bindings.mts (recomp/bindings.txt).
 set(SOE_BOUND_C 80/80859B_random_number_generator.c 8F/8FA914_update_entity_plane.c 90/909DE8_eval_tile_collision.c
     80/809685_init_entity_pool.c 8F/8FC773_entity_sprite_depth.c
     8F/8F9F05_companion_metatile_raycast_line_stepper.c 8F/8F9817_field_spare_time_loop.c
@@ -77,40 +79,26 @@ set(SOE_BOUND_C 80/80859B_random_number_generator.c 8F/8FA914_update_entity_plan
     8F/8FC6C5_sprite_sorting_canopy_occlusion_and_render_depth.c 8F/8FAA51_direction_index_from_signed_byte_pair.c
     90/908124_anim_start_record.c 8F/8FA723_companion_waypoint_history_poll.c
     8E/8EE5FC_audio_master_volume_fade_tick.c 8F/8FA963_elevation_vector_shear_step.c
-    8F/8FA97D_elevation_manhattan_distance_eval.c 8F/8FA999_elevation_compass_direction_resolve.c
-    80/80857F_snes_install_dummy_irq_vector.c 80/808F85_vram_oam_buffer_dma_commit_on_nmi.c
-    8C/8C9D41_font_shift_table.c 8C/8CA4F4_sub_8CA4F4.c
-    8C/8CD224_sub_8CD224.c 8C/8CA58A_sub_8CA58A.c
-    8C/8CCE86_script_queue_thread.c 8C/8CCFF4_wram_word_or_mask_at_x_plus_9.c
-    8C/8CD291_sub_8CD291.c 8C/8CD79D_opcode_17_write_word_immediate.c
-    8C/8CD781_sub_8CD781.c 8C/8CDC10_opcode_27_fade_out.c
-    8C/8CE73A_sub_8CE73A.c 8F/8F9D86_sub_8F9D86.c
-    8F/8F9D1A_sub_8F9D1A.c 8F/8FAA05_calc_8way_direction_from_coordinate_deltas.c
-    8F/8FAF0E_collision_step_success_commit.c 8F/8FC0D3_dispatch_hit_reaction_and_knockback.c
-    8F/8FD82F_ai_companion_evaluate_target_candidate.c 90/90817B_anim_record_init_from_script_ref.c
-    8F/8FA9B1_elevation_dominant_axis_direction.c 90/908418_anim_op_sprite.c
-    90/908485_anim_op_mode.c 90/90877D_anim_op_loop.c
-    90/9085A8_animation_script_read_two_offset_words.c 90/908376_animation_script_store_high_pc_byte.c
-    90/90842F_anim_op_sprite2.c 90/90D342_sub_90D342.c
-    90/90DE7B_sub_90DE7B.c 90/90DD26_sub_90DD26.c
-    8C/8C9DE7_dialogue_window_init_line_wrap_table.c 90/90CE20_oam_dynamic_sprite_palette_slot_release.c
-    90/90D68F_projectile_cluster_sync_master_id.c 91/91CC15_alchemy_inventory_slots_clear.c
-   
-    8C/8CE00D_script_op_43_teleport.c 8C/8CDFCF_opcode_62_tile_animate.c
-    8C/8CEC8E_script_entity_operand.c 8F/8FA933_spawn_eval_tile_plane_elevation.c
-    8F/8FAB6E_calc_8way_direction_with_random_jitter.c 8F/8FB28D_dog_forage_random_timer_reset.c
-    8F/8FB3D4_party_member_entity_state_reset.c 8F/8FAB92_companion_idle_sniff_and_scratch_random_dice_roll.c
-    8F/8FB1AC_combat_hitbox_tables_and_collision_init.c 8F/8FC514_entity_go_to_sleep.c
-    8F/8FC067_physical_damage_into_pending_0x76.c 8F/8FC0A5_entity_hp_add_clamped.c
-    8F/8FD787_ai_companion_pick_target.c
-    90/9086A9_animation_step_direction_if_flag_2000.c
-    90/90A6EF_cuttable_grass_drain_pending_swaps.c
-    90/90D55F_palette_family_reload_queue_process.c 91/9198EE_alchemy_all_slots_frame_tick.c
-    8F/8FA47F_map_tile_collision_probe.c)
+    8F/8FA97D_elevation_manhattan_distance_eval.c 8F/8FA999_elevation_compass_direction_resolve.c)
+include("${CMAKE_SOURCE_DIR}/src/soe_leaves.cmake")
+list(APPEND SOE_BOUND_C ${SOE_GENERIC_C})
+list(REMOVE_DUPLICATES SOE_BOUND_C)
 foreach(f ${SOE_BOUND_C})
     target_sources(SecretOfEvermoreSNESRecomp PRIVATE "${SOE_RECONSTRUCTED_C}/${f}")
     set_source_files_properties("${SOE_RECONSTRUCTED_C}/${f}" PROPERTIES COMPILE_DEFINITIONS SOE_COST)
 endforeach()
+# Gate G0 for every routine the manifest knows, bound or not: each file compiles with the glue's flags (never linked).
+option(SOE_REFERENCE_C "Compile all imported reconstructed C (gate G0)" ON)
+if(SOE_REFERENCE_C)
+    set(_soe_ref "")
+    foreach(f ${SOE_REFERENCE_C})
+        list(APPEND _soe_ref "${SOE_RECONSTRUCTED_C}/${f}")
+    endforeach()
+    add_library(soe_reference_c OBJECT ${_soe_ref})
+    target_include_directories(soe_reference_c PRIVATE "${SOE_RECONSTRUCTED_C}/include")
+    target_compile_definitions(soe_reference_c PRIVATE SOE_COST)
+    target_compile_options(soe_reference_c PRIVATE -Wall -Werror -Wno-unused-function -Wno-unused-variable -Wno-unused-but-set-variable)
+endif()
 target_include_directories(SecretOfEvermoreSNESRecomp PRIVATE "${SOE_RECONSTRUCTED_C}/include")
 target_compile_definitions(SecretOfEvermoreSNESRecomp PRIVATE SOE_RECONSTRUCTED_C)
 # MesenCE's brightness rule for picture compares (SOE_COMPARE_FADE) needs a framework that has the switch
@@ -144,6 +132,8 @@ find_program(SOE_NODE node)
 if(SOE_NODE)
     add_test(NAME compare_units COMMAND ${SOE_NODE} ${CMAKE_SOURCE_DIR}/tests/compare-units.test.mts)
     add_test(NAME import_units COMMAND ${SOE_NODE} ${CMAKE_SOURCE_DIR}/tests/import.test.mts)
+    # the generated bindings (src/soe_leaves.*, the hle block) match recomp/bindings.txt and the imported manifest
+    add_test(NAME bindings_generated COMMAND ${SOE_NODE} ${CMAKE_SOURCE_DIR}/tools/bindings.mts --check)
 endif()
 set(SOE_TEST_ROM "" CACHE FILEPATH "Your own ROM, for the ROM-backed ctest tests (empty: none run)")
 if(SOE_TEST_ROM)
