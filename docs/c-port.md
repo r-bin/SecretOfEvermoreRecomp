@@ -6,6 +6,8 @@ the roadmap's third goal, **100 % C** ([roadmap.md](roadmap.md), "How we got her
 already have ([game-rtl.md](game-rtl.md) §4b, skill `c-bindings`) and on what Lufia II Recompiled did with 2,307 bound
 routines.
 
+The work list: [todo/readable-c.md](todo/readable-c.md).
+
 Written 2026-12-05. Numbers carry their source and date; a plan does not stay current, so check the sources before
 acting on one.
 
