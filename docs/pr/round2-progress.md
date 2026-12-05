@@ -53,16 +53,18 @@ Round 2 is **finished locally and delivered nowhere**. Each PR, and the fix that
 
 - **Combined framework:** snesrecomp `round2/develop` `c9535fc5` = main `11d58148` + 09, 10, 11, 12, #281 (before the
   rebase: `140e6eea` on `f970cbfb`, kept as `round2-f970/develop`). `framework/snesrecomp.patch` is regenerated from it.
-- **Recomp:** everything is on branch `round2/to-develop` (= `develop` + `integrate` + the 2026-12-05 picture fixes). It is
-  **not merged into `develop`**: the main checkout holds another session's uncommitted edits to files the merge touches
-  (`src/soe_bindings.c`, `docs/bugs-and-todos.md`, among others).
+- **Recomp:** `develop` fast-forwarded to `round2/to-develop` `bf4f6da` (2026-12-05): `integrate` + the 2026-12-05 picture
+  fixes + pin `11d58148`. Another session's uncommitted convenience-mod edits (`src/soe_bindings.c`,
+  `docs/bugs-and-todos.md`, ...) were stashed around the fast-forward and applied back cleanly, still uncommitted. The main
+  checkout's `snesrecomp` submodule still sits on the old pin with the old patch: run `tools/apply-framework-patch.sh`
+  after fetching `11d58148` before building there.
 - **Result:** see [Result with the picture fixed](#result-with-the-picture-fixed-2026-12-05). Replays 01, 02, 05, 06 and 07
   have every memory and the picture identical at every NMI. ctest passes 8/8.
 
 **Next steps, each one waiting for the owner's OK:**
 
-1. Merge `round2/to-develop` into `develop` once the other session has committed.
-2. Push the five snesrecomp branches to the fork.
+1. ~~Merge `round2/to-develop` into `develop`~~ done 2026-12-05 (fast-forward).
+2. ~~Push the five snesrecomp branches to the fork~~ done 2026-12-05.
 3. Open 09, 10, 11 and 12. Answer on #281 and #283, close #283's old text.
 4. Then update the [tracker](README.md#tracker) with the PR numbers.
 
