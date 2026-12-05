@@ -98,6 +98,8 @@ Three goals, in this order, each resting on the one before: **WRAM sync** (the r
 
 ## 7. Readable C
 
+The plan for the whole port (levels, phases, open questions): [c-port.md](c-port.md).
+
 | | Task | Done when |
 |---|---|---|
 | 🟡 | **Bind more routines** with the proof already used: replay 01 stays in sync, the C path runs often, `SOE_HLE_MUTATE=1` is caught | Each new binding has a row in [progress-internal.md](progress-internal.md), "Bound C" |
