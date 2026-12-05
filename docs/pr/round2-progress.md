@@ -54,27 +54,26 @@ Round 2 is **finished locally and open upstream** (#401-#405, 2026-12-05). Each 
 - **Combined framework:** snesrecomp `develop` = `round2/develop` `c9535fc5` (local `develop` moved there 2026-12-05; the fork's `develop` still holds the old stack until pushed) = main `11d58148` + 09, 10, 11, 12, #281 (before the
   rebase: `140e6eea` on `f970cbfb`, kept as `round2-f970/develop`). `framework/snesrecomp.patch` is regenerated from it.
 - **Recomp:** `develop` fast-forwarded to `round2/to-develop` `bf4f6da` (2026-12-05): `integrate` + the 2026-12-05 picture
-  fixes + pin `11d58148`. Another session's uncommitted convenience-mod edits (`src/soe_bindings.c`,
-  `docs/bugs-and-todos.md`, ...) were stashed around the fast-forward and applied back cleanly, still uncommitted. The main
-  checkout's `snesrecomp` submodule still sits on the old pin with the old patch: run `tools/apply-framework-patch.sh`
-  after fetching `11d58148` before building there.
+  fixes + pin `11d58148`; the main checkout's submodule is on `11d58148` with the patch. All round-2 scratch branches
+  (`integrate`, `round2/to-develop`, `r2glue/*`, `fx/*`, `framework-main`, `pr6-glue`) were merged into `develop` and
+  deleted on 2026-12-05, with their worktrees (uncommitted leftovers backed up outside the repository).
 - **Result:** see [Result with the picture fixed](#result-with-the-picture-fixed-2026-12-05). Replays 01, 02, 05, 06 and 07
   have every memory and the picture identical at every NMI. ctest passes 8/8.
 
-**Next steps, each one waiting for the owner's OK:**
+**Next steps:**
 
 1. ~~Merge `round2/to-develop` into `develop`~~ done 2026-12-05 (fast-forward).
 2. ~~Push the five snesrecomp branches to the fork~~ done 2026-12-05.
-3. Open 09, 10, 11 and 12. Answer on #281 and #283, close #283's old text.
-4. Then update the [tracker](README.md#tracker) with the PR numbers.
+3. ~~Open 09, 10, 11, 12 and the #281 fix~~ done 2026-12-05: #401-#405; the [tracker](README.md#tracker) has the numbers.
+4. After review: close #281 in favour of #405 and #283 in favour of #401 (owner's OK).
 
 ## Where things are
 
 | What | Where |
 |---|---|
-| snesrecomp PR branches (local, not pushed) | `round2/native-region-paced`, `round2/dsp-voice-fidelity`, `round2/register-fidelity`, `round2/vram-word-journal`, plus the open `round2/brightness-rule` (#281) |
+| snesrecomp PR branches (pushed to the fork, open as #401-#405) | `round2/native-region-paced`, `round2/dsp-voice-fidelity`, `round2/register-fidelity`, `round2/vram-word-journal`, `round2/brightness-rule` |
 | Combined framework | snesrecomp `round2/develop` `c9535fc5` = `origin/main` `11d58148` + the PR branches |
-| Recomp glue | branch `integrate` (merges the `r2glue/*` branches), then `round2/to-develop` (+ the sprite-limit compare fix); built with `SNESRECOMP_ROOT=<round2/develop worktree>` into `build-dev` |
+| Recomp glue | `develop` (the branches `integrate`, `r2glue/*` and `round2/to-develop` it came from were merged and deleted 2026-12-05) |
 | PR texts | [README.md](README.md): [09](09-native-region-paced.md) native-region-paced, [10](10-sdsp-sync.md) S-DSP sync, [11](11-register-fidelity.md) register fidelity, [12](12-vram-word-journal.md) VRAM word journal, [05](05-brightness-rule.md) brightness (#281) |
 
 ## PR set
@@ -136,7 +135,7 @@ in the flight show the ship over the rotated, scaled ground, the room before it 
 1. ~~The picture-only differences~~ fixed 2026-12-05 (PR 12 and the compare's sprite limits,
    [picture-with-equal-memory.md](../imperfections/picture-with-equal-memory.md)).
 2. Native share left: 0.24-0.30 %, mostly `MVN`/`MVP` and the first instruction of bound routines (PR 09, "What is left").
-3. Owner's OK to push the five snesrecomp branches and open the PRs (09, 10, 11, 12; #281 update); nothing is pushed.
+3. ~~Owner's OK to push the five snesrecomp branches and open the PRs~~ done 2026-12-05 (#401-#405). The fork's `develop` still holds the old stack (`53406604`); the combined `c9535fc5` is local only (owner's decision).
 4. Big replays when wanted (04, 01-4m, 02-boy, 03-intro-to-thrax).
 
 ## PR branches (2026-12-03)
@@ -167,6 +166,7 @@ in the flight show the ship over the rotated, scaled ground, the room before it 
 - 2026-12-05: PR 10 prepared: pushed to the fork (`a9f74adc`, on main `11d58148`), pytest 7 passed on it; the two new tests
   fail on main `11d58148` (171 timing failures, BRR offset 0); PR text rewritten as Summary / Evidence / Merge Danger. Not opened.
 - 2026-12-05: PR 09 prepared: pushed to the fork (`0aa8f1c6`, on main `11d58148`, still upstream's newest), pytest 58 passed on it; PR text names #283 as replaced. Not opened.
+- 2026-12-05: #401-#405 opened (09, 10, 11, 12 and the #281 fix). Recomp: the round-2 scratch branches and worktrees merged into `develop` and deleted.
 - 2026-12-05: state of every PR written down ([State](#state-2026-12-05)). Picture fixed earlier the same day: PR 12 and
   the compare's sprite limits.
 

@@ -63,17 +63,17 @@ bound C already does (`ROM8`/`ROM16`). Nothing extracted goes into git (AGENTS.m
 | Generated C | 318 files, about 8.3 M lines | `src/gen/`, same build |
 | Routines recorded running, one file each in Open Evermore's code kind | 1,448 | everscript-vscode `docs/open-evermore/code.md` (2026-11-28) |
 | Routines run by the old replay 01 / holding 50 % / 90 % / 99 % of its instructions | 664 / 9 / 76 / 233 | [roadmap.md](roadmap.md) §7 (2026-11-04) |
-| Reconstructed C files in everscript-vscode | 519, of which 132 still use the `soe_regs` register struct | `reconstructed-c/`, counted 2026-12-05 |
-| Routines bound here and running as C | 19 (18 take their C path on 01 and 02; `anim_start_record` falls back) | [progress.md](progress.md), "Native" |
-| `hle` lines in `recomp/seed-exclusions.txt` | 29: the 19 bindings plus 10 mod hook points (widescreen E6, convenience) | counted 2026-12-05 |
-| Native share of replay 01 (compiled + C) | 99.70 % | [progress.md](progress.md) |
-| C share of replay 01's instructions | 53.7 %, mostly the two NMI waits | [roadmap.md](roadmap.md); why that flatters: [research/bound-c-on-main.md](research/bound-c-on-main.md) |
+| Reconstructed C files in everscript-vscode | 519: 292 with `SOE_BIND` (321 bindings), 224 sketches without `soe.h`; 128 still use the `soe_regs` register struct | `reconstructed-c/`, counted 2026-12-05 |
+| Bindings everscript-vscode's manifest admits as they stand | 136 of 321 (165 need `SOE_AT` marks, 46 I/O through `soe_io_*`, a few C dependencies, 1 `STP`, 1 8-bit X) | `src/bound-c/bindings.json`, 2026-12-05 |
+| Routines bound here | 135 that can run as C: 18 hand-written helpers and 117 generated rows; 90 proven (C ran on 01 or 02, both in sync, mutation caught); `anim_start_record`'s helper never runs its C | [progress-internal.md](progress-internal.md), "Bound C" |
+| `hle` lines in `recomp/seed-exclusions.txt` | 146: 19 hand-written C helpers, `entity_sleep_wake` (ROM, a mod hook), 9 mod hook points, 117 generated | counted 2026-12-05 |
+| Native share of replay 01 (compiled + C) | 99.70 % (2026-12-03, before the generated rows) | [progress.md](progress.md) |
+| Instructions run as C | 65.7 M on replay 01, 164.4 M on 02, mostly the two NMI waits (53.7 % of the old 01-4m, 2026-11-04) | `run-stats.mts --stats`, 2026-12-05; why that flatters: [research/bound-c-on-main.md](research/bound-c-on-main.md) |
 
-**Two counts disagree.** everscript-vscode's dashboard (`docs/disassembly/PROGRESS.md`) reports "315 routines bound and
-verified under Gate G1" and "403/403 clean C". Here 19 are bound, and the last G1 report in that checkout
-(`out/c-to-rom/G1.md`) lists one routine. The dashboard counts 403 "CDL recorded roots"; snesrecomp finds 4,126 roots.
-Until P0 (§5) produces one build report, **the only counts this plan trusts are the ones a build here measures**: a routine
-counts as C when this repository runs it as C on a replay that stays in sync, with the mutation control caught.
+**Which counts count.** everscript-vscode's dashboard claimed "315 bound under G1" and "403/403 clean C" with nothing behind
+them; since its 0.497.0 it points at the manifest and at this repository instead. G1 still keeps no per-routine record.
+**The only counts this plan trusts are the ones a build here measures**: a routine counts as C when this repository runs it
+as C on a replay that stays in sync, with the mutation control caught.
 
 ### 2.2 How one routine becomes C today
 
@@ -90,10 +90,23 @@ The full rules are in [game-rtl.md](game-rtl.md) §4b and the `c-bindings` skill
 4. Proof: replay 01 identical to MesenCE at every key, `SOE_HLE_STATS=1` shows the C path ran, and
    `SOE_HLE_MUTATE=<name>` is caught. A row goes into [progress-internal.md](progress-internal.md), "Bound C".
 
-### 2.3 What stops the next routine
+### 2.3 What stops the next routine (2026-12-05)
+
+Solved on 2026-12-05, in the glue, with no framework change: C calls ROM code (`soe_call_rtl/rts`), C reaches I/O
+(`soe_io_*`), and a binding is generated from everscript-vscode's manifest (one name in `recomp/bindings.txt`, skill
+`c-bindings`). What still stops a routine:
 
 | Blocker | Effect | Where recorded |
 |---|---|---|
+| No `SOE_AT` marks, or branch targets without one | the routine cannot be charged exactly: the generator refuses it (165 of 321 bindings) | the manifest's blockers; everscript-vscode `tools/c-to-rom/check-marks.mts` |
+| I/O written as plain memory in the C | not timed on the bus: refused (46) | the manifest's blockers |
+| A loop | no static bound: needs a measured `bound=` (`SOE_HLE_MEASURE`) | `recomp/bindings.txt` |
+| 8-bit X at the entry | the generic helper binds 16-bit X only (1 routine) | the manifest's blockers |
+| Admission is all or nothing per call | a long routine runs as C only if it fits a slice; the raycast had to be split into steps | [game-rtl.md](game-rtl.md) §4b |
+| The first instruction at a deadline is interpreted | the largest interpreted item left (about 0.2 M of 0.3 M on 01); generic rows have no `first` at all | [roadmap.md](roadmap.md) §6 |
+| G1 has no per-routine record | "G1-rated" in a file header is not proof; only the replays here are | everscript-vscode `docs/disassembly/PROGRESS.md` |
+
+---|---|---|
 | C cannot call ROM code (`soe_call_rts`/`soe_call_rtl` missing) | any routine with an unbound callee stays ROM code (`entity_sleep_wake`, the scheduler tick) | [roadmap.md](roadmap.md) §7, [widescreen/bindings.md](widescreen/bindings.md) |
 | Bound C may touch only WRAM and registers | the multiplier, divider, DMA and PPU registers need modeled wrappers (`soe_multiply`), or the routine is not bindable (`map_tile_collision_probe`, 3.03 M interpreted instructions on 01) | `c-bindings` skill §2, [research/bound-c-on-main.md](research/bound-c-on-main.md) (b) |
 | One hand-written helper per binding | the glue, not the C, is the cost of each binding | `src/soe_bindings.c` |
@@ -198,7 +211,7 @@ not guessed. A flag nobody reads is still written while generated code may be th
 |---|---|---|
 | ROM (generated) → C | `hle_func` stub → helper → C | the same, with a generated adapter (§4.1) |
 | C → C | only inside one file | direct calls; the callee's adapter is skipped when the caller is C |
-| C → ROM | impossible | `soe_call_rtl(pc24, &regs)` / `soe_call_rts`: push the return frame the `JSL`/`JSR` would push, run the callee as generated code until it returns to that frame, give the registers back. Under admission (§4.4), the callee's whole path must fit, or the C stops at a continuation boundary before the call |
+| C → ROM | `soe_call_rtl/rts` (2026-12-05) | `soe_call_rtl(pc24, &regs)` / `soe_call_rts`: push the return frame the `JSL`/`JSR` would push, run the callee as generated code until it returns to that frame, give the registers back. Under admission (§4.4), the callee's whole path must fit, or the C stops at a continuation boundary before the call |
 
 **Order follows the call graph, bottom-up.** If callees become C first, `C → ROM` is needed only at the frontier, and
 the frontier shrinks as the port goes on. The call graph comes from the generated program (`program_manifest.json`
@@ -269,8 +282,8 @@ The framework is never edited by hand (AGENTS.md rule 2). The port needs from it
 
 | Need | Phase | Likely form |
 |---|---|---|
-| Call generated code from C and get control back at a frame (`C → ROM`) | P1 | maybe already possible through the scheduler's entry points; else a PR |
-| A bus access from host C at the current clock | P1 | the existing bus API, else a PR |
+| Call generated code from C and get control back at a frame (`C → ROM`) | P1 | done in the glue (2026-12-05: `cpu_dispatch_call_pc_pushed`), no PR |
+| A bus access from host C at the current clock | P1 | done in the glue (2026-12-05: `soe_io_*` on the paced bus), no PR |
 | An hle stub that resumes compiled at its own address (the first-instruction problem) | P1 | glue first ([roadmap.md](roadmap.md) §6); a PR if the glue cannot |
 | Interrupt delivery inside host C (§4.5 step 3) | P5 | a PR; design with upstream before writing |
 | A build without generated bodies for bound entries | P5 | a generator option, or our own CMake filter on `src/gen/` |
@@ -335,7 +348,7 @@ one. P2 and P3 run side by side.
 | Boot, hardware helpers, RNG, DMA queues | `$80` | 5 | good | the multiplier/divider wrappers move to the bus interface |
 | NMI / vblank handler | `$80` | 0 | partial | its own phase (P4): it is the interrupt |
 | Main loop, field tick, spare time | `$80`, `$8E`, `$8F` | 2 (loop heads) | good | P4 |
-| Entities: pool, planes, depth, sleep/wake, companion | `$8F` | 7 | good | `entity_sleep_wake` needs `C → ROM` |
+| Entities: pool, planes, depth, sleep/wake, companion | `$8F` | 7 | good | `entity_sleep_wake` needs its marks |
 | Collision, elevation, raycast | `$8F`, `$90` | 5 | good | |
 | Sprites and OAM | `$80`, `$8F` | 3 | good | |
 | Map loading, decompressors, animated tiles | `$80`, `$8C`, `$90` | 1 | good (everscript-vscode map-format docs) | roadmap §7's next targets |

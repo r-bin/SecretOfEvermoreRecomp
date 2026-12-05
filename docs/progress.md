@@ -15,12 +15,12 @@ it. It is a judgement from the measurements on this page and the sources named; 
 
 | Goal | Rating | Where it stands | What is missing |
 |---|---|---|---|
-| **WRAM sync** (identical to MesenCE, clock for clock) | **9/10** | Replays 01 and 02 (and the local 05, 06, 07) identical at every NMI in WRAM, VRAM, CGRAM, OAM, SRAM, ARAM, S-DSP state and the picture (below) | The ENDX read on 02 from NMI 18,503 ([imperfections/dsp-endx-read.md](imperfections/dsp-endx-read.md)); the sample stream is not compared; it holds only on the framework patch |
-| **100 % native** (nothing in the interpreter) | **9/10** | 99.70 % of replay 01 compiled or C, 99.51 % compiled alone ([roadmap.md](roadmap.md) §6) | 74 interpreter-only variants, the first instruction of bound routines, block moves; on plain upstream main without our PRs 41.6 % ([research/bound-c-on-main.md](research/bound-c-on-main.md)); PRs 9-12 pushed, not opened ([pr/README.md](pr/README.md)) |
-| **100 % C** (every routine as readable reconstructed C) | **1/10** | 19 routines bound and proven of 1,448 recorded running (1.3 %); they run 53.7 % of replay 01's instructions, mostly the two NMI waits; the plan exists ([c-port.md](c-port.md), [todo/readable-c.md](todo/readable-c.md)) | Generated glue, C calling ROM code, bus access for C (P1), then the hot set and every subsystem |
+| **WRAM sync** (identical to MesenCE, clock for clock) | **9/10** | Replays 01 and 02 (and the local 05, 06, 07) identical at every NMI in WRAM, VRAM, CGRAM, OAM, SRAM, ARAM, S-DSP state and the picture (below) | The sample stream is not compared; it holds only on the framework patch (PRs #401-#405 open upstream) |
+| **100 % native** (nothing in the interpreter) | **9/10** | 99.70 % of replay 01 compiled or C, 99.51 % compiled alone ([roadmap.md](roadmap.md) §6) | 74 interpreter-only variants, the first instruction of bound routines, block moves; on plain upstream main without our PRs 41.6 % ([research/bound-c-on-main.md](research/bound-c-on-main.md)); PRs 9-12 open as #401-#404 ([pr/README.md](pr/README.md)) |
+| **100 % C** (every routine as readable reconstructed C) | **2/10** | 135 routines bound (18 hand-written helpers, 117 generated from everscript-vscode's manifest), 90 proven (C ran, in sync, mutation caught) of 1,448 recorded running (6.2 %); a binding is one line ([c-port.md](c-port.md), [todo/readable-c.md](todo/readable-c.md)) | 185 of everscript-vscode's 321 C bindings are blocked by missing `SOE_AT` marks or I/O not through `soe_io_*`; the hot set; every subsystem |
 | **The whole game proven** | **2/10** | About 9 minutes of play in sync: power-on through the attract demo, a new game to Prehistoria | Milestone checks, a full-game recording checked by events, one synced replay per act ([roadmap.md](roadmap.md) §3) |
 | **Tests and CI** | **4/10** | `ctest`: tool tests, reset, save state, replays 01 and 02 against stored MesenCE runs | No CI on push; native against interpreted and the runtime tripwires not yet standing checks ([roadmap.md](roadmap.md) §4) |
-| **Upstream** (our framework changes in snesrecomp) | **5/10** | PRs 1, 2, 6 and 7 merged; 3 obsolete; 4 open; 5 changes requested | PRs 5, 9, 10, 11, 12 pushed to the fork, not opened (owner's OK) |
+| **Upstream** (our framework changes in snesrecomp) | **6/10** | PRs 1, 2, 6 and 7 merged; 3 obsolete; 9, 10, 11, 12 and the PR 5 fix open as #401-#405 (2026-12-05) | Reviews; close #281 and #283 in favour of #405 and #401 |
 | **Mods and player features** | **5/10** | Six mods built in (`mods/preloaded/packages/`): widescreen, adaptive HUD, convenience, practice cheats, debug overlay, combat RNG; save states | Rewind, "all mods off equals vanilla" as a test ([roadmap.md](roadmap.md) §10) |
 | **First release** | **1/10** | `release.yml` and the package script exist | License and copyright not settled, never built or tested on Windows or Linux, no player README, no tag ([roadmap.md](roadmap.md) §1, §5) |
 
@@ -50,17 +50,14 @@ through the byte path so the raster journal sees them, and compare runs keep the
 - **S-DSP state:** output samples, voices, envelopes, BRR buffers and echo, once per NMI; not the audio stream.
 - **Picture:** the 224 rendered lines, pixel for pixel, with brightness scaled as MesenCE scales it (`--fade`; play keeps
   snesrecomp's rule, see below).
-- **Native:** instructions that ran compiled or as C, not in the interpreter. 19 routines are bound to reconstructed C; 18 of
-  them take their C path on these replays (`anim_start_record` falls back to compiled bytes). Per routine: `run-stats.mts --stats`.
+- **Native:** instructions that ran compiled or as C, not in the interpreter (measured 2026-12-03, before the generated
+  bindings; not re-measured since: the tier statistic needs the framework's measuring commits). The bindings and their proof:
+  [progress-internal.md](progress-internal.md), "Bound C".
 
 **What differs, and why**
-- **S-DSP state at NMIs 1-320** on both (fixed in our glue 2026-11-30, the columns above predate it): the boot and the
-  Squaresoft logo, which plays no sound. Until a voice is first keyed on (the intro's music, loaded right after NMI 319) its
-  BRR offset was 0 here and 1 on MesenCE; the glue now sets the power-on value 1
-  ([imperfections/dsp-brr-offset-reset.md](imperfections/dsp-brr-offset-reset.md)).
-- **S-DSP state at single NMIs later, and replay 02's ARAM and S-DSP registers from NMI 18,503:** a voice's end flag (ENDX,
-  `$7C`) reads differently. At the single NMIs a clock early; on 02 from 18,503 the read is on the same clock on both sides and
-  voice 7 reaches its sample end only in snesrecomp's S-DSP. Open ([imperfections/dsp-endx-read.md](imperfections/dsp-endx-read.md)). The CPU side never sees it: WRAM stays identical.
+- **S-DSP state:** the BRR offset at power-on (NMIs 1-320) is fixed in our glue and the ENDX read in PR 10 (#402, open); the
+  columns above are measured with both ([imperfections/dsp-brr-offset-reset.md](imperfections/dsp-brr-offset-reset.md),
+  [imperfections/dsp-endx-read.md](imperfections/dsp-endx-read.md)).
 - **Picture with snesrecomp's own brightness rule:** one 5-bit step apart during fades. snesrecomp rounds as bsnes does, MesenCE
   truncates; with MesenCE's rule nothing else differs ([imperfections/fade-rounding.md](imperfections/fade-rounding.md)).
 

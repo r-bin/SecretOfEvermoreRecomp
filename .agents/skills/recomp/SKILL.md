@@ -13,9 +13,9 @@ glue), `headless-exploration.md` (driving the game from a script), `debugging.md
 ## Commands
 
 ```sh
-bash tools/regen.sh --rom <rom>                      # ROM -> src/gen/ (~2-3 min); the log must say `28 bank(s) emitted`
+bash tools/regen.sh --rom <rom>                      # ROM -> src/gen/ (~2-3 min); the log says `29 bank(s) emitted` (2026-12-05)
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DSOE_TEST_ROM=<rom> && cmake --build build -j
-ctest --test-dir build --output-on-failure           # 4-6 min: tool tests, reset, save state, both replays
+ctest --test-dir build --output-on-failure           # ~3 min: tool tests, generated bindings, reset, save state, 01 and 02 (plain, widescreen)
 ```
 
 - Headless: `build/SecretOfEvermoreSNESRecomp --no-launcher --script s.txt <rom>` with `SNESRECOMP_DUMP_DIR`. Copy `build/`
@@ -23,7 +23,8 @@ ctest --test-dir build --output-on-failure           # 4-6 min: tool tests, rese
 - `regen.sh` generates with `--instruction-blocks --region-paced --aot-resume` (upstream's timing, our PR 4) and deletes its
   output folder first. Compare switches in a variant beside the normal build (`--out-dir`, docs/testing.md Variants).
 - New seeds, bound C, names: `npm run recomp` in an everscript-vscode checkout (writes nothing here), then
-  `node tools/import.mts --from <checkout>`. Nothing else reads another checkout.
+  `node tools/import.mts --from <checkout>` (it also regenerates the generic bindings from `recomp/bindings.txt`; a changed
+  `hle` block needs one more export and import before the regen). Nothing else reads another checkout. Binding: skill `c-bindings`.
 - No `timeout` on macOS: bound a long run with `perl -e 'alarm 900; exec @ARGV' <command>`.
 
 ## Which replays to run
@@ -46,7 +47,8 @@ The committed replays are MesenCE movies from power-on (`tools/compare/replays/`
 
 ## Ownership
 
-- Ours: `src/` (but `src/gen/` and `src/bound-c/`), `tools/`, `tests/`, `docs/`, `recomp/seed-exclusions.txt`,
+- Ours: `src/` (but `src/gen/`, `src/bound-c/` and the generated `src/soe_leaves.*`), `tools/`, `tests/`, `docs/`,
+  `recomp/bindings.txt`, `recomp/seed-exclusions.txt` (but its generated `hle` block),
   `recomp/symbols.toml`, `framework/snesrecomp.patch`.
 - Imported, never edited here: `recomp/bank8x..9x.cfg`, the data-region block of `recomp/bank00.cfg`, `src/bound-c/`.
 - `snesrecomp/` is upstream plus `framework/snesrecomp.patch`; to change the patch, work on a framework branch and

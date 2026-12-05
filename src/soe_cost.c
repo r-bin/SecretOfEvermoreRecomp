@@ -113,6 +113,11 @@ static uint16_t dp_word(uint16_t offset) {
     const uint16_t a = (uint16_t)(s_t.d + offset);
     return (uint16_t)(g_ram[a] | g_ram[(uint16_t)(a + 1)] << 8);
 }
+/* An indexed operand's address: base + index with the carry into the bank, as the CPU forms it; the base alone when the
+ * walk does not know the index (then the speed is the base's region, right unless the index crosses into another). */
+static uint32_t indexed(uint32_t base24, bool known, uint16_t index) {
+    return known ? ((base24 + index) & 0xFFFFFFu) : base24;
+}
 /* The read/write group: ORA AND EOR ADC STA LDA CMP SBC by the low bits of the opcode. */
 static void alu(uint8_t op, uint32_t pc, unsigned w) {
     const bool store = (op & 0xE0) == 0x80;
@@ -149,8 +154,10 @@ static void alu(uint8_t op, uint32_t pc, unsigned w) {
     case 0x15: step(4 + m + dl(), 2); wram(w); break;                                    /* dp,x */
     case 0x19: case 0x1D:                                                                /* abs,y abs,x */
         if (!s_t.x16 && !store) stop_at("8-bit index: its page cross needs the index", pc);
-        step(5 + m, 3); data(db | rom16(pc + 1), w); break;
-    case 0x1F: step(5 + m, 4); data(rom16(pc + 1) | (uint32_t)rom8(pc + 3) << 16, w); break;   /* long,x */
+        step(5 + m, 3);
+        data((op & 0x1F) == 0x19 ? indexed(db | rom16(pc + 1), s_t.ky, s_t.y) : indexed(db | rom16(pc + 1), s_t.kx, s_t.x), w);
+        break;
+    case 0x1F: step(5 + m, 4); data(indexed(rom16(pc + 1) | (uint32_t)rom8(pc + 3) << 16, s_t.kx, s_t.x), w); break;   /* long,x */
     default: stop_at("unknown ALU mode", pc);
     }
 }
@@ -239,18 +246,19 @@ other:
         step(4 + xw - 1, 3); data(db | rom16(pc + 1), xw); break;
     case 0xBC: case 0xBE:                                                                /* LDY abs,x LDX abs,y */
         if (!s_t.x16) stop_at("8-bit index: its page cross needs the index", pc);
-        step(5 + xw - 1, 3); data(db | rom16(pc + 1), xw); break;
+        step(5 + xw - 1, 3);
+        data(op == 0xBC ? indexed(db | rom16(pc + 1), s_t.kx, s_t.x) : indexed(db | rom16(pc + 1), s_t.ky, s_t.y), xw); break;
     case 0x24: step(3 + w - 1 + dl(), 2); wram(w); break;                                /* BIT dp */
     case 0x2C: step(4 + w - 1, 3); data(db | rom16(pc + 1), w); break;                   /* BIT abs */
     case 0x64: step(3 + w - 1 + dl(), 2); wram(w); break;                                /* STZ dp */
     case 0x74: step(4 + w - 1 + dl(), 2); wram(w); break;                                /* STZ dp,x */
-    case 0x9E: step(5 + w - 1, 3); data(db | rom16(pc + 1), w); break;                   /* STZ abs,x */
+    case 0x9E: step(5 + w - 1, 3); data(indexed(db | rom16(pc + 1), s_t.kx, s_t.x), w); break;   /* STZ abs,x */
     case 0x96: case 0x94: case 0xB6: case 0xB4:                                          /* STX dp,y STY dp,x LDX dp,y LDY dp,x */
         step(4 + xw - 1 + dl(), 2); wram(xw); break;
     case 0x34: step(4 + w - 1 + dl(), 2); wram(w); break;                                /* BIT dp,x */
     case 0x3C:                                                                           /* BIT abs,x */
         if (!s_t.x16) stop_at("8-bit index: its page cross needs the index", pc);
-        step(5 + w - 1, 3); data(db | rom16(pc + 1), w); break;
+        step(5 + w - 1, 3); data(indexed(db | rom16(pc + 1), s_t.kx, s_t.x), w); break;
     case 0x16: case 0x36: case 0x56: case 0x76: case 0xD6: case 0xF6:                    /* RMW dp,x */
         step(6 + 2 * (w - 1) + dl(), 2); wram(2 * w); break;
     case 0x9C: step(4 + w - 1, 3); data(db | rom16(pc + 1), w); break;                   /* STZ abs */
@@ -259,7 +267,7 @@ other:
     case 0x0E: case 0x2E: case 0x4E: case 0x6E: case 0xCE: case 0xEE: case 0x0C: case 0x1C:   /* RMW abs */
         step(6 + 2 * (w - 1), 3); data(db | rom16(pc + 1), w); data(db | rom16(pc + 1), w); break;
     case 0x1E: case 0x3E: case 0x5E: case 0x7E: case 0xDE: case 0xFE:                    /* RMW abs,x */
-        step(7 + 2 * (w - 1), 3); data(db | rom16(pc + 1), w); data(db | rom16(pc + 1), w); break;
+        step(7 + 2 * (w - 1), 3); data(indexed(db | rom16(pc + 1), s_t.kx, s_t.x), w); data(indexed(db | rom16(pc + 1), s_t.kx, s_t.x), w); break;
     case 0x48: step(3 + w - 1, 1); wram(w); push_val(s_t.ka, s_t.a, w); break;   /* PHA */
     case 0x68: { step(4 + w - 1, 1); wram(w); const uint16_t v = pull_val(w); set_a(true, v); break; }          /* PLA */
     case 0xDA: step(3 + xw - 1, 1); wram(xw); push_val(s_t.kx, s_t.x, xw); break;                              /* PHX */

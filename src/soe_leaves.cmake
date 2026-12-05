@@ -35,8 +35,8 @@ set(SOE_GENERIC_C
     90/90D68F_projectile_cluster_sync_master_id.c
     91/91CC15_alchemy_inventory_slots_clear.c
     8C/8CE00D_script_op_43_teleport.c
-    8C/8CDFCF_opcode_62_tile_animate.c
     8C/8CEC8E_script_entity_operand.c
+    8C/8CDFCF_opcode_62_tile_animate.c
     8F/8FA933_spawn_eval_tile_plane_elevation.c
     8F/8FAB6E_calc_8way_direction_with_random_jitter.c
     8F/8FB28D_dog_forage_random_timer_reset.c
@@ -51,7 +51,63 @@ set(SOE_GENERIC_C
     90/90A6EF_cuttable_grass_drain_pending_swaps.c
     90/90D55F_palette_family_reload_queue_process.c
     91/9198EE_alchemy_all_slots_frame_tick.c
-    8F/8FA47F_map_tile_collision_probe.c)
+    8F/8FA47F_map_tile_collision_probe.c
+    80/808597_joypad_acknowledge_or_clear_buttons.c
+    80/808838_joypad_button_typematic_repeat.c
+    80/808FEE_oam_finalize_and_blank_unused.c
+    80/8080AE78_face_cardinal.c
+    8C/8C831D_apu_send_sfx_command.c
+    8C/8CCE2A_script_spawn_room_enter_script.c
+    8C/8CD76B_script_op_1b_write_tile_pair.c
+    8C/8CD7CC_opcode_19_1d_write_temp_word.c
+    8C/8CD804_opcode_10_14_write_byte.c
+    8C/8CD83E_script_op_0c_set_flag.c
+    8C/8CDA0A_script_op_51_text.c
+    8C/8CDB67_script_op_freeze_entity.c
+    8C/8CDC74_script_op_59_music_fade_out.c
+    8C/8CDD33_opcode_9b_destroy.c
+    8C/8CDD4B_opcode_3d_attach_talk_script.c
+    8C/8CDDCB_opcode_5c_set_object_state.c
+    8C/8CDEDF_script_op_74_face_0.c
+    8C/8CDEE9_script_op_77_face_4.c
+    8C/8CDEF5_script_op_75_face_8.c
+    8C/8CDF01_script_op_76_face_12.c
+    8C/8CE08E_write_word_to_expression_address.c
+    8C/8CE14F_sub_8CE14F.c
+    8C/8CE27B_opcode_86_music_volume.c
+    8C/8CE420_opcode_95_heal.c
+    8C/8CE6CF_opcode_9a_font.c
+    8C/8CE81B_opcode_b5_projectile.c
+    8D/8DA07F_ring_menu_load_icon_palette_attributes.c
+    8D/8DB478_sram_compute_checksum.c
+    8D/8DC905_sram_verify_all_save_slots.c
+    8F/8F8710_field_hud_weapon_stamina_gauge_vram_dma_upload.c
+    8F/8F9916_waypoint_node_release.c
+    8F/8FB094_projectile_spawn_master.c
+    8F/8FB458_character_spawn_stream_vram.c
+    8F/8FC17F_combat_attacker_attribution_bind.c
+    8F/8FDC34_companion_dog_sniff_and_forage_timer_tick.c
+    8F/8FDF14_sound_or_event_queue_init.c
+    90/90835A_animation_script_write_frame_duration.c
+    90/90836C_animation_script_store_scaled_duration.c
+    90/908453_anim_op_reset.c
+    90/908495_anim_op_clear_stamina.c
+    90/90885A_animation_script_bind_palette_resource.c
+    90/908BBE_animation_script_loop_counter_branch.c
+    90/909A81_screen_shake_init_light_profile.c
+    90/909A98_screen_shake_sync_window_coordinates.c
+    90/909B3B_screen_shake_init_medium_profile.c
+    90/90CBB3_reload_families_when_a_script_changes_map_palett.c
+    90/90CC1A_tile_family_animation_reset_and_init.c
+    90/90CD5C_entity_alloc_and_assign_sprite_palette.c
+    90/90CF3A_load_sprite_palette.c
+    90/90D6C4_projectile_cluster_set_profile_zero.c
+    90/90D6D2_projectile_cluster_set_profile_half_max.c
+    90/90D6E3_projectile_cluster_set_rate_negative_16.c
+    90/90D7CB_alchemy_projectile_slot_array_clear.c
+    90/90DC21_projectile_entity_slot_link_init.c
+    91/919795_alchemy_all_slots_clear.c
+    91/91BB95_entities_active_list_dirty_refresh.c)
 set(SOE_REFERENCE_C
     80/8080AE78_face_cardinal.c
     80/808507_enable_nmi_auto_joypad.c

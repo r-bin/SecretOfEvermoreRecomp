@@ -25,27 +25,31 @@ of the 3 MB ROM sees what MesenCE sees. A normal launch keeps the cartridge mirr
 ```sh
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DSOE_TEST_ROM=/path/to/rom.sfc
 cmake --build build -j
-ctest --test-dir build --output-on-failure        # 4-6 minutes on an M-series Mac; replay 02 is most of it
+ctest --test-dir build --output-on-failure        # about 3 minutes on an M-series Mac (2026-12-05); replay 02 is most of it
 ```
 
 | Test | Needs | What it proves |
 |---|---|---|
 | `compare_units` | node | the compare tool's logic, on synthetic data; the committed replays hold input and settings only |
-| `import_units` | node | `tools/import.mts` and `tools/annotate.mts`, on synthetic folders |
+| `import_units` | node | `tools/import.mts`, `tools/bindings.mts` and `tools/annotate.mts`, on synthetic folders |
+| `bindings_generated` | node | the generated bindings (`src/soe_leaves.*`, the `hle` block) match `recomp/bindings.txt` and the imported manifest |
 | `reset_equals_boot` | ROM | a console reset brings the game back as power-on does |
 | `save_state_resume` | ROM | a save state resumes the run |
 | `replay_01_recorded` | ROM, node | replay 01 equals the stored MesenCE run at every 60th NMI |
 | `replay_02_recorded` | ROM, node | replay 02 equals the stored MesenCE run at every 60th NMI |
+| `replay_01_widescreen`, `replay_02_widescreen` | ROM, node | the same runs with widescreen 21:9, the HUD and the debug overlay on: these may change only the drawing |
 
-Node 23.6 or later (the tools are TypeScript run directly). Without `-DSOE_TEST_ROM` only the first two run.
+Node 23.6 or later (the tools are TypeScript run directly). Without `-DSOE_TEST_ROM` only the first three run. The build
+also compiles every imported reconstructed C file (`soe_reference_c`, gate G0): a file that does not compile fails the build.
 
 The `recorded` tests need no MesenCE: `tests/recorded/<replay>.crc` holds MesenCE's CRCs of WRAM, VRAM, CGRAM and OAM every
 60 NMIs, and no game data. A failure says at which NMI the recomp parts; for the bytes, run against MesenCE itself (below).
-`SOE_HLE_MUTATE=1` corrupts the C bindings' results: a control that the test does fail on a wrong game.
+`SOE_HLE_MUTATE=1` corrupts the C bindings' results: a control that the test does fail on a wrong game. One control per
+binding, and the bisect of a set of bindings that breaks a replay: `tools/compare/bindings-proof.mts` (skill `c-bindings`).
 
 ## The replays
 
-Both are MesenCE movies (`.mmo`), recorded on MesenCE 2.2.1 from power-on with RAM zeroed. They hold the input and
+All are MesenCE movies (`.mmo`), recorded on MesenCE 2.2.1 from power-on with RAM zeroed. They hold the input and
 MesenCE's settings, nothing from the ROM (`compare_units` checks that every committed movie has no save state and no
 battery RAM).
 
@@ -53,8 +57,10 @@ battery RAM).
 |---|---|---|
 | `tools/compare/replays/01-no-inputs-1-loop.mmo` | 8,592 | Power-on with no button pressed: logo, intro, title, one loop of the attract demo |
 | `tools/compare/replays/02-new-game-to-flowers.mmo` | 23,756 | New game: names, the 1965 and 1995 prologue, the crash landing, Prehistoria to the flowers |
+| `tools/compare/replays/03-intro-to-thrax-dies-at-magmar.mmo` | 75,966 | Intro to Thraxx, dies at Magmar. Does not sync: never a parity or binding test |
+| `tools/compare/replays/04-complete-run.mmo` | ~311,006 | A complete run (reset start). Not in ctest; compare against MesenCE by hand |
 
-Replay 01 is the one every change must pass. A movie with a save state or battery RAM holds memory from a ROM: keep it in
+Replays 01 and 02 have stored runs (`tests/recorded/`) and are in ctest. Replay 01 is the one every change must pass. A movie with a save state or battery RAM holds memory from a ROM: keep it in
 `tools/compare/replays/local/`, which git ignores.
 
 ## Against MesenCE
@@ -153,7 +159,7 @@ COMPARE_REPORT_RUNS=all node tools/compare/compare.mts mesen recomp /path/to/rom
 
 The rounded differences are the brightness rule alone (the flight runs at brightness `$0E`,
 [imperfections/fade-rounding.md](imperfections/fade-rounding.md)): with MesenCE's truncating rule every Mode 7 field is
-identical. `--fade` needs a framework with `g_ppu_brightness_truncate` (snesrecomp branch `round2/brightness-rule`;
+identical. `--fade` needs a framework with `g_ppu_brightness_truncate` (the framework patch: PR 5's fix, #405;
 plain main only prints that it cannot). Measured 2026-11-30 on main `f970cbfb` and on `round2/brightness-rule`
 `4dada827` (without `--fade` both give the same 989 differing keys up to 20300).
 
@@ -199,7 +205,7 @@ comparisons at 1-64x pass, exit 0.
 
 ## The framework's own tests
 
-The patched framework passes upstream's test suites: `pytest tests/v2 tests/test_snes_cycles.py` in `snesrecomp/` (596 passed,
+The patched framework passes upstream's test suites: `pytest tests/v2 tests/test_snes_cycles.py` in `snesrecomp/` (596 passed on the 2026-11-07 stack, not re-run on `11d58148`,
 with `lib/` submodules initialized). `tests/run_c_tests.sh` passes as far as upstream main does on macOS: both stop at the
 same two steps (the lobby test does not build on macOS; later steps need `pkg-config`). Which framework change each test
 covers: [pr/README.md](pr/README.md).

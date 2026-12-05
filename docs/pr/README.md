@@ -13,7 +13,7 @@ Upstream: https://github.com/RetroPortingToolKit/snesrecomp. Measured 2026-11-07
 | 1 | [01-access-exact-timing.md](01-access-exact-timing.md) | [#241](https://github.com/RetroPortingToolKit/snesrecomp/pull/241) | **merged** 2026-11-09, squashed as `c1f84f61` | — | Trim the [Not proposed](#not-proposed) parts in a follow-up PR |
 | 2 | [02-ppu-reads-during-rendering.md](02-ppu-reads-during-rendering.md) | [#278](https://github.com/RetroPortingToolKit/snesrecomp/pull/278) | **merged** 2026-11-21 (`80f6adfb`; test `tests/ppu/ppu_render_reads_test.c` added in `#296` / `fbe18e39`), dropped from `framework/snesrecomp.patch` | 1 (merged) | Done |
 | 3 | [03-bus-exact-compiled-code.md](03-bus-exact-compiled-code.md) | — | **obsolete** (2026-11-10): upstream's region-paced emission (#250/#251) keeps both replays in sync | — | — |
-| 4 | [04-compiled-resume.md](04-compiled-resume.md) | [#283](https://github.com/RetroPortingToolKit/snesrecomp/pull/283) | **open** (suspended-frame resume adopted in `#296` / `fbe18e39`; frameless entry left out). 2026-11-29: with #296 + PR 8 both replays stay in sync; native 57.88 % / 55.51 %, 392 / 318 frames/s vs 99.51 % / 99.40 %, 471 / 349 with `#283` + PR 8; reply drafted | — | Start fresh from main: frameless entry alone on #296, opt-in; same-base A/B; force-push under #283 (owner's OK), then reply |
+| 4 | [04-compiled-resume.md](04-compiled-resume.md) | [#283](https://github.com/RetroPortingToolKit/snesrecomp/pull/283) | **open** (suspended-frame resume adopted in `#296` / `fbe18e39`; frameless entry left out). 2026-11-29: with #296 + PR 8 both replays stay in sync; native 57.88 % / 55.51 %, 392 / 318 frames/s vs 99.51 % / 99.40 %, 471 / 349 with `#283` + PR 8; reply drafted | — | Superseded by 9 (#401, frameless entry as a build option): close #283 after #401's review |
 | 5 | [05-brightness-rule.md](05-brightness-rule.md) | [#281](https://github.com/RetroPortingToolKit/snesrecomp/pull/281) | **changes requested** (mstan: the GLSL shader ignores the switch); fix opened 2026-12-05 as [#405](https://github.com/RetroPortingToolKit/snesrecomp/pull/405) (**open**, replaces #281; branch `round2/brightness-rule` `4b194663` on main `11d58148`: switch + shader follows it) | — (picture) | Wait for review of [#405](https://github.com/RetroPortingToolKit/snesrecomp/pull/405); close #281 in its favour |
 | 6 | [06-frame-driver.md](06-frame-driver.md) | [#284](https://github.com/RetroPortingToolKit/snesrecomp/pull/284) | **merged** 2026-11-21 (`b8b55672`, plus short-line field-end fix `402e853f` on 2026-11-23), dropped from `framework/snesrecomp.patch`. 2026-11-29 re-checked on main `f970cbfb`: the review's failing `test_beam_events.py` is green (18 passed; Linux CI green 11-23 to 11-26, red since #332, not ours); replay 01 in sync through 8,592, each switch off parts it by NMI 3; confirmation reply drafted | 1 (merged) | Owner's OK: post the drafted confirmation (file) |
 | 7 | [07-hd-mode7-apple-gl.md](07-hd-mode7-apple-gl.md) | [#279](https://github.com/RetroPortingToolKit/snesrecomp/pull/279) | **merged** 2026-11-20 (`3d8f2094`), dropped from `framework/snesrecomp.patch` | — | Done |
@@ -44,6 +44,9 @@ State values: draft, open, changes requested, conflicts, merged, closed, obsolet
 
 The framework side of all of them is `framework/snesrecomp.patch` in this repository: the tree of `develop` in our fork
 https://github.com/r-bin/snesrecomp against main ([../framework.md](../framework.md)). A reviewer needs only this repository.
+
+### History
+
 **2026-11-28:** Bumped the `snesrecomp` pin to upstream `main` `4175d146` (previous `develop` backed up as
 `backup/develop-2026-11-28`), dropping the merged PRs #278 (`80f6adfb` + `tests/ppu/ppu_render_reads_test.c` in
 `fbe18e39`), #279 (`3d8f2094`), and #284 (`b8b55672` + `402e853f`), plus #283 (whose suspended-frame resume landed in
@@ -140,8 +143,8 @@ With `"interpreted": true` a variant runs all-interpreted.
 
 **What the comparison holds the recomp to:** every byte of WRAM, VRAM, CGRAM and OAM at every NMI from power-on. Both sides start
 with zeroed RAM and empty battery RAM. One accommodation, for a MesenCE bug: in compare runs the recomp's ROM copy has MesenCE's 4th
-MB, one page repeated ([../imperfections/mesen-rom-mirror.md](../imperfections/mesen-rom-mirror.md)). The recomp runs on our own frame
-driver, `src/soe_frame_driver.c`, not snesrecomp's `beam_frame_driver.c`. See below.
+MB, one page repeated ([../imperfections/mesen-rom-mirror.md](../imperfections/mesen-rom-mirror.md)). The recomp runs snesrecomp's
+beam frame driver with its MesenCE rules (PR 6, merged as #284); `src/soe_frame_driver.c` only adds our hooks.
 
 ## Not proposed
 
@@ -169,10 +172,8 @@ constant fitted to this game.
 
 ## Our own code that could follow
 
-`src/soe_frame_driver.c` holds game-neutral hardware rules that snesrecomp's `beam_frame_driver.c` lacks: late NMI, the interrupt
-sequence's cost, NMI recognition, line 240's short field, refresh position, the auto-joypad window, CPU start at clock 186. Since
-2026-11-07 it holds nothing else: [06-frame-driver.md](06-frame-driver.md) lists each rule with its evidence and what must change
-before it can go upstream. Until it does, nobody but this port gets the full result, and #241's hooks have no caller inside snesrecomp.
+The frame driver's hardware rules went upstream with PR 6 (#284, merged 2026-11-21); `src/soe_frame_driver.c` keeps only our
+hooks (compare, free time, the C bindings' deadlines).
 
 `src/soe_ppu_fixes.c` changes what the framework's PPU and registers do from outside, for DMA only (open bus, 15-bit CGRAM, writes
-during rendering). Each belongs in `ppu.c` or `snes.c` as its own change, listed in the same file.
+during rendering). PR 11 (#403) carries these rules into `ppu.c`; each fix steps aside when the framework has it.

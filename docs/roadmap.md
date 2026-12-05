@@ -20,14 +20,14 @@ Three goals, in this order, each resting on the one before: **WRAM sync** (the r
 | 100 % native | 2026-11-03 | Compiled resume (PR 4), exclusions lifted, seed widths checked against the CDL | 16 % → 99.7 % of replay 01's instructions compiled or C; since 2026-11-11 on upstream's region-paced code 13 % → 94 %, upstream as [#283](https://github.com/RetroPortingToolKit/snesrecomp/pull/283) |
 | 100 % C | from 2026-11-03, in progress | Routines bound to everscript-vscode's reconstructed C, each proven by replay 01 and a deliberate corruption the test must catch | 53.7 % of replay 01 as C ([progress-internal.md](progress-internal.md), "Bound C"); slow, one routine at a time |
 
-## Where it stands (2026-11-07)
+## Where it stands (2026-12-05)
 
 | Area | State |
 |---|---|
-| Accuracy | The committed replays 01 and 02 match MesenCE 2.2.1 in WRAM, VRAM, CGRAM and OAM at every NMI from power-on, native and interpreted, nothing copied or masked |
-| Picture and sound | See [progress.md](progress.md): the picture is identical with MesenCE's brightness rule; the S-DSP state differs by a power-on default during the silent logo and by a voice's end flag (on 02 for a stretch, also in ARAM) |
-| Tests | `ctest`: two tool tests, reset, save state, and both replays against stored MesenCE runs ([testing.md](testing.md)) |
-| Framework | Upstream snesrecomp plus `framework/snesrecomp.patch`; five PRs prepared, one open, and our frame driver as the sixth ([pr/README.md](pr/README.md)) |
+| Accuracy | The committed replays 01 and 02 match MesenCE 2.2.1 in every memory (WRAM, VRAM, CGRAM, OAM, SRAM, ARAM, S-DSP) at every NMI from power-on, native and interpreted, nothing copied or masked ([progress.md](progress.md)) |
+| Picture and sound | Identical at every NMI with MesenCE's brightness rule (`--fade`); the audio sample stream is not compared |
+| Tests | `ctest`: tool tests, the generated bindings, reset, save state, both replays against stored MesenCE runs, plain and widescreen ([testing.md](testing.md)) |
+| Framework | Upstream snesrecomp main `11d58148` plus `framework/snesrecomp.patch` = PRs 9-12 and the #281 fix, all open upstream as #401-#405; PRs 1, 2, 6, 7 merged ([pr/README.md](pr/README.md)) |
 | What the proof leaves out | The audio sample stream, and all but about 9 minutes of play |
 | Release and player features | No release; save states only |
 
@@ -47,9 +47,9 @@ Three goals, in this order, each resting on the one before: **WRAM sync** (the r
 |---|---|---|
 | ✅ | **Fades round differently** (2026-11-07): snesrecomp rounds as bsnes, MesenCE truncates; with MesenCE's rule (`--fade`, PR 5) both replays' pictures are identical at every NMI ([imperfections/fade-rounding.md](imperfections/fade-rounding.md)) | Done |
 | 🟡 | **A brightness write during a frame** reached rows already past (a local replay from a state, key 2992, rows 0-24; measured with the old `--fade` rewrite) | Measured again with the new switch: gone, or explained and fixed |
-| 🟡 | **ENDX differs** ([imperfections/dsp-endx-read.md](imperfections/dsp-endx-read.md)): a clock early at two single keys; on 02 from NMI 18503 the read is on time and voice 7 reaches its sample end only in snesrecomp's S-DSP (`probes/dsp-reads.mts`, 2026-11-07) | Voice 7 traced per sample from NMI 18502; the S-DSP rule found and fixed upstream |
+| 🟡 | **ENDX differs** ([imperfections/dsp-endx-read.md](imperfections/dsp-endx-read.md)): a clock early at two single keys; on 02 from NMI 18503 the read is on time and voice 7 reaches its sample end only in snesrecomp's S-DSP (`probes/dsp-reads.mts`, 2026-11-07) | Fixed in PR 10 ([#402](https://github.com/RetroPortingToolKit/snesrecomp/pull/402), open): merged upstream |
 | 🟡 | **Compare the sample stream.** `sound` is the S-DSP's state once per NMI. MesenCE 2.2.1 cannot give the stream: its Lua has no audio access, and its WAV recorder (UI only) records the mixer's resampled output, not the S-DSP's 32 kHz samples. Two ways: a probe reading `spc.dsp.outSamples*` on every SPC700 instruction over a few frames (as `probes/spc-trace.mts` reads registers), or a MesenCE build of our own that writes the raw samples, named as such | Samples compared around every open `sound` key, then over a replay |
-| 🟢 | **BRR offset at power-on:** harmless; one line upstream ([imperfections/dsp-brr-offset-reset.md](imperfections/dsp-brr-offset-reset.md)) | Sent with §9 |
+| ✅ | **BRR offset at power-on:** fixed in our glue; framework fix in PR 10 (#402) ([imperfections/dsp-brr-offset-reset.md](imperfections/dsp-brr-offset-reset.md)) | Done here; upstream when #402 merges |
 | 🟡 | **Close the DMA-only fixes.** VRAM and CGRAM writes during rendering are handled for DMA alone, and `$213B` bit 7 for DMA reads | CPU-side cases fixed or shown not to occur |
 | 🟡 | **Try the new renderer on the picture comparison** once Mode 4 exists upstream (§9) | `SoeAfterConfig`'s override removed, or the reason written down |
 | ✅ | **HD Mode 7 on macOS** (2026-11-10): fixed in our framework patch ([pr/07](pr/07-hd-mode7-apple-gl.md), [bugs-and-todos.md](bugs-and-todos.md) §3 item 12); `SoeHdMode7Off` removed PR 7 ([#279](https://github.com/RetroPortingToolKit/snesrecomp/pull/279), merged 2026-11-20 `3d8f2094`; dropped from `framework/snesrecomp.patch` 2026-11-28) |
@@ -102,10 +102,10 @@ The plan for the whole port (levels, phases, open questions): [c-port.md](c-port
 
 | | Task | Done when |
 |---|---|---|
-| 🟡 | **Bind more routines** with the proof already used: replay 01 stays in sync, the C path runs often, `SOE_HLE_MUTATE=1` is caught | Each new binding has a row in [progress-internal.md](progress-internal.md), "Bound C" |
+| 🟡 | **Bind more routines**, generated: one name in `recomp/bindings.txt` (skill `c-bindings`); proof: replays 01 and 02 in sync, the C path runs, its mutation is caught (`tools/compare/bindings-proof.mts`) | Each new binding has a row in [progress-internal.md](progress-internal.md), "Bound C" |
 | 🟡 | **Next targets:** the LZ decompressors, then the room tilemap loader and collision unpacker | Bound and proven |
 | 🟡 | **A build report** listing which routines run as C, compiled or interpreted | Written by each build |
-| 🟡 | **Bound C that calls asm** (`soe_call_rts`/`soe_call_rtl`): no binding can do it yet, so e.g. `entity_sleep_wake` and the scheduler tick (G1 in everscript-vscode v0.399.16/.17) stay ROM code ([widescreen/bindings.md](widescreen/bindings.md)) | The C runs up to a call, the compiled callee runs, the C goes on; both routines bound and proven |
+| ✅ | **Bound C that calls asm** (2026-12-05: `soe_call_rtl/rts` in the generic helper, game-rtl §4b) | Done; `entity_sleep_wake` still needs its marks (everscript-vscode) before it can be bound |
 
 What limits the C share, measured on the old replay 01 (2026-11-04): 664 routines run; 9 hold 50 % of its instructions, 76 hold
 90 %, 233 hold 99 %. A binding's C runs only when it fits before the next deadline; a routine that can stop between steps,
@@ -126,8 +126,7 @@ Written up in [bugs-and-todos.md](bugs-and-todos.md) §3. Each goes out as its o
 
 | | Report |
 |---|---|
-| 🟡 | Access-exact timing, PPU reads during rendering, bus-exact compiled code, compiled resume ([pr/README.md](pr/README.md)) |
-| 🟡 | The frame driver's interrupt rules, now in our `src/soe_frame_driver.c` ([pr/README.md](pr/README.md), "Our own code that could follow") |
+| ✅ | Access-exact timing (#241), PPU reads during rendering (#278), the frame driver's MesenCE rules (#284): merged. Open: #401-#405 ([pr/README.md](pr/README.md)) |
 | 🟡 | BG Mode 4 in `NewRenderer` |
 | 🟡 | File save states omit `g_cpu`, the beam driver's resume point and the clocks |
 | 🟡 | `RtlReset` does not reset `g_cpu` or call `session_reset` |

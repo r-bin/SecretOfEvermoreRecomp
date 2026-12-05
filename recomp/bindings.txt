@@ -60,3 +60,66 @@ sub_8FA468
 sub_8FA471
 sub_8FA476
 sub_8FA47F
+
+# 2026-12-05: every routine the manifest admitted that had no binding yet (bound=999999: a loop not yet measured, never admitted; the rest measured with SOE_HLE_MEASURE)
+joypad_acknowledge_or_clear_buttons
+joypad_button_typematic_repeat
+oam_finalize_and_blank_unused bound=999999
+face_cardinal bound=480  # loops: twice the longest path measured on 01 and 02 (SOE_HLE_MEASURE, 2026-12-05)
+sub_8C82DC
+apu_send_sfx_command
+font_shift_left_5
+font_shift_left_6
+script_spawn_room_enter_script
+script_op_1b_write_tile_pair
+script_op_19_1d_write_temp_word
+sub_8CD7D4
+sub_8CD7DB
+sub_8CD807
+script_op_0c_set_flag
+script_op_51_text
+script_op_freeze_entity
+script_op_59_music_fade_out
+release_entity_reference
+script_op_3d_attach_talk_script
+script_op_5c_set_object_state
+script_op_74_face_0
+script_op_77_face_4
+script_op_75_face_8
+script_op_76_face_12
+write_word_to_expression_address
+sub_8CE14F
+script_op_86_music_volume
+add_entity_hp
+script_op_9a_font
+configure_projectile_motion
+ring_menu_load_icon_palette_attributes
+sram_compute_checksum bound=999999
+sram_verify_all_save_slots bound=999999
+field_hud_weapon_stamina_gauge_vram_dma_upload
+waypoint_node_release
+projectile_spawn_master
+character_spawn_stream_vram
+combat_attacker_attribution_bind bound=3200  # loops: twice the longest path measured on 01 and 02 (SOE_HLE_MEASURE, 2026-12-05)
+companion_dog_sniff_and_forage_timer_tick bound=999999  # parked 2026-12-05: with bound=4000 (measured on 1 call of 01, 25 of 02) replay 01 parted at key 1740 (one stack byte, $7E1FDD); measure on more calls
+sound_or_event_queue_init bound=14400  # loops: twice the longest path measured on 01 and 02 (SOE_HLE_MEASURE, 2026-12-05)
+animation_script_write_frame_duration
+animation_script_store_scaled_duration
+anim_op_reset
+anim_op_clear_stamina
+animation_script_bind_palette_resource
+animation_script_loop_counter_branch
+screen_shake_init_light_profile
+screen_shake_sync_window_coordinates
+screen_shake_init_medium_profile
+reload_families_when_a_script_changes_map_palett bound=999999
+tile_family_animation_reset_and_init
+entity_alloc_and_assign_sprite_palette
+load_sprite_palette
+projectile_cluster_set_profile_zero
+projectile_cluster_set_profile_half_max
+projectile_cluster_set_rate_negative_16
+alchemy_projectile_slot_array_clear bound=1200  # loops: twice the longest path measured on 01 and 02 (SOE_HLE_MEASURE, 2026-12-05)
+projectile_entity_slot_link_init bound=2400  # loops: twice the longest path measured on 01 and 02 (SOE_HLE_MEASURE, 2026-12-05)
+alchemy_all_slots_clear bound=999999
+entities_active_list_dirty_refresh bound=999999

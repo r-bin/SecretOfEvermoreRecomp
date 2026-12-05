@@ -31,7 +31,7 @@ cmake --build build -j
 
 | Step | What happens |
 |---|---|
-| `tools/regen.sh` | checks the ROM against `rom_identity.txt`, applies `framework/snesrecomp.patch` to the submodule ([framework.md](framework.md)), lifts the code the seeds in `recomp/*.cfg` reach to C in `src/gen/` (never committed; the log must say `28 bank(s) emitted`) |
+| `tools/regen.sh` | checks the ROM against `rom_identity.txt`, applies `framework/snesrecomp.patch` to the submodule ([framework.md](framework.md)), lifts the code the seeds in `recomp/*.cfg` reach to C in `src/gen/` (never committed; the log says `29 bank(s) emitted`, 2026-12-05) |
 | CMake | `build/SecretOfEvermoreSNESRecomp`, with `assets/` and `mods/` beside it |
 
 The ROM path: `--rom`, else `SNESRECOMP_ROM`, else `rom.sfc` at the repository root, else the path the launcher saved in
@@ -57,20 +57,25 @@ everscript-vscode checkout.
 ```sh
 # in everscript-vscode: export into its out/recomp/; writes nothing here
 npm run recomp
-# here: copy the seeds to recomp/, its reconstructed-c to src/bound-c/, the names to imported/
+# here: copy the seeds to recomp/, its reconstructed-c and bindings manifest to src/bound-c/, the names to imported/;
+# it also regenerates the generic bindings (tools/bindings.mts)
 node tools/import.mts --from /path/to/everscript-vscode      # or EVERSCRIPT=/path/to/everscript-vscode
 bash tools/regen.sh
 ```
 
-Then build, run replay 01 ([testing.md](testing.md)), and commit the changed `recomp/bank*.cfg` and `src/bound-c/`.
+Then build, run replay 01 ([testing.md](testing.md)), and commit the changed `recomp/bank*.cfg`, `src/bound-c/` and the
+generated bindings (`src/soe_leaves.*`, the `hle` block of `recomp/seed-exclusions.txt`). When the import changed that block
+(a name added to or removed from `recomp/bindings.txt`), run `npm run recomp` there and the import once more before the regen:
+the seeds read the block.
 `imported/annotations.tsv` is text from your ROM and stays out of git.
 
 The export reads two files from this repository: `recomp/seed-exclusions.txt`, and the last regen's
 `src/gen/program_manifest.json` for symbol names. After the first regen of new seeds, export and import once more.
 
 What the import does: `recomp/bank8x..9x.cfg` are replaced; `recomp/bank00.cfg` keeps its own text and gets one
-`data_region` block between the `everscript data regions` markers; `src/bound-c/` is rewritten from the list
-`SOE_BOUND_C` in `CMakeLists.txt` and every header.
+`data_region` block between the `everscript data regions` markers; `src/bound-c/` is rewritten from the manifest
+(`bindings.json` and every file it names), the list `SOE_BOUND_C` in `CMakeLists.txt`, every header and the headers beside
+the C files.
 
 ### `recomp/seed-exclusions.txt`
 

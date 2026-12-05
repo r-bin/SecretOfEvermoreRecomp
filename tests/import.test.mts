@@ -79,6 +79,8 @@ test('bindings: a row, an hle line and the file per selected name; blockers, loo
     assert.ok(g.cmake.includes('set(SOE_GENERIC_C\n    8F/8FAB92_dog.c\n    90/90A000_loop.c)'));
     assert.deepStrictEqual(g.refused.map(r => r.split(':')[0]), ['noloop', 'blocked', 'ghost']);
     assert.throws(() => parseSelection('dog\ndog\n'), /twice/);
+    const withDep = generate([row({ c_deps: ['helper'] }), row({ name: 'helper', file: 'reconstructed-c/80/808000_helper.c', blockers: ['x'] })], parseSelection('dog\n'));
+    assert.ok(withDep.cmake.includes('80/808000_helper.c'), 'a C dependency is compiled even when it is not bound itself');
     assert.throws(() => parseSelection('dog speed=1\n'), /unknown option/);
 });
 

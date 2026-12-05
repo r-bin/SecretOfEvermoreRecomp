@@ -98,7 +98,7 @@ enum {
     AUDIO_FADE, SHEAR_STEP, MANHATTAN_DIST, COMPASS_DIR, SLEEP_WAKE, FREE_BEGIN, FREE_END, PICK_TARGET, CHECK_AGGRO, STATIONARY_PLAYER, SPAWNER, SPAWN_STEP,
     FIELD_TICK, RUN_STEP, SOE_LEAVES(LEAF_ID) BINDINGS
 };
-static struct { const char *name; unsigned long long c, across, compiled, over, abandoned, unknown_push, max; bool mutate; } s_bind[BINDINGS] = {
+static struct { const char *name; unsigned long long c, across, compiled, over, abandoned, unknown_push, max, why[6]; bool mutate; } s_bind[BINDINGS] = {
     { "random_number_generator" }, { "update_entity_plane" }, { "eval_tile_collision" },
     { "init_entity_pool" }, { "entity_sprite_depth" }, { "companion_metatile_raycast_line_stepper" },
     { "field_spare_time_pass" }, { "wait_for_nmi_pass" },
@@ -120,6 +120,12 @@ static void print_stats(void) {
                 s_bind[i].abandoned ? " (some left to the ROM at a call)" : "", s_bind[i].unknown_push ? " UNKNOWN PUSH" : "");
     for (int i = 0; i < BINDINGS; i++)
         if (s_bind[i].abandoned) fprintf(stderr, "[hle] %s: %llu C runs left to the ROM code at a call\n", s_bind[i].name, s_bind[i].abandoned);
+    static const char *const why[6] = { "A width", "8-bit X or emulation", "D", "decimal", "DB", "deadline" };
+    for (int i = 0; i < BINDINGS; i++) {
+        char line[256]; int n = 0;
+        for (int k = 0; k < 6; k++) if (s_bind[i].why[k]) n += snprintf(line + n, sizeof line - n, " %s %llu", why[k], s_bind[i].why[k]);
+        if (n) fprintf(stderr, "[hle] %s: declined:%s\n", s_bind[i].name, line);
+    }
     fprintf(stderr, "[hle] instructions run as C: %llu\n", (unsigned long long)g_soe_cost_insns);
     fprintf(stderr, "[hle] yields with their frame: %llu called, %llu tail, %llu without; %llu first instructions past a refresh stop\n",
             s_frames_call, s_frames_tail, s_frames_none, s_first_past);
@@ -1685,8 +1691,14 @@ static RecompReturn hle_leaf(CpuState *cpu, int which, const Leaf *l, void (*bin
     stats_init();
 #ifdef SOE_RECONSTRUCTED_C
     cpu_mirrors_to_p(cpu);
-    if (!cpu->emulation && (bool)cpu->m_flag == l->m8 && !cpu->x_flag && cpu->D <= 0x1F00 && !(cpu->P & CPU_P_D)
-        && (!l->wdb || (cpu->DB & 0xFE) == 0x7E) && leaf_on(which) && (measuring() || fits(cpu, l->bound, which))) {
+    /* why a call is declined (SOE_HLE_STATS: "declined: ..."), the first reason that holds */
+    const int why = (bool)cpu->m_flag != l->m8 ? 0 : (cpu->emulation || cpu->x_flag) ? 1 : cpu->D > 0x1F00 ? 2
+        : (cpu->P & CPU_P_D) ? 3 : (l->wdb && (cpu->DB & 0xFE) != 0x7E) ? 4 : -1;
+    const bool on = leaf_on(which);
+    if (why >= 0 && on) s_bind[which].why[why]++;
+    const bool admit = why < 0 && on && (measuring() || fits(cpu, l->bound, which));
+    if (why < 0 && on && !admit) s_bind[which].why[5]++;
+    if (admit) {
         CRun run = { .cpu = cpu, .which = which, .bound = l->bound };
         const uint16_t entry_s = cpu->S;          /* a call leaves cpu->S where the C's pushes put it: S at the RTL is this */
         CRun *outer = s_run;

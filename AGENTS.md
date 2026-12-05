@@ -11,7 +11,8 @@ These rules apply to every AI agent working in this repository.
    PR ([docs/pr/README.md](docs/pr/README.md)). The hardware timing rules are the framework's (PR 6); our glue adds the compare and host features through its hooks.
 3. **This repository stands alone.** Build and test read nothing outside it and its submodules. Seeds, the
    data-region block in `recomp/bank00.cfg` and `src/bound-c/` come from everscript-vscode only through
-   `tools/import.mts --from <checkout>`: change them there (or through `recomp/seed-exclusions.txt`), never by hand.
+   `tools/import.mts --from <checkout>`: change them there (or through `recomp/seed-exclusions.txt`), never by hand. Which
+   routines run as C is `recomp/bindings.txt`; `tools/bindings.mts` generates the rest (skill `c-bindings`).
 4. **MesenCE 2.2.1 is the reference.** "Correct" means identical to MesenCE at every NMI from power-on, every byte, nothing
    copied in or masked ([docs/testing.md](docs/testing.md)). snes9x is a probe and never decides; ares settles disputes by
    hand ([docs/reference-emulators.md](docs/reference-emulators.md)).
@@ -36,12 +37,12 @@ These rules apply to every AI agent working in this repository.
 | `src/game_rtl.c` | our glue: config hook, save states, the compare harness (`SOE_COMPARE_*`) |
 | `src/soe_frame_driver.c` | runs snesrecomp's beam frame driver with its MesenCE rules (PR 6, `docs/pr/06-frame-driver.md`) and our hooks: the compare, free time, the deadlines for C bindings |
 | `src/soe_ppu_fixes.c` | PPU and register behaviour snesrecomp lacks, applied through its hooks, for DMA (open bus, writes during rendering) |
-| `src/soe_bindings.c`, `src/bound-c/` | routines run as reconstructed C (`hle` lines in `recomp/seed-exclusions.txt`; proof rules in `docs/game-rtl.md` §4b) |
+| `src/soe_bindings.c`, `src/bound-c/`, `recomp/bindings.txt` | routines run as reconstructed C: hand-written helpers and the generic rows generated from `bindings.txt` and everscript-vscode's manifest (`src/soe_leaves.*`, the `hle` block; rules in `docs/game-rtl.md` §4b) |
 | `src/soe_mesen_state.c` | a MesenCE save state as a run's start (`SOE_COMPARE_MESEN_STATE`) |
 | `recomp/` | seeds (`bank*.cfg`), `seed-exclusions.txt`, `symbols.toml` |
 | `mods/` | `preloaded/packages/` (the mods the build ships), `mesen/` (their MesenCE Lua twins); docs/mods/README.md |
 | `tests/` | ctest scripts and `recorded/` (stored MesenCE runs, CRCs only) |
-| `tools/` | `regen.sh` (ROM to C), `compare/` (MesenCE against the recomp, replays, probes), `mods/` (pack, parity input), `import.mts`, `bisect.js` |
+| `tools/` | `regen.sh` (ROM to C), `compare/` (MesenCE against the recomp, replays, probes), `mods/` (pack, parity input), `import.mts`, `bindings.mts`, `compare/bindings-proof.mts` (bisect a set of bindings, mutation controls), `bisect.js` |
 | `docs/` | [docs/README.md](docs/README.md): guides, the PR tracker, research notes |
 
 ## Skills

@@ -188,62 +188,11 @@ path ran often, and a corrupted C path (`SOE_HLE_MUTATE=1`) is caught.
 | `$8F:C6C5` `sprite_sorting_canopy_occlusion_and_render_depth` | 44,903 / 1,887 | not measured | to 14424 | caught at key 363 |
 | `$8F:AA51` `direction_index_from_signed_byte_pair` | 123,247 / 5,463 | not measured | to 14424 | caught at key 363 |
 | `$8F:A723` `companion_waypoint_history_poll` | 19,788 / 378 | not measured | to 14424 | caught at key 322 |
-| `$80:857F` `snes_install_dummy_irq_vector` | 17 / 10 | not measured | to 8592 | not run |
-| `$80:8F85` `vram_oam_buffer_dma_commit_on_nmi` | 7,797 / 113 | not measured | to 8592 | not run |
-| `$8C:9D41` `font_shift_left_4` | 4,279 / 115 | not measured | to 8592 | not run |
-| `$8C:A4F4` `sub_8CA4F4` | 33 / 0 | not measured | to 8592 | not run |
-| `$8C:D224` `sub_8CD224` | 50 / 0 | not measured | to 8592 | not run |
-| `$8C:A58A` `sub_8CA58A` | 402 / 10 | not measured | to 8592 | not run |
-| `$8C:CE86` `script_queue_thread` | 12 / 1 | not measured | to 8592 | not run |
-| `$8C:CFF4` `wram_word_or_mask_at_x_plus_9` | 22 / 1 | not measured | to 8592 | not run |
-| `$8C:D291` `sub_8CD291` | 23 / 1 | not measured | to 8592 | not run |
-| `$8C:D79D` `script_op_17_write_word_immediate` | 4 / 0 | not measured | to 8592 | not run |
-| `$8C:D781` `sub_8CD781` | 18 / 0 | not measured | to 8592 | not run |
-| `$8C:DC10` `script_op_27_fade_out` | 18 / 0 | not measured | to 8592 | not run |
-| `$8C:E73A` `sub_8CE73A` | 18 / 0 | not measured | to 8592 | not run |
-| `$8F:9D86` `sub_8F9D86` | 366 / 5 | not measured | to 8592 | not run |
-| `$8F:9D1A` `sub_8F9D1A` | 728 / 4 | not measured | to 8592 | not run |
-| `$8F:AA05` `calc_8way_direction_from_coordinate_deltas` | 2 / 0 | not measured | to 8592 | not run |
-| `$8F:AF0E` `collision_step_success_commit` | 329 / 5 | not measured | to 8592 | not run |
-| `$8F:C0D3` `dispatch_hit_reaction_and_knockback` | 3 / 0 | not measured | to 8592 | not run |
-| `$8F:D82F` `ai_companion_evaluate_target_candidate` | 1,173 / 44 | not measured | to 8592 | not run |
-| `$90:817B` `anim_record_init_from_script_ref` | 61 / 5 | not measured | to 8592 | not run |
-| `$8F:A9B1` `elevation_dominant_axis_direction` | 11,566 / 585 | not measured | to 8592 | not run |
-| `$90:8418` `anim_op_sprite` | 2,728 / 122 | not measured | to 8592 | not run |
-| `$90:8485` `anim_op_mode` | 253 / 11 | not measured | to 8592 | not run |
-| `$90:877D` `anim_op_loop` | 1,577 / 83 | not measured | to 8592 | not run |
-| `$90:85A8` `animation_script_read_two_offset_words` | 138 / 7 | not measured | to 8592 | not run |
-| `$90:8376` `animation_script_store_high_pc_byte` | 2,523 / 57 | not measured | to 8592 | not run |
-| `$90:842F` `anim_op_sprite2` | 887 / 40 | not measured | to 8592 | not run |
-| `$90:D342` `sub_90D342` | 58 / 2 | not measured | to 8592 | not run |
-| `$90:DE7B` `sub_90DE7B` | 612 / 12 | not measured | to 8592 | not run |
-| `$90:DD26` `sub_90DD26` | 602 / 22 | not measured | to 8592 | not run |
-| `$8C:9DE7` `dialogue_window_init_line_wrap_table` | 4 / 0 | not measured | to 8592 | not run |
-| `$90:CE20` `oam_dynamic_sprite_palette_slot_release` | 21 / 3 | not measured | to 8592 | not run |
-| `$90:D68F` `projectile_cluster_sync_master_id` | 0 / 2 | not measured | bound, unproven: 01 never admits it | not run |
-| `$91:CC15` `alchemy_inventory_slots_clear` | 0 / 4 | not measured | bound, unproven: 01 never admits it | not run |
-| `$8C:E00D` `script_op_43_teleport` | 0 / 8 | not measured | bound, unproven as C to the end: all 272 runs left to the ROM at a call | not run |
-| `$8C:DFCF` `activate_background_tile_animation` | 0 / 0 | not measured | bound, unproven as C to the end: all 6 runs left to the ROM at a call | not run |
-| `$8C:EC8E` `script_entity_operand` | 50 / 8 | not measured | to 8592; 55 runs left to the ROM at a call | not run |
-| `$8F:A933` `spawn_eval_tile_plane_elevation` | 56 / 2 | not measured | to 8592; 44 runs left to the ROM at a call | not run |
-| `$8F:AB6E` `calc_8way_direction_with_random_jitter` | 0 / 0 | not measured | bound, unproven as C to the end: all 2 runs left to the ROM at a call | not run |
-| `$8F:B28D` `dog_forage_random_timer_reset` | 2 / 0 | not measured | to 8592; 2 runs left to the ROM at a call | not run |
-| `$8F:B3D4` `party_member_entity_state_reset` | 7 / 1 | not measured | to 8592; 6 runs left to the ROM at a call | not run |
-| `$8F:AB92` `companion_idle_sniff_and_scratch_random_dice_roll` | 132 / 2 | not measured | to 8592; 3 runs left to the ROM at a call | not run |
-| `$8F:B1AC` `combat_hitbox_tables_and_collision_init` | 0 / 4 | not measured | bound, unproven as C to the end: 01 never admits it | not run |
-| `$8F:C514` `entity_go_to_sleep` | 3 / 2 | not measured | to 8592; 16 runs left to the ROM at a call | not run |
-| `$8F:C067` `physical_damage_into_pending_0x76` | 0 / 0 | not measured | bound, unproven as C to the end: all 3 runs left to the ROM at a call | not run |
-| `$8F:C0A5` `entity_hp_add_clamped` | 0 / 0 | not measured | bound, unproven as C to the end: all 4 runs left to the ROM at a call | not run |
-| `$8F:D787` `ai_companion_pick_target` | 26 / 11 | not measured | to 8592; 287 runs left to the ROM at a call | not run |
-| `$90:86A9` `animation_step_direction_if_flag_2000` | 15,548 / 668 | not measured | to 8592; 753 runs left to the ROM at a call | not run |
-| `$90:A6EF` `cuttable_grass_drain_pending_swaps` | 6,883 / 326 | not measured | to 8592 | not run |
-| `$90:D55F` `palette_family_reload_queue_process` | 5,759 / 292 | not measured | to 8592; 1,158 runs left to the ROM at a call | not run |
-| `$91:98EE` `alchemy_all_slots_frame_tick` | 6,919 / 290 | not measured | to 8592 | not run |
-| `$8F:A463` `sub_8FA463` | 15,890 / 610 | not measured | to 8592 | not run |
-| `$8F:A468` `sub_8FA468` | 284 / 15 | not measured | to 8592 | not run |
-| `$8F:A471` `sub_8FA471` | 2,970 / 106 | not measured | to 8592 | not run |
-| `$8F:A476` `sub_8FA476` | 1,895 / 66 | not measured | to 8592 | not run |
-| `$8F:A47F` `sub_8FA47F` | 1,538 / 205 | not measured | to 8592 | not run |
+| `$8E:E5FC` `audio_master_volume_fade_tick` | 6,926 / 283 | not measured | to 8592 (01) and 23756 (02) | not run |
+| `$8F:A963` `elevation_vector_shear_step` | 15,991 / 506 | not measured | to 8592 and 23756 | not run |
+| `$8F:A97D` `elevation_manhattan_distance_eval` | 12,473 / 425 | not measured | to 8592 and 23756 | not run |
+| `$8F:A999` `elevation_compass_direction_resolve` | 7,378 / 237 | not measured | to 8592 and 23756 | not run |
+| `$90:8124` `anim_start_record` | 0 / 20,505 | not measured | to 8592 and 23756 | its helper never runs the C (combat-RNG hook only) |
 
 Measured 2026-11-03 and, for the last seven rows, 2026-11-04/2026-11-05 (`run-stats.mts --stats`, `compare.mts --backend mesen,recomp --verbose`). `A` is dead after those two, so their control corrupts a WRAM result instead; `init_entity_pool` also leaves the bytes its `PHB` and `PEA` wrote below S, which G1 does not check and the replays do. The C path runs only
 when the routine ends before the next stop that is not a DRAM refresh, with no IRQ possible (96 % of calls). The rest
@@ -253,31 +202,148 @@ the late-NMI single steps, still interprets that one first instruction. That one
 144,000 on 02). Instructions run as C count in neither tier: compiled fell from 209.1 M to 190.0 M on 01.
 
 
-**Leaf bindings (2026-12-05).** The last 34 rows are bound through one generic helper (`hle_leaf`, the `SOE_LEAVES` table in
-`src/soe_bindings.c`; [game-rtl.md](game-rtl.md) §4b), with brief proof only: each alone and all together keep replay 01 in
-sync with the stored MesenCE run (`tests/replay_recorded.sh`, to key 8592), and `SOE_HLE_STATS=1` shows the C path ran. The
-mutation control was not run per routine, and the count of the "ROM bytes" column is the interpreted fallback (no `first`
-instruction yet). Candidates were every G1-VALID file whose asm has no push, pull, call, jump or block move and no `$21xx`,
-`$42xx` or `$43xx` operand. Left out after a try, with the result: desync on 01 when bound alone: `spc700_stream_advance_bank_pointer`
-(key 360), `sub_8CD44A` (420), `elevation_ramp_plane_project` (4080), `sub_8FAB0B` (3300), `sub_8FC7C4` (4620),
-`elevation_plane_transition_gate` (3960), `animation_script_branch_if_elevation_threshold` (4020), `camera_deadzone_window_filter`
-(2580), `animation_script_inc_duration_if_above_e96` (3900); abort (exit 134): `multipart_child_free_primary`,
-`waypoint_node_release`, `anim_op_reset`, `anim_op_clear_stamina`, `sub_8E9B16`, `sound_or_event_queue_init`,
-`projectile_entity_slot_link_init`, `alchemy_projectile_slot_array_clear`. In sync but never admitted on 01 (dropped):
-`joypad_acknowledge_or_clear_buttons`, `ring_menu_load_icon_palette_attributes`, `animation_script_write_frame_duration`,
-`animation_script_write_offset_82_byte`, `animation_script_loop_counter_branch`, `screen_shake_init_light_profile`,
-`screen_shake_sync_window_coordinates` (7,228 calls, all with DB outside WRAM), `screen_shake_init_medium_profile`, three
-`projectile_cluster_set_*`.
+The rows above are the hand-written helpers; their counts are from the replays of 2026-11-03/05 (01-4m to key 14424, 02-boy to
+17948, local), the last five from the committed 01 on 2026-12-05.
 
+### Generic bindings (2026-12-05)
 
-**Calls, pushes and I/O (2026-12-05).** The last 22 rows use the same helper with what it gained: C that calls ROM code
-(`soe_call_rtl/rts`), pushes registers and reaches I/O registers (`soe_io_*`). See [game-rtl.md](game-rtl.md) §4b. Same brief
-proof (alone and together in sync on 01, C path counted). "Left to the ROM at a call" counts runs whose callee yielded at the slice's
-deadline: the ROM code finished them from behind the call, which the sync covers. Six of the rows never reach their end in C on 01
-and stay "unproven". Left out after a try: `script_op_0c_set_flag` and `sub_8CD807` (key 420 and 3600: the script VM runs the opcode
-a second time after the hand-over, not understood yet), `companion_dog_sniff_and_forage_timer_tick` (3 dead-stack bytes at
-`$1FDD-$1FDF` from NMI 1710), `reload_families_when_a_script_changes_map_palett` and `entities_active_list_dirty_refresh` (desync
-without the DB gate, never admitted with it).
+The names in `recomp/bindings.txt`, generated by `tools/bindings.mts` from everscript-vscode 0.499.0's manifest
+([game-rtl.md](game-rtl.md) §4b, skill `c-bindings`). All 117 together keep replays 01 and 02 identical to their stored
+MesenCE runs (ctest 9/9). Counts from `run-stats.mts --stats` on the committed 01 (8,592 NMIs) and 02 (23,756): runs that
+finished in C / calls that ran the ROM bytes (declined, or "left at a call": the callee yielded and the ROM finished the
+routine behind it). Control: `tools/compare/bindings-proof.mts mutate` (the C's WRAM writes dropped and A flipped) on 01, and
+on 02 for rows whose C never ran on 01. **Proven** = C ran, both replays in sync, mutation caught: 72 of 117. "Declined"
+gives the first reason per call (`SOE_HLE_STATS`): DB outside `$7E/$7F` where the row needs it, or the slice's deadline
+(a loop parked with `bound=999999` is always declined).
+
+| Routine | 01: C / ROM bytes | 02: C / ROM bytes | Control | Status |
+|---|---|---|---|---|
+| `$80:857F` `snes_install_dummy_irq_vector` | 27 / 0 | 20 / 0 | caught at key 60 on 01 | proven |
+| `$80:8F85` `vram_oam_buffer_dma_commit_on_nmi` | 62 / 7,848 | 37 / 23,090 | NOT caught | bound, unproven; declined: DB 7848 |
+| `$8C:9D41` `font_shift_left_4` | 4,279 / 115 | 2,951 / 89 | NOT caught | bound, unproven; declined: deadline 115 |
+| `$8C:A4F4` `sub_8CA4F4` | 0 / 33 | 0 / 1 | C never ran | bound, unproven; declined: DB 33 |
+| `$8C:D224` `sub_8CD224` | 50 / 0 | 344 / 5 | caught at key 1440 on 01 | proven |
+| `$8C:A58A` `sub_8CA58A` | 0 / 412 | 0 / 2,014 | C never ran | bound, unproven; declined: DB 412 |
+| `$8C:CE86` `script_queue_thread` | 12 / 1 | 22 / 0 | caught at key 420 on 01 | proven |
+| `$8C:CFF4` `wram_word_or_mask_at_x_plus_9` | 22 / 1 | 43 / 0 | caught at key 2700 on 01 | proven |
+| `$8C:D291` `sub_8CD291` | 24 / 0 | 37 / 0 | caught at key 2580 on 01 | proven |
+| `$8C:D79D` `script_op_17_write_word_immediate` | 4 / 0 | 1 / 0 | caught at key 2580 on 01 | proven |
+| `$8C:D781` `sub_8CD781` | 13 / 0 | 8 / 1 | caught at key 420 on 01 | proven |
+| `$8C:DC10` `script_op_27_fade_out` | 18 / 0 | 9 / 1 | caught at key 2460 on 01 | proven |
+| `$8C:E73A` `sub_8CE73A` | 18 / 0 | 0 / 0 | caught at key 2580 on 01 | proven |
+| `$8F:9D86` `sub_8F9D86` | 366 / 5 | 485 / 5 | caught at key 3360 on 01 | proven |
+| `$8F:9D1A` `sub_8F9D1A` | 730 / 2 | 369 / 2 | caught at key 3360 on 01 | proven |
+| `$8F:AA05` `calc_8way_direction_from_coordinate_deltas` | 2 / 0 | 25 / 11 | caught at key 3960 on 01 | proven |
+| `$8F:AF0E` `collision_step_success_commit` | 328 / 6 | 1,681 / 18 | caught at key 3900 on 01 | proven |
+| `$8F:C0D3` `dispatch_hit_reaction_and_knockback` | 3 / 0 | 5 / 0 | caught at key 2700 on 01 | proven |
+| `$8F:D82F` `ai_companion_evaluate_target_candidate` | 1,068 / 149 | 1,957 / 264 | caught at key 3960 on 01 | proven |
+| `$90:817B` `anim_record_init_from_script_ref` | 61 / 5 | 61 / 5 | caught at key 360 on 01 | proven |
+| `$8F:A9B1` `elevation_dominant_axis_direction` | 11,572 / 579 | 61,202 / 3,151 | caught at key 420 on 01 | proven |
+| `$90:8418` `anim_op_sprite` | 2,729 / 121 | 18,578 / 864 | caught at key 420 on 01 | proven |
+| `$90:8485` `anim_op_mode` | 253 / 11 | 1,869 / 80 | caught at key 2580 on 01 | proven |
+| `$90:877D` `anim_op_loop` | 1,577 / 83 | 14,858 / 666 | caught at key 420 on 01 | proven |
+| `$90:85A8` `animation_script_read_two_offset_words` | 138 / 7 | 0 / 0 | caught at key 2580 on 01 | proven |
+| `$90:8376` `animation_script_store_high_pc_byte` | 90 / 0 | 344 / 102 | caught at key 2700 on 01 | proven |
+| `$90:842F` `anim_op_sprite2` | 886 / 41 | 1,858 / 77 | caught at key 420 on 01 | proven |
+| `$90:D342` `sub_90D342` | 58 / 2 | 89 / 1 | NOT caught | bound, unproven; declined: deadline 2 |
+| `$90:DE7B` `sub_90DE7B` | 612 / 12 | 1,278 / 19 | caught at key 1500 on 01 | proven |
+| `$90:DD26` `sub_90DD26` | 602 / 22 | 1,264 / 32 | caught at key 1500 on 01 | proven |
+| `$8C:9DE7` `dialogue_window_init_line_wrap_table` | 4 / 0 | 2 / 0 | caught at key 360 on 01 | proven |
+| `$90:CE20` `oam_dynamic_sprite_palette_slot_release` | 21 / 3 | 19 / 1 | caught at key 360 on 01 | proven |
+| `$90:D68F` `projectile_cluster_sync_master_id` | 0 / 2 | 0 / 4 | C never ran | bound, unproven; declined: DB 2 |
+| `$91:CC15` `alchemy_inventory_slots_clear` | 0 / 4 | 0 / 2 | C never ran | bound, unproven; declined: DB 4 |
+| `$8C:E00D` `script_op_43_teleport` | -272 / 8 (272 left at a call) | -1,359 / 70 (1,359 left at a call) | C never ran | bound, unproven; declined: deadline 8 |
+| `$8C:DFCF` `activate_background_tile_animation` | -6 / 0 (6 left at a call) | 0 / 0 | C never ran | bound, unproven |
+| `$8C:EC8E` `script_entity_operand` | -5 / 8 (55 left at a call) | 74 / 9 (103 left at a call) | caught at key 1500 on 01 | proven |
+| `$8F:A933` `spawn_eval_tile_plane_elevation` | 12 / 2 (44 left at a call) | 4 / 4 (38 left at a call) | caught at key 5700 on 01 | proven |
+| `$8F:AB6E` `calc_8way_direction_with_random_jitter` | -2 / 0 (2 left at a call) | -29 / 7 (29 left at a call) | C never ran | bound, unproven; declined: deadline 7 |
+| `$8F:B28D` `dog_forage_random_timer_reset` | 0 / 0 (2 left at a call) | -220 / 59 (881 left at a call) | caught at key 360 on 01 | proven |
+| `$8F:B3D4` `party_member_entity_state_reset` | 1 / 1 (6 left at a call) | 1 / 3 (3 left at a call) | caught at key 2520 on 01 | proven |
+| `$8F:AB92` `companion_idle_sniff_and_scratch_random_dice_roll` | 129 / 2 (3 left at a call) | 1,992 / 90 (33 left at a call) | caught at key 3900 on 01 | proven |
+| `$8F:B1AC` `combat_hitbox_tables_and_collision_init` | 0 / 4 | 0 / 2 | C never ran | bound, unproven; declined: DB 4 |
+| `$8F:C514` `entity_go_to_sleep` | -13 / 2 (16 left at a call) | -10 / 2 (13 left at a call) | caught at key 1680 on 01 | proven |
+| `$8F:C067` `physical_damage_into_pending_0x76` | -3 / 0 (3 left at a call) | -1 / 0 (1 left at a call) | C never ran | bound, unproven |
+| `$8F:C0A5` `entity_hp_add_clamped` | -4 / 0 (4 left at a call) | 0 / 0 | C never ran | bound, unproven |
+| `$8F:D787` `ai_companion_pick_target` | -261 / 11 (287 left at a call) | -578 / 18 (640 left at a call) | caught at key 3960 on 01 | proven |
+| `$90:86A9` `animation_step_direction_if_flag_2000` | 14,795 / 668 (753 left at a call) | 60,837 / 2,466 (7 left at a call) | NOT caught | bound, unproven; declined: deadline 668 |
+| `$90:A6EF` `cuttable_grass_drain_pending_swaps` | 0 / 7,209 | 0 / 22,078 | C never ran | bound, unproven; declined: DB 7209 |
+| `$90:D55F` `palette_family_reload_queue_process` | 0 / 7,209 | 0 / 22,590 | C never ran | bound, unproven; declined: DB 7209 |
+| `$91:98EE` `alchemy_all_slots_frame_tick` | 0 / 7,209 | 0 / 22,078 | C never ran | bound, unproven; declined: DB 7209 |
+| `$8F:A463` `sub_8FA463` | 15,860 / 640 | 109,024 / 4,023 | caught at key 420 on 01 | proven |
+| `$8F:A468` `sub_8FA468` | 284 / 15 | 3,285 / 130 | caught at key 2580 on 01 | proven |
+| `$8F:A471` `sub_8FA471` | 2,963 / 113 | 15,068 / 598 | caught at key 2580 on 01 | proven |
+| `$8F:A476` `sub_8FA476` | 1,891 / 70 | 114,701 / 4,441 | caught at key 2580 on 01 | proven |
+| `$8F:A47F` `sub_8FA47F` | 1,546 / 238 | 10,923 / 2,555 | caught at key 3960 on 01 | proven |
+| `$80:8597` `joypad_acknowledge_or_clear_buttons` | 1 / 0 | 123 / 3 | NOT caught | bound, unproven; declined: deadline 3 |
+| `$80:8838` `joypad_button_typematic_repeat` | 0 / 0 | 94 / 0 | caught at key 720 on 02 | proven |
+| `$80:8FEE` `oam_finalize_and_blank_unused` | 0 / 7,209 | 0 / 22,688 | C never ran | bound, unproven; declined: DB 7209 |
+| `$80:AE78` `face_cardinal` | 18 / 0 | 8 / 0 | caught at key 2700 on 01 | proven |
+| `$8C:82DC` `sub_8C82DC` | -32 / 2 (33 left at a call) | -82 / 4 (103 left at a call) | caught at key 4320 on 01 | proven |
+| `$8C:831D` `apu_send_sfx_command` | -2 / 0 (2 left at a call) | -2 / 0 (3 left at a call) | caught at key 23220 on 02 | proven |
+| `$8C:9D46` `font_shift_left_5` | 4,261 / 123 | 2,930 / 80 | NOT caught | bound, unproven; declined: deadline 123 |
+| `$8C:9D4C` `font_shift_left_6` | 4,243 / 151 | 2,923 / 74 | NOT caught | bound, unproven; declined: deadline 151 |
+| `$8C:CE2A` `script_spawn_room_enter_script` | 0 / 4 | 0 / 2 | C never ran | bound, unproven; declined: DB 4 |
+| `$8C:D76B` `script_op_1b_write_tile_pair` | 5 / 2 | 41 / 2 | caught at key 420 on 01 | proven |
+| `$8C:D7CC` `script_op_19_1d_write_temp_word` | -13 / 0 (31 left at a call) | -268 / 13 (275 left at a call) | caught at key 1500 on 01 | proven |
+| `$8C:D7D4` `sub_8CD7D4` | -31 / 3 (62 left at a call) | -2,273 / 28 (2,313 left at a call) | caught at key 420 on 01 | proven |
+| `$8C:D7DB` `sub_8CD7DB` | -1,463 / 19 (1,528 left at a call) | -111 / 0 (114 left at a call) | caught at key 1500 on 01 | proven |
+| `$8C:D807` `sub_8CD807` | -1 / 0 (11 left at a call) | -10 / 0 (15 left at a call) | caught at key 2940 on 01 | proven |
+| `$8C:D83E` `script_op_0c_set_flag` | -7 / 4 (27 left at a call) | -11 / 5 (20 left at a call) | caught at key 420 on 01 | proven |
+| `$8C:DA0A` `script_op_51_text` | -14 / 0 (14 left at a call) | -32 / 2 (32 left at a call) | C never ran | bound, unproven; declined: deadline 2 |
+| `$8C:DB67` `script_op_freeze_entity` | -6 / 0 (6 left at a call) | -3 / 0 (3 left at a call) | C never ran | bound, unproven |
+| `$8C:DC74` `script_op_59_music_fade_out` | -2 / 0 (2 left at a call) | -7 / 0 (10 left at a call) | caught at key 10560 on 02 | proven |
+| `$8C:DD33` `release_entity_reference` | -2 / 0 (2 left at a call) | -3 / 0 (3 left at a call) | C never ran | bound, unproven |
+| `$8C:DD4B` `script_op_3d_attach_talk_script` | -8 / 1 (13 left at a call) | 1 / 0 | caught at key 3300 on 01 | proven |
+| `$8C:DDCB` `script_op_5c_set_object_state` | -162 / 5 (162 left at a call) | -49 / 2 (49 left at a call) | C never ran | bound, unproven; declined: deadline 5 |
+| `$8C:DEDF` `script_op_74_face_0` | -1 / 0 (2 left at a call) | -4 / 3 (8 left at a call) | caught at key 4740 on 01 | proven |
+| `$8C:DEE9` `script_op_77_face_4` | -2 / 0 (2 left at a call) | -3 / 1 (13 left at a call) | caught at key 11580 on 02 | proven |
+| `$8C:DEF5` `script_op_75_face_8` | -1 / 0 (1 left at a call) | -3 / 1 (14 left at a call) | caught at key 7560 on 02 | proven |
+| `$8C:DF01` `script_op_76_face_12` | 2 / 0 | -1 / 1 (5 left at a call) | caught at key 2880 on 01 | proven |
+| `$8C:E08E` `write_word_to_expression_address` | -40 / 1 (40 left at a call) | 0 / 0 | C never ran | bound, unproven; declined: deadline 1 |
+| `$8C:E14F` `sub_8CE14F` | -10 / 1 (10 left at a call) | -52 / 0 (52 left at a call) | C never ran | bound, unproven; declined: deadline 1 |
+| `$8C:E27B` `script_op_86_music_volume` | -66 / 1 (66 left at a call) | -1 / 0 (1 left at a call) | C never ran | bound, unproven; declined: deadline 1 |
+| `$8C:E420` `add_entity_hp` | -4 / 0 (4 left at a call) | 0 / 0 | C never ran | bound, unproven |
+| `$8C:E6CF` `script_op_9a_font` | -13 / 1 (13 left at a call) | 0 / 0 | C never ran | bound, unproven; declined: deadline 1 |
+| `$8C:E81B` `configure_projectile_motion` | -605 / 19 (605 left at a call) | -1,245 / 51 (1,245 left at a call) | C never ran | bound, unproven; declined: deadline 19 |
+| `$8D:A07F` `ring_menu_load_icon_palette_attributes` | 4 / 0 | 2 / 0 | caught at key 360 on 01 | proven |
+| `$8D:B478` `sram_compute_checksum` | 0 / 8 | 0 / 4 | C never ran | bound, unproven; declined: DB 8 |
+| `$8D:C905` `sram_verify_all_save_slots` | 0 / 2 | 0 / 1 | C never ran | bound, unproven; declined: DB 2 |
+| `$8F:8710` `field_hud_weapon_stamina_gauge_vram_dma_upload` | 0 / 6 | 0 / 4 | C never ran | bound, unproven; declined: DB 6 |
+| `$8F:9916` `waypoint_node_release` | 39 / 2 | 46 / 4 | caught at key 2700 on 01 | proven |
+| `$8F:B094` `projectile_spawn_master` | -38 / 4 (38 left at a call) | -39 / 0 (39 left at a call) | C never ran | bound, unproven; declined: deadline 4 |
+| `$8F:B458` `character_spawn_stream_vram` | -14 / 0 (14 left at a call) | -20 / 0 (20 left at a call) | C never ran | bound, unproven |
+| `$8F:C17F` `combat_attacker_attribution_bind` | 2 / 1 | 5 / 0 | caught at key 2700 on 01 | proven |
+| `$8F:DC34` `companion_dog_sniff_and_forage_timer_tick` | 0 / 7,209 | 0 / 22,078 | C never ran | bound, unproven; declined: deadline 7209 |
+| `$8F:DF14` `sound_or_event_queue_init` | 11 / 0 | 6 / 1 | caught at key 360 on 01 | proven |
+| `$90:835A` `animation_script_write_frame_duration` | 0 / 0 | 123 / 5 | caught at key 900 on 02 | proven |
+| `$90:836C` `animation_script_store_scaled_duration` | 2,490 / 90 | 8,243 / 446 | caught at key 420 on 01 | proven |
+| `$90:8453` `anim_op_reset` | 1,859 / 83 | 15,242 / 645 | caught at key 420 on 01 | proven |
+| `$90:8495` `anim_op_clear_stamina` | 15 / 1 | 11 / 0 | caught at key 2760 on 01 | proven |
+| `$90:885A` `animation_script_bind_palette_resource` | -9 / 3 (37 left at a call) | -38 / 7 (123 left at a call) | caught at key 1680 on 01 | proven |
+| `$90:8BBE` `animation_script_loop_counter_branch` | 0 / 0 | 29 / 1 | caught at key 12540 on 02 | proven |
+| `$90:9A81` `screen_shake_init_light_profile` | 0 / 9 | 0 / 5 | C never ran | bound, unproven; declined: DB 9 |
+| `$90:9A98` `screen_shake_sync_window_coordinates` | 6,938 / 290 | 15,623 / 660 | caught at key 420 on 01 | proven |
+| `$90:9B3B` `screen_shake_init_medium_profile` | 0 / 2 | 0 / 2 | C never ran | bound, unproven; declined: DB 2 |
+| `$90:CBB3` `reload_families_when_a_script_changes_map_palett` | 0 / 7,209 | 0 / 22,078 | C never ran | bound, unproven; declined: DB 7209 |
+| `$90:CC1A` `tile_family_animation_reset_and_init` | 0 / 11 | 0 / 7 | C never ran | bound, unproven; declined: DB 11 |
+| `$90:CD5C` `entity_alloc_and_assign_sprite_palette` | 19 / 8 (42 left at a call) | 55 / 21 (84 left at a call) | caught at key 2580 on 01 | proven |
+| `$90:CF3A` `load_sprite_palette` | -72 / 0 (72 left at a call) | -61 / 2 (61 left at a call) | C never ran | bound, unproven; declined: deadline 2 |
+| `$90:D6C4` `projectile_cluster_set_profile_zero` | 2 / 0 | 4 / 0 | caught at key 2820 on 01 | proven |
+| `$90:D6D2` `projectile_cluster_set_profile_half_max` | 2 / 0 | 3 / 1 | caught at key 2760 on 01 | proven |
+| `$90:D6E3` `projectile_cluster_set_rate_negative_16` | 2 / 0 | 4 / 0 | caught at key 2760 on 01 | proven |
+| `$90:D7CB` `alchemy_projectile_slot_array_clear` | 11 / 0 | 7 / 0 | caught at key 3240 on 01 | proven |
+| `$90:DC21` `projectile_entity_slot_link_init` | 11 / 0 | 5 / 2 | caught at key 360 on 01 | proven |
+| `$91:9795` `alchemy_all_slots_clear` | 0 / 11 | 0 / 7 | C never ran | bound, unproven; declined: DB 11 |
+| `$91:BB95` `entities_active_list_dirty_refresh` | 0 / 7,209 | 0 / 22,078 | C never ran | bound, unproven; declined: DB 7209 |
+
+Found and fixed while binding them (2026-12-05, [bugs-and-todos.md](bugs-and-todos.md) §2): host `ROM16` on a WRAM mirror
+(`physical_damage_into_pending_0x76`), `TDC` as 0 and DB-relative reads as bank `$7E`
+(`companion_idle_sniff_and_scratch_random_dice_roll`), S low at the RTL after a push and a call (the helper), unknown pushes
+(`sub_8CD7DB`, the companion routine: `SOE_PUSH`), N and Z after a final `PLB` (`load_sprite_palette`), and the cost walk
+charging indexed operands at their base address (an `LDA $0002,y` into ROM charged as WRAM). Parked:
+`companion_dog_sniff_and_forage_timer_tick` (one dead stack byte at `$1FDD` from NMI 1711 with its measured bound).
+Refused by the generator through a C dependency or `STP`: `companion_waypoint_raycast_probe`,
+`entity_linked_list_validate_entity`, `entity_freeze_immobilize`, `sub_9087DF`, `sub_909A58`, `sprite_tile_vram_dma_enqueue`.
 
 ## What it took
 

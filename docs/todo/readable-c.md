@@ -8,9 +8,9 @@ The plan, its reasons and the open questions: [../c-port.md](../c-port.md). This
 commit that does it, with the evidence (replay, key, count) in the line or in
 [../progress-internal.md](../progress-internal.md).
 
-State on 2026-12-05: 19 routines bound and proven plus 34 leaf bindings with brief proof (replay 01 in sync, C path ran;
-mutation control pending; progress-internal.md), 519 reconstructed C files in everscript-vscode (132 still `soe_regs`),
-1,448 routines recorded running ([../c-port.md](../c-port.md) §2.1).
+State on 2026-12-05 (evening): 135 routines bound (18 hand-written helpers, 117 generated rows), 90 proven on replays 01 and
+02 with their mutation caught (progress-internal.md, "Bound C"); everscript-vscode has 321 C bindings, of which 136 have no
+blocker and 185 need `SOE_AT` marks or `soe_io_*` ([../c-port.md](../c-port.md) §2.1).
 
 Legend: `[ ]` open, `[~]` started, `[x]` done.
 
@@ -30,9 +30,10 @@ Legend: `[ ]` open, `[~]` started, `[x]` done.
 
 - [ ] **Build report:** every build writes, per routine (`program_manifest.json` node) and replay: C / compiled /
   interpreted, calls, admission rate. Done when progress-internal.md cites it.
-- [ ] **Reference-only build:** compile all of the imported `reconstructed-c/` without binding it; list files that fail G0.
-- [ ] **Reconcile the counts** with everscript-vscode's `docs/disassembly/PROGRESS.md` (it claims 315 bound under G1;
-  here 19). Fix the dashboard there from the build report.
+- [x] **Reference-only build:** done 2026-12-05: `soe_reference_c` compiles every file the bindings manifest names (299 files,
+  `-Wall -Werror`, never linked); all pass after everscript-vscode 0.497.0 fixed `8DB481` and `soe_ram.h`.
+- [x] **Reconcile the counts:** done 2026-12-05: everscript-vscode's dashboard no longer claims 315 bound / 403 clean C; it
+  points at the manifest (321 bindings, their blockers) and at this repository's proof. G1 still has no per-routine record.
 - [ ] **NMI/IRQ landing census** on replays 01, 02, 04, 05, 06: interrupted PC and routine per interrupt. Written down as a
   research note.
 - [ ] **Call graph and frontier:** per routine its callees and whether they are C; the "ready" list (all callees C).
@@ -40,18 +41,19 @@ Legend: `[ ]` open, `[~]` started, `[x]` done.
 
 ## P1: Make a binding cheap
 
-- [~] **Generated adapters:** leaf routines done 2026-12-05 (`SOE_LEAVES` + `hle_leaf`, 34 bound, game-rtl §4b); routines
-  that push, call or need a `first` instruction still hand-written. Goal: a binding table (or the `hle` line) names the C function and its signature; a tool writes
-  the helper (admission, marshalling, stats, mutation hook, fallback at `body`). Done when a new binding needs no hand
-  code in `src/soe_bindings.c`.
+- [x] **Generated adapters:** done 2026-12-05: a binding is one name in `recomp/bindings.txt`; `tools/bindings.mts` writes the
+  `SOE_LEAVES` row, the `hle` line and the CMake list from everscript-vscode's manifest and refuses what cannot be exact
+  (missing marks, I/O not through `soe_io_*`, 8-bit X, a loop without a bound). Calls, pushes and I/O go through the generic
+  helper. Hand-written helpers remain for loop heads, the stepped raycast and the RNG's mod hook.
 - [x] **C calls ROM code:** done 2026-12-05 (`soe_call_rtl/rts` in `src/soe_bindings.c`, game-rtl §4b; a yielding callee hands the routine to the ROM).
 - [x] **Bus interface for C:** done 2026-12-05 (`soe_io_*`, timed at the asm's instruction; `map_tile_collision_probe` bound, 5 entries).
   Open: `soe_multiply` (the raycast) still sets the multiplier directly.
 - [ ] **First instruction at a deadline** runs compiled or as C, not interpreted ([../roadmap.md](../roadmap.md) §6).
 - [ ] **Cost table at load:** cost per mark pair computed once from the user's ROM instead of walking per call.
-- [ ] **Batch proof tooling:** bind N, run replay 01 once, bisect on a desync (`tools/bisect.js`); mutation controls one
-  per routine, `--jobs 4` under `npm run govern`.
-- [ ] **Proof of P1:** `entity_sleep_wake` (needs C → ROM) and `map_tile_collision_probe` (needs the bus) bound and proven.
+- [x] **Batch proof tooling:** done 2026-12-05: `tools/compare/bindings-proof.mts bisect` (group testing over `SOE_HLE_ONLY`)
+  and `mutate` (one control per binding: its C's WRAM writes dropped, A flipped), `--jobs` up to 4, under the governor.
+- [~] **Proof of P1:** `map_tile_collision_probe` bound (5 entries, replays 01 and 02 in sync); `entity_sleep_wake` needs its
+  marks in everscript-vscode (16 branch targets unmarked) before it can be bound.
 - [ ] **Measure the first 20 bindings made with generated glue** and plan the rest from that time.
 
 ## P2: The hot set
@@ -59,7 +61,8 @@ Legend: `[ ]` open, `[~]` started, `[x]` done.
 - [ ] Bind bottom-up the routines that hold 90 % of replay 01's instructions (76 on the old 01, roadmap §7).
 - [ ] The LZ decompressors.
 - [ ] The room tilemap loader and the collision unpacker.
-- [ ] `anim_start_record`: find why it falls back to compiled bytes on 01 and 02.
+- [ ] `anim_start_record`: its hand-written helper never calls its C (it only hooks the combat-RNG mod); move it to the
+  generic helper with the hook kept.
 - [ ] **Exit:** at least 90 % of replay 01's instructions as C with the two NMI waits excluded (metric M2).
 
 ## P3: Subsystems (beside P2)

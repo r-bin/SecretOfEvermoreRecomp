@@ -229,8 +229,8 @@ to `.snesmod` packages:
   - Vanilla SoE corrupts RAM when more than 4 status effects tick simultaneously.
   - An addon can fix the status timer loop natively in C or via a guarded RAM patch.
 - **Naris Super Heal & Prophet Bronze Armor Fixes:**
-  - Documented in [`docs/naris-super-heal-logic.md`](https://github.com/r-bin/everscript-vscode/blob/develop/docs/naris-super-heal-logic.md) and
-    [`docs/prophet-bronze-armor-logic.md`](https://github.com/r-bin/everscript-vscode/blob/develop/docs/prophet-bronze-armor-logic.md).
+  - Naris: documented in [`docs/scripts/naris-super-heal.md`](https://github.com/r-bin/everscript-vscode/blob/develop/docs/scripts/naris-super-heal.md).
+    The Prophet's bronze armor has no document in everscript-vscode yet (unverified).
   - Corrects vanilla arithmetic logic bugs in boss spell scaling and shop armor values.
 
 ### 5.3 High-Fidelity Audio / MSU-1 Orchestral Soundtrack

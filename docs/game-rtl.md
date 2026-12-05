@@ -67,11 +67,9 @@ The Game RTL satisfies all these requirements.
 
 ## 3. Secret of Evermore's Game RTL (`src/game_rtl.c`)
 
-Secret of Evermore's runtime implementation is located in `src/game_rtl.c`:
-
-> **Reconstructed C Decompilation**:
-> Source moved to [`reconstructed-c/80/808020_game_rtl.c`](https://github.com/r-bin/everscript-vscode/blob/develop/reconstructed-c/80/808020_game_rtl.c).
-> [View in VFS: soe://rom/code/808020](soe://rom/code/808020?c=1&asm=0)
+`src/game_rtl.c` is our glue, not ROM code: the host hooks (`SoeAfterConfig`, `SoePrepareFrame`, §4), the save-state
+chunk (`SEXC`: resume PC, WAI flag, `g_cpu`), the compare harness (`SOE_COMPARE_*`, its header comment lists every
+variable) and the session reset.
 
 
 ### 3.1 The Frame Driver (`src/soe_frame_driver.c`)
@@ -112,16 +110,19 @@ In addition to `game_rtl.c`, the desktop runner's entry point `src/main.c` (from
 carries one line of ours: `.after_config = SoeAfterConfig` in the host descriptor.
 
 ### The Hook Mechanism
-In `src/main.c`:
-> **Reconstructed C Decompilation**:
-> Source moved to [`reconstructed-c/80/808020_game_rtl.c`](https://github.com/r-bin/everscript-vscode/blob/develop/reconstructed-c/80/808020_game_rtl.c).
-> [View in VFS: soe://rom/code/808020](soe://rom/code/808020?c=1&asm=0)
-
-
-`SoeAfterConfig()` executes immediately after `config.ini` is parsed from disk and sets:
+In `src/main.c`, the host descriptor names two of our hooks:
 ```c
-g_config.new_renderer = false;
+.after_config        = SoeAfterConfig,
+.prepare_frame       = SoePrepareFrame,
 ```
+
+`SoeAfterConfig()` runs right after `config.ini` is read. It turns the legacy renderer on
+(`g_config.new_renderer = false`, below), extended frame timing (`RtlEnableExtendedFrameTiming`), the APU on the master
+clock since power-on (`RtlApuUseMasterClock`, PR #241; `SNESRECOMP_APU_MASTER_CLOCK=0` for A/B runs), and a compare
+run's own battery-RAM folder (`SOE_COMPARE_SAVE_ROOT`).
+
+`SoePrepareFrame()` runs before each presented frame: the widescreen, debug-overlay, combat-RNG and HUD mods size the
+frame, and the new renderer is switched on only for Mode 7 fields and HUD capture.
 
 ### Why This Hook is Critical: BG Mode 4
 During the opening sequence, pressing Start navigates to the character-name screen ("Boy / Dog").
@@ -165,9 +166,11 @@ needs is inside them, and both come from everscript-vscode's ROM and WRAM maps:
 ## 4b. Routines Bound to Reconstructed C
 
 everscript-vscode's `reconstructed-c/` documents routines as C (G1-rated against the ROM there). A routine runs as that
-C here when `recomp/seed-exclusions.txt` has an `hle <pc24> <function> <reason>` line: the export writes
-`hle_func`, and `src/soe_bindings.c` adapts the machine to the C, which CMake compiles from the sibling checkout
-(`SOE_RECONSTRUCTED_C`). The C itself is never edited for the recomp.
+C here when `recomp/seed-exclusions.txt` has an `hle <pc24> <function> <reason>` line: the export writes `hle_func`, and
+`src/soe_bindings.c` adapts the machine to the C. CMake compiles the imported copy in `src/bound-c/`
+(`SOE_RECONSTRUCTED_C`, default; point it at everscript-vscode's `reconstructed-c` to try C before importing). The C
+itself is never edited for the recomp. Most bindings are generated (below, "Generic bindings"); the procedure is the
+`c-bindings` skill.
 
 A binding must not be told apart from the ROM routine, so the helper runs the C only when it can prove that:
 - **Nothing observable inside it.** The C runs in one step, so the routine must end before the slice's deadline
@@ -184,8 +187,10 @@ A binding must not be told apart from the ROM routine, so the helper runs the C 
   ([research/bound-c-on-main.md](research/bound-c-on-main.md); `SOE_HLE_FRAMES=0`, `SOE_HLE_FIRST_ACROSS=0` turn it off).
 - **Same cycles.** It charges what bus-exact code charges on the path taken: 6 master clocks per CPU cycle, each
   code fetch and data access at its speed. The path is worked out before the C runs.
-- **Same state.** Registers, flags, S (the RTL's pop) and the open bus (the RTL's last read) as the asm leaves them;
-  only WRAM is touched, so when inside the routine each access happens cannot be seen.
+- **Same state.** Registers, flags, S (the RTL's pop) and the open bus (the RTL's last read) as the asm leaves them.
+  The C touches WRAM and ROM directly, whose access times inside the routine cannot be seen, and I/O only through
+  `soe_io_*`, timed at the asm's own instruction (below). Host `ROM8/ROM16` read through the bus as the ROM build does:
+  a system bank below `$2000` is the WRAM mirror.
 
 **Costs from marks.** New bindings need no cost code. The C marks its basic blocks with `SOE_AT(pc)`, a no-op in the ROM build, and
 `src/soe_cost.c` walks the ROM's bytes between two marks, adding up what bus-exact code charges. A branch counts as taken when its
@@ -203,13 +208,23 @@ charged. `RAY_STEP_BOUND` is an upper limit on a step, not its cost.
 
 **Loops that wait for the NMI.** `field_spare_time_loop` and `wait_for_nmi` are bound at their loop heads, `$8F:9821` and `$80:858F`, so an `hle` line can stand inside a routine: every edge into that address, compiled branches and task returns too, becomes a tail transfer to the helper. The NMI comes between slices, so C cannot see the frame counter move: the C runs passes while one fits before the next stop, and the compiled code from the second instruction runs the passes around the NMI. With no deadline it must not start at all, or it would spin for ever. The tasks of the spare-time loop usually end in their first few instructions, so those heads are C as well; the rest of a task goes on from an instruction inside it, because the first instruction of a compiled routine has no resume case and would run interpreted.
 
-**Leaf bindings.** A routine whose asm calls nothing, pushes nothing and touches no I/O register needs no helper of its own: a row
-in `SOE_LEAVES` (`src/soe_bindings.c`) gives entry, body, RTS or RTL, the entry's A width from the CDL, whether DB must be `$7E`/`$7F`
-(asm with DB-relative operands that could lie outside WRAM: `soe_bus` aborts on I/O), and an upper bound in master clocks for
-`fits()`; the `hle` line names `HleLeaf_<name>`. The C runs at that A width, 16-bit X, binary mode and D in low WRAM; otherwise
-the helper yields at the entry and the ROM code runs (interpreted from the entry: no generic `first` yet). `SOE_HLE_STATS` flags a
-row whose path went past its bound ("PAST ITS BOUND"); `SOE_HLE_ONLY=<name>,…` admits only those leaves, for bisecting a desync
-without a rebuild. The rows and what each proved: [progress-internal.md](progress-internal.md), "Bound C".
+**Generic bindings.** Most routines need no helper of their own: one name in `recomp/bindings.txt`. everscript-vscode's
+`npm run recomp` writes a bindings manifest (`tools/c-to-rom/manifest.mts`: per `SOE_BIND` its entry, body, RTS or RTL, entry
+widths from the CDL, whether its asm or callees have DB-relative operands, a bound, and blockers); `tools/import.mts` copies it to
+`src/bound-c/bindings.json` and runs `tools/bindings.mts`, which writes the `SOE_LEAVES` rows (`src/soe_leaves.inc`), the C files to
+compile (`src/soe_leaves.cmake`) and the `hle <pc24> HleLeaf_<name> body=<pc24>` lines (a generated block of
+`seed-exclusions.txt`). It refuses a routine with a blocker (missing `SOE_AT` marks, I/O not through `soe_io_*`, 8-bit X at the
+entry) or one that loops without a `bound=` in `bindings.txt`. The bound is the routine's instructions × 10 cycles × 8 clocks,
+callees included except those the C runs as ROM code (`soe_call_*`, checked again after each call); a loop's is measured
+(`SOE_HLE_MEASURE=1`, a probe that ignores the deadline, then the stats' "longest N clocks") and set by hand with a margin.
+`bound=999999` binds a routine that never fits a slice, safe until measured.
+
+The C runs at the row's A width, 16-bit X, binary mode, D in low WRAM, DB `$7E`/`$7F` when the row says so, and when its bound
+fits; otherwise the helper yields at the entry and the ROM code runs (interpreted from the entry: no generic `first` yet).
+At the RTL the helper puts back the S the routine was entered with (a call leaves `cpu->S` where the C's pushes put it) and
+aborts when the walk's S disagrees. `SOE_HLE_STATS` flags a row whose path went past its bound ("PAST ITS BOUND");
+`SOE_HLE_ONLY=<name>,…` admits only those rows, for bisecting without a rebuild (`tools/compare/bindings-proof.mts bisect`).
+The rows and what each proved: [progress-internal.md](progress-internal.md), "Bound C".
 
 **Calls, pushes and I/O in the generic helper.** The walk (`src/soe_cost.c`) knows register values from the entry, immediates,
 transfers, pulls and returned calls, so it writes what PHA/PHX/PHY/PHP/PHD leave below S; for a value it cannot know the C says it
@@ -220,14 +235,18 @@ walk goes on behind the call, at a mark there without walking (`landed`). When t
 part might not fit, the helper leaves the C (`longjmp`) and returns the unwind: the ROM code finishes the routine from behind the
 call. That is exact only if the C has done what the asm did before the call. `soe_io_read8/16` and `soe_io_write8/16`: the walk stops
 at the asm's instruction for that address, the path before it is charged, and the instruction runs as region-paced compiled code
-runs one (`interp_bridge_aot_io_begin`, the paced bus access, `_end`). Not covered: a routine whose C has no `SOE_AT` marks (most
-of everscript-vscode's files: its `tools/c-to-rom/check-marks.mts` lists missing ones), and C that changes S itself.
-`SOE_HLE_LOG=1` prints each C run (frame counter, done or left at a call, the resume PC).
+runs one (`interp_bridge_aot_io_begin`, the paced bus access, `_end`). The walk models every opcode the game's code uses but
+`BRK`, `COP`, `RTI`, `WAI`, `STP`, `XCE` and `WDM`; indirect jumps follow the pointer in memory (`JSR (abs,x)` with an unknown X
+goes to the next mark), block moves need A, X and Y known. Not covered: a routine whose C has no `SOE_AT` marks (the manifest's
+blockers), and C that changes S itself. `SOE_HLE_LOG=1` prints each C run (frame counter: enter, done or left at a call).
 
-Without the reconstructed C (no sibling checkout) every helper runs the ROM bytes: the build stays exact.
-`SOE_HLE_STATS=1` counts both paths; `SOE_HLE_MUTATE=<helper's name>` (`1`: all) corrupts the C path's result, the
-control that shows the sync replays catch a wrong binding. To pick the next routine: `SOE_BANK_STATS=1
+The C is always compiled in (`soe_reference_c` also compiles every other file the manifest names, gate G0, never linked).
+`SOE_HLE_STATS=1` counts both paths; `SOE_HLE_MUTATE=<helper's name>` (`1`: all) is the control that shows the sync replays
+catch a wrong binding: a hand-written helper corrupts its result, a generic row drops all its C's WRAM writes outside the stack
+page and flips A (`tools/compare/bindings-proof.mts mutate`). To pick the next routine: `SOE_BANK_STATS=1
 SOE_PC_COUNTS=<file>` writes how often each PC ran (`SOE_PC_COUNTS_INTERP=1`: only the interpreted ones).
+
+The hand-written helpers:
 
 | Routine | C | Proof |
 |---|---|---|
@@ -249,6 +268,9 @@ SOE_PC_COUNTS=<file>` writes how often each PC ran (`SOE_PC_COUNTS_INTERP=1`: on
 | `$8F:A963` `elevation_vector_shear_step` | `reconstructed-c/8F/8FA963_elevation_vector_shear_step.c` | Replay 01 bit-for-bit sync, G1-rated |
 | `$8F:A97D` `elevation_manhattan_distance_eval` | `reconstructed-c/8F/8FA97D_elevation_manhattan_distance_eval.c` | Replay 01 bit-for-bit sync, G1-rated |
 | `$8F:A999` `elevation_compass_direction_resolve` | `reconstructed-c/8F/8FA999_elevation_compass_direction_resolve.c` | Replay 01 bit-for-bit sync, G1-rated |
+| `$90:8124` `anim_start_record` | `reconstructed-c/90/908124_anim_start_record.c` | the helper always runs the ROM code (combat-RNG mod hook); its C never runs |
+
+The generic bindings are the names in `recomp/bindings.txt`; their proof is in progress-internal.md.
 
 ---
 
@@ -258,11 +280,12 @@ SOE_PC_COUNTS=<file>` writes how often each PC ran (`SOE_PC_COUNTS_INTERP=1`: on
 |---|---|---|
 | **snesrecomp framework** | PolyForm Noncommercial 1.0.0 | the `snesrecomp/` submodule, pinned in `framework_pins.txt`; never copied |
 | **Scaffold files** (`CMakeLists.txt`, `src/main.c`, `src/host_contract.c`, `tools/regen.sh`, CI, packaging) | the scaffold's `LICENSE` | rendered once by snesrecomp's `tools/new_project/setup_project.sh` (the first commit), edited here since |
-| **Our glue** (`src/game_rtl.c`, `tools/*.js`) | MIT | this repository |
-| **Our frame driver** (`src/soe_frame_driver.c`) | derived from snesrecomp's `beam_frame_driver.c`: PolyForm Noncommercial | this repository |
+| **Our glue** (`src/*.c` outside the scaffold, `tools/`) | PolyForm Noncommercial 1.0.0 (`LICENSE`) | this repository |
+| **Bound C** (`src/bound-c/`) | everscript-vscode's, imported | written there, copied by `tools/import.mts` |
 | **Seeds** (`recomp/*.cfg`, `recomp/seed-exclusions.txt`) | ours, no ROM bytes | written by everscript-vscode's export, imported (`tools/import.mts`) and committed here |
 | **Generated C** (`src/gen/`) | derived from the ROM | never committed: `.gitignore`; everyone regenerates from their own ROM |
 
 ### Changes to the framework
-None: the framework is neither edited nor patched (owner's rule). Where this game needs other
-behaviour, our glue provides it, chiefly our own frame driver (§3.1).
+Never by hand. Our framework changes are one file, `framework/snesrecomp.patch`, applied by `tools/regen.sh`
+([framework.md](framework.md)); each goes upstream as a PR ([pr/README.md](pr/README.md)). The frame driver is snesrecomp's
+beam driver with its MesenCE rules (PR 6, merged as #284); our glue adds hooks only (§3.1).
