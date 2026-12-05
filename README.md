@@ -10,7 +10,8 @@ A native recompilation of **Secret of Evermore** (SNES, USA), built on
 
 Two replays, about 9 minutes of play from power-on to Prehistoria, run identically to MesenCE 2.2.1: WRAM, VRAM, CGRAM
 and OAM are equal at every NMI from power-on, with nothing copied in or masked. Almost all of what they execute runs as
-compiled code, and 135 routines are bound to reconstructed C (90 of them proven on both replays). The whole game has not been proven, and there is no release yet.
+compiled code or C (99.81 % of replay 01, 99.73 % of 02), and 135 routines are bound to reconstructed C (90 of them
+proven on both replays; 52.7 % of replay 01's instructions run as C). The whole game has not been proven, and there is no release yet.
 Per replay and memory region: [docs/progress.md](docs/progress.md).
 
 The results need changes to snesrecomp that are not upstream yet. They are one file, `framework/snesrecomp.patch`, which

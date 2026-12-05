@@ -16,7 +16,7 @@ it. It is a judgement from the measurements on this page and the sources named; 
 | Goal | Rating | Where it stands | What is missing |
 |---|---|---|---|
 | **WRAM sync** (identical to MesenCE, clock for clock) | **9/10** | Replays 01 and 02 (and the local 05, 06, 07) identical at every NMI in WRAM, VRAM, CGRAM, OAM, SRAM, ARAM, S-DSP state and the picture (below) | The sample stream is not compared; it holds only on the framework patch (PRs #401-#405 open upstream) |
-| **100 % native** (nothing in the interpreter) | **9/10** | 99.70 % of replay 01 compiled or C, 99.51 % compiled alone ([roadmap.md](roadmap.md) §6) | 74 interpreter-only variants, the first instruction of bound routines, block moves; on plain upstream main without our PRs 41.6 % ([research/bound-c-on-main.md](research/bound-c-on-main.md)); PRs 9-12 open as #401-#404 ([pr/README.md](pr/README.md)) |
+| **100 % native** (nothing in the interpreter) | **9/10** | 99.81 % of replay 01 and 99.73 % of 02 compiled or C ([Shares](#shares-most-recent)) | 74 interpreter-only variants, the first instruction of bound routines, block moves; on plain upstream main without our PRs 41.6 % ([research/bound-c-on-main.md](research/bound-c-on-main.md)); PRs 9-12 open as #401-#404 ([pr/README.md](pr/README.md)) |
 | **100 % C** (every routine as readable reconstructed C) | **2/10** | 135 routines bound (18 hand-written helpers, 117 generated from everscript-vscode's manifest), 90 proven (C ran, in sync, mutation caught) of 1,448 recorded running (6.2 %); a binding is one line ([c-port.md](c-port.md), [todo/readable-c.md](todo/readable-c.md)) | 185 of everscript-vscode's 321 C bindings are blocked by missing `SOE_AT` marks or I/O not through `soe_io_*`; the hot set; every subsystem |
 | **The whole game proven** | **2/10** | About 9 minutes of play in sync: power-on through the attract demo, a new game to Prehistoria | Milestone checks, a full-game recording checked by events, one synced replay per act ([roadmap.md](roadmap.md) §3) |
 | **Tests and CI** | **4/10** | `ctest`: tool tests, reset, save state, replays 01 and 02 against stored MesenCE runs | No CI on push; native against interpreted and the runtime tripwires not yet standing checks ([roadmap.md](roadmap.md) §4) |
@@ -28,12 +28,40 @@ it. It is a judgement from the measurements on this page and the sources named; 
 (sync and native share 9/10 each). The third goal, readable C, has only begun (1/10), and nothing is released or proven
 beyond 9 minutes of play.
 
+## Shares (most recent)
+
+The latest known figures; update this table when a build changes them, and add the old row to the history below.
+Every instruction the CPU ran over the whole replay, by how it ran: as reconstructed C (bound routines), compiled, or in
+the interpreter. Native = compiled + C. Measured with `node tools/compare/probes/run-stats.mts <rom> <replay> --stats`
+(its `shares:` line: compiled and interpreted from the glue's per-bank and interpreted-PC counts, C from the bindings'
+walked instructions), with every binding of `recomp/bindings.txt` on.
+
+| Replay | Instructions | C | Compiled | Interpreted | **Native** | Measured |
+|---|---|---|---|---|---|---|
+| `01-no-inputs-1-loop` | 124.7 M | **52.70 %** | 47.10 % | 0.194 % | **99.81 %** | 2026-12-05, `develop` 4042466 |
+| `02-new-game-to-flowers` | 344.4 M | **47.74 %** | 51.99 % | 0.272 % | **99.73 %** | 2026-12-05, `develop` 4042466 |
+
+Routines: **135** of the 1,448 recorded running are bound to C (**9.3 %**), **90** of them proven (**6.2 %**: C ran, both
+replays in sync, mutation caught); per routine in [progress-internal.md](progress-internal.md), "Bound C".
+
+The C share flatters: most of it is the two NMI waits (`wait_for_nmi`, `field_spare_time_loop`), loops that spin until the
+NMI ([research/bound-c-on-main.md](research/bound-c-on-main.md)). Without them it is not measured yet (metric M2 of
+[c-port.md](c-port.md) §8).
+
+History (replay 01):
+
+| Date | C | Native | Bound / proven | What changed |
+|---|---|---|---|---|
+| 2026-12-05 | 52.70 % | 99.81 % | 135 / 90 | 117 generated bindings |
+| 2026-12-03 | — | 99.70 % | 19 / 19 | round-2 framework (tier statistic, C counted as native) |
+| 2026-11-04 | 53.7 % (old 01-4m) | — | 14 / 14 | the two NMI waits bound |
+
 ## Replays
 
 | Replay | NMIs | WRAM, VRAM, CGRAM, OAM, SRAM | ARAM | S-DSP registers | S-DSP state | Picture, MesenCE's brightness rule | Native |
 |---|---|---|---|---|---|---|---|
-| `01-no-inputs-1-loop` | 8,592 | **identical at every NMI** | **identical** | **identical** | **identical** | **identical at every NMI** | 99.70 % |
-| `02-new-game-to-flowers` | 23,756 | **identical at every NMI** | **identical** | **identical** | **identical** | **identical at every NMI** | not measured |
+| `01-no-inputs-1-loop` | 8,592 | **identical at every NMI** | **identical** | **identical** | **identical** | **identical at every NMI** | 99.81 % |
+| `02-new-game-to-flowers` | 23,756 | **identical at every NMI** | **identical** | **identical** | **identical** | **identical at every NMI** | 99.73 % |
 
 Native and all-interpreted runs give the same result in every memory and sound column (the picture with `--fade` was measured
 native only).
@@ -50,9 +78,8 @@ through the byte path so the raster journal sees them, and compare runs keep the
 - **S-DSP state:** output samples, voices, envelopes, BRR buffers and echo, once per NMI; not the audio stream.
 - **Picture:** the 224 rendered lines, pixel for pixel, with brightness scaled as MesenCE scales it (`--fade`; play keeps
   snesrecomp's rule, see below).
-- **Native:** instructions that ran compiled or as C, not in the interpreter (measured 2026-12-03, before the generated
-  bindings; not re-measured since: the tier statistic needs the framework's measuring commits). The bindings and their proof:
-  [progress-internal.md](progress-internal.md), "Bound C".
+- **Native:** instructions that ran compiled or as C, not in the interpreter ([Shares](#shares-most-recent), 2026-12-05). The
+  bindings and their proof: [progress-internal.md](progress-internal.md), "Bound C".
 
 **What differs, and why**
 - **S-DSP state:** the BRR offset at power-on (NMIs 1-320) is fixed in our glue and the ENDX read in PR 10 (#402, open); the

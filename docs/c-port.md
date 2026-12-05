@@ -67,8 +67,8 @@ bound C already does (`ROM8`/`ROM16`). Nothing extracted goes into git (AGENTS.m
 | Bindings everscript-vscode's manifest admits as they stand | 136 of 321 (165 need `SOE_AT` marks, 46 I/O through `soe_io_*`, a few C dependencies, 1 `STP`, 1 8-bit X) | `src/bound-c/bindings.json`, 2026-12-05 |
 | Routines bound here | 135 that can run as C: 18 hand-written helpers and 117 generated rows; 90 proven (C ran on 01 or 02, both in sync, mutation caught); `anim_start_record`'s helper never runs its C | [progress-internal.md](progress-internal.md), "Bound C" |
 | `hle` lines in `recomp/seed-exclusions.txt` | 146: 19 hand-written C helpers, `entity_sleep_wake` (ROM, a mod hook), 9 mod hook points, 117 generated | counted 2026-12-05 |
-| Native share of replay 01 (compiled + C) | 99.70 % (2026-12-03, before the generated rows) | [progress.md](progress.md) |
-| Instructions run as C | 65.7 M on replay 01, 164.4 M on 02, mostly the two NMI waits (53.7 % of the old 01-4m, 2026-11-04) | `run-stats.mts --stats`, 2026-12-05; why that flatters: [research/bound-c-on-main.md](research/bound-c-on-main.md) |
+| Native share (compiled + C) | 99.81 % of replay 01, 99.73 % of 02 | [progress.md](progress.md), "Shares" (the most recent figures live there) |
+| C share of the instructions | 52.70 % of replay 01, 47.74 % of 02, mostly the two NMI waits | [progress.md](progress.md), "Shares"; why that flatters: [research/bound-c-on-main.md](research/bound-c-on-main.md) |
 
 **Which counts count.** everscript-vscode's dashboard claimed "315 bound under G1" and "403/403 clean C" with nothing behind
 them; since its 0.497.0 it points at the manifest and at this repository instead. G1 still keeps no per-routine record.
