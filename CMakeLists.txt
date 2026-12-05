@@ -93,10 +93,20 @@ set(SOE_BOUND_C 80/80859B_random_number_generator.c 8F/8FA914_update_entity_plan
     90/9085A8_animation_script_read_two_offset_words.c 90/908376_animation_script_store_high_pc_byte.c
     90/90842F_anim_op_sprite2.c 90/90D342_sub_90D342.c
     90/90DE7B_sub_90DE7B.c 90/90DD26_sub_90DD26.c
-    8C/8C9DE7_dialogue_window_init_line_wrap_table.c
-    90/90CE20_oam_dynamic_sprite_palette_slot_release.c
-    90/90D68F_projectile_cluster_sync_master_id.c
-    91/91CC15_alchemy_inventory_slots_clear.c)
+    8C/8C9DE7_dialogue_window_init_line_wrap_table.c 90/90CE20_oam_dynamic_sprite_palette_slot_release.c
+    90/90D68F_projectile_cluster_sync_master_id.c 91/91CC15_alchemy_inventory_slots_clear.c
+   
+    8C/8CE00D_script_op_43_teleport.c 8C/8CDFCF_opcode_62_tile_animate.c
+    8C/8CEC8E_script_entity_operand.c 8F/8FA933_spawn_eval_tile_plane_elevation.c
+    8F/8FAB6E_calc_8way_direction_with_random_jitter.c 8F/8FB28D_dog_forage_random_timer_reset.c
+    8F/8FB3D4_party_member_entity_state_reset.c 8F/8FAB92_companion_idle_sniff_and_scratch_random_dice_roll.c
+    8F/8FB1AC_combat_hitbox_tables_and_collision_init.c 8F/8FC514_entity_go_to_sleep.c
+    8F/8FC067_physical_damage_into_pending_0x76.c 8F/8FC0A5_entity_hp_add_clamped.c
+    8F/8FD787_ai_companion_pick_target.c
+    90/9086A9_animation_step_direction_if_flag_2000.c
+    90/90A6EF_cuttable_grass_drain_pending_swaps.c
+    90/90D55F_palette_family_reload_queue_process.c 91/9198EE_alchemy_all_slots_frame_tick.c
+    8F/8FA47F_map_tile_collision_probe.c)
 foreach(f ${SOE_BOUND_C})
     target_sources(SecretOfEvermoreSNESRecomp PRIVATE "${SOE_RECONSTRUCTED_C}/${f}")
     set_source_files_properties("${SOE_RECONSTRUCTED_C}/${f}" PROPERTIES COMPILE_DEFINITIONS SOE_COST)

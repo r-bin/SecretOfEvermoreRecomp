@@ -15,6 +15,7 @@
 #include "soe_cost.h"
 
 static SoeCostTrace s_t;
+static void walk_traced(void);
 
 static uint8_t rom8(uint32_t pc) { return g_rom[((pc & 0x3F0000u) | (pc & 0xFFFFu))]; }
 static uint16_t rom16(uint32_t pc) { return (uint16_t)(rom8(pc) | rom8(pc + 1) << 8); }
@@ -29,6 +30,70 @@ static void data(uint32_t addr24, unsigned bytes) { for (unsigned i = 0; i < byt
 static void wram(unsigned bytes) { s_t.data += 2u * bytes; }      /* direct page, stack, pointers: all WRAM here */
 static void step(unsigned cycles, unsigned len) { s_t.cycles += cycles; s_t.fetches += len; }
 static unsigned dl(void) { return (s_t.d & 0xFF) ? 1u : 0u; }
+
+/* Known register values: what a push writes. */
+static void push_byte(uint8_t v) { g_ram[s_t.s] = v; s_t.s = (uint16_t)(s_t.s - 1); }
+/* A value the C gave for the push at this PC (SOE_PUSH), used once. */
+static bool noted(uint16_t pc, uint16_t *v) {
+    for (unsigned i = 0; i < s_t.notes; i++)
+        if (s_t.note_pc[i] == pc) { *v = s_t.note_val[i]; s_t.note_pc[i] = s_t.note_pc[--s_t.notes]; s_t.note_val[i] = s_t.note_val[s_t.notes]; return true; }
+    return false;
+}
+void soe_push_value(uint16_t pc, uint16_t value) {
+    if (s_t.notes == 4) stop_at("more than 4 SOE_PUSH values pending", pc);
+    s_t.note_pc[s_t.notes] = pc;
+    s_t.note_val[s_t.notes++] = value;
+}
+static void push_val(bool known, uint16_t v, unsigned bytes) {
+    if (noted((uint16_t)s_t.pc, &v)) known = true;
+    if (!known) { s_t.unknown_pushes++; s_t.s = (uint16_t)(s_t.s - bytes); return; }
+    if (bytes == 2) push_byte((uint8_t)(v >> 8));
+    push_byte((uint8_t)v);
+}
+static uint16_t pull_val(unsigned bytes) {
+    uint16_t v = g_ram[(uint16_t)(s_t.s + 1)];
+    if (bytes == 2) v |= (uint16_t)(g_ram[(uint16_t)(s_t.s + 2)] << 8);
+    s_t.s = (uint16_t)(s_t.s + bytes);
+    return v;
+}
+static void set_widths_from_p(void) {
+    s_t.m16 = !(s_t.p & 0x20);
+    s_t.x16 = !(s_t.p & 0x10);
+    if (!s_t.x16) { s_t.x &= 0xFF; s_t.y &= 0xFF; }
+}
+static void nz(uint16_t v, unsigned w) {
+    if (!s_t.kp) return;
+    const uint16_t m = w == 2 ? 0xFFFF : 0xFF, n = w == 2 ? 0x8000 : 0x80;
+    s_t.p = (uint8_t)((s_t.p & ~0x82) | ((v & m) ? 0 : 0x02) | ((v & n) ? 0x80 : 0));
+}
+/* A load or transfer into A, X or Y with the width that applies (8-bit A keeps B; 8-bit index clears the high byte). */
+static void set_a(bool known, uint16_t v) {
+    if (s_t.m16) { s_t.ka = known; s_t.a = v; } else { if (!known) s_t.ka = false; s_t.a = (uint16_t)((s_t.a & 0xFF00) | (v & 0xFF)); }
+    if (known) nz(v, s_t.m16 ? 2 : 1); else s_t.kp = false;
+}
+static void set_x(bool known, uint16_t v) { s_t.kx = known; s_t.x = s_t.x16 ? v : (uint16_t)(v & 0xFF); if (known) nz(v, s_t.x16 ? 2 : 1); else s_t.kp = false; }
+static void set_y(bool known, uint16_t v) { s_t.ky = known; s_t.y = s_t.x16 ? v : (uint16_t)(v & 0xFF); if (known) nz(v, s_t.x16 ? 2 : 1); else s_t.kp = false; }
+/* What an instruction the walk does not follow in detail does to the known registers. */
+static void forget(uint8_t op) {
+    if ((op & 0x03) == 0x01 || (op & 0x03) == 0x03) {                        /* the ALU group */
+        const uint8_t g = op & 0xE0;
+        if (g == 0x80) return;                                               /* STA: nothing */
+        s_t.kp = false;
+        if (g != 0xC0) s_t.ka = false;                                       /* CMP only sets flags */
+        return;
+    }
+    switch (op) {
+    case 0xA6: case 0xAE: case 0xB6: case 0xBE: s_t.kx = false; s_t.kp = false; break;           /* LDX mem */
+    case 0xA4: case 0xAC: case 0xB4: case 0xBC: s_t.ky = false; s_t.kp = false; break;           /* LDY mem */
+    case 0x0A: case 0x2A: case 0x4A: case 0x6A: s_t.ka = false; s_t.kp = false; break;           /* shifts on A */
+    case 0x86: case 0x84: case 0x8E: case 0x8C: case 0x96: case 0x94: case 0x64: case 0x74: case 0x9C: case 0x9E:
+    case 0x80: case 0x82: case 0x4C: case 0x5C: case 0x7C: case 0x22: case 0x20: case 0xFC: case 0x6B: case 0x60:
+    case 0xEA: case 0x8B: case 0x4B: case 0x0B: case 0xF4: case 0x48: case 0xDA: case 0x5A: case 0x08:
+    case 0x10: case 0x30: case 0x50: case 0x70: case 0x90: case 0xB0: case 0xD0: case 0xF0:
+        break;                                                                                 /* registers unchanged */
+    default: s_t.kp = false; break;              /* flags (RMW memory, BIT, CPX, ...) */
+    }
+}
 
 /* The read/write group: ORA AND EOR ADC STA LDA CMP SBC by the low bits of the opcode. */
 static void alu(uint8_t op, uint32_t pc, unsigned w) {
@@ -60,7 +125,50 @@ static void alu(uint8_t op, uint32_t pc, unsigned w) {
 }
 
 /* One instruction at s_t.pc; the conditional branches are decided by `want`. */
+static void walk_core(void);
+static void track(uint32_t pc, uint8_t op) {
+    const unsigned w = s_t.m16 ? 2 : 1, xw = s_t.x16 ? 2 : 1;
+    switch (op) {
+    case 0xA9: set_a(true, w == 2 ? rom16(pc + 1) : rom8(pc + 1)); return;                     /* LDA # */
+    case 0xA2: set_x(true, xw == 2 ? rom16(pc + 1) : rom8(pc + 1)); return;                    /* LDX # */
+    case 0xA0: set_y(true, xw == 2 ? rom16(pc + 1) : rom8(pc + 1)); return;                    /* LDY # */
+    case 0xAA: set_x(s_t.ka, s_t.a); return;                                                    /* TAX */
+    case 0xA8: set_y(s_t.ka, s_t.a); return;                                                    /* TAY */
+    case 0x8A: set_a(s_t.kx, s_t.x); return;                                                    /* TXA */
+    case 0x98: set_a(s_t.ky, s_t.y); return;                                                    /* TYA */
+    case 0x9B: set_y(s_t.kx, s_t.x); return;                                                    /* TXY */
+    case 0xBB: set_x(s_t.ky, s_t.y); return;                                                    /* TYX */
+    case 0x7B: s_t.a = s_t.d; s_t.ka = true; nz(s_t.d, 2); return;                              /* TDC */
+    case 0x5B: if (s_t.ka) s_t.d = s_t.a; else stop_at("TCD of an unknown A", pc); nz(s_t.d, 2); return;   /* TCD */
+    case 0x3B: s_t.a = s_t.s; s_t.ka = true; nz(s_t.s, 2); return;                              /* TSC */
+    case 0xE8: set_x(s_t.kx, (uint16_t)(s_t.x + 1)); return;                                    /* INX */
+    case 0xCA: set_x(s_t.kx, (uint16_t)(s_t.x - 1)); return;                                    /* DEX */
+    case 0xC8: set_y(s_t.ky, (uint16_t)(s_t.y + 1)); return;                                    /* INY */
+    case 0x88: set_y(s_t.ky, (uint16_t)(s_t.y - 1)); return;                                    /* DEY */
+    case 0x1A: set_a(s_t.ka, (uint16_t)(s_t.a + 1)); return;                                    /* INC A */
+    case 0x3A: set_a(s_t.ka, (uint16_t)(s_t.a - 1)); return;                                    /* DEC A */
+    case 0xEB: s_t.a = (uint16_t)(s_t.a << 8 | s_t.a >> 8); nz(s_t.a, 1); return;               /* XBA */
+    case 0x18: s_t.p &= (uint8_t)~0x01; return;                                                 /* CLC */
+    case 0x38: s_t.p |= 0x01; return;                                                           /* SEC */
+    case 0x58: s_t.p &= (uint8_t)~0x04; return;                                                 /* CLI */
+    case 0x78: s_t.p |= 0x04; return;                                                           /* SEI */
+    case 0xD8: s_t.p &= (uint8_t)~0x08; return;                                                 /* CLD */
+    case 0xF8: s_t.p |= 0x08; return;                                                           /* SED */
+    case 0xB8: s_t.p &= (uint8_t)~0x40; return;                                                 /* CLV */
+    case 0x1B: if (s_t.ka) s_t.s = s_t.a; else stop_at("TCS of an unknown A", pc); return;      /* TCS */
+    case 0x9A: if (s_t.kx) s_t.s = s_t.x; else stop_at("TXS of an unknown X", pc); return;      /* TXS */
+    case 0xBA: set_x(true, s_t.s); return;                                                      /* TSX */
+    case 0xC2: case 0xE2: case 0x48: case 0x68: case 0xDA: case 0x5A: case 0xFA: case 0x7A: case 0x8B: case 0x4B:
+    case 0x0B: case 0x2B: case 0x08: case 0xAB: case 0x28:
+        return;                                                                                 /* followed in walk_core */
+    default: forget(op); return;
+    }
+}
 static void walk_one(void) {
+    track(s_t.pc, rom8(s_t.pc));
+    walk_core();
+}
+static void walk_core(void) {
     const uint32_t pc = s_t.pc, bank = pc & 0xFF0000u;
     const uint8_t op = rom8(pc);
     const unsigned w = s_t.m16 ? 2 : 1, xw = s_t.x16 ? 2 : 1;
@@ -90,6 +198,8 @@ other:
         step(3, 2);
         if (bits & 0x20) s_t.m16 = op == 0xC2;
         if (bits & 0x10) s_t.x16 = op == 0xC2;
+        s_t.p = op == 0xC2 ? (uint8_t)(s_t.p & ~bits) : (uint8_t)(s_t.p | bits);
+        if (!s_t.x16) { s_t.x &= 0xFF; s_t.y &= 0xFF; }
         break;
     }
     case 0xA6: case 0xA4: case 0x86: case 0x84: case 0xE4: case 0xC4:                    /* LDX LDY STX STY CPX CPY dp */
@@ -102,6 +212,16 @@ other:
     case 0x24: step(3 + w - 1 + dl(), 2); wram(w); break;                                /* BIT dp */
     case 0x2C: step(4 + w - 1, 3); data(db | rom16(pc + 1), w); break;                   /* BIT abs */
     case 0x64: step(3 + w - 1 + dl(), 2); wram(w); break;                                /* STZ dp */
+    case 0x74: step(4 + w - 1 + dl(), 2); wram(w); break;                                /* STZ dp,x */
+    case 0x9E: step(5 + w - 1, 3); data(db | rom16(pc + 1), w); break;                   /* STZ abs,x */
+    case 0x96: case 0x94: case 0xB6: case 0xB4:                                          /* STX dp,y STY dp,x LDX dp,y LDY dp,x */
+        step(4 + xw - 1 + dl(), 2); wram(xw); break;
+    case 0x34: step(4 + w - 1 + dl(), 2); wram(w); break;                                /* BIT dp,x */
+    case 0x3C:                                                                           /* BIT abs,x */
+        if (!s_t.x16) stop_at("8-bit index: its page cross needs the index", pc);
+        step(5 + w - 1, 3); data(db | rom16(pc + 1), w); break;
+    case 0x16: case 0x36: case 0x56: case 0x76: case 0xD6: case 0xF6:                    /* RMW dp,x */
+        step(6 + 2 * (w - 1) + dl(), 2); wram(2 * w); break;
     case 0x9C: step(4 + w - 1, 3); data(db | rom16(pc + 1), w); break;                   /* STZ abs */
     case 0x06: case 0x26: case 0x46: case 0x66: case 0xC6: case 0xE6: case 0x04: case 0x14:   /* RMW dp */
         step(5 + 2 * (w - 1) + dl(), 2); wram(2 * w); break;
@@ -109,15 +229,19 @@ other:
         step(6 + 2 * (w - 1), 3); data(db | rom16(pc + 1), w); data(db | rom16(pc + 1), w); break;
     case 0x1E: case 0x3E: case 0x5E: case 0x7E: case 0xDE: case 0xFE:                    /* RMW abs,x */
         step(7 + 2 * (w - 1), 3); data(db | rom16(pc + 1), w); data(db | rom16(pc + 1), w); break;
-    case 0x48: step(3 + w - 1, 1); wram(w); s_t.s = (uint16_t)(s_t.s - w); break;        /* PHA */
-    case 0x68: step(4 + w - 1, 1); wram(w); s_t.s = (uint16_t)(s_t.s + w); break;        /* PLA */
-    case 0xDA: case 0x5A: step(3 + xw - 1, 1); wram(xw); s_t.s = (uint16_t)(s_t.s - xw); break;   /* PHX PHY */
-    case 0xFA: case 0x7A: step(4 + xw - 1, 1); wram(xw); s_t.s = (uint16_t)(s_t.s + xw); break;   /* PLX PLY */
-    case 0x8B: step(3, 1); wram(1); g_ram[s_t.s] = s_t.db; s_t.s = (uint16_t)(s_t.s - 1); break;               /* PHB */
-    case 0x4B: step(3, 1); wram(1); g_ram[s_t.s] = (uint8_t)(pc >> 16); s_t.s = (uint16_t)(s_t.s - 1); break;  /* PHK */
-    case 0x08: step(3, 1); wram(1); s_t.s = (uint16_t)(s_t.s - 1); break;                /* PHP */
-    case 0xAB: step(4, 1); wram(1); s_t.s = (uint16_t)(s_t.s + 1); s_t.db = g_ram[s_t.s]; break;               /* PLB */
-    case 0x28: step(4, 1); wram(1); s_t.s = (uint16_t)(s_t.s + 1); break;                /* PLP */
+    case 0x48: step(3 + w - 1, 1); wram(w); push_val(s_t.ka, s_t.a, w); break;   /* PHA */
+    case 0x68: { step(4 + w - 1, 1); wram(w); const uint16_t v = pull_val(w); set_a(true, v); break; }          /* PLA */
+    case 0xDA: step(3 + xw - 1, 1); wram(xw); push_val(s_t.kx, s_t.x, xw); break;                              /* PHX */
+    case 0x5A: step(3 + xw - 1, 1); wram(xw); push_val(s_t.ky, s_t.y, xw); break;                              /* PHY */
+    case 0xFA: { step(4 + xw - 1, 1); wram(xw); const uint16_t v = pull_val(xw); set_x(true, v); break; }      /* PLX */
+    case 0x7A: { step(4 + xw - 1, 1); wram(xw); const uint16_t v = pull_val(xw); set_y(true, v); break; }      /* PLY */
+    case 0x8B: step(3, 1); wram(1); push_byte(s_t.db); break;                                                    /* PHB */
+    case 0x4B: step(3, 1); wram(1); push_byte((uint8_t)(pc >> 16)); break;                                       /* PHK */
+    case 0x0B: step(4, 1); wram(2); push_val(true, s_t.d, 2); break;                                             /* PHD */
+    case 0x2B: step(5, 1); wram(2); s_t.d = pull_val(2); nz(s_t.d, 2); break;                                    /* PLD */
+    case 0x08: step(3, 1); wram(1); push_val(s_t.kp, s_t.p, 1); break;                                          /* PHP */
+    case 0xAB: step(4, 1); wram(1); s_t.db = (uint8_t)pull_val(1); nz(s_t.db, 1); break;                        /* PLB */
+    case 0x28: step(4, 1); wram(1); s_t.p = (uint8_t)pull_val(1); s_t.kp = true; set_widths_from_p(); break;    /* PLP */
     case 0xF4:                                                                           /* PEA */
         step(5, 3); wram(2);
         g_ram[s_t.s] = rom8(pc + 2);
@@ -125,6 +249,16 @@ other:
         s_t.s = (uint16_t)(s_t.s - 2);
         break;
     case 0x80: step(3, 2); next = (uint32_t)(pc + 2 + (int8_t)rom8(pc + 1)); break;      /* BRA */
+    case 0x82: step(4, 3); next = (uint32_t)(pc + 3 + (int16_t)rom16(pc + 1)); break;    /* BRL */
+    case 0x5C: step(4, 4); s_t.pc = rom16(pc + 1) | (uint32_t)rom8(pc + 3) << 16; return;   /* JML */
+    case 0x20:                                                                           /* JSR */
+        step(6, 3); wram(2);
+        if (s_t.depth == SOE_COST_DEPTH) stop_at("calls too deep", pc);
+        s_t.ret[s_t.depth++] = pc + 3;
+        push_byte((uint8_t)((pc + 2) >> 8));
+        push_byte((uint8_t)(pc + 2));
+        s_t.pc = bank | rom16(pc + 1);
+        return;
     case 0x4C: step(3, 3); next = bank | rom16(pc + 1); break;                           /* JMP */
     case 0x7C: step(6, 3); data(bank | rom16(pc + 1), 2); next = bank | s_t.want; break; /* JMP (abs,x): to the mark */
     case 0x10: case 0x30: case 0x50: case 0x70: case 0x90: case 0xB0: case 0xD0: case 0xF0: {
@@ -138,10 +272,9 @@ other:
         step(8, 4); wram(3);
         if (s_t.depth == SOE_COST_DEPTH) stop_at("calls too deep", pc);
         s_t.ret[s_t.depth++] = pc + 4;
-        g_ram[s_t.s] = (uint8_t)(pc >> 16);                                              /* what it leaves on the stack */
-        g_ram[(uint16_t)(s_t.s - 1)] = (uint8_t)((pc + 3) >> 8);
-        g_ram[(uint16_t)(s_t.s - 2)] = (uint8_t)(pc + 3);
-        s_t.s = (uint16_t)(s_t.s - 3);
+        push_byte((uint8_t)(pc >> 16));                                                  /* what it leaves on the stack */
+        push_byte((uint8_t)((pc + 3) >> 8));
+        push_byte((uint8_t)(pc + 3));
         s_t.pc = rom16(pc + 1) | (uint32_t)rom8(pc + 3) << 16;
         return;
     case 0x6B: case 0x60:                                                                /* RTL RTS */
@@ -157,13 +290,14 @@ other:
     default: stop_at("opcode not modelled", pc);
     }
     if (next) { s_t.pc = bank | (next & 0xFFFF); return; }
-    static const uint8_t two[] = { 0xC2, 0xE2, 0xA6, 0xA4, 0x86, 0x84, 0xE4, 0xC4, 0x24, 0x64, 0x06, 0x26, 0x46, 0x66, 0xC6, 0xE6, 0x04, 0x14 };
+    static const uint8_t two[] = { 0xC2, 0xE2, 0xA6, 0xA4, 0x86, 0x84, 0xE4, 0xC4, 0x24, 0x64, 0x06, 0x26, 0x46, 0x66, 0xC6, 0xE6, 0x04, 0x14,
+                                   0x74, 0x96, 0x94, 0xB6, 0xB4, 0x34, 0x16, 0x36, 0x56, 0x76, 0xD6, 0xF6 };
     len = 1;
     for (unsigned i = 0; i < sizeof two; i++) if (op == two[i]) len = 2;
     if (op == 0x89) len = 1 + w;
     if (op == 0xA2 || op == 0xA0 || op == 0xE0 || op == 0xC0) len = 1 + xw;
     if (op == 0xAE || op == 0xAC || op == 0x8E || op == 0x8C || op == 0xEC || op == 0xCC || op == 0xBC || op == 0xBE
-        || op == 0x2C || op == 0x9C || op == 0xF4
+        || op == 0x2C || op == 0x9C || op == 0xF4 || op == 0x9E || op == 0x3C
         || op == 0x0E || op == 0x2E || op == 0x4E || op == 0x6E || op == 0xCE || op == 0xEE || op == 0x0C || op == 0x1C
         || op == 0x1E || op == 0x3E || op == 0x5E || op == 0x7E || op == 0xDE || op == 0xFE) len = 3;
     s_t.pc = pc + len;
@@ -172,6 +306,86 @@ other:
 void soe_cost_begin(uint32_t pc24, uint16_t d, uint8_t db, bool m16, bool x16, uint16_t s) {
     s_t = (SoeCostTrace){ .pc = pc24, .d = d, .db = db, .m16 = m16, .x16 = x16, .s = s };
 }
+void soe_cost_regs(uint16_t a, uint16_t x, uint16_t y, uint8_t p) {
+    s_t.a = a; s_t.x = x; s_t.y = y; s_t.p = p;
+    s_t.ka = s_t.kx = s_t.ky = s_t.kp = true;
+}
+void soe_cost_save(SoeCostTrace *out) { *out = s_t; }
+void soe_cost_restore(const SoeCostTrace *in) { s_t = *in; }
+
+/* Low 16 bits and the bank without its mirror bits name the same ROM code. */
+static bool same_code(uint32_t a, uint32_t b) { return (a & 0xFFFF) == (b & 0xFFFF) && ((a >> 16) & 0x3F) == ((b >> 16) & 0x3F); }
+
+void soe_cost_call(uint32_t target, uint32_t *site, unsigned *frame) {
+    for (int n = 0;; n++) {
+        const uint32_t pc = s_t.pc;
+        const uint8_t op = rom8(pc);
+        if (op == 0x22 && same_code(rom16(pc + 1) | (uint32_t)rom8(pc + 3) << 16, target)) {
+            g_soe_cost_insns++;
+            step(8, 4); wram(3);
+            push_byte((uint8_t)(pc >> 16));
+            push_byte((uint8_t)((pc + 3) >> 8));
+            push_byte((uint8_t)(pc + 3));
+            *site = pc; *frame = 3;
+            s_t.pc = pc + 4;
+            return;
+        }
+        if (op == 0x20 && same_code((pc & 0xFF0000u) | rom16(pc + 1), target)) {
+            g_soe_cost_insns++;
+            step(6, 3); wram(2);
+            push_byte((uint8_t)((pc + 2) >> 8));
+            push_byte((uint8_t)(pc + 2));
+            *site = pc; *frame = 2;
+            s_t.pc = pc + 3;
+            return;
+        }
+        if (s_t.done || n > 512) stop_at("call not reached", pc);
+        s_t.landed = false;
+        walk_traced();
+    }
+}
+void soe_cost_returned(uint16_t s, bool m16, bool x16, uint8_t db, uint16_t d, uint16_t a, uint16_t x, uint16_t y, uint8_t p) {
+    s_t.s = s; s_t.m16 = m16; s_t.x16 = x16; s_t.db = db; s_t.d = d;
+    s_t.a = a; s_t.x = x; s_t.y = y; s_t.p = p;
+    s_t.ka = s_t.kx = s_t.ky = s_t.kp = true;
+    s_t.landed = true;
+}
+
+/* The operand address an absolute or long instruction names, or -1. */
+static int32_t operand_addr(uint32_t pc, uint8_t op) {
+    const uint8_t mode = op & 0x1F;
+    if ((op & 0x03) == 0x01 && (mode == 0x0D || mode == 0x19 || mode == 0x1D)) return rom16(pc + 1);
+    if ((op & 0x03) == 0x03 && (mode == 0x0F || mode == 0x1F)) return rom16(pc + 1);
+    switch (op) {
+    case 0x8E: case 0x8C: case 0xAE: case 0xAC: case 0x9C: case 0x9E: case 0x2C: case 0xBC: case 0xBE: return rom16(pc + 1);
+    default: return -1;
+    }
+}
+void soe_cost_io(uint16_t addr, uint32_t *pc_out, unsigned *cycles, unsigned *len, unsigned *bytes) {
+    for (int n = 0;; n++) {
+        const uint32_t pc = s_t.pc;
+        const uint8_t op = rom8(pc);
+        const int32_t a = operand_addr(pc, op);
+        if (a >= 0 && (uint16_t)a == addr) {
+            const SoeCostTrace keep = s_t;
+            s_t.cycles = s_t.fetches = s_t.data = 0;
+            walk_core();
+            *cycles = (unsigned)s_t.cycles; *len = (unsigned)s_t.fetches;
+            const bool idx = op == 0xBC || op == 0xBE || (op & 0x1F) == 0x19 || (op & 0x1F) == 0x1D || (op & 0x1F) == 0x1F;
+            const bool xreg = op == 0x8E || op == 0x8C || op == 0xAE || op == 0xAC || op == 0xBC || op == 0xBE;
+            *bytes = xreg ? (keep.x16 ? 2u : 1u) : (keep.m16 ? 2u : 1u);
+            (void)idx;
+            s_t = keep;
+            track(pc, op);
+            *pc_out = pc;
+            return;
+        }
+        if (s_t.done || n > 512) stop_at("I/O access not reached", pc);
+        s_t.landed = false;
+        walk_traced();
+    }
+}
+void soe_cost_skip(unsigned len) { g_soe_cost_insns++; s_t.pc += len; s_t.landed = true; }
 
 /* The cost so far, for a binding that charges as it goes. */
 void soe_cost_take(SoeCostTrace *out) {
@@ -202,6 +416,8 @@ void soe_at(uint16_t pc) {
         if ((s_t.pc & 0xFFFF) != pc) stop_at("first mark is not the entry", s_t.pc);
         return;
     }
+    if (s_t.landed && (s_t.pc & 0xFFFF) == pc) { s_t.landed = false; return; }
+    s_t.landed = false;
     for (int n = 0;; n++) {
         walk_traced();
         if ((s_t.pc & 0xFFFF) == pc) return;

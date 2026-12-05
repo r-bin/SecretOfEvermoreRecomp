@@ -211,6 +211,19 @@ the helper yields at the entry and the ROM code runs (interpreted from the entry
 row whose path went past its bound ("PAST ITS BOUND"); `SOE_HLE_ONLY=<name>,…` admits only those leaves, for bisecting a desync
 without a rebuild. The rows and what each proved: [progress-internal.md](progress-internal.md), "Bound C".
 
+**Calls, pushes and I/O in the generic helper.** The walk (`src/soe_cost.c`) knows register values from the entry, immediates,
+transfers, pulls and returned calls, so it writes what PHA/PHX/PHY/PHP/PHD leave below S; for a value it cannot know the C says it
+(`SOE_PUSH(pc, value)`; a push still unknown is counted, "UNKNOWN PUSH" in the stats). `soe_call_rtl/rts` from the C: the walk goes
+to the JSL/JSR, charges the path so far and writes the return frame, the callee runs through `cpu_dispatch_call_pc_pushed` (compiled,
+or interpreted until it pops the frame) on the clock, PB is put back (a host-returned paired call leaves it to its caller), and the
+walk goes on behind the call, at a mark there without walking (`landed`). When the callee yields at the deadline, or the C's next
+part might not fit, the helper leaves the C (`longjmp`) and returns the unwind: the ROM code finishes the routine from behind the
+call. That is exact only if the C has done what the asm did before the call. `soe_io_read8/16` and `soe_io_write8/16`: the walk stops
+at the asm's instruction for that address, the path before it is charged, and the instruction runs as region-paced compiled code
+runs one (`interp_bridge_aot_io_begin`, the paced bus access, `_end`). Not covered: a routine whose C has no `SOE_AT` marks (most
+of everscript-vscode's files: its `tools/c-to-rom/check-marks.mts` lists missing ones), and C that changes S itself.
+`SOE_HLE_LOG=1` prints each C run (frame counter, done or left at a call, the resume PC).
+
 Without the reconstructed C (no sibling checkout) every helper runs the ROM bytes: the build stays exact.
 `SOE_HLE_STATS=1` counts both paths; `SOE_HLE_MUTATE=<helper's name>` (`1`: all) corrupts the C path's result, the
 control that shows the sync replays catch a wrong binding. To pick the next routine: `SOE_BANK_STATS=1

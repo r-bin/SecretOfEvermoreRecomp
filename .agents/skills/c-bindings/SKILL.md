@@ -39,12 +39,14 @@ Before integrating a routine into `SecretOfEvermoreRecomp`, verify its C source 
    - `src/soe_cost.c` charges cycles by walking ROM instructions between `SOE_AT(pc)` marks.
    - Every branch target, basic block start, and fall-through target after a conditional branch MUST have a matching `SOE_AT(0xXXXX)` mark.
    - Missing marks result in missed cycle charges and subtle replay desyncs!
-3. **No Unhandled Callee / Calls to ROM ASM**:
-   - The recomp does not yet support arbitrary calls from C back into recompiled ASM (`soe_call_rts`/`soe_call_rtl`).
-   - If a C routine calls subroutines, those subroutines must either be self-contained in C or already bound. Routines that call unbounded ROM ASM cannot run as pure C yet (e.g. `entity_sleep_wake`).
-4. **Clean Hardware / Bus Boundaries**:
-   - A bound C routine must only access WRAM (`$7E0000-$7FFFFF`) and CPU registers (`A, X, Y, S, flags`).
-   - Direct accesses to MMIO/PPU registers (`$21xx`, `$42xx`) must use modeled wrappers (such as `soe_multiply()` in `src/soe_bindings.c`) or be disqualified from pure C binding.
+3. **Calls to ROM code** (`soe_call_rtl`/`soe_call_rts`) work in the generic helper (`hle_leaf`, game-rtl.md §4b): the callee runs
+   on the clock; if it yields, the ROM code finishes the routine from behind the call. So the C must have done exactly what the asm
+   did before each call. A callee that is bound C runs as C. Hand-written helpers do not support calls.
+4. **Hardware and the stack**: I/O registers only through `soe_io_read8/16`/`soe_io_write8/16` (timed at the asm's instruction);
+   pushes of values the walk cannot know need `SOE_PUSH(pc, value)` in the C (stats: "UNKNOWN PUSH"). Any other access outside WRAM
+   and ROM aborts in `soe_bus`. C that changes S itself is not supported.
+4a. **Marks and host-only defects** G1 cannot see: run everscript-vscode's `node tools/c-to-rom/check-marks.mts <name>` (every taken
+   branch target needs a `SOE_AT`), no raw `SOE_FAR` pointers, `LONG16` (not `ROM16`) for `$8E:00xx,x` WRAM records.
 5. **Macro Argument Side Effects Trap**:
    - Host macros (`ROM16()`, `ABS16()`, etc.) evaluate arguments multiple times. Never write `ROM16(table + compute_index(r))` — store to a local variable first!
 

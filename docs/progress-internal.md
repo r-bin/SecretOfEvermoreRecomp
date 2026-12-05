@@ -222,6 +222,28 @@ path ran often, and a corrupted C path (`SOE_HLE_MUTATE=1`) is caught.
 | `$90:CE20` `oam_dynamic_sprite_palette_slot_release` | 21 / 3 | not measured | to 8592 | not run |
 | `$90:D68F` `projectile_cluster_sync_master_id` | 0 / 2 | not measured | bound, unproven: 01 never admits it | not run |
 | `$91:CC15` `alchemy_inventory_slots_clear` | 0 / 4 | not measured | bound, unproven: 01 never admits it | not run |
+| `$8C:E00D` `script_op_43_teleport` | 0 / 8 | not measured | bound, unproven as C to the end: all 272 runs left to the ROM at a call | not run |
+| `$8C:DFCF` `activate_background_tile_animation` | 0 / 0 | not measured | bound, unproven as C to the end: all 6 runs left to the ROM at a call | not run |
+| `$8C:EC8E` `script_entity_operand` | 50 / 8 | not measured | to 8592; 55 runs left to the ROM at a call | not run |
+| `$8F:A933` `spawn_eval_tile_plane_elevation` | 56 / 2 | not measured | to 8592; 44 runs left to the ROM at a call | not run |
+| `$8F:AB6E` `calc_8way_direction_with_random_jitter` | 0 / 0 | not measured | bound, unproven as C to the end: all 2 runs left to the ROM at a call | not run |
+| `$8F:B28D` `dog_forage_random_timer_reset` | 2 / 0 | not measured | to 8592; 2 runs left to the ROM at a call | not run |
+| `$8F:B3D4` `party_member_entity_state_reset` | 7 / 1 | not measured | to 8592; 6 runs left to the ROM at a call | not run |
+| `$8F:AB92` `companion_idle_sniff_and_scratch_random_dice_roll` | 132 / 2 | not measured | to 8592; 3 runs left to the ROM at a call | not run |
+| `$8F:B1AC` `combat_hitbox_tables_and_collision_init` | 0 / 4 | not measured | bound, unproven as C to the end: 01 never admits it | not run |
+| `$8F:C514` `entity_go_to_sleep` | 3 / 2 | not measured | to 8592; 16 runs left to the ROM at a call | not run |
+| `$8F:C067` `physical_damage_into_pending_0x76` | 0 / 0 | not measured | bound, unproven as C to the end: all 3 runs left to the ROM at a call | not run |
+| `$8F:C0A5` `entity_hp_add_clamped` | 0 / 0 | not measured | bound, unproven as C to the end: all 4 runs left to the ROM at a call | not run |
+| `$8F:D787` `ai_companion_pick_target` | 26 / 11 | not measured | to 8592; 287 runs left to the ROM at a call | not run |
+| `$90:86A9` `animation_step_direction_if_flag_2000` | 15,548 / 668 | not measured | to 8592; 753 runs left to the ROM at a call | not run |
+| `$90:A6EF` `cuttable_grass_drain_pending_swaps` | 6,883 / 326 | not measured | to 8592 | not run |
+| `$90:D55F` `palette_family_reload_queue_process` | 5,759 / 292 | not measured | to 8592; 1,158 runs left to the ROM at a call | not run |
+| `$91:98EE` `alchemy_all_slots_frame_tick` | 6,919 / 290 | not measured | to 8592 | not run |
+| `$8F:A463` `sub_8FA463` | 15,890 / 610 | not measured | to 8592 | not run |
+| `$8F:A468` `sub_8FA468` | 284 / 15 | not measured | to 8592 | not run |
+| `$8F:A471` `sub_8FA471` | 2,970 / 106 | not measured | to 8592 | not run |
+| `$8F:A476` `sub_8FA476` | 1,895 / 66 | not measured | to 8592 | not run |
+| `$8F:A47F` `sub_8FA47F` | 1,538 / 205 | not measured | to 8592 | not run |
 
 Measured 2026-11-03 and, for the last seven rows, 2026-11-04/2026-11-05 (`run-stats.mts --stats`, `compare.mts --backend mesen,recomp --verbose`). `A` is dead after those two, so their control corrupts a WRAM result instead; `init_entity_pool` also leaves the bytes its `PHB` and `PEA` wrote below S, which G1 does not check and the replays do. The C path runs only
 when the routine ends before the next stop that is not a DRAM refresh, with no IRQ possible (96 % of calls). The rest
@@ -246,6 +268,16 @@ instruction yet). Candidates were every G1-VALID file whose asm has no push, pul
 `animation_script_write_offset_82_byte`, `animation_script_loop_counter_branch`, `screen_shake_init_light_profile`,
 `screen_shake_sync_window_coordinates` (7,228 calls, all with DB outside WRAM), `screen_shake_init_medium_profile`, three
 `projectile_cluster_set_*`.
+
+
+**Calls, pushes and I/O (2026-12-05).** The last 22 rows use the same helper with what it gained: C that calls ROM code
+(`soe_call_rtl/rts`), pushes registers and reaches I/O registers (`soe_io_*`). See [game-rtl.md](game-rtl.md) §4b. Same brief
+proof (alone and together in sync on 01, C path counted). "Left to the ROM at a call" counts runs whose callee yielded at the slice's
+deadline: the ROM code finished them from behind the call, which the sync covers. Six of the rows never reach their end in C on 01
+and stay "unproven". Left out after a try: `script_op_0c_set_flag` and `sub_8CD807` (key 420 and 3600: the script VM runs the opcode
+a second time after the hand-over, not understood yet), `companion_dog_sniff_and_forage_timer_tick` (3 dead-stack bytes at
+`$1FDD-$1FDF` from NMI 1710), `reload_families_when_a_script_changes_map_palett` and `entities_active_list_dirty_refresh` (desync
+without the DB gate, never admitted with it).
 
 ## What it took
 

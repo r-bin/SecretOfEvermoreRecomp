@@ -44,10 +44,9 @@ Legend: `[ ]` open, `[~]` started, `[x]` done.
   that push, call or need a `first` instruction still hand-written. Goal: a binding table (or the `hle` line) names the C function and its signature; a tool writes
   the helper (admission, marshalling, stats, mutation hook, fallback at `body`). Done when a new binding needs no hand
   code in `src/soe_bindings.c`.
-- [ ] **C calls ROM code:** `soe_call_rtl` / `soe_call_rts` with the return frame the `JSL`/`JSR` pushes. Check first
-  whether snesrecomp's entry points suffice; else a PR.
-- [ ] **Bus interface for C:** `soe_io_read8` / `soe_io_write8` at the current clock through snesrecomp's bus;
-  `soe_multiply` moves onto it. Lifts the WRAM-only rule (skill `c-bindings` §2.4).
+- [x] **C calls ROM code:** done 2026-12-05 (`soe_call_rtl/rts` in `src/soe_bindings.c`, game-rtl §4b; a yielding callee hands the routine to the ROM).
+- [x] **Bus interface for C:** done 2026-12-05 (`soe_io_*`, timed at the asm's instruction; `map_tile_collision_probe` bound, 5 entries).
+  Open: `soe_multiply` (the raycast) still sets the multiplier directly.
 - [ ] **First instruction at a deadline** runs compiled or as C, not interpreted ([../roadmap.md](../roadmap.md) §6).
 - [ ] **Cost table at load:** cost per mark pair computed once from the user's ROM instead of walking per call.
 - [ ] **Batch proof tooling:** bind N, run replay 01 once, bisect on a desync (`tools/bisect.js`); mutation controls one
