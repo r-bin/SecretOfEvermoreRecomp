@@ -188,6 +188,40 @@ path ran often, and a corrupted C path (`SOE_HLE_MUTATE=1`) is caught.
 | `$8F:C6C5` `sprite_sorting_canopy_occlusion_and_render_depth` | 44,903 / 1,887 | not measured | to 14424 | caught at key 363 |
 | `$8F:AA51` `direction_index_from_signed_byte_pair` | 123,247 / 5,463 | not measured | to 14424 | caught at key 363 |
 | `$8F:A723` `companion_waypoint_history_poll` | 19,788 / 378 | not measured | to 14424 | caught at key 322 |
+| `$80:857F` `snes_install_dummy_irq_vector` | 17 / 10 | not measured | to 8592 | not run |
+| `$80:8F85` `vram_oam_buffer_dma_commit_on_nmi` | 7,797 / 113 | not measured | to 8592 | not run |
+| `$8C:9D41` `font_shift_left_4` | 4,279 / 115 | not measured | to 8592 | not run |
+| `$8C:A4F4` `sub_8CA4F4` | 33 / 0 | not measured | to 8592 | not run |
+| `$8C:D224` `sub_8CD224` | 50 / 0 | not measured | to 8592 | not run |
+| `$8C:A58A` `sub_8CA58A` | 402 / 10 | not measured | to 8592 | not run |
+| `$8C:CE86` `script_queue_thread` | 12 / 1 | not measured | to 8592 | not run |
+| `$8C:CFF4` `wram_word_or_mask_at_x_plus_9` | 22 / 1 | not measured | to 8592 | not run |
+| `$8C:D291` `sub_8CD291` | 23 / 1 | not measured | to 8592 | not run |
+| `$8C:D79D` `script_op_17_write_word_immediate` | 4 / 0 | not measured | to 8592 | not run |
+| `$8C:D781` `sub_8CD781` | 18 / 0 | not measured | to 8592 | not run |
+| `$8C:DC10` `script_op_27_fade_out` | 18 / 0 | not measured | to 8592 | not run |
+| `$8C:E73A` `sub_8CE73A` | 18 / 0 | not measured | to 8592 | not run |
+| `$8F:9D86` `sub_8F9D86` | 366 / 5 | not measured | to 8592 | not run |
+| `$8F:9D1A` `sub_8F9D1A` | 728 / 4 | not measured | to 8592 | not run |
+| `$8F:AA05` `calc_8way_direction_from_coordinate_deltas` | 2 / 0 | not measured | to 8592 | not run |
+| `$8F:AF0E` `collision_step_success_commit` | 329 / 5 | not measured | to 8592 | not run |
+| `$8F:C0D3` `dispatch_hit_reaction_and_knockback` | 3 / 0 | not measured | to 8592 | not run |
+| `$8F:D82F` `ai_companion_evaluate_target_candidate` | 1,173 / 44 | not measured | to 8592 | not run |
+| `$90:817B` `anim_record_init_from_script_ref` | 61 / 5 | not measured | to 8592 | not run |
+| `$8F:A9B1` `elevation_dominant_axis_direction` | 11,566 / 585 | not measured | to 8592 | not run |
+| `$90:8418` `anim_op_sprite` | 2,728 / 122 | not measured | to 8592 | not run |
+| `$90:8485` `anim_op_mode` | 253 / 11 | not measured | to 8592 | not run |
+| `$90:877D` `anim_op_loop` | 1,577 / 83 | not measured | to 8592 | not run |
+| `$90:85A8` `animation_script_read_two_offset_words` | 138 / 7 | not measured | to 8592 | not run |
+| `$90:8376` `animation_script_store_high_pc_byte` | 2,523 / 57 | not measured | to 8592 | not run |
+| `$90:842F` `anim_op_sprite2` | 887 / 40 | not measured | to 8592 | not run |
+| `$90:D342` `sub_90D342` | 58 / 2 | not measured | to 8592 | not run |
+| `$90:DE7B` `sub_90DE7B` | 612 / 12 | not measured | to 8592 | not run |
+| `$90:DD26` `sub_90DD26` | 602 / 22 | not measured | to 8592 | not run |
+| `$8C:9DE7` `dialogue_window_init_line_wrap_table` | 4 / 0 | not measured | to 8592 | not run |
+| `$90:CE20` `oam_dynamic_sprite_palette_slot_release` | 21 / 3 | not measured | to 8592 | not run |
+| `$90:D68F` `projectile_cluster_sync_master_id` | 0 / 2 | not measured | bound, unproven: 01 never admits it | not run |
+| `$91:CC15` `alchemy_inventory_slots_clear` | 0 / 4 | not measured | bound, unproven: 01 never admits it | not run |
 
 Measured 2026-11-03 and, for the last seven rows, 2026-11-04/2026-11-05 (`run-stats.mts --stats`, `compare.mts --backend mesen,recomp --verbose`). `A` is dead after those two, so their control corrupts a WRAM result instead; `init_entity_pool` also leaves the bytes its `PHB` and `PEA` wrote below S, which G1 does not check and the replays do. The C path runs only
 when the routine ends before the next stop that is not a DRAM refresh, with no IRQ possible (96 % of calls). The rest
@@ -195,6 +229,23 @@ run the ROM bytes compiled from the second instruction (`body=`, [game-rtl.md](g
 interpreted instructions from 35,139 to 1,525 on 01. Each call that reaches its entry at a deadline, mostly in
 the late-NMI single steps, still interprets that one first instruction. That one instruction per such call is now the largest interpreted item (about 82,000 on 01,
 144,000 on 02). Instructions run as C count in neither tier: compiled fell from 209.1 M to 190.0 M on 01.
+
+
+**Leaf bindings (2026-12-05).** The last 34 rows are bound through one generic helper (`hle_leaf`, the `SOE_LEAVES` table in
+`src/soe_bindings.c`; [game-rtl.md](game-rtl.md) §4b), with brief proof only: each alone and all together keep replay 01 in
+sync with the stored MesenCE run (`tests/replay_recorded.sh`, to key 8592), and `SOE_HLE_STATS=1` shows the C path ran. The
+mutation control was not run per routine, and the count of the "ROM bytes" column is the interpreted fallback (no `first`
+instruction yet). Candidates were every G1-VALID file whose asm has no push, pull, call, jump or block move and no `$21xx`,
+`$42xx` or `$43xx` operand. Left out after a try, with the result: desync on 01 when bound alone: `spc700_stream_advance_bank_pointer`
+(key 360), `sub_8CD44A` (420), `elevation_ramp_plane_project` (4080), `sub_8FAB0B` (3300), `sub_8FC7C4` (4620),
+`elevation_plane_transition_gate` (3960), `animation_script_branch_if_elevation_threshold` (4020), `camera_deadzone_window_filter`
+(2580), `animation_script_inc_duration_if_above_e96` (3900); abort (exit 134): `multipart_child_free_primary`,
+`waypoint_node_release`, `anim_op_reset`, `anim_op_clear_stamina`, `sub_8E9B16`, `sound_or_event_queue_init`,
+`projectile_entity_slot_link_init`, `alchemy_projectile_slot_array_clear`. In sync but never admitted on 01 (dropped):
+`joypad_acknowledge_or_clear_buttons`, `ring_menu_load_icon_palette_attributes`, `animation_script_write_frame_duration`,
+`animation_script_write_offset_82_byte`, `animation_script_loop_counter_branch`, `screen_shake_init_light_profile`,
+`screen_shake_sync_window_coordinates` (7,228 calls, all with DB outside WRAM), `screen_shake_init_medium_profile`, three
+`projectile_cluster_set_*`.
 
 ## What it took
 

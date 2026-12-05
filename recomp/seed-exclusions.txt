@@ -46,3 +46,37 @@ hle 9082A8 HleRunStep body=9082AA the run step (JML from the Boy's and the Dog's
 
 # Select (switch character) pressed: the matcher's handler returns by a pushed address (PEA $F16D, RTS: lands on the PLB/RTL at $8C:F16E), which compiled code skips (replay 03, NMI 28405)
 func 8CF170 joypad_sequence_matcher's Select path (PLX..PEA $F16D, PHA, RTS into $F17C, whose RTS lands on the PLB/RTL at $8C:F16E): compiled code skipped that PLB/RTL (replay 03 against MesenCE, NMI 28405); only this path stays interpreted, the per-frame chord matching stays compiled
+hle 80857F HleLeaf_snes_install_dummy_irq_vector body=808582 snes_install_dummy_irq_vector, reconstructed-c/80/80857F (G1-rated); leaf binding (SOE_LEAVES), C when it fits before the slice deadline
+hle 808F85 HleLeaf_vram_oam_buffer_dma_commit_on_nmi body=808F87 vram_oam_buffer_dma_commit_on_nmi, reconstructed-c/80/808F85 (G1-rated); leaf binding (SOE_LEAVES), C when it fits before the slice deadline
+hle 8C9D41 HleLeaf_font_shift_left_4 body=8C9D42 font_shift_left_4, reconstructed-c/8C/8C9D41 (G1-rated); leaf binding (SOE_LEAVES), C when it fits before the slice deadline
+hle 8CA4F4 HleLeaf_sub_8CA4F4 body=8CA4F7 sub_8CA4F4, reconstructed-c/8C/8CA4F4 (G1-rated); leaf binding (SOE_LEAVES), C when it fits before the slice deadline
+hle 8CD224 HleLeaf_sub_8CD224 body=8CD225 sub_8CD224, reconstructed-c/8C/8CD224 (G1-rated); leaf binding (SOE_LEAVES), C when it fits before the slice deadline
+hle 8CA58A HleLeaf_sub_8CA58A body=8CA58D sub_8CA58A, reconstructed-c/8C/8CA58A (G1-rated); leaf binding (SOE_LEAVES), C when it fits before the slice deadline
+hle 8CCE86 HleLeaf_script_queue_thread body=8CCE87 script_queue_thread, reconstructed-c/8C/8CCE86 (G1-rated); leaf binding (SOE_LEAVES), C when it fits before the slice deadline
+hle 8CCFF4 HleLeaf_wram_word_or_mask_at_x_plus_9 body=8CCFF8 wram_word_or_mask_at_x_plus_9, reconstructed-c/8C/8CCFF4 (G1-rated); leaf binding (SOE_LEAVES), C when it fits before the slice deadline
+hle 8CD291 HleLeaf_sub_8CD291 body=8CD294 sub_8CD291, reconstructed-c/8C/8CD291 (G1-rated); leaf binding (SOE_LEAVES), C when it fits before the slice deadline
+hle 8CD79D HleLeaf_script_op_17_write_word_immediate body=8CD7A0 script_op_17_write_word_immediate, reconstructed-c/8C/8CD79D (G1-rated); leaf binding (SOE_LEAVES), C when it fits before the slice deadline
+hle 8CD781 HleLeaf_sub_8CD781 body=8CD783 sub_8CD781, reconstructed-c/8C/8CD781 (G1-rated); leaf binding (SOE_LEAVES), C when it fits before the slice deadline
+hle 8CDC10 HleLeaf_script_op_27_fade_out body=8CDC13 script_op_27_fade_out, reconstructed-c/8C/8CDC10 (G1-rated); leaf binding (SOE_LEAVES), C when it fits before the slice deadline
+hle 8CE73A HleLeaf_sub_8CE73A body=8CE73D sub_8CE73A, reconstructed-c/8C/8CE73A (G1-rated); leaf binding (SOE_LEAVES), C when it fits before the slice deadline
+hle 8F9D86 HleLeaf_sub_8F9D86 body=8F9D89 sub_8F9D86, reconstructed-c/8F/8F9D86 (G1-rated); leaf binding (SOE_LEAVES), C when it fits before the slice deadline
+hle 8F9D1A HleLeaf_sub_8F9D1A body=8F9D1D sub_8F9D1A, reconstructed-c/8F/8F9D1A (G1-rated); leaf binding (SOE_LEAVES), C when it fits before the slice deadline
+hle 8FAA05 HleLeaf_calc_8way_direction_from_coordinate_deltas body=8FAA07 calc_8way_direction_from_coordinate_deltas, reconstructed-c/8F/8FAA05 (G1-rated); leaf binding (SOE_LEAVES), C when it fits before the slice deadline
+hle 8FAF0E HleLeaf_collision_step_success_commit body=8FAF11 collision_step_success_commit, reconstructed-c/8F/8FAF0E (G1-rated); leaf binding (SOE_LEAVES), C when it fits before the slice deadline
+hle 8FC0D3 HleLeaf_dispatch_hit_reaction_and_knockback body=8FC0D6 dispatch_hit_reaction_and_knockback, reconstructed-c/8F/8FC0D3 (G1-rated); leaf binding (SOE_LEAVES), C when it fits before the slice deadline
+hle 8FD82F HleLeaf_ai_companion_evaluate_target_candidate body=8FD832 ai_companion_evaluate_target_candidate, reconstructed-c/8F/8FD82F (G1-rated); leaf binding (SOE_LEAVES), C when it fits before the slice deadline
+hle 90817B HleLeaf_anim_record_init_from_script_ref body=90817F anim_record_init_from_script_ref, reconstructed-c/90/90817B (G1-rated); leaf binding (SOE_LEAVES), C when it fits before the slice deadline
+hle 8FA9B1 HleLeaf_elevation_dominant_axis_direction body=8FA9B3 elevation_dominant_axis_direction, reconstructed-c/8F/8FA9B1 (G1-rated); leaf binding (SOE_LEAVES), C when it fits before the slice deadline
+hle 908418 HleLeaf_anim_op_sprite body=908419 anim_op_sprite, reconstructed-c/90/908418 (G1-rated); leaf binding (SOE_LEAVES), C when it fits before the slice deadline
+hle 908485 HleLeaf_anim_op_mode body=908487 anim_op_mode, reconstructed-c/90/908485 (G1-rated); leaf binding (SOE_LEAVES), C when it fits before the slice deadline
+hle 90877D HleLeaf_anim_op_loop body=90877F anim_op_loop, reconstructed-c/90/90877D (G1-rated); leaf binding (SOE_LEAVES), C when it fits before the slice deadline
+hle 9085A8 HleLeaf_animation_script_read_two_offset_words body=9085AA animation_script_read_two_offset_words, reconstructed-c/90/9085A8 (G1-rated); leaf binding (SOE_LEAVES), C when it fits before the slice deadline
+hle 908376 HleLeaf_animation_script_store_high_pc_byte body=908378 animation_script_store_high_pc_byte, reconstructed-c/90/908376 (G1-rated); leaf binding (SOE_LEAVES), C when it fits before the slice deadline
+hle 90842F HleLeaf_anim_op_sprite2 body=908431 anim_op_sprite2, reconstructed-c/90/90842F (G1-rated); leaf binding (SOE_LEAVES), C when it fits before the slice deadline
+hle 90D342 HleLeaf_sub_90D342 body=90D344 sub_90D342, reconstructed-c/90/90D342 (G1-rated); leaf binding (SOE_LEAVES), C when it fits before the slice deadline
+hle 90DE7B HleLeaf_sub_90DE7B body=90DE7C sub_90DE7B, reconstructed-c/90/90DE7B (G1-rated); leaf binding (SOE_LEAVES), C when it fits before the slice deadline
+hle 90DD26 HleLeaf_sub_90DD26 body=90DD29 sub_90DD26, reconstructed-c/90/90DD26 (G1-rated); leaf binding (SOE_LEAVES), C when it fits before the slice deadline
+hle 8C9DE7 HleLeaf_dialogue_window_init_line_wrap_table body=8C9DE9 dialogue_window_init_line_wrap_table, reconstructed-c/8C/8C9DE7 (G1-rated); leaf binding (SOE_LEAVES), C when it fits before the slice deadline
+hle 90CE20 HleLeaf_oam_dynamic_sprite_palette_slot_release body=90CE23 oam_dynamic_sprite_palette_slot_release, reconstructed-c/90/90CE20 (G1-rated); leaf binding (SOE_LEAVES), C when it fits before the slice deadline
+hle 90D68F HleLeaf_projectile_cluster_sync_master_id body=90D692 projectile_cluster_sync_master_id, reconstructed-c/90/90D68F (G1-rated); leaf binding (SOE_LEAVES), C when it fits before the slice deadline
+hle 91CC15 HleLeaf_alchemy_inventory_slots_clear body=91CC18 alchemy_inventory_slots_clear, reconstructed-c/91/91CC15 (G1-rated); leaf binding (SOE_LEAVES), C when it fits before the slice deadline

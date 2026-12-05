@@ -8,7 +8,8 @@ The plan, its reasons and the open questions: [../c-port.md](../c-port.md). This
 commit that does it, with the evidence (replay, key, count) in the line or in
 [../progress-internal.md](../progress-internal.md).
 
-State on 2026-12-05: 19 routines bound and proven, 519 reconstructed C files in everscript-vscode (132 still `soe_regs`),
+State on 2026-12-05: 19 routines bound and proven plus 34 leaf bindings with brief proof (replay 01 in sync, C path ran;
+mutation control pending; progress-internal.md), 519 reconstructed C files in everscript-vscode (132 still `soe_regs`),
 1,448 routines recorded running ([../c-port.md](../c-port.md) §2.1).
 
 Legend: `[ ]` open, `[~]` started, `[x]` done.
@@ -39,7 +40,8 @@ Legend: `[ ]` open, `[~]` started, `[x]` done.
 
 ## P1: Make a binding cheap
 
-- [ ] **Generated adapters:** a binding table (or the `hle` line) names the C function and its signature; a tool writes
+- [~] **Generated adapters:** leaf routines done 2026-12-05 (`SOE_LEAVES` + `hle_leaf`, 34 bound, game-rtl §4b); routines
+  that push, call or need a `first` instruction still hand-written. Goal: a binding table (or the `hle` line) names the C function and its signature; a tool writes
   the helper (admission, marshalling, stats, mutation hook, fallback at `body`). Done when a new binding needs no hand
   code in `src/soe_bindings.c`.
 - [ ] **C calls ROM code:** `soe_call_rtl` / `soe_call_rts` with the return frame the `JSL`/`JSR` pushes. Check first

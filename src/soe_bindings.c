@@ -75,12 +75,58 @@ uint16_t soe_multiply(uint16_t factors) {
 }
 #endif
 
+/*
+ * Leaf bindings: routines whose ROM code calls nothing, pushes nothing and touches no I/O register, and whose C
+ * (everscript-vscode, G1-rated) reads and writes only WRAM and ROM tables. One row each, one helper for all
+ * (hle_leaf below): entry, body (the second instruction), RTS or RTL, the entry's A width as the CDL recorded it, and an
+ * flag for asm with DB-relative operands that may lie outside WRAM (then the C runs only with DB $7E or $7F: soe_bus
+ * reaches no I/O), and an upper bound of the path in master clocks for fits() (instructions x 10 cycles x 8 clocks;
+ * SOE_HLE_STATS flags a routine whose path went past it). SOE_HLE_ONLY=<name>,<name> runs only those leaves as C (bisecting).
+ */
+#define SOE_LEAVES(X) \
+    X(LEAF_SNES_INSTALL_DUMMY_IRQ_VECTOR, snes_install_dummy_irq_vector, 0x857F, 0x8582, true, false, true, 480) \
+    X(LEAF_VRAM_OAM_BUFFER_DMA_COMMIT_ON_NMI, vram_oam_buffer_dma_commit_on_nmi, 0x8F85, 0x8F87, true, false, false, 1200) \
+    X(LEAF_FONT_SHIFT_LEFT_4, font_shift_left_4, 0x9D41, 0x9D42, false, false, false, 480) \
+    X(LEAF_SUB_8CA4F4, sub_8CA4F4, 0xA4F4, 0xA4F7, true, false, false, 400) \
+    X(LEAF_SUB_8CD224, sub_8CD224, 0xD224, 0xD225, false, false, true, 1360) \
+    X(LEAF_SUB_8CA58A, sub_8CA58A, 0xA58A, 0xA58D, true, false, false, 320) \
+    X(LEAF_SCRIPT_QUEUE_THREAD, script_queue_thread, 0xCE86, 0xCE87, true, false, false, 960) \
+    X(LEAF_WRAM_WORD_OR_MASK_AT_X_PLUS_9, wram_word_or_mask_at_x_plus_9, 0xCFF4, 0xCFF8, true, false, false, 320) \
+    X(LEAF_SUB_8CD291, sub_8CD291, 0xD291, 0xD294, false, false, true, 2960) \
+    X(LEAF_SCRIPT_OP_17_WRITE_WORD_IMMEDIATE, script_op_17_write_word_immediate, 0xD79D, 0xD7A0, false, false, false, 1040) \
+    X(LEAF_SUB_8CD781, sub_8CD781, 0xD781, 0xD783, false, false, false, 1360) \
+    X(LEAF_SCRIPT_OP_27_FADE_OUT, script_op_27_fade_out, 0xDC10, 0xDC13, false, false, true, 400) \
+    X(LEAF_SUB_8CE73A, sub_8CE73A, 0xE73A, 0xE73D, false, false, false, 6000) \
+    X(LEAF_SUB_8F9D86, sub_8F9D86, 0x9D86, 0x9D89, true, true, false, 320) \
+    X(LEAF_SUB_8F9D1A, sub_8F9D1A, 0x9D1A, 0x9D1D, true, true, false, 320) \
+    X(LEAF_CALC_8WAY_DIRECTION_FROM_COORDINATE_DELTAS, calc_8way_direction_from_coordinate_deltas, 0xAA05, 0xAA07, true, false, false, 3200) \
+    X(LEAF_COLLISION_STEP_SUCCESS_COMMIT, collision_step_success_commit, 0xAF0E, 0xAF11, true, false, false, 400) \
+    X(LEAF_DISPATCH_HIT_REACTION_AND_KNOCKBACK, dispatch_hit_reaction_and_knockback, 0xC0D3, 0xC0D6, true, false, true, 2400) \
+    X(LEAF_AI_COMPANION_EVALUATE_TARGET_CANDIDATE, ai_companion_evaluate_target_candidate, 0xD82F, 0xD832, false, false, false, 2800) \
+    X(LEAF_ANIM_RECORD_INIT_FROM_SCRIPT_REF, anim_record_init_from_script_ref, 0x817B, 0x817F, true, false, false, 1040) \
+    X(LEAF_ELEVATION_DOMINANT_AXIS_DIRECTION, elevation_dominant_axis_direction, 0xA9B1, 0xA9B3, true, true, false, 1920) \
+    X(LEAF_ANIM_OP_SPRITE, anim_op_sprite, 0x8418, 0x8419, false, true, false, 1120) \
+    X(LEAF_ANIM_OP_MODE, anim_op_mode, 0x8485, 0x8487, false, true, false, 800) \
+    X(LEAF_ANIM_OP_LOOP, anim_op_loop, 0x877D, 0x877F, false, true, false, 560) \
+    X(LEAF_ANIMATION_SCRIPT_READ_TWO_OFFSET_WORDS, animation_script_read_two_offset_words, 0x85A8, 0x85AA, false, true, false, 1200) \
+    X(LEAF_ANIMATION_SCRIPT_STORE_HIGH_PC_BYTE, animation_script_store_high_pc_byte, 0x8376, 0x8378, false, true, false, 320) \
+    X(LEAF_ANIM_OP_SPRITE2, anim_op_sprite2, 0x842F, 0x8431, false, true, false, 1120) \
+    X(LEAF_SUB_90D342, sub_90D342, 0xD342, 0xD344, true, true, false, 560) \
+    X(LEAF_SUB_90DE7B, sub_90DE7B, 0xDE7B, 0xDE7C, false, false, false, 320) \
+    X(LEAF_SUB_90DD26, sub_90DD26, 0xDD26, 0xDD29, true, false, false, 320) \
+    X(LEAF_DIALOGUE_WINDOW_INIT_LINE_WRAP_TABLE, dialogue_window_init_line_wrap_table, 0x9DE7, 0x9DE9, true, false, false, 23120) \
+    X(LEAF_OAM_DYNAMIC_SPRITE_PALETTE_SLOT_RELEASE, oam_dynamic_sprite_palette_slot_release, 0xCE20, 0xCE23, true, false, true, 92240) \
+    X(LEAF_PROJECTILE_CLUSTER_SYNC_MASTER_ID, projectile_cluster_sync_master_id, 0xD68F, 0xD692, false, false, true, 56400) \
+    X(LEAF_ALCHEMY_INVENTORY_SLOTS_CLEAR, alchemy_inventory_slots_clear, 0xCC15, 0xCC18, true, false, true, 20560)
+#define LEAF_ID(id, name, entry, body, rtl, m8, wdb, bound) id,
+#define LEAF_NAME(id, name, entry, body, rtl, m8, wdb, bound) { #name },
+
 enum {
     RNG, PLANE, TILE, POOL, DEPTH, RAY, SPARE, WAIT, DMA, ANIM, OAM_INSERT, SPRITE_SORT, DIR_PAIR, ANIM_START, WAYPOINT_POLL,
     AUDIO_FADE, SHEAR_STEP, MANHATTAN_DIST, COMPASS_DIR, SLEEP_WAKE, FREE_BEGIN, FREE_END, PICK_TARGET, CHECK_AGGRO, STATIONARY_PLAYER, SPAWNER, SPAWN_STEP,
-    FIELD_TICK, RUN_STEP, BINDINGS
+    FIELD_TICK, RUN_STEP, SOE_LEAVES(LEAF_ID) BINDINGS
 };
-static struct { const char *name; unsigned long long c, across, compiled; bool mutate; } s_bind[BINDINGS] = {
+static struct { const char *name; unsigned long long c, across, compiled, over; bool mutate; } s_bind[BINDINGS] = {
     { "random_number_generator" }, { "update_entity_plane" }, { "eval_tile_collision" },
     { "init_entity_pool" }, { "entity_sprite_depth" }, { "companion_metatile_raycast_line_stepper" },
     { "field_spare_time_pass" }, { "wait_for_nmi_pass" },
@@ -91,14 +137,14 @@ static struct { const char *name; unsigned long long c, across, compiled; bool m
     { "elevation_manhattan_distance_eval" }, { "elevation_compass_direction_resolve" }, { "entity_sleep_wake" },
     { "field_tick_free_begin" }, { "field_tick_free_end" },
     { "ai_pick_target" }, { "enemy_ai_check_aggro" }, { "ai_stationary_player" }, { "spawner" }, { "spawner_spawn_step" },
-    { "per_frame_field_tick" }, { "run_step" },
+    { "per_frame_field_tick" }, { "run_step" }, SOE_LEAVES(LEAF_NAME)
 };
 static int s_stats = -1;
 static unsigned long long s_frames_call, s_frames_tail, s_frames_none, s_first_past;
 static void print_stats(void) {
     for (int i = 0; i < BINDINGS; i++)
-        fprintf(stderr, "[hle] %s: %llu in C (%llu across a refresh stop), %llu compiled\n", s_bind[i].name,
-                s_bind[i].c, s_bind[i].across, s_bind[i].compiled);
+        fprintf(stderr, "[hle] %s: %llu in C (%llu across a refresh stop), %llu compiled%s\n", s_bind[i].name,
+                s_bind[i].c, s_bind[i].across, s_bind[i].compiled, s_bind[i].over ? " PAST ITS BOUND" : "");
     fprintf(stderr, "[hle] instructions run as C: %llu\n", (unsigned long long)g_soe_cost_insns);
     fprintf(stderr, "[hle] yields with their frame: %llu called, %llu tail, %llu without; %llu first instructions past a refresh stop\n",
             s_frames_call, s_frames_tail, s_frames_none, s_first_past);
@@ -1512,3 +1558,58 @@ RecompReturn HleSpawnerSpawn(CpuState *cpu) {
     }
     return run_rom_bytes(cpu, SPAWN_STEP, 0xDE43, 0xDE44, NULL);
 }
+
+/*
+ * The leaf bindings (SOE_LEAVES above). The C runs when the entry has the A width the CDL recorded, 16-bit X, binary
+ * mode, the direct page in low WRAM, DB in WRAM when the row says so, and the bound fits before the slice's deadline; it is charged from its SOE_AT
+ * marks. Otherwise the scheduler yields at the entry and the ROM code runs there. The mutation control flips A's low bit.
+ */
+typedef struct { uint16_t entry, body; bool rtl, m8, wdb; uint32_t bound; } Leaf;
+static bool leaf_on(int which) {
+    static int only = -1;
+    static const char *list;
+    if (only < 0) { list = getenv("SOE_HLE_ONLY"); only = list && *list; }
+    if (!only) return true;
+    const char *name = s_bind[which].name;
+    const size_t n = strlen(name);
+    for (const char *p = list; (p = strstr(p, name)); p += n)
+        if ((p == list || p[-1] == ',') && (p[n] == ',' || p[n] == 0)) return true;
+    return false;
+}
+static RecompReturn hle_leaf(CpuState *cpu, int which, const Leaf *l, void (*bind)(soe_regs)) {
+    stats_init();
+#ifdef SOE_RECONSTRUCTED_C
+    cpu_mirrors_to_p(cpu);
+    if (!cpu->emulation && (bool)cpu->m_flag == l->m8 && !cpu->x_flag && cpu->D <= 0x1F00 && !(cpu->P & CPU_P_D)
+        && (!l->wdb || (cpu->DB & 0xFE) == 0x7E) && leaf_on(which) && fits(cpu, l->bound, which)) {
+        soe_regs_t r = { cpu->A, cpu->X, cpu->Y, cpu->D, cpu->DB, cpu->P };
+        SoeCostTrace t;
+        soe_cost_begin((uint32_t)cpu->PB << 16 | l->entry, cpu->D, cpu->DB, !l->m8, true, cpu->S);
+        bind(&r);
+        soe_cost_end(&t);
+        const Cost c = { t.cycles, t.fetches, t.data };
+        if (master_of(&c, cpu) > l->bound) s_bind[which].over++;
+        take_regs(cpu, &r);
+        charge(cpu, &c);
+        if (s_bind[which].mutate) cpu->A ^= 1;
+        s_bind[which].c++;
+        return l->rtl ? leave_rtl(cpu) : leave_rts(cpu);
+    }
+#else
+    (void)bind;
+#endif
+    return run_rom_bytes_frame(cpu, which, l->entry, l->body, NULL, l->rtl ? 3 : 2);
+}
+#ifdef SOE_RECONSTRUCTED_C
+#define LEAF_BIND(name) name##_bind
+#define LEAF_PROTO(id, name, entry, body, rtl, m8, wdb, bound) void name##_bind(soe_regs r);
+SOE_LEAVES(LEAF_PROTO)
+#else
+#define LEAF_BIND(name) NULL
+#endif
+#define LEAF_HELPER(id, name, entry, body, rtl, m8, wdb, bound) \
+    RecompReturn HleLeaf_##name(CpuState *cpu) { \
+        static const Leaf l = { entry, body, rtl, m8, wdb, bound }; \
+        return hle_leaf(cpu, id, &l, LEAF_BIND(name)); \
+    }
+SOE_LEAVES(LEAF_HELPER)

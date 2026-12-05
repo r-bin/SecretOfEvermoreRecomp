@@ -70,13 +70,33 @@ add_executable(SecretOfEvermoreSNESRecomp
 # at that folder to try C before exporting it.
 set(SOE_RECONSTRUCTED_C "${CMAKE_SOURCE_DIR}/src/bound-c" CACHE PATH "Folder with the bound routines' C and include/")
 set(SOE_BOUND_C 80/80859B_random_number_generator.c 8F/8FA914_update_entity_plane.c 90/909DE8_eval_tile_collision.c
-    80/809685_init_entity_pool.c 8F/8FC773_entity_sprite_depth.c 8F/8F9F05_companion_metatile_raycast_line_stepper.c
-    8F/8F9817_field_spare_time_loop.c 80/80858C_wait_for_nmi.c 80/808650_vram_dma_upload_tile_block.c
+    80/809685_init_entity_pool.c 8F/8FC773_entity_sprite_depth.c
+    8F/8F9F05_companion_metatile_raycast_line_stepper.c 8F/8F9817_field_spare_time_loop.c
+    80/80858C_wait_for_nmi.c 80/808650_vram_dma_upload_tile_block.c
     90/90A1B4_map_anim_tile_channel_tick_and_vram_stream.c 80/80960A_oam_depth_sorted_sprite_insert_node.c
     8F/8FC6C5_sprite_sorting_canopy_occlusion_and_render_depth.c 8F/8FAA51_direction_index_from_signed_byte_pair.c
     90/908124_anim_start_record.c 8F/8FA723_companion_waypoint_history_poll.c
     8E/8EE5FC_audio_master_volume_fade_tick.c 8F/8FA963_elevation_vector_shear_step.c
-    8F/8FA97D_elevation_manhattan_distance_eval.c 8F/8FA999_elevation_compass_direction_resolve.c)
+    8F/8FA97D_elevation_manhattan_distance_eval.c 8F/8FA999_elevation_compass_direction_resolve.c
+    80/80857F_snes_install_dummy_irq_vector.c 80/808F85_vram_oam_buffer_dma_commit_on_nmi.c
+    8C/8C9D41_font_shift_table.c 8C/8CA4F4_sub_8CA4F4.c
+    8C/8CD224_sub_8CD224.c 8C/8CA58A_sub_8CA58A.c
+    8C/8CCE86_script_queue_thread.c 8C/8CCFF4_wram_word_or_mask_at_x_plus_9.c
+    8C/8CD291_sub_8CD291.c 8C/8CD79D_opcode_17_write_word_immediate.c
+    8C/8CD781_sub_8CD781.c 8C/8CDC10_opcode_27_fade_out.c
+    8C/8CE73A_sub_8CE73A.c 8F/8F9D86_sub_8F9D86.c
+    8F/8F9D1A_sub_8F9D1A.c 8F/8FAA05_calc_8way_direction_from_coordinate_deltas.c
+    8F/8FAF0E_collision_step_success_commit.c 8F/8FC0D3_dispatch_hit_reaction_and_knockback.c
+    8F/8FD82F_ai_companion_evaluate_target_candidate.c 90/90817B_anim_record_init_from_script_ref.c
+    8F/8FA9B1_elevation_dominant_axis_direction.c 90/908418_anim_op_sprite.c
+    90/908485_anim_op_mode.c 90/90877D_anim_op_loop.c
+    90/9085A8_animation_script_read_two_offset_words.c 90/908376_animation_script_store_high_pc_byte.c
+    90/90842F_anim_op_sprite2.c 90/90D342_sub_90D342.c
+    90/90DE7B_sub_90DE7B.c 90/90DD26_sub_90DD26.c
+    8C/8C9DE7_dialogue_window_init_line_wrap_table.c
+    90/90CE20_oam_dynamic_sprite_palette_slot_release.c
+    90/90D68F_projectile_cluster_sync_master_id.c
+    91/91CC15_alchemy_inventory_slots_clear.c)
 foreach(f ${SOE_BOUND_C})
     target_sources(SecretOfEvermoreSNESRecomp PRIVATE "${SOE_RECONSTRUCTED_C}/${f}")
     set_source_files_properties("${SOE_RECONSTRUCTED_C}/${f}" PROPERTIES COMPILE_DEFINITIONS SOE_COST)

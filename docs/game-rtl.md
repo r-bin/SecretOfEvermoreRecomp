@@ -203,6 +203,14 @@ charged. `RAY_STEP_BOUND` is an upper limit on a step, not its cost.
 
 **Loops that wait for the NMI.** `field_spare_time_loop` and `wait_for_nmi` are bound at their loop heads, `$8F:9821` and `$80:858F`, so an `hle` line can stand inside a routine: every edge into that address, compiled branches and task returns too, becomes a tail transfer to the helper. The NMI comes between slices, so C cannot see the frame counter move: the C runs passes while one fits before the next stop, and the compiled code from the second instruction runs the passes around the NMI. With no deadline it must not start at all, or it would spin for ever. The tasks of the spare-time loop usually end in their first few instructions, so those heads are C as well; the rest of a task goes on from an instruction inside it, because the first instruction of a compiled routine has no resume case and would run interpreted.
 
+**Leaf bindings.** A routine whose asm calls nothing, pushes nothing and touches no I/O register needs no helper of its own: a row
+in `SOE_LEAVES` (`src/soe_bindings.c`) gives entry, body, RTS or RTL, the entry's A width from the CDL, whether DB must be `$7E`/`$7F`
+(asm with DB-relative operands that could lie outside WRAM: `soe_bus` aborts on I/O), and an upper bound in master clocks for
+`fits()`; the `hle` line names `HleLeaf_<name>`. The C runs at that A width, 16-bit X, binary mode and D in low WRAM; otherwise
+the helper yields at the entry and the ROM code runs (interpreted from the entry: no generic `first` yet). `SOE_HLE_STATS` flags a
+row whose path went past its bound ("PAST ITS BOUND"); `SOE_HLE_ONLY=<name>,…` admits only those leaves, for bisecting a desync
+without a rebuild. The rows and what each proved: [progress-internal.md](progress-internal.md), "Bound C".
+
 Without the reconstructed C (no sibling checkout) every helper runs the ROM bytes: the build stays exact.
 `SOE_HLE_STATS=1` counts both paths; `SOE_HLE_MUTATE=<helper's name>` (`1`: all) corrupts the C path's result, the
 control that shows the sync replays catch a wrong binding. To pick the next routine: `SOE_BANK_STATS=1
