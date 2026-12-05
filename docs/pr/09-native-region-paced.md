@@ -1,10 +1,10 @@
 # 9. Region-paced code that stays native: compiled I/O and frameless resume
 
-**Status:** draft, not opened (2026-11-30; review findings of 2026-12-01 fixed 2026-12-03). Kind: **performance only**: no emulated state changes; more of the game runs
+**Status:** pushed, not opened (2026-12-05: branch `round2/native-region-paced` `0aa8f1c6` on the fork r-bin/snesrecomp; create link: https://github.com/RetroPortingToolKit/snesrecomp/compare/main...r-bin:snesrecomp:round2/native-region-paced?expand=1. Drafted 2026-11-30; review findings of 2026-12-01 fixed 2026-12-03). Kind: **performance only**: no emulated state changes; more of the game runs
 compiled. It replaces PR 8 ([08-compiled-io.md](08-compiled-io.md)) and the frameless part of #283
 ([04-compiled-resume.md](04-compiled-resume.md)): one branch, because neither reaches the goal alone.
 
-Branch: `round2/native-region-paced` in the local snesrecomp clone (not pushed), on upstream main `11d58148`
+Branch: `round2/native-region-paced` (pushed to the fork 2026-12-05), on upstream main `11d58148`
 (2026-12-04; rebased 2026-12-05 from `f970cbfb`, old tips kept as `round2-f970/*`):
 
 | Commit | What |
@@ -164,6 +164,8 @@ Two changes, one PR because neither is enough alone:
 2. Build option `SNESRECOMP_AOT_FRAMELESS` (off by default, so #296's behaviour stays): where no frame is known, enter the variant that
    resumes at this PC as a frame one below S; its RTS/RTL hands back at the popped address.
 
+Replaces the frameless-entry part of #283 (its suspended-frame resume landed in #296); #283 can be closed in favour of this.
+
 ## Evidence
 
 Secret of Evermore, MesenCE 2.2.1 movies from power-on, WRAM, VRAM, CGRAM, OAM and SRAM at every NMI, nothing masked:
@@ -173,5 +175,5 @@ Compiled I/O alone: 57.88 % / 55.51 %.
 ## Merge Danger
 
 Door: two-way. Part 1 changes emitted code for region-paced projects (performance only, same timing). Part 2 is off unless
-the title's build turns the option on. Measured on one game. The first commit only makes main's bridge test link again.
+a game's build turns the option on. Measured on one game. The first commit only makes main's bridge test link again.
 ````
