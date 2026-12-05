@@ -84,7 +84,8 @@ of its 239 are the recomp's 224. A run from a mid-game state does not compare th
 before the state.
 
 Both were checked by breaking them, on 300 keys of replay 06: `SNESRECOMP_LAYER_MASK=0x0F` (no sprites) fails `picture`
-alone at 299 keys; `SNESRECOMP_DSP_PER_CLOCK=0` (the per-sample S-DSP) fails `dsp`, `sound` and `aram` from keys 1-2, and
+alone at 299 keys; the per-sample S-DSP (then `SNESRECOMP_DSP_PER_CLOCK=0`; since snesrecomp main `11d58148` a build with
+`-DSNESRECOMP_HLE_DSP_MIX=NATIVE`) fails `dsp`, `sound` and `aram` from keys 1-2, and
 WRAM from key 69.
 
 ## Probing a few bytes frame by frame

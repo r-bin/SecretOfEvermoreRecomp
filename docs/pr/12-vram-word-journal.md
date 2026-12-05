@@ -1,8 +1,11 @@
 # 12. 16-bit VRAM stores through the byte path
 
 **Status:** draft, not opened (2026-12-05). Branch `round2/vram-word-journal` in the local snesrecomp clone, one commit
-`96d560cf` on main `f970cbfb` (5 files, +83/-25), not pushed. Kind: **picture** (no memory changes). Merged into
-`round2/develop` (`140e6eea`, the one conflict with PR 11 resolved by dropping the function both touch).
+`f8e8d0d5` on main `11d58148` (5 files, +83/-25; rebased 2026-12-05 from `96d560cf` on `f970cbfb`, unchanged), not pushed.
+Kind: **picture** (no memory changes). Merged into `round2/develop` (`c9535fc5`, the one conflict with PR 11 resolved by
+dropping the function both touch). On macOS the test's section of `run_c_tests.sh` needs gcc's `-fwhole-program` and
+`pkg-config sdl2`, like main's own `RTL_UNIT_FLAGS` tests; built with clang `-flto -Wl,-undefined,dynamic_lookup` it
+passes on the branch and fails on main's `common_rtl.c` (`vram[0x1000] == 0xbeef`).
 
 ## Which problem on main it fixes
 

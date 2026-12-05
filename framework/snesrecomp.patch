@@ -1,5 +1,56 @@
+diff --git a/cmake/SnesBuildProfile.cmake b/cmake/SnesBuildProfile.cmake
+index c1e0b5cf..c9ce46be 100644
+--- a/cmake/SnesBuildProfile.cmake
++++ b/cmake/SnesBuildProfile.cmake
+@@ -15,6 +15,17 @@ macro(snesrecomp_configure_build_profile)
+     if(NOT SNESRECOMP_ENGINE_PATH MATCHES "^(hle|lle|qa-stop)$")
+         message(FATAL_ERROR "SNESRECOMP_ENGINE_PATH must be hle, lle or qa-stop")
+     endif()
++    # The one device choice a native build keeps: its S-DSP. NATIVE is the
++    # sample-level mixer; LLE is the per-clock S-DSP, whose audio RAM, register
++    # and output state follow the hardware clock by clock, for titles checked
++    # against a cycle-accurate emulator (docs/DSP_MIX.md). The lle build
++    # always uses LLE.
++    set(SNESRECOMP_HLE_DSP_MIX NATIVE CACHE STRING
++        "DSP voice mixing of the hle and qa-stop builds (NATIVE or LLE)")
++    set_property(CACHE SNESRECOMP_HLE_DSP_MIX PROPERTY STRINGS NATIVE LLE)
++    if(NOT SNESRECOMP_HLE_DSP_MIX MATCHES "^(NATIVE|LLE)$")
++        message(FATAL_ERROR "SNESRECOMP_HLE_DSP_MIX must be NATIVE or LLE")
++    endif()
+     if(WIN32 AND NOT MINGW)
+         message(FATAL_ERROR "Windows SNES builds use MinGW. Select a MinGW GCC or Clang toolchain.")
+     endif()
+@@ -69,7 +80,7 @@ macro(snesrecomp_configure_build_profile)
+             SUPERFX_IDLE LLE PPU_8BPP LLE DSP1 LLE)
+         set(SNESRECOMP_EXECUTION_DEFAULT off)
+     else()
+-        set(_snes_values FRAME AUTO APU_TIME NATIVE DSP_MIX NATIVE CRC32 SLICE8
++        set(_snes_values FRAME AUTO APU_TIME NATIVE DSP_MIX ${SNESRECOMP_HLE_DSP_MIX} CRC32 SLICE8
+             INTERP_READ FUSED LEGACY_MODE7 NATIVE SA1_TIMER NATIVE
+             SUPERFX_IDLE NATIVE PPU_8BPP HLE DSP1 HLE)
+         set(SNESRECOMP_EXECUTION_DEFAULT on)
+diff --git a/docs/DSP_MIX.md b/docs/DSP_MIX.md
+index b1ca5ad2..eeaf3365 100644
+--- a/docs/DSP_MIX.md
++++ b/docs/DSP_MIX.md
+@@ -6,6 +6,15 @@ path actually calls the sample-level DSP and its fused voice mixer. Previously
+ the native mixer was compiled while a default-on per-clock switch bypassed it.
+ The retired `SNESRECOMP_DSP_PER_CLOCK` environment override is an error.
+ 
++A native build can still choose the per-clock S-DSP at configure time:
++`-DSNESRECOMP_HLE_DSP_MIX=LLE` gives the `hle` (and `qa-stop`) build the
++`lle` build's DSP scheduling and mixing while every other selector stays
++native. That is for a title compared against a cycle-accurate emulator: the
++sample-level DSP computes a sample at one clock, so audio RAM, the S-DSP
++registers (ENDX, ENVX, OUTX) and the output differ from the hardware within
++each sample, and a game that reads them back can take another path. The
++default stays `NATIVE`.
++
+ The native pass computes each voice's scaled stereo contribution once and
+ accumulates dry and enabled echo buses in voice order, saturating after each
+ voice. The optional output-voice mirror uses the same fusion. BRR decoding,
 diff --git a/docs/FRAME_MODEL_HOSTS.md b/docs/FRAME_MODEL_HOSTS.md
-index 88d8d6eb..32c72f2c 100644
+index 88d8d6eb..91f58bb3 100644
 --- a/docs/FRAME_MODEL_HOSTS.md
 +++ b/docs/FRAME_MODEL_HOSTS.md
 @@ -138,8 +138,18 @@ integration points.
@@ -10,7 +61,7 @@ index 88d8d6eb..32c72f2c 100644
 -interpreter PCs do not trigger speculative compiled entry. Loading a snapshot
 +`SNESRECOMP_AOT_RESUME=0` keeps their continuations interpreted. By default,
 +arbitrary interpreter PCs do not trigger speculative compiled entry.
-+`SNESRECOMP_AOT_FRAMELESS=1` (off by default) lets the interpreter enter a
++The build option `SNESRECOMP_AOT_FRAMELESS` (CMake, off by default) lets the interpreter enter a
 +resume variant where no frame was recorded: it enters with the dispatch ABI
 +(no host return, no frame sampled from the stack) at an entry S one below the
 +current S. The first RTS/RTL that pops the frame on top of the stack then hands
@@ -297,11 +348,30 @@ index fe36132d..1b294167 100644
 +    pc = insn.addr & 0xFFFF
 +    return " + ".join(f"cpu_region_speed(((uint32)cpu->PB << 16) | 0x{(pc + n) & 0xFFFF:04X}u)"
 +                      for n in range(insn.length))
+diff --git a/runner/runner.cmake b/runner/runner.cmake
+index 89a355de..7d08b7ee 100644
+--- a/runner/runner.cmake
++++ b/runner/runner.cmake
+@@ -67,6 +67,14 @@ set_property(SOURCE "${CMAKE_CURRENT_LIST_DIR}/src/snes/interp_bridge.c"
+     APPEND PROPERTY COMPILE_DEFINITIONS
+     SNESRECOMP_INTERP_FUSED_ROM_READ=$<STREQUAL:${SNESRECOMP_INTERP_READ_IMPL},FUSED>)
+ message(STATUS "SNES interpreter ROM read decoding: ${SNESRECOMP_INTERP_READ_IMPL}")
++# Frameless entry into compiled resume variants (docs/FRAME_MODEL_HOSTS.md):
++# a title whose region-paced host slices often turns it on.
++option(SNESRECOMP_AOT_FRAMELESS
++    "Enter compiled resume variants where no frame was recorded" OFF)
++set_property(SOURCE "${CMAKE_CURRENT_LIST_DIR}/src/snes/interp_bridge.c"
++    APPEND PROPERTY COMPILE_DEFINITIONS
++    SNESRECOMP_AOT_FRAMELESS=$<BOOL:${SNESRECOMP_AOT_FRAMELESS}>)
++message(STATUS "SNES frameless compiled entry: ${SNESRECOMP_AOT_FRAMELESS}")
+ set(SNESRECOMP_LEGACY_MODE7_IMPL "NATIVE" CACHE STRING
+     "Legacy Mode 7 line image service (REFERENCE or NATIVE)")
+ set_property(CACHE SNESRECOMP_LEGACY_MODE7_IMPL PROPERTY STRINGS REFERENCE NATIVE)
 diff --git a/runner/src/common_cpu_infra.c b/runner/src/common_cpu_infra.c
-index 90efce76..0096701e 100644
+index b13608f8..e380940e 100644
 --- a/runner/src/common_cpu_infra.c
 +++ b/runner/src/common_cpu_infra.c
-@@ -1277,7 +1277,7 @@ Snes *SnesInit(const uint8 *data, int data_size) {
+@@ -1309,7 +1309,7 @@ Snes *SnesInit(const uint8 *data, int data_size) {
       * other way into a fresh machine and has to agree with it: two entry
       * points must not disagree about what "cold boot" means. */
      rtl_reset_host_pacing();
@@ -311,7 +381,7 @@ index 90efce76..0096701e 100644
    } else {
      g_snes->cart->ramSize = 2048;
 diff --git a/runner/src/common_rtl.c b/runner/src/common_rtl.c
-index bd93a020..3de77e63 100644
+index 5814e836..0d67b6c9 100644
 --- a/runner/src/common_rtl.c
 +++ b/runner/src/common_rtl.c
 @@ -646,7 +646,7 @@ void RtlReset(int mode) {
@@ -332,7 +402,7 @@ index bd93a020..3de77e63 100644
    if(!s_rollback_load) snes_mod_audio_stop_all();
    PpuResetWidescreenOamHistory(g_snes->ppu);
    /* Every load, rollback corrections included (RtlStateGeneration ignores
-@@ -1982,7 +1982,7 @@ uint8 ReadRegOpenBus(uint16 reg, uint8 open_bus) {
+@@ -1989,7 +1989,7 @@ uint8 ReadRegOpenBus(uint16 reg, uint8 open_bus) {
       * ArePluggedIn detection. */
      return snes_readReg(g_snes, reg);
    } else if (reg >= 0x4200 && reg < 0x4220) {
@@ -341,7 +411,7 @@ index bd93a020..3de77e63 100644
    } else if (reg >= 0x4300 && reg < 0x4380) {
      return dma_read(g_dma, reg);
    } else if (reg >= 0x4800 && reg < 0x4808 &&
-@@ -2030,31 +2030,16 @@ uint16 ReadRegWord(uint16 reg) {
+@@ -2037,31 +2037,16 @@ uint16 ReadRegWord(uint16 reg) {
    return (uint16_t)lo | ((uint16_t)hi << 8);
  }
  
@@ -382,10 +452,18 @@ index bd93a020..3de77e63 100644
    }
    // APU port quirk: 16-bit STA $2140 transfers data via $2141 (hi)
 diff --git a/runner/src/cpu_state.c b/runner/src/cpu_state.c
-index 8a16371b..24510076 100644
+index a9b68abb..fb30a7a6 100644
 --- a/runner/src/cpu_state.c
 +++ b/runner/src/cpu_state.c
-@@ -781,13 +781,18 @@ void cpu_aot_instruction_boundary(CpuState *cpu) {
+@@ -316,6 +316,7 @@ static int cpu_sram_offset(uint8 bank, uint16 addr) {
+  * elapse so the IPL ROM runs to the point of writing $BBAA. */
+ #include <stdio.h>
+ #include <stdlib.h>   /* getenv/strtol for the SNES_COSIM write watchpoint */
++#include <string.h>   /* memset: the frameless filter, rebuilt per program */
+ /* APU pacing: every HW-register touch advances the main-CPU cycle
+  * estimate. v1 did this in `debug_on_block_enter`; v2 doesn't emit
+  * those, so without this bump the SPC never advances and SMW's
+@@ -781,13 +782,18 @@ void cpu_aot_instruction_boundary(CpuState *cpu) {
          g_cpu_aot_instruction_boundary_hook(cpu);
  }
  
@@ -404,7 +482,7 @@ index 8a16371b..24510076 100644
      uint32_t _sp = cpu_region_speed(((uint32_t)bank << 16) | addr);
      cpu_add_aot_master_cycles(cpu, _sp);
      {
-@@ -809,6 +814,7 @@ uint8_t cpu_read8_paced(CpuState *cpu, uint8_t bank, uint16_t addr) {
+@@ -809,6 +815,7 @@ uint8_t cpu_read8_paced(CpuState *cpu, uint8_t bank, uint16_t addr) {
  }
  
  uint16_t cpu_read16_paced(CpuState *cpu, uint8_t bank, uint16_t addr) {
@@ -412,7 +490,7 @@ index 8a16371b..24510076 100644
      uint32_t _sp = cpu_region_speed(((uint32_t)bank << 16) | addr) +
          cpu_region_speed(((uint32_t)bank << 16) | (uint16_t)(addr + 1));
      cpu_add_aot_master_cycles(cpu, _sp);
-@@ -831,6 +837,7 @@ uint16_t cpu_read16_paced(CpuState *cpu, uint8_t bank, uint16_t addr) {
+@@ -831,6 +838,7 @@ uint16_t cpu_read16_paced(CpuState *cpu, uint8_t bank, uint16_t addr) {
  }
  
  void cpu_write8_paced(CpuState *cpu, uint8_t bank, uint16_t addr, uint8_t v) {
@@ -420,7 +498,7 @@ index 8a16371b..24510076 100644
      uint32_t _sp = cpu_region_speed(((uint32_t)bank << 16) | addr);
      cpu_add_aot_master_cycles(cpu, _sp);
      {
-@@ -846,6 +853,7 @@ void cpu_write8_paced(CpuState *cpu, uint8_t bank, uint16_t addr, uint8_t v) {
+@@ -846,6 +854,7 @@ void cpu_write8_paced(CpuState *cpu, uint8_t bank, uint16_t addr, uint8_t v) {
  }
  
  void cpu_write16_paced(CpuState *cpu, uint8_t bank, uint16_t addr, uint16_t v) {
@@ -428,26 +506,49 @@ index 8a16371b..24510076 100644
      uint32_t _sp = cpu_region_speed(((uint32_t)bank << 16) | addr) +
          cpu_region_speed(((uint32_t)bank << 16) | (uint16_t)(addr + 1));
      cpu_add_aot_master_cycles(cpu, _sp);
-@@ -1395,6 +1403,27 @@ static RecompReturn (*aot_resume_lookup(uint32 pc24, unsigned mx))(CpuState *) {
+@@ -1390,9 +1399,14 @@ RecompReturn cpu_dispatch_pc_paired(CpuState *cpu, uint32 pc24, uint8 frame_size
+     return fp(cpu);
+ }
+ 
++/* The selected program's resume entries (cpu_aot_resume_count() of them). */
++static const AotResumeEntry *selected_resume_table(void) {
++    return s_program_dispatch ? s_program_resumes : g_aot_resume_table;
++}
++
+ static RecompReturn (*aot_resume_lookup(uint32 pc24, unsigned mx))(CpuState *) {
+     const uint64_t key = ((uint64_t)pc24 << 2) | mx;
+-    const AotResumeEntry *entries=s_program_dispatch?s_program_resumes:g_aot_resume_table;
++    const AotResumeEntry *entries = selected_resume_table();
+     unsigned lo = 0, hi = cpu_aot_resume_count();
+     while (lo < hi) {
+         const unsigned mid = lo + (hi - lo) / 2;
+@@ -1405,6 +1419,34 @@ static RecompReturn (*aot_resume_lookup(uint32 pc24, unsigned mx))(CpuState *) {
      return NULL;
  }
  
-+/* One bit per PC with bit 23 dropped: could some variant resume at pc24 or
-+ * at its $80 twin? A superset filter for the interpreter's per-instruction
-+ * frameless check; cpu_aot_resume_fn decides the real identity (ROM mirrors
-+ * only). 1 MB, built on first use from the constant table by its only caller,
-+ * the interpreter on the CPU thread; kept for the process (the table is constant). */
++/* One bit per PC with bit 23 dropped: could some variant of the selected
++ * program resume at pc24 or at its $80 twin? A superset filter for the
++ * interpreter's per-instruction frameless check; cpu_aot_resume_fn decides the
++ * real identity (ROM mirrors only). 1 MB, built on first use by its only
++ * caller, the interpreter on the CPU thread, and rebuilt when another program
++ * (cpu_select_program, cpu_select_program_resumes) is selected. */
 +int cpu_aot_resume_maybe(uint32 pc24) {
 +    static uint8 *bits;
++    static const AotResumeEntry *built_for;
++    static unsigned built_count;
 +    static int no_memory;   /* without the filter every PC asks the lookup */
-+    if (!g_aot_resume_count || no_memory) return g_aot_resume_count != 0;
-+    if (!bits) {
-+        bits = (uint8 *)calloc(1u << 20, 1);
++    const AotResumeEntry *entries = selected_resume_table();
++    const unsigned count = cpu_aot_resume_count();
++    if (!count || no_memory) return count != 0;
++    if (!bits || built_for != entries || built_count != count) {
++        if (!bits) bits = (uint8 *)calloc(1u << 20, 1);
++        else memset(bits, 0, 1u << 20);
 +        if (!bits) { no_memory = 1; return 1; }
-+        for (unsigned i = 0; i < g_aot_resume_count; i++) {
-+            const uint32 pc = g_aot_resume_table[i].pc24 & 0x7FFFFFu;
++        for (unsigned i = 0; i < count; i++) {
++            const uint32 pc = entries[i].pc24 & 0x7FFFFFu;
 +            bits[pc >> 3] |= (uint8)(1u << (pc & 7));
 +        }
++        built_for = entries; built_count = count;
 +    }
 +    pc24 &= 0x7FFFFFu;
 +    return (bits[pc24 >> 3] >> (pc24 & 7)) & 1;
@@ -457,7 +558,7 @@ index 8a16371b..24510076 100644
      pc24 &= 0xFFFFFFu;
      const uint8 bank = (uint8)(pc24 >> 16);
 diff --git a/runner/src/cpu_state.h b/runner/src/cpu_state.h
-index e50de4f3..46ae012e 100644
+index bab23308..d96fafd6 100644
 --- a/runner/src/cpu_state.h
 +++ b/runner/src/cpu_state.h
 @@ -454,6 +454,21 @@ uint8  cpu_read8_paced (CpuState *cpu, uint8 bank, uint16 addr);
@@ -482,17 +583,17 @@ index e50de4f3..46ae012e 100644
  
  /* ── Interrupt-frame ABI (Option-1 cpu->S model) ────────────────────────── */
  
-@@ -681,6 +696,9 @@ extern const unsigned g_aot_resume_count;
+@@ -685,6 +700,9 @@ unsigned cpu_aot_resume_count(void);
  /* The variant that resumes at pc24 for the live (m,x); NULL when none (or in
   * emulation mode, or WRAM code, whose bodies are guarded per entry). */
  RecompReturn (*cpu_aot_resume_fn(CpuState *cpu, uint32 pc24))(CpuState *);
 +/* Cheap filter before cpu_aot_resume_fn: could any variant resume at pc24
-+ * (either LoROM half)? Used by frameless entry (SNESRECOMP_AOT_FRAMELESS). */
++ * (either LoROM half)? Used by frameless entry (build option SNESRECOMP_AOT_FRAMELESS). */
 +int cpu_aot_resume_maybe(uint32 pc24);
  /* Run `fn` from the instruction at pc24 as the frame (entry_s, hrv): a paired
   * call like cpu_dispatch_pc_paired, whose RTS/RTL host-returns once the
   * frame's own return frame (at entry_s + 1) is popped. */
-@@ -819,6 +837,11 @@ RecompReturn interp_tier_dispatch_bank_miss(CpuState *cpu, uint32 addr_pc24,
+@@ -823,6 +841,11 @@ RecompReturn interp_tier_dispatch_bank_miss(CpuState *cpu, uint32 addr_pc24,
  int interp_bridge_in_lle_scheduler(void);
  int interp_bridge_lle_master_deadline_reached(const CpuState *cpu);
  int interp_bridge_lle_unwind_pending(void);
@@ -505,7 +606,7 @@ index e50de4f3..46ae012e 100644
  /* A compiled RTI. Under a host-delivered interrupt (interp_bridge_run_interrupt) the RTI is the host boundary:
   * RECOMP_RETURN_NORMAL. Under the scheduler (an NMI run as an ordinary slice) it goes on at the popped PB:PC, as
 diff --git a/runner/src/debug_server.c b/runner/src/debug_server.c
-index 7c180c86..0af06709 100644
+index 455dcb36..59f11bcf 100644
 --- a/runner/src/debug_server.c
 +++ b/runner/src/debug_server.c
 @@ -322,7 +322,7 @@ static struct {
@@ -644,7 +745,7 @@ index b81177d4..1549bd64 100644
        break;
      }
 diff --git a/runner/src/snes/apu.h b/runner/src/snes/apu.h
-index 8c4b4e9c..f9c5abcf 100644
+index 8c4b4e9c..6def5889 100644
 --- a/runner/src/snes/apu.h
 +++ b/runner/src/snes/apu.h
 @@ -70,8 +70,13 @@ struct Apu {
@@ -656,17 +757,17 @@ index 8c4b4e9c..f9c5abcf 100644
 +   * an S-SMP access to $F3 or audio RAM. */
    uint8_t dspAhead;
 +  /* Host state, not serialized: the per-clock S-DSP and access-cycle timing
-+   * are both on (SNESRECOMP_DSP_PER_CLOCK, SNESRECOMP_SPC_ACCESS_CYCLES), so
++   * are both on (a build with the per-clock S-DSP, SNESRECOMP_SPC_ACCESS_CYCLES), so
 +   * an access steps the S-DSP to its cycle first. */
 +  bool dspAtAccess;
  };
  
  /*
 diff --git a/runner/src/snes/dsp_clock.c b/runner/src/snes/dsp_clock.c
-index f9d7e878..b9d84609 100644
+index 4a98a460..c4efc563 100644
 --- a/runner/src/snes/dsp_clock.c
 +++ b/runner/src/snes/dsp_clock.c
-@@ -52,6 +52,10 @@ void dsp_clockReset(Dsp *dsp) {
+@@ -63,6 +63,10 @@ void dsp_clockReset(Dsp *dsp) {
    c->regs[R_FLG] = 0xe0;
    c->everyOther = 1;
    c->noise = 0x4000;
@@ -678,7 +779,7 @@ index f9d7e878..b9d84609 100644
  
  /* The global rate counter: does an event of `rate` (0-31) happen on this sample? */
 diff --git a/runner/src/snes/interp_bridge.c b/runner/src/snes/interp_bridge.c
-index 1d87b3c2..c7e8a1f8 100644
+index 5705b96e..8afa105b 100644
 --- a/runner/src/snes/interp_bridge.c
 +++ b/runner/src/snes/interp_bridge.c
 @@ -511,6 +511,84 @@ static bool bridge_bus_write_word(void *mem, uint32_t adrl, uint32_t adrh,
@@ -766,28 +867,27 @@ index 1d87b3c2..c7e8a1f8 100644
  #ifdef SNESRECOMP_APU_PORT_DIAG_TEST
  void interp_bridge_test_apu_port_diag_probe(CpuState *cpu, int apu_port) {
      uint16_t value;
-@@ -1285,6 +1363,20 @@ static int aot_resume_on(void) {
-     return on;
+@@ -1284,6 +1362,19 @@ static int aot_resume_on(void) {
+     return on && cpu_aot_resume_count() && lle_yield_bounce_enabled();
  }
  
-+/* SNESRECOMP_AOT_FRAMELESS=1 (off by default): where no suspended frame is
-+ * known, enter compiled code anyway as a frame one below S (frameless entry,
-+ * in _interp_run_core). Opt-in: it pays where a host slices often and the
-+ * interpreter would run the rest of a routine whose frame was never recorded,
-+ * and costs a lookup per interpreted instruction elsewhere. */
++/* Build option SNESRECOMP_AOT_FRAMELESS (runner.cmake, OFF by default): where
++ * no suspended frame is known, enter compiled code anyway as a frame one below
++ * S (frameless entry, in _interp_run_core). Opt-in: it pays where a host slices
++ * often and the interpreter would run the rest of a routine whose frame was
++ * never recorded, and costs a filter lookup per interpreted instruction
++ * elsewhere. */
++#ifndef SNESRECOMP_AOT_FRAMELESS
++#define SNESRECOMP_AOT_FRAMELESS 0
++#endif
 +static int aot_resume_frameless_on(void) {
-+    static int on = -1;
-+    if (on < 0) {
-+        const char *e = getenv("SNESRECOMP_AOT_FRAMELESS");
-+        on = e && e[0] && e[0] != '0';
-+    }
-+    return on;
++    return SNESRECOMP_AOT_FRAMELESS != 0;
 +}
 +
  /* At an unwind from compiled code: record the frames of this bounce,
   * from the one that yielded (just popped, its slot is the stack top) out to
   * the bounce root. A frame that is not paired (dispatch ABI) ends the chain:
-@@ -2013,6 +2105,31 @@ static uint32_t aot_resume_return_pc(CpuState *cpu, uint16_t entry_s, uint8_t hr
+@@ -2012,6 +2103,31 @@ static uint32_t aot_resume_return_pc(CpuState *cpu, uint16_t entry_s, uint8_t hr
      return (bank << 16) | (uint16_t)(((hi << 8) | lo) + 1u);
  }
  
@@ -819,7 +919,7 @@ index 1d87b3c2..c7e8a1f8 100644
  static int _interp_run_core(CpuState *cpu, uint32_t entry_pc24,
                                   uint16_t s_exit, uint32_t *out_landing,
                                   uint32_t *out_return_pc,
-@@ -3136,6 +3253,7 @@ static int _interp_run_core(CpuState *cpu, uint32_t entry_pc24,
+@@ -3135,6 +3251,7 @@ static int _interp_run_core(CpuState *cpu, uint32_t entry_pc24,
          RecompReturn (*resume_fn)(CpuState *) = NULL;
          uint16_t resume_entry_s = 0;
          uint8_t resume_hrv = 0;
@@ -827,13 +927,13 @@ index 1d87b3c2..c7e8a1f8 100644
          if (compiled_resume) {
              /* Compiled code just handed this instruction back (a region-paced
               * fallback: unmodeled, MMIO, a pointer it cannot preview). Run it here
-@@ -3160,6 +3278,28 @@ static int _interp_run_core(CpuState *cpu, uint32_t entry_pc24,
+@@ -3159,6 +3276,28 @@ static int _interp_run_core(CpuState *cpu, uint32_t entry_pc24,
                      }
                  }
              }
 +            /* No frame known (code the scheduler reached by a jump, or a slice
-+             * that stopped after the resuming frame returned): with
-+             * SNESRECOMP_AOT_FRAMELESS=1 enter compiled code anyway, as a
++             * that stopped after the resuming frame returned): in a
++             * SNESRECOMP_AOT_FRAMELESS build enter compiled code anyway, as a
 +             * dispatch-ABI frame (hrv 0: no host return, no frame sampled)
 +             * whose entry S is one below the current S. Its RTS/RTL pops above
 +             * that entry and hands the popped address back to this scheduler,
@@ -856,7 +956,7 @@ index 1d87b3c2..c7e8a1f8 100644
          }
          const uint8_t coverage_mx = (uint8_t)((in.mf << 1) | in.xf);
          const uint8_t coverage_e = in.e;
-@@ -3440,7 +3580,9 @@ static int _interp_run_core(CpuState *cpu, uint32_t entry_pc24,
+@@ -3439,7 +3578,9 @@ static int _interp_run_core(CpuState *cpu, uint32_t entry_pc24,
                              (unsigned)_sp_pre, (int)_air, (unsigned)in.sp);
                  /* Sequential code and inline arguments advance the 16-bit
                   * PC within the caller's program bank. */
@@ -867,7 +967,7 @@ index 1d87b3c2..c7e8a1f8 100644
                      ? aot_resume_return_pc(cpu, resume_entry_s, _fs, pc_before)
                      : (pc_before & 0xFF0000u) |
                        ((pc_before + (uint32_t)call_len +
-@@ -4145,6 +4287,13 @@ static void tier2_record(uint32_t site, uint32_t target, uint8_t mx,
+@@ -4149,6 +4290,13 @@ static void tier2_record(uint32_t site, uint32_t target, uint8_t mx,
  }
  
  #ifdef SNESRECOMP_TIER2_TEST
@@ -882,10 +982,10 @@ index 1d87b3c2..c7e8a1f8 100644
                               uint8_t kind, int clean) {
      tier2_record(site, target, mx, kind, clean);
 diff --git a/runner/src/snes/ppu.c b/runner/src/snes/ppu.c
-index 581aa83d..ea38b953 100644
+index d650aef0..fc5c5f29 100644
 --- a/runner/src/snes/ppu.c
 +++ b/runner/src/snes/ppu.c
-@@ -177,7 +177,7 @@ void PpuResetWidescreenOamHistory(Ppu *ppu) {
+@@ -202,7 +202,7 @@ void PpuResetWidescreenOamHistory(Ppu *ppu) {
  
  #define PPU_PORT_FIELDS(F) \
    F(vramPointer) F(vramReadBuffer) F(vramIncrementOnHigh) F(vramRemapMode) \
@@ -894,7 +994,7 @@ index 581aa83d..ea38b953 100644
    F(scrollPrev) F(scrollPrev2) F(m7prev) F(mosaicStartLine) \
    F(m7startX) F(m7startY) F(hCount) F(vCount) F(hCountSecond) \
    F(vCountSecond) F(countersLatched) F(timeOver) F(rangeOver) F(evenFrame) \
-@@ -3548,6 +3548,34 @@ static uint8_t ppu_objTimeIndex(const Ppu *ppu, int line, int last, uint8_t held
+@@ -3592,6 +3592,34 @@ static uint8_t ppu_objTimeIndex(const Ppu *ppu, int line, int last, uint8_t held
    return t;
  }
  
@@ -929,7 +1029,7 @@ index 581aa83d..ea38b953 100644
  static int ppu_renderReadsOn(void) {
    static int on = -1;
    if (on < 0) { const char *e = getenv("SNESRECOMP_PPU_RENDER_READS"); on = !(e && e[0] == '0'); }
-@@ -3568,16 +3596,58 @@ static int ppu_renderOamAddress(const Ppu *ppu) {
+@@ -3612,16 +3640,58 @@ static int ppu_renderOamAddress(const Ppu *ppu) {
    return held << 2;
  }
  
@@ -962,7 +1062,7 @@ index 581aa83d..ea38b953 100644
 + * Outside vblank and forced blank a $2118/$2119 write is dropped; the address
 + * still advances (fullsnes: VRAM is accessible only in V-Blank or Forced
 + * Blank; MesenCE does the same). H-blank does not help. A compiled 16-bit
-+ * store to $2118 asks once for both bytes (WriteVramWord).
++ * store to $2118 is two byte writes (WriteRegWord), each asking for itself.
 + * SNESRECOMP_PPU_RENDER_VRAM_WRITES=0 stores it. Replayed raster writes and
 + * hosts without the beam hook store it as before. */
 +bool ppu_vramWritable(const Ppu *ppu, uint16_t adr) {
@@ -992,7 +1092,7 @@ index 581aa83d..ea38b953 100644
  uint8_t ppu_read(Ppu* ppu, uint8_t adr) {
    raster_note_read(ppu, adr);
    switch(adr) {
-@@ -3649,9 +3719,9 @@ uint8_t ppu_read(Ppu* ppu, uint8_t adr) {
+@@ -3693,9 +3763,9 @@ uint8_t ppu_read(Ppu* ppu, uint8_t adr) {
        int render = ppu_renderCgramAddress(ppu);
        uint16_t color = ppu->cgram[render >= 0 ? render : ppu->cgramPointer];
        if(!ppu->cgramSecondWrite) {
@@ -1004,7 +1104,7 @@ index 581aa83d..ea38b953 100644
          ppu->cgramPointer++;
        }
        ppu->cgramSecondWrite = !ppu->cgramSecondWrite;
-@@ -3660,9 +3730,9 @@ uint8_t ppu_read(Ppu* ppu, uint8_t adr) {
+@@ -3704,9 +3774,9 @@ uint8_t ppu_read(Ppu* ppu, uint8_t adr) {
      case 0x3c: {
        uint8_t val = 0;
        if(ppu->hCountSecond) {
@@ -1016,7 +1116,7 @@ index 581aa83d..ea38b953 100644
        }
        ppu->hCountSecond = !ppu->hCountSecond;
        return val;
-@@ -3670,9 +3740,9 @@ uint8_t ppu_read(Ppu* ppu, uint8_t adr) {
+@@ -3714,9 +3784,9 @@ uint8_t ppu_read(Ppu* ppu, uint8_t adr) {
      case 0x3d: {
        uint8_t val = 0;
        if(ppu->vCountSecond) {
@@ -1028,7 +1128,7 @@ index 581aa83d..ea38b953 100644
        }
        ppu->vCountSecond = !ppu->vCountSecond;
        return val;
-@@ -3690,7 +3760,7 @@ uint8_t ppu_read(Ppu* ppu, uint8_t adr) {
+@@ -3734,7 +3804,7 @@ uint8_t ppu_read(Ppu* ppu, uint8_t adr) {
        ppu->countersLatched = false; // TODO: only when ppulatch is set
        ppu->hCountSecond = false;
        ppu->vCountSecond = false;
@@ -1037,7 +1137,7 @@ index 581aa83d..ea38b953 100644
      }
      default: {
        assert(0);
-@@ -3738,6 +3808,7 @@ uint8_t ppu_read(Ppu* ppu, uint8_t adr) {
+@@ -3782,6 +3852,7 @@ uint8_t ppu_read(Ppu* ppu, uint8_t adr) {
   * duplicate guest bus callbacks. Hosts restore the field before drawing,
   * apply entries through the preceding line, and finish with RenderEnd. */
  int g_ppu_scanout_latch_bypass = 0;
@@ -1045,7 +1145,7 @@ index 581aa83d..ea38b953 100644
  
  static PpuVramWriteLogHook s_vram_write_log_hook;
  
-@@ -4256,8 +4327,12 @@ void ppu_write(Ppu* ppu, uint8_t adr, uint8_t val) {
+@@ -4300,8 +4371,12 @@ void ppu_write(Ppu* ppu, uint8_t adr, uint8_t val) {
        break;
      }
      case 0x18: {
@@ -1059,7 +1159,7 @@ index 581aa83d..ea38b953 100644
        ppu->vram[vramAdr & 0x7fff] = (ppu->vram[vramAdr & 0x7fff] & 0xff00) | val;
        ppu->vramWriteCount++;
        // $2118 == low byte of word; byte_addr = word << 1.
-@@ -4276,6 +4351,10 @@ void ppu_write(Ppu* ppu, uint8_t adr, uint8_t val) {
+@@ -4320,6 +4395,10 @@ void ppu_write(Ppu* ppu, uint8_t adr, uint8_t val) {
      }
      case 0x19: {
        uint16_t vramAdr = ppu_getVramRemap(ppu);
@@ -1070,7 +1170,7 @@ index 581aa83d..ea38b953 100644
        ppu->vram[vramAdr & 0x7fff] = (ppu->vram[vramAdr & 0x7fff] & 0x00ff) | (val << 8);
        ppu->vramWriteCount++;
        // $2119 == high byte of word; byte_addr = (word << 1) + 1.
-@@ -4315,7 +4394,13 @@ void ppu_write(Ppu* ppu, uint8_t adr, uint8_t val) {
+@@ -4359,7 +4438,13 @@ void ppu_write(Ppu* ppu, uint8_t adr, uint8_t val) {
        if(!ppu->cgramSecondWrite) {
          ppu->cgramBuffer = val;
        } else {
@@ -1086,7 +1186,7 @@ index 581aa83d..ea38b953 100644
        ppu->cgramSecondWrite = !ppu->cgramSecondWrite;
        break;
 diff --git a/runner/src/snes/ppu.h b/runner/src/snes/ppu.h
-index 45b90e80..b741e15d 100644
+index 83db1f88..5c3b9a92 100644
 --- a/runner/src/snes/ppu.h
 +++ b/runner/src/snes/ppu.h
 @@ -194,6 +194,8 @@ struct Ppu {
@@ -1098,7 +1198,7 @@ index 45b90e80..b741e15d 100644
    // oam access
    uint8_t oamAdr;
    bool oamInHigh;
-@@ -629,6 +631,9 @@ void ppu_write(Ppu* ppu, uint8_t adr, uint8_t val);
+@@ -636,6 +638,9 @@ void ppu_write(Ppu* ppu, uint8_t adr, uint8_t val);
   * watchpoints cannot do on the interp816 path. Unset by default. */
  typedef void (*PpuVramWriteLogHook)(uint32_t byte_addr, uint8_t value);
  void ppu_set_vram_write_log_hook(PpuVramWriteLogHook hook);
@@ -1108,7 +1208,7 @@ index 45b90e80..b741e15d 100644
  
  /* Raster journal — per-line replay of mid-field PPU register writes for
   * frame-model hosts. See the block comment in ppu.c. The beam cuts it into
-@@ -730,7 +735,7 @@ typedef struct PpuRollbackResidue {
+@@ -737,7 +742,7 @@ typedef struct PpuRollbackResidue {
     * a write-twice/latch read. These ports lie outside the device blob. */
    uint16_t vramPointer, vramReadBuffer;
    uint8_t vramIncrementOnHigh, vramRemapMode, vramIncrement;
@@ -2431,7 +2531,7 @@ index b67f3ea1..3b6fe410 100644
    return 0;
  }
 diff --git a/tests/interp816/bridge_test.c b/tests/interp816/bridge_test.c
-index 03147e38..305c25b7 100644
+index 03147e38..952e6cff 100644
 --- a/tests/interp816/bridge_test.c
 +++ b/tests/interp816/bridge_test.c
 @@ -44,6 +44,16 @@
@@ -2478,7 +2578,7 @@ index 03147e38..305c25b7 100644
  
  /* ── fakes the bridge links against (cpu_state.c provides these in prod) ── */
  /* The Phase-2 manifest recorder stamps the live frame counter on each
-@@ -131,19 +161,57 @@ void ppudma_note_interrupt(int is_nmi) { (void)is_nmi; }
+@@ -131,19 +161,61 @@ void ppudma_note_interrupt(int is_nmi) { (void)is_nmi; }
  uint32_t cpu_region_speed(uint32_t addr24) {
      return (uint32_t)snes_region_speed(addr24, g_memsel);
  }
@@ -2491,7 +2591,11 @@ index 03147e38..305c25b7 100644
 +#ifndef BRIDGE_TEST_FRAMELESS
 +#define BRIDGE_TEST_FRAMELESS 0
 +#endif
++#ifndef SNESRECOMP_AOT_FRAMELESS   /* the build option, as interp_bridge.c sees it */
++#define SNESRECOMP_AOT_FRAMELESS 0
++#endif
 +const unsigned g_aot_resume_count = BRIDGE_TEST_FRAMELESS;
++unsigned cpu_aot_resume_count(void) { return g_aot_resume_count; }
  int cpu_dispatch_pc_matches(uint32 a, uint32 b) {
      a &= 0xFFFFFFu; b &= 0xFFFFFFu;
      return a == b || ((a ^ b) == 0x800000u &&
@@ -2541,7 +2645,7 @@ index 03147e38..305c25b7 100644
  }
  int cpu_entry_frame(int slot, uint16_t *entry_s, uint8_t *hrv, int *tail) {
      (void)slot; (void)entry_s; (void)hrv; (void)tail; return 0;
-@@ -231,7 +299,7 @@ uint8_t *cart_getRomPtr(Cart *cart, uint8_t bank, uint16_t adr) {
+@@ -231,7 +303,7 @@ uint8_t *cart_getRomPtr(Cart *cart, uint8_t bank, uint16_t adr) {
   * step-ring dump into this hook, so provide the slot. */
  void (*g_interp_recent_dump_hook)(int n, FILE *out) = 0;
  uint8 cpu_read8(CpuState *cpu, uint8 bank, uint16 addr) {
@@ -2550,7 +2654,7 @@ index 03147e38..305c25b7 100644
  }
  /* Model the claimed immutable read through this harness's flat-memory bus.
   * The actual cpu_state implementation/latches have their own bus test. */
-@@ -250,7 +318,7 @@ extern uint32_t g_interp_wlog_pc24;
+@@ -250,7 +322,7 @@ extern uint32_t g_interp_wlog_pc24;
  static uint32_t g_write_site_pc24 = 0xFFFFFFFFu;
  static uint32_t g_aot_saw_site_pc24 = 0xFFFFFFFFu;
  void cpu_write8(CpuState *cpu, uint8 bank, uint16 addr, uint8 v) {
@@ -2559,7 +2663,7 @@ index 03147e38..305c25b7 100644
      if (bank == 0 && addr == 0x0420) g_write_site_pc24 = g_interp_wlog_pc24;
  }
  uint16 cpu_read16(CpuState *cpu, uint8 bank, uint16 addr) {
-@@ -276,6 +344,7 @@ uint8 cpu_dispatch_inline_arg_bytes(uint32 pc24) {
+@@ -276,6 +348,7 @@ uint8 cpu_dispatch_inline_arg_bytes(uint32 pc24) {
  int cpu_dispatch_has_entry(CpuState *cpu, uint32 pc24) {
      (void)cpu;
      pc24 &= 0xFFFFFF;
@@ -2567,7 +2671,7 @@ index 03147e38..305c25b7 100644
      if (g_paired_return_probe) return pc24 == g_paired_target;
      return pc24 == FAKE_AOT ||
             ((g_aot_double_rewrite || g_aot_crosses_interp_owner || g_aot_nested_deadline) &&
-@@ -303,9 +372,45 @@ RecompReturn cpu_dispatch_pc(CpuState *cpu, uint32 pc24, uint16 miss_restore) {
+@@ -303,9 +376,45 @@ RecompReturn cpu_dispatch_pc(CpuState *cpu, uint32 pc24, uint16 miss_restore) {
      cpu->S = miss_restore;
      return RECOMP_RETURN_NORMAL;
  }
@@ -2613,7 +2717,7 @@ index 03147e38..305c25b7 100644
      if (g_paired_return_probe && pc24 == g_paired_target) {
          ++g_aot_called;
          uint16_t lo = cpu_read8(cpu, 0, ++cpu->S);
-@@ -663,6 +768,131 @@ static S19Run s19_run(const uint8_t *code, int len, int x16) {
+@@ -663,6 +772,131 @@ static S19Run s19_run(const uint8_t *code, int len, int x16) {
  /* The paired caller resumes within PB even when the sequential PC or
   * a callee's inline argument bytes cross $FFFF. Exercise real interpreted
   * JSR, JSL and JSR (abs,X) calls against a frame-consuming paired body. */
@@ -2745,14 +2849,12 @@ index 03147e38..305c25b7 100644
  static void paired_continuation_bank_cases(void) {
      const uint8_t banks[] = {0x00, 0x40, 0x80, 0xc0, 0xff};
      const uint8_t ops[] = {0x20, 0x22, 0xfc};
-@@ -807,8 +1037,13 @@ int main(int argc, char **argv) {
+@@ -807,8 +1041,11 @@ int main(int argc, char **argv) {
  #endif
          return native_yield_budget_test();
      }
-+    if (argc == 2 && !strcmp(argv[1], "--frameless")) {
-+        const char *e = getenv("SNESRECOMP_AOT_FRAMELESS");
-+        return frameless_test(e && e[0] && e[0] != '0');
-+    }
++    if (argc == 2 && !strcmp(argv[1], "--frameless"))
++        return frameless_test(SNESRECOMP_AOT_FRAMELESS);
  
      paired_continuation_bank_cases();
 +    compiled_io_cases();
@@ -2996,7 +3098,7 @@ index 00000000..e73ccde7
 +  return 0;
 +}
 diff --git a/tests/run_c_tests.sh b/tests/run_c_tests.sh
-index 36cf549e..b6238189 100644
+index f3dd649e..e205a393 100644
 --- a/tests/run_c_tests.sh
 +++ b/tests/run_c_tests.sh
 @@ -171,6 +171,21 @@ echo "=== complete beam picture memory and port replay ==="
@@ -3059,31 +3161,33 @@ index 36cf549e..b6238189 100644
  echo "=== fiber snapshot (rewindable execution position) ==="
  # Darwin exposes the POSIX context API but marks it deprecated.
  "$CC" $FIBER_PLATFORM_FLAGS -std=c11 -Wall -Wextra -Werror -O1 \
-@@ -248,6 +294,18 @@ echo "=== interpreter and bridge ==="
+@@ -248,6 +294,20 @@ echo "=== interpreter and bridge ==="
      "$ROOT/runner/src/snes/cx4.c" \
      -lm -o "$OUT/bridge_test"
  "$OUT/bridge_test"
-+# Frameless entry (SNESRECOMP_AOT_FRAMELESS): one resumable variant, on and off.
++# Frameless entry (build option SNESRECOMP_AOT_FRAMELESS): one resumable variant, on and off.
++for frameless in 1 0; do
 +"$CC" -std=c11 -Wall -Wextra -Wno-unused-parameter -O1 \
 +    -D_POSIX_C_SOURCE=200809L -DSNESRECOMP_TIER2_TEST=1 -DBRIDGE_TEST_FRAMELESS=1 \
++    -DSNESRECOMP_AOT_FRAMELESS=$frameless \
 +    -I "$ROOT/runner/src" -I "$ROOT/runner/src/snes" \
 +    "$ROOT/tests/interp816/bridge_test.c" \
 +    "$ROOT/runner/src/snes/interp816.c" \
 +    "$ROOT/runner/src/sha256.c" "$ROOT/runner/src/snes/tier2_capture.c" \
 +    "$ROOT/runner/src/snes/interp_bridge.c" \
 +    "$ROOT/runner/src/snes/cx4.c" \
-+    -lm -o "$OUT/bridge_test_frameless"
-+SNESRECOMP_AOT_FRAMELESS=1 "$OUT/bridge_test_frameless" --frameless
-+SNESRECOMP_AOT_FRAMELESS=0 "$OUT/bridge_test_frameless" --frameless
++    -lm -o "$OUT/bridge_test_frameless_$frameless"
++"$OUT/bridge_test_frameless_$frameless" --frameless
++done
  
  echo "=== DSP-1 bus/core shell ==="
  "$CC" -std=c11 -Wall -Wextra -Werror -O1 \
-@@ -397,6 +455,20 @@ echo "=== rollback state digest ==="
+@@ -397,6 +457,20 @@ echo "=== rollback state digest ==="
      -o "$OUT/rb_state_digest_test"
  "$OUT/rb_state_digest_test"
  
 +echo "=== Per-clock S-DSP voice state before key-on ==="
-+"$CC" -std=c11 -Wall -Wextra -Werror -O1 -DSNESRECOMP_TRACE=0 \
++"$CC" -std=c11 -Wall -Wextra -Werror -O1 -DSNESRECOMP_TRACE=0 -DSNESRECOMP_DSP_NATIVE_MIX=0 \
 +    -Wno-error=unknown-pragmas -Wno-error=comment \
 +    -ffunction-sections -fdata-sections \
 +    -I "$ROOT/runner/src" -I "$ROOT/runner/src/snes" \
@@ -3094,17 +3198,17 @@ index 36cf549e..b6238189 100644
 +    "$ROOT/runner/src/snes/audio_shadow.c" \
 +    "$ROOT/runner/src/audio_trace.c" \
 +    $GC_SECTIONS_LINKER -lm -o "$OUT/dsp_clock_voice_test"
-+SNESRECOMP_DSP_PER_CLOCK=1 "$OUT/dsp_clock_voice_test"
++"$OUT/dsp_clock_voice_test"
 +
  echo "=== APU guest-time pacing ==="
  "$CC" -std=c11 -Wall -Wextra -Werror \
      -Wno-error=unknown-pragmas -Wno-error=comment \
-@@ -410,6 +482,18 @@ echo "=== APU guest-time pacing ==="
+@@ -410,6 +484,18 @@ echo "=== APU guest-time pacing ==="
      $GC_SECTIONS_LINKER -o "$OUT/apu_port_guest_time_test"
  "$OUT/apu_port_guest_time_test"
  
 +echo "=== SPC700 / S-DSP shared RAM at the access cycle ==="
-+"$CC" -std=c11 -Wall -Wextra -Werror -O1 \
++"$CC" -std=c11 -Wall -Wextra -Werror -O1 -DSNESRECOMP_DSP_NATIVE_MIX=0 \
 +    -Wno-error=unknown-pragmas -Wno-error=comment \
 +    -I "$ROOT/runner/src" -I "$ROOT/runner/src/snes" \
 +    "$ROOT/tests/audio/apu_ram_dsp_timing_test.c" \
@@ -3118,7 +3222,7 @@ index 36cf549e..b6238189 100644
  echo "=== SPC700 DIV and ADDW ==="
  "$CC" -std=c11 -Wall -Wextra -Werror -O1 \
      -Wno-error=unknown-pragmas -Wno-error=comment \
-@@ -820,3 +904,10 @@ echo "=== DMA snapshot layouts ==="
+@@ -820,3 +906,10 @@ echo "=== DMA snapshot layouts ==="
      "$ROOT/runner/src/snes/dma.c" \
      -Wl,--gc-sections -lm -o "$OUT/dma_snapshot_test"
  "$OUT/dma_snapshot_test"
@@ -3130,7 +3234,7 @@ index 36cf549e..b6238189 100644
 +    -Wl,--gc-sections -lm -o "$OUT/vram_word_store_test"
 +"$OUT/vram_word_store_test"
 diff --git a/tests/runtime_dispatch/known_lle_entry_test.c b/tests/runtime_dispatch/known_lle_entry_test.c
-index 0c09142e..e4e91d5c 100644
+index 0c09142e..1edb4735 100644
 --- a/tests/runtime_dispatch/known_lle_entry_test.c
 +++ b/tests/runtime_dispatch/known_lle_entry_test.c
 @@ -99,8 +99,11 @@ const DispatchEntry g_dispatch_table[] = {
@@ -3147,7 +3251,21 @@ index 0c09142e..e4e91d5c 100644
  /* This dispatch fixture probes resume eligibility, not generated prologues.
   * The actual paired-resume/ledger path is exercised by the bridge/game gates. */
  void cpu_arm_aot_resume(uint32_t pc, uint16_t s, uint8_t hrv) {
-@@ -412,6 +415,15 @@ int main(void) {
+@@ -392,6 +395,13 @@ int main(void) {
+     cpu_select_program(alternate, 1, NULL, 0);
+     fails += check(!cpu_aot_resume_fn(&cpu, 0x008100u),
+                    "alternate content cannot resume stock compiled code");
++    fails += check(!cpu_aot_resume_maybe(0x008100u),
++                   "frameless filter follows the alternate program, not the stock table");
++    const AotResumeEntry alternate_resumes[] = {{0x008300u, 0, fake_aot}};
++    cpu_select_program_resumes(alternate_resumes, 1);
++    fails += check(cpu_aot_resume_maybe(0x008300u) && !cpu_aot_resume_maybe(0x008100u),
++                   "frameless filter is rebuilt for the program's own resume entries");
++    cpu_select_program_resumes(NULL, 0);
+     fails += check(!cpu_dispatch_has_entry(&cpu, 0x008100u),
+                    "alternate program cannot reach stock AOT table");
+     fails += check(cpu_dispatch_inline_arg_bytes(0x008300u) == 3,
+@@ -412,6 +422,15 @@ int main(void) {
                     "resume lookup agrees with actual LoROM dispatch mirror");
      fails += check(cpu_dispatch_has_entry(&cpu, 0x008100u),
                     "default program restores stock dispatch");
@@ -3165,10 +3283,10 @@ index 0c09142e..e4e91d5c 100644
      cart.type = CART_LOROM;
 diff --git a/tests/test_apu_ram_dsp_timing.py b/tests/test_apu_ram_dsp_timing.py
 new file mode 100644
-index 00000000..94d956a2
+index 00000000..3b588bc7
 --- /dev/null
 +++ b/tests/test_apu_ram_dsp_timing.py
-@@ -0,0 +1,26 @@
+@@ -0,0 +1,27 @@
 +"""Execute the SPC700 / S-DSP shared-RAM access-cycle checks."""
 +import os
 +from pathlib import Path
@@ -3188,11 +3306,12 @@ index 00000000..94d956a2
 +    exe = tmp_path / ("ramdsp.exe" if os.name == "nt" else "ramdsp")
 +    sources = ["tests/audio/apu_ram_dsp_timing_test.c", "runner/src/snes/apu.c",
 +        "runner/src/snes/spc.c", "runner/src/snes/dsp.c", "runner/src/snes/dsp_clock.c"]
-+    build = subprocess.run([compiler, "-std=c11", "-O1", "-Irunner/src", "-Irunner/src/snes",
++    build = subprocess.run([compiler, "-std=c11", "-O1", "-DSNESRECOMP_DSP_NATIVE_MIX=0",
++        "-Irunner/src", "-Irunner/src/snes",
 +        *sources, "-o", str(exe)], cwd=ROOT, capture_output=True, text=True, timeout=60)
 +    assert build.returncode == 0, build.stdout + build.stderr
 +    env = {k: v for k, v in os.environ.items()
-+           if k not in ("SNESRECOMP_DSP_PER_CLOCK", "SNESRECOMP_SPC_ACCESS_CYCLES")}
++           if k != "SNESRECOMP_SPC_ACCESS_CYCLES"}
 +    run = subprocess.run([str(exe)], capture_output=True, text=True, timeout=30, env=env)
 +    assert run.returncode == 0, run.stdout + run.stderr
 diff --git a/tests/test_beam_events.py b/tests/test_beam_events.py
@@ -3250,9 +3369,41 @@ index 65d298c8..e93c1d32 100644
  
  
  def test_live_hdma_cpu_stalls(tmp_path):
+diff --git a/tests/test_dsp_clock_snapshot.py b/tests/test_dsp_clock_snapshot.py
+index 73e7726d..57a52775 100644
+--- a/tests/test_dsp_clock_snapshot.py
++++ b/tests/test_dsp_clock_snapshot.py
+@@ -15,17 +15,18 @@ def test_dsp_clock_snapshot(tmp_path):
+         compiler = "C:/msys64/mingw64/bin/gcc.exe"
+     if not compiler:
+         pytest.skip("C compiler required")
+-    exe = tmp_path / ("snapshot.exe" if os.name == "nt" else "snapshot")
+     sources = ["tests/audio/dsp_clock_snapshot_test.c", "runner/src/snes/dsp.c",
+         "runner/src/snes/dsp_clock.c", "runner/src/snes/dsp_shadow.c",
+         "runner/src/snes/audio_shadow.c", "runner/src/audio_trace.c"]
+     gc = "-Wl,-dead_strip" if sys.platform == "darwin" else "-Wl,--gc-sections"
+-    build = subprocess.run([compiler, "-std=c11", "-O1", "-DSNESRECOMP_TRACE=0",
+-        "-ffunction-sections", "-fdata-sections", "-Irunner/src", "-Irunner/src/snes",
+-        *sources, gc, "-lm", "-o", str(exe)], cwd=ROOT, capture_output=True,
+-        text=True, timeout=60)
+-    assert build.returncode == 0, build.stdout + build.stderr
+-    for model in ("1", "0"):
+-        env = dict(os.environ, SNESRECOMP_DSP_PER_CLOCK=model)
+-        run = subprocess.run([str(exe)], capture_output=True, text=True, timeout=30, env=env)
++    # Each S-DSP model is a build (SNESRECOMP_DSP_NATIVE_MIX), not a switch.
++    for native in ("0", "1"):
++        exe = tmp_path / (f"snapshot{native}.exe" if os.name == "nt" else f"snapshot{native}")
++        build = subprocess.run([compiler, "-std=c11", "-O1", "-DSNESRECOMP_TRACE=0",
++            f"-DSNESRECOMP_DSP_NATIVE_MIX={native}",
++            "-ffunction-sections", "-fdata-sections", "-Irunner/src", "-Irunner/src/snes",
++            *sources, gc, "-lm", "-o", str(exe)], cwd=ROOT, capture_output=True,
++            text=True, timeout=60)
++        assert build.returncode == 0, build.stdout + build.stderr
++        run = subprocess.run([str(exe)], capture_output=True, text=True, timeout=30)
+         assert run.returncode == 0, run.stdout + run.stderr
 diff --git a/tests/test_dsp_clock_voice.py b/tests/test_dsp_clock_voice.py
 new file mode 100644
-index 00000000..06ba6f2d
+index 00000000..8038a5cd
 --- /dev/null
 +++ b/tests/test_dsp_clock_voice.py
 @@ -0,0 +1,30 @@
@@ -3279,25 +3430,88 @@ index 00000000..06ba6f2d
 +        "runner/src/snes/audio_shadow.c", "runner/src/audio_trace.c"]
 +    gc = "-Wl,-dead_strip" if sys.platform == "darwin" else "-Wl,--gc-sections"
 +    build = subprocess.run([compiler, "-std=c11", "-O1", "-DSNESRECOMP_TRACE=0",
++        "-DSNESRECOMP_DSP_NATIVE_MIX=0",
 +        "-ffunction-sections", "-fdata-sections", "-Irunner/src", "-Irunner/src/snes",
 +        *sources, gc, "-lm", "-o", str(exe)], cwd=ROOT, capture_output=True,
 +        text=True, timeout=60)
 +    assert build.returncode == 0, build.stdout + build.stderr
-+    env = dict(os.environ, SNESRECOMP_DSP_PER_CLOCK="1")
-+    run = subprocess.run([str(exe)], capture_output=True, text=True, timeout=30, env=env)
++    run = subprocess.run([str(exe)], capture_output=True, text=True, timeout=30)
 +    assert run.returncode == 0, run.stdout + run.stderr
+diff --git a/tests/test_hle_dsp_mix_option.py b/tests/test_hle_dsp_mix_option.py
+new file mode 100644
+index 00000000..9f510af3
+--- /dev/null
++++ b/tests/test_hle_dsp_mix_option.py
+@@ -0,0 +1,57 @@
++"""SNESRECOMP_HLE_DSP_MIX: the S-DSP of a native build, chosen at configure time."""
++from pathlib import Path
++import os
++import shutil
++import subprocess
++import tempfile
++import unittest
++
++ROOT = Path(__file__).resolve().parents[1]
++CMAKE = os.environ.get('CMAKE') or shutil.which('cmake')
++
++
++@unittest.skipUnless(CMAKE, 'CMake is required for configure checks')
++class HleDspMixOptionTest(unittest.TestCase):
++    def configure(self, *options):
++        with tempfile.TemporaryDirectory(prefix='snes-hle-dsp-mix-') as folder:
++            work = Path(folder)
++            profile = (ROOT / 'cmake/SnesBuildProfile.cmake').as_posix()
++            (work / 'CMakeLists.txt').write_text(
++                'cmake_minimum_required(VERSION 3.20)\nproject(profile NONE)\n'
++                f'include("{profile}")\nsnesrecomp_configure_build_profile()\n'
++                'file(WRITE "${CMAKE_BINARY_DIR}/selected.txt" '
++                '"${SNESRECOMP_DSP_MIX_IMPL};${SNESRECOMP_EXECUTION_DEFAULT};'
++                '${SNESRECOMP_APU_TIME_IMPL}")\n', encoding='utf-8')
++            run = subprocess.run([CMAKE, '-S', str(work), '-B', str(work / 'build'), *options],
++                                 capture_output=True, text=True)
++            selected = work / 'build/selected.txt'
++            return run, selected.read_text().split(';') if selected.exists() else None
++
++    def test_native_build_defaults_to_the_sample_mixer(self):
++        run, selected = self.configure()
++        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
++        self.assertEqual(selected, ['NATIVE', 'on', 'NATIVE'])
++
++    def test_native_build_can_take_the_per_clock_dsp(self):
++        for path in ('hle', 'qa-stop'):
++            with self.subTest(path=path):
++                run, selected = self.configure(f'-DSNESRECOMP_ENGINE_PATH={path}',
++                                               '-DSNESRECOMP_HLE_DSP_MIX=LLE')
++                self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
++                self.assertEqual(selected, ['LLE', 'on', 'NATIVE'])
++
++    def test_reference_build_keeps_its_own_selection(self):
++        run, selected = self.configure('-DSNESRECOMP_ENGINE_PATH=lle',
++                                       '-DSNESRECOMP_HLE_DSP_MIX=NATIVE')
++        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
++        self.assertEqual(selected, ['LLE', 'off', 'LLE'])
++
++    def test_invalid_choice_is_rejected(self):
++        run, selected = self.configure('-DSNESRECOMP_HLE_DSP_MIX=per-clock')
++        self.assertNotEqual(run.returncode, 0)
++        self.assertIn('SNESRECOMP_HLE_DSP_MIX must be NATIVE or LLE', run.stderr)
++        self.assertIsNone(selected)
++
++
++if __name__ == '__main__':
++    unittest.main()
 diff --git a/tests/v2/test_aot_resume.py b/tests/v2/test_aot_resume.py
-index 3668a168..872068ba 100644
+index 3668a168..a709641f 100644
 --- a/tests/v2/test_aot_resume.py
 +++ b/tests/v2/test_aot_resume.py
-@@ -210,3 +210,51 @@ void cpu_aot_resume_miss(CpuState *cpu, uint32 key) {
+@@ -210,3 +210,58 @@ void cpu_aot_resume_miss(CpuState *cpu, uint32 key) {
  '''
      run_region_cases(tmp_path, cases=[], extra_emitted=helpers, extra_main=main,
                       harness_transform=instrument)
 +
 +
 +def test_frameless_entry_is_opt_in_and_reads_no_stale_frame(tmp_path):
-+    """Frameless entry (SNESRECOMP_AOT_FRAMELESS=1) is off by default. It
++    """Frameless entry (build option SNESRECOMP_AOT_FRAMELESS) is off by default. It
 +    enters with hrv 0, so an RTS/RTL hands its popped PC back through the LLE
 +    unwind; a NORMAL return is cpu_dispatch_pc_from's miss restore (S = entry_s
 +    + frame size, PB = the popped bank), whose frame starts at entry_s + 1."""
@@ -3314,13 +3528,19 @@ index 3668a168..872068ba 100644
 +#include <stdlib.h>
 +#include <assert.h>
 +typedef struct { uint8_t *ram; uint16_t S; uint8_t PB; } CpuState;
++#ifndef SNESRECOMP_AOT_FRAMELESS
++#define SNESRECOMP_AOT_FRAMELESS 0
++#endif
++#ifndef EXPECT_ON
++#define EXPECT_ON 0
++#endif
 +'''
 +    source += _c_function(bridge, 'aot_resume_frameless_on')
 +    source += _c_function(bridge, 'aot_frameless_return_pc')
 +    source += r'''
 +int main(int argc, char **argv) {
-+  assert(aot_resume_frameless_on() == (argc > 1));
-+  (void)argv;
++  (void)argc; (void)argv;
++  assert(aot_resume_frameless_on() == EXPECT_ON);
 +  static uint8_t ram[0x2000];
 +  CpuState cpu = { ram, 0, 0x8F };
 +  /* Entered at S=$1F00 as entry_s $1EFF; the RTS/RTL popped from $1F00 on. */
@@ -3337,10 +3557,11 @@ index 3668a168..872068ba 100644
 +    main = tmp_path / 'frameless.c'; main.write_text(source)
 +    exe = tmp_path / 'frameless.exe'
 +    subprocess.run([cc, '-std=c11', str(main), '-o', str(exe)], check=True)
-+    env = {k: v for k, v in __import__('os').environ.items() if k != 'SNESRECOMP_AOT_FRAMELESS'}
-+    subprocess.run([str(exe)], check=True, env=env)
-+    run = subprocess.run([str(exe), 'on'], check=True, env={**env, 'SNESRECOMP_AOT_FRAMELESS': '1'},
-+                         capture_output=True, text=True)
++    subprocess.run([str(exe)], check=True)
++    exe_on = tmp_path / 'frameless_on.exe'
++    subprocess.run([cc, '-std=c11', '-DSNESRECOMP_AOT_FRAMELESS=1', '-DEXPECT_ON=1',
++                    str(main), '-o', str(exe_on)], check=True)
++    run = subprocess.run([str(exe_on)], check=True, capture_output=True, text=True)
 +    assert run.stderr.count('[aot_frameless]') == 1
 diff --git a/tests/v2/test_region_apu_boundary.py b/tests/v2/test_region_apu_boundary.py
 index c209d271..d2e0671b 100644

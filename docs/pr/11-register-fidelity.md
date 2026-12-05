@@ -1,19 +1,20 @@
 # 11. PPU and CPU register fidelity
 
 **Status:** draft, not opened (2026-12-03). Branch `round2/register-fidelity` in the local snesrecomp clone, seven commits
-on main `f970cbfb` (12 files, +616/-32), not pushed. Kind: **sync** (CPU-side memories). It replaces the drafts
+on main `11d58148` (12 files, +616/-32; rebased 2026-12-05 from `f970cbfb` without conflicts or changes, old tip
+`round2-f970/register-fidelity`), not pushed. Kind: **sync** (CPU-side memories). It replaces the drafts
 `round2/ppu-register-fidelity` (six PPU/register rules, review of 2026-12-01) and `round2/auto-joypad-enable` (the old
 `round2-auto-joypad-enable.md`): the owner wants few PRs, and every commit is a register rule the hardware documents.
 
 | Commit | Rule | Switch (`=0` turns it off) | Default |
 |---|---|---|---|
-| `504cda2d` | CGRAM stores 15 bits: bit 7 of a colour's high byte is not kept | `SNESRECOMP_CGRAM_15BIT` | on |
-| `381e5608` | PPU2's undriven bits (`$213B` bit 7 of the high byte, `$213C`/`$213D` high bits 1-7, `$213F` bit 5) read PPU2's open bus | `SNESRECOMP_PPU2_OPEN_BUS` | on |
-| `f87bfc85` | `$4212` bits 1-5 read the CPU's open bus | `SNESRECOMP_HVBJOY_OPEN_BUS` (`=1` opts other hosts in) | on with the master-clock APU timeline only |
-| `fad5d907` | The PPU sees the beam of each byte of a timed general DMA (start wait + 40-clock DRAM refreshes crossed) | `SNESRECOMP_DMA_BEAM` | master-clock timeline |
-| `b1ff3542` | A `$2122` write during rendering lands on the colour the PPU fetches (backdrop case only) | `SNESRECOMP_PPU_RENDER_CGRAM_WRITES` | beam hook |
-| `dee8d624` | `$2118`/`$2119` writes outside vblank and forced blank are dropped; the address still advances | `SNESRECOMP_PPU_RENDER_VRAM_WRITES` | beam hook |
-| `6356dc5c` | A field's automatic joypad read is decided once, 128 clocks after its start: turned on later, the field has no read and `$4212` bit 0 stays 0 | part of `SNESRECOMP_HVBJOY_EXACT` | master-clock timeline |
+| `9530fe45` | CGRAM stores 15 bits: bit 7 of a colour's high byte is not kept | `SNESRECOMP_CGRAM_15BIT` | on |
+| `815b2df7` | PPU2's undriven bits (`$213B` bit 7 of the high byte, `$213C`/`$213D` high bits 1-7, `$213F` bit 5) read PPU2's open bus | `SNESRECOMP_PPU2_OPEN_BUS` | on |
+| `61264cff` | `$4212` bits 1-5 read the CPU's open bus | `SNESRECOMP_HVBJOY_OPEN_BUS` (`=1` opts other hosts in) | on with the master-clock APU timeline only |
+| `25dfdcf7` | The PPU sees the beam of each byte of a timed general DMA (start wait + 40-clock DRAM refreshes crossed) | `SNESRECOMP_DMA_BEAM` | master-clock timeline |
+| `f0341d52` | A `$2122` write during rendering lands on the colour the PPU fetches (backdrop case only) | `SNESRECOMP_PPU_RENDER_CGRAM_WRITES` | beam hook |
+| `e32247f0` | `$2118`/`$2119` writes outside vblank and forced blank are dropped; the address still advances | `SNESRECOMP_PPU_RENDER_VRAM_WRITES` | beam hook |
+| `0d83bd0a` | A field's automatic joypad read is decided once, 128 clocks after its start: turned on later, the field has no read and `$4212` bit 0 stays 0 | part of `SNESRECOMP_HVBJOY_EXACT` | master-clock timeline |
 
 Every rule that depends on the beam is gated like PR 6's rules (master-clock APU timeline / `g_ppu_beam_hook`), so
 frame-model ports keep today's behaviour; replayed raster writes keep their effect.
@@ -22,7 +23,7 @@ frame-model ports keep today's behaviour; replayed raster writes keep their effe
 
 - **Replay 04 (reset start):** the game turns NMI and the automatic read on together during line 226 of the first field. On
   main `$4212` bit 0 reads busy in that field, NMI 1's handler waits one more pass at `$80:8473`, NMIs 2-4 come 12, 22, 32
-  clocks early and WRAM differs from key 2 (`$1FF2`, the interrupted address on the stack). With `6356dc5c` it is identical.
+  clocks early and WRAM differs from key 2 (`$1FF2`, the interrupted address on the stack). With `0d83bd0a` it is identical.
 - **The PPU rules** were done by our glue from outside, for DMA only (`src/soe_ppu_fixes.c`); a framework that has them does
   them for CPU accesses too, and the glue steps aside (`SOE_FW_*`, detected by `CMakeLists.txt`). Imperfection files:
   [cgram-read-open-bus.md](../imperfections/cgram-read-open-bus.md),

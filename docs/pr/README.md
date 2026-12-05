@@ -4,7 +4,7 @@ Every change we made to snesrecomp, as the pull requests they should become. One
 required and how to reproduce it. A change stays only if it is required, not game specific and useful to future games; the
 rest is in [Not proposed](#not-proposed).
 
-Upstream: https://github.com/RetroPortingToolKit/snesrecomp. Measured 2026-11-07 on main `816bc5ac` plus our stack; pinned on main `e9c20732` (2026-11-10), then `80a41241` (2026-11-11), since 2026-11-28 on main `4175d146` (which includes #278, #279, #284, and #296), and since round 2 (2026-11-29) on main `f970cbfb`. Round 2 (PRs 09-12 and #281): the state of every PR and the next steps are in [round2-progress.md](round2-progress.md#state-2026-12-05).
+Upstream: https://github.com/RetroPortingToolKit/snesrecomp. Measured 2026-11-07 on main `816bc5ac` plus our stack; pinned on main `e9c20732` (2026-11-10), then `80a41241` (2026-11-11), since 2026-11-28 on main `4175d146` (which includes #278, #279, #284, and #296), since round 2 (2026-11-29) on main `f970cbfb`, and since 2026-12-05 on main `11d58148`. Round 2 (PRs 09-12 and #281): the state of every PR and the next steps are in [round2-progress.md](round2-progress.md#state-2026-12-05).
 
 ## Tracker
 
@@ -18,10 +18,10 @@ Upstream: https://github.com/RetroPortingToolKit/snesrecomp. Measured 2026-11-07
 | 6 | [06-frame-driver.md](06-frame-driver.md) | [#284](https://github.com/RetroPortingToolKit/snesrecomp/pull/284) | **merged** 2026-11-21 (`b8b55672`, plus short-line field-end fix `402e853f` on 2026-11-23), dropped from `framework/snesrecomp.patch`. 2026-11-29 re-checked on main `f970cbfb`: the review's failing `test_beam_events.py` is green (18 passed; Linux CI green 11-23 to 11-26, red since #332, not ours); replay 01 in sync through 8,592, each switch off parts it by NMI 3; confirmation reply drafted | 1 (merged) | Owner's OK: post the drafted confirmation (file) |
 | 7 | [07-hd-mode7-apple-gl.md](07-hd-mode7-apple-gl.md) | [#279](https://github.com/RetroPortingToolKit/snesrecomp/pull/279) | **merged** 2026-11-20 (`3d8f2094`), dropped from `framework/snesrecomp.patch` | — | Done |
 | 8 | [08-compiled-io.md](08-compiled-io.md) | — | **draft** 2026-11-12, local fork branch `compiled-io-main` (not pushed) | — (performance, like 4) | Superseded by 9 (2026-11-30): same commit, combined with frameless entry |
-| 9 | [09-native-region-paced.md](09-native-region-paced.md) | — | **draft** 2026-11-30, local branch `round2/native-region-paced` on main `f970cbfb` (PR 8 + frameless entry, not pushed) | — (performance) | Owner's OK: push, open (or put it under #283), close #283's old text |
-| 10 | [10-sdsp-sync.md](10-sdsp-sync.md) | — | **draft** 2026-12-01, local branch `round2/dsp-voice-fidelity` on main `f970cbfb` (not pushed) | — (sync, S-DSP side) | Owner's OK: push, open |
-| 11 | [11-register-fidelity.md](11-register-fidelity.md) | — | **draft** 2026-12-03, local branch `round2/register-fidelity` on main `f970cbfb` (7 commits, review fixes of 2026-12-01 done; not pushed). Replaces the drafts `round2/ppu-register-fidelity` and `round2/auto-joypad-enable` | — | Owner's OK: push, open |
-| 12 | [12-vram-word-journal.md](12-vram-word-journal.md) | — | **draft** 2026-12-05, local branch `round2/vram-word-journal` on main `f970cbfb` (1 commit `96d560cf`, not pushed) | — (picture) | Owner's OK: push, open |
+| 9 | [09-native-region-paced.md](09-native-region-paced.md) | — | **draft** 2026-11-30, local branch `round2/native-region-paced` on main `11d58148` (test fix + PR 8 + frameless entry as a build option, not pushed) | — (performance) | Owner's OK: push, open (or put it under #283), close #283's old text |
+| 10 | [10-sdsp-sync.md](10-sdsp-sync.md) | — | **draft** 2026-12-01, local branch `round2/dsp-voice-fidelity` on main `11d58148` (+ build option `SNESRECOMP_HLE_DSP_MIX`, since main gave native builds the sample-level mixer; not pushed) | — (sync, S-DSP side) | Owner's OK: push, open |
+| 11 | [11-register-fidelity.md](11-register-fidelity.md) | — | **draft** 2026-12-03, local branch `round2/register-fidelity` on main `11d58148` (7 commits, review fixes of 2026-12-01 done; not pushed). Replaces the drafts `round2/ppu-register-fidelity` and `round2/auto-joypad-enable` | — | Owner's OK: push, open |
+| 12 | [12-vram-word-journal.md](12-vram-word-journal.md) | — | **draft** 2026-12-05, local branch `round2/vram-word-journal` on main `11d58148` (1 commit `f8e8d0d5`, not pushed) | — (picture) | Owner's OK: push, open |
 
 **Why each one, and the doubts:**
 

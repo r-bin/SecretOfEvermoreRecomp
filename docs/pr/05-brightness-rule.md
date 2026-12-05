@@ -18,7 +18,8 @@ software renderer.
 | 2026-11-11 | ready for review |
 | (before 2026-11-29) | mstan requests changes: the GLSL shader ignores the switch |
 | 2026-11-29 | re-checked on main `f970cbfb`; `1bb9ba19` (shader follows the switch, GPU test under both rules) committed locally and tested; reply drafted |
-| next | owner's OK: push `brightness-rule-main` to the fork, post the reply below |
+| 2026-12-05 | rebased onto main `11d58148` without conflicts as `round2/brightness-rule` (`2e357aae` + `4b194663`, the same two changes); `ppu_brightness_test` and the brightness C sections pass there |
+| next | owner's OK: push `brightness-rule-main` to the fork (`1bb9ba19` on top of the PR, or force-push the rebased pair), post the reply below |
 
 ## What works
 

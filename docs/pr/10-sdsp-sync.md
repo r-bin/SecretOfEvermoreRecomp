@@ -1,14 +1,27 @@
 # 10. S-DSP state in sync: voice power-on, every SPC700 access on the S-SMP's cycle
 
-**Status:** draft, not opened (2026-12-01; tests rechecked 2026-12-03: pytest 3 passed, both C sections PASS). Branch `round2/dsp-voice-fidelity` in the local snesrecomp clone, three
-commits on main `f970cbfb`, not pushed. Kind: **sync** (the S-DSP side only; WRAM, VRAM, CGRAM, OAM and SRAM were already
+**Status:** draft, not opened (2026-12-01; tests rechecked 2026-12-03: pytest 3 passed, both C sections PASS). Branch `round2/dsp-voice-fidelity` in the local snesrecomp clone, four
+commits on main `11d58148` (rebased 2026-12-05 from `f970cbfb`, old tip `round2-f970/dsp-voice-fidelity`), not pushed. Kind: **sync** (the S-DSP side only; WRAM, VRAM, CGRAM, OAM and SRAM were already
 identical on main). Renumbered from 09 (09 is [09-native-region-paced.md](09-native-region-paced.md)).
 
 | Commit | What |
 |---|---|
-| `f19bdb21` | Start each S-DSP voice with BRR offset 1 after reset |
-| `0165a0f5` | Meet the S-DSP at the access cycle on every SPC700 RAM access |
-| `c60fad58` | Put every SPC700 access on the S-SMP's cycle, reads and writes alike |
+| `2e00e275` | Let a native build choose the per-clock S-DSP (CMake `SNESRECOMP_HLE_DSP_MIX`, NATIVE or LLE, default NATIVE) |
+| `6f2ad361` | Start each S-DSP voice with BRR offset 1 after reset |
+| `a9f280be` | Meet the S-DSP at the access cycle on every SPC700 RAM access |
+| `a9f74adc` | Put every SPC700 access on the S-SMP's cycle, reads and writes alike |
+
+**Main `11d58148` changed the ground (2026-12-02, `e4dd8994` "Centralize title builds, native defaults and release
+packaging").** The S-DSP model is now a build choice tied to `SNESRECOMP_ENGINE_PATH`: the `hle` build (the native one)
+takes the sample-level mixer (`dsp.c`), only the `lle` build (all interpreted) the per-clock S-DSP (`dsp_clock.c`); the
+profile forces every device selector, and the old run-time switch `SNESRECOMP_DSP_PER_CLOCK` stops the process. So no
+build ran native code with the per-clock S-DSP, and this PR's fixes (all in the per-clock path) reached no native build.
+Measured on main `11d58148` + round 2, replay 01: the `hle` build differs from MesenCE in S-DSP state and sound from
+NMI 1, ARAM from 366, WRAM from 1492 (the sound driver reads ENDX and audio RAM back); with the per-clock S-DSP every
+memory and the picture are identical for 8,592 NMIs. The new first commit adds the one choice a native build needs,
+`SNESRECOMP_HLE_DSP_MIX=LLE` (test `tests/test_hle_dsp_mix_option.py`), and moves main's `test_dsp_clock_snapshot.py`,
+which still set the retired switch, to one build per model. The other tests build the per-clock model with
+`-DSNESRECOMP_DSP_NATIVE_MIX=0` instead of the switch. Our glue sets the option in `CMakeLists.txt`.
 
 The first commit is independent of the other two and can go as its own PR if the reviewer prefers (it is trivial; our glue
 already sets the value itself, [../imperfections/dsp-brr-offset-reset.md](../imperfections/dsp-brr-offset-reset.md)).
@@ -34,9 +47,11 @@ replays in audio RAM and the S-DSP registers. The CPU side never sees it. Two ca
 > same for audio RAM, which the S-DSP also reads (BRR samples, the directory, the echo buffer) and writes (echo), and puts
 > every access on the S-SMP's cycle:
 >
-> - `apu_cpuRead` / `apu_cpuWrite` run the S-DSP to `accessCycle` first, for every access, in one place. The two switches
->   (`SNESRECOMP_DSP_PER_CLOCK`, `SNESRECOMP_SPC_ACCESS_CYCLES`) are cached in `Apu::dspAtAccess`, so an access the S-DSP
+> - `apu_cpuRead` / `apu_cpuWrite` run the S-DSP to `accessCycle` first, for every access, in one place. What it depends
+>   on (a per-clock S-DSP build, `SNESRECOMP_SPC_ACCESS_CYCLES`) is cached in `Apu::dspAtAccess`, so an access the S-DSP
 >   has already reached costs a compare.
+> - The per-clock S-DSP was only in the `lle` build; `SNESRECOMP_HLE_DSP_MIX=LLE` (CMake, default NATIVE) gives it to the
+>   native build too, for a title compared against a cycle-accurate emulator.
 > - One table in `spc.c` (`kAccessCycle` / `kAccessRow`) gives the hardware cycle of every access of every opcode, from
 >   the S-SMP's documented cycle order; `spc_read` and `spc_write` both use it (it replaces `spc_hwCycle`'s two read
 >   families). The core has no idle cycles, so accesses after one were early: indexed and indirect loads and stores,
@@ -50,12 +65,13 @@ replays in audio RAM and the S-DSP registers. The CPU side never sees it. Two ca
 >   observable from the S-SMP; 1 is the common reference convention.
 >
 > The cycle is the one every side effect uses: `$F3` register accesses, timer writes (`$F1`, `$FA`-`$FC`), timer reads
-> (`$FD`-`$FF`) and port accesses (`$F4`-`$F7`) made with the listed opcodes move as well. Both switches are on by default,
-> so this reaches every port; it was measured on one game only (below).
+> (`$FD`-`$FF`) and port accesses (`$F4`-`$F7`) made with the listed opcodes move as well. Access cycles are on by
+> default, so the timer and port cycles move in every build; the S-DSP meets them where it runs per clock. Measured on one
+> game only (below).
 >
 > **Tests, no ROM needed** (snesrecomp repository root):
 > ```sh
-> pytest tests/test_apu_ram_dsp_timing.py tests/test_dsp_clock_voice.py
+> pytest tests/test_hle_dsp_mix_option.py tests/test_apu_ram_dsp_timing.py tests/test_dsp_clock_voice.py tests/test_dsp_clock_snapshot.py
 > CC=cc bash tests/run_c_tests.sh   # sections "Per-clock S-DSP voice state before key-on" and
 >                                   # "SPC700 / S-DSP shared RAM at the access cycle"
 > ```
@@ -63,8 +79,8 @@ replays in audio RAM and the S-DSP registers. The CPU side never sees it. Two ca
 > echo write on every cycle of the opcode, and checks which side saw which byte. On main `f970cbfb` it fails with 171
 > failures in 41 of its 44 cases; with only the first two commits, 48 failures in 33 cases (each opcode with an
 > access after an idle cycle). `dsp_clock_voice_test.c` fails on main with `voice 0: BRR offset 0 after reset, want 1`.
-> Both skip when the per-clock S-DSP or access cycles are off (`SNESRECOMP_DSP_PER_CLOCK=0`,
-> `SNESRECOMP_SPC_ACCESS_CYCLES=0`).
+> Both build the per-clock model (`-DSNESRECOMP_DSP_NATIVE_MIX=0`); the timing test skips with access cycles off
+> (`SNESRECOMP_SPC_ACCESS_CYCLES=0`).
 >
 > **Cost:** `tests/audio/apu_native_test.c --bench` (APU component, 32,040,000 APU clocks, both executors, `-O3`,
 > Apple clang 21, MacBook Air M-series under a thermal governor), median of 7 interleaved rounds:

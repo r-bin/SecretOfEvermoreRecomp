@@ -4,7 +4,8 @@
 // CGRAM or OAM: from there on the game is another game. The other regions count to the end.
 //
 //   node tools/compare/probes/ablate.mts <replay> <variants.json> [--rom x.sfc] [--jobs 4] [--out results.json] [--fresh]
-// variants.json: [{ "name": "no per-clock DSP", "env": { "SNESRECOMP_DSP_PER_CLOCK": "0" }, "exe": "path", "interpreted": true }]
+// variants.json: [{ "name": "no frame driver rules", "env": { "SNESRECOMP_HVBJOY_EXACT": "0" }, "exe": "path", "interpreted": true }]
+// (a build choice such as the S-DSP model, -DSNESRECOMP_HLE_DSP_MIX=NATIVE, is a variant with its own "exe")
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { runMesen } from '../mesen.mts';

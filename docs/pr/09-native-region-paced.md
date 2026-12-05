@@ -4,12 +4,20 @@
 compiled. It replaces PR 8 ([08-compiled-io.md](08-compiled-io.md)) and the frameless part of #283
 ([04-compiled-resume.md](04-compiled-resume.md)): one branch, because neither reaches the goal alone.
 
-Branch: `round2/native-region-paced` in the local snesrecomp clone (not pushed), on upstream main `f970cbfb`:
+Branch: `round2/native-region-paced` in the local snesrecomp clone (not pushed), on upstream main `11d58148`
+(2026-12-04; rebased 2026-12-05 from `f970cbfb`, old tips kept as `round2-f970/*`):
 
 | Commit | What |
 |---|---|
-| `728849dd` | I/O accesses, resolved `(abs,X)` jump tables and a top-of-stack prologue stay compiled (PR 8, reworked after review) |
-| `018a4160` | Frameless entry, opt-in at run time: `SNESRECOMP_AOT_FRAMELESS=1` |
+| `77de8be7` | Test fix for main: the bridge test stubs `cpu_aot_resume_count()`, which main's `aot_resume_on` now calls (main's "interpreter and bridge" C test does not link without it) |
+| `939d147d` | I/O accesses, resolved `(abs,X)` jump tables and a top-of-stack prologue stay compiled (PR 8, reworked after review) |
+| `0aa8f1c6` | Frameless entry, opt-in at build time: CMake option `SNESRECOMP_AOT_FRAMELESS` (OFF by default) |
+
+Changes for main `11d58148` (2026-12-05): main now selects compiled resume entries per program
+(`cpu_select_program_resumes`), so the frameless filter is built from the selected program's entries and rebuilt when
+another program is selected (`known_lle_entry_test` checks it). Main retired run-time execution overrides
+(`SNESRECOMP_EXECUTION_MODE`, `SNESRECOMP_FORCE_FLOOR` now stop the process); frameless entry follows that rule and is a
+build option instead of an environment variable. Our glue sets it in `CMakeLists.txt`.
 
 Review fixes (2026-12-03): word accesses whose high byte would cross `$xx:FFFF` stay interpreted (the compiled accessors
 do not carry into the next bank); the I/O window opens only while a bridge owns the code, else the instruction falls back
@@ -62,8 +70,8 @@ the stops are the hardware's (refresh, vblank edges, IRQ).
 
 **Opt-in, not default-on behind `--aot-resume`.** Upstream left frameless entry out of #296: in mstan's review of #283
 (2026-11-22) a Final Fantasy V check ran 15 % slower with it ([04-compiled-resume.md](04-compiled-resume.md)). Turning it on for every `--aot-resume` project would bring that back for FFV. A run-time
-switch keeps #296's behaviour for everyone else; a game whose host stops the CPU often turns it on. Our glue does so in
-`src/main.c` (`setenv("SNESRECOMP_AOT_FRAMELESS", "1", 0)`; an explicit `=0` still turns it off).
+build option keeps #296's behaviour for everyone else; a game whose host stops the CPU often turns it on. Our glue does so
+in `CMakeLists.txt` (`SNESRECOMP_AOT_FRAMELESS ON` as a cache default; `-DSNESRECOMP_AOT_FRAMELESS=OFF` turns it off).
 
 ## Evidence
 
@@ -125,7 +133,7 @@ MesenCE); a reviewer without the game uses the ROM-free tests above.
 git -C snesrecomp checkout round2/native-region-paced
 bash tools/regen.sh && cmake --build build -j4
 SNESRECOMP_TIER_STATS=1 node tools/compare/probes/run-stats.mts <rom> tools/compare/replays/01-no-inputs-1-loop.mmo --stats   # needs the tier-stats commit
-SNESRECOMP_AOT_FRAMELESS=0 node tools/compare/probes/run-stats.mts <rom> tools/compare/replays/01-no-inputs-1-loop.mmo --stats # compiled I/O alone
+# compiled I/O alone: configure with -DSNESRECOMP_AOT_FRAMELESS=OFF, then the same run-stats line
 node tools/compare/compare.mts mesen recomp <rom> --replay tools/compare/replays/01-no-inputs-1-loop.mmo --regions wram,vram,cgram,oam,sram --verbose
 ```
 
@@ -153,7 +161,7 @@ that stopped after their frame was used, and the rest of a routine after an in-p
 Two changes, one PR because neither is enough alone:
 1. Instructions that may reach I/O run compiled inside the interpreter's bus window (same clocks, same device lead); resolved
    `(abs,X)` tables charge their pointer bytes; the prologue falls back only when its frame reads reach the I/O window.
-2. `SNESRECOMP_AOT_FRAMELESS=1` (off by default, so #296's behaviour stays): where no frame is known, enter the variant that
+2. Build option `SNESRECOMP_AOT_FRAMELESS` (off by default, so #296's behaviour stays): where no frame is known, enter the variant that
    resumes at this PC as a frame one below S; its RTS/RTL hands back at the popped address.
 
 ## Evidence
@@ -165,5 +173,5 @@ Compiled I/O alone: 57.88 % / 55.51 %.
 ## Merge Danger
 
 Door: two-way. Part 1 changes emitted code for region-paced projects (performance only, same timing). Part 2 is off unless
-the host sets the variable. Measured on one game.
+the title's build turns the option on. Measured on one game. The first commit only makes main's bridge test link again.
 ````

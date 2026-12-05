@@ -7,6 +7,37 @@ into as few `round2/*` PR branches as possible. Mode 7 and HD Mode 7 are checked
 
 This file is the running log. Newest state first in each table; details stay in the PR docs and imperfection files.
 
+## Rebased onto main `11d58148` (2026-12-05, later)
+
+Upstream main moved 52 commits past `f970cbfb` (to `11d58148`, 2026-12-04). Every PR branch rebased without a conflict;
+old tips are kept as `round2-f970/<name>`. What main changed and what each PR needed:
+
+- **Main retired run-time execution switches.** `SNESRECOMP_ENGINE_PATH` (`hle`, `lle`, `qa-stop`) is a build choice and
+  forces every device selector; `SNESRECOMP_EXECUTION_MODE`, `SNESRECOMP_FORCE_FLOOR` and `SNESRECOMP_DSP_PER_CLOCK`
+  stop the process. The native (`hle`) build now runs the sample-level S-DSP mixer. On replay 01 that build differs from
+  MesenCE in S-DSP state and sound from NMI 1, ARAM from 366, WRAM from 1492 (the sound driver reads ENDX and audio RAM
+  back). **PR 10** gets a first commit with the CMake option `SNESRECOMP_HLE_DSP_MIX` (NATIVE default, LLE = the
+  per-clock S-DSP in the native build) and a configure test; its tests build the per-clock model with
+  `-DSNESRECOMP_DSP_NATIVE_MIX=0`, and main's `test_dsp_clock_snapshot.py` (still setting the retired switch) builds both.
+- **Main selects compiled resume entries per program.** **PR 09**'s frameless filter is built from the selected program's
+  entries and rebuilt when another is selected (test added). Frameless entry is the CMake option
+  `SNESRECOMP_AOT_FRAMELESS` instead of an environment variable. A first commit makes main's bridge test link again
+  (`cpu_aot_resume_count` stub).
+- **PR 11, 12, #281:** unchanged. Main's span renderer and pixel skip only touch drawing; PR 11's write rules act on live
+  writes. The combined branch resolves the PR 11/12 overlap as before.
+- **Glue:** `CMakeLists.txt` sets both options for this title; `src/main.c` no longer calls `setenv`. Pin and gitlink
+  `11d58148`, `framework/snesrecomp.patch` = `git diff --binary main round2/develop`.
+
+Result, combined `round2/develop` `c9535fc5` (main `11d58148` + 09, 10, 11, 12, #281), fresh regen and Release build,
+MesenCE 2.2.1, `--full --picture --sound --fade`, every NMI: **01 (8,592), 05 (8,434), 06 (4,683) and 07 (4,446)
+identical in every region** (WRAM, VRAM, CGRAM, OAM, SRAM, picture, ARAM, S-DSP, sound). Native share on 01: **99.70 %**
+(tier statistic, measure commits cherry-picked onto a throwaway branch). Not re-run: 02 (long), 03, 04.
+
+Tests per branch (macOS, `tests/run_c_tests.sh` section by section with a `cc` wrapper for recomp-mod-core, and pytest):
+each branch's own sections and tests pass. Main itself fails 8 sections on this Mac (its bridge, program-module and
+content-variant tests miss `cpu_aot_resume_count` / `cpu_select_program_resumes`; recomp-net's lobby; `pkg-config`; two
+others) and `test_runner_native_defaults.py`, `test_beam_events.py` (4 link errors): the same on every branch.
+
 ## State (2026-12-05)
 
 Round 2 is **finished locally and delivered nowhere**. Each PR, and the fix that is not a PR:
@@ -16,12 +47,12 @@ Round 2 is **finished locally and delivered nowhere**. Each PR, and the fix that
 | [09](09-native-region-paced.md) | native share: compiled I/O, jump tables, opt-in frameless entry | snesrecomp PR | `round2/native-region-paced` | yes | no | none (replaces #283's old text, owner's OK) |
 | [10](10-sdsp-sync.md) | S-DSP sync: BRR offset, RAM accesses at their own cycle | snesrecomp PR | `round2/dsp-voice-fidelity` | yes | no | none |
 | [11](11-register-fidelity.md) | PPU/CPU register rules + late auto-joypad enable | snesrecomp PR | `round2/register-fidelity` | yes | no | none |
-| [12](12-vram-word-journal.md) | tiles drawn a frame late: 16-bit `STA $2118` went past the raster journal | snesrecomp PR | `round2/vram-word-journal` `96d560cf` | yes | no | none |
+| [12](12-vram-word-journal.md) | tiles drawn a frame late: 16-bit `STA $2118` went past the raster journal | snesrecomp PR | `round2/vram-word-journal` `f8e8d0d5` | yes | no | none |
 | [05](05-brightness-rule.md) | MesenCE's brightness rule (+ shader fix) | snesrecomp PR | `round2/brightness-rule` | yes | no (fix not pushed) | #281, changes requested |
 | — | replay 07's 3 frames: compare runs keep the hardware sprite limit | recomp glue, not a PR ([sprite-limits-in-compare.md](../imperfections/sprite-limits-in-compare.md)) | `round2/to-develop` `89565f5` (`CmpInit`, `src/game_rtl.c`) | yes | no | — |
 
-- **Combined framework:** snesrecomp `round2/develop` `140e6eea` = main `f970cbfb` + 09, 10, 11, 12, #281.
-  `framework/snesrecomp.patch` is regenerated from it (`89565f5`).
+- **Combined framework:** snesrecomp `round2/develop` `c9535fc5` = main `11d58148` + 09, 10, 11, 12, #281 (before the
+  rebase: `140e6eea` on `f970cbfb`, kept as `round2-f970/develop`). `framework/snesrecomp.patch` is regenerated from it.
 - **Recomp:** everything is on branch `round2/to-develop` (= `develop` + `integrate` + the 2026-12-05 picture fixes). It is
   **not merged into `develop`**: the main checkout holds another session's uncommitted edits to files the merge touches
   (`src/soe_bindings.c`, `docs/bugs-and-todos.md`, among others).
@@ -40,7 +71,7 @@ Round 2 is **finished locally and delivered nowhere**. Each PR, and the fix that
 | What | Where |
 |---|---|
 | snesrecomp PR branches (local, not pushed) | `round2/native-region-paced`, `round2/dsp-voice-fidelity`, `round2/register-fidelity`, `round2/vram-word-journal`, plus the open `round2/brightness-rule` (#281) |
-| Combined framework | snesrecomp `round2/develop` `140e6eea` = `origin/main` `f970cbfb` + the PR branches |
+| Combined framework | snesrecomp `round2/develop` `c9535fc5` = `origin/main` `11d58148` + the PR branches |
 | Recomp glue | branch `integrate` (merges the `r2glue/*` branches), then `round2/to-develop` (+ the sprite-limit compare fix); built with `SNESRECOMP_ROOT=<round2/develop worktree>` into `build-dev` |
 | PR texts | [README.md](README.md): [09](09-native-region-paced.md) native-region-paced, [10](10-sdsp-sync.md) S-DSP sync, [11](11-register-fidelity.md) register fidelity, [12](12-vram-word-journal.md) VRAM word journal, [05](05-brightness-rule.md) brightness (#281) |
 

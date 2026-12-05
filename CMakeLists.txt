@@ -34,6 +34,13 @@ endif()
 # Must precede the include: runner.cmake reads it to add the loader sources.
 set(SNESRECOMP_ENABLE_MODS ON CACHE BOOL
     "Mod package loader + trusted plugins (required for every title)" FORCE)
+# Framework build options of round 2 (docs/pr/09, docs/pr/10), defaults for this title; -D overrides them.
+# Frameless entry into compiled resume: this game's frame driver stops the CPU often (refresh, vblank edges), so
+# without it most of the field loop runs interpreted.
+set(SNESRECOMP_AOT_FRAMELESS ON CACHE BOOL "Enter compiled resume variants where no frame was recorded")
+# The per-clock S-DSP in the native build: the sound driver reads ENDX and audio RAM back, and the sample-level mixer
+# parts replay 01 from MesenCE at NMI 1 (S-DSP), 366 (ARAM) and 1492 (WRAM).
+set(SNESRECOMP_HLE_DSP_MIX LLE CACHE STRING "DSP voice mixing of the hle and qa-stop builds (NATIVE or LLE)")
 include(${SNESRECOMP_ROOT}/runner/runner.cmake)
 
 add_executable(SecretOfEvermoreSNESRecomp
