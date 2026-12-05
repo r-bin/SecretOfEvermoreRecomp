@@ -1,6 +1,20 @@
 # The Picture Differs While Memory Is Equal
 
-**Status:** open, found 2026-11-29. On the pin `4175d146` + `framework/snesrecomp.patch`, some pictures differ from MesenCE even
+**Status:** fixed 2026-12-05, two causes:
+- **16-bit VRAM stores missed the raster journal** (framework, [PR 12](../pr/12-vram-word-journal.md)). A beam-owned host
+  draws a field by restoring its start and replaying every PPU write of the field. `WriteRegWord($2118)` from compiled code
+  wrote the word straight into VRAM, past `ppu_write` and so past the journal: live VRAM was right, the drawn field missed
+  the word, and it showed one field late. Evermore uploads a few tiles that way in its NMI handler, after its DMAs. Replay
+  01, field 1494: the journal had 544 writes each to `$2118`/`$2119`, MesenCE made 550; replaying it left VRAM words
+  `$012B`-`$014D` at their old value (the machine the lightning lights, drawn dark). Found by checking, after each field's
+  replay, that the replayed memory equals the snapshot taken when the field ended.
+- **Sprite limits lifted in compare runs** (our glue, [sprite-limits-in-compare.md](sprite-limits-in-compare.md)): replay
+  07's three frames.
+
+With both, the picture is identical at every NMI on 01, 02, 05, 06 and 07, every memory with it. The rest of this file is the
+search as it was.
+
+**Found** 2026-11-29. On the pin `4175d146` + `framework/snesrecomp.patch`, some pictures differ from MesenCE even
 with MesenCE's brightness rule (`--fade`), although every RAM the PPU draws from is identical at those NMIs. On main `e9c20732`
 (2026-11-10), replay 01's picture was identical at every NMI with the rule, and replay 02's was too on 2026-11-07, so this
 difference appeared later.

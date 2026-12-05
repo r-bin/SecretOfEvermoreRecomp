@@ -25,6 +25,22 @@ This file is the running log. Newest state first in each table; details stay in 
 | `round2/register-fidelity` | PPU/CPU register rules (15-bit CGRAM, PPU2/$4212 open bus, DMA beam per byte, CGRAM/VRAM write rules) + late auto-joypad enable | WRAM/VRAM/CGRAM on 04 (reset start) and later | ready: review fixed, tests pass (PR 11) |
 | `round2/brightness-rule` (#281) | MesenCE's truncating brightness as an option | the picture only (fades) | open upstream, shader fix done |
 
+## Result with the picture fixed (2026-12-05)
+
+Framework: `round2/develop` `140e6eea` (the 2026-12-03 set + PR [12](12-vram-word-journal.md), 16-bit VRAM stores through
+the byte path); glue + compare runs keeping the sprite limits ([sprite-limits-in-compare.md](../imperfections/sprite-limits-in-compare.md)).
+MesenCE 2.2.1, every NMI, `--full --picture --sound --fade`, native, fresh regen and Release build:
+
+| Replay | NMIs | Every memory (WRAM, VRAM, CGRAM, OAM, SRAM, ARAM, S-DSP registers and state) | Picture |
+|---|---|---|---|
+| 01-no-inputs-1-loop | 8,592 | **identical at every NMI** | **identical at every NMI** (was 140) |
+| 02-new-game-to-flowers | 23,756 | **identical at every NMI** | **identical at every NMI** (was 58) |
+| 05-flowers-from-state (local) | 8,434 | **identical** | **identical** (was 18) |
+| 06-flowers-raptors (local) | 4,683 | **identical** | **identical** (was 35) |
+| 07-alchemy-boy-dog-from-state (local) | 4,446 | **identical** | **identical** (was 3) |
+
+Native share not re-measured (the change only moves 16-bit `$2118` stores from a C shortcut to two register writes).
+
 ## Result on the round 2 build (2026-12-03)
 
 Framework: main `f970cbfb` + PRs 09, 10, 11 and #281 (`round2/develop` `1156f02a` = `framework/snesrecomp.patch`); glue
@@ -55,10 +71,10 @@ in the flight show the ship over the rotated, scaled ground, the room before it 
 
 ## Open work
 
-1. The picture-only differences ([picture-with-equal-memory.md](../imperfections/picture-with-equal-memory.md)): bisect the
-   renderer/beam commits on replay 01 to NMI 1,500.
+1. ~~The picture-only differences~~ fixed 2026-12-05 (PR 12 and the compare's sprite limits,
+   [picture-with-equal-memory.md](../imperfections/picture-with-equal-memory.md)).
 2. Native share left: 0.24-0.30 %, mostly `MVN`/`MVP` and the first instruction of bound routines (PR 09, "What is left").
-3. Owner's OK to push the four snesrecomp branches and open the PRs (09, 10, 11; #281 update); nothing is pushed.
+3. Owner's OK to push the five snesrecomp branches and open the PRs (09, 10, 11, 12; #281 update); nothing is pushed.
 4. Big replays when wanted (04, 01-4m, 02-boy, 03-intro-to-thrax).
 
 ## PR branches (2026-12-03)
@@ -68,6 +84,7 @@ in the flight show the ship over the rotated, scaled ground, the room before it 
 | `round2/native-region-paced` | `728849dd` + `018a4160` (squashed, review fixed) | pytest 58 passed; interp816 89/89, bridge 572/572, frameless 11/11 + 9/9 | [09](09-native-region-paced.md) |
 | `round2/dsp-voice-fidelity` | `f19bdb21`, `0165a0f5`, `c60fad58` | pytest 3 passed; both S-DSP C sections PASS; bench no slower than main | [10](10-sdsp-sync.md) (replay 01 row pending) |
 | `round2/register-fidelity` | 7 commits, `504cda2d`..`6356dc5c` | pytest 24 passed; register fidelity, beam events, DMA beam PASS | [11](11-register-fidelity.md) |
+| `round2/vram-word-journal` | `96d560cf` (2026-12-05) | `vram_word_store_test.c` PASS (fails on main at the replay check) | [12](12-vram-word-journal.md) |
 | `round2/brightness-rule` (#281) | `4dada827` | (2026-11-29) GPU test under both rules | [05](05-brightness-rule.md) |
 
 `round2/develop` rebuilt from these four (`1156f02a`, old one `backup/round2-develop-2026-12-01`); recomp

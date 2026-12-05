@@ -10,8 +10,8 @@ figures are the tier statistic, compiled against interpreted, with instructions 
 
 | Replay | NMIs | WRAM, VRAM, CGRAM, OAM, SRAM | ARAM | S-DSP registers | S-DSP state | Picture, MesenCE's brightness rule | Native |
 |---|---|---|---|---|---|---|---|
-| `01-no-inputs-1-loop` | 8,592 | **identical at every NMI** | **identical** | **identical** | **identical** | 140 NMIs differ ([picture-with-equal-memory.md](imperfections/picture-with-equal-memory.md)) | 99.70 % |
-| `02-new-game-to-flowers` | 23,756 | **identical at every NMI** | **identical** | **identical** | **identical** | 58 NMIs differ (same) | not measured |
+| `01-no-inputs-1-loop` | 8,592 | **identical at every NMI** | **identical** | **identical** | **identical** | **identical at every NMI** | 99.70 % |
+| `02-new-game-to-flowers` | 23,756 | **identical at every NMI** | **identical** | **identical** | **identical** | **identical at every NMI** | not measured |
 
 Native and all-interpreted runs give the same result in every memory and sound column (the picture with `--fade` was measured
 native only).
@@ -19,6 +19,10 @@ native only).
 **2026-12-03 (round 2):** the rows above are measured on main `f970cbfb` + `framework/snesrecomp.patch` = PRs 09, 10, 11 and
 #281 ([pr/round2-progress.md](pr/round2-progress.md)): every memory, ARAM and the S-DSP included, identical at every NMI; the
 picture with `--fade` still differs in a few frames that plain main has too. Native here is the tier statistic.
+
+**2026-12-05:** the picture too, on every NMI of both replays (and of the local 05, 06, 07): PR 12 sends 16-bit VRAM stores
+through the byte path so the raster journal sees them, and compare runs keep the hardware's sprite limits
+([imperfections/picture-with-equal-memory.md](imperfections/picture-with-equal-memory.md)).
 
 **Columns**
 - **S-DSP state:** output samples, voices, envelopes, BRR buffers and echo, once per NMI; not the audio stream.

@@ -201,6 +201,10 @@ static void CmpInit(void) {
 #else
     if (getenv("SOE_COMPARE_FADE")) fprintf(stderr, "SOE_COMPARE_FADE: this framework has no g_ppu_brightness_truncate; picture keeps its rounding\n");
 #endif
+    /* The hardware's sprite limits (32 sprites, 34 slivers a line), whatever config.ini says: snesrecomp's default
+     * config lifts them (NoSpriteLimits = 1, a player option against flicker), and the picture then shows a sliver the
+     * PPU drops; $213E's range and time flags would never be set either (docs/imperfections/sprite-limits-in-compare.md). */
+    g_config.no_sprite_limits = false;
     Cart *cart = g_snes->cart;
     if (getenv("SOE_COMPARE_MESEN_ROM_MIRROR") && cart->romSize == 0x400000)
         for (uint32_t o = 0x300000; o < 0x400000; o += 0x1000) memcpy(cart->rom + o, cart->rom + 0x200000, 0x1000);

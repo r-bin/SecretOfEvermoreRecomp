@@ -311,7 +311,7 @@ index 90efce76..0096701e 100644
    } else {
      g_snes->cart->ramSize = 2048;
 diff --git a/runner/src/common_rtl.c b/runner/src/common_rtl.c
-index bd93a020..e96dae88 100644
+index bd93a020..3de77e63 100644
 --- a/runner/src/common_rtl.c
 +++ b/runner/src/common_rtl.c
 @@ -646,7 +646,7 @@ void RtlReset(int mode) {
@@ -341,17 +341,46 @@ index bd93a020..e96dae88 100644
    } else if (reg >= 0x4300 && reg < 0x4380) {
      return dma_read(g_dma, reg);
    } else if (reg >= 0x4800 && reg < 0x4808 &&
-@@ -2032,6 +2032,10 @@ uint16 ReadRegWord(uint16 reg) {
+@@ -2030,31 +2030,16 @@ uint16 ReadRegWord(uint16 reg) {
+   return (uint16_t)lo | ((uint16_t)hi << 8);
+ }
  
- static void WriteVramWord(Ppu *ppu, uint16 value) {
-   uint16_t adr = ppu->vramPointer;
-+  if (!ppu_vramWritable(ppu, 0x2118)) {
-+    ppu->vramPointer += ppu->vramIncrement;
-+    return;
-+  }
-   ppu->vram[adr & 0x7fff] = value;
-   ppu->vramWriteCount++;
-   // Atomic 16-bit STA $2118 hits both VRAM bytes at this word; record
+-static void WriteVramWord(Ppu *ppu, uint16 value) {
+-  uint16_t adr = ppu->vramPointer;
+-  ppu->vram[adr & 0x7fff] = value;
+-  ppu->vramWriteCount++;
+-  // Atomic 16-bit STA $2118 hits both VRAM bytes at this word; record
+-  // each as a byte event so the differ can compare against the
+-  // oracle's REGISTER_2118 + REGISTER_2119 byte sequence.
+-  uint32_t byte_addr = (uint32_t)(adr & 0x7fff) << 1;
+-  debug_server_on_vram_write(byte_addr,     (uint8_t)(value & 0xff));
+-  debug_server_on_vram_write(byte_addr + 1, (uint8_t)(value >> 8));
+-  WsShadowOnVramWrite((uint16_t)(adr & 0x7fff), value);
+-  /* With incOnHigh=1 (VMAIN bit 7), the pointer advances after the high
+-   * byte ($2119). A 16-bit STA $2118 writes both bytes atomically, so
+-   * the pointer advances by one word — same as the real hardware path
+-   * (case 0x18 no-increment + case 0x19 increment). With incOnHigh=0,
+-   * the pointer would advance after the low byte, placing the high byte
+-   * in the NEXT word — but no sane game does 16-bit STA $2118 in that
+-   * mode, so we unconditionally advance by one word. */
+-  ppu->vramPointer += ppu->vramIncrement;
+-}
+-
+ void WriteRegWord(uint16 reg, uint16 value) {
+   if (reg == 0x2118) {
+-    // VRAM data port: atomic word write
+-    WriteVramWord(g_ppu, value);
++    /* A 16-bit store to the VRAM data port is two byte writes on the bus,
++     * $2118 then $2119, which is how the interpreter performs it. WriteReg
++     * syncs the beam, applies VMAIN's increment and address remap, and goes
++     * through ppu_write, so both bytes reach the raster journal. A word
++     * written straight into VRAM reached live memory but not the field's
++     * replay: the picture showed it one field late. */
++    WriteReg(0x2118, (uint8)value);
++    WriteReg(0x2119, (uint8)(value >> 8));
+     return;
+   }
+   // APU port quirk: 16-bit STA $2140 transfers data via $2141 (hi)
 diff --git a/runner/src/cpu_state.c b/runner/src/cpu_state.c
 index 8a16371b..24510076 100644
 --- a/runner/src/cpu_state.c
@@ -475,6 +504,32 @@ index e50de4f3..46ae012e 100644
  RecompReturn interp_bridge_lle_yield_unwind(CpuState *cpu, uint32 resume_pc24);
  /* A compiled RTI. Under a host-delivered interrupt (interp_bridge_run_interrupt) the RTI is the host boundary:
   * RECOMP_RETURN_NORMAL. Under the scheduler (an NMI run as an ordinary slice) it goes on at the popped PB:PC, as
+diff --git a/runner/src/debug_server.c b/runner/src/debug_server.c
+index 7c180c86..0af06709 100644
+--- a/runner/src/debug_server.c
++++ b/runner/src/debug_server.c
+@@ -322,7 +322,7 @@ static struct {
+ // (matching the oracle ring) so cmd_vram_write_diff can walk the two
+ // rings as parallel byte-pair sequences. Each $2118 STA adds one event
+ // at byte_addr = (vramPointer << 1) + 0; each $2119 STA adds one event
+-// at byte_addr = (vramPointer << 1) + 1; WriteVramWord adds both.
++// at byte_addr = (vramPointer << 1) + 1; a 16-bit STA $2118 is both.
+ //
+ // Enabled via "trace_vram <lo> <hi>" (BYTE addresses 0..$FFFF) up to
+ // MAX_VRAM_TRACE_RANGES disjoint ranges; read via "get_vram_trace";
+diff --git a/runner/src/debug_server.h b/runner/src/debug_server.h
+index 5f12b66e..e3163c72 100644
+--- a/runner/src/debug_server.h
++++ b/runner/src/debug_server.h
+@@ -103,7 +103,7 @@ void debug_server_set_game_command_handler(DebugServerGameCommandHandler handler
+ void debug_server_on_reg_write(uint16_t adr, uint8_t val);
+ 
+ // VRAM byte-write trace. Call from every path that mutates ppu->vram —
+-// ppu_write $2118/$2119 cases, WriteVramWord, and any hand-written code
++// ppu_write $2118/$2119 cases and any hand-written code
+ // that writes g_ppu->vram directly (e.g. LoadStripeImage_UploadToVRAM).
+ // byte_addr is the byte address into the 64KB VRAM (0..$FFFF); $2118
+ // targets even bytes, $2119 odd. Default-armed for the full byte range
 diff --git a/runner/src/desktop/hd_gpu.c b/runner/src/desktop/hd_gpu.c
 index b7458f06..7b99e420 100644
 --- a/runner/src/desktop/hd_gpu.c
@@ -2868,8 +2923,80 @@ index 00000000..788fbdba
 +    puts("register fidelity PASS");
 +    return 0;
 +}
+diff --git a/tests/ppu/vram_word_store_test.c b/tests/ppu/vram_word_store_test.c
+new file mode 100644
+index 00000000..e73ccde7
+--- /dev/null
++++ b/tests/ppu/vram_word_store_test.c
+@@ -0,0 +1,66 @@
++/* A 16-bit STA $2118 from compiled code (WriteRegWord) is two byte writes on
++ * the bus, $2118 then $2119. Both must reach the raster journal: a beam-owned
++ * host draws a field by restoring its start and replaying the journal, so a
++ * word that reached live VRAM but not the journal is drawn one field late
++ * (Secret of Evermore: tiles uploaded word by word in the NMI handler, after
++ * its DMAs, showed up a field after MesenCE drew them). */
++#include <assert.h>
++#include "../../runner/src/common_rtl.c"
++
++#define CHECK(x) do { if (!(x)) { fprintf(stderr, "FAIL %s:%d %s\n", __FILE__, __LINE__, #x); return 1; } } while (0)
++
++/* The test links the PPU alone: the beam does not move (the test sets vPos
++ * itself) and the widescreen shadow is not under test. */
++Snes *g_snes;
++CpuState g_cpu;
++void snes_sync_master_clock(Snes *snes, uint64_t master_clock) { (void)snes; (void)master_clock; }
++static unsigned shadow_writes;
++void WsShadowOnVramWrite(uint16_t address, uint16_t value) { (void)address; (void)value; ++shadow_writes; }
++
++static Snes s_test_snes;
++static Ppu s_test_ppu;
++
++static void set_vmain(Ppu *p, uint8_t vmain, uint16_t word) {
++  ppu_write(p, 0x15, vmain);
++  ppu_write(p, 0x16, (uint8_t)word);
++  ppu_write(p, 0x17, (uint8_t)(word >> 8));
++}
++
++int main(void) {
++  Ppu *p = &s_test_ppu;
++  memset(&s_test_snes, 0, sizeof(s_test_snes));
++  g_snes = &s_test_snes; s_test_snes.ppu = p; g_ppu = p;
++  ppu_reset(p);
++  p->inidisp = 0x80; /* forced blank: VRAM is writable on every line */
++
++  /* Increment after the high byte (VMAIN bit 7): one word per store. */
++  s_test_snes.vPos = 225; ppu_rasterBeginPicture(p);
++  s_test_snes.vPos = 230;
++  set_vmain(p, 0x80, 0x1000);
++  WriteRegWord(0x2118, 0xbeef);
++  WriteRegWord(0x2118, 0x1234);
++  CHECK(p->vram[0x1000] == 0xbeef && p->vram[0x1001] == 0x1234);
++  CHECK(p->vramPointer == 0x1002);
++
++  /* The field's replay starts from the field's own start (no words yet) and
++   * must reproduce both words from the journal alone. */
++  s_test_snes.vPos = 225; ppu_rasterFieldBoundary();
++  CHECK(ppu_rasterReplayReady());
++  ppu_rasterRenderBegin(p);
++  CHECK(p->vram[0x1000] == 0 && p->vram[0x1001] == 0);
++  ppu_rasterApplyLine(p, 0);
++  CHECK(p->vram[0x1000] == 0xbeef && p->vram[0x1001] == 0x1234);
++  ppu_rasterRenderEnd(p);
++  CHECK(p->vram[0x1000] == 0xbeef && p->vramPointer == 0x1002);
++  CHECK(shadow_writes == 4); /* one per byte, as for two byte stores; the replay adds none */
++
++  /* Increment after the low byte: the high byte lands in the next word, as
++   * two byte stores put it. */
++  set_vmain(p, 0x00, 0x2000);
++  WriteRegWord(0x2118, 0x5678);
++  CHECK(p->vram[0x2000] == 0x0078 && p->vram[0x2001] == 0x5600);
++  CHECK(p->vramPointer == 0x2001);
++
++  puts("VRAM word store: PASS two byte writes, journaled for the field's replay, VMAIN increment rule");
++  return 0;
++}
 diff --git a/tests/run_c_tests.sh b/tests/run_c_tests.sh
-index 36cf549e..c36bdd35 100644
+index 36cf549e..b6238189 100644
 --- a/tests/run_c_tests.sh
 +++ b/tests/run_c_tests.sh
 @@ -171,6 +171,21 @@ echo "=== complete beam picture memory and port replay ==="
@@ -2991,6 +3118,17 @@ index 36cf549e..c36bdd35 100644
  echo "=== SPC700 DIV and ADDW ==="
  "$CC" -std=c11 -Wall -Wextra -Werror -O1 \
      -Wno-error=unknown-pragmas -Wno-error=comment \
+@@ -820,3 +904,10 @@ echo "=== DMA snapshot layouts ==="
+     "$ROOT/runner/src/snes/dma.c" \
+     -Wl,--gc-sections -lm -o "$OUT/dma_snapshot_test"
+ "$OUT/dma_snapshot_test"
++
++echo "=== 16-bit VRAM stores reach the raster journal ==="
++"$CC" $RTL_UNIT_FLAGS "$ROOT/tests/ppu/vram_word_store_test.c" \
++    "$ROOT/runner/src/snes/ppu.c" "$ROOT/runner/src/snes/ppu_legacy.c" \
++    "$ROOT/runner/src/snes/hd_jobs.c" \
++    -Wl,--gc-sections -lm -o "$OUT/vram_word_store_test"
++"$OUT/vram_word_store_test"
 diff --git a/tests/runtime_dispatch/known_lle_entry_test.c b/tests/runtime_dispatch/known_lle_entry_test.c
 index 0c09142e..e4e91d5c 100644
 --- a/tests/runtime_dispatch/known_lle_entry_test.c
