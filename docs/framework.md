@@ -5,6 +5,10 @@ not upstream yet are one file, `framework/snesrecomp.patch`. `tools/regen.sh` ap
 `tools/apply-framework-patch.sh`, so a clean clone needs only `git submodule update --init --recursive`. The submodule
 then shows as modified, which `.gitmodules` ignores (`ignore = dirty`).
 
+Since 2026-12-05 the patch is snesrecomp `develop` on our fork (`r-bin/snesrecomp`): main plus the five round-2 PR branches
+([pr/round2-progress.md](pr/round2-progress.md)). Check: `git diff --binary <pin> develop` in a framework clone equals the
+patch byte for byte (`c9535fc5`, 2026-12-05).
+
 To run on another checkout of the framework, set `SNESRECOMP_ROOT` for `regen.sh` and pass `-DSNESRECOMP_ROOT=...` to CMake. It
 is used as it is, unpatched.
 
