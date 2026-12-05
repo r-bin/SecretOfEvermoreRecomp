@@ -21,7 +21,7 @@ Upstream: https://github.com/RetroPortingToolKit/snesrecomp. Measured 2026-11-07
 | 9 | [09-native-region-paced.md](09-native-region-paced.md) | — | **pushed** 2026-12-05 to the fork, branch `round2/native-region-paced` `0aa8f1c6` on main `11d58148` (test fix + PR 8 + frameless entry as a build option); not opened | — (performance) | Open it with the link in the file, then close #283 and fill in the number here |
 | 10 | [10-sdsp-sync.md](10-sdsp-sync.md) | — | **pushed** 2026-12-05 to the fork, branch `round2/dsp-voice-fidelity` `a9f74adc` on main `11d58148` (+ build option `SNESRECOMP_HLE_DSP_MIX`, since main gave native builds the sample-level mixer); not opened | — (sync, S-DSP side) | Open it with the link in the file, fill in the number here |
 | 11 | [11-register-fidelity.md](11-register-fidelity.md) | — | **pushed** 2026-12-05 to the fork, branch `round2/register-fidelity` `0d83bd0a` on main `11d58148` (7 commits); not opened. Replaces the drafts `round2/ppu-register-fidelity` and `round2/auto-joypad-enable` | — | Open it with the link in the file, fill in the number here |
-| 12 | [12-vram-word-journal.md](12-vram-word-journal.md) | — | **draft** 2026-12-05, local branch `round2/vram-word-journal` on main `11d58148` (1 commit `f8e8d0d5`, not pushed) | — (picture) | Owner's OK: push, open |
+| 12 | [12-vram-word-journal.md](12-vram-word-journal.md) | — | **pushed** 2026-12-05 to the fork, branch `round2/vram-word-journal` `f8e8d0d5` on main `11d58148` (1 commit); not opened | — (picture) | Open it with the link in the file, fill in the number here |
 
 **Why each one, and the doubts:**
 

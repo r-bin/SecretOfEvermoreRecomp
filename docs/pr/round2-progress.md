@@ -47,7 +47,7 @@ Round 2 is **finished locally and delivered nowhere**. Each PR, and the fix that
 | [09](09-native-region-paced.md) | native share: compiled I/O, jump tables, opt-in frameless entry | snesrecomp PR | `round2/native-region-paced` `0aa8f1c6` | yes | **yes** (fork, 2026-12-05) | not opened yet (link in [09](09-native-region-paced.md); replaces #283's old text) |
 | [10](10-sdsp-sync.md) | S-DSP sync: BRR offset, RAM accesses at their own cycle | snesrecomp PR | `round2/dsp-voice-fidelity` `a9f74adc` | yes | **yes** (fork, 2026-12-05) | not opened yet (link in [10](10-sdsp-sync.md)) |
 | [11](11-register-fidelity.md) | PPU/CPU register rules + late auto-joypad enable | snesrecomp PR | `round2/register-fidelity` `0d83bd0a` | yes | **yes** (fork, 2026-12-05) | not opened yet (link in [11](11-register-fidelity.md)) |
-| [12](12-vram-word-journal.md) | tiles drawn a frame late: 16-bit `STA $2118` went past the raster journal | snesrecomp PR | `round2/vram-word-journal` `f8e8d0d5` | yes | no | none |
+| [12](12-vram-word-journal.md) | tiles drawn a frame late: 16-bit `STA $2118` went past the raster journal | snesrecomp PR | `round2/vram-word-journal` `f8e8d0d5` | yes | **yes** (fork, 2026-12-05) | not opened yet (link in [12](12-vram-word-journal.md)) |
 | [05](05-brightness-rule.md) | MesenCE's brightness rule (+ shader fix) | snesrecomp PR | `round2/brightness-rule` | yes | no (fix not pushed) | #281, changes requested |
 | — | replay 07's 3 frames: compare runs keep the hardware sprite limit | recomp glue, not a PR ([sprite-limits-in-compare.md](../imperfections/sprite-limits-in-compare.md)) | `round2/to-develop` `89565f5` (`CmpInit`, `src/game_rtl.c`) | yes | no | — |
 
@@ -153,6 +153,9 @@ in the flight show the ship over the rotated, scaled ground, the room before it 
 
 ## Log
 
+- 2026-12-05: PR 12 prepared (round 2 "PR 4"): pushed to the fork (`f8e8d0d5`, on main `11d58148`);
+  `vram_word_store_test.c` (clang `-flto -Wl,-dead_strip`) passes on it, fails on main at the replay check (line 52).
+  PR text written as Summary / Evidence / Merge Danger. Not opened.
 - 2026-12-05: PR 11 prepared (round 2 "PR 3"): pushed to the fork (`0d83bd0a`, on main `11d58148`); its tests 8 passed
   on it, 7 failed on main; the full `test_beam_events.py` has main's own 4 link failures (frame-driver tests). PR text
   written as Summary / Evidence / Merge Danger. Not opened.
