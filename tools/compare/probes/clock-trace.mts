@@ -23,9 +23,10 @@ function run(env: Record<string, string>) {
         const lines = (rest + chunk.toString()).split('\n');
         rest = lines.pop()!;
         for (const l of lines) {
-            const m = /^\[(a?cyc)\] f=\d+ pc=\$([0-9A-F]+) .*?start=(\d+)/.exec(l);
+            // The interpreter's line has the end clock (`now=`) and the charge (`master_delta=`); the compiled one the start.
+            const m = /^\[(a?cyc)\] f=\d+ pc=\$([0-9A-F]+) (?:.*?start=(\d+)|.*?master_delta=(\d+) now=(\d+))/.exec(l);
             if (!m) continue;
-            const st = +m[3];
+            const st = m[3] !== undefined ? +m[3] : +m[5] - +m[4];
             if (st >= from && st <= until) out.push([parseInt(m[2], 16) & 0x7FFFFF, st, m[1]]);
         }
     } }, () => {});
@@ -43,6 +44,8 @@ const hx = (n: number) => '$' + n.toString(16).toUpperCase().padStart(6, '0');
 console.log(`native ${N.length} instructions, interp ${I.length} in [${from}, ${until}]`);
 for (let i = 0; i < Math.min(N.length, I.length); i++) {
     if (N[i][0] === I[i][0] && N[i][1] === I[i][1]) continue;
+    // A refresh stall booked one instruction later on one side is a blip (the next instruction agrees again): skip it.
+    if (i + 1 < Math.min(N.length, I.length) && N[i][0] === I[i][0] && N[i + 1][0] === I[i + 1][0] && N[i + 1][1] === I[i + 1][1]) continue;
     for (let j = Math.max(0, i - ctx); j <= Math.min(i + 3, N.length - 1, I.length - 1); j++)
         console.log(`${j === i ? '>' : ' '} #${j} native ${hx(N[j][0])} ${N[j][1]} ${N[j][2].padEnd(4)} (+${j ? N[j][1] - N[j - 1][1] : 0})   interp ${hx(I[j][0])} ${I[j][1]} (+${j ? I[j][1] - I[j - 1][1] : 0})`);
     process.exit(0);
