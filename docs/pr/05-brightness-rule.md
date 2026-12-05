@@ -1,9 +1,12 @@
 # 5. MesenCE's brightness rule as an option
 
-**Status:** open, **changes requested** (mstan's review on https://github.com/RetroPortingToolKit/snesrecomp/pull/281): the HD Mode 7
-GLSL path still rounds, so "MesenCE parity" depends on the renderer. Upstream asks us either to call the switch software-only or to
-make the shader follow it, with a test. Answered in code on 2026-11-29: commit `1bb9ba19` on the local `brightness-rule-main` makes
-the shader follow the switch and tests it (below). **Not pushed, reply not posted.** Independent of the other PRs: it touches only `ppu_brightness.h`, `ppu.c` and the brightness test.
+**Status:** pushed, not opened (2026-12-05: branch `round2/brightness-rule` `4b194663` on the fork r-bin/snesrecomp, two
+commits on main `11d58148`: `2e357aae` the switch, `4b194663` the shader follows it; create link:
+https://github.com/RetroPortingToolKit/snesrecomp/compare/main...r-bin:snesrecomp:round2/brightness-rule?expand=1).
+It answers mstan's review on https://github.com/RetroPortingToolKit/snesrecomp/pull/281 (changes requested: the HD Mode 7
+GLSL path still rounds). Two ways to deliver it, owner's choice: open the new PR with the link and close #281 pointing to
+it (as 09 replaces #283), or force-push `4b194663` onto #281's branch `brightness-rule-main` and post the reply below.
+Independent of the other PRs: it touches only `ppu_brightness.h`, `ppu.c`, `hd_gpu.c` and two tests (5 files, +38/-4).
 
 Branch: `brightness-rule-main` in the fork: `acb298dc` on main `e9c20732` (2026-11-10, pushed), then `1bb9ba19` (2026-11-29, local
 only; the older `brightness-rule` is `53406604` on the
@@ -19,7 +22,8 @@ software renderer.
 | (before 2026-11-29) | mstan requests changes: the GLSL shader ignores the switch |
 | 2026-11-29 | re-checked on main `f970cbfb`; `1bb9ba19` (shader follows the switch, GPU test under both rules) committed locally and tested; reply drafted |
 | 2026-12-05 | rebased onto main `11d58148` without conflicts as `round2/brightness-rule` (`2e357aae` + `4b194663`, the same two changes); `ppu_brightness_test` and the brightness C sections pass there |
-| next | owner's OK: push `brightness-rule-main` to the fork (`1bb9ba19` on top of the PR, or force-push the rebased pair), post the reply below |
+| 2026-12-05 | pushed `round2/brightness-rule` `4b194663` to the fork; `ppu_brightness_test` passes on it (clang, `run_c_tests.sh`'s command); the new test does not compile on main `11d58148` (`g_ppu_brightness_truncate` undeclared). `ppu_hd_gpu_test` not re-run on `11d58148` (needs a hand build; no commit since `f970cbfb` touches `hd_gpu.c`'s shader or the brightness code) |
+| next | owner: open the new PR (link above) and close #281, or force-push onto #281 and post the reply |
 
 ## What works
 
@@ -121,3 +125,57 @@ Not for sync: it changes no memory, only the picture. It is required for a pictu
 ## Not game specific?
 
 Yes. One integer expression, no game value.
+
+## PR title
+
+Brightness: MesenCE's truncating rule as an option, on every renderer
+
+## PR text (2026-12-05, replaces #281)
+
+````markdown
+Replaces #281 (rebased onto `11d58148`, plus the review fix: the GLSL shader follows the switch).
+
+## Summary
+
+`ppu_brightness_level` rounds in the 5-bit domain (bsnes). MesenCE truncates (`c * l / 15`). Checked against MesenCE,
+every fade differs by one 5-bit step and hides any other picture difference. New switch, off by default:
+
+```diff
++int g_ppu_brightness_truncate = 0;          /* ppu.c; a host sets it before the first frame */
+ ppu_brightness_level(c, l)                  /* optimized cache, compatibility, Mode 7 lines, raster jobs */
+-  v = (2*c*l + 15) / 30
++  v = g_ppu_brightness_truncate ? c*l/15 : (2*c*l + 15) / 30
+ hd_gpu.c composition shader                 /* HD Mode 7 above 1x on GL */
+-  lv = (2*q*cfg.w+15)/30
++  lv = brightness_truncate != 0 ? q*cfg.w/15 : (2*q*cfg.w+15)/30   /* uniform from the switch */
+```
+
+Default rounding is unchanged on every path.
+
+## Evidence
+
+- `ppu_brightness_test` (no ROM): both software renderers under the truncating rule (colour 1 at brightness 10 -> 0,
+  rounded 8).
+  **Before (main):** the switch does not exist. **After:** `ppu_brightness_test: ok`.
+- `ppu_hd_gpu_test` (Apple M4, GL; shader vs CPU raster jobs) now runs its 32-seed scene loop once per rule.
+  **Before (old shader):** truncating pass fails, 50,805 of 1,379,760 samples differ.
+  **After:** passes, 1,044 ROI comparisons, 303 texel-edge samples (the usual rate). `validate_hd_glsl.py` passes every program.
+- Secret of Evermore replays vs MesenCE 2.2.1, picture at every NMI: with the switch every brightness difference is gone
+  (replay 01: 428 of 8,592 frames differ with the default rule, 140 with the switch; the rest is another cause, fixed
+  separately, after which 0).
+
+## Merge Danger
+
+**Door:** two-way
+
+An opt-in global; revert is one commit pair.
+
+**Blast Radius:** none
+
+Off by default: every renderer computes exactly what it did. With it on, only brightness levels 1-14 change by at most one
+5-bit step.
+````
+
+## Reply on #281 (if it is updated instead)
+
+Use the "Answer for the review" above, changing the re-check line to: "Rebased onto main `11d58148`: `ppu_brightness_test: ok`."
