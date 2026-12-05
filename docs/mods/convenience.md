@@ -10,8 +10,8 @@ mashing** (with the Jaguar Ring you run by default and running costs no charge; 
 
 | Feature | What the player gets | Option |
 |---|---|---|
-| Instant loads | The black screen between rooms, the title's black stretches and every soundbank upload to the sound chip run as fast as the computer allows | *Fades too* (off): the fade out and in around a load as well |
-| Run without mashing | With the Jaguar Ring the Boy and the Dog run whenever they move, and running leaves the charge gauge alone. Holding the run button walks; charging an attack walks. Without the ring: vanilla | — |
+| Instant loads | The black screen between rooms, the title's black stretches and every soundbank upload to the sound chip take no time | *Fades* (Fast): the fade out and in around a load. Fast: four times as fast, still smooth; Skip: none; Normal: the game's pace |
+| Run without mashing | With the Jaguar Ring the Boy and the Dog run whenever they move, running costs no charge and the gauge fills as while walking. Holding the run button walks; charging an attack walks. Without the ring: vanilla | — |
 | Hold to talk | A text box goes on while the talk button is held (B in Configuration 1), one box per frame, instead of waiting for a new press each time. Choice boxes still need their own press | *Frames per box* (0-60, default 0): how long each box stays while the button is held |
 
 ## How it works
@@ -21,9 +21,10 @@ Facts: everscript-vscode `docs/disassembly/engine-core/player-movement.md` §1, 
 `dialogue_token_bytecode_interpreter`.
 
 - **Instant loads.** `GameRunOneFrame` (src/game_rtl.c) runs a host frame's field through `SoeLoadsRunFrame`: after
-  the field, while the picture is black (INIDISP forced blank or brightness 0; with *Fades too* below 15) or `$0E4C` is
-  nonzero (the high byte of RESIDENT_SOUNDBANK_ID, set while `$8C:8236` streams a soundbank), it runs further fields in
-  the same host frame for up to 12 ms. Each field is the one the game runs anyway (the glue already enables extended
+  the field, while the picture is black (INIDISP forced blank or brightness 0) or `$0E4C` is nonzero (the high byte of
+  RESIDENT_SOUNDBANK_ID, set while `$8C:8236` streams a soundbank), it runs further fields in the same host frame until
+  the picture shows (at most 250 ms, so a long black screen still answers). A fade (brightness below 15 that moved
+  within 16 fields) shows every 4th field with *Fades* = Fast, runs through like black with Skip, at pace with Normal. Each field is the one the game runs anyway (the glue already enables extended
   frame timing, so the APU follows the master clock across them); the host shows only the last. Audio queued
   meanwhile is trimmed by `RtlAudioSetFastForward` when it ends. No guest memory differs, hence `presentation_only`.
   A host-frame `wait` in a headless script spans more game time while it is on.
@@ -31,7 +32,7 @@ Facts: everscript-vscode `docs/disassembly/engine-core/player-movement.md` §1, 
   `SoeRunFieldFrame`: only in the field loop's own tick (per_frame_field_tick called from `$8E:E543`), with the ring
   (`$2262` bit 1), the controlled actor (`$0F42`) free (`+$10 & $21` clear), it sets the run button `$0B23` in `$0104`,
   or clears it when the player holds it or charges (actor `+$12` bit `$0800` with `$0B25` held). The new `hle` at the
-  run step `$90:82A8` (`HleRunStep`) then goes on at `$90:8279`, the run animation, past the stamina code. With the
+  run step `$90:82A8` (`HleRunStep`) then goes on at `$90:8279`, the run animation, past the stamina code; `SoeRunRecharge` then does the tick's stamina recharge (`$8F:CC50`), which the tick skips while the run animation's mode bit is set. With the
   feature off it runs the ROM's first instruction (`LDY $4C`, cost-exact) and the compiled body.
 - **Hold to talk.** The new `hle` at per_frame_field_tick's entry `$8E:E41E` (`HleFieldTick`) reads the JSL's return
   address at S+1. From one of the dialogue's four button waits (`$8C:A233`, `$8C:A27D`, `$8C:A2E2`, `$8C:A392`) and with
