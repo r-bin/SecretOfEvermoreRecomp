@@ -1401,12 +1401,13 @@ static void ldy_4c_first(CpuState *cpu) {
 /*
  * $90:82A8, the run step (JML from the Boy's control at $8F:CE85 and the Dog's; ends in the run animation). With the
  * convenience mod's "Run without mashing" and the Jaguar Ring the ROM code goes on at $90:8279, the run animation,
- * past the stamina part (src/soe_convenience.c). Otherwise the ROM's routine.
+ * past the stamina part, recharging the gauge instead (src/soe_convenience.c). Otherwise the ROM's routine.
  */
 RecompReturn HleRunStep(CpuState *cpu) {
     stats_init();
-    if (SoeRunWithoutStamina() && interp_bridge_in_lle_scheduler()) {
+    if (SoeRunWithoutStamina() && interp_bridge_in_lle_scheduler() && dp_in_wram(cpu, 0x4D)) {
         s_bind[RUN_STEP].c++;
+        SoeRunRecharge((uint16_t)(g_ram[(uint16_t)(cpu->D + 0x4C)] | g_ram[(uint16_t)(cpu->D + 0x4D)] << 8));
         return interp_bridge_lle_yield_unwind(cpu, (uint32_t)cpu->PB << 16 | 0x8279);
     }
     const bool plain = !cpu->emulation && !cpu->x_flag && dp_in_wram(cpu, 0x4D);

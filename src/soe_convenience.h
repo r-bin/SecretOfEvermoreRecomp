@@ -25,4 +25,7 @@ void SoeRunFieldFrame(void);
  * takes 4 a frame, and below 0 releases the run button). */
 bool SoeRunWithoutStamina(void);
 
+/* The same step, for the running entity: the stamina recharge the tick skips while it runs. */
+void SoeRunRecharge(uint16_t entity);
+
 #endif

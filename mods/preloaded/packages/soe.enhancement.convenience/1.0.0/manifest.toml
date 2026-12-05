@@ -15,7 +15,7 @@ rom_sha256 = "17c864a76d498feb6479eee8e7d6807b951c66225033228622bb66754baab1db"
 [[feature]]
 id = "loads"
 name = "Instant loads"
-description = "Black screens between rooms and the music's upload to the sound chip go by as fast as the computer can run them. The game itself runs exactly as without it: only fewer of its frames are shown (src/soe_convenience.c)."
+description = "Black screens between rooms and the music's upload to the sound chip take no time, and the fades around them run four times as fast. The game itself runs exactly as without it: only fewer of its frames are shown (src/soe_convenience.c)."
 group = "Convenience"
 default_enabled = false
 presentation_only = true
@@ -23,15 +23,24 @@ presentation_only = true
 [[option]]
 feature = "loads"
 id = "fades"
-label = "Fades too"
-description = "Also speed up the fade out and in around a load, not only the black screen between them."
-type = "boolean"
-default = false
+label = "Fades"
+description = "The fade out and in around a load. Fast: four times as fast, still a smooth fade. Skip: straight from the room to the next one. Normal: at the game's pace."
+type = "choice"
+default = "fast"
+[[option.choice]]
+value = "fast"
+label = "Fast"
+[[option.choice]]
+value = "skip"
+label = "Skip"
+[[option.choice]]
+value = "normal"
+label = "Normal"
 
 [[feature]]
 id = "run"
 name = "Run without mashing"
-description = "With the Jaguar Ring the Boy and the Dog run by themselves and running costs no charge. Hold the run button to walk; while you charge an attack you walk too. Without the Jaguar Ring nothing changes. Changes the game."
+description = "With the Jaguar Ring the Boy and the Dog run by themselves; running costs no charge and the gauge fills as it does while walking. Hold the run button to walk; while you charge an attack you walk too. Without the Jaguar Ring nothing changes. Changes the game."
 group = "Convenience"
 default_enabled = false
 
