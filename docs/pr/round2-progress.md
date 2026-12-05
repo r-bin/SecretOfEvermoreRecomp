@@ -45,7 +45,7 @@ Round 2 is **finished locally and delivered nowhere**. Each PR, and the fix that
 | # | Fix | Kind | Branch / commit | In combined build | Pushed | Upstream PR |
 |---|---|---|---|---|---|---|
 | [09](09-native-region-paced.md) | native share: compiled I/O, jump tables, opt-in frameless entry | snesrecomp PR | `round2/native-region-paced` `0aa8f1c6` | yes | **yes** (fork, 2026-12-05) | not opened yet (link in [09](09-native-region-paced.md); replaces #283's old text) |
-| [10](10-sdsp-sync.md) | S-DSP sync: BRR offset, RAM accesses at their own cycle | snesrecomp PR | `round2/dsp-voice-fidelity` | yes | no | none |
+| [10](10-sdsp-sync.md) | S-DSP sync: BRR offset, RAM accesses at their own cycle | snesrecomp PR | `round2/dsp-voice-fidelity` `a9f74adc` | yes | **yes** (fork, 2026-12-05) | not opened yet (link in [10](10-sdsp-sync.md)) |
 | [11](11-register-fidelity.md) | PPU/CPU register rules + late auto-joypad enable | snesrecomp PR | `round2/register-fidelity` | yes | no | none |
 | [12](12-vram-word-journal.md) | tiles drawn a frame late: 16-bit `STA $2118` went past the raster journal | snesrecomp PR | `round2/vram-word-journal` `f8e8d0d5` | yes | no | none |
 | [05](05-brightness-rule.md) | MesenCE's brightness rule (+ shader fix) | snesrecomp PR | `round2/brightness-rule` | yes | no (fix not pushed) | #281, changes requested |
@@ -153,6 +153,8 @@ in the flight show the ship over the rotated, scaled ground, the room before it 
 
 ## Log
 
+- 2026-12-05: PR 10 prepared: pushed to the fork (`a9f74adc`, on main `11d58148`), pytest 7 passed on it; the two new tests
+  fail on main `11d58148` (171 timing failures, BRR offset 0); PR text rewritten as Summary / Evidence / Merge Danger. Not opened.
 - 2026-12-05: PR 09 prepared: pushed to the fork (`0aa8f1c6`, on main `11d58148`, still upstream's newest), pytest 58 passed on it; PR text names #283 as replaced. Not opened.
 - 2026-12-05: state of every PR written down ([State](#state-2026-12-05)). Picture fixed earlier the same day: PR 12 and
   the compare's sprite limits.
