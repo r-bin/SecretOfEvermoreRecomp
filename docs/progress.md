@@ -8,6 +8,28 @@ figures are the tier statistic, compiled against interpreted, with instructions 
 (`node tools/compare/full.mts`, native and `--interpreted`, the picture with `--fade`; `tools/compare/probes/run-stats.mts --stats`). How to reproduce:
 [testing.md](testing.md).
 
+## The goals at a glance (2026-12-05)
+
+A rating of how far each goal of [roadmap.md](roadmap.md) is reached, 0 = not started, 10 = done as the roadmap defines
+it. It is a judgement from the measurements on this page and the sources named; rate again when a row's evidence changes.
+
+| Goal | Rating | Where it stands | What is missing |
+|---|---|---|---|
+| **WRAM sync** (identical to MesenCE, clock for clock) | **9/10** | Replays 01 and 02 (and the local 05, 06, 07) identical at every NMI in WRAM, VRAM, CGRAM, OAM, SRAM, ARAM, S-DSP state and the picture (below) | The ENDX read on 02 from NMI 18,503 ([imperfections/dsp-endx-read.md](imperfections/dsp-endx-read.md)); the sample stream is not compared; it holds only on the framework patch |
+| **100 % native** (nothing in the interpreter) | **9/10** | 99.70 % of replay 01 compiled or C, 99.51 % compiled alone ([roadmap.md](roadmap.md) §6) | 74 interpreter-only variants, the first instruction of bound routines, block moves; on plain upstream main without our PRs 41.6 % ([research/bound-c-on-main.md](research/bound-c-on-main.md)); PRs 9-12 pushed, not opened ([pr/README.md](pr/README.md)) |
+| **100 % C** (every routine as readable reconstructed C) | **1/10** | 19 routines bound and proven of 1,448 recorded running (1.3 %); they run 53.7 % of replay 01's instructions, mostly the two NMI waits; the plan exists ([c-port.md](c-port.md), [todo/readable-c.md](todo/readable-c.md)) | Generated glue, C calling ROM code, bus access for C (P1), then the hot set and every subsystem |
+| **The whole game proven** | **2/10** | About 9 minutes of play in sync: power-on through the attract demo, a new game to Prehistoria | Milestone checks, a full-game recording checked by events, one synced replay per act ([roadmap.md](roadmap.md) §3) |
+| **Tests and CI** | **4/10** | `ctest`: tool tests, reset, save state, replays 01 and 02 against stored MesenCE runs | No CI on push; native against interpreted and the runtime tripwires not yet standing checks ([roadmap.md](roadmap.md) §4) |
+| **Upstream** (our framework changes in snesrecomp) | **5/10** | PRs 1, 2, 6 and 7 merged; 3 obsolete; 4 open; 5 changes requested | PRs 5, 9, 10, 11, 12 pushed to the fork, not opened (owner's OK) |
+| **Mods and player features** | **5/10** | Six mods built in (`mods/preloaded/packages/`): widescreen, adaptive HUD, convenience, practice cheats, debug overlay, combat RNG; save states | Rewind, "all mods off equals vanilla" as a test ([roadmap.md](roadmap.md) §10) |
+| **First release** | **1/10** | `release.yml` and the package script exist | License and copyright not settled, never built or tested on Windows or Linux, no player README, no tag ([roadmap.md](roadmap.md) §1, §5) |
+
+**Overall: 5/10.** The core of a recomp, a native build that plays exactly as the reference emulator, is nearly done
+(sync and native share 9/10 each). The third goal, readable C, has only begun (1/10), and nothing is released or proven
+beyond 9 minutes of play.
+
+## Replays
+
 | Replay | NMIs | WRAM, VRAM, CGRAM, OAM, SRAM | ARAM | S-DSP registers | S-DSP state | Picture, MesenCE's brightness rule | Native |
 |---|---|---|---|---|---|---|---|
 | `01-no-inputs-1-loop` | 8,592 | **identical at every NMI** | **identical** | **identical** | **identical** | **identical at every NMI** | 99.70 % |
