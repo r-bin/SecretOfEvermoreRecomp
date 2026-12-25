@@ -11,18 +11,20 @@ the left, 3D on the right) and did not know what had been repaired. After them f
 | Rating | 5 | 4 | 3 | 2 | 1 |
 |---|---|---|---|---|---|
 | Judge, 122 rooms | 0 | 8 | 63 | 50 | 1 |
-| with the repairers' own ratings where there is one | 0 | 36 | 65 | 20 | 1 |
+| with the repairers' own ratings where there is one | 0 | 36 | 76 | 10 | 0 |
 
 **No room is a 5.** Not judged: `0x15` (a test map) and the four flat pictures `0x50` `0x53` `0x61` `0x6A`.
 
 ## What to do next
 
-1. The rooms that are still at 2, below. The last round stopped before `0x6B` `0x67` `0x64` `0x72` `0x71` `0x7E` and before the threes from `0x54` `0x55` `0x56` `0x5A` `0x60` on; `0x52` and `0x7D` are half done.
+1. The rooms that are still at 2, below. The last round stopped before `0x67` and before the threes from `0x54` `0x55` `0x56` `0x5A` `0x60` on; `0x52` and `0x7D` are half done.
 2. Three causes that no line of a room cures:
    - `0x5D`: `Cut` in `src/soe_maps3d_side.c` takes the wall beside the southern way out for a small step, because the floor's profile ends at the map's edge, and mirrors its paint round the corner.
    - `0x59`: `M3dStone` puts ground hidden under a rim at height 0 even between a path at 48 and a top at 96, and the side is then drawn as a board.
    - `0x4E`, `0x4C`: a slanting wall end shares one sheet with the wall behind it. It wants a panel of its own in the room's description.
 3. `0x3B`: orange spikes where the shore steps down a cell; `0x3E`: the lower half of both jets; `0x39`: the clock tower has no western side; `0x3A`: jamb and floor of the western doorway do not meet.
+4. `0x14`: `lab.mts flat 14@218,106` differs in 1.26 % of the dots, above the limit of 1 %; it did before 2026-12-25 too. Nobody has looked for the cause.
+5. The light: `0x79` is a quarter darker than 2D. `0x02` is by almost half in a tour; whether the story's scene is too, nobody has measured.
 
 ## Rooms
 
@@ -30,13 +32,13 @@ Coordinates are room pixels. "(code)" and "(shape)" say where the cause was foun
 
 | Room | Judge | After | What is left |
 |---|---|---|---|
-| `0x00` | 2 | – | Floor beside the walls eaten into black 8 px squares, space shows through: 336 to 365,720 to 800 and 110 to 220; comes and goes (**cured since: leftovers of the room before**, not rated again) |
+| `0x00` | 2 | 3 | Looked at again: floor whole, brightness as in 2D. Grating walls hide the Boy half at 350,770; loose piece of grating at 410,745 |
 | `0x01` | 2 | 3 | Steps at both ends of the balcony, 155,140 and 275,140, and a thin slot along its rail; yellow and blue patch (bug 132) not touched |
-| `0x02` | 2 | – | House less than half as bright as in 2D (measured 24 against 58); balcony rails at 200,420 and 390,420 are fans (**cured since: dark rooms are not darkened further**, not rated again) |
+| `0x02` | 2 | 2 | Looked at again and measured: 60 % as bright as 2D in the tour (it was 41 %), 112 % with the light off. The tour has the Boy and the Dog in the room; the story's scene has not, and `lone` in `LightUp` brightens only that: measure it there before changing the light. Balcony rails at 200,420 and 390,420 are fans |
 | `0x03` | 3 | – | Balcony rails at 75,420 and 260,420 are fans; bushes at 300,618 and 20,630 missing |
 | `0x04` | 2 | 3 | Squares of sand between the rows at the eastern border, 350 to 410,150 to 300; the lamp draws a dark oblong on the crowns at 330,130 |
 | `0x05` | 2 | 3 | At 2,182 the crown hides the Boy (as before); front striped sideways; dark square 80 to 110,215; 272 to 304,270 and 386,8 not tried |
-| `0x06` | 2 | – | Crown missing in a rectangle, toothed blue water instead, 1130 to 1290,790 to 830; black holes in the pit 1200 to 1280,980 to 1015 (**crown and pit repaired since**, not rated again) |
+| `0x06` | 2 | 3 | Looked at again: crown and pit whole, water paler and greyer than in 2D |
 | `0x07` | 3 | 4 | Nothing noted: both posts are round with their caps again, the rope is whole |
 | `0x08` | 2 | 2 | Gate 715 to 755,355 to 440 open: walls and slopes of the shape |
 | `0x09` | 3 | 4 | Decks still dark |
@@ -50,7 +52,7 @@ Coordinates are room pixels. "(code)" and "(shape)" say where the cause was foun
 | `0x11` | 3 | 4 | Nothing noted: the green flame and the hood are right again |
 | `0x12` | 3 | – | A stretched plank stands upright in the northern archway, 995,40 to 127 |
 | `0x13` | 2 | 3 | Black slits west of the stairs, 176 to 190,90 to 215 (not tried) |
-| `0x14` | 1 | – | Both side stairs, railings and pipes are splinters, 120 to 160 and 290 to 340,380 to 475; desks and shelves crushed (**stairs, table and globe repaired since**, not rated again) |
+| `0x14` | 1 | 3 | Looked at again from six places: stairs, railings, table, globe and pipes whole. Side walls near black; `flat` 1.24 % at 218,106 |
 | `0x16` | 3 | – | Loose grey squares hang in the wall's openings, 379,50 and 454,87; pale scraps along the eastern root, 750 to 815,975 to 1090 |
 | `0x17` | 2 | 2 | Upper exits 462,410 and 2,390: Boy seen again (at 2,390 cut in two by the edge of the opening). 462,554: still nothing of him, cause in the shape. A dark scrap of rock hangs at the picture's upper edge when one stands in the lower exits |
 | `0x18` | 3 | 4 | The foot of the second red leg is drawn out a little, 64 and 320,185 |
@@ -126,29 +128,29 @@ Coordinates are room pixels. "(code)" and "(shape)" say where the cause was foun
 | `0x60` | 3 | – | Warm light on the back wall ends in a hard upright edge at 135,20 to 80; black slit in it at 214,40 to 90 |
 | `0x62` | 3 | – | Roofs of the outer wagons 95 to 160 and 560 to 690,30 to 115 torn open into fans; seen only when the camera stands high |
 | `0x63` | 3 | – | Both side walls run past the room's south end as wooden spears, about 545 and 675,300 to 345 |
-| `0x64` | 2 | – | Three black holes in the floor: 120,150 beside the left pyramid, 275,150 beside the right one, 168,108 between the columns |
+| `0x64` | 2 | 3 | Looked at again, nothing changed: the "holes" are the shadows painted beside the pyramids. Left: the side walls in the west and east are streaked and nearly black |
 | `0x65` | 3 | – | Water full of dark and pale squares with hard steps, 1220 to 1270,850 to 930, 1100 to 1200,1520 to 1578; milky, 2D near black |
 | `0x66` | 3 | – | Leaves on the southern slope 180 to 300,530 to 580 pulled into streaks and yellow shards; damage digits torn at 118,558 |
 | `0x67` | 2 | – | Claw 610 to 800,545 to 715 cut into jumping slats; thorn hedges 150 to 240,150 to 220, 390 to 465,215 to 300 in pieces |
 | `0x68` | 2 | 4 | Described anew: beach 0, lower ledge 100, paths and deck 195, upper ledges 330. Stern, windows, ladders and rails straight; six places looked at |
 | `0x69` | 3 | – | Upper terrace 560 to 700,100 to 145: moss strips and dark stair-shaped teeth in the paving; root blade stands at 625,660 to 760 |
-| `0x6B` | 2 | – | Rocks beside the path: black holes at 75 to 110,295 to 310, black wedges at 214,400, 170,520, 260,310, ridges in steps and fins |
+| `0x6B` | 2 | 3 | Both ridges beside the path lie level, only free boulders stand; no folds and wedges. One brown square under the edge of the western crown, 16 to 32,288 |
 | `0x6C` | 4 | – | A square of paler grass stands up at 200 to 215,195 to 210 |
 | `0x6D` | 2 | 4 | Boss whole from three places; its shell is one trunk, no water between the parts |
 | `0x6E` | 3 | – | Black squares behind the heads of the armours at the great pillar, 322 and 390,765; torches bleached to white blots |
 | `0x6F` | 3 | – | Flames of the wall torches float over the carpet, 15 pixels beside their holders: 38 and 442,165, 38 and 442,310 |
 | `0x70` | 3 | – | Tower beside the bridges, 450 to 500,340 to 440: battlement falls in pieces onto the wall, its corner stones fanned out |
-| `0x71` | 2 | – | Brown strips lie across the carpet at 825,1400 and 1290,970; grey boards hang loose at 560 to 610,440 to 540; black spikes at 1850,720 |
-| `0x72` | 2 | – | Black with a torn edge covers carpet, floor and pillars at 540 to 590,290 to 400 and 270 to 300,560 to 620 |
+| `0x71` | 2 | 3 | Free pillars are solid up to their black tops, the carpet goes on behind them. Not touched: boards at 560 to 610,440 to 540 with black slits, spikes beside the stairs 1850,720 |
+| `0x72` | 2 | 3 | Tops of the corridor pillars stand at their height, no scraps of carpet under the torches. Left: a dark patch with a toothed edge on the floor at 430 to 458,560 to 640 |
 | `0x73` | 3 | – | Red pipe above the grating 1390,130 torn to stumps; dark bars over the brick above gratings 280,60 and 1744,320 |
-| `0x74` | 2 | – | A third darker than 2D: rock, cages, skulls, stairs hardly legible; barrels at 640,520 a black lump; black slits beside the stairs 760,680 (**brightness cured since**, not rated again) |
+| `0x74` | 2 | 3 | Looked at again: as bright as 2D. A veil of mist over cages and skulls; barrels at 640,520 not seen from the two places looked at |
 | `0x75` | 3 | – | Both red pipes break off in a black arc above the parapet at 185,440 and 325,440; wall candles 184,95 and 275,135 sit in black notches |
 | `0x76` | 3 | – | Tree crowns cut by straight edges, 560,600 to 660 and 530,620 to 660, squares of hedge beside them; turf plates on the rock 705,730 |
 | `0x77` | 3 | – | Second pair of stage curtains 85 and 390,60 to 170 torn into dark strips; red spikes in the black at 95,370 |
 | `0x78` | 2 | 3 | Fire upright, shelf and window flat. Curtains beside the bay lean outwards; window scraps in the dark at 130 and 360,480 not touched |
-| `0x79` | 2 | – | Green slime became brown, glaring water; the Boy stands in it to the chest (1690,1150 to 1214); black wedges at 0 and 1800,325 (**the slime is slime again**, not rated again) |
-| `0x7A` | 2 | – | Green fall 110,170 to 230 gone but for a pale scrap; bright slime is brown water; rock slab like a wing at 215,20 to 130 (**the slime is slime again**, not rated again) |
+| `0x79` | 2 | 3 | Looked at again: slime is slime, paler than in 2D and without its scales; the room is 75 % as bright; the Boy stands in it to the waist |
+| `0x7A` | 2 | 3 | Looked at again: fall and slab right. Slime paler than in 2D; paint of the eastern rock streaked beside the stairs, 250,60 to 160 |
 | `0x7B` | 2 | 4 | Crate at 48 to 72,325 split along its edge; ivy in the east lies flat, 1560,500 |
 | `0x7C` | 2 | 4 | Points of roofs that begin on the last rows stand alone in the dark, 440 and 1120,945; rails of the stairs taper at their feet, 1530,600 and 490,430 |
 | `0x7D` | 2 | – | Pale slabs of wall stand free as spikes: 1235,40 to 130, 1035,480, 100,1090, 420,770 to 850; white splinters at the table 60,930 to 1000 |
-| `0x7E` | 2 | – | Pipe above the machine broken at 335,160, the two pieces stand apart; machine near black; stripes on the floor doubled at 1240 and 1375,400 |
+| `0x7E` | 2 | 3 | Gratings lie on their walls once. Left: machines in the acid too dark, the pipe at 335,160, narrow grey plates beside the walls at 1216 and 1376,350 |

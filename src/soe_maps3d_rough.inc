@@ -726,7 +726,7 @@
 { 0x6B, kRoughTree, 224, 80, 304, 170, 0, 1 << 2 },
 { 0x6B, kRoughTree, 128, 0, 368, 60, 0, 1 << 2 },
 { 0x6B, kRoughTree, 0, 96, 48, 172, 0, 1 << 2 },
-{ 0x6B, kRoughTree, 0, 272, 64, 380, 0, 1 << 2 },
+{ 0x6B, kRoughTree, 0, 272, 64, 376, 0, 1 << 2 },
 { 0x6B, kRoughTree, 320, 208, 416, 282, 0, 1 << 2 },
 { 0x6B, kRoughTree, 352, 256, 416, 316, 0, 1 << 2 },
 { 0x6B, kRoughTree, 416, 160, 480, 282, 0, 1 << 2 },
@@ -737,13 +737,12 @@
 { 0x6B, kRoughFlat, 224, 476, 244, 544, 0 },
 { 0x6B, kRoughFlat, 12, 460, 32, 544, 0 },
 { 0x6B, kRoughFlat, 32, 436, 64, 480, 0 },
-{ 0x6B, kRoughPost, 64, 300, 96, 336, 336 },   /* boulders without an even foot */
-{ 0x6B, kRoughPost, 192, 336, 248, 368, 368 },
 { 0x6B, kRoughPost, 256, 336, 316, 396, 396 },
 { 0x6B, kRoughPost, 48, 480, 80, 512, 512 },
-{ 0x6B, kRoughPost, 48, 512, 100, 544, 540 },
-{ 0x6B, kRoughPost, 176, 368, 208, 416, 416 },
-{ 0x6B, kRoughPost, 160, 500, 208, 544, 540 },
+{ 0x6B, kRoughFlat, 64, 272, 128, 428, 0 },
+{ 0x6B, kRoughFlat, 0, 380, 112, 544, 0 },
+{ 0x6B, kRoughFlat, 160, 336, 256, 544, 0 },
+{ 0x6B, kRoughCard, 16, 416, 32, 464, 0, 1 << 7 },
 { 0x6B, kRoughFlat, 224, 160, 256, 192, 0 },   /* a loose scrap over the abyss */
 { 0x04, kRoughTree, 144, 32, 368, 112, 80, 1 << 2 },   /* the wood round the ring of stone: one row for each cluster of the drawing, cut where a wider one begins below */
 { 0x04, kRoughTree, 144, 112, 368, 176, 64, 1 << 2 },
@@ -944,13 +943,6 @@
 { 0x7E, kRoughCard, 672, 272, 896, 352, 9, 1 << 1 | 1 << 3 },
 { 0x7E, kRoughFlat, 672, 352, 896, 400, 0, 1 << 1 | 1 << 3 },
 { 0x7E, kRoughSide, 1216, 224, 1248, 288, 0 },   /* plain plates for all sides: the vents of the wall ran round the corners */
-{ 0x7E, kRoughPost, 1296, 208, 1344, 224, 288 },   /* the gratings on top of the inner walls: half of each lay on the floor behind them */
-{ 0x7E, kRoughPost, 1376, 208, 1424, 224, 288 },
-{ 0x7E, kRoughPost, 1472, 208, 1520, 224, 288 },
-{ 0x7E, kRoughPost, 1200, 336, 1248, 352, 416 },
-{ 0x7E, kRoughPost, 1296, 336, 1344, 352, 416 },
-{ 0x7E, kRoughPost, 1376, 336, 1424, 352, 416 },
-{ 0x7E, kRoughPost, 1472, 336, 1520, 352, 416 },
 { 0x6E, kRoughCard, 208, 544, 240, 592, -1, 1 << 4 },   /* flags, just before the wall */
 { 0x6E, kRoughCard, 320, 544, 352, 592, -1, 1 << 4 },
 { 0x6E, kRoughCard, 368, 544, 400, 592, -1, 1 << 4 },

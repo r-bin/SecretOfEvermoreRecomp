@@ -143,6 +143,10 @@ int M3dBlockDot(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32
     if (card && !card->sign && !card->tube && !card->wall && card->h > 0 && one && card->colours >> (one >> 4) & 1) {
         /* A statue on its plinth: behind it the artist put filler, the ground goes on as beside it. */
         *under = two;
+        /* Floor of its own there, the same as right above or below the thing (behind a torch at a pillar): it stays, whatever carpet lies beside it. */
+        const int up = (card->y0 >> 4) - 1, down = (card->y1 + 15) >> 4, col = x >> 4;
+        for (int k = 0; k < 2 && two; k++)
+            if ((up - k >= 0 && w->bg2[(up - k) * cw + col] == w->bg2[row + col]) || (down + k < w->cells_h && w->bg2[(down + k) * cw + col] == w->bg2[row + col])) return 1;
         for (int k = 1; k < 10; k++) {
             const int at = x + (k & 1 ? -16 : 16) * ((k + 1) / 2);
             if (at < 0 || at >= w->w || CardAt(at, y)) continue;

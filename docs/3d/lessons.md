@@ -165,3 +165,6 @@ nothing to do with it. Found by a build with `-fsanitize=address`; then the line
 - **Only different rooms can be toured at the same time:** a run's folder is named after its room.
 - **`tiles.mts` would now change more than one asks for:** it takes in the rooms described since it last ran (36 became 40). Look at that change by itself before it is committed.
 - **A lit thing on a lifted wall is a `panel`, not an entry of `things.json`:** as a thing it stayed behind the wall.
+- **After the second wrong guess, print what the rule decides for that one cell.** The dark squares of `0x71` took three guesses and three builds; one line written to a file showed that the floor was right all along and another rule painted over it.
+- **What a guess left behind goes out again** once the real cause is found, or the next reader takes it for a rule with a reason.
+- **`flat` above 1 %: run it with the committed code before looking for the fault in your own.**

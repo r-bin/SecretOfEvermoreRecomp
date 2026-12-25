@@ -25,7 +25,7 @@ stay flat sprites, and the game notices nothing of it. Imperfections are fine; a
 | Painted shadows replaced by real ones | in `0x0A` `0x0C` `0x3E`; everywhere else both show | [tiles](tiles.md) |
 | Height maps of all rooms, and the spots that look wrong in them | 123 rooms, `tools/renderer/heights.mts` | [heights](heights/README.md) |
 | Speed at 3x, the owner's settings | about half the time of 2026-12-24 (eight rooms, median 48 %) | [speed](../renderer/speed.md), [checks](../mods/maps3d.md) |
-| Every room judged beside the game's own picture | 122 rooms: none is a 5, 8 a 4, 63 a 3, 50 a 2, one a 1. 72 were repaired once more after that | [judged](judged.md) |
+| Every room judged beside the game's own picture | 122 rooms: none is a 5, 8 a 4, 63 a 3, 50 a 2, one a 1. 76 were repaired once more after that | [judged](judged.md) |
 | Seen by us | still pictures from headless runs only; the owner plays it in a window | |
 
 ## Start here

@@ -113,8 +113,11 @@ function program(): string {
     const s = statSync(EXE), dir = join(WORK, 'bin'), file = join(dir, `${s.ino}-${Math.round(s.mtimeMs)}`);
     if (existsSync(file)) return file;
     mkdirSync(dir, { recursive: true });
-    for (const f of readdirSync(dir)) rmSync(join(dir, f), { force: true, recursive: true });
-    copyFileSync(EXE, file, constants.COPYFILE_FICLONE);
+    for (const f of readdirSync(dir)) if (!f.startsWith(basename(file))) rmSync(join(dir, f), { force: true, recursive: true });
+    // Whole before it has its name: another tool may start it the moment it is there.
+    const mine = `${file}.${process.pid}`;
+    copyFileSync(EXE, mine, constants.COPYFILE_FICLONE);
+    renameSync(mine, file);
     try { execFileSync(file, ['--help'], { cwd: dir, stdio: 'ignore', timeout: 60000 }); } catch { /* only the first start counts */ }
     return file;
 }
@@ -123,7 +126,10 @@ function program(): string {
  * itself: so a few folders keep their link, whoever is free takes one, and what a run leaves is moved out of it. Several tools may ask at once. */
 function takePlace(): { dir: string; free: () => void } {
     const file = program(), home = join(WORK, 'places', basename(file));
-    if (!existsSync(home)) rmSync(join(WORK, 'places'), { recursive: true, force: true }), mkdirSync(home, { recursive: true });
+    if (!existsSync(home)) {
+        mkdirSync(home, { recursive: true });
+        for (const f of readdirSync(join(WORK, 'places'))) if (f !== basename(file)) rmSync(join(WORK, 'places', f), { recursive: true, force: true });
+    }
     for (let n = 0; ; n++) {
         const dir = join(home, String(n)), lock = join(home, `${n}.lock`);
         try { writeFileSync(lock, String(process.pid), { flag: 'wx' }); } catch {

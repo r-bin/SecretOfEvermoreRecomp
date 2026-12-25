@@ -106,6 +106,8 @@ One section per release, newest first; the release page shows it. `VERSION` name
 - 3D maps: light through stained glass has the glass's colours. The street of the first scene has upright houses, awnings and the same cinema as later.
 - 3D maps: the ship before the cliff stands on its beach, with decks, ladders and ledges at their real heights. The winged idol hangs on its wall again,
   the boss in the well is in one piece, and fire, shelf and window behind the throne stand straight.
+- 3D maps, castles and station: free pillars are solid up to their tops and the carpet goes on behind them, gratings lie on their walls only once. The rocks beside the
+  ravine's path no longer fold.
 - God mode: press Start in the field to take off in the Windwalker from anywhere. Hold B over a fire pit to land.
 - Not measured yet: the small pack's speed on slow machines, above all with widescreen and 3D maps.
 - **New mod, *Room tour*:** look at all 127 rooms, or only those you tick, in the order one plays them or shuffled. The ^ key (left of 1) goes to the next, Shift held walks through

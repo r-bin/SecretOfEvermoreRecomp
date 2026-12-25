@@ -117,7 +117,52 @@ static void HiddenFeet(M3dWorld *w)
     }
 }
 
-int M3dHalls(M3dWorld *w, int room, uint8_t *hangs)
+/* What BG1 draws over a floor nobody sees, black itself or with nothing but black below it, and with raised stone south of it: the top of the block goes on there. On the floor
+ * the black above a pillar was a torn sheet, and a grating lay there a second time. Painted rims and what hangs over a real floor stay where they are. */
+/* BG2 paints this cell in one colour: that is no floor. */
+static int Blank(const M3dWorld *w, const uint16_t *vram, uint32_t tiles2, int cell)
+{
+    const int first = M3dWorldDot(vram, tiles2, w->bg2[cell], 0, 0);
+    for (int k = 1; k < 256; k++) if (M3dWorldDot(vram, tiles2, w->bg2[cell], k & 15, k >> 4) != first) return 0;
+    return 1;
+}
+
+static const uint8_t *s_blank;      /* per cell: BG2 is all one colour there */
+static int Dark(const M3dWorld *w, int i) { return w->walk[i] && w->cover[i] && (w->plain[i] & kM3dBlackNode || w->ground[i] == kM3dVoid || s_blank[i / w->nodes_w / 4 * w->cells_w + i % w->nodes_w / 4]); }
+static void Crowns(M3dWorld *w, const uint8_t *stone, const int16_t *depth, int *todo, uint8_t *hangs, const uint16_t *vram, uint32_t tiles2)
+{
+    const int gw = w->nodes_w, n = gw * w->nodes_h, cells = w->cells_w * w->cells_h;
+    uint8_t *seen = calloc((size_t)n, 1), *blank = calloc((size_t)cells, 1);
+    if (!seen || !blank) { free(seen), free(blank); return; }
+    for (int c = 0; c < cells; c++) blank[c] = (uint8_t)Blank(w, vram, tiles2, c);
+    s_blank = blank;
+    for (int s = 0; s < n; s++) {
+        if (seen[s] || !depth[s] || !Dark(w, s) || w->high[s] > w->level[s] + kStep) continue;
+        int end = 1, south = 0, raised = 0, foot = 0;
+        float top = 0;
+        todo[0] = s, seen[s] = 2;
+        for (int k = 0; k < end; k++) {
+            const int i = todo[k], x = i % gw, near[4] = { i + gw < n ? i + gw : -1, x + 1 < gw ? i + 1 : -1, x ? i - 1 : -1, i - gw };
+            if (near[0] >= 0 && !w->walk[near[0]]) {
+                south++;
+                if (stone[near[0]] == 1 && w->high[near[0]] > w->level[i] + (float)depth[i] / 2) raised++, top = fmaxf(top, w->high[near[0]]), foot = i / gw + 1 > foot ? i / gw + 1 : foot;
+            }
+            /* Its edge is not black all through: two nodes more. */
+            for (int d = 0; d < 4 && (Dark(w, i) || seen[i] == 2); d++) if (near[d] >= 0 && !seen[near[d]] && w->walk[near[d]] && w->cover[near[d]] && depth[near[d]]) seen[near[d]] = (uint8_t)(Dark(w, i) ? 2 : 1), todo[end++] = near[d];
+        }
+        if (raised * 4 < south * 3 || !raised) continue;
+        for (int k = 0; k < end; k++) {
+            const int i = todo[k], up = foot - i / gw;
+            w->high[i] = fminf(w->level[i] + depth[i], top + (float)((up > 0 ? up : 0) * kM3dNode)), hangs[i] = 0;
+        }
+    }
+    /* And where nothing but black lies below the raised top, the block is solid: one looked in beneath it. */
+    for (int i = 0; i < n; i++) if (depth[i] && !w->walk[i] && w->cover[i] && w->ground[i] == kM3dVoid && w->high[i] > w->level[i] + (float)depth[i] / 2 && w->low[i] < w->high[i]) w->low[i] = w->high[i];
+    s_blank = NULL;
+    free(seen), free(blank);
+}
+
+int M3dHalls(M3dWorld *w, int room, uint8_t *hangs, const uint16_t *vram, uint32_t tiles2)
 {
     const int gw = w->nodes_w, gh = w->nodes_h, n = gw * gh;
     int next = 0, any = 0;
@@ -198,7 +243,7 @@ int M3dHalls(M3dWorld *w, int room, uint8_t *hangs)
             if (edge && w->walk[todo[k]]) w->low[todo[k]] = w->level[todo[k]];
         }
     }
-    if (stone && depth && todo) Machines(w, stone, depth, todo);
+    if (stone && depth && todo) Machines(w, stone, depth, todo), Crowns(w, stone, depth, todo, hangs, vram, tiles2);
     for (int i = 0; stone && i < n; i++) w->marks[i] = (uint8_t)((w->marks[i] & ~kM3dStone) | (stone[i] == 1));
     w->halls = stone && depth && todo;
     free(stone), free(depth), free(todo);
@@ -256,13 +301,15 @@ static int Hides(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, int c
 
 /* Behind a free pillar the artist left the wall it was copied from: the game never shows it, but in 3D the pillar's top leans away and it lies on the
  * floor. What BG1 hides wholly and nobody sees on an open floor anywhere in the room is painted like the nearest open floor. Below the pillar itself it
- * stays behind the pillar. Where the picture is black north of the wall it is black behind it too. */
+ * stays behind the pillar. Where the picture is black north of the wall it is black behind it too, unless the floor goes on beside it on both
+ * sides: the pillar stands free. */
 void M3dHallBehind(M3dWorld *w, const uint16_t *vram, uint32_t tiles1)
 {
-    enum { kFar = 8 /* cells */, kWords = 0x2000, kOften = 4 /* cells: fewer, and it is a doorway's */, kShade = 12 /* nodes */ };
+    enum { kFar = 8, kWide = 3 /* cells */, kWords = 0x2000, kOften = 4 /* cells: fewer, and it is a doorway's */, kShade = 12 /* nodes */ };
     static const int kWay[4][2] = { { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 } };
     const int cw = w->cells_w, ch = w->cells_h, gw = w->nodes_w;
-    uint8_t *floor = calloc((size_t)(cw * ch), 1), seen[kWords] = { 0 };
+    uint8_t *floor = calloc((size_t)(cw * ch), 1), *free_of = calloc((size_t)(gw * w->nodes_h), 1), seen[kWords] = { 0 };       /* free_of: the floor goes on beside it, it is no wall */
+    if (!free_of) { free(floor); return; }
     for (int c = 0; floor && c < cw * ch; c++) {
         const int n = c / cw * 4 * gw + c % cw * 4;
         int open = !w->moving[c];
@@ -272,6 +319,14 @@ void M3dHallBehind(M3dWorld *w, const uint16_t *vram, uint32_t tiles1)
     }
     for (int c = 0; floor && c < cw * ch; c++) {
         const int n = c / cw * 4 * gw + c % cw * 4, word = w->bg2[c] & (kWords - 1);
+        /* Open floor on both sides: a pillar, no wall. */
+        int west = 0, east = 0;
+        for (int d = 1; d <= kWide; d++) west |= c % cw >= d && floor[c - d], east |= c % cw + d < cw && floor[c + d];
+        /* BG2 has the floor there itself: it stays, though what hides it is black. */
+        for (int k = 0; k < 16 && west && east && !w->moving[c] && seen[word] >= kOften; k++) {
+            const int i = n + (k >> 2) * gw + (k & 3);
+            if (w->cover[i] && w->walk[i] && w->high[i] >= w->low[i] + kStep) w->meant[i] |= 16, w->beside[i] = 0, free_of[i] = 1;
+        }
         if (!w->cover[n + gw + 1] || w->moving[c] || seen[word] >= kOften || !Hides(w, vram, tiles1, c)) continue;
         int to = -1;
         for (int d = 1; d <= kFar && to < 0; d++)
@@ -283,12 +338,12 @@ void M3dHallBehind(M3dWorld *w, const uint16_t *vram, uint32_t tiles1)
             const int i = n + (k >> 2) * gw + (k & 3);
             if (w->high[i] < w->low[i] + kStep && w->walk[i]) continue;
             if (!w->walk[i]) w->low[i] = fminf(w->low[i], w->high[i] - 1);
-            else if (to >= 0) w->meant[i] |= 16, w->beside[i] = ((to / cw - c / cw) * gw + to % cw - c % cw) * 4;
+            else if (to >= 0) w->meant[i] |= 16, w->beside[i] = ((to / cw - c / cw) * gw + to % cw - c % cw) * 4, free_of[i] = (west && east) || to / cw == c / cw;
         }
     }
     for (int i = 0; i < gw * w->nodes_h; i++) {
-        if (!w->cover[i] || w->high[i] < w->low[i] + kStep) continue;
+        if (!w->cover[i] || w->high[i] < w->low[i] + kStep || free_of[i]) continue;
         for (int k = 1, at = i - gw; k <= kShade && at >= 0 && w->cover[at]; k++, at -= gw) if (w->plain[at] & kM3dBlackNode) { w->meant[i] |= 48; break; }
     }
-    free(floor);
+    free(floor), free(free_of);
 }

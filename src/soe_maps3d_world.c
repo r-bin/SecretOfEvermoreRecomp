@@ -1516,7 +1516,7 @@ static int Measure(M3dWorld *w, int room, const uint16_t *vram, uint32_t tiles1,
     M3dStone(w, room, vram, tiles1, tiles2, cgram, hangs);
     M3dRavine(w, room, vram, tiles1, tiles2, hangs);
     w->halls = 0;
-    M3dHalls(w, room, hangs);
+    M3dHalls(w, room, hangs, vram, tiles2);
     /* A floor said by its colours (a pipe, a gutter) lies level, whatever hangs down to it from the wall. */
     for (int i = 0; i < gw * gh; i++) if (OnPlate(w, i) || (w->halls && rough.kind[i] == kRoughFlat + 1)) w->low[i] = w->high[i] = w->level[i], hangs[i] = 0;
     M3dHiddenFind(w, vram, tiles1, tiles2, cgram);

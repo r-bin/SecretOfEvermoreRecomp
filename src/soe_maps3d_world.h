@@ -51,7 +51,7 @@ int M3dShapeAlive(int room, float x, float y);      /* an animal or a person is 
 int M3dShapeBlock(int room, int *next, M3dBlock *b);
 /* A piece of the drawing on a plane of its own: its outline (x, y), a place (x, y, height), what the height gains per pixel, how far it bows. */
 typedef struct M3dPanel { int layers, points; const int16_t *point; float at[3], up[2]; int bow, alive, plane; } M3dPanel;
-int M3dHalls(struct M3dWorld *w, int room, uint8_t *hangs);      /* once the heights are found: rooms stamped into stone. 0: this is none */
+int M3dHalls(struct M3dWorld *w, int room, uint8_t *hangs, const uint16_t *vram, uint32_t tiles2);      /* once the heights are found: rooms stamped into stone. 0: this is none */
 void M3dHallBehind(struct M3dWorld *w, const uint16_t *vram, uint32_t tiles1);      /* what a free pillar hides is floor (w->beside) */
 void M3dHallGaps(const struct M3dWorld *w, M3dModel *m, int texture);      /* texture: the ground's */
 /* The sides nobody painted, in the paint of a front of the same material (soe_maps3d_side.c): its texture, painted; then, per model, taken off the sheet one by one. */

@@ -25,6 +25,8 @@ One line made these rooms upright that were cloths before. **Not for** `0x07` `0
 | The chasms between the halls are pieces of `Gap` ([terraces.md](terraces.md)), laid after the stone | no colour says where they end |
 | South of a floor the ground goes on dark (`M3dHallGaps`) | otherwise one looks through a slit into nothing |
 | Where the picture is black between that floor and the wall, it stays black there, and behind the wall too (`kM3dBlackNode`) | carpets and flagstones lay in the dark a second time, before every door sill of `0x71` |
+| BG1 over a floor nobody sees, black itself or with one plain colour of BG2 below it, belongs to the block's top when raised stone lies south of it (`Crowns`) | the black above a pillar lay on the floor as a torn sheet (`0x71` `0x72`), a grating lay there a second time (`0x7E`) |
+| With open floor on both sides, at most three cells away, a pillar stands free: there the floor goes on behind it, not the black | dark strips on the carpet of `0x71` |
 
 **A floor full of things that block the way** (`0x49`: girders, pipes, machines). Do not name what lies on the ground. One `Flat` line makes the whole floor level, whatever blocks the way, and
 only what really stands gets a line after it: three machines as `Block`, their pipes as `Tube` with the pipes' palettes, the lifting beam as `Beam`. 28 lines, and its jumps went from 19,661 to 523.
