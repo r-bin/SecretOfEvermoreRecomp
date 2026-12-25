@@ -56,7 +56,7 @@ Bark that runs on for more than a screen's height has no foot (a tree cut off by
 colours are undergrowth, the others the grass one walks on. In `0x1F` all of these share one palette: there only the bark's own graphics count.
 
 **Who lives in the well** (`0x6D`, `src/soe_maps3d_boss.c`). The boss is a drawing on BG1. It stands upright on its lowest row, and each of its parts (`Body`: shell, neck, claws, head) swells out by
-itself, bright paint a little more. Behind its back the sheet is cut. The `Grate` lies level, 12 pixels above the water, and who walks there walks on it.
+itself, bright paint a little more. The parts share one trunk that runs from the middle of one to the middle of the next, so no water shows between them. Behind its back the sheet is cut. The `Grate` lies level, 12 pixels above the water, and who walks there walks on it.
 
 ## Known faults
 

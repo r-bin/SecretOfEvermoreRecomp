@@ -10,7 +10,7 @@ stay flat sprites, and the game notices nothing of it. Imperfections are fine; a
 | Part | State | Page |
 |---|---|---|
 | Every room in 3D by a general rule and a line per room where it fails | 123 of 127 rooms; shapes are guesses. `0x50` `0x53` `0x61` `0x6A` stay flat: single pictures without a floor to build on | [world](../renderer/world.md) |
-| Rooms described by agents and by hand | 40 of 127 tell their things; 45 their space | below |
+| Rooms described by agents and by hand | 41 of 127 tell their things; 46 their space | below |
 | Light: flames, glowing and bubbling lava, spells, windows, act 4 weapons; ray-traced shadows | works | [light](../renderer/light.md) |
 | Shadows of clouds outdoors | works | [light](../renderer/light.md) |
 | Weather, sun, fog, sunbeams, sand, small animals | works, without sound | [weather](../renderer/weather.md) |
@@ -25,7 +25,7 @@ stay flat sprites, and the game notices nothing of it. Imperfections are fine; a
 | Painted shadows replaced by real ones | in `0x0A` `0x0C` `0x3E`; everywhere else both show | [tiles](tiles.md) |
 | Height maps of all rooms, and the spots that look wrong in them | 123 rooms, `tools/renderer/heights.mts` | [heights](heights/README.md) |
 | Speed at 3x, the owner's settings | about half the time of 2026-12-24 (eight rooms, median 48 %) | [speed](../renderer/speed.md), [checks](../mods/maps3d.md) |
-| Every room judged beside the game's own picture | 122 rooms: none is a 5, 8 a 4, 63 a 3, 50 a 2, one a 1. 69 were repaired once more after that | [judged](judged.md) |
+| Every room judged beside the game's own picture | 122 rooms: none is a 5, 8 a 4, 63 a 3, 50 a 2, one a 1. 72 were repaired once more after that | [judged](judged.md) |
 | Seen by us | still pictures from headless runs only; the owner plays it in a window | |
 
 ## Start here

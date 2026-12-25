@@ -11,15 +11,14 @@ the left, 3D on the right) and did not know what had been repaired. After them f
 | Rating | 5 | 4 | 3 | 2 | 1 |
 |---|---|---|---|---|---|
 | Judge, 122 rooms | 0 | 8 | 63 | 50 | 1 |
-| with the repairers' own ratings where there is one | 0 | 33 | 64 | 24 | 1 |
+| with the repairers' own ratings where there is one | 0 | 36 | 65 | 20 | 1 |
 
 **No room is a 5.** Not judged: `0x15` (a test map) and the four flat pictures `0x50` `0x53` `0x61` `0x6A`.
 
 ## What to do next
 
-1. The rooms that are still at 2, below. The last round stopped before `0x6B` `0x6D` `0x68` `0x67` `0x64` `0x78` `0x72` `0x71` `0x7E` and before the threes from `0x54` `0x55` `0x56` `0x5A` `0x60` on; `0x52` and `0x7D` are half done.
-2. Four causes that no line of a room cures:
-   - `0x58`: the winged idol is a sprite that hangs before the wall. `DrawSprites` stands a sprite on the row of its feet, so its plane lies behind the wall and is dropped.
+1. The rooms that are still at 2, below. The last round stopped before `0x6B` `0x67` `0x64` `0x72` `0x71` `0x7E` and before the threes from `0x54` `0x55` `0x56` `0x5A` `0x60` on; `0x52` and `0x7D` are half done.
+2. Three causes that no line of a room cures:
    - `0x5D`: `Cut` in `src/soe_maps3d_side.c` takes the wall beside the southern way out for a small step, because the floor's profile ends at the map's edge, and mirrors its paint round the corner.
    - `0x59`: `M3dStone` puts ground hidden under a rim at height 0 even between a path at 48 and a top at 96, and the side is then drawn as a board.
    - `0x4E`, `0x4C`: a slanting wall end shares one sheet with the wall behind it. It wants a panel of its own in the room's description.
@@ -116,7 +115,7 @@ Coordinates are room pixels. "(code)" and "(shape)" say where the cause was foun
 | `0x55` | 3 | – | Spiked rail breaks at the fence corners, first spans lie slanting on the floor, 15,155 and 1172,1126; lamps' gold on the canal has hard upright edges |
 | `0x56` | 3 | – | Corner of the bronze floor plate torn off, stands apart as a dark box, 1405,250; rail spans lie slanting over a black wedge, 0 to 25,892 |
 | `0x57` | 4 | – | Torch beside the free-standing gate hangs loose in the air, 1080,714; short gap in the rail at the gate's roof, 990,430 |
-| `0x58` | 2 | 2 | Both worst faults lie in the code: idol 205 to 335,25 to 100 missing; black arrows and missing torches at the way out, 160 to 208 and 320 to 368,496 to 528. Tried: `Gap` -96 over the black (smears the floor before the wall), torches as `Card` -1 (stay hidden) |
+| `0x58` | 2 | 4 | Idol hangs before its wall, the way out is whole and has its four torches. Tiny black remnants beside the upper two |
 | `0x59` | 2 | 2 | Hollow boxes at the western border gone, the path there is one level (seen from 2,306 and 30,370). Worst fault open (code): brown boards with sand painted on them for the sides of the rims, 48 to 72,784 to 850 and 656 to 672,1008 to 1090; splinters 600,1100 and black points 60,960 not cured |
 | `0x5A` | 3 | – | Fringe of hanging teeth along the eastern side of the upper cliff, 70 to 95,40 to 110; sand patch shredded into dark slivers, 0 to 25,205 |
 | `0x5B` | 3 | – | Sunlight makes burnt patches with hard stepped edges, 660 to 690,460 to 520; two dark ledges cross the flat rock, 325 to 430,112 |
@@ -131,11 +130,11 @@ Coordinates are room pixels. "(code)" and "(shape)" say where the cause was foun
 | `0x65` | 3 | – | Water full of dark and pale squares with hard steps, 1220 to 1270,850 to 930, 1100 to 1200,1520 to 1578; milky, 2D near black |
 | `0x66` | 3 | – | Leaves on the southern slope 180 to 300,530 to 580 pulled into streaks and yellow shards; damage digits torn at 118,558 |
 | `0x67` | 2 | – | Claw 610 to 800,545 to 715 cut into jumping slats; thorn hedges 150 to 240,150 to 220, 390 to 465,215 to 300 in pieces |
-| `0x68` | 2 | – | Ship's stern 270 to 480,390 to 440: windows of unequal size, the fourth sunk in; rope ladder at 60,210 to 260 crooked |
+| `0x68` | 2 | 4 | Described anew: beach 0, lower ledge 100, paths and deck 195, upper ledges 330. Stern, windows, ladders and rails straight; six places looked at |
 | `0x69` | 3 | – | Upper terrace 560 to 700,100 to 145: moss strips and dark stair-shaped teeth in the paving; root blade stands at 625,660 to 760 |
 | `0x6B` | 2 | – | Rocks beside the path: black holes at 75 to 110,295 to 310, black wedges at 214,400, 170,520, 260,310, ridges in steps and fins |
 | `0x6C` | 4 | – | A square of paler grass stands up at 200 to 215,195 to 210 |
-| `0x6D` | 2 | – | The boss is torn: seen from 318,446 or 190,450 water shows between shell and body at 175 to 245,370 to 380 |
+| `0x6D` | 2 | 4 | Boss whole from three places; its shell is one trunk, no water between the parts |
 | `0x6E` | 3 | – | Black squares behind the heads of the armours at the great pillar, 322 and 390,765; torches bleached to white blots |
 | `0x6F` | 3 | – | Flames of the wall torches float over the carpet, 15 pixels beside their holders: 38 and 442,165, 38 and 442,310 |
 | `0x70` | 3 | – | Tower beside the bridges, 450 to 500,340 to 440: battlement falls in pieces onto the wall, its corner stones fanned out |
@@ -146,7 +145,7 @@ Coordinates are room pixels. "(code)" and "(shape)" say where the cause was foun
 | `0x75` | 3 | – | Both red pipes break off in a black arc above the parapet at 185,440 and 325,440; wall candles 184,95 and 275,135 sit in black notches |
 | `0x76` | 3 | – | Tree crowns cut by straight edges, 560,600 to 660 and 530,620 to 660, squares of hedge beside them; turf plates on the rock 705,730 |
 | `0x77` | 3 | – | Second pair of stage curtains 85 and 390,60 to 170 torn into dark strips; red spikes in the black at 95,370 |
-| `0x78` | 2 | – | Fire in the fireplace 248,350 pulled into a red tongue across the pillar (stand at 86,318); bookshelf 250,110 bent; window scraps 130 and 360,480 |
+| `0x78` | 2 | 3 | Fire upright, shelf and window flat. Curtains beside the bay lean outwards; window scraps in the dark at 130 and 360,480 not touched |
 | `0x79` | 2 | – | Green slime became brown, glaring water; the Boy stands in it to the chest (1690,1150 to 1214); black wedges at 0 and 1800,325 (**the slime is slime again**, not rated again) |
 | `0x7A` | 2 | – | Green fall 110,170 to 230 gone but for a pale scrap; bright slime is brown water; rock slab like a wing at 215,20 to 130 (**the slime is slime again**, not rated again) |
 | `0x7B` | 2 | 4 | Crate at 48 to 72,325 split along its edge; ivy in the east lies flat, 1560,500 |

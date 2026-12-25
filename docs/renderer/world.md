@@ -101,6 +101,7 @@ layers (`FillBehind` in `src/soe_maps3d.c`). Each dot of the finished picture ca
 | Ground: everything else | more than 56 px behind it in a described room, never where the ground is a guess |
 | Another character | behind them |
 
+A figure that hangs on a wall (the winged idol of `0x58`) has its place on top of it and its picture below: `Hang` in `src/soe_maps3d.c` stands it upright just before what it is drawn over.
 Sprites of the highest priority treat roofs like ground (birds). Where nothing was built, the game's picture decides. A sprite of the two
 lowest priorities stays hidden where the game hides it.
 

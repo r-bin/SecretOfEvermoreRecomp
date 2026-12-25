@@ -1130,8 +1130,33 @@ static void FillBehind(int x0, int y0, int x1, int y1, uint32_t c, float depth, 
     }
 }
 
+/* What hangs on a wall (the winged idol of 0x58) has its place on top of it, where nobody walks, and its picture below that row: laid on the ground it would vanish
+ * behind the wall. It hangs upright, just before the foremost thing it is drawn over: the depth of that plane, 0: it stands on its feet like everybody. */
+static float s_hangs[kMaxOwners];
+static void Hang(void)
+{
+    enum { kRests = 8 };        /* pixels above the floor: less is a step */
+    static struct { int x, y; } was[kMaxOwners];
+    for (int i = 0; i < kMaxOwners; i++) {
+        const Owner *o = &s_now.owners.o[i];
+        s_hangs[i] = 0;
+        if (i >= s_now.owners.count) continue;
+        const int still = was[i].x == o->x && was[i].y == o->y, gx = o->x / kM3dNode, gy = o->y / kM3dNode, at = gy * s_world.nodes_w + gx;
+        was[i].x = o->x, was[i].y = o->y;
+        if (i < 2 || !still || o->shot || o->z || s_shown != &s_world_model || s_world.flat || gx < 0 || gy < 0 || gx >= s_world.nodes_w || gy >= s_world.nodes_h || s_world.walk[at]) continue;
+        const int x0 = s_sprites.box[i + 1].x0 + s_now.scroll_x, x1 = s_sprites.box[i + 1].x1 + s_now.scroll_x, y0 = s_sprites.box[i + 1].y0 + s_now.scroll_y, y1 = s_sprites.box[i + 1].y1 + s_now.scroll_y;
+        if (s_sprites.box[i + 1].x1 < 0 || y0 < o->y || fmaxf(s_world.low[at], s_world.cover[at] ? s_world.high[at] : 0) < LevelOf(o) + kRests) continue;
+        for (int y = y0 / kM3dNode; y <= y1 / kM3dNode && y < s_world.nodes_h; y++)
+            for (int x = x0 < 0 ? 0 : x0 / kM3dNode; x <= x1 / kM3dNode && x < s_world.nodes_w; x++) {
+                const int n = y * s_world.nodes_w + x;
+                s_hangs[i] = fmaxf(s_hangs[i], (float)((y + 1) * kM3dNode) + (s_world.cover[n] ? fmaxf(s_world.high[n], s_world.low[n]) : s_world.low[n]));
+            }
+    }
+}
+
 static void DrawSprites(const M3dCamera *camera, int w, int h)
 {
+    Hang();
     const int n = s_drawn_scale, extra = (s_drawn_w - 256) / 2, deep = camera->distance > 0;
     for (int sy = 0; sy < kLines; sy++)
         for (int sx = 0; sx < 256; sx++) {
@@ -1150,7 +1175,7 @@ static void DrawSprites(const M3dCamera *camera, int w, int h)
             }
             /* Above the feet the dot stands upright there; below them (a shadow) it lies on the ground. */
             const float x = (float)(sx + s_now.scroll_x), row = (float)(sy + s_now.scroll_y), feet = s_now.owners.o[owner].y;
-            const float wades = s_wades[owner], level = LevelOf(&s_now.owners.o[owner]) - wades, z0 = fmaxf(row, feet) + level, z1 = fmaxf(row + 1, feet) + level;
+            const float wades = s_wades[owner], level = LevelOf(&s_now.owners.o[owner]) - wades, hangs = s_hangs[owner], z0 = hangs > 0 ? hangs : fmaxf(row, feet) + level, z1 = hangs > 0 ? hangs : fmaxf(row + 1, feet) + level;
             float x0, y0, x1, y1, unused, d;
             if (wades > 0 && row >= feet) continue;             /* no shadow lies on the water where one breaks it */
             M3dProject(camera, x, z0 - row, z0, &x0, &y0, &d);
@@ -1177,6 +1202,11 @@ static void DrawSprites(const M3dCamera *camera, int w, int h)
 static void LogSeen(unsigned number, int w, int h)
 {
     if (!Log() || number % 10 || !s_now.owners.count || s_shown != &s_world_model) return;
+    if (atoi(getenv("SOE_MAPS3D_LOG")) > 1) for (int i = 2; i < s_now.owners.count; i++) {
+        const Owner *p = &s_now.owners.o[i];
+        fprintf(stderr, "[maps3d] %u owner %d at %d,%d height %d plane %d on %.0f, box %d,%d-%d,%d\n", number, i + 1, p->x, p->y, p->z, p->plane, LevelOf(p),
+                s_sprites.box[i + 1].x0 + s_now.scroll_x, s_sprites.box[i + 1].y0 + s_now.scroll_y, s_sprites.box[i + 1].x1 + s_now.scroll_x, s_sprites.box[i + 1].y1 + s_now.scroll_y);
+    }
     const Owner *o = &s_now.owners.o[0];
     int game = 0, here = 0;
     for (int sy = 0; sy < kLines; sy++) for (int sx = 0; sx < 256; sx++)

@@ -104,6 +104,8 @@ One section per release, newest first; the release page shows it. `VERSION` name
 - 3D maps, acts 3 and 4: the castles and the space station have upright walls. Flags, armour and lamps stand apart from them, windows throw rays, the giant pipes are
   round. Lamps, laser gates, heaters and vents give light, and so do displays while they are on. The lifting beams are columns of light with sparks, and the acid glows.
 - 3D maps: light through stained glass has the glass's colours. The street of the first scene has upright houses, awnings and the same cinema as later.
+- 3D maps: the ship before the cliff stands on its beach, with decks, ladders and ledges at their real heights. The winged idol hangs on its wall again,
+  the boss in the well is in one piece, and fire, shelf and window behind the throne stand straight.
 - God mode: press Start in the field to take off in the Windwalker from anywhere. Hold B over a fire pit to land.
 - Not measured yet: the small pack's speed on slow machines, above all with widescreen and 3D maps.
 - **New mod, *Room tour*:** look at all 127 rooms, or only those you tick, in the order one plays them or shuffled. The ^ key (left of 1) goes to the next, Shift held walks through

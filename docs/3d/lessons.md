@@ -159,3 +159,9 @@ nothing to do with it. Found by a build with `-fsanitize=address`; then the line
   room can be looked at this way for the same effort.
 - **Most of it is not needed.** Rooms share tiles. Chosen by how many new cells each room explains, 24 more rooms after the pilot cover 83 % of
   all cells of the game, 40 rooms 90 %. In that order: `04 77 2c 3f 4a 58 70 3e 5a 01 23 20 52 44 6c 03 34 6f 17 79 5d 07 64`.
+- **Heights that agree with each other are the right ones** (`0x68`): the length of each ladder gave the height of its ledge, and with those numbers the ship's keel, the scaffold and the cliff fell into place without a
+  correction. Before, all of it lay at 0 and every repair moved the fault elsewhere.
+- **A room that gets a description loses its lines in `soe_maps3d_rough.inc`.** Both apply, and the old `Post` rows raised strips of the new deck.
+- **Only different rooms can be toured at the same time:** a run's folder is named after its room.
+- **`tiles.mts` would now change more than one asks for:** it takes in the rooms described since it last ran (36 became 40). Look at that change by itself before it is committed.
+- **A lit thing on a lifted wall is a `panel`, not an entry of `things.json`:** as a thing it stayed behind the wall.

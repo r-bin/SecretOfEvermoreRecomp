@@ -149,23 +149,6 @@
 { 0x67, kRoughLimb, 592, 548, 736, 720, 48 },   /* the one leg that reaches the ground */
 { 0x67, kRoughGap, 208, 236, 240, 276, 0 },   /* the mud goes on behind the north-western corner of the plateau: a black hole gaped there */
 { 0x67, kRoughGap, 1372, 76, 1376, 144, 48 },   /* the last column of the southern cliff in the north-east: it stood out into the strip beyond the border as black bars */
-{ 0x68, kRoughTall, 0, 0, 0, 0, 128 },   /* ship before a cliff */
-{ 0x68, kRoughFlat, 128, 160, 640, 180, 0 },   /* the ship's yard is the bridge between two ledges: a straight board one walks on */
-{ 0x68, kRoughPost, 688, 372, 752, 432, 432 },   /* the pyramid of barrels in the east, */
-{ 0x68, kRoughPost, 736, 316, 768, 372, 384 },   /* the window with its little roof beside the cave, */
-{ 0x68, kRoughPost, 272, 264, 304, 336, 336 },   /* the deck's posts and rails, */
-{ 0x68, kRoughPost, 304, 308, 336, 336, 336 },
-{ 0x68, kRoughPost, 304, 288, 316, 308, 336 },
-{ 0x68, kRoughPost, 432, 264, 456, 336, 336 },
-{ 0x68, kRoughPost, 380, 308, 416, 336, 336 },
-{ 0x68, kRoughPost, 404, 288, 416, 308, 336 },
-{ 0x68, kRoughPost, 272, 384, 456, 400, 400 },
-{ 0x68, kRoughFace, 304, 240, 364, 304, 0 },   /* the cabin's front */
-{ 0x68, kRoughFace, 364, 240, 400, 260, 0 },
-{ 0x68, kRoughFace, 400, 240, 412, 304, 0 },
-{ 0x68, kRoughFlat, 304, 180, 412, 240, 64 },   /* and its roof */
-{ 0x68, kRoughFlat, 256, 336, 288, 384, 0 },   /* the deck reaches to the side of the ship */
-{ 0x68, kRoughFlat, 440, 336, 480, 384, 0 },
 { 0x6A, kRoughPicture, 0, 0, 0, 0, 0 },   /* a waterfall one falls down */
 { 0x6D, kRoughTall, 0, 0, 0, 0, 176 },   /* the bottom of a well, */
 { 0x6D, kRoughWell, 128, 276, 304, 452, 0 },   /* its mouth high above, */
