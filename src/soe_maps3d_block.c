@@ -13,7 +13,7 @@
 /* The upper board, the lower one and the post of a sign in the woods, on BG2 with the leaves around it: those are the first six colours. */
 static const uint32_t kSign[3] = { 0xDB1CD9C3, 0x83BF3A83, 0x906942B8 };
 static const uint32_t kPost = 0x906942B8;
-enum { kMaxBlocks = 24, kMaxCards = 96, kLeafColours = 6, kThick = 6, kStep = 16 };
+enum { kMaxBlocks = 24, kMaxCards = 96, kLeafColours = 6, kThick = 2, kStep = 16 };
 enum { kMaxTubes = 24, kTubeNodes = 768, kLeastRadius = 8, kOnWall = -1 };      /* kOnWall: a cutout's v, it hangs just before the wall */
 typedef struct Rect { int x0, y0, x1, y1, h, sign; float ground; int tube, colours, wall; } Rect;      /* tube: its number + 1 */
 /* A pipe is as thick as it is painted: a rectangle is as wide as its pipe, or a net of the usual thin ones. */
@@ -70,7 +70,9 @@ void M3dBlocksFind(const M3dWorld *w, int room, const uint16_t *vram, uint32_t t
     if (w->veil) return;
     for (const M3dRough *l; (l = M3dRoughOf(room, &next));) {
         const int wall = l->kind == kRoughCard && l->v == kOnWall;
-        const Rect r = { l->x0, l->y0, l->x1, l->y1, wall ? 0 : l->v, 0, 0, 0, l->colours, wall };
+        /* While a room changes, its number is new and the map in memory may still be the smaller one before. */
+        const Rect r = { l->x0, l->y0, l->x1 < w->w ? l->x1 : w->w, l->y1 < w->h ? l->y1 : w->h, wall ? 0 : l->v, 0, 0, 0, l->colours, wall };
+        if (r.x0 < 0 || r.y0 < 0 || r.x1 <= r.x0 || r.y1 <= r.y0) continue;
         if (l->kind == kRoughBlock && s_blocks < kMaxBlocks) s_block[s_blocks++] = r;
         if (l->kind == kRoughCard && s_cards < kMaxCards) s_card[s_cards++] = r;
         if (l->kind == kRoughTube && s_cards < kMaxCards && tubes < kMaxTubes) s_card[s_cards] = r, s_card[s_cards].tube = ++tubes, Swell(w, &s_card[s_cards++], vram, tiles1, tiles2);
@@ -222,7 +224,9 @@ void M3dBlocksStand(M3dWorld *w)
                 if (!OnTube(c, x, y)) continue;
                 w->low[i] = fminf(w->low[i], most), w->high[i] = fminf(w->high[i], most);
             }
-        M3dBlockShade(w, c->x0 + 4, c->x1 - 4, foot - 4, foot, c->ground + (float)(c->h + c->y1 - c->y0) * 0.8f);
+        /* What hangs high and is wider than tall (a rope over a river) is no wall: it throws no shadow of one. */
+        if (c->h < 32 || c->y1 - c->y0 > c->x1 - c->x0)
+            M3dBlockShade(w, c->x0 + 4, c->x1 - 4, foot - 4, foot, c->ground + (float)(c->h + c->y1 - c->y0) * 0.8f);
     }
 }
 

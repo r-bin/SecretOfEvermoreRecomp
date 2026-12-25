@@ -19,7 +19,7 @@ The mod [3D maps](../mods/maps3d.md) takes them out of the sheets and lets them 
 | Mushroom | an upright cutout. In the jungle it comes out of the grass, grows and goes back: the game redraws the tile, so each frame asks again which dots stand | grass |
 | The face that peeks out of a hole in a cliff, in `0x25` and `0x5B` | an upright cutout, only while it is there | the hole's dark |
 | Clipped hedge (`0x19` `0x76`) | a solid block with rounded shoulders, 1.7 times as high as drawn, or one would look over it (the owner's wish; seen flat it is as drawn). Its sides nobody drew are its own leaves, dark (`src/soe_maps3d_hedge.c`) | lawn; a tree's crown stays above it |
-| Signpost in the dark wood (`0x22`) | an upright cutout, 6 pixels thick (`src/soe_maps3d_block.c`) | leaves from the same tile |
+| Signpost in the dark wood (`0x22`) | an upright cutout, 2 pixels thick (`src/soe_maps3d_block.c`) | leaves from the same tile |
 | Fire pit | the ring of stones is round and at most 7 pixels high | the soil around it is ground, not stone |
 
 **What is a petal?** The leaf tiles use the lower half of their palette for green, petals the upper half. That one question separates them in
@@ -41,8 +41,10 @@ the canopy, so what lies there is painted as dark leaves. Not in the flat pictur
 
 **Named by a line of the room** ([world.md](world.md) §4), because no graphic tells it: a `Block` is a cuboid with the drawing on its top and front (the slab before the bridge in `0x1F`, the
 table of `0x0E`; one walks on the slab). A `Card` is an upright cutout (chairs, bowls on the table). A statue is a `Card` in its palette, on a `Block` if it has a plinth (`0x19`, `0x2B`): with a height and colours the ground beside it goes on behind it, because the artist left filler there. With the number -1 it hangs three pixels before the wall it is painted on, and the stone beside it goes on behind it: the flags of act 3's castles, the displays of `0x45`.
+What hangs 32 pixels high or more and is wider than tall (the rope over the river of `0x07`: a `Tube`) throws no shadow; it was a wall's.
 
-**Trees and woods** (`soe_maps3d_tree.c`). A crown lies partly on BG1, partly on BG2, so on two sheets it tore into squares. But a room's trees have a palette of their own: a `Tree` line gives a rectangle and that palette, and what has it on either layer stands upright on the lower edge, the trunk's foot. Behind it the nearest plain ground goes on. With a number the line is a wood: rows so high stand one behind the other. Single trees win over a wood's line, so give a trunk in a glade its own. Each tree also carries the leaves right over it, so no gap opens between two rows.
+**Trees and woods** (`soe_maps3d_tree.c`). A crown lies partly on BG1, partly on BG2, so on two sheets it tore into squares. But a room's trees have a palette of their own: a `Tree` line gives a rectangle and that palette, and what has it on either layer stands upright on the lower edge, the trunk's foot. Behind it the nearest plain ground goes on. With a number the line is a wood: rows so high stand one behind the other. Single trees win over a wood's line, so give a trunk in a glade its own. Each tree also carries the leaves right over it, so no gap opens between two rows. What goes on behind it is
+the nearest plain ground, never water, and leaves if they are as near as anything (`GroundOf`): trees on a bank stood on squares of river, trees in the undergrowth on squares of sand.
 The suits of armour there are plain cards. A number above 0 lifts it: that many rows south of its lower edge stands what carries it (the torches at the free pillars of `0x71`: holder on BG1, flame on BG2, each named by its palette). A `Tube` is a pipe (`0x14`, the walls of `0x46`; 48 pixels wide it is one of the giant ones, `0x75`): cut out along its outline and swollen with the
 distance to that outline, as a circle is, so a bend is as round as a straight piece. All three keep each dot where the game paints it, seen from straight above: what comes towards
 us rises by as much.

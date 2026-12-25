@@ -69,7 +69,11 @@ nobody described, where the wall rule already lifts it. A shaft is one tile over
 and pillars zigzagged.
 
 **Past the room's border** (`Border`) nobody painted anything, and with depth one looks there. The ground goes on at its height, mirrored, and
-fades out within 96 px.
+fades out within 96 px. Only as much of it goes on as is of one kind with the border (`OneKind`): as high, as covered, and painted or plain (`FindPlain`: a cell of one
+colour but for a few dots). A short stretch goes there and back again. Before, a whole wall with its windows and torches stood outside once more (`0x75` `0x02`).
+
+**Painted black is nothing.** Artists drew the dark outside a cave as black tiles, and as ground it got fog, brighter than the rock beside it, and lamps lit it. A cell that is
+black throughout (`kM3dPlainBlack`) gets neither.
 
 Rooms with a shape of their own (`shape.json`) keep it; walls there still follow the older limits of 40 and 72 px where the shape says nothing.
 
@@ -98,7 +102,12 @@ layers (`FillBehind` in `src/soe_maps3d.c`). Each dot of the finished picture ca
 | Another character | behind them |
 
 Sprites of the highest priority treat roofs like ground (birds). Where nothing was built, the game's picture decides. A sprite of the two
-lowest priorities stays hidden where the game hides it. Only the picture is concerned: where one can walk is the game's own collision, untouched.
+lowest priorities stays hidden where the game hides it.
+
+**The Boy and the Dog are never lost.** Where something hides a dot of theirs that the game shows, it shimmers through what stands before it, three parts of eight. A wall that
+rises in 3D swallowed them where the flat picture shows them whole, and one no longer knew where one was. Behind what hides them in the game too they stay hidden.
+
+Only the picture is concerned: where one can walk is the game's own collision, untouched.
 
 ## 4. What the rule cannot know
 
@@ -122,6 +131,21 @@ cheaper than a real description. Such a line never changes a room that has a sha
 | `Block` `Card` `Tube` | a cuboid, an upright cutout, a round pipe ([props.md](props.md)) |
 | `Body` `Grate` | a part of a creature that rises from the water, a grating level above it ([props.md](props.md)) |
 | `Picture` | left as the game draws it: no floor to stand a room on (a skyline, a waterfall) |
+| `Heaven` | painted sky or a painted far country: it keeps its brightness, no lamp lights it, no shadow falls on it. Only the light: its shape other lines say. In a room of `Sky` whatever is light blue or white between the towers is that by itself. Of BG2 alone; with 1 as its number of BG1 too (`0x52`). Past the border the room goes on mirrored, and its sky with it |
+
+**Trying a line** needs no build: `SOE_MAPS3D_ROUGH=<file>` reads a copy of `src/soe_maps3d_rough.inc` when the program starts, instead of the lines it was built with. Several people can try lines with one program.
+
+**What forty rooms taught about lines** (2026-12-25, seven testers):
+
+- The two that cured most: a `Face` over a whole front (temple, giant insect, pyramid, low rocks), and `Flat` for banks, planks and floors with fringed edges.
+- `Flat` does not hold down small things: gravel, rails and stones rise again after it (`M3dPieces`). `Sparks` with a rectangle does, for it is applied last.
+- `Flat` with a height lifts the blocked ground beside it as well. Look at the neighbours.
+- The southern rim of a cave or hall stood as a stair with floor behind it: one `Flat` over everything south of the floor (`0x2E` `0x30` `0x5E` `0x60` `0x63` `0x64`), across the whole width, or stripes appear.
+- The black outside may count as floor and then fights with the floor that goes on beneath the walls, in black squares: `Flat` at -2 (`0x00`).
+- `Gap` with a number below 0 raises the painted top of a wall one can walk up to, without making it floor: battlements (`0x5D`).
+- Leaves some other room describes beat `Drop` and `Flat`. `Gap` presses BG2 down, `Post` with a row far in the north BG1 (the wood at the foot of `0x19`).
+- A `Card` with a number up to 8 is drawn 2 pixels thick (6 gave candlesticks and chairs a comb on their upper edge), one with 9 or more has no thickness.
+- A torch on a free block needs a `Block` of its own before the block's line, or its flame is lost.
 
 `Giant`, `Shell`, `Leg`, `Limb` and `Tar` are in [giants.md](giants.md), those of a room with terraces in [terraces.md](terraces.md).
 
@@ -130,9 +154,10 @@ it, the best front of the room does (`CleanRun`, `FindFront`). **Under an awning
 
 ## When a room is measured again
 
-Finding all heights takes 20 to 75 ms, several frames. It happens when the room's grid or collision changes, and when one of its graphics is seen to move
+Finding all heights takes several frames ([speed.md](speed.md), 6). It happens when the room's grid or collision changes, and when one of its graphics is seen to move
 for the first time, because then it may be a flame or water. Only graphics that the room's two maps show count (`WatchTiles`): the watch once took in the
-characters' graphics too, and Bugmuck was measured 53 times in its first 400 frames. Late finds are gathered for 12 frames (`kGather`).
+characters' graphics too, and Bugmuck was measured 53 times in its first 400 frames. Late finds are gathered: a graphic somebody named (water, a flame) for 12 frames, one that merely moves for 12, 24, 48 and then 96 (`kGather`, `kPatience`), for each
+measuring is a frame that comes late. `0x25` was measured 13 times in its first six seconds, now 9 times.
 
 ## Known faults
 

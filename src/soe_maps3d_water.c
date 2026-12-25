@@ -16,7 +16,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-enum { kPriority = 0x2000, kSteps = 3, kBed = 32, kWaves = 256, kNet = 128, kNets = 32, kNetHold = 8 /* frames a picture of the net stays */, kMaxFalls = 32, kDrops = 160, kDropLife = 11, kMargin = 24, kNoise = 64, kStream = 32 /* frames one drift lasts */ };
+enum { kPriority = 0x2000, kSoftNet = 6, kSteps = 3, kBed = 32, kWaves = 256, kNet = 128, kNets = 32, kNetHold = 18 /* frames a picture of the net stays */, kMaxFalls = 32, kDrops = 160, kDropLife = 11, kMargin = 24, kNoise = 64, kStream = 32 /* frames one drift lasts */ };
 #define kStiff 0.085f            /* how fast waves run */
 #define kDeep 9.0f               /* pixels from the rim to full depth */
 #define kTarStiff 0.022f         /* tar: a push sinks back slowly, and no wave runs far */
@@ -48,6 +48,7 @@ static struct {
     uint32_t seed;
     unsigned time;
     int tar;                     /* the liquid is tar: thick, no wind on it, nothing to see through it */
+    float murk;                  /* 0 to 1: how far the water is slime, which one cannot see through */
 } s;
 
 /* What sort of water a place has. breeze: how high the wind's waves are; net: how clear the light on the bed is; loss: what a step leaves of a wave;
@@ -56,11 +57,11 @@ typedef struct Sort { float breeze, net, loss, foam, mirror; } Sort;
 static Sort SortOf(int room)
 {
     switch (M3dPlaceOf(room)) {
-    case kPlaceCoast: return (Sort){ 1.1f, 1, 0.982f, 1, -0.10f };
-    case kPlaceSwamp: case kPlaceBog: return (Sort){ 0.42f, 0.30f, 0.960f, 0, 0.12f };            /* thick and still, a dark mirror */
-    case kPlaceCave: case kPlaceDamp: case kPlaceHall: case kPlaceStation: case kPlaceDome: return (Sort){ 0.30f, 0.60f, 0.984f, 0, 0.08f };     /* no wind gets there */
-    case kPlaceForest: case kPlaceCastle: return (Sort){ 0.70f, 0.50f, 0.980f, 0.35f, 0.05f };
-    default: return (Sort){ 0.75f, 1, 0.982f, 0, 0 };
+    case kPlaceCoast: return (Sort){ 0.62f, 1, 0.965f, 1, -0.08f };
+    case kPlaceSwamp: case kPlaceBog: return (Sort){ 0.22f, 0.25f, 0.945f, 0, 0.12f };            /* thick and still, a dark mirror */
+    case kPlaceCave: case kPlaceDamp: case kPlaceHall: case kPlaceStation: case kPlaceDome: return (Sort){ 0.17f, 0.50f, 0.968f, 0, 0.08f };     /* no wind gets there */
+    case kPlaceForest: case kPlaceCastle: return (Sort){ 0.38f, 0.45f, 0.964f, 0.35f, 0.05f };
+    default: return (Sort){ 0.42f, 0.9f, 0.966f, 0, 0 };
     }
 }
 static Sort s_sort;
@@ -177,10 +178,11 @@ void M3dWaterFind(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint
     }
     memset(s.dots, 0, sizeof s.dots);
     for (int c = 0; c < cells; c++) for (int k = 0; IsWater(w->tile2[c]) && !IsShore(w->tile2[c]) && k < 64; k++) s.dots[M3dWorldDot(vram, tiles2, w->bg2[c], k % 8 * 2, k / 8 * 2)]++;
+    /* Pixels to the edge. The room's border is none: the water goes on there. */
     for (int y = 0; y < s.h; y++)
         for (int x = 0; x < s.w; x++) {
             const int cell = (y >> 4) * w->cells_w + (x >> 4), i = y * s.w + x;
-            const int one = w->apart || M3dSunken(w, cell) ? 0 : M3dWorldDot(vram, tiles1, w->bg1[cell], x, y), above = one && Wet(w, w->tile1[cell], one);
+            const int on = w->apart || M3dSunken(w, cell) ? 0 : M3dWorldDot(vram, tiles1, w->bg1[cell], x, y), one = on == w->backing[cell] ? 0 : on, above = one && Wet(w, w->tile1[cell], one);
             const int under = IsWater(w->tile2[cell]) && (!IsShore(w->tile2[cell]) || Wet(w, w->tile2[cell], M3dWorldDot(vram, tiles2, w->bg2[cell], x, y)));
             const int open = above || (under && (!one || w->moving[cell]));     /* nothing stands here */
             s.pool[i] = (uint8_t)(above || under);
@@ -188,24 +190,25 @@ void M3dWaterFind(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint
             const float drop = w->described && !isnan(w->said[0][node]) ? w->level[node] - w->said[0][node] : 0;
             s.sunk[i] = (uint8_t)(s.pool[i] ? M3dClamp(drop, 0, 255) : 0);
             s.shore[i] = (uint16_t)(!open ? y + 1 : y ? s.shore[i - s.w] : 0);
-            const int up = y ? s.rim[i - s.w] : 0, left = x ? s.rim[i - 1] : 0, least = (up < left ? up : left) + 1;
+            const int up = y ? s.rim[i - s.w] : 255, left = x ? s.rim[i - 1] : 255, least = (up < left ? up : left) + 1;
             s.rim[i] = (uint8_t)(!s.pool[i] ? 0 : least > 255 ? 255 : least);
-            const int by = y ? s.beach[i - s.w] : 0, at = x ? s.beach[i - 1] : 0, near = (by < at ? by : at) + 1;
+            const int by = y ? s.beach[i - s.w] : 255, at = x ? s.beach[i - 1] : 255, near = (by < at ? by : at) + 1;
             s.beach[i] = (uint8_t)(!open ? 0 : near > 255 ? 255 : near);
             if (!s.pool[i]) s.high[i] = s.speed[i] = s.z[i] = 0;
         }
     for (int i = s.w * s.h - 1; i >= 0; i--) {
-        const int right = i % s.w + 1 < s.w ? s.rim[i + 1] : 0, down = i + s.w < s.w * s.h ? s.rim[i + s.w] : 0, least = (right < down ? right : down) + 1;
+        const int right = i % s.w + 1 < s.w ? s.rim[i + 1] : 255, down = i + s.w < s.w * s.h ? s.rim[i + s.w] : 255, least = (right < down ? right : down) + 1;
         if (s.rim[i] > least) s.rim[i] = (uint8_t)least;
-        const int at = i % s.w + 1 < s.w ? s.beach[i + 1] : 0, by = i + s.w < s.w * s.h ? s.beach[i + s.w] : 0, near = (at < by ? at : by) + 1;
+        const int at = i % s.w + 1 < s.w ? s.beach[i + 1] : 255, by = i + s.w < s.w * s.h ? s.beach[i + s.w] : 255, near = (at < by ? at : by) + 1;
         if (s.beach[i] > near) s.beach[i] = (uint8_t)near;
     }
-    /* What falls into a pool lands in the lowest of its cells. Only what somebody named falls: foam on a shore moves too. */
+    /* What falls into a pool lands in the lowest of its cells. Only what somebody named falls: foam on a shore moves too. And it moves itself: a lily or a
+     * reed stands still on water that moves, and once threw rings all over the river. */
     s.falls = 0;
     for (int c = 0; c < cells && !w->tar && s.falls < kMaxFalls; c++) {
         const int below = c + w->cells_w;
-        const int falls = !w->apart && IsWater(w->tile2[c]) && w->moving[c] && Drawn(w, vram, tiles1, c) && w->tile1[c] && !IsWater(w->tile1[c]);
-        const int more = below < cells && IsWater(w->tile2[below]) && w->moving[below] && Drawn(w, vram, tiles1, below) && !IsWater(w->tile1[below]);
+        const int falls = !w->apart && IsWater(w->tile2[c]) && M3dMoves(tiles1, w->bg1[c]) && Drawn(w, vram, tiles1, c) && w->tile1[c] && !IsWater(w->tile1[c]);
+        const int more = below < cells && IsWater(w->tile2[below]) && M3dMoves(tiles1, w->bg1[below]) && Drawn(w, vram, tiles1, below) && !IsWater(w->tile1[below]);
         if (falls && !more) s.fall[s.falls].x = c % w->cells_w * 16, s.fall[s.falls++].y = c / w->cells_w * 16;
     }
     s.tar = w->tar;
@@ -252,13 +255,23 @@ void M3dWaterTouch(const M3dWorld *w, int who, float x, float row)
     s.wader[who].x = x, s.wader[who].y = row, s.wader[who].known = in;
 }
 
+/* Planks lie over the water here: BG1 covers much of what is round the feet. Flush with the water a bridge has no height that would say so. */
+static int OnDeck(const M3dWorld *w, int gx, int gy)
+{
+    enum { kReach = 2, kMuch = 10 };        /* nodes: 5 by 5 */
+    int covered = 0;
+    for (int y = gy - kReach; y <= gy + kReach; y++)
+        for (int x = gx - kReach; x <= gx + kReach; x++) covered += x >= 0 && y >= 0 && x < w->nodes_w && y < w->nodes_h && w->cover[y * w->nodes_w + x];
+    return covered >= kMuch;
+}
+
 float M3dWaterWade(const M3dWorld *w, float x, float row, int sure)
 {
     enum { kWade = 9 };          /* to the knees */
     const int px = (int)x, py = (int)row;
     if (!s.any || px < 0 || py < 0 || px >= s.w || py >= s.h || s.w != w->w || s.h != w->h || !s.pool[py * s.w + px]) return 0;
     const int node = (py / kM3dNode) * w->nodes_w + px / kM3dNode;
-    return (w->cover[node] && w->high[node] > w->low[node] + 2) || !(sure || M3dWorldStands(w, px, py)) ? 0 : kWade;
+    return (w->cover[node] && w->high[node] > w->low[node] + 2) || OnDeck(w, px / kM3dNode, py / kM3dNode) || !(sure || M3dWorldStands(w, px, py)) ? 0 : kWade;
 }
 
 /* The slope of a fall's dots says nothing about where they hit: anywhere in the cell's middle does. */
@@ -303,7 +316,7 @@ static void Pull(int band, int bands, void *unused)
             if (!s.pool[i]) continue;
             const float h = s.high[i], *a = s.high + i;
             float pull;
-            if (s.rim[i] > 1 && s.rim[i - 1] > 1 && s.rim[i + 1] > 1)      /* all eight are water */
+            if (s.rim[i] > 1 && x && y && x + 1 < s.w && y + 1 < s.h && s.rim[i - 1] > 1 && s.rim[i + 1] > 1)      /* all eight are water */
                 pull = a[-1] + a[1] + a[-s.w] + a[s.w] + 0.5f * (a[-s.w - 1] + a[-s.w + 1] + a[s.w - 1] + a[s.w + 1]) - 6 * h;
             else {
                 pull = 0;
@@ -396,11 +409,16 @@ static void Net(int band, int bands, void *unused)
 #undef HIT
             }
         }
-        for (int i = 0; i < kNet * kNet; i++) {
-            const int x = i & (kNet - 1), y = i / kNet, l = (x - 1) & (kNet - 1), r = (x + 1) & (kNet - 1), u = ((y - 1) & (kNet - 1)) * kNet, d = ((y + 1) & (kNet - 1)) * kNet;
-            soft[i] = 0.5f * hit[i] + 0.125f * (hit[y * kNet + l] + hit[y * kNet + r] + hit[u + x] + hit[d + x]);
+        /* Seen from above through a moving surface its lines are broad and soft: sharp ones drew the eye wherever there was water. */
+        for (int pass = 0; pass < kSoftNet; pass++) {
+            for (int i = 0; i < kNet * kNet; i++) {
+                const int x = i & (kNet - 1), y = i / kNet, l = (x - 1) & (kNet - 1), r = (x + 1) & (kNet - 1), u = ((y - 1) & (kNet - 1)) * kNet, d = ((y + 1) & (kNet - 1)) * kNet;
+                soft[i] = 0.4f * hit[i] + 0.15f * (hit[y * kNet + l] + hit[y * kNet + r] + hit[u + x] + hit[d + x]);
+            }
+            float *swap = hit;
+            hit = soft, soft = swap;
         }
-        for (int i = 0; i < kNet * kNet; i++) s_net[f][i] = (uint8_t)M3dClamp(soft[i] / 4 * 64, 0, 255);      /* four rays a dot */
+        for (int i = 0; i < kNet * kNet; i++) s_net[f][i] = (uint8_t)M3dClamp(hit[i] / 4 * 64, 0, 255);      /* four rays a dot */
     }
     free(room);
 }
@@ -442,7 +460,7 @@ static float NetAt(int x, int y)
 /* The two fields drift over the pool at their own speeds, the long one a second time across it: what comes of it never looks the same. */
 static void Breeze(int band, int bands, void *unused)
 {
-    static const struct { float x, y, much; } kWay[3] = { { 0.31f, 0.13f, 1 }, { -0.12f, 0.23f, 0.7f }, { 0.17f, -0.06f, 1 } };
+    static const struct { float x, y, much; } kWay[3] = { { 0.17f, 0.07f, 1 }, { -0.07f, 0.13f, 0.7f }, { 0.10f, -0.04f, 1 } };
     int from, to;
     (void)unused;
     Rows(band, bands, &from, &to);
@@ -531,11 +549,19 @@ static void Stream(int band, int bands, void *unused)
 
 static float Z(int i, int beside) { return s.pool[beside] ? s.z[beside] : s.z[i]; }
 
+float M3dWaterShine(void) { return 1 - 0.8f * s.murk; }
+
 int M3dWaterSlope(float x, float row, float *across, float *down)
 {
-    const int px = (int)x, py = (int)row, i = py * s.w + px;
-    if (!s.any || px < s.x0 + 1 || py < s.y0 + 1 || px >= s.x1 - 1 || py >= s.y1 - 1 || !s.seen[i]) return 0;
-    *across = (Z(i, i + 1) - Z(i, i - 1)) / 2, *down = (Z(i, i + s.w) - Z(i, i - s.w)) / 2;
+    if (!s.any) return 0;
+    /* Past the border the room goes on mirrored. */
+    const int west = x < 0, east = x >= (float)s.w, north = row < 0, south = row >= (float)s.h;
+    int px = (int)(west ? -x : east ? 2 * (float)s.w - 1 - x : x), py = (int)(north ? -row : south ? 2 * (float)s.h - 1 - row : row);
+    if (px < 0 || py < 0 || px >= s.w || py >= s.h || !s.seen[py * s.w + px]) return 0;
+    px = px < 1 ? 1 : px > s.w - 2 ? s.w - 2 : px, py = py < 1 ? 1 : py > s.h - 2 ? s.h - 2 : py;
+    if (px <= s.x0 || py <= s.y0 || px >= s.x1 - 1 || py >= s.y1 - 1) return s.x1 > s.x0 ? *across = *down = 0, 1 : 0;
+    const int i = py * s.w + px;
+    *across = (Z(i, i + 1) - Z(i, i - 1)) / 2 * (west || east ? -1 : 1), *down = (Z(i, i + s.w) - Z(i, i - s.w)) / 2 * (north || south ? -1 : 1);
     return 1;
 }
 
@@ -551,6 +577,7 @@ typedef struct Painting {
     float shallow[3], deepest[3], own[3], sky[3];      /* what this water lets through, its own colour, the sky's in it */
     uint8_t floats[128], leaves; /* colours that lie on the water and not in it: leaves; whether there are any */
     uint32_t colour[128], bed[kBed * kBed];
+    const uint8_t *seen;         /* per cell: it is in the picture */
 } Painting;
 
 /* What stands at a map pixel; 0 where that is water, or nothing. */
@@ -579,8 +606,9 @@ static const M3dFigures *s_figures;
 void M3dWaterFigures(const M3dFigures *f) { s_figures = f; }
 
 /* The dot of someone who is mirrored at a map pixel of the water: as far below its surface as they reach above it. The rim of
- * a sunken pool hides the first rows. */
-static uint32_t Figure(int x, int y, float gx, float gy)
+ * a sunken pool hides the first rows. `clear`: past the room's border its picture goes on mirrored, and a second Boy hung in the water there: near
+ * the border he fades. */
+static uint32_t Figure(int x, int y, float gx, float gy, float *clear)
 {
     const M3dFigures *f = s_figures;
     const int i = y * s.w + x, sunk = s.sunk[i];
@@ -596,7 +624,10 @@ static uint32_t Figure(int x, int y, float gx, float gy)
         const int sx = x + (int)floorf(gx * reach + 0.5f) - f->scroll_x, sy = (int)floorf(q->feet - below - gy * reach) - f->scroll_y;
         if (sx < q->x0 || sx > q->x1 || sy < q->y0 || sy > q->y1 || (float)(sy + f->scroll_y) >= q->feet) continue;
         const int o = sy * 256 + sx;
-        if (f->owner[o] == q->id && f->dot[o]) return f->colour[f->dot[o]];
+        if (f->owner[o] != q->id || !f->dot[o]) continue;
+        const int middle = (q->x0 + q->x1) / 2 + f->scroll_x, border = middle < s.w - middle ? middle : s.w - middle;
+        *clear = M3dClamp((float)(border - 36) / 24, 0, 1);
+        return *clear > 0 ? f->colour[f->dot[o]] : 0;
     }
     return 0;
 }
@@ -655,9 +686,10 @@ static uint32_t Tar(const Painting *p, int x, int y)
     const int i = y * s.w + x;
     const float gx = (Z(i, i + 1) - Z(i, i - 1)) / 2, gy = (Z(i, i + s.w) - Z(i, i - s.w)) / 2, from_shore = (float)(y - s.shore[i]);
     const float up = (float)s.shore[i] - 1 - from_shore * 0.85f - gy * 60;
-    const uint32_t figure = Figure(x, y, gx, gy);
+    float clear = 1;
+    const uint32_t figure = Figure(x, y, gx, gy, &clear);
     const uint32_t art = figure ? figure : s.shore[i] && up < (float)s.shore[i] ? Art(p, x + (int)floorf(gx * 60 + 0.5f), (int)floorf(up)) : 0;
-    const float see = figure ? 0.55f : art ? 0.42f * M3dClamp(1 - from_shore / kFar, 0, 1) : 0;
+    const float see = figure ? 0.55f * clear : art ? 0.42f * M3dClamp(1 - from_shore / kFar, 0, 1) : 0;
     const float sheen = M3dClamp((-gx * 0.75f - gy * 1.25f) * 5, 0, 1);
     uint32_t out = 0xFF000000u;
     for (int c = 0; c < 3; c++) {
@@ -675,11 +707,43 @@ static float Swell(int x, int y, float rim)
 {
     if (rim > 26) return 0;
     const float far = 0.9f * Noise((float)x * 0.045f, (float)y * 0.045f), torn = Noise((float)x * 0.21f + (float)s.time * 0.006f, (float)y * 0.21f) + 0.6f * Noise((float)x * 0.47f, (float)y * 0.47f + (float)s.time * 0.01f);
-    const float t = (float)s.time / 300 + 0.45f * far, part = t - floorf(t), at = 24 * (1 - part) * (1 - part) - 1, off = rim - at;
+    const float t = (float)s.time / 460 + 0.45f * far, part = t - floorf(t), at = 24 * (1 - part) * (1 - part) - 1, off = rim - at;
     /* Steep towards the shore, a veil of foam behind. */
     const float crest = off < 0 ? expf(-off * off / 1.6f) : expf(-off / (2 + 5 * part)), grown = M3dSmoothstep(part * 1.7f) * (1 - M3dSmoothstep((part - 0.86f) / 0.14f));
     const float edge = 0.80f * expf(-(rim - 1) / (1.2f + 1.6f * grown)) * M3dClamp(0.70f + 0.8f * torn, 0, 1);
     return M3dClamp(crest * grown * M3dClamp(0.62f + 1.2f * torn, 0, 1) + edge, 0, 1);
+}
+
+/* The floor it copies may be a step or a slab with a shaded edge: repeated, that is a line right across the pool at every 32nd pixel. What a whole row or a
+ * whole column has more or less than the rest is taken away; the grain stays. */
+static void Even(uint32_t *bed)
+{
+    for (int c = 0; c < 3; c++) {
+        const int shift = 16 - 8 * c;
+        float row[kBed] = { 0 }, column[kBed] = { 0 }, all = 0;
+        for (int i = 0; i < kBed * kBed; i++) {
+            const float v = (float)(bed[i] >> shift & 255);
+            row[i / kBed] += v / kBed, column[i % kBed] += v / kBed, all += v / (kBed * kBed);
+        }
+        for (int i = 0; i < kBed * kBed; i++) {
+            const float v = (float)(bed[i] >> shift & 255), even = v - row[i / kBed] - column[i % kBed] + 2 * all;
+            bed[i] = (bed[i] & ~(255u << shift)) | (uint32_t)M3dClamp(all + (even - all) * 0.8f, 0, 255) << shift;
+        }
+    }
+}
+
+/* The game's own dot of slime, softened: its scales are what one sees of it. */
+static float Scales(const Painting *p, int x, int y, int shift)
+{
+    float sum = 0;
+    for (int k = 0; k < 4; k++) {
+        const int px = x + (k & 1) * 2 - 1, py = y + (k >> 1) * 2 - 1;      /* `Show` keeps three pixels from the border */
+        const int cell = (py >> 4) * p->w->cells_w + (px >> 4);
+        const int one = IsWater(p->w->tile1[cell]) ? M3dWorldDot(p->vram, p->tiles1, p->w->bg1[cell], px, py) : 0;
+        const int two = one ? one : IsWater(p->w->tile2[cell]) ? M3dWorldDot(p->vram, p->tiles2, p->w->bg2[cell], px, py) : 0;
+        sum += two ? (float)(p->colour[two] >> shift & 255) : p->mean[2 - shift / 8];
+    }
+    return sum / 4;
 }
 
 static uint32_t Dot(const Painting *p, int x, int y)
@@ -696,26 +760,30 @@ static uint32_t Dot(const Painting *p, int x, int y)
     const float dark = Mix(s_sort.foam > 0 ? 0.80f : 0.42f, 1, M3dClamp((rim - 0.5f) / 7, 0, 1)) * Mix(s_sort.foam > 0 ? 0.85f : 0.6f, 1, fminf(1, from_shore / 11));
     const int bx = x + (int)floorf(gx * 30 + 0.5f), by = y + (int)floorf(gy * 30 + 0.5f) - 2;
     const uint32_t slope = Below(p, bx, by), bed = slope ? slope : p->bed[(by & (kBed - 1)) * kBed + (bx & (kBed - 1))];
-    const float net = NetAt(x + (int)floorf(gx * 46 + 0.5f), y + (int)floorf(gy * 46 + 0.5f)) - 0.95f, light = 0.95f + s_sort.net * (1 - 0.6f * abyss) * 0.62f * fmaxf(-0.35f, fminf(net, 1.9f)) + 0.85f * fmaxf(rings, -0.2f);
+    /* The net is of the shallows; and wind that comes and goes over deep water makes broad patches of it a little lighter and darker, without an edge. */
+    const float shallow = 1 - M3dSmoothstep((rim - 6) / 50), wind = Soft((float)x * 0.013f + (float)s.time * 0.0009f, (float)y * 0.024f - (float)s.time * 0.0006f) + 0.6f * Soft((float)x * 0.031f - (float)s.time * 0.0012f + 9, (float)y * 0.055f + 5);
+    const float net = NetAt(x + (int)floorf(gx * 46 + 0.5f), y + (int)floorf(gy * 46 + 0.5f)) - 0.95f, light = 0.97f + s_sort.net * (0.30f + 0.70f * shallow) * 0.34f * M3dClamp(net, -0.45f, 1.4f) + 0.40f * fmaxf(rings, -0.2f) + 0.07f * wind;
     /* The mirror: a slope of a few degrees moves what one sees in it by many pixels, more the further away it stands. */
-    const float reach = 46 + from_shore * 0.9f;
+    const float reach = 30 + from_shore * 0.6f;
     /* The shore it stands on is looked for where the slope leads to, or its picture would end in a straight line. */
     const int aside = (int)floorf(gx * reach * 1.6f + 0.5f), there = x + aside >= 0 && x + aside < wide && s.pool[i + aside] ? i + aside : i, shore = s.shore[there];
     const float off = (float)(y - shore), up = (float)shore - 1 - off * 0.85f - gy * reach;
-    const uint32_t figure = Figure(x, y, gx, gy);
+    float clear = 1;
+    const uint32_t figure = Figure(x, y, gx, gy, &clear);
     const uint32_t art = figure ? figure : shore && up < (float)shore ? Art(p, x + (int)floorf(gx * reach + 0.5f), (int)floorf(up)) : 0;
-    const float see = figure ? 1 : art ? M3dClamp(1 - off / (kFar * (1 - 0.65f * s_sort.foam)), 0, 1) : 0, mirror = M3dClamp((figure ? 0.55f : 0.36f) + s_sort.mirror - gy * 3.4f, figure ? 0.30f : 0.10f, 0.78f);
-    const float flank = M3dClamp((-gx * 0.75f - gy * 1.25f - 0.115f) * 9, 0, 1) * 0.42f;
+    const float see = figure ? clear : art ? M3dClamp(1 - off / (kFar * (1 - 0.65f * s_sort.foam)), 0, 1) : 0, mirror = M3dClamp((figure ? 0.50f : 0.32f) + s_sort.mirror - gy * 2.4f, figure ? 0.30f : 0.10f, 0.70f) * (1 - 0.75f * s.murk);
+    const float flank = M3dSmoothstep((-gx * 0.75f - gy * 1.25f - 0.03f) * 7) * 0.15f * (1 - 0.8f * s.murk);
     const float foam = s.run && (s.run[2 * i] || s.run[2 * i + 1]) ? M3dClamp((s.z[i] - 0.13f) * 3.2f, 0, 0.6f)      /* torn off the crests */
-                     : s_sort.foam > 0 && !s.sunk[i] ? 0.88f * s_sort.foam * Swell(x, y, rim) : 0;
+                     : s_sort.foam > 0 && !s.sunk[i] ? 0.66f * s_sort.foam * Swell(x, y, rim) : 0, white = foam * (1 - 0.8f * s.murk);
     uint32_t out = 0xFF000000u;
     for (int c = 0; c < 3; c++) {
         const int shift = 16 - 8 * c;
         float v = (float)(bed >> shift & 255) * Mix(p->shallow[c], p->deepest[c], deep) * Mix(1, kAbyss[c], abyss) * light * dark + fmaxf(p->mean[c] * 0.55f, p->own[c] * 0.8f * p->bright) * deep;
+        if (s.murk > 0) v = Mix(v, 0.85f * Mix(p->mean[c], Scales(p, x, y, shift), 0.75f) * Mix(1, light, 0.5f) * Mix(1, dark, 0.6f), s.murk);
         const float sky = fmaxf(p->mean[c], p->sky[c] * p->bright);
         v = Mix(v, Mix(sky, (float)(art >> shift & 255) * 0.92f, see), mirror);
         v = Mix(v, kWhite[c] * p->bright, flank);
-        v = Mix(v, kWhite[c] * p->bright, foam);
+        v = Mix(v, kWhite[c] * p->bright, white);
         out |= (uint32_t)M3dClamp(v, 0, 255) << shift;
     }
     return out;
@@ -728,6 +796,7 @@ static void Show(int band, int bands, void *data)
     for (int y = w->view_h * band / bands; y < w->view_h * (band + 1) / bands; y++)
         for (int x = 0; x < w->view_w; x++) {
             const int rx = x + w->x, ry = y + w->y, i = ry * s.w + rx, cell = (ry >> 4) * w->cells_w + (rx >> 4);
+            if (!(rx & 15) && !p->seen[cell]) { x += 15; continue; }
             const size_t o = (size_t)y * (size_t)w->view_w + (size_t)x;
             s.seen[i] = 0;
             if (!s.pool[i] || (s.tar && s.rim[i] < 2)) continue;       /* the last dots of tar keep the game's edge */
@@ -735,21 +804,34 @@ static void Show(int band, int bands, void *data)
             if (M3dSunken(w, cell)) *over = 0;
             const int above = *over && Wet(w, w->tile1[cell], w->tile1[cell] == &kM3dShoreTile ? M3dWorldDot(p->vram, p->tiles1, w->bg1[cell], rx, ry) : 0);
             s.seen[i] = (uint8_t)(above || !*over);
-            /* Near its edge the field has no neighbours: it stays as it is drawn. */
-            if (rx < 3 || ry < 3 || rx >= s.w - 3 || ry >= s.h - 3) continue;
+            /* At the room's border the field has no neighbours: it goes on there as three pixels further in. Left as it was drawn, and mirrored past the border,
+             * it was a plain blue bar across every bay that reaches one. */
+            const int ix = rx < 3 ? 3 : rx >= s.w - 3 ? s.w - 4 : rx, iy = ry < 3 ? 3 : ry >= s.h - 3 ? s.h - 4 : ry;
             if (w->view == kM3dGrid && (!(rx & 15) || !(ry & 15))) continue;      /* its lines stay */
-            const uint32_t leaf = p->leaves ? Leaf(p, rx, ry) : 0, c = leaf ? leaf : s.tar ? Tar(p, rx, ry) : Dot(p, rx, ry);
+            const uint32_t leaf = p->leaves ? Leaf(p, ix, iy) : 0, c = leaf ? leaf : s.tar ? Tar(p, ix, iy) : Dot(p, ix, iy);
             if (above) *over = c;
             if (IsWater(w->tile2[cell])) *under = c;
         }
 }
 
-void M3dWaterPaint(const M3dWorld *w, M3dModel *m, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, const M3dColours *c)
+void M3dWaterPaint(const M3dWorld *w, M3dModel *m, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, const M3dColours *c, const uint8_t *seen)
 {
     if (!s.any || w->w != s.w || w->h != s.h) return;
-    s.x0 = w->x > kMargin ? w->x - kMargin : 0, s.y0 = w->y > kMargin ? w->y - kMargin : 0;
-    s.x1 = w->x + w->view_w + kMargin < s.w ? w->x + w->view_w + kMargin : s.w;
-    s.y1 = w->y + w->view_h + kMargin < s.h ? w->y + w->view_h + kMargin : s.h;
+    /* What moves: the part one sees that has water, and a margin. Out of sight it waits. */
+    int x0 = s.w, y0 = s.h, x1 = 0, y1 = 0;
+    for (int y = w->y >> 4; y < (w->y + w->view_h) >> 4; y++)
+        for (int x = w->x >> 4; x < (w->x + w->view_w) >> 4; x++) {
+            const int cell = y * w->cells_w + x;
+            if (!seen[cell] || (!IsWater(w->tile1[cell]) && !IsWater(w->tile2[cell]))) continue;
+            if (x * 16 < x0) x0 = x * 16;
+            if (y * 16 < y0) y0 = y * 16;
+            if (x * 16 + 16 > x1) x1 = x * 16 + 16;
+            if (y * 16 + 16 > y1) y1 = y * 16 + 16;
+        }
+    if (x1 <= x0) { s.x0 = s.x1 = s.y0 = s.y1 = 0, s.time++; return; }
+    s.x0 = x0 > kMargin ? x0 - kMargin : 0, s.y0 = y0 > kMargin ? y0 - kMargin : 0;
+    s.x1 = x1 + kMargin < s.w ? x1 + kMargin : s.w;
+    s.y1 = y1 + kMargin < s.h ? y1 + kMargin : s.h;
     s.time++;
     Falls();
     for (int k = 0; k < kSteps; k++) { Drops(); M3dParallel(Pull, NULL); M3dParallel(Move, NULL); }
@@ -757,14 +839,17 @@ void M3dWaterPaint(const M3dWorld *w, M3dModel *m, const uint16_t *vram, uint32_
     if (s.run) M3dParallel(Stream, NULL);
 
     static Painting p;
-    p.w = w, p.m = m, p.vram = vram, p.tiles1 = tiles1, p.tiles2 = tiles2, p.bright = (float)c->brightness[31] / 255;
+    p.w = w, p.m = m, p.seen = seen, p.vram = vram, p.tiles1 = tiles1, p.tiles2 = tiles2, p.bright = (float)c->brightness[31] / 255;
     for (int i = 0; i < 128; i++) {
         const uint16_t v = c->cgram[i];
         p.colour[i] = 0xFF000000u | (uint32_t)c->brightness[v & 31] << 16 | (uint32_t)c->brightness[v >> 5 & 31] << 8 | c->brightness[v >> 10 & 31];
     }
     Mean(&p);
     Tint(&p);
+    /* Slime is yellow and green, with hardly any blue; a swamp's water has no more red than blue. */
+    s.murk = p.bright > 0.5f ? M3dSmoothstep(((fminf(p.mean[0], p.mean[1]) - p.mean[2]) / fmaxf(p.mean[1], 1) - 0.08f) / 0.12f) : s.murk;
     for (int y = 0; y < kBed; y++)
         for (int x = 0; x < kBed; x++) p.bed[y * kBed + x] = s.bed_x < 0 ? 0xFF303830u : Art(&p, s.bed_x + x, s.bed_y + y);
+    Even(p.bed);
     M3dParallel(Show, &p);
 }

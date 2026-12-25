@@ -68,7 +68,7 @@ One sample per game pixel, for the finished picture:
 
 **Soft shadows** (`Soften`): the heights that throw shadows are squares of 4 pixels, and so were the shadows' edges: teeth, stairs, black blocks. For each spot the
 light that arrives and the light that would arrive without obstacles are blurred alike (only near a shadow, most of the picture has none), 5 pixels to each side and never over an edge. Their quotient is the shadow, so
-the drawing itself stays sharp. About 1 to 2 ms a frame at 3x.
+the drawing itself stays sharp. About 1 ms a frame at 3x.
 
 **Lava** (`src/soe_maps3d_lava.c`): a molten surface is no row of lamps, it glows all over. Its dots are found once per room: the plain orange fill, 12 cells
 or more of it, and water someone described as shining. They shine by themselves, a little brighter than painted. Slow swells run through the glow,
@@ -82,6 +82,15 @@ floor and whoever stands in it. Between us and the floor the beam itself shows, 
 brightest thing in the room; the wall around them gets little. As a lamp before the wall it burned the wall white and left the floor dark.
 A pane is wide, so its shadows are soft: each spot looks at five places across it (`SeesWindow`) and is as bright as many of them it sees. Asked of the
 middle alone, furniture cut the patch on the floor into black blocks and stripes. A tall window (more than 48 pixels) shines less by itself, or its picture is lost in white.
+
+**The light ends softly in the black** (`FindRoom`, `Room`). Once for a room it is reckoned how far each node is from anything drawn; within 24 pixels the light fades out. Asked anew for every pixel by
+looking round, it fell off in squares. Black is what is black or a grey nearly as dark: dark earth has a hue and is ground (`Unlit` in `soe_maps3d_world.c`).
+
+**What is drawn dark is not darkened further** (`w->drawn`: the mean of everything that is not black). A room with fires loses up to 43 % of its light so that they show; in the cellar `0x74` and
+the ruins `0x29` that left nothing to read.
+
+**A scene without the Boy and the Dog** keeps the brightness it was drawn with (`lone` in `LightUp`), unless more than two lamps burn in the picture. Evening, clouds and "a room with a fire is dark" count on
+their lamps. The first picture of the story (`0x02`) was hardly to be seen.
 
 **What shines is never darker than painted** (`M3dWorldShines`): embers, a sign. Only its bright dots, so letters stay readable.
 
@@ -109,8 +118,25 @@ pixel cost twice the time and gave the same picture by eye. The sun's rays still
 **Bright is not white** (`kEasy`, `kMost`): where many lights meet, the light on the room nears a limit and the drawing stays visible. **The black
 around a room takes no light** (`Room`): it fades out there within a few tiles, so no edge shows.
 
-It runs on the processor, in bands on up to four threads: it works with every video backend and without a window, so tests see
+It runs on the processor, in bands on up to eight threads: it works with every video backend and without a window, so tests see
 the same picture as players.
+
+## What stays is kept (2026-12-25)
+
+Most of a room never moves, so most of its light need not be asked again. What makes a frame cheap:
+
+| Kept or saved | How |
+|---|---|
+| How much of the sun reaches a place, how shut in it is, whether it shines by itself | `Kept`, one entry per map pixel in a table that goes round every 512 pixels, and one for each of the two layers. Asked again when the room is measured again |
+| What a window throws there: its dust, its glass, how much of each fifth of it a place sees | `Pane`, the same, for up to six windows. Characters are asked every frame |
+| The sun that creeps on | its new way goes round 32 rows of the map one after the other, so no frame pays for the room |
+| What a lamp sees around it | `LookRound` only when it has moved half a pixel |
+| Clouds | one table, a dot every 8 pixels, read between the dots |
+| Which lights and characters can matter | asked once for a run of 16 pixels, not for each (`FindNear`, `Between`) |
+| The arithmetic of a run | for all 16 pixels side by side, in loops the compiler turns into vectors (`Shines`, `Apply`) |
+| Fog, mist, sunbeams | asked at every fourth pixel, read in between where that is one surface (`AirOfRow`) |
+
+Two bands that touch may meet at one map pixel. So every second band is lit first and the rest after it (`Job.odd`): no two threads write there at once, and the picture is the same every time.
 
 **Stained glass** (`Glass`, `Through`). A window whose parts differ in hue throws its picture: 6 by 10 fields of the pane, each in its own colour and purer than painted, because the drawing mixes every colour with
 white glints. The beam in the dust and the patch on the floor look up the field they came through. Seen in `0x0E` `0x10` and the tall window of `0x72`. Plain windows (below 0.05 of difference; they measure 0.03) stay one warm light.

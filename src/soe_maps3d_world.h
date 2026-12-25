@@ -7,6 +7,7 @@
 #ifndef SOE_MAPS3D_WORLD_H
 #define SOE_MAPS3D_WORLD_H
 
+#include <math.h>
 #include "soe_maps3d_model.h"
 
 enum { kM3dNode = 4, kM3dMaxEmitters = 512, kM3dMaxBands = 6 };
@@ -98,22 +99,24 @@ int M3dShapeBack(int room, int *next, float v[6]);
  * A lifting beam (soe_maps3d_beam.c): what is painted, down to its foot. A lake that glows as lava does (soe_maps3d_lava.c), but green.
  * A tree in the colours of `colours` (soe_maps3d_tree.c), crown and trunk, upright on y1; with v a wood, its rows so high.
  * A shine whose `colours` are not 0 is none: bubbles or white bone that the rules take for a lamp.
+ * Painted sky or a painted far country: it stays as bright as it is, no lamp lights it and no shadow falls on it (its shape other lines say).
  * `colours`: the line speaks only of cells painted with these palettes, bit 0 the first; 0: of all. */
 enum { kRoughTall, kRoughDrop, kRoughLow, kRoughFace, kRoughPicture, kRoughSky, kRoughSparks, kRoughFlat,
        kRoughCliff, kRoughLevel, kRoughRamp, kRoughRampEast, kRoughRampWest, kRoughGrass, kRoughRock, kRoughThing, kRoughRampNorthWest, kRoughRampNorthEast,
        kRoughPipe, kRoughFoot, kRoughTar, kRoughPost, kRoughPlane, kRoughShade, kRoughDip, kRoughPit, kRoughHall, kRoughSide, kRoughCut, kRoughEdge, kRoughGap, kRoughWindow, kRoughBlock, kRoughCard, kRoughBody, kRoughGrate, kRoughWell, kRoughTube,
        kRoughStone, kRoughGiant, kRoughShell, kRoughLeg, kRoughLimb,
-       kRoughShine, kRoughBeam, kRoughAcid, kRoughTree };      /* soe_maps3d_body.c */
+       kRoughShine, kRoughBeam, kRoughAcid, kRoughTree, kRoughHeaven };      /* soe_maps3d_body.c */
 typedef struct M3dRough { uint8_t room, kind; int16_t x0, y0, x1, y1, v; uint8_t colours; } M3dRough;
 const M3dRough *M3dRoughOf(int room, int *next);      /* the next line of this room after *next (start at 0), or NULL */
 
 enum { kM3dArt, kM3dGrid, kM3dShape, kM3dBones, kM3dViews };      /* bones: the lines of the shape alone (soe_maps3d_bones.c); the room itself is painted as art */
 
 /* A place in the room whose graphic keeps changing and has the colours of fire or magic. */
-enum { kM3dStone = 1, kM3dShining = 2, kM3dBeam = 4 };      /* stone of a hall's block (M3dHalls); a lamp or a display; the painted beam that is left out */
+enum { kM3dStone = 1, kM3dShining = 2, kM3dBeam = 4, kM3dHeaven = 8, kM3dMaybeHeaven = 16, kM3dHeavenOver = 32 /* BG1's dots there too */ };      /* stone of a hall's block (M3dHalls); a lamp or a display; the painted beam that is left out; painted sky, which no lamp lights and no shadow falls on; the same, but only its light blue and white dots */
 enum { kEmitFlame, kEmitLiquid, kEmitStill, kEmitWindow, kEmitSpark, kEmitPane, kEmitWell, kEmitShine, kEmitBeam };   /* still: a fire that is painted once and never moves; pane, well: a window and an opening in the ceiling a room line names */
 typedef struct M3dEmitter { int id, x0, y0, x1, y1, kind, v; } M3dEmitter;   /* room pixels, exclusive; v: of a shine, its line's */
 
+enum { kM3dPlainColour = 1, kM3dPlainBlack = 2, kM3dPlain = 3, kM3dBlackNode = 4 };      /* the whole cell is one colour, or black; the node itself is black */
 typedef struct M3dWorld {
     int room, cells_w, cells_h, w, h, nodes_w, nodes_h;
     uint32_t hash;
@@ -126,7 +129,7 @@ typedef struct M3dWorld {
     float *low, *high;           /* per node: height of BG2 and of BG1 */
     float *said[2];              /* per node: what somebody said these are; NAN: nobody did */
     uint8_t *meant;              /* per node, 1 for BG1 and 2 for BG2: that entry knows better than the tile; 4: BG2 is drawn with BG1;
-                                  * 8: only for that is there a cover here; 16: a shadow is painted here */
+                                  * 8: only for that is there a cover here; 16: a shadow is painted here; 32: black lies below */
     int *beside;                 /* per node with 4 or 16: how many nodes away the same ground lies bare */
     int halls;                   /* rooms stamped into one block of stone (soe_maps3d_hall.c) */
     int terraces;                /* its floors lie on different heights, with cliffs between them (soe_maps3d_terrace.c) */
@@ -136,6 +139,7 @@ typedef struct M3dWorld {
     uint16_t hut_word[kM3dHutCells * kM3dHutCells];     /* the drawing's cells as this room has them, */
     uint8_t hut_layer[kM3dHutCells * kM3dHutCells];     /* on which layer; 0: nowhere */
     uint8_t *pit;                /* per node: a pit with upright edges, so many pixels deep; not part of `low` */
+    uint16_t *solid;             /* per node: which of its 16 dots are painted on the layer one sees there, row by row: a rock's edge has holes */
     uint8_t *pit_over;           /* per node: what BG1 paints here lies in the pit too, it is no rim */
     int pits;                    /* there are any; 2: with a painted wall in the north (kRoughPit) */
     int thick;                   /* what is raised is only so thick, and the ground goes on below it; 0: it is massive */
@@ -155,6 +159,8 @@ typedef struct M3dWorld {
     int pipes;                   /* one walks on pipes there, over what BG2 paints below them */
     uint8_t *grass;              /* per cell: grass that can be cut, and is not */
     uint8_t *roofed;             /* per cell: a cloth or a thatch hangs there, no leaves: the ground below it is worth showing */
+    uint8_t *plain;              /* per node, kM3dPlain...: what its cell is, and it */
+    uint8_t *backing;            /* per cell: the dot of BG1 that is only the water's colour behind a lily; 0: none. There one sees the water itself */
     uint8_t *hutted;             /* per cell, 1 BG1 and 2 BG2: that is paint of a hut, no ground */
     int *hut_bare;               /* per cell: the cell whose ground is shown there instead */
     float *top;                  /* per 4x4 of the ground (x, z): how high something stands there; what stops a ray */
@@ -173,6 +179,8 @@ typedef struct M3dWorld {
     int outdoors, sunny;         /* no ceiling over it; and the picture is not one of the night */
     M3dEmitter emitter[kM3dMaxEmitters];
     int emitters;
+    float drawn;                 /* how bright the room is drawn, 0 to 1, without the black round it */
+    int black;                   /* the dot most of the black round the room is painted with */
     int west, east, north;       /* the nodes between which the map is painted: some leave a column or a row empty at their edge */
     int view;                    /* kM3dArt, or what each surface is taken for: as lines over the art, or filled */
     int flat;                    /* seen from straight above, as the game draws it: nothing unpainted may show */
@@ -182,17 +190,21 @@ typedef struct M3dWorld {
     int water, had_water;        /* known water moves and mirrors (soe_maps3d_water.c); as it was when measured */
     int x, y, view_w, view_h;    /* the piece of the room the model covers now */
     unsigned measured, built;    /* counts the measurings; the one the model was built from, and for which place */
-    int built_x, built_y, built_flat;
+    int built_x, built_y, built_flat, built_nodes;
+    int nodes;                   /* every node of the ground has an edge of its own, for the bones; else level ground is in long pieces */
 } M3dWorld;
 
+int M3dMoves(uint32_t tiles, uint16_t word);     /* this graphic was seen to change: 0, kM3dStirs or more */
 int M3dSunken(const M3dWorld *w, int cell);      /* BG1 lies under this cell's water */
 
 /* Reads the room; 0 when WRAM holds none. Shapes are measured again when the grid or the set of moving graphics changed. */
 int M3dWorldUpdate(M3dWorld *w, int room, const uint8_t *wram, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2,
                    const uint16_t *cgram, int shift_x, int shift_y);
-/* The model of the piece around the screen, painted with this frame's tiles and colours. */
+/* The model of the piece around the screen. */
 int M3dWorldModel(M3dWorld *w, M3dModel *m, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, const M3dColours *c,
                   int x0, int y0, int x1, int y1);
+/* This frame's tiles and colours on it, where the picture shows them (after M3dLookAt). */
+void M3dWorldPaint(M3dWorld *w, M3dModel *m, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, const M3dColours *c);
 void M3dWorldDump(const M3dWorld *w, const char *file);      /* all heights and classes, for tools/renderer */
 /* soe_maps3d_class.c: the floors' heights (after walk); what BG2 is; what BG1 is (after the heights); a class's colour. */
 void M3dLevels(M3dWorld *w);
@@ -230,7 +242,18 @@ void M3dLaid(M3dWorld *w, const uint8_t *rim, uint8_t *laid);
 void M3dPieces(M3dWorld *w, uint8_t *hangs, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, int rims);      /* BG1's heights, drawing by drawing; rims: BG1's flat patches and a path's ragged edge lie level */
 uint32_t M3dSurfaceColour(int surface);
 /* The CGRAM index each layer has at a room pixel. */
-int M3dWorldDot(const uint16_t *vram, uint32_t tiles, uint16_t word, int x, int y);
+static inline int M3dWorldDot(const uint16_t *vram, uint32_t tiles, uint16_t word, int x, int y)
+{
+    x = word & 0x4000 ? 15 - (x & 15) : x & 15;
+    y = word & 0x8000 ? 15 - (y & 15) : y & 15;
+    const uint32_t c = (word + (uint32_t)(y >> 3) * 16 + (uint32_t)(x >> 3)) & 0x3FF, a = tiles + c * 16 + (uint32_t)(y & 7);
+    const uint32_t lo = vram[a & 0x7FFF], hi = vram[(a + 8) & 0x7FFF];
+    const int bit = 7 - (x & 7);
+    const int dot = (int)((lo >> bit & 1) | (lo >> (bit + 8) & 1) << 1 | (hi >> bit & 1) << 2 | (hi >> (bit + 8) & 1) << 3);
+    return dot ? (word >> 10 & 7) * 16 + dot : 0;
+}
+/* Is this cell of BG1 or BG2 mostly leaves? */
+int M3dLeafy(const uint16_t *vram, uint32_t tiles, uint16_t word, const uint16_t *cgram);
 /* The floor's height at a map pixel (the row the game says someone stands on). */
 static inline float M3dWorldLevel(const M3dWorld *w, int x, int row)
 {
@@ -258,7 +281,10 @@ static inline int M3dWorldShines(const M3dWorld *w, float x, float row)
 }
 static inline int M3dWorldMark(const M3dWorld *w, float x, float row, int mark)
 {
-    return x >= 0 && row >= 0 && (int)x < w->w && (int)row < w->h && w->marks[(int)row / kM3dNode * w->nodes_w + (int)x / kM3dNode] & mark;
+    int gx = (int)floorf(x / kM3dNode), gy = (int)floorf(row / kM3dNode);
+    /* Past the border the room goes on mirrored: what is sky here is sky there. */
+    if (mark >= kM3dHeaven) gx = gx < 0 ? -1 - gx : gx >= w->nodes_w ? 2 * w->nodes_w - 1 - gx : gx, gy = gy < 0 ? -1 - gy : gy >= w->nodes_h ? 2 * w->nodes_h - 1 - gy : gy;
+    return gx >= 0 && gy >= 0 && gx < w->nodes_w && gy < w->nodes_h && w->marks[gy * w->nodes_w + gx] & mark;
 }
 /* A dot of the shade the game paints (w->shade); its first and last two rows and columns have the two colours before it. */
 static inline int M3dWorldShade(const M3dWorld *w, int dot) { return w->shade && dot <= w->shade && dot >= w->shade - 2; }

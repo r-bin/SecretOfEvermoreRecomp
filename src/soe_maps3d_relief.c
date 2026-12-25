@@ -11,9 +11,51 @@
 
 enum { kWide = 2048, kAround = 5 };        /* game pixels in a line at most; how far "around" goes */
 
-static struct { float *high, *once /* then: the mean around a place */; int w, h; size_t size; } s;
+static struct { float *high, *once /* then: the mean around a place */, *wide /* on the way to it */; int w, h; size_t size; } s;
 
 static float Bright(uint32_t c) { return (0.30f * (float)(c >> 16 & 255) + 0.55f * (float)(c >> 8 & 255) + 0.15f * (float)(c & 255)) / 255; }
+
+typedef struct Work { const uint32_t *px; const float *depth; int w, gw, gh, scale, step; } Work;
+enum { kSteps = 5 };             /* the brightness; smoothed along the lines, then down; the mean around a place along the lines, then down */
+
+static void Read(int band, int bands, void *data)
+{
+    const Work *k = data;
+    const int gw = k->gw, gh = k->gh, from = gh * band / bands, to = gh * (band + 1) / bands;
+    if (k->step < 3) {
+        for (int y = from; y < to; y++) {
+            float *out = (k->step == 1 ? s.once : s.high) + y * gw;
+            const float *in = (k->step == 1 ? s.high : s.once) + y * gw, *above = y ? in - gw : in, *below = y + 1 < gh ? in + gw : in;
+            const size_t row = (size_t)(y * k->scale + k->scale / 2) * (size_t)k->w + (size_t)(k->scale / 2);
+            if (!k->step) for (int x = 0; x < gw; x++) out[x] = k->depth[row + (size_t)(x * k->scale)] < 1e8f ? sqrtf(Bright(k->px[row + (size_t)(x * k->scale)])) : 0;
+            else if (k->step == 1) for (int x = 0; x < gw; x++) out[x] = 0.5f * in[x] + 0.25f * (in[x ? x - 1 : x] + in[x + 1 < gw ? x + 1 : x]);
+            else for (int x = 0; x < gw; x++) out[x] = 0.5f * in[x] + 0.25f * (above[x] + below[x]);
+        }
+        return;
+    }
+    /* By running sums: along the lines, then down, a strip of columns for each thread. */
+    if (k->step == 3) {
+        for (int y = from; y < to; y++) {
+            const float *in = s.high + y * gw;
+            float sum = 0;
+            for (int d = -kAround; d <= kAround; d++) sum += in[d < 0 ? 0 : d < gw ? d : gw - 1];
+            for (int x = 0; x < gw; x++) {
+                s.wide[y * gw + x] = sum / (2 * kAround + 1);
+                sum += in[x + kAround + 1 < gw ? x + kAround + 1 : gw - 1] - in[x > kAround ? x - kAround : 0];
+            }
+        }
+        return;
+    }
+    float sum[kWide];
+    const int left = gw * band / bands, right = gw * (band + 1) / bands;
+    for (int x = left; x < right; x++) sum[x] = 0;
+    for (int d = -kAround; d <= kAround; d++)
+        for (int x = left; x < right; x++) sum[x] += s.wide[(d < 0 ? 0 : d < gh ? d : gh - 1) * gw + x];
+    for (int y = 0; y < gh; y++) {
+        const float *in = s.wide + (y + kAround + 1 < gh ? y + kAround + 1 : gh - 1) * gw, *gone = s.wide + (y > kAround ? y - kAround : 0) * gw;
+        for (int x = left; x < right; x++) s.once[y * gw + x] = sum[x] / (2 * kAround + 1), sum[x] += in[x] - gone[x];
+    }
+}
 
 /* The picture before any light is on it, once per game pixel, smoothed: a dither is no relief. Equal steps of brightness count more in the dark, where the
  * drawings of a night have all their form. */
@@ -23,44 +65,12 @@ int M3dReliefRead(const uint32_t *px, const float *depth, int w, int gw, int gh,
     s.w = 0;
     if (gw > kWide || gh > kWide || gw < 3 || gh < 3) return 0;
     if (n > s.size) {
-        free(s.high), free(s.once);
-        s.high = malloc(n * sizeof *s.high), s.once = malloc(n * sizeof *s.once), s.size = s.high && s.once ? n : 0;
+        free(s.high), free(s.once), free(s.wide);
+        s.high = malloc(n * sizeof *s.high), s.once = malloc(n * sizeof *s.once), s.wide = malloc(n * sizeof *s.wide), s.size = s.high && s.once && s.wide ? n : 0;
         if (!s.size) return 0;
     }
-    for (int y = 0; y < gh; y++)
-        for (int x = 0; x < gw; x++) {
-            const size_t o = (size_t)(y * scale + scale / 2) * (size_t)w + (size_t)(x * scale + scale / 2);
-            s.high[y * gw + x] = depth[o] < 1e8f ? sqrtf(Bright(px[o])) : 0;
-        }
-    for (int pass = 0; pass < 2; pass++) {
-        const float *in = pass ? s.once : s.high;
-        float *out = pass ? s.high : s.once;
-        const int step = pass ? gw : 1;
-        for (int y = 0; y < gh; y++)
-            for (int x = 0; x < gw; x++) {
-                const int i = y * gw + x, at = pass ? y : x, end = pass ? gh : gw;
-                out[i] = 0.5f * in[i] + 0.25f * (in[at ? i - step : i] + in[at + 1 < end ? i + step : i]);
-            }
-    }
-    /* The mean around each place: along the lines, then down, by running sums. */
-    static float line[kWide];
-    for (int y = 0; y < gh; y++) {
-        float sum = 0;
-        for (int k = -kAround; k <= kAround; k++) sum += s.high[y * gw + (k < 0 ? 0 : k < gw ? k : gw - 1)];
-        for (int x = 0; x < gw; x++) {
-            s.once[y * gw + x] = sum / (2 * kAround + 1);
-            sum += s.high[y * gw + (x + kAround + 1 < gw ? x + kAround + 1 : gw - 1)] - s.high[y * gw + (x > kAround ? x - kAround : 0)];
-        }
-    }
-    for (int x = 0; x < gw; x++) {
-        float sum = 0;
-        for (int y = 0; y < gh && y < kWide; y++) line[y] = s.once[y * gw + x];
-        for (int k = -kAround; k <= kAround; k++) sum += line[k < 0 ? 0 : k < gh ? k : gh - 1];
-        for (int y = 0; y < gh; y++) {
-            s.once[y * gw + x] = sum / (2 * kAround + 1);
-            sum += line[y + kAround + 1 < gh ? y + kAround + 1 : gh - 1] - line[y > kAround ? y - kAround : 0];
-        }
-    }
+    Work k = { px, depth, w, gw, gh, scale, 0 };
+    for (; k.step < kSteps; k.step++) M3dParallel(Read, &k);
     s.w = gw, s.h = gh;
     return 1;
 }
