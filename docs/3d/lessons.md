@@ -133,6 +133,7 @@ surprises you. Wishes of the owner are in [owner-rules.md](owner-rules.md).
 - **A fault that looks like a hole may be a wrong name.** An orange thread in the volcano's rock was no crack: another room calls that corner tile an animal, so it stood upright and lava shone past it. Ask what covers
   the dot (which triangle, which texture) before you search the net.
 - **The wolf in two halves:** his back has the same two tiles as the HUD's faces (`$080`, `$082`). Whoever recognises a sprite by its tile must first ask whose sprite record drew it.
+- **A comment left open in `soe_maps3d_rough.inc` swallows the lines after it.** Two blocks of `0x7D` were missing in the game, but there when tried with `SOE_MAPS3D_ROUGH`, which reads line by line. `tests/rooms-3d.test.mts` looks for it.
 - **An outline evened out over 20 rows looks right, one that follows every dot does not:** painted slopes are little stairs, and each step throws a tooth.
 - **Lines beat code for one room, code beats lines from the third room on.** Seven testers wrote 300 lines in three hours; what they called "no line can cure" was nine causes in the code, and each cured several rooms.
 

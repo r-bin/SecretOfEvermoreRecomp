@@ -1,6 +1,7 @@
 // The shape language of docs/3d on a made-up room: dots go to the right thing, the plate has no hole, heights follow the
 // rules, and the checks find what is wrong. No ROM. Run: node tests/rooms-3d.test.mts
 import assert from 'node:assert';
+import { readFileSync } from 'node:fs';
 import type { Room } from '../tools/renderer/rooms/room.mts';
 import { doorScript, emptyRoomRom, place, standScript } from '../tools/renderer/lab.mts';
 import { faults, parse, picture, shade } from '../tools/renderer/heights.mts';
@@ -115,5 +116,9 @@ test('height maps: a dump is read, floors get their colours, what sticks out is 
     const found = faults(parse(dump));
     assert.ok(found.some(f => Math.abs(f.x - 40) <= 4 && Math.abs(f.y - 40) <= 4), JSON.stringify(found));
     assert.equal(picture(flat, 48).toString('latin1', 1, 4), 'PNG');
+});
+test('no line of the rooms is lost in a comment', () => {
+    const table = readFileSync(new URL('../src/soe_maps3d_rough.inc', import.meta.url), 'utf8');
+    assert.deepEqual((table.match(/\/\*[\s\S]*?\*\//g) ?? []).filter(c => /^\{ 0x/m.test(c)), []);
 });
 process.exitCode = failed ? 1 : 0;

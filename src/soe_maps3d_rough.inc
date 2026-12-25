@@ -1207,7 +1207,7 @@
 { 0x7D, kRoughGap, 1000, 768, 1048, 784, -56 },
 { 0x7D, kRoughGap, 776, 496, 816, 512, -56 },
 { 0x7D, kRoughGap, 1488, 592, 1536, 608, -56 },
-{ 0x7D, kRoughBlock, 608, 32, 672, 112, 56 },   /* wherever a door, a flight of stairs or a chimney goes through a wall, the stone behind it fell away to the floor and the stone beside it rose there as pale spikes:
+{ 0x7D, kRoughBlock, 608, 32, 672, 112, 56 },   /* wherever a door, a flight of stairs or a chimney goes through a wall, the stone behind it fell away to the floor and the stone beside it rose there as pale spikes, */
 { 0x7D, kRoughBlock, 1088, 32, 1152, 144, 56 },
 { 0x7D, kRoughBlock, 656, 176, 704, 448, 56 },   /* two flights of stairs, */
 { 0x7D, kRoughBlock, 672, 528, 720, 848, 56 },

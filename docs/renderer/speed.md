@@ -31,6 +31,8 @@ three runs each, the median. The new one also draws the relief and the snow, whi
 | `0x42` | 36.7 ms | 20.6 ms | −44 % |
 | `0x7C` | 29.1 ms | 13.7 ms | −53 % |
 
+On the owner's Mac (M4), same settings, both programs built with their `CMakeLists.txt` options, in turn, two runs each: 10.6 to 17.8 ms before, 4.8 to 8.8 ms after, 51 to 66 % less in the same eight rooms.
+
 Building a room's shape, the hitch when one enters, takes about half as long too and uses every thread.
 
 ## What makes it cheap
