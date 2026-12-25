@@ -47,6 +47,8 @@ surprises you. Wishes of the owner are in [owner-rules.md](owner-rules.md).
 - **Filling holes is wrong where the hole is meant.** Speck and gap filling copied scraps of the bridges into the abyss below them. A room says how deep its dark begins (`kAbyss`).
 - **Try a rule for all rooms on all rooms, and only then keep it.** The bank of leaves was right in `0x27` at the first try; 54 other outdoor rooms had to show less than 0.1 % of change before it stayed.
 
+- **A program at a new path starts 1.7 s late:** macOS checks it again, hard link or not, and a short run takes 0.4 s. The lab gave every run a new link; now a few places keep theirs
+  (`takePlace` in `tools/renderer/lab.mts`). The program changes into its own folder, so running one copy from elsewhere draws nothing: only the comparison of all rooms showed it.
 - **Never build while another run of the same lab goes on.** It copies a program that is half written ("Unknown system error -88") or measures two programs in one
   go. Long comparisons get a lab of their own: `SOE_LAB=compare`, `freeze`.
 

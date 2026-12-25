@@ -107,7 +107,7 @@ function freeze(): void {
     console.log(EXE);
 }
 
-/** One copy per build, hard-linked into every run: macOS checks a program once per file, with a window on the screen. */
+/** One copy per build, hard-linked into every place: macOS checks a program once per file, with a window on the screen. */
 function program(): string {
     if (!existsSync(EXE)) throw new Error('no program: run `lab.mts build` first');
     const s = statSync(EXE), dir = join(WORK, 'bin'), file = join(dir, `${s.ino}-${Math.round(s.mtimeMs)}`);
@@ -119,15 +119,42 @@ function program(): string {
     return file;
 }
 
+/** A place to run in. macOS also checks every new path of a program for 1.7 s, four times what a short run takes, and the program looks for its files beside
+ * itself: so a few folders keep their link, whoever is free takes one, and what a run leaves is moved out of it. Several tools may ask at once. */
+function takePlace(): { dir: string; free: () => void } {
+    const file = program(), home = join(WORK, 'places', basename(file));
+    if (!existsSync(home)) rmSync(join(WORK, 'places'), { recursive: true, force: true }), mkdirSync(home, { recursive: true });
+    for (let n = 0; ; n++) {
+        const dir = join(home, String(n)), lock = join(home, `${n}.lock`);
+        try { writeFileSync(lock, String(process.pid), { flag: 'wx' }); } catch {
+            try { process.kill(+readFileSync(lock, 'utf8') || process.pid, 0); continue; } catch (e) { if ((e as { code?: string }).code !== 'ESRCH') continue; }
+            writeFileSync(lock, String(process.pid));        // its owner is gone
+        }
+        mkdirSync(dir, { recursive: true });
+        for (const f of readdirSync(dir)) if (f !== 'game') rmSync(join(dir, f), { recursive: true, force: true });
+        if (!existsSync(join(dir, 'game'))) linkSync(file, join(dir, 'game'));
+        return { dir, free: () => rmSync(lock, { force: true }) };
+    }
+}
+
 /* ---- runs ---- */
 
 export async function run(job: Run): Promise<string> {
-    const dir = join(WORK, 'runs', job.name), rom = job.rom ?? defaultRom();
-    rmSync(dir, { recursive: true, force: true });
+    const kept = join(WORK, 'runs', job.name), rom = job.rom ?? defaultRom();
+    rmSync(kept, { recursive: true, force: true });
     if (!rom) throw new Error('no ROM: rom.cfg or SNESRECOMP_ROM');
     if (job.state && !existsSync(job.state)) throw new Error(`no state ${basename(job.state)}: run \`lab.mts go ${basename(job.state, '.sav')}\` first`);
+    const place = takePlace(), dir = place.dir;
+    try { await inPlace(job, dir, rom); } finally {
+        mkdirSync(kept, { recursive: true });
+        for (const f of readdirSync(dir)) if (f !== 'game') renameSync(join(dir, f), join(kept, f));
+        place.free();
+    }
+    return kept;
+}
+
+async function inPlace(job: Run, dir: string, rom: string): Promise<void> {
     for (const d of ['saves', 'dump', 'shot', 'mods/preloaded']) mkdirSync(join(dir, d), { recursive: true });
-    linkSync(program(), join(dir, 'game'));
     symlinkSync(join(BUILD, 'assets'), join(dir, 'assets'));
     // No state.toml: only what the environment switches on.
     // A changed ROM is refused as long as there is a list of mods; one that cannot be read means: no mods.
@@ -145,8 +172,7 @@ export async function run(job: Run): Promise<string> {
     const code = await new Promise(done => child.on('close', done));
     writeFileSync(join(dir, 'run.log'), log);
     // The game can crash and still leave with 0.
-    if (code !== 0 || /\[brk\]/.test(log)) throw new Error(`${job.name}: ${code !== 0 ? `exit ${code}` : 'the game crashed (BRK)'}, see ${join(dir, 'run.log')}`);
-    return dir;
+    if (code !== 0 || /\[brk\]/.test(log)) throw new Error(`${job.name}: ${code !== 0 ? `exit ${code}` : 'the game crashed (BRK)'}, see ${join(WORK, 'runs', job.name, 'run.log')}`);
 }
 
 /** At most four at a time; one that fails is named and does not stop the others. */
