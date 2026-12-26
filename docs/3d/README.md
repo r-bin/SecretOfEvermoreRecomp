@@ -27,6 +27,7 @@ The game's own dots are the paint, read anew each frame; nothing of the art is s
 | [owner-rules.md](owner-rules.md) | What the owner wants to see, and where each rule lives |
 | [bugs.md](bugs.md) | What a tester found wrong, room by room, and which rooms were tested |
 | [judged.md](judged.md) | Every room beside the game's own picture: its rating and what is left in it |
+| [room-audit-2026-12-26.md](room-audit-2026-12-26.md) | Full 127-room 7-category audit (worst → best): geometry, cuboids, pop-outs, shadows, holes, sides, scope |
 | [heights/](heights/README.md) | How high every room lies, one small map each, and the spots that look wrong. `tools/renderer/heights.mts` draws them |
 | [lessons.md](lessons.md) | What went wrong before, so that it does not again |
 

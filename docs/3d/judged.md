@@ -13,6 +13,8 @@ the left, 3D on the right) and did not know what had been repaired. After them f
 | Judge, 122 rooms | 0 | 8 | 63 | 50 | 1 |
 | with the repairers' own ratings where there is one, 2026-12-26 | 0 | 80 | 42 | 0 | 0 |
 
+**2026-12-26:** a fresh 7-category audit of all 127 rooms (worst → best) is tracked in [room-audit-2026-12-26.md](room-audit-2026-12-26.md).
+
 **No room is a 5.** Not judged: `0x15` (a test map) and the four flat pictures `0x50` `0x53` `0x61` `0x6A`.
 
 ## What to do next
