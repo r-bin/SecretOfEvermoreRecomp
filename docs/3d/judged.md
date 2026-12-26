@@ -11,13 +11,13 @@ the left, 3D on the right) and did not know what had been repaired. After them f
 | Rating | 5 | 4 | 3 | 2 | 1 |
 |---|---|---|---|---|---|
 | Judge, 122 rooms | 0 | 8 | 63 | 50 | 1 |
-| with the repairers' own ratings where there is one, 2026-12-26 | 0 | 53 | 69 | 0 | 0 |
+| with the repairers' own ratings where there is one, 2026-12-26 | 0 | 58 | 64 | 0 | 0 |
 
 **No room is a 5.** Not judged: `0x15` (a test map) and the four flat pictures `0x50` `0x53` `0x61` `0x6A`.
 
 ## What to do next
 
-1. No room is at 2 any more. The threes from `0x54` `0x55` `0x56` `0x5A` `0x60` on, which nobody has repaired yet; `0x52` is half done.
+1. No room is at 2 any more. The threes nobody has repaired yet (a dash under *After*), `0x5A` first; `0x52` is half done.
 2. The other rooms with cliffs (`0x07` `0x25` `0x5A` `0x5B` `0x5C` `0x69` and more): their sides are still slopes and their rims combs. `0x59` and `0x67` have theirs from
    [`cliffs.mts`](../renderer/faces.md#cliffs) now, which reads them off the paint. What a sheet cannot do at all (slanting wall ends, wagons, balconies) is modelled as faces too.
 3. `0x3B`: orange spikes where the shore steps down a cell; `0x3E`: the lower half of both jets (faces cured the same in `0x4C`); `0x39`: the clock tower has no western side.
@@ -112,9 +112,9 @@ Coordinates are room pixels. "(code)" and "(shape)" say where the cause was foun
 | `0x4F` | 2 | 3 | Dark box in the ledge, 384 to 400,320 to 352 (one trial, worse); grey band along the rim when seen from the north, 200 to 448,140; stretched rock where the ravine meets the western wall, 192,100 to 140 |
 | `0x51` | 3 | 3 | Those slashes, 290 to 310,60 to 110 at every hut; pale upright planks where the wall steps down a cell, 48 and 208,110 to 150 at every hut; black scratch under some windows, 100 to 140,88 |
 | `0x52` | 3 | – | Eastern peak is broken into hovering blocks with a black hole, 265 to 300,90 to 170; pale slabs hang in the sky at the western border |
-| `0x54` | 3 | – | Foot of the rainbow tube is a scrap picture of machinery, 382,580; outer pillars broken above the foot, 28,680 and 925,185 |
-| `0x55` | 3 | – | Spiked rail breaks at the fence corners, first spans lie slanting on the floor, 15,155 and 1172,1126; lamps' gold on the canal has hard upright edges |
-| `0x56` | 3 | – | Corner of the bronze floor plate torn off, stands apart as a dark box, 1405,250; rail spans lie slanting over a black wedge, 0 to 25,892 |
+| `0x54` | 3 | 4 | The six pipes beside the stairs come down the wall, bend and lie on the ground in one piece; the tube's foot is whole |
+| `0x55` | 3 | 4 | (shape) every rail reaches the next wall top, so no span lies slanting. Not looked at again: the lamps' gold on the canal |
+| `0x56` | 3 | 4 | (shape) rails as in `0x55`; the one at 1408,250 no longer lifts the corner of the bronze plate |
 | `0x57` | 4 | – | Torch beside the free-standing gate hangs loose in the air, 1080,714; short gap in the rail at the gate's roof, 990,430 |
 | `0x58` | 2 | 4 | Idol hangs before its wall, the way out is whole and has its four torches. Tiny black remnants beside the upper two |
 | `0x59` | 2 | 4 | All cliffs, rims, sides and the arch from faces, three levels. Seen from 20 places. Left: small slits at the ends of steep rims; from 700,250 one sees ground behind the plateau's back |
@@ -124,7 +124,7 @@ Coordinates are room pixels. "(code)" and "(shape)" say where the cause was foun
 | `0x5D` | 2 | 4 | The whole court is a model: walls, battlements, both ways out, the stone beasts; looked at from seven places |
 | `0x5E` | 2 | 3 | One board past the eastern border, 370,20 to 200 (seen from 266,190); thin slivers at the walls' feet, 16 to 40,470 to 520 and 32,700 to 780; the banisters' feet are painted twice, 150 and 200,320; the scraps in the stairwell not touched |
 | `0x5F` | 3 | – | Light falls in hard stepped squares on the black beside the walls, 75 to 105,810 to 880 and 95 to 175,495 to 520 (**the light squares are cured since**, not rated again) |
-| `0x60` | 3 | – | Warm light on the back wall ends in a hard upright edge at 135,20 to 80; black slit in it at 214,40 to 90 |
+| `0x60` | 3 | 4 | (code) candlesticks stand on the floor and light the wall without an edge; the slit behind the barrels is closed |
 | `0x62` | 3 | 4 | Wagons, stage and pennants are models, looked at from all sides |
 | `0x63` | 3 | – | Both side walls run past the room's south end as wooden spears, about 545 and 675,300 to 345 |
 | `0x64` | 2 | 3 | Looked at again, nothing changed: the "holes" are the shadows painted beside the pyramids. Left: the side walls in the west and east are streaked and nearly black |
@@ -137,7 +137,7 @@ Coordinates are room pixels. "(code)" and "(shape)" say where the cause was foun
 | `0x6C` | 4 | – | A square of paler grass stands up at 200 to 215,195 to 210 |
 | `0x6D` | 2 | 4 | Boss whole from three places; its shell is one trunk, no water between the parts |
 | `0x6E` | 3 | – | Black squares behind the heads of the armours at the great pillar, 322 and 390,765; torches bleached to white blots |
-| `0x6F` | 3 | – | Flames of the wall torches float over the carpet, 15 pixels beside their holders: 38 and 442,165, 38 and 442,310 |
+| `0x6F` | 3 | 4 | Torches hang at the walls with their flames, candlesticks stand. Left: the curtain in the north-west corner hangs in strips, 40,120 |
 | `0x70` | 3 | – | Tower beside the bridges, 450 to 500,340 to 440: battlement falls in pieces onto the wall, its corner stones fanned out |
 | `0x71` | 2 | 3 | Free pillars are solid up to their black tops, the carpet goes on behind them. Not touched: boards at 560 to 610,440 to 540 with black slits, spikes beside the stairs 1850,720 |
 | `0x72` | 2 | 3 | Tops of the corridor pillars stand at their height, no scraps of carpet under the torches. Left: a dark patch with a toothed edge on the floor at 430 to 458,560 to 640 |

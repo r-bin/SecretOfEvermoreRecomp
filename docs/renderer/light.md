@@ -83,7 +83,7 @@ brightest thing in the room; the wall around them gets little. As a lamp before 
 A pane is wide, so its shadows are soft: each spot looks at five places across it (`SeesWindow`) and is as bright as many of them it sees. Asked of the
 middle alone, furniture cut the patch on the floor into black blocks and stripes. A tall window (more than 48 pixels) shines less by itself, or its picture is lost in white.
 
-**The light ends softly in the black** (`FindRoom`, `Room`). Once for a room it is reckoned how far each node is from anything drawn; within 24 pixels the light fades out. Asked anew for every pixel by
+**The light ends softly in the black** (`FindRoom`, `Room`). Once for a room it is reckoned how far each node is from anything drawn; within 12 pixels the light fades out, node by node (by whole cells its end was a row of squares). Asked anew for every pixel by
 looking round, it fell off in squares. Black is what is black or a grey nearly as dark: dark earth has a hue and is ground (`Unlit` in `soe_maps3d_world.c`).
 
 **What is drawn dark is not darkened further** (`w->drawn`: the mean of everything that is not black). A room with fires loses up to 43 % of its light so that they show; in the cellar `0x74` and
@@ -110,14 +110,15 @@ in the same light, dark places are lifted, the darker the more. What is as brigh
 **Furniture is round in plan** (`OccupyBodies`): a free thing of up to 7 by 5 cells stops light as an oval, as deep as it is drawn, not as a board.
 
 **A light burns where it is drawn.** Its height is that of the highest drawing beside it, so a candle's light sits at the flame and not at the candlestick's
-foot or in the wall behind. Only the wall itself reaches the ceiling, not the furniture before it; otherwise each candlestick threw a shadow up to the ceiling.
+foot or in the wall behind. A flame on a cutout (`Card`) burns where the cutout hangs (`M3dBlockFront`). Only the wall itself reaches the ceiling, not the furniture before it; otherwise each candlestick threw a shadow up to the ceiling.
 
 **Clouds** (`Cloud`, option *Cloud shadows*): smooth noise in two sizes drifts over the room at 0.14 pixels a frame and takes up to 55 % of the
 sun. Weather can close them, move the sun and colour its light: [weather.md](weather.md). A place is dark where its way to the sun crosses a cloud, so a shadow climbs a cliff correctly. Asked for by the owner instead of the
 bright patches there were outdoors: water, pale sand and window tiles taken for lamps. Outdoors only warm colours are fire, and pale sand is none.
 
 **A wall does not darken itself** (`skin`): the last 40 pixels before a steep face count as the wall it belongs to. Asked of a single spot, it
-changed from column to column: streaks on round walls, black patches beside torches.
+changed from column to column: streaks on round walls, black patches beside torches. A lamp nearer to the wall than those 40 pixels is judged by its way through the
+wall's own 10 rows instead (`OwnWall`): its light ended in a hard upright edge (`0x60`). An edge that is gone with `SOE_MAPS3D_LIGHT=off` is ours, not the artist's.
 
 **Each lamp looks round once, instead of a march per pixel** (`LookRound`): in 512 directions it notes, every 4 pixels outward, the
 steepest top so far. A pixel is dark where that top is steeper than the way to the pixel: one look into the table. Marching from every

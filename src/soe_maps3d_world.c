@@ -2702,8 +2702,10 @@ static void Paint(int band, int bands, void *data)
             const int block = M3dBlockDot(w, vram, tiles1, tiles2, rx, ry, one, two, &fill);
             if (block) {
                 const uint32_t seen = over ? cover : ground;
-                m->texture[3].argb[o] = block == 1 ? M3dAs(seen, kM3dIsThing) : 0;
-                m->texture[0].argb[o] = M3dAs(block == 1 ? colour[fill] : seen, kM3dIsThing), m->texture[1].argb[o] = 0;
+                /* The painted glow round a flame lies on what is behind it: cut out it hung there as a disc. The lamp has its own glow. */
+                const int glow = block == 3 && !(colour[two] & 0x808080);
+                m->texture[3].argb[o] = block == 2 || glow ? 0 : M3dAs(seen, kM3dIsThing);
+                m->texture[0].argb[o] = M3dAs(block == 2 ? seen : colour[fill], kM3dIsThing), m->texture[1].argb[o] = 0;
                 continue;
             }
             const int prop = M3dPropsDot(cell, rx, ry, &fill);

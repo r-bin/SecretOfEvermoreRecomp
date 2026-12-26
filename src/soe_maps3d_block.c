@@ -111,7 +111,7 @@ int M3dBlockNode(const M3dWorld *w, int node)
     return card && !card->wall && (!card->tube || OnTube(card, x, y)) ? 2 : 0;       /* round a pipe and behind a flag the wall goes on */
 }
 
-/* 0: neither. 1: a cutout's dot, *under the one behind it. 2: a block's. */
+/* 0: neither. 1: a cutout's dot, *under the one behind it. 2: a block's. 3: a cutout's dot of BG2 that shines through BG1. */
 int M3dBlockDot(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, int x, int y, int one, int two, int *under)
 {
     const Rect *card = CardAt(x, y);
@@ -157,7 +157,9 @@ int M3dBlockDot(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32
         return 1;
     }
     /* Something on BG2 before a carpet that BG1 paints once more: the flame of a torch at a free pillar. */
-    if (card && !card->sign && !card->tube && !card->wall && card->h > 0 && two && card->colours >> (two >> 4) & 1) { *under = one ? one : two; return 1; }
+    if (card && !card->sign && !card->tube && !card->wall && card->h > 0 && two && card->colours >> (two >> 4) & 1) { *under = one ? one : two; return one ? 3 : 1; }
+    /* Round the painted glow that carpet lies on the floor and nothing else. */
+    if (card && !card->sign && !card->tube && !card->wall && card->h > 0 && one && card->colours >> (w->bg2[row + (x >> 4)] >> 10 & 7) & 1 && !M3dWorldDot(vram, tiles2, w->bg2[row + (x >> 4)], x, y)) return 2;
     if (card && !card->sign && one && (!card->colours || card->colours >> (one >> 4) & 1)) {
         /* The artist left out of BG2 what a thing hides: the tile beside it has it, if it has something on BG1 at all. */
         for (int k = 0; k < 4; k++) {
@@ -242,11 +244,12 @@ void M3dBlocksStand(M3dWorld *w)
     }
 }
 
-/* How high the front of a block is where this dot of it is painted; h stays where no block is. */
+/* How high a cutout or the front of a block is where this dot of it is painted; h stays where neither is. */
 void M3dBlockFront(float x, float y, float *h)
 {
-    const Rect *b = BlockAt((int)x, (int)y);
-    if (b) *h = b->ground + fminf((float)abs(b->h), (float)b->y1 - y);
+    const Rect *c = CardAt((int)x, (int)y), *b = BlockAt((int)x, (int)y);
+    if (c && !c->tube) *h = c->ground + (float)(c->h + c->y1) - y;
+    else if (b) *h = b->ground + fminf((float)abs(b->h), (float)b->y1 - y);
 }
 
 static int Seen(const M3dWorld *w, const Rect *r) { return r->x0 < w->x + w->view_w && r->x1 > w->x && r->y0 < w->y + w->view_h && r->y1 > w->y; }

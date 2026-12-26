@@ -176,3 +176,5 @@ nothing to do with it. Found by a build with `-fsanitize=address`; then the line
 - **Where can one walk? Ask the game's collision, not `heights.mts`:** our own lines mark what they cover as floor. Five arches of `0x7D` were nearly closed for good.
 - **A wall that breaks beside a thing: name the wall behind it as a `Block` and the thing as a `Card`.** Ground under a card counts as floor, so the card alone tears the wall.
 - **`flat` above 1 %: run it with the committed code before looking for the fault in your own.**
+- **A rail or rope ends at the next wall top, not where its last post is painted.** Too short, its last span slants down to the floor (some 40 of them in `0x55` and `0x56`).
+- **A pipe that comes down a wall and then lies on the ground is no `Tube`:** a few `Flat` lines, each a step lower, keep it in one piece (`0x54`).

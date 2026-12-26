@@ -76,7 +76,7 @@ static int SameFoot(const M3dWorld *w, int c, int foot)
 /* A pot, a chair, a heap of stones before a wall is painted into it: the column it stands in has its foot further south, and with it the whole wall above
  * would step forward. How many rows it stands out from the wall beside it, on both its sides or on the one that is not the corner of the room; 0: it does
  * not, or it is too large for that. */
-static int Proud(const M3dWorld *w, int x, int foot)
+static int Proud(const M3dWorld *w, const uint8_t *slim, int x, int foot)
 {
     enum { kWide = 16, kDeep = 8, kPost = 3, kCorner = 100 };      /* nodes */
     const int gw = w->nodes_w;
@@ -86,6 +86,8 @@ static int Proud(const M3dWorld *w, int x, int foot)
         for (int d = 1; d <= kWide && !back[s]; d++) {
             const int c = x + (s ? d : -d);
             if (c < 0 || c >= gw) return 0;
+            const uint8_t *stem = slim && foot > 0 && c > 0 && c + 1 < gw ? slim + (foot - 1) * gw + c : NULL;
+            if (stem && (stem[-1] == 2 || stem[0] == 2 || stem[1] == 2)) continue;         /* a candlestick and its foot say nothing about the wall */
             while (back[s] <= kDeep && foot - 1 - back[s] >= 0 && w->walk[(foot - 1 - back[s]) * gw + c]) back[s]++;
             if (back[s] > kDeep) return 0;
             if (back[s] || SameFoot(w, c, foot)) continue;
@@ -162,6 +164,26 @@ static void Crowns(M3dWorld *w, const uint8_t *stone, const int16_t *depth, int 
     free(seen), free(blank);
 }
 
+/* A candlestick stands on the floor before the wall and is drawn on the upper layer, with the whole wall below it: it keeps its own height (StandOnFloor).
+ * Pressed onto the wall it bent where the floor ends, and its flame burned inside the wall. Wider things are painted into the wall, as before. */
+static void Slim(const M3dWorld *w, uint8_t *slim, const uint8_t *hangs, int *todo)
+{
+    enum { kWide = 5, kTall = 6 };       /* nodes */
+    const int gw = w->nodes_w, n = gw * w->nodes_h;
+    for (int s = 0; s < n; s++) {
+        if (slim[s] || hangs[s] != kM3dFree || !w->cover[s]) continue;
+        int end = 1, x0 = gw, x1 = 0, y0 = n, y1 = 0;
+        todo[0] = s, slim[s] = 1;
+        for (int k = 0; k < end; k++) {
+            const int i = todo[k], x = i % gw, y = i / gw, near[4] = { x + 1 < gw ? i + 1 : -1, x ? i - 1 : -1, i + gw < n ? i + gw : -1, i - gw };
+            x0 = x < x0 ? x : x0, x1 = x > x1 ? x : x1, y0 = y < y0 ? y : y0, y1 = y > y1 ? y : y1;
+            for (int d = 0; d < 4; d++) if (near[d] >= 0 && !slim[near[d]] && hangs[near[d]] == kM3dFree && w->cover[near[d]]) slim[near[d]] = 1, todo[end++] = near[d];
+        }
+        const int is = x1 - x0 < kWide && y1 - y0 >= kTall;
+        for (int k = 0; k < end; k++) slim[todo[k]] = is ? 2 : 1;
+    }
+}
+
 int M3dHalls(M3dWorld *w, int room, uint8_t *hangs, const uint16_t *vram, uint32_t tiles2)
 {
     const int gw = w->nodes_w, gh = w->nodes_h, n = gw * gh;
@@ -169,9 +191,10 @@ int M3dHalls(M3dWorld *w, int room, uint8_t *hangs, const uint16_t *vram, uint32
     for (const M3dRough *l; (l = M3dRoughOf(room, &next));) any |= l->kind == kRoughHall;
     if (!any) return 0;
     HiddenFeet(w);
-    uint8_t *stone = calloc((size_t)n, 1);
+    uint8_t *stone = calloc((size_t)n, 1), *slim = calloc((size_t)n, 1);
     int16_t *depth = calloc((size_t)n, sizeof *depth);
     int *todo = malloc((size_t)n * sizeof *todo);
+    if (slim && todo) Slim(w, slim, hangs, todo);
     next = 0;
     for (const M3dRough *l; stone && depth && todo && (l = M3dRoughOf(room, &next));) {
         if (l->kind != kRoughHall) continue;
@@ -211,13 +234,15 @@ int M3dHalls(M3dWorld *w, int room, uint8_t *hangs, const uint16_t *vram, uint32
             if (stone[i] != 1) continue;
             /* What stands before the wall at its foot stays on the ground, and what is painted of it above that on the wall. */
             if (foot == y + 1 && w->walk[foot * gw + x])
-                for (int n = Proud(w, x, foot); n > 0; n--, foot--) {
+                for (int n = Proud(w, slim, x, foot); n > 0; n--, foot--) {
                     const int o = (foot - 1) * gw + x;
                     w->low[o] = w->high[o] = w->level[o] = w->level[foot * gw + x], hangs[o] = 0, stone[o] = 4;
                 }
             if (foot >= 0 && y >= foot) continue;
             const float up = foot < 0 ? depth[i] : (float)((foot - y) * kM3dNode), base = foot < 0 ? w->level[i] : w->level[foot * gw + x];      /* top and front stand on one floor, or the top juts out */
-            w->low[i] = w->high[i] = base + fminf(up, depth[i]), hangs[i] = 0;
+            w->low[i] = base + fminf(up, depth[i]);
+            if (slim && slim[i] == 2 && w->high[i] > w->low[i]) continue;
+            w->high[i] = w->low[i], hangs[i] = 0;
         }
     }
     if (stone && depth && todo) Edges(w, stone, depth, todo);
@@ -244,9 +269,9 @@ int M3dHalls(M3dWorld *w, int room, uint8_t *hangs, const uint16_t *vram, uint32
         }
     }
     if (stone && depth && todo) Machines(w, stone, depth, todo), Crowns(w, stone, depth, todo, hangs, vram, tiles2);
-    for (int i = 0; stone && i < n; i++) w->marks[i] = (uint8_t)((w->marks[i] & ~kM3dStone) | (stone[i] == 1));
+    for (int i = 0; stone && i < n; i++) w->marks[i] = (uint8_t)((w->marks[i] & ~kM3dStone) | (stone[i] == 1 && !(slim && slim[i] == 2)));       /* what one sees of the block is the wall, not the candlestick */
     w->halls = stone && depth && todo;
-    free(stone), free(depth), free(todo);
+    free(stone), free(slim), free(depth), free(todo);
     return 1;
 }
 

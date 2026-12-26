@@ -6,6 +6,7 @@
 //        [--view game]: or bones, shape, grid                 [--half 2]: a sheet shows every second dot, 1 all of them
 //        [--like tour]: the places of that folder again: before and after a change, or the flat picture (SOE_MAPS3D_DEPTH=2d), which has no heights to find places by
 //        [--part 1/4]: a share of the rooms                    [--out name]: another folder beside tour/
+//        [--wait 150]: frames in each place; 60 where the room's script soon sends him on (0x6F)
 //   The picture is what the environment says (SOE_MAPS3D_*, SOE_WIDESCREEN), as with `lab.mts look`.
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -28,13 +29,13 @@ export function spread(all: At[], n: number): At[] {
 }
 
 /** The frames at which his view has come to rest in each place, and the script that takes him there. */
-export function tourScript(at: At[]): { script: string; frames: number[] } {
+export function tourScript(at: At[], wait = WAIT): { script: string; frames: number[] } {
     const script = ['turbo on'], frames: number[] = [];
     let now = 1;
     for (const p of at) {
-        script.push('loadstate 0', 'wait 5', ...[[0x4EA3, p.x], [0x4EA5, p.y], [0x4F51, p.x - 20], [0x4F53, p.y + 6]].map(([a, v]) => `pokefor ${a.toString(16)} ${word(v)} 3`), `wait ${WAIT}`);
-        frames.push(Math.floor((now + LEAD + WAIT - EVERY) / EVERY) * EVERY);
-        now += LEAD + WAIT;
+        script.push('loadstate 0', 'wait 5', ...[[0x4EA3, p.x], [0x4EA5, p.y], [0x4F51, p.x - 20], [0x4F53, p.y + 6]].map(([a, v]) => `pokefor ${a.toString(16)} ${word(v)} 3`), `wait ${wait}`);
+        frames.push(Math.floor((now + LEAD + wait - EVERY) / EVERY) * EVERY);
+        now += LEAD + wait;
     }
     return { script: [...script, 'quit', ''].join('\n'), frames };
 }
@@ -60,7 +61,7 @@ async function main(argv: string[]): Promise<void> {
         }
         if (!at.length) { console.log(`${room}: nowhere to stand`); return; }
         at.sort((a, b) => a.y - b.y || a.x - b.x);
-        const { script, frames } = tourScript(at);
+        const { script, frames } = tourScript(at, +(opt.wait ?? WAIT));
         const from = await run({ name: `tour-${room}`, state: join(STATES, `${room}.sav`), script, timeout: 60000 + 30000 * at.length,
             env: { SOE_MAPS3D_EVERY: String(EVERY), SOE_MAPS3D_SHOT_FRAMES: frames.join(','), SOE_MAPS3D_SEED: '7', ...(opt.view ? { SOE_MAPS3D_VIEW: opt.view } : {}) } });
         const shots = readdirSync(join(from, 'shot')), log = readFileSync(join(from, 'run.log'), 'utf8'), pics: { w: number; h: number; data: Buffer }[] = [], said: string[] = [];

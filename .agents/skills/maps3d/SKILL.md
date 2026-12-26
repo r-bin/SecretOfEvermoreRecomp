@@ -59,7 +59,7 @@ node tools/renderer/lab.mts build                               # only the mod's
 node tools/renderer/lab.mts go 57 --from <everscript>           # once per room: a save state in it
 node tools/renderer/lab.mts empty 15 61@200,300                 # no door leads there, or its script leads on: teleport, only fade in
 node tools/renderer/lab.mts look 06 06@400,960 57 --out before  # one sheet of several places: open the PNG
-node tools/renderer/tour.mts 06 --out before                    # the room from nine places spread over it, on one sheet; --like before: the same places again
+node tools/renderer/tour.mts 06 --out before                    # the room from nine places spread over it, on one sheet; --like before: the same places again; --wait 60: before the room's script sends him on
 node tools/renderer/lab.mts look 06@400,960 --view shape        # the heights as bodies; --view grid: the cells; --view bones: only the edges, holes and jumps marked
 ```
 

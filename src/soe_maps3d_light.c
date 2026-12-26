@@ -211,7 +211,7 @@ void M3dLightsOfRoom(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, u
             if (at && w->high[near] + (float)((k / 3 - 1) * kM3dNode) > h) h = w->high[near] + (float)((k / 3 - 1) * kM3dNode);
         }
         if (e->kind == kEmitFlame) M3dPropsFlame(x, y, &h);
-        if (window) M3dBlockFront(x, y, &h);
+        if (!liquid) M3dBlockFront(x, y, &h);
         /* A fire in a bowl or a ring of stones shines over its rim. */
         const int still = e->kind == kEmitStill, low = h < w->level[node] + 20, sign = still && !low && !w->cover[node];   /* on the wall itself */
         /* A flame hangs in front of its wall; a liquid shines from its surface. */
@@ -605,12 +605,12 @@ static struct { float *part; int nodes; } s_lit_room;
 /* How far each node is from anything drawn (Room), there and back through the room. */
 static void FindRoom(const M3dWorld *w)
 {
-    enum { kFade = 6 };          /* nodes */
+    enum { kFade = 3 };          /* nodes */
     const int gw = w->nodes_w, n = gw * w->nodes_h;
     if (n > s_lit_room.nodes) free(s_lit_room.part), s_lit_room.part = malloc((size_t)n * sizeof *s_lit_room.part), s_lit_room.nodes = s_lit_room.part ? n : 0;
     float *far = s_lit_room.part;
     if (!far) return;
-    for (int i = 0; i < n; i++) far[i] = w->ground[i] == kM3dVoid || w->plain[i] & kM3dPlainBlack ? 2 * kFade : 0;
+    for (int i = 0; i < n; i++) far[i] = w->ground[i] == kM3dVoid || w->plain[i] & (kM3dPlainBlack | kM3dBlackNode) ? 2 * kFade : 0;
     for (int back = 0; back < 2; back++)
         for (int k = 0; k < n; k++) {
             const int i = back ? n - 1 - k : k, x = i % gw, to = back ? 1 : -1, row = i + to * gw, in = row >= 0 && row < n;
@@ -823,6 +823,15 @@ static inline void Arrives(Run *r, int k, float all, float clear, float cr, floa
     r->way[0][k] += c * cr, r->way[1][k] += c * cg, r->way[2][k] += c * cb, r->way[3][k] += all * cr, r->way[4][k] += all * cg, r->way[5][k] += all * cb;
 }
 
+/* How much of the way to a lamp lies in the wall's own rows: the nearer the lamp hangs to the wall, the more, and all of it for one right before it.
+ * With the 40 pixels alone every lamp by a wall left off in an upright edge. */
+static float OwnWall(const Run *r, int k, const M3dLight *a, float flat)
+{
+    enum { kOwnRows = 10 };
+    const float nx = r->nx[k], nz = r->nz[k], ahead = ((a->x - r->fx[k]) * nx + (a->z - r->fz[k]) * nz) / (sqrtf(nx * nx + nz * nz) + 1e-3f);
+    return ahead <= 0 ? r->skin[k] : M3dMost(r->skin[k], flat * kOwnRows / (ahead + 4));
+}
+
 /* The light of a lamp, a fire, a spell on a run. */
 static void Shines(const Job *j, Run *r, int which)
 {
@@ -858,7 +867,7 @@ static void Shines(const Job *j, Run *r, int which)
         if (bars) s *= M3dFacesClear(p.x, p.y, p.z, dx[k], dy[k], dz[k], away[k] - 4);
         const int own = id[k * j->scale];
         if (own == kM3dRoom && a->roof > 0 && p.y > a->roof - 8) continue;       /* carried through a tunnel: nothing of it reaches the rock above */
-        float clear = Sees(which, (dx[k] <= 0 ? 1 + way[k] : 3 - way[k]) * (kWays / 4), flat[k], rise[k], r->skin[k]);
+        float clear = Sees(which, (dx[k] <= 0 ? 1 + way[k] : 3 - way[k]) * (kWays / 4), flat[k], rise[k], r->skin[k] > kRing ? OwnWall(r, k, a, flat[k]) : r->skin[k]);
         if (clear > 0 && between[0]) clear *= PastCasters(l, between, p, own, a->carrier, dx[k], dy[k], dz[k], away[k]);
         /* What falls on water goes into it, for the most part. As bright as on sand, every bay by a torch was a sheet of ice. */
         Arrives(r, k, r->water[k] ? s * kInWater : s, clear, a->r, a->g, a->b);

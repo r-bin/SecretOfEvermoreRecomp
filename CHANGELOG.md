@@ -68,6 +68,7 @@ One section per release, newest first; the release page shows it. `VERSION` name
 - 3D maps, the castle and its gardens: the castle's walls are equally high all along, with real doorways carved in and round pillars before them. Its windows,
   the stained glass and the green torches light the rooms, with visible rays. The hedges of the mazes are solid blocks, pipes are round, tables and chairs are bodies. In the dark wood the trees are
   round, the undergrowth has volume and signs stand up. The boss in the well rises from the water behind a level grating, under daylight that falls through the well's mouth.
+- 3D maps, light: candlesticks stand on the floor and light the wall behind them without a hard edge, and torches at walls and pillars burn as flames instead of glowing discs.
 - 3D maps, light: a real lamp lights the dark Oglin tunnel instead of a painted circle, and teleporters glow.
 - 3D maps, water: whoever stands in water stands in it up to the knees, and the mirror image begins at the surface.
 - 3D maps, living water: a swamp stays murky and green, and its leaves float on the water. Along the shores of Antiqua the whole sea moves

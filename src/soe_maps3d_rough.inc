@@ -1265,12 +1265,30 @@
 { 0x54, kRoughFlat, 688, 256, 704, 320, 28 },
 { 0x54, kRoughFlat, 640, 320, 704, 336, 28 },
 { 0x54, kRoughSide, 132, 496, 188, 556, 0 },   /* plain metal: pipes were painted on the sides */
-{ 0x54, kRoughTube, 32, 640, 48, 688, 0, 1 << 1 | 1 << 4 },   /* the feet of the pipes beside the stairs: round */
-{ 0x54, kRoughTube, 112, 640, 128, 688, 0, 1 << 1 | 1 << 4 },
-{ 0x54, kRoughTube, 624, 640, 640, 688, 0, 1 << 1 | 1 << 4 },
-{ 0x54, kRoughTube, 704, 640, 720, 688, 0, 1 << 1 | 1 << 4 },
-{ 0x54, kRoughTube, 832, 144, 848, 192, 0, 1 << 1 | 1 << 4 },
-{ 0x54, kRoughTube, 912, 144, 928, 192, 0, 1 << 1 | 1 << 4 },
+{ 0x54, kRoughFlat, 32, 612, 48, 676, 12 },   /* the pipes beside the stairs come down the wall, bend and lie on the ground */
+{ 0x54, kRoughFlat, 32, 676, 48, 680, 8 },
+{ 0x54, kRoughFlat, 32, 680, 48, 684, 4 },
+{ 0x54, kRoughFlat, 32, 684, 48, 704, 0 },
+{ 0x54, kRoughFlat, 112, 612, 128, 676, 12 },
+{ 0x54, kRoughFlat, 112, 676, 128, 680, 8 },
+{ 0x54, kRoughFlat, 112, 680, 128, 684, 4 },
+{ 0x54, kRoughFlat, 112, 684, 128, 704, 0 },
+{ 0x54, kRoughFlat, 624, 612, 640, 676, 12 },
+{ 0x54, kRoughFlat, 624, 676, 640, 680, 8 },
+{ 0x54, kRoughFlat, 624, 680, 640, 684, 4 },
+{ 0x54, kRoughFlat, 624, 684, 640, 704, 0 },
+{ 0x54, kRoughFlat, 704, 612, 720, 676, 12 },
+{ 0x54, kRoughFlat, 704, 676, 720, 680, 8 },
+{ 0x54, kRoughFlat, 704, 680, 720, 684, 4 },
+{ 0x54, kRoughFlat, 704, 684, 720, 704, 0 },
+{ 0x54, kRoughFlat, 832, 116, 848, 180, 12 },
+{ 0x54, kRoughFlat, 832, 180, 848, 184, 8 },
+{ 0x54, kRoughFlat, 832, 184, 848, 188, 4 },
+{ 0x54, kRoughFlat, 832, 188, 848, 208, 0 },
+{ 0x54, kRoughFlat, 912, 116, 928, 180, 12 },
+{ 0x54, kRoughFlat, 912, 180, 928, 184, 8 },
+{ 0x54, kRoughFlat, 912, 184, 928, 188, 4 },
+{ 0x54, kRoughFlat, 912, 188, 928, 208, 0 },
 { 0x44, kRoughHall, 0, 0, 0, 0, 96 },
 { 0x44, kRoughSide, 576, 248, 672, 320, 0 },   /* the sides of the halls are of the riveted plates in the south: they were black boards with blue teeth */
 { 0x44, kRoughBlock, 544, 172, 548, 176, 0 },   /* the two pairs of pipes beside the lifting beam, each one piece down to its foot. The dots of ground leave the wall behind them as it is */
@@ -1345,6 +1363,10 @@
 { 0x6F, kRoughCard, 160, 352, 176, 384, 0, 0 },
 { 0x6F, kRoughCard, 304, 352, 320, 384, 0, 0 },
 { 0x6F, kRoughCard, 336, 352, 352, 384, 0, 0 },
+{ 0x6F, kRoughCard, 32, 144, 48, 176, 40, 1 << 3 | 1 << 5 },   /* torches at the side walls, holder and flame: the flames lay on the carpet */
+{ 0x6F, kRoughCard, 432, 144, 448, 176, 40, 1 << 3 | 1 << 5 },
+{ 0x6F, kRoughCard, 32, 288, 48, 320, 40, 1 << 3 | 1 << 5 },
+{ 0x6F, kRoughCard, 432, 288, 448, 320, 40, 1 << 3 | 1 << 5 },
 { 0x6F, kRoughFlat, 16, 112, 32, 352, 0 },   /* the painted edge along both sides lies on the floor: it hung on the walls in slats */
 { 0x6F, kRoughFlat, 448, 112, 464, 352, 0 },
 { 0x6F, kRoughSide, 96, 80, 112, 176, 0 },   /* a pillar, not battlements, for the sides nobody painted */
@@ -1630,6 +1652,7 @@
 /* ---- f ---- */
 { 0x60, kRoughFlat, 32, 240, 288, 272, 0 },   /* what lies south of the cellar's floor is level with it: the rim stood as a row of blocks */
 { 0x64, kRoughFlat, 0, 224, 336, 288, 0 },   /* the rim in the south: it stood as a stair with black holes and floor behind it */
+{ 0x60, kRoughFlat, 144, 144, 208, 160, 0 },   /* the wall goes straight on behind the barrels: it stood nearer there, with a slit beside the stairs */
 { 0x60, kRoughFlat, 0, 0, 16, 272, 0 },   /* the black outside in the west lies low all along: half of it stood as a second wall with planks before it */
 { 0x5E, kRoughFlat, 32, 784, 320, 832, 24 },   /* south of the lower hall the ground is level with it: the rim stood as a stair with the floor once more behind it */
 { 0x5E, kRoughFlat, 128, 560, 176, 624, 36 },   /* the stairwell: its black was taken for rock and rose up to the ceiling */
