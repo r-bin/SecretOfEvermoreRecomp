@@ -1101,7 +1101,8 @@ static uint32_t SpriteColour(int sx, int sy)
     const int cell = (y >> 4) * s_room.cells_w + (x >> 4);
     const int ox = x + s_now.shift_x, oy = y + s_now.shift_y, in = ox >= 0 && oy >= 0 && ox < s_room.w && oy < s_room.h;
     const uint16_t word1 = in ? s_room.bg1[(oy >> 4) * s_room.cells_w + (ox >> 4)] : 0, word2 = s_room.bg2[cell];
-    const int one = in && !s_now.veil ? M3dWorldDot(s_now.vram, s_now.tiles1, word1, ox, oy) : 0, two = M3dWorldDot(s_now.vram, s_now.tiles2, word2, x, y);
+    const int ray = s_lightable && !s_world.flat && s_shown == &s_world_model && s_world.shadows && M3dGlows(&s_now.colours, 1) && M3dRayAt(&s_world, x, y) == kM3dRaysOver;     /* the painted light of a window, left out */
+    const int one = in && !s_now.veil ? M3dWorldDot(s_now.vram, s_now.tiles1, word1, ox, oy) : 0, two = ray ? 0 : M3dWorldDot(s_now.vram, s_now.tiles2, word2, x, y);
     if (one && (word1 & 0x2000))      /* a polished floor over them: their reflection */
         return (s_now.colours.cgadsub & 1) && (s_now.colours.sub & 0x10) && !(two && (word2 & 0x2000))
             ? Colour(M3dThrough(&s_now.colours, 1, s_now.cgram[one], own, 0x10)) : 0;

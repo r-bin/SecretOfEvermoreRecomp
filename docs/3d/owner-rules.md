@@ -95,6 +95,9 @@ ours. A new wish gets a line here in the same commit that carries it out.
 | Displays and monitors are lights while they are on; laser gates and lamps too; a heater is a large, intense one; a vent has a light under it | `Shine` in [light.md](../renderer/light.md) |
 | Rays through stained glass have the glass's colours | *A window is a beam*, the same |
 | A window is no hole with light coming out: its bars and its glass shape the light. Rays through the grid, and a patch on the floor in the shape of the window, the grid and the colours of its panes (2026-12-26) | *A window is a beam*, the same |
+| Patches of light the game painted on the floor go where ours fall, and they say how ours should look: the sun stands so that both look alike (2026-12-26) | *The sun stands where the artists had it*, *The painted light goes*, the same |
+| Parallel windows in one wall throw their patches on one level (2026-12-26) | the same |
+| Through the Tinker's window one sees another rooftop: no stained glass, so its light is white (2026-12-26) | *Not every window is stained glass*, the same |
 | A lifting beam is more than a white shape, and is no part of the background | *The lifting beams* in [light.md](../renderer/light.md) |
 | Flags, armour and lamps stand apart from the wall, all over act 3 | `Card` in [props.md](../renderer/props.md) |
 | The giant pipes one crawls through are 3D models, pipes on walls are round | `Tube`, the same |

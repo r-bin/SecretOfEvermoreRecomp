@@ -45,15 +45,15 @@ Coordinates are room pixels. "(code)" and "(shape)" say where the cause was foun
 | `0x09` | 3 | 4 | Decks still dark |
 | `0x0A` | 2 | 4 | All gates and buttresses are models, looked at along both walls |
 | `0x0B` | 2 | 4 | Front wall with battlements and spikes, buttresses and porches are models; black band and odd square gone |
-| `0x0C` | 4 | – | Side wall's rim kinks at its southern end (inn room only, the others never came into view). Its three windows throw rays and a patch of light in the shape of their arches (2026-12-26) |
+| `0x0C` | 4 | – | Side wall's rim kinks at its southern end (inn room only, the others never came into view). Its three windows throw rays and a patch of light in the shape of their arches; the painted shafts on the wall are gone (2026-12-26) |
 | `0x0D` | 3 | 4 | The heaps of rubble and the great pillars stand upright. One red square of carpet beside the armours' heads at the great pillars (one sheet cannot hold armour and pillar at the same dot) |
 | `0x0E` | 2 | 3 | Black dashes along the stairs' edge 480,150 to 200; chairs behind the table lean a little |
-| `0x0F` | 2 | 3 | Pillars round 670,540, black wedges in the archways (bug 90), thin black lines in the dark round 600,120 |
+| `0x0F` | 2 | 3 | Its slits throw three bars each where the painted bar was (2026-12-26). Pillars round 670,540, black wedges in the archways (bug 90), thin black lines in the dark round 600,120 |
 | `0x10` | 3 | 4 | Middle window bleached. The windows throw their colours down the hall (2026-12-26) |
 | `0x11` | 3 | 4 | Nothing noted: the green flame and the hood are right again |
 | `0x12` | 3 | 4 | The northern door is an archway one walks through. A faint second line of its arch lies in the passage |
 | `0x13` | 2 | 3 | Black slits west of the stairs, 176 to 190,90 to 215 (not tried) |
-| `0x14` | 1 | 3 | Looked at again from six places: stairs, railings, table, globe and pipes whole. Side walls near black; `flat` 1.24 % at 218,106 |
+| `0x14` | 1 | 3 | The two openings let in white light, the lit tiles below them are gone (2026-12-26). Next: pipes and instruments as bodies of their own, with shadows. Looked at again from six places: stairs, railings, table, globe and pipes whole. Side walls near black; `flat` 1.24 % at 218,106 |
 | `0x16` | 3 | 4 | No paint hangs in the openings any more, the great root is whole; `flat` 0.00 to 0.71 % in eight places (5.2 before). A few dark scraps low in the depth, 480 to 560,700 |
 | `0x17` | 2 | 4 | The Boy is seen in all exits, also at 462,554; at 2,390 only the border of the room cuts him. No scrap of rock at the upper edge any more |
 | `0x18` | 3 | 4 | The foot of the second red leg is drawn out a little, 64 and 320,185 |
@@ -141,11 +141,11 @@ Coordinates are room pixels. "(code)" and "(shape)" say where the cause was foun
 | `0x6E` | 3 | 4 | As `0x0D` |
 | `0x6F` | 3 | 4 | Torches hang at the walls with their flames, candlesticks stand. Left: the curtain in the north-west corner hangs in strips, 40,120. Three stained windows cast their colours on the steps and the floor (2026-12-26) |
 | `0x70` | 3 | 4 | Looked at again beside 2D: tower and battlement whole |
-| `0x71` | 2 | 3 | Free pillars are solid up to their black tops, the carpet goes on behind them. Not touched: boards at 560 to 610,440 to 540 with black slits, spikes beside the stairs 1850,720 |
+| `0x71` | 2 | 3 | Free pillars are solid up to their black tops, the carpet goes on behind them. Not touched: boards at 560 to 610,440 to 540 with black slits, spikes beside the stairs 1850,720. In the northern chambers all windows are level, bookcases and a barrel stand before the wall, and the edge round a flight of stairs lies on the floor; in the chambers south of them it still stands up as a wall (2026-12-26) |
 | `0x72` | 2 | 3 | Tops of the corridor pillars stand at their height, no scraps of carpet under the torches. Left: a dark patch with a toothed edge on the floor at 430 to 458,560 to 640. The tall windows throw their panes' colours on the carpet (2026-12-26) |
 | `0x73` | 3 | 4 | Nothing changed: the bars, the torn pipe and the glow are the steam over the gratings, as in 2D. Left: the sides of the recesses beside the gratings are black |
 | `0x74` | 2 | 3 | Looked at again: as bright as 2D. A veil of mist over cages and skulls; barrels at 640,520 not seen from the two places looked at |
-| `0x75` | 3 | 4 | Looked at again beside 2D: the round ends and the halos of the pipes are in the game's own drawing |
+| `0x75` | 3 | 4 | Light of the three windows on the landings, where it was painted (2026-12-26). Looked at again beside 2D: the round ends and the halos of the pipes are in the game's own drawing |
 | `0x76` | 3 | 4 | All trees are whole, also the three before the castle; no squares of hedge under them. A tip of leaves hangs by itself at 330,330 when seen from the north |
 | `0x77` | 3 | 4 | Looked at again in an empty copy: the curtains hang whole |
 | `0x78` | 2 | 3 | Fire upright, shelf and window flat. Curtains beside the bay lean outwards; window scraps in the dark at 130 and 360,480 not touched |
@@ -153,5 +153,5 @@ Coordinates are room pixels. "(code)" and "(shape)" say where the cause was foun
 | `0x7A` | 2 | 3 | Looked at again: fall and slab right. Slime paler than in 2D; paint of the eastern rock streaked beside the stairs, 250,60 to 160 |
 | `0x7B` | 2 | 4 | Crate at 48 to 72,325 split along its edge; ivy in the east lies flat, 1560,500 |
 | `0x7C` | 2 | 4 | Points of roofs that begin on the last rows stand alone in the dark, 440 and 1120,945; rails of the stairs taper at their feet, 1530,600 and 490,430 |
-| `0x7D` | 2 | 4 | Ten houses line by line (`Block`, `Card`): walls whole behind crates, beds and candlesticks, tables and desks stand, one walks through the five arches between the houses. Left: what stands before a southern wall is cut off at its foot, as it is drawn (620,176). Each window's light has its grid and lies on the patch the game painted (2026-12-26) |
+| `0x7D` | 2 | 4 | Ten houses line by line (`Block`, `Card`): walls whole behind crates, beds and candlesticks, tables and desks stand, one walks through the five arches between the houses. Left: what stands before a southern wall is cut off at its foot, as it is drawn (620,176). Each window's light has its grid and falls where the game had painted it, level along a wall, and through the two balcony doors too (2026-12-26) |
 | `0x7E` | 2 | 3 | Gratings lie on their walls once. Left: machines in the acid too dark, the pipe at 335,160, narrow grey plates beside the walls at 1216 and 1376,350 |

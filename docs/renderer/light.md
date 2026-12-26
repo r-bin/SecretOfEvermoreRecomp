@@ -84,7 +84,14 @@ floor, the tables and whoever stands in it. What bars, lead or twigs keep out st
 - *Which colour is glass* is plain where the window is painted on the wall. In the rooms where the game adds a layer of light (`0x0C`, `0x18`, `0x34`, `0x51`) one layer holds only light, on the wall below the window too; `PaneOf` finds the
   colour behind the brightest light, and keeps its patches of some size that lie high enough. Twigs are a dot thin there and count as thicker, or their shadow would be gone before it reaches the floor.
 - *The dust*: 16 looks along the line of sight, only within the beam. *The wall* gets little: as a lamp before the wall a window burned it white and left the floor dark. *The glass itself* shines by its own dots, not by the bars between.
-- *Straight down*, not aslant: below many windows the game painted a patch of light on the floor, and now both patches are one.
+- *The sun stands where the artists had it.* They painted the light of their windows too: straight into the room, never aslant, but not equally steep in every room. So a window's line says how far its beam goes in for each
+  pixel it falls (`v`, in hundredths; 80 without a line): 35 in the tall halls `0x0E` `0x6F` `0x72`, 75 in `0x0F` `0x75`, 85 in `0x71`, 110 in the houses of `0x7D`, 150 at the Tinker's. Windows in one wall must throw their patches on one row:
+  if they do not, the wall is wrong, not the light (`0x7D`: a bucket beside a bed pulled the first window forward, `Proud` in [halls.md](halls.md)).
+- *The painted light goes* while ours is on (`src/soe_maps3d_rays.c`), or there are two patches below every window. It is painted in two ways. As a layer that is only light and is added to the one with the wall and the floor:
+  from each window downwards as far as it hangs together, that layer is left out, also for whoever walks through it. The shine on the glass stays. Or as a floor of brighter tiles: `Lit` lines name each of them and the plain tile it stands
+  for, and it is exchanged up to 8 cells below a window. With the light off and in 2D the room is as painted.
+- *Not every window is stained glass.* At the Tinker's one looks out of an opening onto a roof under a brown sky, and its light was red and green. 1000 more in `v` says that nothing but clear air is in it: white light, evenly over all of it. In `0x71`
+  the sun shines on the stone round the slits, and that was taken for glass: with `colours` set only what is white is open.
 - A pane is wide, so what stands before it throws a soft shadow: each spot looks at five places across it (`SeesWindow`) and is as bright as many of them it sees. Asked of the
   middle alone, furniture cut the patch on the floor into black blocks and stripes. Dots that are painted bright take less of the light, or a painted patch would turn white.
 

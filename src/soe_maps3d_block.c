@@ -111,6 +111,8 @@ int M3dBlockNode(const M3dWorld *w, int node)
     return card && !card->wall && (!card->tube || OnTube(card, x, y)) ? 2 : 0;       /* round a pipe and behind a flag the wall goes on */
 }
 
+int M3dBlockCard(int x, int y) { const Rect *c = CardAt(x, y); return c && !c->wall && !c->tube && !c->sign; }
+
 /* 0: neither. 1: a cutout's dot, *under the one behind it. 2: a block's. 3: a cutout's dot of BG2 that shines through BG1. 4: the same, just before the wall. */
 int M3dBlockDot(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, int x, int y, int one, int two, int *under)
 {

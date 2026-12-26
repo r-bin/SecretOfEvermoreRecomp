@@ -101,12 +101,15 @@ int M3dShapeBack(int room, int *next, float v[6]);
  * A tree in the colours of `colours` (soe_maps3d_tree.c), crown and trunk, upright on y1; with v a wood, its rows so high.
  * A shine whose `colours` are not 0 is none: bubbles or white bone that the rules take for a lamp.
  * Painted sky or a painted far country: it stays as bright as it is, no lamp lights it and no shadow falls on it (its shape other lines say).
+ * A window lets in a beam that goes v hundredths of a pixel into the room on each pixel down, 0 as usual; 1000 more: nothing but clear air is in it;
+ * with `colours` only what is white of it is open, the yellow round it is the niche the sun shines on.
+ * A floor that is painted lit below a window: x0 is that BG2 word (graphic and palette), y0 the same floor without the light, between the rows x1 and y1.
  * `colours`: the line speaks only of cells painted with these palettes, bit 0 the first; 0: of all. */
 enum { kRoughTall, kRoughDrop, kRoughLow, kRoughFace, kRoughPicture, kRoughSky, kRoughSparks, kRoughFlat,
        kRoughCliff, kRoughLevel, kRoughRamp, kRoughRampEast, kRoughRampWest, kRoughGrass, kRoughRock, kRoughThing, kRoughRampNorthWest, kRoughRampNorthEast,
        kRoughPipe, kRoughFoot, kRoughTar, kRoughPost, kRoughPlane, kRoughShade, kRoughDip, kRoughPit, kRoughHall, kRoughSide, kRoughCut, kRoughEdge, kRoughGap, kRoughWindow, kRoughBlock, kRoughCard, kRoughBody, kRoughGrate, kRoughWell, kRoughTube,
        kRoughGiant, kRoughShell, kRoughLeg, kRoughLimb,
-       kRoughShine, kRoughBeam, kRoughAcid, kRoughTree, kRoughHeaven };      /* soe_maps3d_body.c */
+       kRoughShine, kRoughBeam, kRoughAcid, kRoughTree, kRoughHeaven, kRoughLit };      /* soe_maps3d_body.c */
 typedef struct M3dRough { uint8_t room, kind; int16_t x0, y0, x1, y1, v; uint8_t colours; } M3dRough;
 const M3dRough *M3dRoughOf(int room, int *next);      /* the next line of this room after *next (start at 0), or NULL */
 
@@ -116,8 +119,9 @@ enum { kM3dArt, kM3dGrid, kM3dShape, kM3dBones, kM3dViews };      /* bones: the 
 
 /* A place in the room whose graphic keeps changing and has the colours of fire or magic. */
 enum { kM3dStone = 1, kM3dShining = 2, kM3dBeam = 4, kM3dHeaven = 8, kM3dMaybeHeaven = 16, kM3dHeavenOver = 32 /* BG1's dots there too */ };      /* stone of a hall's block (M3dHalls); a lamp or a display; the painted beam that is left out; painted sky, which no lamp lights and no shadow falls on; the same, but only its light blue and white dots */
+enum { kM3dRaysOver = 1, kM3dRaysUnder = 2, kM3dRaysEither = 3 };
 enum { kEmitFlame, kEmitLiquid, kEmitStill, kEmitWindow, kEmitSpark, kEmitPane, kEmitWell, kEmitShine, kEmitBeam };   /* still: a fire that is painted once and never moves; pane, well: a window and an opening in the ceiling a room line names */
-typedef struct M3dEmitter { int id, x0, y0, x1, y1, kind, v; } M3dEmitter;   /* room pixels, exclusive; v: of a shine, its line's */
+typedef struct M3dEmitter { int id, x0, y0, x1, y1, kind, v, white; } M3dEmitter;   /* room pixels, exclusive; v, white: of a shine or a window, its line's */
 
 enum { kM3dPlainColour = 1, kM3dPlainBlack = 2, kM3dPlain = 3, kM3dBlackNode = 4 };      /* the whole cell is one colour, or black; the node itself is black */
 typedef struct M3dWorld {
@@ -162,6 +166,8 @@ typedef struct M3dWorld {
     int creature;                /* somebody rises from the water: behind its back the sheet is cut */
     int pipes;                   /* one walks on pipes there, over what BG2 paints below them */
     uint8_t *grass;              /* per cell: grass that can be cut, and is not */
+    uint8_t *rays;               /* per cell: one layer is only the light of a window there, kM3dRaysOver BG2 and kM3dRaysUnder BG1 (soe_maps3d_rays.c); kM3dRaysEither: the window itself tells which */
+    uint16_t *unlit;             /* per cell: the word of BG2 without the light that is painted into it; 0: none is */
     uint8_t *roofed;             /* per cell: a cloth or a thatch hangs there, no leaves: the ground below it is worth showing */
     uint8_t *plain;              /* per node, kM3dPlain...: what its cell is, and it */
     uint8_t *backing;            /* per cell: the dot of BG1 that is only the water's colour behind a lily; 0: none. There one sees the water itself */
@@ -200,6 +206,15 @@ typedef struct M3dWorld {
 
 int M3dMoves(uint32_t tiles, uint16_t word);     /* this graphic was seen to change: 0, kM3dStirs or more */
 int M3dSunken(const M3dWorld *w, int cell);      /* BG1 lies under this cell's water */
+/* soe_maps3d_rays.c: where the light of a window is painted (after the windows are found); the grid without what is painted lit, each time it was read. */
+void M3dRaysFind(M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2);
+void M3dRaysOut(M3dWorld *w);
+int M3dRayAt(const M3dWorld *w, int x, int y);      /* which layer is only light at this dot, kM3dRaysOver or kM3dRaysUnder; 0: neither, or one sees the glass itself there */
+int M3dRayBeside(const M3dWorld *w, const uint16_t *vram, uint32_t tiles2, int x, int y);      /* what BG2 has beside the light there: behind something on BG1 it goes on */
+/* soe_maps3d_light.c. Round a window whose light one layer adds to the other: 1 this dot lies on the glass itself, 0 on the wall or the floor, -1 no such window near
+ * was looked at yet. `over`: BG2 is the light. The count goes up with every look. */
+int M3dGlassAt(const M3dWorld *w, int x, int y, int *over);
+unsigned M3dGlassLooks(void);
 
 /* Reads the room; 0 when WRAM holds none. Shapes are measured again when the grid or the set of moving graphics changed. */
 int M3dWorldUpdate(M3dWorld *w, int room, const uint8_t *wram, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2,

@@ -51,7 +51,7 @@ static void Release(M3dWorld *w)
 {
     free(w->bg1); free(w->bg2); free(w->collision); free(w->moving);
     free(w->level); free(w->ground); free(w->over);
-    free(w->tile1); free(w->tile2); free(w->said[0]); free(w->said[1]); free(w->meant); free(w->beside); free(w->pit); free(w->pit_over); free(w->solid); free(w->edged); free(w->relief); free(w->gloom); free(w->marks); free(w->grass); free(w->tinted); free(w->roofed); free(w->hutted); free(w->backing); free(w->plain); free(w->hut_bare);
+    free(w->tile1); free(w->tile2); free(w->said[0]); free(w->said[1]); free(w->meant); free(w->beside); free(w->pit); free(w->pit_over); free(w->solid); free(w->edged); free(w->relief); free(w->gloom); free(w->marks); free(w->grass); free(w->rays); free(w->unlit); free(w->tinted); free(w->roofed); free(w->hutted); free(w->backing); free(w->plain); free(w->hut_bare);
     free(w->walk); free(w->cover); free(w->low); free(w->high); free(w->top); free(w->top_down); free(w->crown); free(w->near_top);
     /* What the caller chose stays, or a room of another size is measured without its water and once more in the next frame. The count goes on: whoever keeps
      * something of a room asks whether it is still the same. */
@@ -77,8 +77,8 @@ static int Resize(M3dWorld *w, int cw, int ch)
     w->tile1 = calloc(cells, sizeof *w->tile1), w->tile2 = calloc(cells, sizeof *w->tile2);
     w->said[0] = malloc(nodes * sizeof(float)), w->said[1] = malloc(nodes * sizeof(float));
     w->meant = malloc(nodes), w->beside = calloc(nodes, sizeof *w->beside);
-    w->pit = calloc(nodes, 1), w->pit_over = calloc(nodes, 1), w->solid = calloc(nodes, sizeof *w->solid), w->edged = calloc(nodes, 1), w->relief = calloc(nodes, sizeof *w->relief), w->gloom = calloc(nodes, sizeof *w->gloom), w->marks = calloc(nodes, 1), w->grass = calloc(cells, 1), w->tinted = calloc(nodes, 1), w->roofed = calloc(cells, 1), w->hutted = calloc(cells, 1), w->backing = calloc(cells, 1), w->plain = calloc(nodes, 1), w->hut_bare = calloc(cells, sizeof *w->hut_bare);
-    if (w->pit && w->pit_over && w->solid && w->edged && w->relief && w->gloom && w->marks && w->tinted && w->grass && w->roofed && w->hutted && w->backing && w->plain && w->hut_bare && w->meant && w->beside && w->said[0] && w->said[1] && w->tile1 && w->tile2 && w->level && w->ground && w->over && w->bg1 && w->bg2 && w->collision && w->moving && w->walk && w->cover && w->low && w->high && w->top && w->top_down && w->crown && w->near_top) return 1;
+    w->pit = calloc(nodes, 1), w->pit_over = calloc(nodes, 1), w->solid = calloc(nodes, sizeof *w->solid), w->edged = calloc(nodes, 1), w->relief = calloc(nodes, sizeof *w->relief), w->gloom = calloc(nodes, sizeof *w->gloom), w->marks = calloc(nodes, 1), w->grass = calloc(cells, 1), w->rays = calloc(cells, 1), w->unlit = calloc(cells, sizeof *w->unlit), w->tinted = calloc(nodes, 1), w->roofed = calloc(cells, 1), w->hutted = calloc(cells, 1), w->backing = calloc(cells, 1), w->plain = calloc(nodes, 1), w->hut_bare = calloc(cells, sizeof *w->hut_bare);
+    if (w->pit && w->pit_over && w->solid && w->edged && w->relief && w->gloom && w->marks && w->tinted && w->grass && w->rays && w->unlit && w->roofed && w->hutted && w->backing && w->plain && w->hut_bare && w->meant && w->beside && w->said[0] && w->said[1] && w->tile1 && w->tile2 && w->level && w->ground && w->over && w->bg1 && w->bg2 && w->collision && w->moving && w->walk && w->cover && w->low && w->high && w->top && w->top_down && w->crown && w->near_top) return 1;
     Release(w);
     return 0;
 }
@@ -1474,8 +1474,9 @@ static int Measure(M3dWorld *w, int room, const uint16_t *vram, uint32_t tiles1,
         for (const M3dRough *l; (l = M3dRoughOf(room, &next));) {
             if ((l->kind != kRoughWindow && l->kind != kRoughWell) || w->emitters >= kM3dMaxEmitters) continue;
             if (!named++) w->emitters = before;       /* somebody looked: what the rule found is not needed */
-            w->emitter[w->emitters++] = (M3dEmitter){ (l->y0 >> 4) * cw + (l->x0 >> 4), l->x0, l->y0, l->x1, l->y1, l->kind == kRoughWell ? kEmitWell : kEmitPane };
+            w->emitter[w->emitters++] = (M3dEmitter){ (l->y0 >> 4) * cw + (l->x0 >> 4), l->x0, l->y0, l->x1, l->y1, l->kind == kRoughWell ? kEmitWell : kEmitPane, l->v, l->colours };
         }
+        M3dRaysFind(w, vram, tiles1, tiles2);
         memset(w->marks, 0, (size_t)(gw * gh));
         next = 0;
         for (const M3dRough *l; (l = M3dRoughOf(room, &next));) {
@@ -2601,6 +2602,7 @@ typedef struct Cause {
     struct { int y, shift[2]; } band[kM3dMaxBands];
     uint16_t cgram[128];
     uint8_t brightness[32], cgadsub, sub;
+    unsigned looks;
 } Cause;
 static struct {
     Cause cause;
@@ -2627,7 +2629,7 @@ static int Repaint(const M3dWorld *w, int planes, const uint16_t *vram, uint32_t
     now.room = w->room, now.x = w->x, now.y = w->y, now.view_w = w->view_w, now.view_h = w->view_h, now.shift_x = w->shift_x, now.shift_y = w->shift_y, now.veil = w->veil;
     now.view = w->view, now.flat = w->flat, now.shadows = w->shadows, now.smoke = w->smoke, now.bands = w->bands, now.planes = planes, now.measured = w->measured, now.tiles1 = tiles1, now.tiles2 = tiles2;
     for (int i = 0; i < w->bands; i++) now.band[i].y = w->band[i].y, memcpy(now.band[i].shift, w->band[i].shift, sizeof now.band[i].shift);
-    memcpy(now.cgram, c->cgram, sizeof now.cgram), memcpy(now.brightness, c->brightness, sizeof now.brightness), now.cgadsub = c->cgadsub, now.sub = c->sub;
+    memcpy(now.cgram, c->cgram, sizeof now.cgram), memcpy(now.brightness, c->brightness, sizeof now.brightness), now.cgadsub = c->cgadsub, now.sub = c->sub, now.looks = M3dGlassLooks();
     int news = memcmp(&now, &s_paint.cause, sizeof now) != 0;
     if (now.measured != s_paint.cause.measured || now.room != s_paint.cause.room || memcmp(s_paint.map, w->bg1, map) || memcmp(s_paint.map + cells, w->bg2, map)) {
         news = 1;
@@ -2742,6 +2744,8 @@ static void Paint(int band, int bands, void *data)
     const int math = c->cgadsub & 3, planes = m->texture[5].w > 1;
     /* Someone under a window's light or a polished floor is seen through it. */
     const int through1 = (c->cgadsub & 1) && (c->sub & 0x10), through2 = M3dGlows(c, 0x10);
+    /* The daylight that is painted below a window, where ours falls. */
+    const int rays = w->shadows && !w->flat && M3dGlows(c, 1);
     const int rows = w->view_h >> 4, first = (w->y >> 4) * w->cells_w;
     for (int y = rows * band / bands * 16; y < rows * (band + 1) / bands * 16; y++) {
         uint8_t line1[kMaxSide * 16], line2[kMaxSide * 16];
@@ -2763,6 +2767,12 @@ static void Paint(int band, int bands, void *data)
             const int rx = x + w->x;
             int one = w->veil || (w->shade && !w->flat && w->shadows && ((line1[x] & 0x7F) == w->shade || (M3dWorldShade(w, line1[x] & 0x7F) && M3dWorldAt(w, w->high, (float)rx, (float)ry) < 1))) ? 0 : line1[x] & 0x7F;
             int two = line2[x] & 0x7F;
+            const int ray = rays && one && two ? M3dRayAt(w, rx, ry) : 0;
+            /* A bookcase below the window keeps its own sheet, and behind it the wall goes on as beside the light. */
+            const int alone = ray == kM3dRaysOver && M3dBlockCard(rx, ry);
+            if (alone) two = M3dRayBeside(w, vram, tiles2, rx, ry) & 0x7F;
+            else if (ray == kM3dRaysOver) two = one, one = 0;
+            else if (ray) one = 0;
             /* A lifting beam stands free (soe_maps3d_beam.c); the wall it is painted over is whole. Its upper end may be on BG1, over nothing. */
             const int beam = !w->flat && M3dWorldMark(w, (float)rx, (float)ry, kM3dBeam);
             if (beam && !two) { if (ry < w->h - 1 && BeamsOwn(w, rx, ry)) one = 0; }
@@ -2773,12 +2783,12 @@ static void Paint(int band, int bands, void *data)
             if (one && w->faced && M3dFaceTakes(w, rx, ry, 0)) one = 0;
             const int bare = w->faced && M3dFaceTakes(w, rx, ry, 1);
             if (bare) two = Bare(w, vram, tiles2, rx, ry) & 0x7F;
-            const int over = one && (!two || line1[x] >= 0x80 || line2[x] < 0x80);
+            const int over = one && (!two || alone || line1[x] >= 0x80 || line2[x] < 0x80);
             const size_t o = (size_t)y * (size_t)w->view_w + (size_t)x;
             uint32_t ground = colour[two];
             uint32_t cover = colour[one];
             const int roof1 = line1[x] >= 0x80 && !through1 ? kM3dIsRoof : kM3dIsGround, roof2 = line2[x] >= 0x80 && !through2 ? kM3dIsRoof : kM3dIsGround;
-            if (math && one && two) {
+            if (math && one && two && !alone) {
                 if (over) { const uint16_t v = M3dThrough(c, 1, c->cgram[one], c->cgram[two], 2); cover = ARGB(v); }
                 else { const uint16_t v = M3dThrough(c, 2, c->cgram[two], c->cgram[one], 1); ground = ARGB(v); }
             }
@@ -2948,6 +2958,7 @@ int M3dWorldModel(M3dWorld *w, M3dModel *m, const uint16_t *vram, uint32_t tiles
         if (m->failed) { M3dFreeModel(m); return 0; }
         s_paint.cause.room = -1;
     }
+    M3dRaysOut(w);
     const int news = Repaint(w, planes, vram, tiles1, tiles2, c);
     if (news < 0) return 0;
     if (news) {

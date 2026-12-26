@@ -78,11 +78,11 @@ static int SameFoot(const M3dWorld *w, int c, int foot)
  * not, or it is too large for that. */
 static int Proud(const M3dWorld *w, const uint8_t *slim, int x, int foot)
 {
-    enum { kWide = 16, kDeep = 8, kPost = 3, kCorner = 100 };      /* nodes */
+    enum { kWide = 16, kDeep = 8, kPost = 5, kCorner = 100 };      /* nodes */
     const int gw = w->nodes_w;
     int back[2] = { 0, 0 };
     for (int s = 0; s < 2; s++) {
-        int posts = 0;      /* columns that stand out further still: the post of a bed */
+        int posts = 0;      /* columns that stand out further still: the post of a bed, a bucket beside it */
         for (int d = 1; d <= kWide && !back[s]; d++) {
             const int c = x + (s ? d : -d);
             if (c < 0 || c >= gw) return 0;
@@ -232,8 +232,8 @@ int M3dHalls(M3dWorld *w, int room, uint8_t *hangs, const uint16_t *vram, uint32
             if (w->walk[i]) { foot = y; continue; }
             if (!depth[i]) { foot = y; continue; }                  /* the block ends here, and what stands on its edge stands upright */
             if (stone[i] != 1) continue;
-            /* What stands before the wall at its foot stays on the ground, and what is painted of it above that on the wall. */
-            if (foot == y + 1 && w->walk[foot * gw + x])
+            /* What stands before the wall at its foot stays on the ground, and what is painted of it above that on the wall. A bucket may stand before a bed. */
+            if (foot == y + 1 && (w->walk[foot * gw + x] || stone[foot * gw + x] == 4))
                 for (int n = Proud(w, slim, x, foot); n > 0; n--, foot--) {
                     const int o = (foot - 1) * gw + x;
                     w->low[o] = w->high[o] = w->level[o] = w->level[foot * gw + x], hangs[o] = 0, stone[o] = 4;

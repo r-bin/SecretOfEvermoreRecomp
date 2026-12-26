@@ -10,8 +10,9 @@
 enum { kM3dMaxLights = 24, kM3dMaxCasters = 48 };
 
 /* What a window lets through (soe_maps3d_light.c, Look): its panes, bars and colours dot by dot. x, y: its upper left corner from the light, in pixels;
- * `look` changes with what is drawn there. */
-typedef struct M3dGlass { const struct M3dPanes *panes; unsigned look; float x, y, w, h; } M3dGlass;
+ * `look` changes with what is drawn there. `down`, `in`: which way its beam goes, a unit vector: so much lower, and so far into the room. `own`: how bright its panes
+ * themselves are. */
+typedef struct M3dGlass { const struct M3dPanes *panes; unsigned look; float x, y, w, h, down, in, own; } M3dGlass;
 
 typedef enum { kLightFlame, kLightLiquid, kLightShot, kLightSpell, kLightEffect, kLightAura, kLightWindow, kLightWell, kLightGlow, kLightSpark } M3dLightKind;     /* spark: a painted mark that shines, and burns nothing */
 
