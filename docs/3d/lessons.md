@@ -194,3 +194,6 @@ nothing to do with it. Found by a build with `-fsanitize=address`; then the line
 - **A picture repeats itself but for a sparkle of a dozen dots** (0.1 %). Is it more, or elsewhere in a second run, look; is it that, the change did not do it.
 - **Before calling something a fault, read what the page of that module says about it.** The cold pits' smoke stood in two lists as a fault; the game paints it, and [smoke.md](../renderer/smoke.md) said so.
 - **One thing wrong in a room full of general rules: describe only that thing** (`partly`, [faces.md](../renderer/faces.md#described-in-part)). The village's huts, palms and bushes were right already.
+- **When the heights are right and the picture is not, ask the finished model:** list every triangle whose paint lies at that place, with its mesh. The spikes of `0x3B` had been put down to the two sheets for days; it was a third thing, a card.
+- **What moves is not always alive.** Upper-layer paint that moves became an upright card like a painted animal; in the volcano it is the lava's glow on rock, crust and pipes. One list of all such cards in all rooms showed the 60 wrong ones at once.
+- **`tour.mts` sorts its places from north to south:** the first picture need not be the first place named.

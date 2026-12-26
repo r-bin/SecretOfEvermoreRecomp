@@ -1726,10 +1726,13 @@
 { 0x66, kRoughPost, 240, 544, 256, 560, 596 },
 { 0x66, kRoughPost, 256, 560, 272, 576, 600 },
 { 0x66, kRoughPost, 272, 576, 304, 592, 604 },
-{ 0x06, kRoughTree, 0, 192, 176, 1312, 64, 1 << 7 },   /* the woods round the water: rows that leave no gap */
+{ 0x06, kRoughTree, 0, 192, 192, 1280, 64, 1 << 7 },   /* the woods round the water: rows that leave no gap, their feet at the same height on all sides */
 { 0x06, kRoughTree, 1104, 192, 1280, 864, 64, 1 << 7 },
-{ 0x06, kRoughTree, 1152, 960, 1280, 1312, 64, 1 << 7 },
-{ 0x06, kRoughTree, 176, 1184, 1152, 1312, 64, 1 << 7 },
+{ 0x06, kRoughTree, 1152, 960, 1280, 1280, 64, 1 << 7 },
+{ 0x06, kRoughTree, 192, 1184, 1152, 1280, 96, 1 << 7 },   /* one row for all crowns along the clearing, */
+{ 0x06, kRoughTree, 0, 1280, 1280, 1312, 32, 1 << 7 },   /* one before it */
+{ 0x06, kRoughTree, 1056, 1168, 1152, 1232, 0, 1 << 7 },   /* the tree in the glade, and what grows below it */
+{ 0x06, kRoughTree, 1056, 1232, 1104, 1280, -33, 1 << 7 }, { 0x06, kRoughTree, 1104, 1232, 1152, 1280, -1, 1 << 7 },
 { 0x01, kRoughFlat, 160, 128, 272, 160, 30 },   /* the planks round the hut lie as high as its balcony: they were cut out in steps. Each piece is a flat block, */
 { 0x01, kRoughFlat, 184, 164, 188, 168, 30 },   /* its height is asked for here, south of the first */
 { 0x01, kRoughBlock, 176, 144, 256, 160, 0 },

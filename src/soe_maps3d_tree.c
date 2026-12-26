@@ -12,7 +12,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-enum { kMaxTrees = 120, kCell = 16, kFar = 12, kRim = 2, kOver = 32, kGraphic = 0x3FF };      /* kRim: so near to its edge a wood shows the ground */
+enum { kMaxTrees = 120, kCell = 16, kFar = 12, kRim = 2, kOver = 32, kLeaf = 2, kGraphic = 0x3FF };      /* kRim: so near to its edge a wood shows the ground */
 typedef struct Tree { int x0, y0, x1, y1, colours, wood, part, over; float ground; } Tree;      /* part: v below 0, one of several lines along a crown's outline; over: how far its leaves go on up there in another's */
 static Tree s_tree[kMaxTrees];
 static int s_trees, s_cells;
@@ -156,6 +156,15 @@ static int Mine(const M3dWorld *w, int n, int x, int y)
     return s_of[(y >> 4) * w->cells_w + (x >> 4)] == n + 1;      /* the crown goes on up there, it is no other tree's trunk */
 }
 
+/* How far a crown's upper edge lies below its highest leaf, for each strip of kLeaf pixels: humps as wide as the painted ones, with single leaves on them. */
+static float Ragged(int strip)
+{
+    enum { kHump = 32 / kLeaf };
+    static const unsigned char kLeaves[] = { 0, 2, 1, 3, 1, 0, 2, 4, 1, 3, 0 };
+    const float at = (float)(strip % kHump * 2 + 1 - kHump) / kHump;
+    return at * at * 11 + kLeaves[strip % (int)sizeof kLeaves];
+}
+
 void M3dTreesModel(const M3dWorld *w, M3dModel *m)
 {
     if (s_trees) M3dBeginMesh(m, 3, 0);
@@ -168,7 +177,13 @@ void M3dTreesModel(const M3dWorld *w, M3dModel *m)
             for (int x = t->x0 & -kCell; x < t->x1; x += kCell) {
                 if (x < 0 || y < 0 || x >= w->w || y >= w->h || !Mine(w, n, x, y)) continue;
                 const float a = t->ground + (float)(t->y1 - y), b = a - kCell, u0 = (float)x, u1 = u0 + kCell, v0 = (float)y, v1 = v0 + kCell;
-                M3dQuad(m, (M3dVertex){ u0, a, z, u0, v0, 1 }, (M3dVertex){ u1, a, z, u1, v0, 1 }, (M3dVertex){ u1, b, z, u1, v1, 1 }, (M3dVertex){ u0, b, z, u0, v1, 1 });
+                /* Where a row is cut off although the crown goes on, above or below, it ends in leaves and not in a straight line. */
+                const int first = y == ((t->y0 - t->over) & -kCell) && y >= kCell && s_of[((y >> 4) - 1) * w->cells_w + (x >> 4)];
+                const int last = y + kCell >= t->y1 && (y >> 4) + 1 < w->cells_h && s_of[((y >> 4) + 1) * w->cells_w + (x >> 4)], torn = first || last;
+                for (int k = 0; k < (torn ? kCell / kLeaf : 1); k++) {
+                    const float l = u0 + (float)(k * kLeaf), r = torn ? l + kLeaf : u1, d = first ? Ragged(x / kLeaf + k) : 0, e = last ? Ragged(x / kLeaf + k + 5) / 2 : 0;
+                    M3dQuad(m, (M3dVertex){ l, a - d, z, l, v0 + d, 1 }, (M3dVertex){ r, a - d, z, r, v0 + d, 1 }, (M3dVertex){ r, b + e, z, r, v1 - e, 1 }, (M3dVertex){ l, b + e, z, l, v1 - e, 1 });
+                }
             }
     }
 }

@@ -11,7 +11,7 @@ the left, 3D on the right) and did not know what had been repaired. After them f
 | Rating | 5 | 4 | 3 | 2 | 1 |
 |---|---|---|---|---|---|
 | Judge, 122 rooms | 0 | 8 | 63 | 50 | 1 |
-| with the repairers' own ratings where there is one, 2026-12-26 | 0 | 80 | 42 | 0 | 0 |
+| with the repairers' own ratings where there is one, 2026-12-26 | 0 | 83 | 39 | 0 | 0 |
 
 **2026-12-26:** a fresh 7-category audit of all 127 rooms (worst → best) is tracked in [room-audit-2026-12-26.md](room-audit-2026-12-26.md).
 
@@ -22,7 +22,7 @@ the left, 3D on the right) and did not know what had been repaired. After them f
 1. No room is at 2 any more, and none of the threes is without a repairer's look. What is left of each stands in its row.
 2. The other rooms with cliffs (`0x07` `0x5C` and more): their sides are still slopes and their rims combs. `0x25` `0x59` `0x5A` `0x5B` `0x67` `0x69` have theirs from
    [`cliffs.mts`](../renderer/faces.md#cliffs) now, which reads them off the paint. What a sheet cannot do at all (slanting wall ends, wagons, balconies) is modelled as faces too.
-3. `0x3B`: orange spikes where the shore steps down a cell; `0x3E`: the lower half of both jets (faces cured the same in `0x4C`); `0x39`: the clock tower has no western side.
+3. `0x3E`: the lower half of both jets (faces cured the same in `0x4C`); `0x39`: the clock tower has no western side.
 4. `0x14`: `lab.mts flat 14@218,106` differs in 1.11 % of the dots, above the limit of 1 %; it did before 2026-12-25 too. Nobody has looked for the cause.
 5. The light: since 2026-12-26 a picture is lifted where its walls make it darker than the ground (`Lift`, [light.md](../renderer/light.md)). Measured in one place of every room against 2D, the darkest are
    `0x30` `0x72` (75 %), `0x2A` (78 %), `0x0F` (81 %); before, sixteen rooms lay below 80 %, the lowest at 63.
@@ -39,7 +39,7 @@ Coordinates are room pixels. "(code)" and "(shape)" say where the cause was foun
 | `0x03` | 3 | 4 | In the scene the camera climbs to the balcony with the picture (it stayed below, and all was black); front, rails, garden and gate looked at |
 | `0x04` | 2 | 3 | Squares of sand between the rows at the eastern border, 350 to 410,150 to 300; the lamp draws a dark oblong on the crowns at 330,130 |
 | `0x05` | 2 | 3 | At 2,182 the crown hides the Boy (as before); front striped sideways; dark square 80 to 110,215; 272 to 304,270 and 386,8 not tried |
-| `0x06` | 2 | 3 | Looked at again: crown and pit whole, water paler and greyer than in 2D |
+| `0x06` | 2 | 4 | The woods are whole from every side: no crown cut into strips, the tree in the glade stands by itself. Crown and pit whole, water paler and greyer than in 2D |
 | `0x07` | 3 | 4 | Nothing noted: both posts are round with their caps again, the rope is whole |
 | `0x08` | 2 | 4 | Gates, statue, steps and both bridges are models, looked at from both ends of the square. The far side of the buttresses has the paint of their twins |
 | `0x09` | 3 | 4 | Decks still dark |
@@ -79,7 +79,7 @@ Coordinates are room pixels. "(code)" and "(shape)" say where the cause was foun
 | `0x2C` | 4 | – | Rubble beside the floor plate repeated three times in a row, 200 to 260,260; small black shreds at the great columns' feet |
 | `0x2D` | 2 | 3 | Striped brown patches below the rims further north, 384 to 416,1184 to 1210 and 830 to 870,1184; the walls between the halls are streaked; small black squares beside the heads at 160, 336 and 912 |
 | `0x2E` | 3 | 4 | Western side wall 48 to 64,0 to 100 smeared upright |
-| `0x2F` | 2 | 3 | Straight upper edges where the wood has no edge in the drawing, 0 to 80,370 and 976 to 1040,625; a scrap of leaves at 816,590; rocks in the north 590 to 690,0 to 100 stretched |
+| `0x2F` | 2 | 4 | Rows of the wood end in leaves, no straight lines any more, above or below. Left: a scrap of leaves at 816,590; rocks in the north 590 to 690,0 to 100 stretched |
 | `0x30` | 3 | 3 | Northern wall of both cabins stands in two to four depths, 450 to 540,430 to 500 and 720 to 1000,384 to 470 (that alone keeps it from a 4); pier of rock 272 to 336,140 to 240 striped |
 | `0x31` | 3 | 4 | Houses are cuboids with ledges that run round the corner, awnings hang free, the pavement has a curb; both ends, the middle and the cinema looked at |
 | `0x32` | 3 | 4 | The same houses; six places looked at. Hard step where the lamps' light ends on both pillars |
@@ -91,7 +91,7 @@ Coordinates are room pixels. "(code)" and "(shape)" say where the cause was foun
 | `0x38` | 3 | 3 | Upper slopes of bushes drawn out into stripes, 330 to 390,900 to 940; dark leaves hide more than in 2D. Seen in an empty copy, 3 places |
 | `0x39` | 3 | 3 | Sky fault cured by two lines. Western side of the clock tower still a black board, 496,330 to 430: nothing is drawn there between the described front and the wall (code or shape: the tower needs a side) |
 | `0x3A` | 3 | 4 | The western doorway has a jamb, a lintel and a floor |
-| `0x3B` | 2 | 3 | Orange spikes where BG1's shore steps down a cell, 1040,1312 1136,1280 1184,1264 733,1300 (code: not two sheets at one height, 2 px between them change nothing); lower half of sides of the plateau is one flat dark slab, 528,900 and 912,130 (code) |
+| `0x3B` | 2 | 4 | No orange spikes any more: shore and crust had been taken for painted animals and stood up as cards. Seen from twelve places. Left: a thin line of lava beside the plateau at 930,900 (its side ends a step early) |
 | `0x3C` | 2 | 4 | Walls beside the lava channel lie back as slopes and step where the front begins, 1632 to 1664,500 to 600 and 1712,500 to 600; tops of the walls end in steps against the black. Seen in an empty copy of the room (the scene holds the camera), 11 places |
 | `0x3D` | 3 | 4 | Plain green patch in the front of one channel, 944 to 992,488; a few narrow slits left where a round pipe or a dark bolt meets the front, 1040 and 1185,904, 636,1048 |
 | `0x3E` | 3 | 3 | No line helps. Blue part of both jets drawn as dark water in torn scraps with a black square behind it, 1118 to 1136,240 to 270 and 1456 to 1472,272 to 300 (code: water and colour sums where BG2 alone is water in the air); foe at 1295,150 cut by the side of the wall |

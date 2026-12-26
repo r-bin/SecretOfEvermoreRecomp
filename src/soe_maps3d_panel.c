@@ -41,14 +41,15 @@ static void Bounds(const M3dPanel *p, int box[4])
 }
 
 /* Every animal and person the room's tiles name, as one upright card. It stands where its lowest row was before: a seller's feet are hidden
- * behind the counter, and what is seen of them begins at its top. */
+ * behind the counter, and what is seen of them begins at its top. Not where colours say the heights: in the volcano it is the lava's glow
+ * that moves, on rock, crust and pipes. */
 static void Creatures(M3dWorld *w, const uint16_t *vram, uint32_t tiles1)
 {
     const int cw = w->cells_w, cells = cw * w->cells_h, gw = w->nodes_w;
     uint8_t *left = calloc((size_t)cells, 1);
     int *todo = malloc((size_t)cells * sizeof *todo);
     for (int c = 0; left && todo && c < cells; c++)
-        for (int k = 0; k < 16 && !left[c]; k++) { const int i = (c / cw * 4 + (k >> 2)) * gw + c % cw * 4 + (k & 3); left[c] = w->over[i] == kM3dCreature && !(w->marks[i] & kM3dBeam) && !(w->edges && w->edged[i] & 1); }      /* a lifting beam's plate shares a graphic, a corner of the volcano's rock too */
+        for (int k = 0; k < 16 && !left[c]; k++) { const int i = (c / cw * 4 + (k >> 2)) * gw + c % cw * 4 + (k & 3); left[c] = w->over[i] == kM3dCreature && !(w->marks[i] & kM3dBeam); }      /* a lifting beam's plate shares a graphic */
     for (int c = 0; left && todo && c < cells; c++) {
         if (!left[c] || s_panels == kMaxPanels || s_corners + 4 > kPieces) continue;
         int end = 1, x0 = cw, y0 = w->cells_h, x1 = 0, y1 = 0, row = -1;
@@ -86,7 +87,7 @@ void M3dPanelsFind(M3dWorld *w, int room, const uint16_t *vram, uint32_t tiles1)
     if (w->apart || w->veil) return;
     M3dPanel p;
     for (int next = 0; w->described && s_panels < kMaxPanels && M3dShapePanel(room, &next, &p);) if (p.points >= 3 && p.points <= kMaxCorners) s_panel[s_panels++] = p;
-    if (!w->described) Creatures(w, vram, tiles1);
+    if (!w->described && !w->edges) Creatures(w, vram, tiles1);
     if (!s_panels) return;
     if (dots > s_dots) free(s_dot), s_dot = malloc(dots), s_dots = s_dot ? dots : 0;
     if (!s_dot) { s_panels = 0; return; }
