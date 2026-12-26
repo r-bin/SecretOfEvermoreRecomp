@@ -13,7 +13,7 @@ the left, 3D on the right) and did not know what had been repaired. After them f
 | Judge, 122 rooms | 0 | 8 | 63 | 50 | 1 |
 | with the repairers' own ratings where there is one, 2026-12-26 | 1 | 83 | 38 | 0 | 0 |
 
-**2026-12-26:** a fresh 7-category audit of all 127 rooms (worst → best) is tracked in [room-audit-2026-12-26.md](room-audit-2026-12-26.md).
+**2026-12-26:** a full 7-category independent audit of all **127 / 127** rooms (`0x00`..`0x7E`, worst → best on frozen snapshot `f2ab58d`) is complete in [room-audit-2026-12-26.md](room-audit-2026-12-26.md) — strict Look histogram: **5:** 5 (`0x15` test map + 4 flat pictures), **4:** 20, **3:** 87, **2:** 15, **1:** 0; strict Net histogram: **5:** 5, **4:** 23, **3:** 68, **2:** 28, **1:** 3.
 
 **One room is a 5:** `0x17`, by its repairer's eye; the owner has not seen it yet. Not judged: `0x15` (a test map) and the four flat pictures `0x50` `0x53` `0x61` `0x6A`.
 

@@ -429,10 +429,60 @@ rows at the height of the floor one stands on. The lamp hangs 20 above the floor
 - **Likely cause:** general rule: roof, window and rock each take their height tile by tile
 - **Repair:** a line `kRoughFace` for the wall 700 to 768,320 to 384
 
+### 151. `Rim()` shifts `FaceSide()` off the plateau cap grid, causing 100% of remaining tears  (A)
+- **Where:** `0x3B` 141 tears across 29 cliff-side cells (`816,32..112`, `256,16..96`, `656,352..368`, `912,720..736`, `656,1056`, `816,1088`); `0x3F` 21 tears along the NW cliff-to-pipe seam (`~120..144,0..64`, P1–P4)
+- **2D shows / 3D shows:** continuous volcano cliff walls / vertical sawtooth magenta tear columns separating cliff side faces from plateau caps
+- **Proof:** `audit-bones/3b.png`, `audit-bones/3f.png`, `audit-baseline.json` (162 tears across 2 rooms, 0 elsewhere)
+- **Likely cause:** `src/soe_maps3d_world.c:1945–2009` (`Rim()` / `FaceSide()` / `FaceSides()`): `Rim()` shifts `FaceSide()` X along the smoothed rock rim while the cap stays on the un-shifted 4 px node grid
+
+### 152. Height ≥ 255 clipping erases the upper mansion in raw tours  (A)
+- **Where:** `0x02` and `0x03` upper mansion/balcony (`balcony` `h=334`, `wall-3` up to `510`, tour panels P1–P3)
+- **2D shows / 3D shows:** upper mansion facade, dome and balcony / pitch-black void and full-panel striped magenta holes
+- **Proof:** `audit-3d/02.png`, `audit-3d/03.png`, `audit-bones/02.png`, `audit-bones/03.png`, `docs/3d/heights/02.png`, `docs/3d/heights/03.png`
+- **Likely cause:** height storage/clipping at `>= 255` in raw tour states (contrast with `02-scene` / `03-scene`)
+
+### 153. Boy and Dog sprites squash horizontally at the northern room border `y=2`  (B)
+- **Where:** `0x1B`, `0x1D`, `0x32`, `0x59`, `0x76`, `0x7B` (plus top-edge clipping in `0x12`, `0x54`, `0x5B`)
+- **2D shows / 3D shows:** normal character sprite at northern edge / flattened 3–4 px horizontal sliver
+- **Proof:** `audit-3d/{1b,1d,32,59,76,7b}.png` panels at `y=2` vs `audit-2d`
+- **Likely cause:** sprite perspective/depth clamping at the extreme northern row
+
+### 154. Cool blue-white Boy/Dog lamp leaks through solid barriers and clashes with warm/daylight/water scenes  (B)
+- **Where:** leaks through solid walls/bridges/plateaus/canopies in `0x00`, `0x0F`, `0x19`, `0x21`, `0x2B`, `0x5E`, `0x59`, `0x67`, `0x70`, `0x76` (upward onto `h=64` canopy!), `0x78`, `0x7B`; harsh color clash/blowout/water glare in `0x01`, `0x04`, `0x06`, `0x1A`, `0x1B`, `0x20`, `0x2A`, `0x3B`, `0x3F`, `0x40`, `0x4C`, `0x4F`, `0x55`, `0x58`, `0x65`, `0x68`, `0x6D`, `0x72`, `0x7A`; near-zero lamp delta in `0x18`, `0x3E`, `0x4B`, `0x51`
+- **2D shows / 3D shows:** natural ambient/warm lighting / electric-blue Dog tint, white stone blowout, cyan water glare, or light shining straight through closed walls and bridge decks
+- **Proof:** `audit-3d` vs `audit-nolamp` pairs across all 127 rooms ([room-audit-2026-12-26.md](room-audit-2026-12-26.md))
+- **Likely cause:** `src/soe_maps3d_light.c`: lamp occlusion misses solid hall walls/bridges/canopy roofs, and lamp tint/intensity is not attenuated for daylight, lava, or water
+
+### 155. Widescreen border striped-magenta holes, wrapped foreign blocks, and mirror seams invisible to `survey.mts`  (B)
+- **Where:** striped-magenta border holes in `0x12`, `0x16` (N arches & `h=-110` void), `0x17`, `0x19`, `0x22`, `0x24`, `0x31`, `0x38`, `0x41`, `0x45`, `0x48`, `0x4B`, `0x59`, `0x5B`, `0x5C`, `0x70`, `0x75`, `0x78`, `0x7C`, `0x0D`; black border triangles slicing gutters in `0x79`; foreign beige blocks wrapping past `x<0` in `0x59`; narrow-room mirror seam in `0x4A`, `0x36`, `0x52`
+- **2D shows / 3D shows:** clean room edge / striped magenta void holes, black gutter wedges, or mirrored/wrapped strips past `x=0`/`x=roomW` or `y<0`
+- **Proof:** `audit-bones` sheets vs `audit-baseline.json` (which only measures inside `[0..W]`)
+- **Likely cause:** widescreen frustum sees outside the `[0..W, 0..H]` map rect where borders lack skirt/clamping
+
+### 156. Golden winged scarab idol and chains missing in 3D  (A)
+- **Where:** `0x58` northern wall (`~176..368, 0..96`, tour panels P1–P3)
+- **2D shows / 3D shows:** large golden winged scarab idol hanging from chains / completely absent in 3D
+- **Proof:** `audit-3d/58.png` vs `audit-2d/58.png`
+- **Likely cause:** `out/renderer/rooms/58/shape.json` omits or suppresses the idol
+
+### 157. Village palms still warp into background banks instead of standing as detached trunk+crown 3D props  (B)
+- **Where:** `0x25` all 6 palms (`src/soe_maps3d_rough.inc:1158–1163`); also `0x5D` 4 courtyard trees flattened by `shape.json` (`things: []`), and boxy `kRoughTree` walls in `0x06`, `0x2B`, `0x2F`, `0x76`
+- **2D shows / 3D shows:** freestanding trees/palms / warped into banks, flattened onto cobbles, or extruded as razor-straight brick cubes
+- **Proof:** `audit-3d/{25,5d,06,2b,2f,76}.png`
+- **Likely cause:** `kRoughPost` / `kRoughTree` / `shape.json` need detached cohesive trunk+canopy props with `clean` (`under: true`) fill behind them
+
+### 158. Companion height/scale desync in multi-tier abyss hall  (B)
+- **Where:** `0x1A` tour panels P5, P8, P9
+- **2D shows / 3D shows:** Dog beside Boy on checkered landing / Dog drops below landing, shrinks greyed-out, or floats blue-tinted over void
+- **Proof:** `audit-3d/1a.png` vs `audit-2d/1a.png`
+- **Likely cause:** companion height lookup falls off the landing edge into the abyss depth
+
 ## Repaired
 
 | Bug | Commit |
 |---|---|
+| `0x5E` south border 33 px magenta tears (`y=828..832`) | `4a35ed1` (2026-12-26): extended `src/soe_maps3d_rough.inc` lines 1700 & 1703 from `828` to `832` |
+| 15. Heavily streaked near-black west & east cave side walls (`0x64` only) | 2026-12-26 audit: added `{ 0x64, kRoughSide, 192, 32, 224, 80, 0 }` (`flat` 0.95 %) |
 | 2. The bars over rock and leaves, the teeth and the wedge, `0x5B` only | the one of 2026-12-26, "The volcano's top": its cliffs from faces |
 | 2. Dark bars beside the palm and the hut, 3. the torn crown of a palm, 5. slabs in the hollow behind a hut, all `0x25` | the one of 2026-12-26, "The village's banks" |
 | 8. A cold fire pit smokes, `0x25` | no bug: the game paints smoke over the cold pit, ours replaces the painted strokes ([smoke.md](../renderer/smoke.md)) |

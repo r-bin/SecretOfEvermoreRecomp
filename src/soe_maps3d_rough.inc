@@ -1434,6 +1434,7 @@
 { 0x60, kRoughHall, 0, 0, 0, 0, 96 },
 { 0x63, kRoughHall, 0, 0, 0, 0, 64 },
 { 0x64, kRoughHall, 0, 0, 0, 0, 128 },
+{ 0x64, kRoughSide, 192, 32, 224, 80, 0 },   /* clean cave rock for both west and east side walls */
 { 0x6F, kRoughHall, 0, 0, 0, 0, 160 },
 { 0x6F, kRoughFlat, 0, 352, 496, 464, 0 },   /* floor, rim and black in the south: it stood as a stair with floor behind it */
 { 0x6F, kRoughBlock, 160, 240, 320, 304, 16 },   /* the table */

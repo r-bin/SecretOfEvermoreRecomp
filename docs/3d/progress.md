@@ -27,6 +27,7 @@ stay flat sprites, and the game notices nothing of it. Imperfections are fine; a
 | Height maps of all rooms, and the spots that look wrong in them | 123 rooms, `tools/renderer/heights.mts` | [heights](heights/README.md) |
 | Speed at 3x, the owner's settings | about half the time of 2026-12-24 (eight rooms, median 48 %) | [speed](../renderer/speed.md), [checks](../mods/maps3d.md) |
 | Every room judged beside the game's own picture | 122 rooms, by the repairers' own ratings of 2026-12-26: one is a 5, 83 a 4, 38 a 3, none a 2 | [judged](judged.md) |
+| Full 127-room 7-category audit (geometry, cuboids, pop-outs, shadows, holes, sides, scope; 2026-12-26) | 127 / 127 audited (`f2ab58d`); Look: 5 (5, flat/test), 20 (4), 87 (3), 15 (2); Net: 5 (5), 23 (4), 68 (3), 28 (2), 3 (1); 2 quick-fixes landed (`0x5E`, `0x64`) | [room-audit-2026-12-26](room-audit-2026-12-26.md) |
 | Seen by us | still pictures from headless runs only; the owner plays it in a window | |
 
 ## Start here

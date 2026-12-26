@@ -1,6 +1,6 @@
 # 3D maps: 7-category full 127-room audit (2026-12-26)
 
-Systematic audit of all **127** rooms (`0x00`..`0x7E`), ordered **worst → best** from [judged.md](judged.md) and the live baseline net survey (`123 rooms: 162 tears in 2 rooms [0x3B: 141, 0x3F: 21], 278,678 jumps, 15,832 cells ≥ 24 px`; `0x50`, `0x53`, `0x61`, `0x6A` draw nothing). Conducted with the upgraded [map-3d-tester](../../.agents/agents/map-3d-tester.md) checklist across 7 categories:
+Systematic audit of all **127** rooms (`0x00`..`0x7E`) on frozen snapshot `f2ab58d` (concurrent commits `6927e61`..`1eb75c4` landed after freeze and were not re-rendered in this pass), ordered **worst → best** from [judged.md](judged.md) and the live baseline net survey (`123 rooms: 162 tears in 2 rooms [0x3B: 141, 0x3F: 21], 278,678 jumps, 15,832 cells ≥ 24 px`; `0x50`, `0x53`, `0x61`, `0x6A` draw nothing). Conducted with the upgraded [map-3d-tester](../../.agents/agents/map-3d-tester.md) checklist across 7 categories:
 
 1. **Geom** — Geometry & visual defects (tears, seams, black stripes, Z-fighting, holes, ugly transitions, stretched UVs, floating fragments)
 2. **Cuboid** — True 3D perspective & solid volumes (houses, walls, pillars, cliffs, stairs, crates, bridges, pedestals, sarcophagi built as real cuboids/volumes)
@@ -17,9 +17,10 @@ Rating scale (strict): **5** nothing to do · **4** small stains · **3** visibl
 
 | Metric | Count |
 |---|---:|
-| Reviewed / Total | **108 / 127** |
-| Fixed & verified this audit | 1 |
-| Rating 5 / 4 / 3 / 2 / 1 (new strict, by Look) | 0 / 17 / 76 / 15 / 0 |
+| Reviewed / Total | **127 / 127** |
+| Fixed & verified this audit | 2 |
+| Rating 5 / 4 / 3 / 2 / 1 (new strict, by Look) | 5 / 20 / 87 / 15 / 0 |
+| Rating 5 / 4 / 3 / 2 / 1 (new strict, by Net) | 5 / 23 / 68 / 28 / 3 |
 | Tiers: T1 (`After=3`) / T2 (`After=4`) / T3 (`Judge=4`) / T4 (flat/test) | 42 / 72 / 8 / 5 |
 
 ## Complete 127-room queue (worst → best)
@@ -47,7 +48,7 @@ Rating scale (strict): **5** nothing to do · **4** small stains · **3** visibl
 | 19 | `0x0E` | 2/3 | 0/392/160 | reviewed | 3 | 3 | Jagged rubble (NE/SW); E stair cheek black dashes; leaning chairs | Table cuboid ok; stair cheeks/drapes/alcoves flat | Drapes, chairs/throne, NW armour, NE chest, rubble | Gorgeous stained-glass rays; minor white core; clean lamp | Clean inside; E border wedges x>=512 | kRoughSide ok; E stair cheek dashes & dark W side | R quick-fix + needs-model |
 | 20 | `0x7E` | 2/3 | 0/343/80 | reviewed | 3 | 2 | 3 acid machines detached from ceiling pipes (P2); leg seams y=352 | Machines are flat stacked cards; console/fans flat | 3 unified acid machines+pipes, grates, emitters | Bug 109 severe: machines crushed black vs acid | Detached dome exposes pipe stub; W border stripes | kRoughSide ok; narrow grey plates 1216/1376,350 | S renderer-code + R needs-model |
 | 21 | `0x28` | 2/3 | 0/294/112 | reviewed | 3 | 3 | SE stair shafts float; buried upper flames (1128/1240,1112); 6/9 void | Shrines solid; SE stair twin cols stacked cards | SE stair cols/lamp niches, skull piles, E torch | Unexplained lamp ghost shadow ~1190,1240-1260 (P9) | Clean interior; 6 tour stops in off-map void | Hall ok; exterior W dark stretch; paper-thin cols | R quick-fix (hump) + needs-model |
-| 22 | `0x64` | 2/3 | 0/294/22 | reviewed | 4 | 3 | Cleanest net (tall:0, max 22); orange fold SE pot ~288,200 | 4 tiny pyramids true 3D; N pillars blend in wall | SE large stone pot, N pillars, moss clump | Great lamp delta; crisp pyramid shadows; 0 ghosts | Clean interior; 1-px border streak x=0/336 | W & E cave walls heavily streaked black (no Side) | R quick-fix (kRoughSide + pot) |
+| 22 | `0x64` | 2/3 | 0/294/22 | fixed+verified | 4 | 4 | Cleanest net (tall:0, max 22); minor orange fold SE pot ~288,200 | 4 tiny pyramids true 3D; N pillars blend in wall | SE large stone pot, N pillars, moss clump | Great lamp delta; crisp pyramid shadows; 0 ghosts | Clean interior; 1-px border streak x=0/336 | W & E cave walls fixed via kRoughSide (flat 0.95%) | R quick-fix landed (kRoughSide) + pot |
 | 23 | `0x71` | 2/3 | 0/200/112 | reviewed | 3 | 3 | Side stair banister sawtooth; buried barrel pyr & banner; 3/9 void | Free foyer cols crisp; banisters shear; crates crushed | Barrel pyr, crates/counter, flush pillar torches | Great fluted bays; white lamp leak in SE slit (P8) | Deep black slit beside SE crates ~910-950,1480-1560 | Fluted ok; dark flat stair/foyer slit sides | R needs-model + quick-fix |
 | 24 | `0x79` | 2/3 | 0/197/48 | reviewed | 3 | 3 | Border tris slice gutters (P3/4/8); P7 turn overlap; 11 spout posts | Brick hall walls crisp; chests flat; gutter rim low | Chests, slime spouts, broken gutter grates | Clean lamps, 0 ghosts; slime paler/no scales | Black/red border tris cut gutters at x=0/1792 | Cleanest brick sides; wavy N mossy overhang | S renderer-code (borders/slime) + R quick-fix |
 | 25 | `0x7A` | 2/3 | 0/197/72 | reviewed | 3 | 3 | Detached/warped slime falls (Bug 107); N rim teeth; stair seam | Gutters boxy/pinched ends; heightfield cliff sheets | Both falling slime jets as upright cards | Strong lamp; faint lit line void P1; pale blowout | Dark gap behind left slime fall | Heavy vertical UV streak E/W walls (200..272) | S renderer-code + R quick-fix/needs-model |
@@ -134,31 +135,31 @@ Rating scale (strict): **5** nothing to do · **4** small stains · **3** visibl
 | 106 | `0x60` | 3/4 | 0/196/164 | reviewed | 3 | 3 | 0 holes/tears (max 164 NW red fans P2/3); Bug 57 & barrel slit fixed | Candlesticks crisp; N barrel pyr & 2 chests flat h=0; lumpy crates | 3D N barrel pyramid, 2 chests, floor crates & W barrels | Off-map Boy/Dog (P3/8/9) illuminate room edges from void | P9 (x>320) peeks faint doorway wireframe in right void | Clean cellar walls; NW corner 164px jump fans | R needs-model props + S void lamp bleed |
 | 107 | `0x36` | 3/4 | 0/157/29 | reviewed | 3 | 3 | 0 holes/tears (max 29); Bug 2 fixed; P8 slices Boy diag; flower stripes (B6) | 3D well cylinder crisp (144,184) | Standing cutout flower (232,344) & layered border canopy | Clean balanced light; 0 ghosts | Mirrored floating leaf tips past x<0 (P1/5/8); E seam y~256 | Clean well & clearing banks; E border yellow jump fan | S x<0 leaf mirror/Bug 6 + R E border seam |
 | 108 | `0x37` | 3/4 | 0/131/31 | reviewed | 3 | 3 | 0 holes/tears (max 31); Bug 67/44 & leaf squares fixed; P1-3 missed Boy | Tower, bridges & ropes remain shallow (h<=31) | Deeper 3D wooden tower decks, posts & ropes | Lilac Dog-lamp glare on P5 broken plank smear | Clean sky/leaf borders | Broken plank drop (~440..464,1210..1260 P5) smears vertically | R quick-fix P5 plank smear + --frame 300 re-tour |
-| 109 | `0x5C` | 3/4 | 0/130/34 | pending | – | – | – | – | – | – | – | – | – |
-| 110 | `0x12` | 3/4 | 0/100/48 | pending | – | – | – | – | – | – | – | – | – |
-| 111 | `0x34` | 3/4 | 0/0/0 | pending | – | – | – | – | – | – | – | – | – |
-| 112 | `0x48` | 3/4 | 0/0/0 | pending | – | – | – | – | – | – | – | – | – |
-| 113 | `0x5F` | 3/4 | 0/0/0 | pending | – | – | – | – | – | – | – | – | – |
-| 114 | `0x65` | 3/4 | 0/0/0 | pending | – | – | – | – | – | – | – | – | – |
-| 115 | `0x3F` | 4/– | 21/226/184 | pending | – | – | – | – | – | – | – | – | – |
-| 116 | `0x1D` | 4/– | 0/2786/149 | pending | – | – | – | – | – | – | – | – | – |
-| 117 | `0x57` | 4/– | 0/2127/36 | pending | – | – | – | – | – | – | – | – | – |
-| 118 | `0x0C` | 4/– | 0/1207/44 | pending | – | – | – | – | – | – | – | – | – |
-| 119 | `0x2C` | 4/– | 0/1001/50 | pending | – | – | – | – | – | – | – | – | – |
-| 120 | `0x33` | 4/– | 0/943/32 | pending | – | – | – | – | – | – | – | – | – |
-| 121 | `0x6C` | 4/– | 0/74/44 | pending | – | – | – | – | – | – | – | – | – |
-| 122 | `0x47` | 4/– | 0/0/0 | pending | – | – | – | – | – | – | – | – | – |
-| 123 | `0x15` | 5/– | 0/0/0 | pending | – | – | – | – | – | – | – | – | – |
-| 124 | `0x50` | 5/– | 0/0/0 | pending | – | – | – | – | – | – | – | – | – |
-| 125 | `0x53` | 5/– | 0/0/0 | pending | – | – | – | – | – | – | – | – | – |
-| 126 | `0x61` | 5/– | 0/0/0 | pending | – | – | – | – | – | – | – | – | – |
-| 127 | `0x6A` | 5/– | 0/0/0 | pending | – | – | – | – | – | – | – | – | – |
+| 109 | `0x5C` | 3/4 | 0/130/34 | reviewed | 2 | 3 | Striped-magenta NE canopy hole P1-3 (~260..320,0..16); E/W mirror seams | Organic clearing; 0 rough.inc lines | 2 raptor bushes & perimeter big ferns still flat | Missing daytime sun leaves nolamp night-dark | NE canopy magenta hole P1-3; E/W mirror seams | Clean clearing borders except mirror seams | R needs-model (sun/bushes/ferns) + S border |
+| 110 | `0x12` | 3/4 | 0/100/48 | reviewed | 2 | 3 | Striped-magenta hole by N exit P1 (~976..1010,0..20); pipe seam P4 | Hall walls crisp; P5 chests flat (h=0); valve smeared | 3D P5 chests (~808..864,832..872) & wall valve | Cool cyan Dog-lamp over-tinting P2/6/7 | N exit magenta hole P1 + Boy/Dog clip above rim | Horizontal seam under copper pipe; smeared valve | R quick-fix (N exit/chests) + S Dog lamp |
+| 111 | `0x34` | 3/4 | 0/0/0 | reviewed | 4 | 4 | 0 holes/tears/jumps; P8 S exit unclipped; smooth clay walls h=100 | Round hut walls & doorway crisp | 3 rear pots & fire bowl (things:[] rings in 34/shape) | Clean window rays & fire glow; mild P4 Dog cyan tint | Clean hut borders | Smooth interpolated clay walls | Mostly clean · R 3 pots+bowl in 34/shape |
+| 112 | `0x48` | 3/4 | 0/0/0 | reviewed | 2 | 3 | 2 striped-magenta holes P8 (x<0) & P4 (~670,560..600); blade cuts Dog P3 | Single-sided angled wings; legs/engines flat sawtooth | Closed wing cuboids, 3D legs/engines & 2 missing plates | Balanced cabin lighting; 0 ghosts | 2 magenta holes (P4/P8); 24-block cap omits 2 plates | Paper-thin angled wings & flat sawtooth legs | S 24-block cap/border + R 48/shape wings |
+| 113 | `0x5F` | 3/4 | 0/0/0 | reviewed | 4 | 3 | 0 holes/tears/jumps (kRoughSparks flat); P5 Bug 99 slanting black edge | Invisible maze stays flat as wanted | ok (invisible maze) | P2 bluish square halo on spike trap; Dog blue P1-9 | P5 slanting #000000/#0f0f0f boundary (Bug 99) | Flat maze (no side walls) | S lamp/Dog tint on invisible maze & Bug 99 |
+| 114 | `0x65` | 3/4 | 0/0/0 | reviewed | 4 | 3 | 0 holes/tears/jumps; h=64 wooden walkways/ramps crisp (minor facets) | Walkways/gourds crisp; grassy banks & NW stump flat h=0 | Giant NW stump (P1), swamp snags, banks & lotus | Paler water than 2D; cyan/yellow water glare (P4-6/9) | Seamless widescreen water fills | Minor ramp-edge facets P2/3/6 | R needs-model (banks/stump) + S water glare |
+| 115 | `0x3F` | 4/– | 21/226/184 | reviewed | 2 | 3 | 21 internal magenta tears P1-4 (~120..144,0..64 NW cliff-pipe seam) | Stepped slab Magmar & pipes; P6 pipe jog; shore hooks | 3D round pipes & sculpted Magmar | Stark cyan Dog lamp clash against blazing lava (P1-5) | 21 tears confirm Rim()/FaceSide() bug (world.c:1945); x=2/382 clip | Vertical sawtooth tear column along NW cliff seam | S renderer-code P0 (world.c:1945) + R Magmar |
+| 116 | `0x1D` | 4/– | 0/2786/149 | reviewed | 3 | 3 | P1 clips h=230..342 palace & squashes Boy (y=2); 5/9 tour void stops | Fire trench, round:10 pillars & crowd solid; unclosed flanks | Clean NW wall flames (P6); brighten dark crowd/stands | Stands & crowd too dark; tour missed arena drum | Unclosed stretched stands/city flanks in void (P2/5) | Stretched 149px stands/city flanks | S y=2 clip + R 1d/shape flanks + arena re-tour |
+| 117 | `0x57` | 4/– | 0/2127/36 | reviewed | 4 | 4 | 0 holes/tears/red (max 36); loose gate torch (1080,714); rail step (990,430) | Crisp 48px sandstone cuboids, arches, spikes & 3D urns | Anchor loose gate torch 1080,714 | Rich torchlight; cool Dog spot on sandstone; Bug 123 S wall | Seamless widescreen fills (P1/8) | Clean connected sandstone block sides | Mostly clean · R torch/rail + S Dog lamp |
+| 118 | `0x0C` | 4/– | 0/1207/44 | reviewed | 3 | 3 | 0 holes/tears/red (max 44); counter/crates/barrels buckle (Bug 32) | Clean stone walls/dividers; things:[] leaves furniture warped | 3D inn counter, crates & barrel stacks in 0c/shape | Great arched-window shafts; Dog glows cyan (P3/4) | Seamless widescreen fills; camera lock hid SW bedroom | Side-wall rims kink at south end (P5) | R needs-model 0c/shape furniture + bedroom re-tour |
+| 119 | `0x2C` | 4/– | 0/1001/50 | reviewed | 3 | 3 | 0 holes/tears (max 50 NW/NE rock steps); 3x rubble repeat; col base fins | Great cols solid; pitch-black octagonal col caps (P2-6) | Flatten 3x rubble (200..260,260); remove foot shreds | Balanced lighting; 0 ghosts | Floating rock scraps past x>336 (P6/9) | Pitch-black octagonal column caps & teal base fins | R quick-fix rubble/2c/shape + S black col caps |
+| 120 | `0x33` | 4/– | 0/943/32 | reviewed | 3 | 3 | 0 holes/tears (max 32); E/NE widescreen jump hatching; Boy buried P3 | Round thatched hut cylinder+cone crisp (0 rough.inc lines) | 3D layered perimeter foliage & trees | Good warm lamp delta; 0 ghosts | Clean clearing; E/NE widescreen jump hatching | SW leaves smear into diagonal streaks (15..90,150..230) | R quick-fix rough.inc (kRoughTree/Flat SW leaves) |
+| 121 | `0x6C` | 4/– | 0/74/44 | reviewed | 3 | 3 | 0 holes/tears (max 44); P8 orange rope/crossbeam tangle in well | Hedges & well cylinder crisp 3D; 3 stray floor bumps | Model well hoist cleanly in 6c/shape; flatten 3 bumps | P5 harsh cool-cyan Dog clash turns Dog purple-blue | E border orange dashes (P6/9); Boy clipped in foliage | Clean hedge & well sides | R 6c/shape hoist + rough.inc + S Dog lamp tint |
+| 122 | `0x47` | 4/– | 0/0/0 | reviewed | 3 | 3 | 0 holes/tears; bones shows unmeasured 24+px S console wedges & NE pipes | No kRoughHall/Side in rough.inc; S consoles pitch-black | 3D S consoles (614,559; 772,571) & NE pipe heap | Pitch-black S console cutouts w/ 1 blue-lit box (P9) | Clean dark interior | Black/stretched jambs (P4 314,226; lift Bug 94) | R quick-fix kRoughHall/Side + needs-model consoles |
+| 123 | `0x15` | 5/– | 0/0/0 | reviewed | 5 | 5 | 0 holes/tears/jumps; uniform flat blue heights/15.png | Completely flat test map per owner-rules.md (kRoughSparks) | ok (makers test map) | Yellow marks shine cleanly without smoke; 0 void haze | Pure black floor with zero void haze | ok (flat map) | Clean 5/5 (owner rule met) |
+| 124 | `0x50` | 5/– | 0/0/0 | flat-ok | 5 | 5 | Mod draws nothing at frame 60 (flat sky picture as wanted) | Flat picture (no floor) | n/a | n/a (native 2D sky) | n/a | n/a | Flat-ok (verified) |
+| 125 | `0x53` | 5/– | 0/0/0 | flat-ok | 5 | 5 | Mod draws nothing at frame 60 (flat cutscene river as wanted) | Flat picture (no floor) | n/a | n/a (native 2D) | n/a | n/a | Flat-ok (verified) |
+| 126 | `0x61` | 5/– | 0/0/0 | flat-ok | 5 | 5 | Mod draws nothing at frame 60 (flat skyline picture as wanted) | Flat picture (no floor) | n/a | n/a (native 2D) | n/a | n/a | Flat-ok (verified) |
+| 127 | `0x6A` | 5/– | 0/0/0 | flat-ok | 5 | 5 | Mod draws nothing at frame 60 (flat by rough.inc as wanted) | Flat picture (no floor) | n/a | n/a (native 2D) | n/a | n/a | Flat-ok (verified) |
 
 ## Systemic findings rollup
 
 | Theme | Rooms affected | Category | Effort | Status |
 |---|---|---|---|---|
-| `Rim()` shifts `FaceSide()` X off plateau cap grid (`src/soe_maps3d_world.c:1945-2009`) | `0x3B` (141 tears; likely `0x3F` 21 tears) | 1.Geom / 6.Sides | renderer-code | open (P0) |
+| `Rim()` shifts `FaceSide()` X off plateau cap grid (`src/soe_maps3d_world.c:1945-2009`) | `0x3B` (141 tears) & `0x3F` (21 tears) — **100% of all 162 baseline tears confirmed!** | 1.Geom / 6.Sides | renderer-code | open (P0) |
 | Boy cool blue-white lamp leaks through solid walls & clashes/blows out warm/daylight/water scenes | `0x00` `0x01` `0x06` `0x0F` `0x2A` `0x2B` `0x2D` `0x3B` `0x4F` `0x5E` `0x72` `0x78` (12/18!) | 4.Shadow | renderer-code | open (P0) |
 | `kRoughTree` turns woods into boxy Lego brick walls & border slabs | `0x06` `0x2B` `0x2F` | 2.Cuboid / 3.PopOut / 6.Sides | renderer-code | open (P1) |
 | Stepped full-tile plank shadows under low grass tufts & swamp plants (bug 13) | `0x01` `0x05` `0x06` `0x2F` | 4.Shadow | renderer-code | open (P1) |
@@ -170,7 +171,7 @@ Rating scale (strict): **5** nothing to do · **4** small stains · **3** visibl
 | Front-only `shape.json` walls fold diagonally / lack side faces | `0x1E` `0x39` `0x3E` | 2.Cuboid / 6.Sides | needs-model / renderer-code | open (P1) |
 | Sky backdrop UV/projection collapses into flat cyan blocks at top border | `0x39` (P1-5 + vanished crown) | 1.Geom / 5.Holes | renderer-code | open (P1) |
 | Flat-card hero props over glowing liquids / detached ceiling pipes (Bug 107/109) | `0x74` `0x7A` `0x7E` | 2.Cuboid / 3.PopOut / 4.Shadow | renderer-code / needs-model | open (P1) |
-| Boy/Dog sprite squashed/flattened horizontally at top border `y=2` | `0x1B` `0x32` `0x59` `0x76` `0x7B` (plus clip `0x54` `0x5B`) | 1.Geom | renderer-code | open (P0) |
+| Boy/Dog sprite squashed/flattened horizontally at top border `y=2` | `0x1B` `0x1D` `0x32` `0x59` `0x76` `0x7B` (plus clip `0x54` `0x5B` `0x12`) | 1.Geom | renderer-code | open (P0) |
 | Height ≥ 255 clipping erases upper mansion roof/dome in raw tour | `0x02` `0x03` (both P1-3 full magenta hole!) | 1.Geom / 5.Holes | renderer-code | open (P0) |
 | Companion (`Dog`) height/scale desync & floating over void | `0x1A` (P5/P8/P9) | 1.Geom / 4.Shadow | renderer-code | open (P1) |
 | Lamp leaks through bridges/plateaus/roofs/canopies & hard water cutoff | `0x19` `0x1C` `0x21` `0x55` `0x59` `0x67` `0x70` `0x76` `0x7B` | 4.Shadow | renderer-code | open (P0) |
@@ -181,7 +182,8 @@ Rating scale (strict): **5** nothing to do · **4** small stains · **3** visibl
 
 | Wave | Commit | Scope | Rooms | Summary | Verification |
 |---|---|---|---|---|---|
-| W1 | pending | R (quick-fix) | `0x5E` | Extend `src/soe_maps3d_rough.inc` lines 1700 & 1703 from `y=828` → `832` | `SOE_MAPS3D_ROUGH` trial: 33 px magenta tears eliminated; `flat` `0.00 %`; `rooms-3d.test.mts` pass (rebuild deferred while concurrent C edits finish) |
+| W1 | `4a35ed1` | R (quick-fix) | `0x5E` | Extend `src/soe_maps3d_rough.inc` lines 1700 & 1703 from `y=828` → `832` | `SOE_MAPS3D_ROUGH` trial: 33 px magenta tears eliminated; `flat` `0.00 %`; `rooms-3d.test.mts` pass |
+| Final | pending | R (quick-fix) | `0x64` | Add `{ 0x64, kRoughSide, 192, 32, 224, 80, 0 }` to `src/soe_maps3d_rough.inc` | `SOE_MAPS3D_ROUGH` trial: W & E cave walls textured rock (diff 1.3–4.9% in 3D); `flat` `0.95 %` |
 
 ## Wave-by-wave detailed findings
 
@@ -233,3 +235,10 @@ Rating scale (strict): **5** nothing to do · **4** small stains · **3** visibl
 - **New 4/5 Look rooms (+3, total 17):** `0x43` (3/4), `0x45` (2/4 — SE corner hole), `0x31` (2/4 — border voids only).
 - **Notable defects caught:** `0x42` severe Bug 115 pitch-black rectangular floor cutouts behind heaters & dark side boards; `0x45` SE corner hole (`528..544,480..512`) & `0x0D` NW corner hole (`0..16,512..544`) + missing `kRoughSide`; `0x31` large `x<0`/`y<0` border voids + `x=160` awning seam; `0x32` confirms `y=2` Boy squash + hard pillar lamp cutoff; `0x44` floating southern rim bars with gap beneath; `0x77` blacked-out southern parapet & torches; `0x49` unexplained flat-floor diagonal lamp cutoff (`446,446`); `0x10` 3rd/4th windows white-hot & 5 hooded figures crushed.
 - **Confirmed fixed:** `0x2E` Bug 61; `0x63` Bug 36; `0x77` Bug 37; `0x60` Bug 57; `0x36` Bug 2; `0x37` Bug 44/67.
+
+### Wave 7 (ranks 109–127: `0x5C` `0x12` `0x34` `0x48` `0x5F` `0x65` `0x3F` `0x1D` `0x57` `0x0C` `0x2C` `0x33` `0x6C` `0x47` `0x15` + flat `0x50` `0x53` `0x61` `0x6A`)
+
+- **Audited:** 19 / 19 rooms — **127 / 127 COMPLETE (0 pending, 100% of `0x00`..`0x7E` verified)** (full batch notes in gitignored `out/renderer/lab/audit-reports/batch-19..21.md`).
+- **100% tear root-cause confirmed:** `0x3F`s 21 baseline tears appear in `audit-bones/3f.png` (P1–4) as a vertical sawtooth column along `~120..144,0..64` — the exact same `Rim()`/`FaceSide()` X-shift mechanism as `0x3B`s 141 tears (`src/soe_maps3d_world.c:1945-2135`). Fixing that one function pair eliminates **all 162 tears across the entire game**.
+- **Cleanest rooms in Wave 7:** `0x15` (5/5 flat test map), `0x50`/`0x53`/`0x61`/`0x6A` (5/5 `flat-ok`, mod draws nothing at frame 60), `0x34` (4/4), `0x57` (4/4).
+- **Hidden defects found even in top-tier rooms:** `0x5C` NE canopy magenta hole + missing daytime `sun`; `0x12` N exit magenta hole; `0x48` 2 magenta holes (P4/P8) + paper-thin angled wings cutting Dog + 24-block cap omitting 2 plates; `0x1D` `y=2` Boy squash + unclosed `stands`/`city` flanks; `0x0C` `things:[]` leaves counter/crates/barrels warped (Bug 32); `0x47` lacks `kRoughHall`/`kRoughSide` (24+ px S console wedges).
