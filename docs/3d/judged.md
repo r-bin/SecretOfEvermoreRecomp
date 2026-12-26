@@ -11,7 +11,7 @@ the left, 3D on the right) and did not know what had been repaired. After them f
 | Rating | 5 | 4 | 3 | 2 | 1 |
 |---|---|---|---|---|---|
 | Judge, 122 rooms | 0 | 8 | 63 | 50 | 1 |
-| with the repairers' own ratings where there is one, 2026-12-26 | 0 | 37 | 76 | 9 | 0 |
+| with the repairers' own ratings where there is one, 2026-12-26 | 0 | 39 | 74 | 9 | 0 |
 
 **No room is a 5.** Not judged: `0x15` (a test map) and the four flat pictures `0x50` `0x53` `0x61` `0x6A`.
 
@@ -24,8 +24,8 @@ the left, 3D on the right) and did not know what had been repaired. After them f
    - `0x4E`, `0x4C`: a slanting wall end shares one sheet with the wall behind it. It wants a panel of its own in the room's description.
 3. `0x3B`: orange spikes where the shore steps down a cell; `0x3E`: the lower half of both jets; `0x39`: the clock tower has no western side; `0x3A`: jamb and floor of the western doorway do not meet.
 4. `0x14`: `lab.mts flat 14@218,106` differs in 1.11 % of the dots, above the limit of 1 %; it did before 2026-12-25 too. Nobody has looked for the cause.
-5. The light on tall fronts: `0x79` is a quarter darker than 2D, the mansion in the scenes of `0x02` and `0x03` by almost half, the street `0x31` by a fifth. Measured in `0x03`: *Relief* takes 15 points,
-   the wall's own steps in the height map keep about 15 points of the sun away, and *corners* (`Kept.shut`: every wall counts what rises behind it) some more. Weather and clouds have no part in it.
+5. The light: since 2026-12-26 a picture is lifted where its walls make it darker than the ground (`Lift`, [light.md](../renderer/light.md)). Measured in one place of every room against 2D, the darkest are
+   `0x30` `0x72` (75 %), `0x2A` (78 %), `0x0F` (81 %); before, sixteen rooms lay below 80 %, the lowest at 63.
 
 ## Rooms
 
@@ -35,8 +35,8 @@ Coordinates are room pixels. "(code)" and "(shape)" say where the cause was foun
 |---|---|---|---|
 | `0x00` | 2 | 3 | Looked at again: floor whole, brightness as in 2D. Grating walls hide the Boy half at 350,770; loose piece of grating at 410,745 |
 | `0x01` | 2 | 3 | Steps at both ends of the balcony, 155,140 and 275,140, and a thin slot along its rail; yellow and blue patch (bug 132) not touched |
-| `0x02` | 2 | 3 | The wall, its railing and the gate are models, the gate throws the shadow of its bars. Front of the house too dark in the story's scene: 49 to 66 % of 2D (item 5). Balcony rails at 200,420 and 390,420 are fans |
-| `0x03` | 3 | 3 | In the scene the camera climbs to the balcony with the picture (it stayed below, and all was black). Front too dark, 50 to 55 %. Balcony rails at 75,420 and 260,420 are fans; bushes at 300,618 and 20,630 missing |
+| `0x02` | 2 | 4 | The wall, its railing and the gate are models, the gate throws the shadow of its bars; the house's rails lie on it; its front 69 to 98 % as bright as 2D in the story's scene (it was 49 to 85). Left: scraps of leaves in the black beside the house's western corner, 130 to 150,480 to 530 |
+| `0x03` | 3 | 4 | In the scene the camera climbs to the balcony with the picture (it stayed below, and all was black); front, rails, garden and gate looked at |
 | `0x04` | 2 | 3 | Squares of sand between the rows at the eastern border, 350 to 410,150 to 300; the lamp draws a dark oblong on the crowns at 330,130 |
 | `0x05` | 2 | 3 | At 2,182 the crown hides the Boy (as before); front striped sideways; dark square 80 to 110,215; 272 to 304,270 and 386,8 not tried |
 | `0x06` | 2 | 3 | Looked at again: crown and pit whole, water paler and greyer than in 2D |

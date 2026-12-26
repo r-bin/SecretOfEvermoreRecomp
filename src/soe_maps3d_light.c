@@ -1183,12 +1183,28 @@ static void AirOfRow(const Job *j, int y, M3dAir *air)
     }
 }
 
+/* Tall fronts turn away from the sky, stand under what rises behind them and take the sun at a slant: each a little, but where a house fills the picture
+ * hardly half of the drawing's light was left. So what lies dark is lifted, the darker the more, as far as the room's part of the picture is darker than
+ * level ground in this light. That ground stays what it is, and so do evening, clouds and a room darkened for its fires: they dim the ground too. */
+#define kWhole 0.90f             /* of level ground's light, this much is left at least on the whole picture */
+static struct { float by, drawn[kM3dBands], lit[kM3dBands], more[kM3dBands]; int room; } s_lift = { .room = -1 };
+
+static void Lift(const M3dLighting *l)
+{
+    float drawn = 0, lit = 0, more = 0;
+    for (int i = 0; i < kM3dBands; i++) drawn += s_lift.drawn[i], lit += s_lift.lit[i], more += s_lift.more[i];
+    const float level = fminf(1, l->ambient * l->sky_rgb[1] + 0.975f * l->sun * l->sun_rgb[1]), by = more > 1 ? M3dClamp((kWhole * level * drawn - lit) / more, 0, 1) : 0;
+    s_lift.by = s_lift.room == l->world->room ? s_lift.by + (by - s_lift.by) * 0.08f : by, s_lift.room = l->world->room;
+}
+
 /* What a place gets altogether. */
 static void Gather(int band, int bands, void *data)
 {
     Job *j = data;
     const M3dLighting *l = j->l;
     const int n = j->scale;
+    const float by = s_lift.room == l->world->room ? s_lift.by : 0;
+    float drawn = 0, all = 0, more = 0;
     M3dAir air[kMostWide];
     for (int y = j->gh * band / bands; y < j->gh * (band + 1) / bands; y++) {
         if (l->air) AirOfRow(j, y, air);
@@ -1203,10 +1219,17 @@ static void Gather(int band, int bands, void *data)
             const float k = most <= kEasy ? 1 : id != kM3dRoom ? (most > 1.45f ? 1.45f / most : 1) : (kEasy + (kMost - kEasy) * (1 - expf((kEasy - most) / (kMost - kEasy)))) / most;
             const float room = id == kM3dRoom && k * most > l->ambient ? Room(l->world, j->x[i], j->z[i] - j->y[i]) : 1;
             for (int c = 0; c < 3; c++) { const float base = l->ambient * l->sky_rgb[c]; lit[c] = base + (v[c] * k - base) * room; }
-            if (id == kM3dRoom) Lies(l, j->lies[i], j->x[i], j->z[i], lit);
+            if (id == kM3dRoom) {
+                const uint32_t dot = j->px[(size_t)(y * n + n / 2) * (size_t)j->w + (size_t)(x * n + n / 2)];
+                const float is = (0.30f * (float)(dot >> 16 & 255) + 0.59f * (float)(dot >> 8 & 255) + 0.11f * (float)(dot & 255)) * (1 / 255.0f), much = 0.30f * lit[0] + 0.59f * lit[1] + 0.11f * lit[2], less = 1 - much;
+                drawn += is, all += is * much;
+                if (less > 0) { more += is * much * less; for (int c = 0; c < 3; c++) lit[c] *= 1 + by * less; }
+                Lies(l, j->lies[i], j->x[i], j->z[i], lit);
+            }
             if (l->air) M3dAirOver(&air[x], j->x[i], j->y[i], j->z[i], l->sun <= 0 ? 0.8f : full[1] > 1e-3f ? way[1] / fmaxf(way[4], 1e-3f) : 0, j->lies[i] == kOnWater, lit);
         }
     }
+    s_lift.drawn[band] = drawn, s_lift.lit[band] = all, s_lift.more[band] = more;
 }
 
 /* Also what water throws back, which no colour of the bed dims; a fade does. */
@@ -1417,6 +1440,7 @@ void M3dTrace(const M3dLighting *l, uint32_t *px, const float *depth, const uint
     s_down = 0, M3dParallel(Soften, &j);
     s_down = 1, M3dParallel(Soften, &j);
     M3dParallel(Gather, &j);
+    Lift(l);
     M3dParallel(Apply, &j);
     if (SDL_AtomicGet(&j.glows)) Halo(px, id, w, j.gw, j.gh, scale);
 }

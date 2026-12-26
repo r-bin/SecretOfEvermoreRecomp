@@ -82,7 +82,8 @@ More fields, for the game (the model pictures of the tools ignore them):
 | `stand: true` | floor, ramp | somebody stands at this height: where a scene puts one and nobody can walk (the arena's gatehouses), and on every raised way of a room with `planes`, or the Boy walks far below it |
 
 `layers` `"1"` or `"2"` limits a shape to what that layer draws. Said for one layer alone it also beats what a
-tile's own entry says (a gate's repeated bars, a torch on a wall).
+tile's own entry says (a gate's repeated bars, a torch on a wall). A rail painted on a front, or bars that became [faces](../renderer/faces.md), want it once for each layer: else the table's height
+stays there, seen as a fan or felt as a shadow without a cause.
 
 `panels` in this file are flat pieces cut out along their outline, each on one plane ([panels.md](../renderer/panels.md)). They keep straight edges where the net of 4 px
 makes steps: buttresses, statues in several parts, a tree's crown before its trunk.

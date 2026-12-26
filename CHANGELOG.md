@@ -107,7 +107,8 @@ One section per release, newest first; the release page shows it. `VERSION` name
   pavement and the same cinema as later.
 - 3D maps: the ship before the cliff is a whole model, from the keel and the rudder over cabin and railings up to the crow's nest, and stands on its props on the beach. The
   wall before the mansion is out of the leaves, and its gate is a real one: the sun throws the shadow of every bar. The shining marks of the test map no longer smoke.
-- 3D maps: when a scene looks up a house, the view climbs with it. Before, the talk on the mansion's balcony was a black picture.
+- 3D maps: when a scene looks up a house, the view climbs with it. Before, the talk on the mansion's balcony was a black picture. Tall house fronts and walls are about
+  as bright as drawn, evening and torchlight stay dark.
 - 3D maps: the winged idol hangs on its wall again,
   the boss in the well is in one piece, and fire, shelf and window behind the throne stand straight.
 - 3D maps, castles and station: free pillars are solid up to their tops and the carpet goes on behind them, gratings lie on their walls only once. The rocks beside the

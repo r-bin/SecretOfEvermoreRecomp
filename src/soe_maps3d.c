@@ -1303,6 +1303,13 @@ static void Opaque(int band, int bands, void *data)
     for (size_t i = n * (size_t)band / (size_t)bands; i < n * (size_t)(band + 1) / (size_t)bands; i++) s_window[i] |= 0xFF000000u;
 }
 
+static int GameShowsHim(void)
+{
+    for (int sy = s_sprites.box[1].y0; sy <= s_sprites.box[1].y1; sy++) for (int sx = s_sprites.box[1].x0; sx <= s_sprites.box[1].x1; sx++)
+        if (s_sprites.owner[sy][sx] == 1 && s_sprites.dot[sy][sx] && SpriteColour(sx, sy)) return 1;
+    return 0;
+}
+
 /* The Boy's floor, eased: on stairs the picture's size would jump. */
 static float ViewLevel(void)
 {
@@ -1310,11 +1317,11 @@ static float ViewLevel(void)
     static int room = -1;
     const Owners *o = &s_now.owners;
     if (s_shown != &s_world_model || !o->count) return 0;
-    /* In a scene the camera goes its own way, and what it shows (a balcony, a roof) counts, not where the Boy waits. He is 40 tall; one the game does not
-     * draw (he is inside the house of 0x03) counts less the further the camera leaves him, or the view would jump when he is all out of it. */
+    /* In a scene the camera goes its own way, and what it shows (a balcony, a roof) counts, not where the Boy waits. He is 40 tall; if the game hides
+     * him (in 0x03 he is inside the house) he counts less the further the camera climbs, or the view would jump when he is all out of it. */
     const float bx = o->o[0].x - (float)s_now.scroll_x, by = o->o[0].y - (float)s_now.scroll_y;
     const int cx = (s_now.scroll_x + 128) / kM3dNode, cy = (s_now.scroll_y + kLines / 2) / kM3dNode;
-    float away = bx < -40 || bx > 296 || by < -40 || by > kLines + 40 ? 1 : s_sprites.box[1].x1 < 0 ? M3dClamp((fabsf(by - kLines / 2) - 40) / 64, 0, 1) : 0;
+    float away = bx < -40 || bx > 296 || by < -40 || by > kLines + 40 ? 1 : by > kLines / 2 + 40 && !GameShowsHim() ? M3dClamp((by - kLines / 2 - 40) / 64, 0, 1) : 0;
     if (cx < 0 || cy < 0 || cx >= s_world.nodes_w || cy >= s_world.nodes_h) away = 0;
     const float his = LevelOf(&o->o[0]), to = away > 0 ? his + (s_world.low[cy * s_world.nodes_w + cx] - his) * away : his;
     level = room == s_now.room ? level + (to - level) * Ease(away > 0 ? 0.06f + 0.1f * M3dClamp(fabsf(to - level) / 200, 0, 1) : 0.15f) : to;      /* a pan up a house is fast */

@@ -99,6 +99,10 @@ their lamps. The first picture of the story (`0x02`) was hardly to be seen.
 **Bars throw a grid** (`M3dFacesClear`, [faces.md](faces.md)): a gate or railing described as `bars` is asked dot by dot, for the sun and for every lamp. That part of the
 sun's shadow stays out of *Soft shadows*, or the bars would run together.
 
+**A front is not half as bright as the ground** (`Lift`): a tall wall turns away from the sky, counts what rises behind it as a corner, and takes the sun at a slant. Each takes a
+little, and a picture full of house (`0x03`) had 53 % of the drawing's light left. So the room's part of the picture is added up once a frame, and as far as it is darker than 90 % of what level ground gets
+in the same light, dark places are lifted, the darker the more. What is as bright as the ground does not change. Evening, clouds and a room darkened for its fires dim that ground too, so they stay.
+
 **A dark drawing is taken for night** (more than one node in twelve black): then no sun throws a shadow. Streets that are only black at their edges say `sun` in their description.
 
 **A fire is not shaded by its own bowl** (`near`): tops within its own cells do not count. Before, the hearth's rim cut a black rectangle into the floor.

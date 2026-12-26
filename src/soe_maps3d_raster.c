@@ -162,7 +162,7 @@ static void Triangle(const M3dVertex *v, const Dot p[3], const M3dTexture *t, in
 
 /* ---- work in bands, on a few threads ---- */
 
-enum { kBands = 32, kMaxWorkers = 7 };
+enum { kBands = kM3dBands, kMaxWorkers = 7 };
 
 /* What all threads do, set before they are woken. */
 static struct {

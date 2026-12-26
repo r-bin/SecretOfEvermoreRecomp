@@ -101,6 +101,7 @@ typedef struct M3dCamera { float x, z, distance, scale, half_w, half_h, level; }
 void M3dProject(const M3dCamera *c, float x, float y, float z, float *sx, float *sy, float *depth);
 /* Runs work(0..bands-1) on this thread and up to seven helpers; back when all are done. */
 typedef void M3dBand(int band, int bands, void *data);
+enum { kM3dBands = 32 };        /* how many, whatever the machine */
 void M3dParallel(M3dBand *work, void *data);
 /* A picture of w x h dots in three steps, so that only what one sees has to be painted: where the model's points lie; which 16x16 cells of the room a sheet shows
  * there (set to 1; more than one sees, never less); the drawing, over `back` where the model has nothing. */
