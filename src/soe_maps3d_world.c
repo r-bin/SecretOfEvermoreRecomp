@@ -1542,6 +1542,7 @@ static int Measure(M3dWorld *w, int room, const uint16_t *vram, uint32_t tiles1,
     M3dBlocksStand(w);
     M3dTreesStand(w);
     w->faced = M3dFacesFind(w, room) > 0;
+    if (w->faced) M3dTreesGround(w, vram, tiles1, tiles2, cgram);
     M3dFacesStand(w);
     Around(w, w->top, w->near_top);
     M3dClassifyCover(w, hangs);

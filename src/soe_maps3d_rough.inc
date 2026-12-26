@@ -108,7 +108,6 @@
 { 0x52, kRoughCard, 256, 32, 416, 160, 1, 1 << 1 },   /* 1 high, so that the sky beside it goes on behind it, not the black filler of BG2 */
 { 0x52, kRoughGap, 256, 80, 320, 160, 160 },   /* the pieces of rock BG2 has behind it lie back like the sky: they stood before it as blocks */
 { 0x53, kRoughPicture, 0, 0, 0, 0, 0 },   /* a river that rushes by */
-{ 0x5D, kRoughTall, 0, 0, 0, 0, 120 },   /* the gate */
 { 0x60, kRoughTall, 0, 0, 0, 0, 130 },   /* cellar */
 { 0x61, kRoughPicture, 0, 0, 0, 0, 0 },   /* a skyline */
 { 0x64, kRoughTall, 0, 0, 0, 0, 128 },   /* cave under a cliff */
@@ -1243,14 +1242,6 @@
 { 0x45, kRoughPost, 224, 432, 256, 448, 532 },
 { 0x45, kRoughFace, 160, 240, 224, 304, 0 },   /* the foot of the throne is one front: its emblem was buried in it */
 { 0x4C, kRoughSide, 72, 40, 104, 104, 0 },   /* the masonry beside the gate: the sides of the walls along the court */
-{ 0x4C, kRoughBlock, 16, 140, 20, 144, 0 },   /* a dot of ground under a corner of each buttress: a cutout that stands on a block leaves the wall behind it as it is, */
-{ 0x4C, kRoughBlock, 272, 140, 276, 144, 0 },
-{ 0x4C, kRoughBlock, 16, 252, 20, 256, 0 },
-{ 0x4C, kRoughBlock, 272, 252, 276, 256, 0 },
-{ 0x4C, kRoughCard, 16, 32, 80, 144, 0, 1 << 2 },   /* and the four slanting buttresses stand upright on their southern edge: on the sheets they were torn into shards */
-{ 0x4C, kRoughCard, 272, 32, 336, 144, 0, 1 << 2 },
-{ 0x4C, kRoughCard, 16, 144, 80, 256, 0, 1 << 2 },
-{ 0x4C, kRoughCard, 272, 144, 336, 256, 0, 1 << 2 },
 { 0x51, kRoughSide, 148, 56, 196, 100, 0 },   /* the hut's wall; further east a ninth of it is black */
 { 0x2D, kRoughSide, 1456, 1084, 1520, 1148, 0 },   /* dark masonry, not the green of the pillars */
 /* Black between and round the rooms is stone here too; the depth is that of the tallest wall that faces us. */
@@ -1276,7 +1267,6 @@
 { 0x51, kRoughFlat, 0, 488, 800, 608, 0 },
 { 0x51, kRoughFlat, 0, 792, 800, 896, 0 },
 { 0x51, kRoughSide, 208, 36, 236, 64, 0 },   /* the outer sides of the huts are of the dark around them: rags of the inner wall hung beside each */
-{ 0x5D, kRoughHall, 0, 0, 0, 0, 96 },
 { 0x5E, kRoughHall, 0, 0, 0, 0, 96 },
 { 0x5F, kRoughFlat, 0, 0, 848, 16, 0 },
 { 0x5F, kRoughSparks, 0, 16, 848, 896, 0 },   /* the dark maze: all that is painted is floor, and its walls are found by touch. As a hall they shone in the lamp, and they hid people */
@@ -1634,11 +1624,6 @@
 { 0x63, kRoughBlock, 544, 192, 576, 272, 16 },   /* a row of crates */
 { 0x63, kRoughSide, 592, 64, 624, 96 },   /* the side walls look like the wall between the windows */
 { 0x5B, kRoughFlat, 832, 320, 900, 496, 0 },   /* rock at the eastern border, as even as the path: a slab of it stood up */
-{ 0x5D, kRoughGap, 16, 512, 96, 528, -96 },   /* the battlements of the southern wall: a gap upwards, as high as the wall. One can walk up to them, so pieces of them lay on the ground */
-{ 0x5D, kRoughGap, 224, 512, 304, 528, -96 },
-{ 0x5D, kRoughFlat, 16, 496, 32, 512, 0 },   /* dry bushes in its corners: they stood as boxes as high as the wall */
-{ 0x5D, kRoughFlat, 288, 496, 304, 512, 0 },
-{ 0x5D, kRoughSide, 24, 532, 76, 572, 0 },   /* the long sides are of the same dark masonry as the front in the south: they looked like planks of wood */
 { 0x66, kRoughPost, 48, 416, 64, 432, 468 },   /* bright tips at the edge of the dark leaves: they hang as high as these (44), or long blades ran from one to the other */
 { 0x66, kRoughPost, 64, 432, 80, 448, 484 },
 { 0x66, kRoughPost, 80, 448, 112, 464, 500 },
@@ -1653,17 +1638,6 @@
 { 0x06, kRoughTree, 176, 1184, 1152, 1312, 64, 1 << 7 },
 { 0x17, kRoughBlock, 448, 384, 464, 408, 0 },   /* the two upper side exits: the rock on the last column of the path was one upright piece with the opening, and it hid the Boy: it lies flat. (The same line at 528 for the lower ones drew a streaked scrap into the dark) */
 { 0x17, kRoughBlock, 0, 384, 16, 408, 0 },
-{ 0x0B, kRoughCard, 0, 512, 1376, 528, 144, 1 << 4 },   /* the fence on the long wall and the coping below it stand up straight: lying behind one another they were bent spikes. */
-{ 0x0B, kRoughCard, 0, 528, 48, 544, 128, 1 << 4 },   /* behind a cutout the paving beside it goes on: it was black there or other masonry. So the gaps between them stand where plain paving is painted */
-{ 0x0B, kRoughCard, 64, 528, 304, 544, 128, 1 << 4 },
-{ 0x0B, kRoughCard, 320, 528, 384, 544, 128, 1 << 4 },
-{ 0x0B, kRoughCard, 400, 528, 544, 544, 128, 1 << 4 },
-{ 0x0B, kRoughCard, 560, 528, 816, 544, 128, 1 << 4 },
-{ 0x0B, kRoughCard, 832, 528, 896, 544, 128, 1 << 4 },
-{ 0x0B, kRoughCard, 912, 528, 976, 544, 128, 1 << 4 },
-{ 0x0B, kRoughCard, 992, 528, 1040, 544, 128, 1 << 4 },
-{ 0x0B, kRoughCard, 1056, 528, 1280, 544, 128, 1 << 4 },
-{ 0x0B, kRoughCard, 1296, 528, 1376, 544, 128, 1 << 4 },
 { 0x01, kRoughFlat, 160, 128, 272, 160, 30 },   /* the planks round the hut lie as high as its balcony: they were cut out in steps. Each piece is a flat block, */
 { 0x01, kRoughFlat, 184, 164, 188, 168, 30 },   /* its height is asked for here, south of the first */
 { 0x01, kRoughBlock, 176, 144, 256, 160, 0 },

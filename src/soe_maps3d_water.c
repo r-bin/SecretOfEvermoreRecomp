@@ -9,6 +9,7 @@
  *   the glint    of the light itself, in soe_maps3d_light.c, which asks for the slope.
  * Where the game's current carries whoever stands in the water, it streams: long ripples and foam run along at the current's own speed.
  */
+#include "soe_maps3d_faces.h"
 #include "soe_maps3d_water.h"
 #include "soe_maps3d_weather.h"
 
@@ -79,6 +80,13 @@ static int IsWater(const M3dTile *t) { return t && t->stands == kWater; }
 static int IsShore(const M3dTile *t) { return t == &kM3dShoreTile || t == &kM3dTarTile; }
 /* The same for one dot of the tile: a found shore is water only where it has the water's colours. */
 static int Wet(const M3dWorld *w, const M3dTile *t, int dot) { return IsWater(t) && (!IsShore(t) || w->wet[dot & 0x7F]); }
+
+/* BG2's tile as the room shows it: where its description names other ground for the cell, that one's. A scrap of water behind a wall was a pool. */
+static const M3dTile *Shown(const M3dWorld *w, int cell)
+{
+    const int node = cell / w->cells_w * 4 * w->nodes_w + cell % w->cells_w * 4, from = node + (w->described && w->meant[node] & 16 ? w->beside[node] : 0);
+    return w->tile2[from / w->nodes_w / 4 * w->cells_w + from % w->nodes_w / 4];
+}
 
 /* The commonest 2 x 2 cells of level floor: what a pool's floor looks like, if anything in the room says it. */
 static void FindBed(const M3dWorld *w)
@@ -182,8 +190,9 @@ void M3dWaterFind(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint
     for (int y = 0; y < s.h; y++)
         for (int x = 0; x < s.w; x++) {
             const int cell = (y >> 4) * w->cells_w + (x >> 4), i = y * s.w + x;
-            const int on = w->apart || M3dSunken(w, cell) ? 0 : M3dWorldDot(vram, tiles1, w->bg1[cell], x, y), one = on == w->backing[cell] ? 0 : on, above = one && Wet(w, w->tile1[cell], one);
-            const int under = IsWater(w->tile2[cell]) && (!IsShore(w->tile2[cell]) || Wet(w, w->tile2[cell], M3dWorldDot(vram, tiles2, w->bg2[cell], x, y)));
+            const int on = w->apart || M3dSunken(w, cell) || M3dFaceTakes(w, x, y, 0) ? 0 : M3dWorldDot(vram, tiles1, w->bg1[cell], x, y), one = on == w->backing[cell] ? 0 : on, above = one && Wet(w, w->tile1[cell], one);
+            const M3dTile *below = Shown(w, cell);
+            const int under = IsWater(below) && !M3dFaceTakes(w, x, y, 1) && (!IsShore(below) || Wet(w, below, M3dWorldDot(vram, tiles2, w->bg2[cell], x, y)));
             const int open = above || (under && (!one || w->moving[cell]));     /* nothing stands here */
             s.pool[i] = (uint8_t)(above || under);
             const int node = (y / kM3dNode) * w->nodes_w + x / kM3dNode;

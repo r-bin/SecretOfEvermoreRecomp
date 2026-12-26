@@ -11,18 +11,16 @@ the left, 3D on the right) and did not know what had been repaired. After them f
 | Rating | 5 | 4 | 3 | 2 | 1 |
 |---|---|---|---|---|---|
 | Judge, 122 rooms | 0 | 8 | 63 | 50 | 1 |
-| with the repairers' own ratings where there is one, 2026-12-26 | 0 | 39 | 74 | 9 | 0 |
+| with the repairers' own ratings where there is one, 2026-12-26 | 0 | 48 | 69 | 5 | 0 |
 
 **No room is a 5.** Not judged: `0x15` (a test map) and the four flat pictures `0x50` `0x53` `0x61` `0x6A`.
 
 ## What to do next
 
-1. The rooms that are still at 2, below. The last round stopped before `0x67` and before the threes from `0x54` `0x55` `0x56` `0x5A` `0x60` on; `0x52` and `0x7D` are half done.
-2. Three causes that no line of a room cures:
-   - `0x5D`: `Cut` in `src/soe_maps3d_side.c` takes the wall beside the southern way out for a small step, because the floor's profile ends at the map's edge, and mirrors its paint round the corner.
-   - `0x59`: `M3dStone` puts ground hidden under a rim at height 0 even between a path at 48 and a top at 96, and the side is then drawn as a board.
-   - `0x4E`, `0x4C`: a slanting wall end shares one sheet with the wall behind it. It wants a panel of its own in the room's description.
-3. `0x3B`: orange spikes where the shore steps down a cell; `0x3E`: the lower half of both jets; `0x39`: the clock tower has no western side; `0x3A`: jamb and floor of the western doorway do not meet.
+1. The rooms that are still at 2, below: `0x17` `0x19` `0x59` `0x67` `0x7D`. Then the threes from `0x54` `0x55` `0x56` `0x5A` `0x60` on, which nobody has repaired yet; `0x52` is half done.
+2. A cause that no line of a room cures, in `0x59`: `M3dStone` puts ground hidden under a rim at height 0 even between a path at 48 and a top at 96, and the side is then drawn as a board.
+   What a sheet cannot do at all (slanting wall ends, wagons, balconies) is modelled as [faces](../renderer/faces.md) now.
+3. `0x3B`: orange spikes where the shore steps down a cell; `0x3E`: the lower half of both jets (faces cured the same in `0x4C`); `0x39`: the clock tower has no western side.
 4. `0x14`: `lab.mts flat 14@218,106` differs in 1.11 % of the dots, above the limit of 1 %; it did before 2026-12-25 too. Nobody has looked for the cause.
 5. The light: since 2026-12-26 a picture is lifted where its walls make it darker than the ground (`Lift`, [light.md](../renderer/light.md)). Measured in one place of every room against 2D, the darkest are
    `0x30` `0x72` (75 %), `0x2A` (78 %), `0x0F` (81 %); before, sixteen rooms lay below 80 %, the lowest at 63.
@@ -41,10 +39,10 @@ Coordinates are room pixels. "(code)" and "(shape)" say where the cause was foun
 | `0x05` | 2 | 3 | At 2,182 the crown hides the Boy (as before); front striped sideways; dark square 80 to 110,215; 272 to 304,270 and 386,8 not tried |
 | `0x06` | 2 | 3 | Looked at again: crown and pit whole, water paler and greyer than in 2D |
 | `0x07` | 3 | 4 | Nothing noted: both posts are round with their caps again, the rope is whole |
-| `0x08` | 2 | 2 | Gate 715 to 755,355 to 440 open: walls and slopes of the shape |
+| `0x08` | 2 | 4 | Gates, statue, steps and both bridges are models, looked at from both ends of the square. The far side of the buttresses has the paint of their twins |
 | `0x09` | 3 | 4 | Decks still dark |
-| `0x0A` | 2 | 2 | Western gate 16 to 48,560 to 700 open: the same |
-| `0x0B` | 2 | 3 | Black band south of the paving where the wall is low in the picture, 1300 to 1376,545 to 575; one odd square at 1305,535; jagged coping of the porches 60 to 110 and 1270 to 1320,60 to 130 |
+| `0x0A` | 2 | 4 | All gates and buttresses are models, looked at along both walls |
+| `0x0B` | 2 | 4 | Front wall with battlements and spikes, buttresses and porches are models; black band and odd square gone |
 | `0x0C` | 4 | – | Side wall's rim kinks at its southern end (inn room only, the others never came into view) |
 | `0x0D` | 3 | – | Green flames on both side walls cut into dark slanted boxes, 45,585 and 385,585; Boy and Dog stand on plain black |
 | `0x0E` | 2 | 3 | Black dashes along the stairs' edge 480,150 to 200; chairs behind the table lean a little |
@@ -60,7 +58,7 @@ Coordinates are room pixels. "(code)" and "(shape)" say where the cause was foun
 | `0x19` | 2 | 2 | Single squares of hedge in the lawn, 104,528, 1024,808, 1096 to 1160,245 (code); strips of grass beyond the eastern border at 1190,260 |
 | `0x1A` | 3 | 3 | Hard-edged panels of the back wall |
 | `0x1B` | 3 | – | Pebbles beside the stumps stretched into wings; ladder of black holes along the western border |
-| `0x1C` | 2 | 2 | Beam 175 to 295,0 to 50 and 740 to 950,0 to 40 open. Cards on the fronts cured the smear and hung a pale jagged shelf between the columns |
+| `0x1C` | 2 | 4 | The balcony is a model that steps out over the columns; no shelf, no open beam. The lamp's light on the pool still ends at an upright line |
 | `0x1D` | 4 | – | Crowd and sand before the drum almost black |
 | `0x1E` | 3 | 3 | Folded blocks beside the side niches, 70 and 250,110 to 160 (shape) |
 | `0x1F` | 3 | 4 | Rays of grass in the south-western corner, 0 to 40,320 to 340 |
@@ -90,7 +88,7 @@ Coordinates are room pixels. "(code)" and "(shape)" say where the cause was foun
 | `0x37` | 3 | 4 | Hard square edges of light on the leaves, 540,1850 (code: light on leaves far below); column 703,1420 to 1500 upright now |
 | `0x38` | 3 | 3 | Upper slopes of bushes drawn out into stripes, 330 to 390,900 to 940; dark leaves hide more than in 2D. Seen in an empty copy, 3 places |
 | `0x39` | 3 | 3 | Sky fault cured by two lines. Western side of the clock tower still a black board, 496,330 to 430: nothing is drawn there between the described front and the wall (code or shape: the tower needs a side) |
-| `0x3A` | 3 | 3 | No line tried: the room is described. The doorway in the western wall is a slanting opening whose jamb and floor do not meet, 16 to 48,128 to 260: BG2 rises there by the rule, BG1 by the shape (cure in the shape: say BG2 at 16 to 48,128 to 192) |
+| `0x3A` | 3 | 4 | The western doorway has a jamb, a lintel and a floor |
 | `0x3B` | 2 | 3 | Orange spikes where BG1's shore steps down a cell, 1040,1312 1136,1280 1184,1264 733,1300 (code: not two sheets at one height, 2 px between them change nothing); lower half of sides of the plateau is one flat dark slab, 528,900 and 912,130 (code) |
 | `0x3C` | 2 | 4 | Walls beside the lava channel lie back as slopes and step where the front begins, 1632 to 1664,500 to 600 and 1712,500 to 600; tops of the walls end in steps against the black. Seen in an empty copy of the room (the scene holds the camera), 11 places |
 | `0x3D` | 3 | 4 | Plain green patch in the front of one channel, 944 to 992,488; a few narrow slits left where a round pipe or a dark bolt meets the front, 1040 and 1185,904, 636,1048 |
@@ -108,9 +106,9 @@ Coordinates are room pixels. "(code)" and "(shape)" say where the cause was foun
 | `0x49` | 3 | 4 | Black wedge east of the first machine, 336 to 345,350 to 390; two black slots between pipes at 730,460 |
 | `0x4A` | 2 | 4 | A thin black seam where the room is mirrored past its border, x 0 and x 320; walls lie level there, no depth |
 | `0x4B` | 2 | 3 | Black slot between the block and the rock before it, 160,1424 to 1480; the side is still flat |
-| `0x4C` | 2 | 3 | Small shards of the wall at their feet, 20 to 48,60 to 140 and 160 to 250 (shape); dark blue square in the wall behind the jets, 304 to 318,336 to 366 and 448 to 478 (code) |
+| `0x4C` | 2 | 4 | Buttresses, gate and the four jets are models, the wall behind the jets is whole |
 | `0x4D` | 3 | – | Side curtains are kinked striped boards, the western one broken in two, 0 to 30,90 to 130; torches flood the hall orange |
-| `0x4E` | 2 | 3 | The slanting edges of all walls fray, everywhere, worst 180,440 and 300,1040 (shape); masonry spots at the feet of some, 96,1090 |
+| `0x4E` | 2 | 4 | All slanting wall ends are models, looked at from six places |
 | `0x4F` | 2 | 3 | Dark box in the ledge, 384 to 400,320 to 352 (one trial, worse); grey band along the rim when seen from the north, 200 to 448,140; stretched rock where the ravine meets the western wall, 192,100 to 140 |
 | `0x51` | 3 | 3 | Those slashes, 290 to 310,60 to 110 at every hut; pale upright planks where the wall steps down a cell, 48 and 208,110 to 150 at every hut; black scratch under some windows, 100 to 140,88 |
 | `0x52` | 3 | – | Eastern peak is broken into hovering blocks with a black hole, 265 to 300,90 to 170; pale slabs hang in the sky at the western border |
@@ -123,11 +121,11 @@ Coordinates are room pixels. "(code)" and "(shape)" say where the cause was foun
 | `0x5A` | 3 | – | Fringe of hanging teeth along the eastern side of the upper cliff, 70 to 95,40 to 110; sand patch shredded into dark slivers, 0 to 25,205 |
 | `0x5B` | 3 | – | Sunlight makes burnt patches with hard stepped edges, 660 to 690,460 to 520; two dark ledges cross the flat rock, 325 to 430,112 |
 | `0x5C` | 3 | – | Bare earth path breaks into dark squares with ruler edges wherever light falls on it, 225 to 257,195 to 225 and 224 to 242,355 to 394 (**the dark squares are cured since**, not rated again) |
-| `0x5D` | 2 | 2 | The long side walls are dark masonry like the southern front, no more planks of wood. Worst fault open (code): battlement paint and a grey plate on the walls' inner sides at the southern way out, 80 to 96 and 224 to 240,560 to 640; tree tubs at 60 and 270,400 have a torn hind edge |
+| `0x5D` | 2 | 4 | The whole court is a model: walls, battlements, both ways out, the stone beasts; looked at from seven places |
 | `0x5E` | 2 | 3 | One board past the eastern border, 370,20 to 200 (seen from 266,190); thin slivers at the walls' feet, 16 to 40,470 to 520 and 32,700 to 780; the banisters' feet are painted twice, 150 and 200,320; the scraps in the stairwell not touched |
 | `0x5F` | 3 | – | Light falls in hard stepped squares on the black beside the walls, 75 to 105,810 to 880 and 95 to 175,495 to 520 (**the light squares are cured since**, not rated again) |
 | `0x60` | 3 | – | Warm light on the back wall ends in a hard upright edge at 135,20 to 80; black slit in it at 214,40 to 90 |
-| `0x62` | 3 | – | Roofs of the outer wagons 95 to 160 and 560 to 690,30 to 115 torn open into fans; seen only when the camera stands high |
+| `0x62` | 3 | 4 | Wagons, stage and pennants are models, looked at from all sides |
 | `0x63` | 3 | – | Both side walls run past the room's south end as wooden spears, about 545 and 675,300 to 345 |
 | `0x64` | 2 | 3 | Looked at again, nothing changed: the "holes" are the shadows painted beside the pyramids. Left: the side walls in the west and east are streaked and nearly black |
 | `0x65` | 3 | – | Water full of dark and pale squares with hard steps, 1220 to 1270,850 to 930, 1100 to 1200,1520 to 1578; milky, 2D near black |

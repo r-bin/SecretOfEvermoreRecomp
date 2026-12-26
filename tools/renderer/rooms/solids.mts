@@ -44,3 +44,13 @@ export function column(id: string, x: number, y: number, r: number, z0: number, 
     };
     return [...half(false), ...half(true)];
 }
+
+/** A body from the drawing itself: `row(x, y)` is how far south the surface lies that the dot (x, y) shows, so its height is row - y; the dots keep their place, only their depth is new. `xs` and `ys`
+ *  are the lines of the net, close together where the depth bends. Where `row` jumps, both sides end on what stands further south: no gaps. For statues, wagons, whatever is no cuboid. */
+export function relief(id: string, xs: number[], ys: number[], row: (x: number, y: number) => number, more: More = {}, leave: (x: number, y: number) => boolean = () => false): Face[] {
+    const at = (x: number, y: number): Corner => { const r = Math.max(...[-0.02, 0.02].flatMap(dx => [-0.02, 0.02].map(dy => row(x + dx, y + dy)))); return [x, r, r - y]; };
+    return ys.slice(1).flatMap((low, j) => xs.slice(1).flatMap((b, i) => {
+        const a = xs[i], up = ys[j];
+        return leave((a + b) / 2, (up + low) / 2) ? [] : [face(`${id}-${a}-${up}`, [at(a, up), at(b, up), at(b, low), at(a, low)], undefined, more)];
+    }));
+}

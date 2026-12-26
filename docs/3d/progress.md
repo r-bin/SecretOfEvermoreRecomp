@@ -20,13 +20,13 @@ stay flat sprites, and the game notices nothing of it. Imperfections are fine; a
 | Painted people flat like the Boy; statues, buttresses and trees from flat pieces; temples and mazes from exact blocks | people in every room; the rest in `0x08` `0x1C` `0x1D`; blocks in `0x2A` `0x2B` `0x2C` `0x55` `0x56` `0x57`; bridges and platforms over a dark depth in `0x16` `0x17` `0x1A` `0x48` | [panels](../renderer/panels.md) |
 | Halls, caves, castles and stations stamped into stone | 38 rooms | [halls](../renderer/halls.md) |
 | Skeleton view for debugging: the edges of a room instead of its paint | works, key 1 | [bones](../renderer/bones.md) |
-| Modelled pieces with sides of their own: houses, awnings, a gate with the shadow of its bars, a whole ship | `0x02` `0x03` `0x31` `0x32` `0x68` | [faces](../renderer/faces.md) |
+| Modelled pieces with sides of their own: houses, awnings, a gate with the shadow of its bars, a whole ship, show wagons, a stage, a statue, a ruined court, a balcony, the buttresses of the city wall | `0x02` `0x03` `0x31` `0x32` `0x68`; `0x5D`; parts of `0x08` `0x0A` `0x0B` `0x1C` `0x3A` `0x4C` `0x4E` `0x62` | [faces](../renderer/faces.md) |
 | Smoke over fire pits and hearths, simulated | works | [smoke](../renderer/smoke.md) |
 | Living water: waves, mirror images, shores | works where water is described | [water](../renderer/water.md) |
 | Painted shadows replaced by real ones | in `0x0A` `0x0C` `0x3E`; everywhere else both show | [tiles](tiles.md) |
 | Height maps of all rooms, and the spots that look wrong in them | 123 rooms, `tools/renderer/heights.mts` | [heights](heights/README.md) |
 | Speed at 3x, the owner's settings | about half the time of 2026-12-24 (eight rooms, median 48 %) | [speed](../renderer/speed.md), [checks](../mods/maps3d.md) |
-| Every room judged beside the game's own picture | 122 rooms, now: none is a 5, 39 a 4, 74 a 3, 9 a 2 | [judged](judged.md) |
+| Every room judged beside the game's own picture | 122 rooms, now: none is a 5, 48 a 4, 69 a 3, 5 a 2 | [judged](judged.md) |
 | Seen by us | still pictures from headless runs only; the owner plays it in a window | |
 
 ## Start here
@@ -51,6 +51,7 @@ on one sheet and buckles (33 42 44 45 49 54). In tall or wide rooms the camera s
 | after, with 18 more rooms as halls | 7,478 | 451,191 | 23,931 |
 | after the seven worst of the rest: `0x16` `0x17` `0x1A` `0x27` `0x28` `0x48` `0x49` | 7,493 | 288,281 | 16,856 |
 | 2026-12-25, after the seams ([bones.md](../renderer/bones.md)) and two rounds through the rooms | 265 | 247,705 | 15,094 |
+| 2026-12-26, with modelled pieces in fourteen rooms ([faces.md](../renderer/faces.md)) | 265 | 242,596 | 14,588 |
 
 **The 265 tears left** lie in four rooms: `0x3B` 141, `0x59` 94, `0x3F` 21, `0x67` 9. A jump is no fault by itself: every wall and every cliff is one.
 
@@ -94,7 +95,7 @@ the separation (classes, things, plate; [pipeline.md](pipeline.md)). All of them
 | `0x03` the mansion's front | ✅ | ✅ | – | the wall as in `0x02` |
 | `0x04` Crustacia's fire pit | ✅ | – | 5 4 4 | its bay is living water; hard edges at the cliff foot behind the east crowns |
 | `0x06` outside the pyramid | ✅ | ✅ | – | stepped pyramid with plateaus; its cracks are paint |
-| `0x08` `0x0B` `0x1C` `0x1D` `0x1E` Nobilia | ✅ | ✅ | – | `0x08`: the opening in the square's right wall has ragged edges |
+| `0x08` `0x0B` `0x1C` `0x1D` `0x1E` Nobilia | ✅ | ✅ | – | `0x08`: gates, statue and bridges, `0x0B`: buttresses and front wall are [faces](../renderer/faces.md) |
 | `0x0A` the market | ✅ | ✅ | 4 4 4 | passed in the second round; small stains at 48,1084 and 96,944 |
 | `0x0C` the inn | ✅ | ✅ | 5 4 4 | a dark square above the jug |
 | `0x16` `0x17` inside Bugmuck; `0x1A` below the Chessboard; `0x48` the Metroplex tunnels | – | ✅ | – | written by a program each: pieces over a dark depth |

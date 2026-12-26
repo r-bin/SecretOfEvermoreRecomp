@@ -76,6 +76,7 @@ int M3dFacesFind(M3dWorld *w, int room)
                 if (y > y1) y1 = y;
             }
             f.w = x1 - f.x, f.h = y1 - f.y;
+            f.x += d->paint[0], f.y += d->paint[1];
         }
         if (f.w <= 0 || f.h <= 0 || (f.w > kM3dFacesWide && !(d->how & kFaceUnseen))) continue;
         takes |= d->how & (kFaceTakes | kFaceGone);
@@ -239,7 +240,7 @@ void M3dFacesModel(const M3dWorld *w, M3dModel *m, int texture)
                     const float s0 = a[p + (k == 1 || k == 2)], t0 = b[q + (k > 1)];
                     float at[3], u, r;
                     Between(d->at, s0 / wide, t0 / tall, at);
-                    if (shown) u = at[0] - (float)f->x, r = at[1] - at[2] - (float)f->y;
+                    if (shown) u = at[0] + (float)(d->paint[0] - f->x), r = at[1] - at[2] + (float)(d->paint[1] - f->y);
                     else if (whole) u = s0 / wide * (float)f->w, r = t0 / tall * (float)f->h;
                     else {
                         /* Every second piece is mirrored, so that the paint goes on without a seam. */

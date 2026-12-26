@@ -156,10 +156,13 @@ function describe(id: string, file: ShapeFile): void {
     }
     for (const f of file.faces ?? []) {
         if (f.corners?.length !== 4 || f.corners.flat().some(v => !Number.isFinite(v))) throw new Error(`room ${id}, face ${f.id}: it needs four corners [x, row, height]`);
+        if (f.moved && (f.paint || f.takes)) throw new Error(`room ${id}, face ${f.id}: moved is for a face without paint, and it takes nothing`);
         const how = +({ 1: 1, 2: 2, 12: 3 })[f.layers ?? '12']! + (f.fit === 'stretch' ? 4 : f.fit === 'straight' ? 8 : 0) + (f.casts ? { bars: 16, solid: 32, air: 64 }[f.casts] : 0) + (f.takes ? 128 : 0);
-        faces.push(`{ 0x${id.toUpperCase()}, ${how}, { ${f.corners.map(c => `{ ${c.map(Math.round).join(', ')} }`).join(', ')} }, { ${(f.paint ?? [0, 0, 0, 0]).map(Math.round).join(', ')} } },`);
+        faces.push(`{ 0x${id.toUpperCase()}, ${how}, { ${f.corners.map(c => `{ ${c.map(Math.round).join(', ')} }`).join(', ')} }, { ${(f.paint ?? [...(f.moved ?? [0, 0]), 0, 0]).map(Math.round).join(', ')} } },`);
     }
-    for (const { layers, at: [x, y, w, h] } of file.gone ?? [])
+    for (const { layers, poly } of file.gone ?? []) if (poly)
+        faces.push(`{ 0x${id.toUpperCase()}, ${256 + { 1: 1, 2: 2, 12: 3 }[layers]}, { ${poly.map(([x, y]) => `{ ${x}, ${y}, 0 }`).join(', ')} }, { 0, 0, 0, 0 } },`);
+    for (const { layers, at } of file.gone ?? []) if (at) for (const [x, y, w, h] of [at])
         faces.push(`{ 0x${id.toUpperCase()}, ${256 + { 1: 1, 2: 2, 12: 3 }[layers]}, { { ${x}, ${y}, 0 }, { ${x + w}, ${y}, 0 }, { ${x + w}, ${y + h}, 0 }, { ${x}, ${y + h}, 0 } }, { ${x}, ${y}, ${w}, ${h} } },`);
     for (const { at: [x, y, w, h], h: z } of file.hollow ?? [])
         faces.push(`{ 0x${id.toUpperCase()}, 512, { { ${x}, ${y}, ${z} }, { ${x + w}, ${y}, ${z} }, { ${x + w}, ${y + h}, ${z} }, { ${x}, ${y + h}, ${z} } }, { 0, 0, 1, 1 } },`);

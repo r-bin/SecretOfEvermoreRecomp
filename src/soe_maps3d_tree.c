@@ -6,6 +6,7 @@
  * line too, with the height of its rows: they stand one behind the other. Behind a tree the ground beside it goes on.
  */
 #include "soe_maps3d_props.h"
+#include "soe_maps3d_faces.h"
 
 #include <math.h>
 #include <stdlib.h>
@@ -41,6 +42,7 @@ static void Plant(const M3dWorld *w, const Tree *t, const uint16_t *vram, uint32
 static int Ground(const M3dWorld *w, int c, int colours, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2)
 {
     if (w->tile2[c] && w->tile2[c]->stands == kWater) return 0;      /* a tree on a bank stood on squares of river */
+    if (w->faced && M3dFaceTakes(w, c % w->cells_w * kCell + kCell / 2, c / w->cells_w * kCell + kCell / 2, 1)) return 0;      /* a wall's top, not ground */
     return !s_of[c] && !Coloured(colours, w->bg2[c]) && !Empty(vram, tiles2, w->bg2[c]) && Empty(vram, tiles1, w->bg1[c]);
 }
 
@@ -87,9 +89,15 @@ void M3dTreesFind(const M3dWorld *w, int room, const uint16_t *vram, uint32_t ti
                 Plant(w, &(Tree){ l->x0, wood && y1 - l->v > l->y0 ? y1 - l->v : l->y0, l->x1, y1, l->colours, wood, 0 }, vram, tiles1, tiles2);
         }
     }
+    M3dTreesGround(w, vram, tiles1, tiles2, cgram);
+}
+
+void M3dTreesGround(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, const uint16_t *cgram)
+{
+    const int cells = w->cells_w * w->cells_h;
     int often[kGraphic + 1] = { 0 };
     for (int c = 0; c < cells; c++) often[w->bg2[c] & kGraphic]++;
-    for (int c = 0; c < cells; c++) if (s_of[c]) s_ground[c] = GroundOf(w, c, often, vram, tiles1, tiles2, cgram);
+    for (int c = 0; c < cells && s_trees; c++) if (s_of[c]) s_ground[c] = GroundOf(w, c, often, vram, tiles1, tiles2, cgram);
 }
 
 int M3dTreeAt(int cell) { return s_trees && s_of[cell]; }
