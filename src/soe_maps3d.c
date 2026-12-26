@@ -1136,8 +1136,8 @@ static void FillBehind(int x0, int y0, int x1, int y1, uint32_t c, float depth, 
     }
 }
 
-/* What hangs on a wall (the winged idol of 0x58) has its place on top of it, where nobody walks, and its picture below that row: laid on the ground it would vanish
- * behind the wall. It hangs upright, just before the foremost thing it is drawn over: the depth of that plane, 0: it stands on its feet like everybody. */
+/* What hangs on a wall (the winged idol of 0x58) has its place on top of it, where nobody walks, and its picture below that row (or its bulk below it,
+ * with chains above): laid on the ground it would vanish behind the wall. It hangs upright, just before the foremost thing it is drawn over. */
 static float s_hangs[kMaxOwners];
 static void Hang(void)
 {
@@ -1151,8 +1151,8 @@ static void Hang(void)
         was[i].x = o->x, was[i].y = o->y;
         if (i < 2 || !still || o->shot || o->z || s_shown != &s_world_model || s_world.flat || gx < 0 || gy < 0 || gx >= s_world.nodes_w || gy >= s_world.nodes_h || s_world.walk[at]) continue;
         const int x0 = s_sprites.box[i + 1].x0 + s_now.scroll_x, x1 = s_sprites.box[i + 1].x1 + s_now.scroll_x, y0 = s_sprites.box[i + 1].y0 + s_now.scroll_y, y1 = s_sprites.box[i + 1].y1 + s_now.scroll_y;
-        if (s_sprites.box[i + 1].x1 < 0 || y0 < o->y || fmaxf(s_world.low[at], s_world.cover[at] ? s_world.high[at] : 0) < LevelOf(o) + kRests) continue;
-        for (int y = y0 / kM3dNode; y <= y1 / kM3dNode && y < s_world.nodes_h; y++)
+        if (s_sprites.box[i + 1].x1 < 0 || (y0 < o->y && (y1 <= o->y + kRests || y1 - o->y <= o->y - y0)) || fmaxf(s_world.low[at], s_world.cover[at] ? s_world.high[at] : 0) < LevelOf(o) + kRests) continue;
+        for (int y = y0 < 0 ? 0 : y0 / kM3dNode; y <= y1 / kM3dNode && y < s_world.nodes_h; y++)
             for (int x = x0 < 0 ? 0 : x0 / kM3dNode; x <= x1 / kM3dNode && x < s_world.nodes_w; x++) {
                 const int n = y * s_world.nodes_w + x;
                 s_hangs[i] = fmaxf(s_hangs[i], (float)((y + 1) * kM3dNode) + (s_world.cover[n] ? fmaxf(s_world.high[n], s_world.low[n]) : s_world.low[n]));

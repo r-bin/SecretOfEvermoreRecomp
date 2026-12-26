@@ -2910,6 +2910,7 @@ static void Paint(int band, int bands, void *data)
                 const uint32_t paint = over && !card ? M3dAs(cover, roof1) : two ? M3dAs(ground, roof2) : 0;
                 m->texture[5].argb[o] = plane ? paint : 0;
             }
+            const uint32_t bg2_ground = ground;
             if (lifted && !over) cover = ground;
             if (lifted || Shaded(w, rx, ry)) ground = !lifted && w->meant[ry / kM3dNode * w->nodes_w + rx / kM3dNode] & 32 ? colour[w->black] : colour[Bare(w, vram, tiles2, rx, ry)];
             else if (over && w->halls && !w->flat && w->plain[ry / kM3dNode * w->nodes_w + rx / kM3dNode] & kM3dBlackNode) ground = colour[one];      /* black that BG1 has is black below it too */
@@ -2921,7 +2922,8 @@ static void Paint(int band, int bands, void *data)
             if (planes ? card : (over || lifted) && M3dPanelDot(w, rx, ry, over)) {
                 m->texture[3].argb[o] = M3dAs(w->view ? Tinted(w, w->over, w->high, rx, ry, cover) : cover, kM3dIsThing);
                 const int under = over && !plane && !w->flat ? M3dPanelUnder(w, rx, ry, vram, tiles1) : 0;
-                m->texture[1].argb[o] = under ? M3dAs(colour[under], roof1) : 0;
+                const int fill_lifted = over && lifted && !plane && !under && two && !M3dPanelDot(w, rx, ry, 0);
+                m->texture[1].argb[o] = under ? M3dAs(colour[under], roof1) : fill_lifted ? M3dAs(w->view && !w->apart ? Tinted(w, w->over, w->high, rx, ry, bg2_ground) : bg2_ground, roof2) : 0;
                 continue;
             }
             if (plane) { m->texture[1].argb[o] = 0; continue; }

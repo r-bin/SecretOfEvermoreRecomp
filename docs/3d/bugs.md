@@ -447,12 +447,6 @@ rows at the height of the floor one stands on. The lamp hangs 20 above the floor
 - **Proof:** `audit-bones` sheets vs `audit-baseline.json` (which only measures inside `[0..W]`)
 - **Likely cause:** widescreen frustum sees outside the `[0..W, 0..H]` map rect where borders lack skirt/clamping
 
-### 156. Golden winged scarab idol and chains missing in 3D  (A)
-- **Where:** `0x58` northern wall (`~176..368, 0..96`, tour panels P1–P3)
-- **2D shows / 3D shows:** large golden winged scarab idol hanging from chains / completely absent in 3D
-- **Proof:** `audit-3d/58.png` vs `audit-2d/58.png`
-- **Likely cause:** `out/renderer/rooms/58/shape.json` omits or suppresses the idol
-
 ### 157. Village palms still warp into background banks instead of standing as detached trunk+crown 3D props  (B)
 - **Where:** `0x25` all 6 palms (`src/soe_maps3d_rough.inc:1158–1163`); also `0x5D` 4 courtyard trees flattened by `shape.json` (`things: []`), and boxy `kRoughTree` walls in `0x06`, `0x2B`, `0x2F`, `0x76`
 - **2D shows / 3D shows:** freestanding trees/palms / warped into banks, flattened onto cobbles, or extruded as razor-straight brick cubes
@@ -470,6 +464,7 @@ rows at the height of the floor one stands on. The lamp hangs 20 above the floor
 | Bug | Commit |
 |---|---|
 | `0x5E` south border 33 px magenta tears (`y=828..832`) | `4a35ed1` (2026-12-26): extended `src/soe_maps3d_rough.inc` lines 1700 & 1703 from `828` to `832` |
+| 156. Missing golden winged scarab idol & chains and upper exit-torch black holes (`0x58`) | 2026-12-26 Wave 1.3: `Hang()` in `src/soe_maps3d.c` allows chains extending above anchor (`y0 < o->y`) when bulk hangs below; `Paint()` in `src/soe_maps3d_world.c` fills lifted `layers: "1"` panel cutouts with intact `bg2_ground` (`flat` 0.00%, `0x57`/`0x68` clean) |
 | 152. Upper mansion/balcony/dome erased in raw `0x02` and `0x03` tours (`depth < 1` clip) | 2026-12-26 Wave 1.2: `ViewLevel(distance)` in `src/soe_maps3d.c` keeps visible `s_world.low` at `depth >= distance * 0.5f` (`02-scene`/`03-scene` 0.0% diff, `flat` 0.00%) |
 | 151. All 162 remaining tears in `0x3B` (141) and `0x3F` (21) along sloped rock walls | 2026-12-26 Wave 1.1: `CornerOf()` in `src/soe_maps3d_world.c` welds `edges` corners by 4-neighbor `<= kEdge` connectivity (diagonal pairs > `kEdge` no longer tear walls; `0x59` jumps 15542→12368; `flat` 0.00% on `3b`/`3f`) |
 | 15. Heavily streaked near-black west & east cave side walls (`0x64` only) | 2026-12-26 audit: added `{ 0x64, kRoughSide, 192, 32, 224, 80, 0 }` (`flat` 0.95 %) |

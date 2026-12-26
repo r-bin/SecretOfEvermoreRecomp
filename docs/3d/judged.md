@@ -127,7 +127,7 @@ Coordinates are room pixels. "(code)" and "(shape)" say where the cause was foun
 | `0x55` | 3 | 4 | (shape) every rail reaches the next wall top, so no span lies slanting. Not looked at again: the lamps' gold on the canal |
 | `0x56` | 3 | 4 | (shape) rails as in `0x55`; the one at 1408,250 no longer lifts the corner of the bronze plate |
 | `0x57` | 4 | – | Torch beside the free-standing gate hangs loose in the air, 1080,714; short gap in the rail at the gate's roof, 990,430 |
-| `0x58` | 2 | 4 | Idol hangs before its wall, the way out is whole and has its four torches. Tiny black remnants beside the upper two |
+| `0x58` | 2 | 4 | Idol+chains hang before `upper-north` even near north wall (`Hang()` fixed 2026-12-26), way out is whole with its four torches, and upper exit-torch black holes are gone (`Paint()` keeps intact `bg2_ground`, `flat` 0.00%) |
 | `0x59` | 2 | 4 | All cliffs, rims, sides and the arch from faces, three levels. Notches in the rock have their back and inner side, stones at a foot lie on the ground, the stairs are a flight that joins the rock on both sides (2026-12-26). Seen from 30 places. Left: small slits at the ends of steep rims; from 700,250 one sees ground behind the plateau's back |
 | `0x5A` | 3 | 4 | All rocks from faces, three levels, read off the paint; the river goes on behind the ledge and its bed is sand. Seen from all sides of the ledge. Left: the front rock's northern rim is broken into two or three pieces, 0 to 45,190 to 205 |
 | `0x5B` | 3 | 4 | All cliffs from faces: plateau, ledge and the path that climbs to it from both ends. The leaves lie on the plateau where it is high. The "burnt patches" are the game's own dapples. Left: a small dark step beside the ferns on the ledge |
