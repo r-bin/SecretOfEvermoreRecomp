@@ -57,6 +57,7 @@ ours. A new wish gets a line here in the same commit that carries it out.
 | A house has no roof tiles on its side: without other information it looks the same all round | [world.md](../renderer/world.md) |
 | An awning leaves no copy of itself on the floor; the side bars of a stall are level with the bar in front | `0x0A` |
 | The great bug in Bugmuck (`0x67`) pops out of the map and looks stunning; its legs are hollow, one walks in them sideways and under them only north and south | [giants.md](../renderer/giants.md) |
+| No decoration that floats or hangs in pieces: a thicket, a weed, a bone is one thing on the ground (`0x67`, 2026-12-26) | *What grows and lies about* in [faces.md](../renderer/faces.md) |
 | Bugmuck's upper level is a plateau 3 tiles above the ground; along the north wall lies a higher one nobody can walk on | [giants.md](../renderer/giants.md) |
 | Small lava pools (`0x3C`) are pits, very full, with 90° edges | the same |
 | The sand pits `0x59` have three levels: sand, the stone path 3 tiles above it, and a plateau nobody reaches 3 tiles above that. The arch to the acid rain is flat on top and level with the plateau | [faces.md](../renderer/faces.md#cliffs) |

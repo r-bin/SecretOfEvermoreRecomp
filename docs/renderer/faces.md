@@ -111,6 +111,12 @@ So a `shape.json` with `"partly": true` changes nothing but what it names. The r
 - **A palm on BG1 is a post** (`kRoughPost`): its box and the row of its foot. Without it the crown takes the height of the ground behind it and tears off its trunk.
   Where the rim of a bank leans out behind the trunk, take a foot a step further north.
 
+### What grows and lies about
+
+In a room described in part the general rules still judge the small things, tile by tile: a thicket of 5 by 4 tiles hung in 20 shreds, a weed stood in two halves (`0x67`). `tools/renderer/rooms/plants.mts` reads such a thing off its paint as one:
+`clusters` finds the dots of one palette that belong together, `card` sets one up as a cutout, `thicket` gives a large one a front and a sloping top that meet in one edge, `bare` puts the ground below it.
+Look at the ground first (`heights.mts`): what a cliff's rule says about mud (20) and what the plants, bones and tar beside it have (0) must be one level, or each of them lies in a square pit.
+
 ## Traps
 
 - **`stand` comes first.** Said last, the people's height also lifted the lower sheet, and holes with sand in them lay on every top.
