@@ -30,6 +30,7 @@ static struct {
     uint16_t cgram[128];
     uint8_t brightness[32];
     const uint32_t *painted;     /* the texture that has the colours above */
+    uint32_t look[kMaxFaces];    /* of a face with animated tiles (a flame, a screen): the graphics it was read from; 0: nothing moves on it */
 } s = { .room = -1 };
 
 static float Long(const int16_t *a, const int16_t *b)
@@ -174,7 +175,7 @@ int M3dFacesTall(void) { return s.faces ? s.tall : 1; }
 int M3dFacesTexture(M3dModel *m)
 {
     s.painted = NULL;
-    return M3dAddTexture(m, 0, 0, s.faces ? kM3dFacesWide : 1, M3dFacesTall());
+    return M3dAddPainted(m, 0, 0, s.faces ? kM3dFacesWide : 1, M3dFacesTall());
 }
 
 int M3dFaceTakes(const M3dWorld *w, int x, int y, int layer)
@@ -185,22 +186,35 @@ int M3dFaceTakes(const M3dWorld *w, int x, int y, int layer)
     return i >> 2 < s.bytes && s.takes[i >> 2] >> ((i & 3) * 2 + (size_t)layer) & 1;
 }
 
-static void Read(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2)
+/* The graphics of the animated tiles under a face, as one number. */
+static uint32_t Look(const M3dWorld *w, const Face *f, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2)
 {
-    for (int i = 0; i < s.faces; i++) {
-        const Face *f = &s.face[i];
-        const int how = f->said->how;
-        for (int y = 0; y < f->h && !(how & kFaceUnseen); y++)
-            for (int x = 0; x < f->w; x++) {
-                const int px = f->x + x, py = f->y + y, cell = (py >> 4) * w->cells_w + (px >> 4);
-                int dot = 0;
-                if (px >= 0 && py >= 0 && px < w->w && py < w->h) {
-                    if (how & 1) dot = M3dWorldDot(vram, tiles1, w->bg1[cell], px & 15, py & 15);
-                    if (!dot && how & 2) dot = M3dWorldDot(vram, tiles2, w->bg2[cell], px & 15, py & 15);
-                }
-                s.dot[(size_t)(f->v + y) * kM3dFacesWide + (size_t)(f->u + x)] = (uint8_t)(dot & 127);
+    uint32_t is = 0;
+    if (f->said->how & kFaceUnseen) return 0;
+    for (int cy = f->y >> 4; cy <= (f->y + f->h - 1) >> 4; cy++)
+        for (int cx = f->x >> 4; cx <= (f->x + f->w - 1) >> 4; cx++) {
+            const int cell = cy * w->cells_w + cx;
+            if (cx < 0 || cy < 0 || cx >= w->cells_w || cy >= w->cells_h || !w->moving[cell]) continue;
+            if (f->said->how & 1) is = is * 31 + M3dGraphicHash(vram, tiles1, w->bg1[cell]);
+            if (f->said->how & 2) is = is * 31 + M3dGraphicHash(vram, tiles2, w->bg2[cell]);
+            is |= 1;
+        }
+    return is;
+}
+
+static void Read(const M3dWorld *w, const Face *f, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2)
+{
+    const int how = f->said->how;
+    for (int y = 0; y < f->h && !(how & kFaceUnseen); y++)
+        for (int x = 0; x < f->w; x++) {
+            const int px = f->x + x, py = f->y + y, cell = (py >> 4) * w->cells_w + (px >> 4);
+            int dot = 0;
+            if (px >= 0 && py >= 0 && px < w->w && py < w->h) {
+                if (how & 1) dot = M3dWorldDot(vram, tiles1, w->bg1[cell], px & 15, py & 15);
+                if (!dot && how & 2) dot = M3dWorldDot(vram, tiles2, w->bg2[cell], px & 15, py & 15);
             }
-    }
+            s.dot[(size_t)(f->v + y) * kM3dFacesWide + (size_t)(f->u + x)] = (uint8_t)(dot & 127);
+        }
 }
 
 void M3dFacesPaint(const M3dWorld *w, M3dTexture *t, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, const M3dColours *c)
@@ -211,10 +225,15 @@ void M3dFacesPaint(const M3dWorld *w, M3dTexture *t, const uint16_t *vram, uint3
     if (fresh) {
         if (n > s.dots) free(s.dot), s.dot = calloc(n, 1), s.dots = s.dot ? n : 0;         /* no face covers all of it */
         if (!s.dots) { s.faces = s.bars = 0; return; }
-        Read(w, vram, tiles1, tiles2);
+        for (int i = 0; i < s.faces; i++) Read(w, &s.face[i], vram, tiles1, tiles2), s.look[i] = Look(w, &s.face[i], vram, tiles1, tiles2);
         s.read = w->measured;
     }
-    if (!fresh && s.painted == t->argb && !memcmp(s.brightness, c->brightness, sizeof s.brightness) && !memcmp(s.cgram, c->cgram, sizeof s.cgram)) return;
+    int news = 0;
+    for (int i = 0; i < s.faces && !fresh; i++) {
+        const uint32_t is = s.look[i] ? Look(w, &s.face[i], vram, tiles1, tiles2) : 0;
+        if (is != s.look[i]) Read(w, &s.face[i], vram, tiles1, tiles2), s.look[i] = is, news = 1;
+    }
+    if (!fresh && !news && s.painted == t->argb && !memcmp(s.brightness, c->brightness, sizeof s.brightness) && !memcmp(s.cgram, c->cgram, sizeof s.cgram)) return;
     memcpy(s.cgram, c->cgram, sizeof s.cgram), memcpy(s.brightness, c->brightness, sizeof s.brightness), s.painted = t->argb;
     uint32_t colour[128] = { 0 };
     for (int i = 1; i < 128; i++) {

@@ -130,6 +130,7 @@ One section per release, newest first; the release page shows it. `VERSION` name
 - Not measured yet: the small pack's speed on slow machines, above all with widescreen and 3D maps.
 - **New mod, *Room tour*:** look at all 127 rooms, or only those you tick, in the order one plays them or shuffled. The ^ key (left of 1) goes to the next, Shift held walks through
   walls. The rooms are empty: no scenes, nobody there. Off by default; a reset or a loaded save state brings the normal game back.
+- 3D maps: entering a room stutters less, for each is measured once instead of up to six times. Beside the cinema one looks through a wire fence at crates and barrels that stand there.
 
 ## 0.1.0
 

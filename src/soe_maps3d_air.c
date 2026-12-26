@@ -151,7 +151,7 @@ static void HazeOf(const M3dSky *k, Haze *h)
     default: break;
     }
     /* Falling rain and snow close the view evenly. */
-    const float veil = 0.08f * k->rain + 0.03f * k->storm + 0.12f * k->snow;
+    const float veil = 0.08f * k->rain + 0.03f * (k->open ? k->storm : 0) + 0.12f * k->snow;
     if (veil > 0) {
         const float all = h->much + veil, own = h->much / all;
         static const float kVeil[3] = { 0.62f, 0.68f, 0.76f };

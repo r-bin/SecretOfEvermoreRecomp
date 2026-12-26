@@ -17,6 +17,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "common_rtl.h"
 #include "soe_debug_overlay.h"
 #include "soe_maps3d_lava.h"
 #include "soe_maps3d_props.h"
@@ -52,8 +53,14 @@ static void Release(M3dWorld *w)
     free(w->level); free(w->ground); free(w->over);
     free(w->tile1); free(w->tile2); free(w->said[0]); free(w->said[1]); free(w->meant); free(w->beside); free(w->pit); free(w->pit_over); free(w->solid); free(w->edged); free(w->relief); free(w->gloom); free(w->marks); free(w->grass); free(w->tinted); free(w->roofed); free(w->hutted); free(w->backing); free(w->plain); free(w->hut_bare);
     free(w->walk); free(w->cover); free(w->low); free(w->high); free(w->top); free(w->top_down); free(w->crown); free(w->near_top);
+    /* What the caller chose stays, or a room of another size is measured without its water and once more in the next frame. The count goes on: whoever keeps
+     * something of a room asks whether it is still the same. */
+    const M3dWorld was = *w;
     memset(w, 0, sizeof *w);
-    w->room = -1;
+    w->room = -1, w->measured = was.measured;
+    w->view = was.view, w->flat = was.flat, w->shadows = was.shadows, w->smoke = was.smoke, w->water = was.water, w->nodes = was.nodes;
+    w->veil = was.veil, w->bands = was.bands;
+    memcpy(w->band, was.band, sizeof w->band);
 }
 
 static int Resize(M3dWorld *w, int cw, int ch)
@@ -77,7 +84,7 @@ static int Resize(M3dWorld *w, int cw, int ch)
 }
 
 /* Which 8x8 graphics changed while this room was on screen. */
-static struct { uint16_t vram[0x8000]; uint8_t moving[0x800]; int room; } s_watch = { .room = -1 };
+static struct { uint16_t vram[0x8000]; uint8_t moving[0x800]; const M3dTile *named[0x800]; int room; } s_watch = { .room = -1 };      /* named: what is known of any picture of an animated tile, at its first graphic */
 
 /* Dots of an 8x8 graphic that differ. */
 static int Changed(const uint16_t *a, const uint16_t *b)
@@ -90,8 +97,51 @@ static int Changed(const uint16_t *a, const uint16_t *b)
     return n;
 }
 
+/* The game's own list of what is animated here ($90:A1B4, everscript-vscode docs/disassembly/maps/tile-animation.md): up to 50 channels, each a tile of 16 x 16 dots
+ * with its pictures in the ROM. Read when one enters, so a room is measured once and not again with every flame and wave that happens to change, or that
+ * comes to the one picture of it somebody named. What a script starts later, or changes by hand, is still seen by its change. Gives how many graphics it
+ * added that one sees. */
+static int ReadChannels(const uint8_t *wram, const uint8_t *shown)
+{
+    enum { kCount = 0x106C, kBase = 0x106E, kLoops = 0x504A, kTable = 0xA7, kMost = 50, kRom = 0x300000, kPointers = 0x2E0000 /* $EE:0000 */ };
+    static struct { int room, count, base; uint32_t table; uint8_t on[kMost]; } was;
+    const int count = W(wram, kCount), base = W(wram, kBase);
+    const uint32_t table = ((uint32_t)wram[kTable + 2] << 16 | W(wram, kTable)) & 0x3FFFFF;
+    uint8_t on[kMost] = { 0 };
+    int news = 0;
+    if (count > kMost || (wram[kTable + 2] < 0xC0 && !(table & 0x8000)) || table + 4 * kMost >= kRom) return 0;
+    for (int c = 0; c < count; c++) on[c] = wram[kLoops + c] != 0;
+    if (was.room == s_watch.room && was.count == count && was.base == base && was.table == table && !memcmp(was.on, on, sizeof on)) return 0;
+    was.room = s_watch.room, was.count = count, was.base = base, was.table = table, memcpy(was.on, on, sizeof on);
+    for (int c = 0; c < count; c++) {
+        const uint8_t *channel = g_rom + table + 4 * c;
+        const uint32_t frames = channel[1], list = table + W(channel, 2), slot = (uint32_t)(c + base), at = ((slot << 5 & 0xE0) | (slot << 6 & 0x7E00)) >> 4;
+        const uint8_t *first = NULL, *before = NULL;
+        if (!on[c] || !frames || list + 3 * frames >= kRom) continue;
+        for (uint32_t f = 0; f <= frames; f++) {
+            const uint32_t tile = kPointers + 3u * W(g_rom + list + 3 * (f % frames), 1), from = tile + 2 < kRom ? ((uint32_t)g_rom[tile + 2] << 16 | W(g_rom, tile)) & 0x3FFFFF : kRom;
+            if (from + 129 > kRom) break;
+            const uint8_t *now = f < frames ? g_rom + from + 1 : first;
+            for (int k = 0; before && k < 4; k++) {
+                uint16_t a[16], b[16];
+                memcpy(a, before + 32 * k, sizeof a), memcpy(b, now + 32 * k, sizeof b);
+                const uint32_t to = (at + (uint32_t)(k & 1) + (uint32_t)(k >> 1) * 16) & 0x7FF;
+                const int much = Changed(a, b), is = much >= 8 ? kM3dBurns : much ? kM3dStirs : kM3dStill;
+                if (is > s_watch.moving[to]) s_watch.moving[to] = (uint8_t)is, news |= shown[to];
+            }
+            if (!f) first = now;
+            before = now;
+            /* As it would lie in VRAM: two graphics, and two a row below. */
+            uint16_t tile_of[18 * 16] = { 0 };
+            memcpy(tile_of, now, 64), memcpy(tile_of + 256, now + 64, 64);
+            if (!s_watch.named[at]) s_watch.named[at] = M3dTileOf(M3dGraphicHash(tile_of, 0, 0));
+        }
+    }
+    return news;
+}
+
 /* Only what the room's two maps show is news: the rest of VRAM belongs to the characters, who change with every step. */
-static int WatchTiles(const M3dWorld *w, int room, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2)
+static int WatchTiles(const M3dWorld *w, int room, const uint8_t *wram, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2)
 {
     static uint8_t shown[0x800];
     int news = 0;
@@ -102,7 +152,7 @@ static int WatchTiles(const M3dWorld *w, int room, const uint16_t *vram, uint32_
             shown[(tiles1 / 16 + ((w->bg1[i] + part) & 0x3FF)) & 0x7FF] = shown[(tiles2 / 16 + ((w->bg2[i] + part) & 0x3FF)) & 0x7FF] = 1;
         }
     if (s_watch.room != room) {
-        memset(s_watch.moving, 0, sizeof s_watch.moving);
+        memset(s_watch.moving, 0, sizeof s_watch.moving), memset(s_watch.named, 0, sizeof s_watch.named);
         s_watch.room = room;
     } else if (memcmp(s_watch.vram, vram, sizeof s_watch.vram)) {
         for (int c = 0; c < 0x800; c++)
@@ -112,7 +162,7 @@ static int WatchTiles(const M3dWorld *w, int room, const uint16_t *vram, uint32_
             }
     }
     memcpy(s_watch.vram, vram, sizeof s_watch.vram);
-    return news;
+    return news | ReadChannels(wram, shown);
 }
 
 int M3dMoves(uint32_t tiles, uint16_t word)
@@ -174,6 +224,7 @@ static void NameTiles(M3dWorld *w, int room, const uint16_t *vram, uint32_t tile
             const uint16_t word = k ? w->bg2[i] : w->bg1[i], slot = word & 0x3FF;
             if (!looked[k][slot]) {
                 const M3dTile *t = M3dTileOf(M3dGraphicHash(vram, k ? tiles2 : tiles1, word));
+                if (!t) t = s_watch.named[((k ? tiles2 : tiles1) / 16 + slot) & 0x7FF];
                 if (t || !M3dMoves(k ? tiles2 : tiles1, word)) known[k][slot] = t;
                 looked[k][slot] = 1;
                 if (!known[k][slot] && s_unnamed_n < 64 && M3dMoves(k ? tiles2 : tiles1, word)) s_unnamed[s_unnamed_n].tiles = k ? tiles2 : tiles1, s_unnamed[s_unnamed_n++].word = word;
@@ -277,29 +328,42 @@ static int Unlit(const int c[3])
 }
 
 /* Cells of one colour but for a few dots: the frame round a room, the dark outside it. */
-static void FindPlain(M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, const uint16_t *cgram)
+typedef struct Drawing { uint32_t is; int known, plain, last, lit, sum, light; } Drawing;      /* of a cell: its two words; last: its last dot; lit, sum: the dots that are not black and how light they are together; light: a bit per node that has one */
+
+static void LookAtCell(const M3dWorld *w, Drawing *d, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, const uint16_t *cgram)
 {
     enum { kLike = 3, kOdd = 20 };        /* steps of 31 in all three colours together; dots of 256 */
+    const uint16_t one = (uint16_t)(d->is >> 16), two = (uint16_t)d->is;
+    int c[256][3];
+    for (int k = 0; k < 256; k++) {
+        int dot = w->apart || w->veil ? 0 : M3dWorldDot(vram, tiles1, one, k & 15, k >> 4);
+        if (!dot) dot = M3dWorldDot(vram, tiles2, two, k & 15, k >> 4);
+        const uint16_t v = cgram[d->last = dot];
+        c[k][0] = v & 31, c[k][1] = v >> 5 & 31, c[k][2] = v >> 10 & 31;
+        if (!Unlit(c[k])) d->light |= 1 << ((k >> 6) * 4 + (k >> 2 & 3)), d->sum += c[k][0] + c[k][1] + c[k][2], d->lit++;
+    }
+    for (int from = 0; from < 256 && !d->plain; from += 119) {
+        int odd = 0;
+        for (int k = 0; k < 256 && odd <= kOdd; k++) odd += abs(c[k][0] - c[from][0]) + abs(c[k][1] - c[from][1]) + abs(c[k][2] - c[from][2]) > kLike;
+        if (odd <= kOdd) d->plain = Unlit(c[from]) ? kM3dPlainBlack : kM3dPlainColour;
+    }
+}
+
+static void FindPlain(M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, const uint16_t *cgram)
+{
+    enum { kSeen = 10 };         /* a room is made of few drawings: what was found of one holds for all its cells */
+    static Drawing seen[1 << kSeen];
     int black[128] = { 0 };
     double light_all = 0, lit = 0;
+    memset(seen, 0, sizeof seen);
     w->black = 0;
     for (int i = 0; i < w->cells_w * w->cells_h; i++) {
-        int c[256][3], light[16] = { 0 }, plain = 0, last = 0;
-        for (int k = 0; k < 256; k++) {
-            int dot = w->apart || w->veil ? 0 : M3dWorldDot(vram, tiles1, w->bg1[i], k & 15, k >> 4);
-            if (!dot) dot = M3dWorldDot(vram, tiles2, w->bg2[i], k & 15, k >> 4);
-            const uint16_t v = cgram[last = dot];
-            c[k][0] = v & 31, c[k][1] = v >> 5 & 31, c[k][2] = v >> 10 & 31;
-            light[(k >> 6) * 4 + (k >> 2 & 3)] += !Unlit(c[k]);
-            if (!Unlit(c[k])) light_all += c[k][0] + c[k][1] + c[k][2], lit++;
-        }
-        for (int from = 0; from < 256 && !plain; from += 119) {
-            int odd = 0;
-            for (int k = 0; k < 256 && odd <= kOdd; k++) odd += abs(c[k][0] - c[from][0]) + abs(c[k][1] - c[from][1]) + abs(c[k][2] - c[from][2]) > kLike;
-            if (odd <= kOdd) plain = Unlit(c[from]) ? kM3dPlainBlack : kM3dPlainColour;
-        }
-        if (plain == kM3dPlainBlack && ++black[last] > black[w->black]) w->black = last;
-        for (int k = 0; k < 16; k++) w->plain[(i / w->cells_w * 4 + (k >> 2)) * w->nodes_w + i % w->cells_w * 4 + (k & 3)] = (uint8_t)(plain | (light[k] ? 0 : kM3dBlackNode));
+        const uint32_t is = (uint32_t)w->bg1[i] << 16 | w->bg2[i];
+        Drawing *d = &seen[(is * 2654435761u) >> (32 - kSeen)];
+        if (!d->known || d->is != is) *d = (Drawing){ .is = is, .known = 1 }, LookAtCell(w, d, vram, tiles1, tiles2, cgram);
+        light_all += d->sum, lit += d->lit;
+        if (d->plain == kM3dPlainBlack && ++black[d->last] > black[w->black]) w->black = d->last;
+        for (int k = 0; k < 16; k++) w->plain[(i / w->cells_w * 4 + (k >> 2)) * w->nodes_w + i % w->cells_w * 4 + (k & 3)] = (uint8_t)(d->plain | (d->light >> k & 1 ? 0 : kM3dBlackNode));
     }
     w->drawn = lit > 0 ? (float)(light_all / lit / 93) : 1;
     /* Black between a floor and a wall is the room's own black. A dark grey shade on a cave's floor (0x30) is none: holes opened in it. */
@@ -500,7 +564,8 @@ static void Carry(M3dWorld *w, float *out)
 /* What the lines of soe_maps3d_rough.inc make of a room: per node its kind + 1, and the pixels that go with it. */
 typedef struct Rough { uint8_t *kind; float *v; int any; } Rough;
 
-static void ReadRough(const M3dWorld *w, int room, Rough *r)
+/* The lines by rectangle; `drawn`: also those by the colours of BG1, once it is known where BG1 draws (`cover`). */
+static void ReadRough(const M3dWorld *w, int room, Rough *r, int drawn)
 {
     int next = 0;
     r->any = 0;
@@ -512,7 +577,7 @@ static void ReadRough(const M3dWorld *w, int room, Rough *r)
         for (int y = l->y0 / kM3dNode; y < y1 / kM3dNode && y < w->nodes_h; y++)
             for (int x = l->x0 / kM3dNode; x < x1 / kM3dNode && x < w->nodes_w; x++) {
                 const int i = y * w->nodes_w + x, cell = (y >> 2) * w->cells_w + (x >> 2);
-                if (l->colours && (!w->cover[i] || !(l->colours >> (w->bg1[cell] >> 10 & 7) & 1))) continue;
+                if (l->colours && (!drawn || !w->cover[i] || !(l->colours >> (w->bg1[cell] >> 10 & 7) & 1))) continue;
                 r->kind[i] = l->kind + 1, r->v[i] = l->kind == kRoughFace ? (float)(y1 - y * kM3dNode) : l->v;
             }
     }
@@ -1362,7 +1427,7 @@ static int Measure(M3dWorld *w, int room, const uint16_t *vram, uint32_t tiles1,
     Rough rough = { malloc((size_t)(gw * gh)), malloc((size_t)(gw * gh) * sizeof(float)), 0 };
     uint8_t *sunk = calloc((size_t)(gw * gh), 1), *under = calloc((size_t)(gw * gh), 1), *front = calloc((size_t)(gw * gh), 1), *rim = calloc((size_t)(cw * w->cells_h), 1), *laid = calloc((size_t)(gw * gh), 1), *leaves = calloc((size_t)(cw * w->cells_h), 1), *paint = calloc((size_t)(gw * gh), 1);
     if (!liquid || !hangs || !ledge || !rough.kind || !rough.v || !sunk || !under || !front || !rim || !laid || !leaves || !paint) { free(paint); free(leaves); free(laid); free(rim); free(front); free(under); free(liquid); free(hangs); free(ledge); free(rough.kind); free(rough.v); free(sunk); return 0; }
-    ReadRough(w, room, &rough);
+    ReadRough(w, room, &rough, 0);
     FindBorder(w, vram, tiles1, tiles2);
     for (int i = 0; i < cw * w->cells_h; i++) {
         const int one = w->apart ? 0 : M3dMoves(tiles1, w->bg1[i]), two = M3dMoves(tiles2, w->bg2[i]);
@@ -1459,6 +1524,7 @@ static int Measure(M3dWorld *w, int room, const uint16_t *vram, uint32_t tiles1,
             const uint16_t c = cgram[drawn ? drawn : M3dWorldDot(vram, tiles2, w->bg2[cell], px, py)];
             black += (c & 31) + (c >> 5 & 31) + (c >> 10 & 31) < 6;
         }
+    ReadRough(w, room, &rough, 1);
     w->sunny = w->outdoors && (black * 12 < gw * gh || M3dShapeSunny(room));
     if (cliff) memcpy(under, w->walk, (size_t)(gw * gh));
     Trodden(w, liquid, cgram, vram, tiles1, tiles2);
@@ -1582,6 +1648,15 @@ void M3dWorldDump(const M3dWorld *w, const char *file)
     fclose(f);
 }
 
+M3dDots g_m3d_dots;
+static void ReadDots(const uint16_t *vram, uint32_t tiles1, uint32_t tiles2)
+{
+    g_m3d_dots.vram = NULL;      /* M3dWorldDot reads the graphics themselves meanwhile */
+    for (int k = 0; k < 2; k++)
+        for (int i = 0; i < 0x400 * 64; i++) g_m3d_dots.dot[k][i] = (uint8_t)(M3dWorldDot(vram, k ? tiles2 : tiles1, (uint16_t)(i >> 6), i & 7, i >> 3 & 7) & 15);
+    g_m3d_dots.tiles[0] = tiles1, g_m3d_dots.tiles[1] = tiles2, g_m3d_dots.vram = vram;
+}
+
 int M3dWorldUpdate(M3dWorld *w, int room, const uint8_t *wram, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2,
                    const uint16_t *cgram, int shift_x, int shift_y)
 {
@@ -1589,7 +1664,7 @@ int M3dWorldUpdate(M3dWorld *w, int room, const uint8_t *wram, const uint16_t *v
     const M3dRough *line = M3dRoughOf(room, &next);
     if (line && line->kind == kRoughPicture) return 0;
     const int cw = wram[kCellsW], ch = W(wram, kCellsH);
-    if (cw < 15 || ch < 13 || cw > kMaxSide || ch > kMaxSide || !Resize(w, cw, ch)) return 0;
+    if (cw < 15 || ch < 13 || cw > kMaxSide || ch > kMaxSide || cw * ch > 0x8000 || !Resize(w, cw, ch)) return 0;       /* the grid lies in one bank */
     uint32_t hash = 0x811C9DC5u;
     const uint32_t cut = (uint32_t)(cw * ch * 2 + 8 * M3dGrassKinds(room));      /* the kinds of cells follow the grid, 8 bytes each */
     for (int i = 0; i < cw * ch; i++) {
@@ -1612,7 +1687,7 @@ int M3dWorldUpdate(M3dWorld *w, int room, const uint8_t *wram, const uint16_t *v
     enum { kGather = 12, kPatience = 96, kMoved = 1, kNamed = 2 };
     static int gather;
     if (w->room != room) w->news = 0, w->waited = 0, gather = kGather;
-    w->news |= (WatchTiles(w, room, vram, tiles1, tiles2) ? kMoved : 0) | (Named(vram) ? kNamed : 0);
+    w->news |= (WatchTiles(w, room, wram, vram, tiles1, tiles2) ? kMoved : 0) | (Named(vram) ? kNamed : 0);
     if (w->waited < gather) w->waited++;
     const int wait = w->news & kNamed ? kGather : gather;
     if (w->room == room && w->hash == hash && w->had_water == w->water && !parted && !(w->news && w->waited >= wait)) return 1;
@@ -1621,8 +1696,12 @@ int M3dWorldUpdate(M3dWorld *w, int room, const uint8_t *wram, const uint16_t *v
      * the rest of the room would come out a little different. */
     static uint16_t first_vram[0x8000], first_cgram[0x100];
     if (w->room != room || parted || w->news || w->had_water != w->water) memcpy(first_vram, vram, sizeof first_vram), memcpy(first_cgram, cgram, sizeof first_cgram);
-    if (!Measure(w, room, first_vram, tiles1, tiles2, first_cgram)) return 0;
-    w->room = room, w->hash = hash, w->had_water = w->water, w->news = w->waited = 0;
+    w->room = room;      /* half of what is asked meanwhile looks its lines up by it */
+    ReadDots(first_vram, tiles1, tiles2);
+    const int measured = Measure(w, room, first_vram, tiles1, tiles2, first_cgram);
+    g_m3d_dots.vram = NULL;
+    if (!measured) { w->room = -1; return 0; }
+    w->hash = hash, w->had_water = w->water, w->news = w->waited = 0;
     return 1;
 }
 
@@ -2331,9 +2410,10 @@ static int CleanRun(const M3dWorld *w, const M3dBlock *b, int side)
     int n = 0;
     for (int x = first; x >= 0 && x < gw && x * kM3dNode >= b->x0 && (x + 1) * kM3dNode <= b->x1; x += step, n++)
         for (int row = b->foot - (int)b->height + 2; row < b->foot && row < w->h; row += kM3dNode) {
+            if (row < 0) continue;
             const int i = row / kM3dNode * gw + x;
             const float h = w->cover[i] ? w->high[i] : w->low[i];
-            if (row >= 0 && fabsf(h - b->base - (float)(b->foot - row)) > 6) return n * kM3dNode;
+            if (fabsf(h - b->base - (float)(b->foot - row)) > 6) return n * kM3dNode;
             if (w->tinted[i] && n) return n * kM3dNode;       /* a drain hole, a flower pot */
         }
     return n * kM3dNode;
@@ -2841,12 +2921,12 @@ int M3dWorldModel(M3dWorld *w, M3dModel *m, const uint16_t *vram, uint32_t tiles
     const int planes = M3dPanelsPlane() ? w->view_w : 1;
     if (m->textures != 8 || m->texture[7].h != M3dFacesTall() || m->texture[5].w != planes || m->texture[4].w != w->h + kFaceTall || m->texture[0].w != w->view_w || m->texture[0].h != w->view_h) {
         M3dFreeModel(m);
-        M3dAddTexture(m, x0, y0, w->view_w, w->view_h);
-        M3dAddTexture(m, x0, y0, w->view_w, w->view_h);
-        M3dAddTexture(m, 0, 0, kM3dHutTexture, kM3dHutSize);
-        M3dAddTexture(m, x0, y0, w->view_w, w->view_h);
-        M3dAddTexture(m, 0, 0, w->h + kFaceTall, kFaceTall);
-        M3dAddTexture(m, x0, y0, planes, planes > 1 ? w->view_h : 1);
+        M3dAddPainted(m, x0, y0, w->view_w, w->view_h);
+        M3dAddPainted(m, x0, y0, w->view_w, w->view_h);
+        M3dAddPainted(m, 0, 0, kM3dHutTexture, kM3dHutSize);
+        M3dAddPainted(m, x0, y0, w->view_w, w->view_h);
+        M3dAddPainted(m, 0, 0, w->h + kFaceTall, kFaceTall);
+        M3dAddPainted(m, x0, y0, planes, planes > 1 ? w->view_h : 1);
         M3dSideTexture(m);
         M3dFacesTexture(m);
         if (m->failed) { M3dFreeModel(m); return 0; }

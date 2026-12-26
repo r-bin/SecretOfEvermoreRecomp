@@ -28,7 +28,7 @@ enum { kPriority = 0x2000, kSoftNet = 6, kSteps = 3, kBed = 32, kWaves = 256, kN
 typedef struct Drop { int x, y, age; float hard; } Drop;
 
 static struct {
-    int w, h, any;
+    int room, w, h, any;
     uint8_t *pool;               /* water lies here, also under what stands over it */
     float *high, *speed;         /* the waves */
     float *z;                    /* waves and breeze */
@@ -190,9 +190,9 @@ void M3dWaterFind(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint
     for (int i = 0; i < cells; i++) any |= IsWater(w->tile1[i]) || IsWater(w->tile2[i]);
     if (!any) { M3dWaterForget(); return; }
     const size_t n = (size_t)w->w * (size_t)w->h;
-    if (!s.any || s.w != w->w || s.h != w->h) {
+    if (!s.any || s.room != w->room || s.w != w->w || s.h != w->h) {       /* no wave comes along through a door */
         M3dWaterForget();
-        s.w = w->w, s.h = w->h, s.seed = 7;
+        s.room = w->room, s.w = w->w, s.h = w->h, s.seed = 7;
         s.pool = malloc(n), s.rim = malloc(n), s.beach = malloc(n), s.seen = calloc(n, 1), s.sunk = calloc(n, 1), s.shore = malloc(n * sizeof *s.shore);
         s.high = calloc(n, sizeof(float)), s.speed = calloc(n, sizeof(float)), s.z = calloc(n, sizeof(float));
         if (!s.pool || !s.rim || !s.beach || !s.seen || !s.sunk || !s.shore || !s.high || !s.speed || !s.z) { M3dWaterForget(); return; }
@@ -487,7 +487,7 @@ static void Breeze(int band, int bands, void *unused)
     int from, to;
     (void)unused;
     Rows(band, bands, &from, &to);
-    const float high = s_sort.breeze * (1 + 0.6f * M3dSkyNow()->storm + 0.3f * M3dSkyNow()->rain);
+    const float high = s_sort.breeze * (1 + 0.6f * (M3dSkyNow()->open ? M3dSkyNow()->storm : 0) + 0.3f * M3dSkyNow()->rain);
     for (int y = from; y < to; y++) {
         float *z = s.z + y * s.w;
         const uint8_t *sunk = s.sunk + y * s.w;

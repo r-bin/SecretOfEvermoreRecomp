@@ -119,7 +119,7 @@ int M3dPanelUnder(const M3dWorld *w, int x, int y, const uint16_t *vram, uint32_
 {
     static const int kBeside[8][2] = { { 16, 0 }, { -16, 0 }, { 32, 0 }, { -32, 0 }, { 0, 16 }, { 0, -16 }, { 48, 0 }, { -48, 0 } };
     const int node = y / kM3dNode * w->nodes_w + x / kM3dNode;
-    if (!w->described || !(s_dot[(size_t)y * (size_t)w->w + (size_t)x] & 4) || isnan(w->said[1][node]) || w->high[node] < w->low[node] + 8) return 0;
+    if (!w->described || !s_panels || !(s_dot[(size_t)y * (size_t)w->w + (size_t)x] & 4) || isnan(w->said[1][node]) || w->high[node] < w->low[node] + 8) return 0;
     /* A sheet that stands where the card does, or nearer, would cover it. */
     for (int n = 0; n < s_panels; n++) {
         const M3dPanel *p = &s_panel[n];

@@ -357,7 +357,7 @@ void M3dPropsFind(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint
         }
     for (int i = 0; i < s_hearths; i++) {
         const int c = (int)(s_hearth[i].row / 16 - 1) * cw + (int)s_hearth[i].x / 16;
-        if (c >= 0 && c < cells && (s_pit[c] || s_pit[c - 1])) s_hearth[i].burns = 0;
+        if (c >= 0 && c < cells && (s_pit[c] || (c && s_pit[c - 1]))) s_hearth[i].burns = 0;
     }
     /* Embers in a bowl or a hearth smoke a little. A sign that shines does not, nor does a candle. */
     for (int i = 0; i < w->emitters && s_hearths < kMaxHearths; i++) {

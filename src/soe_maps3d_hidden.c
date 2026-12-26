@@ -41,7 +41,8 @@ void M3dHiddenFind(M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32_t 
     const int cells = w->cells_w * w->cells_h;
     s_any = 0;
     if (!w->halls || w->described || w->apart) return;
-    if (cells > s_room_cells) s_from = realloc(s_from, (size_t)cells * sizeof *s_from), s_room_cells = cells;
+    if (cells > s_room_cells) free(s_from), s_from = malloc((size_t)cells * sizeof *s_from), s_room_cells = s_from ? cells : 0;
+    if (!s_from) return;
     for (int c = 0; c < cells; c++) {
         s_from[c] = -1;
         if (!Hidden(w, c, vram, tiles1, tiles2, cgram)) continue;

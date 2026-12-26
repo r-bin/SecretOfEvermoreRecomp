@@ -22,15 +22,24 @@ void M3dFreeModel(M3dModel *m)
     memset(m, 0, sizeof *m);
 }
 
-int M3dAddTexture(M3dModel *m, int x, int y, int w, int h)
+int M3dAddPainted(M3dModel *m, int x, int y, int w, int h)
 {
-    const size_t n = (size_t)w * (size_t)h;
     if (m->textures >= kM3dMaxMeshes || w <= 0 || h <= 0) { m->failed = 1; return -1; }
     M3dTexture *t = &m->texture[m->textures++];
-    *t = (M3dTexture){ x, y, w, h, malloc(n * sizeof *t->source), calloc(n, sizeof *t->argb) };
-    if (!t->source || !t->argb) { m->failed = 1; return -1; }
-    memset(t->source, 0xFF, n * sizeof *t->source);
+    *t = (M3dTexture){ x, y, w, h, NULL, calloc((size_t)w * (size_t)h, sizeof *t->argb) };
+    if (!t->argb) { m->failed = 1; return -1; }
     return m->textures - 1;
+}
+
+int M3dAddTexture(M3dModel *m, int x, int y, int w, int h)
+{
+    const int i = M3dAddPainted(m, x, y, w, h);
+    const size_t n = (size_t)w * (size_t)h;
+    if (i < 0) return -1;
+    m->texture[i].source = malloc(n * sizeof *m->texture[i].source);
+    if (!m->texture[i].source) { m->failed = 1; return -1; }
+    memset(m->texture[i].source, 0xFF, n * sizeof *m->texture[i].source);
+    return i;
 }
 
 void M3dRefreshTextures(M3dModel *m, const uint32_t *pictures)
@@ -38,7 +47,7 @@ void M3dRefreshTextures(M3dModel *m, const uint32_t *pictures)
     for (int i = 0; i < m->textures; i++) {
         M3dTexture *t = &m->texture[i];
         const size_t n = (size_t)t->w * (size_t)t->h;
-        for (size_t k = 0; k < n; k++) t->argb[k] = t->source[k] < 0 ? 0 : pictures[t->source[k]];
+        for (size_t k = 0; t->source && k < n; k++) t->argb[k] = t->source[k] < 0 ? 0 : pictures[t->source[k]];
     }
 }
 
@@ -118,7 +127,7 @@ static void Triangle(const M3dVertex *v, const Dot p[3], const M3dTexture *t, in
     const float dd1 = p[1].depth - p[0].depth, dd2 = p[2].depth - p[0].depth;
     const float du = db1 * du1 + db2 * du2, dv = db1 * dv1 + db2 * dv2, dl = db1 * dl1 + db2 * dl2, dd = db1 * dd1 + db2 * dd2;
     /* A sheet seen from its edge: its texture runs by too fast for whole numbers, and it is no wider than a dot or two. */
-    if (fabsf(du) > 8000 || fabsf(dv) > 8000) return;
+    if (!(fabsf(du) <= 8000 && fabsf(dv) <= 8000)) return;       /* nor what is no number */
     const int step_u = Fixed(du), step_v = Fixed(dv), same = dl1 == 0 && dl2 == 0;
     const unsigned tw = (unsigned)t->w, th = (unsigned)t->h;
     const uint32_t *argb = t->argb;

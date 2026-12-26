@@ -204,7 +204,7 @@ static void Shells(Giant *g, int room)
         for (int x = x1 - 1, right = 0; x >= x0; x--) {
             right = foot[x - x0] > right ? foot[x - x0] : right;
             const int end = left[x - x0] < right ? left[x - x0] : right;
-            if (end >= y1 - 4 || end < y1) for (int y = y0; y < end; y++) {
+            for (int y = y0; y < end; y++) {
                 const int i = y * g->gw + x, next_south = y1 * g->gw + x;
                 const int goes_on = end == y1 && next_south < g->n && g->out[next_south] >= 0;      /* the next part of the body */
                 if (g->out[i] >= 0 && !goes_on) g->out[i] = fminf(g->out[i], (float)(end - y) * kUp);

@@ -90,6 +90,7 @@ void M3dFreeScene(M3dScene *s);
 
 void M3dFreeModel(M3dModel *m);
 int M3dAddTexture(M3dModel *m, int x, int y, int w, int h);   /* index, every pixel empty; -1 without memory */
+int M3dAddPainted(M3dModel *m, int x, int y, int w, int h);   /* the same without `source`: whoever adds it paints it, and M3dRefreshTextures leaves it alone */
 void M3dBeginMesh(M3dModel *m, int texture, int one_sided);
 void M3dTriangle(M3dModel *m, M3dVertex a, M3dVertex b, M3dVertex c);
 void M3dQuad(M3dModel *m, M3dVertex a, M3dVertex b, M3dVertex c, M3dVertex d);

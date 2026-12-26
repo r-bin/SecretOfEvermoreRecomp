@@ -191,21 +191,22 @@ int M3dTerraceWalls(M3dWorld *w, float tall, const uint8_t *leaves)
 {
     const int gw = w->nodes_w, gh = w->nodes_h, n = gw * gh;
     float *from = malloc((size_t)n * sizeof *from);
-    uint8_t *over = calloc((size_t)n, 1);
+    uint8_t *over = calloc((size_t)n, 1), *hidden = malloc((size_t)n);
     int *plant = malloc((size_t)n * sizeof *plant);
-    const int good = from && over && plant;
+    const int good = from && over && hidden && plant;
     if (good) {
-        for (int i = 0; i < n; i++) w->low[i] = w->walk[i] ? w->level[i] : kUnknown, from[i] = w->level[i];
 #define LEAF(i) leaves[((i) / gw >> 2) * w->cells_w + ((i) % gw >> 2)]
+        for (int i = 0; i < n; i++) w->low[i] = w->walk[i] ? w->level[i] : kUnknown, from[i] = w->level[i], hidden[i] = w->walk[i] && !LEAF(i) && M3dBehindRim(w, i);
         /* The floor behind a rim is not what one sees there: the rock's top is. It does not hold the rock down. */
-#define HIDDEN(k) (w->walk[k] && !leaf && !LEAF(k) && M3dBehindRim(w, k))
+#define HIDDEN(k) (hidden[k] && !leaf)
 #define NEAR(k, d) { const int a = (k); if (w->low[a] < kUnknown) { const float top = from[a] + tall; const int past = w->low[a] >= top; const float v = fminf(w->low[a] + (leaf ? kLeaves * kM3dNode : (d)), top); \
             if (v < w->low[i] - 0.01f && over[a] + past <= kOver) w->low[i] = v, from[i] = from[a], over[i] = (uint8_t)(over[a] + past), more = 1; } }
         for (int more = 1, turn = 0; more && turn < 40; turn++) {
             more = 0;
             for (int k = 0; k < n; k++) {
-                const int i = turn & 1 ? n - 1 - k : k, x = i % gw, leaf = LEAF(i);
+                const int i = turn & 1 ? n - 1 - k : k;
                 if (w->walk[i]) continue;
+                const int x = i % gw, leaf = LEAF(i);
                 if (i + gw < n) NEAR(i + gw, kM3dNode)
                 if (x && !HIDDEN(i - 1)) NEAR(i - 1, kSteepSide * kM3dNode)
                 if (x + 1 < gw && !HIDDEN(i + 1)) NEAR(i + 1, kSteepSide * kM3dNode)
@@ -268,6 +269,7 @@ int M3dTerraceWalls(M3dWorld *w, float tall, const uint8_t *leaves)
     }
     free(from);
     free(over);
+    free(hidden);
     free(plant);
     return good;
 }

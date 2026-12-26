@@ -35,7 +35,7 @@ static struct {
     uint8_t *mine;               /* per node: the front its side takes, + 1; 0xFF: none; 0: nobody asked yet */
     size_t nodes;
     Set *set;                    /* the sides of this model */
-    int sets, room, blank;       /* blank: the texture is new, nothing is painted on it yet */
+    int sets, held, room, blank; /* held: how many there is room for; blank: the texture is new, nothing is painted on it yet */
     const uint16_t *vram;
     uint32_t tiles1, tiles2;
 } s;
@@ -211,7 +211,7 @@ static int FrontOf(const M3dWorld *w, int i)
 int M3dSideTexture(M3dModel *m)
 {
     s.blank = 1;
-    return M3dAddTexture(m, 0, 0, kPeriod + kMargin, kFronts * kRows);
+    return M3dAddPainted(m, 0, 0, kPeriod + kMargin, kFronts * kRows);
 }
 
 typedef struct Reading { const M3dWorld *w; int wide; } Reading;
@@ -260,6 +260,17 @@ void M3dSidePaint(const M3dWorld *w, M3dModel *m, int texture, const uint16_t *v
 
 void M3dSideBegin(void) { s.sets = 0; }
 
+/* Room for so many sides more. */
+static int Hold(int more)
+{
+    if (s.sets + more <= s.held) return 1;
+    const int held = (s.sets + more) * 2;
+    Set *grown = realloc(s.set, (size_t)held * sizeof *grown);
+    if (!grown) return 0;
+    s.set = grown, s.held = held;
+    return 1;
+}
+
 static M3dVertex Between(const M3dVertex *a, const M3dVertex *b, float t)
 {
     return (M3dVertex){ a->x + (b->x - a->x) * t, a->y + (b->y - a->y) * t, a->z + (b->z - a->z) * t, 0, 0, kDim };
@@ -271,9 +282,7 @@ static int Drop(const M3dVertex *a0, const M3dVertex *a1, const M3dVertex *b0, c
     enum { kPiece = 64 };
     const float drop = fmaxf(fabsf(a0->y - b0->y), fabsf(a1->y - b1->y));
     const int pieces = (int)ceilf(drop / kPiece);
-    Set *more = realloc(s.set, (size_t)(s.sets + pieces) * sizeof *more);
-    if (!more) return 0;
-    s.set = more;
+    if (!Hold(pieces)) return 0;
     for (int k = 0; k < pieces; k++) {
         const float t0 = (float)k / (float)pieces, t1 = (float)(k + 1) / (float)pieces;
         Set *q = &s.set[s.sets++];
@@ -420,9 +429,7 @@ static int Round(const M3dWorld *w, const Profile *up, const Profile *down, floa
                 if (!turn) continue;
                 const float y0 = g + (float)at, y1 = fminf(y0 + (float)m, h), side = west ? -1.0f : 1.0f;
                 for (int layer = 1; layer <= 1 + cover; layer++) {
-                    Set *more = realloc(s.set, (size_t)(s.sets + 1) * sizeof *more);
-                    if (!more) return 0;
-                    s.set = more;
+                    if (!Hold(1)) return 0;
                     Set *q = &s.set[s.sets++];
                     q->layer = layer;
                     const float px = x - side * (layer == 2 ? 0.1f : 0);

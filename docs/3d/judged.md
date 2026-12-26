@@ -82,7 +82,7 @@ Coordinates are room pixels. "(code)" and "(shape)" say where the cause was foun
 | `0x2F` | 2 | 4 | Rows of the wood end in leaves, no straight lines any more, above or below. Left: a scrap of leaves at 816,590; rocks in the north 590 to 690,0 to 100 stretched |
 | `0x30` | 3 | 3 | Northern wall of both cabins stands in two to four depths, 450 to 540,430 to 500 and 720 to 1000,384 to 470 (that alone keeps it from a 4); pier of rock 272 to 336,140 to 240 striped |
 | `0x31` | 3 | 4 | Houses are cuboids with ledges that run round the corner, awnings hang free, the pavement has a curb; both ends, the middle and the cinema looked at |
-| `0x32` | 3 | 4 | The same houses; six places looked at. Hard step where the lamps' light ends on both pillars |
+| `0x32` | 3 | 4 | The same houses; the lot beside the cinema is a scene behind a real fence; six places looked at. Hard step where the lamps' light ends on both pillars |
 | `0x33` | 4 | – | Leaves in the south-western corner pulled into slanting streaks, 15 to 90,150 to 230 |
 | `0x34` | 3 | 4 | No line: Boy at 134,286 seen down to the waist now, cured in the code (2D: to the knees); one place looked at |
 | `0x35` | 3 | 4 | Hide on its frame leans to one side, 505 and 880,140; walls elsewhere still in two halves 12 px apart, no slit seen |

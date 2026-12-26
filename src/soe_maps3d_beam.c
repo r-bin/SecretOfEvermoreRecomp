@@ -9,7 +9,7 @@
 
 #include "soe_maps3d_light.h"
 
-enum { kMaxBeams = 8 };
+enum { kMaxBeams = 8, kBeamLight = 0xC0000 };       /* fireflies and sparks have 0xB.... (soe_maps3d_motes.c) */
 #define kFoot 9                  /* rows from the middle of the ring on the floor down to the drawing's last one */
 #define kOver 60.0f              /* pixels over the drawing's upper end in which the beam fades out */
 #define kPi 3.14159265f
@@ -28,12 +28,12 @@ void M3dBeamsFind(const M3dWorld *w, const uint16_t *vram, uint32_t tiles2, cons
         /* The colours of its lower end, which is always there; a dark beam is switched off. */
         float r = 0, g = 0, b = 0;
         int n = 0;
-        for (int y = e->y1 - 40; y < e->y1 - 8; y += 2)
+        for (int y = e->y1 > 40 ? e->y1 - 40 : 0; y < e->y1 - 8; y += 2)
             for (int x = e->x0 + 4; x < e->x1 - 4; x += 2) {
                 const uint16_t c = cgram[M3dWorldDot(vram, tiles2, w->bg2[(y >> 4) * w->cells_w + (x >> 4)], x, y)];
                 r += (float)(c & 31), g += (float)(c >> 5 & 31), b += (float)(c >> 10 & 31), n++;
             }
-        const float most = fmaxf(r, fmaxf(g, b)), mean = (r + g + b) / (float)(3 * n);
+        const float most = fmaxf(r, fmaxf(g, b)), mean = n ? (r + g + b) / (float)(3 * n) : 0;
         if (mean < 6) continue;
         /* The game's grey is light by a hair greener or bluer than white: the hair is what tells one beam from the next. */
         const float bright = M3dClamp(mean / 14, 0.5f, 1.1f);
@@ -42,9 +42,9 @@ void M3dBeamsFind(const M3dWorld *w, const uint16_t *vram, uint32_t tiles2, cons
         const int row = e->y1 - kFoot;
         const float ground = M3dWorldLevel(w, (int)x, e->y1 + 4 < w->h ? e->y1 + 4 : w->h - 1);
         s_beam[s_beams++] = (Column){ x, (float)row + ground, ground, (float)(row - e->y0), (float)(e->x1 - e->x0) / 2 - 1, r, g, b };
-        M3dLightSeen(0xB0000 + e->id, kLightGlow, x, ground + 26, (float)row + ground, r * 0.45f, g * 0.45f, b * 0.45f, 112);
-        M3dLightOver(0xB0000 + e->id, ground, 0);
-        M3dLightSize(0xB0000 + e->id, 20, 0, 0);
+        M3dLightSeen(kBeamLight + e->id, kLightGlow, x, ground + 26, (float)row + ground, r * 0.45f, g * 0.45f, b * 0.45f, 112);
+        M3dLightOver(kBeamLight + e->id, ground, 0);
+        M3dLightSize(kBeamLight + e->id, 20, 0, 0);
     }
 }
 

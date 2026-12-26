@@ -4,6 +4,7 @@
 
 ## Review Documents
 
+- [What became of it](review/status.md) — claim by claim: repaired, not so, or not now (2026-12-26).
 - [Full Zero-Sampling Code Audit (48 C/H + 3 `.inc` + 21 Tooling Files)](review/code-audit.md) — Severity-ranked memory-safety, UB, data-race, leak, and logic bugs; complete per-file catalog; static BSS & heap memory ledger; silent capacity caps.
 - [2D-to-3D Watertight Mesh Engineering Spec & 3 Worked Examples](review/mesh-pipeline.md) — Authoritative `$90:9DE8` collision-word & `$90:A1B4` animated-tile inputs; 7-stage CDT + global height constraint solver + modular `W×H` tile-kit prefab + clean-plate inpainting pipeline; worked examples on `0x25`, `0x2D`, and `0x4C`.
 - [Performance Optimization, Data Formats & OpenGL 3.3 GPU Architecture](review/performance-and-gpu.md) — Exact `M3dContext` and binary `rooms3d.bin` struct layouts; 8 concrete C refactor patches; full `#version 330 core` multi-pass shader design (paletted `GL_R8UI` VRAM + `GL_RGBA8` CGRAM fragment tile decoder); upstream `snesrecomp` hook ticket.

@@ -9,6 +9,7 @@ A **face** is one piece of a real model: four corners in space, and the place of
 | Room | Modelled |
 |---|---|
 | `0x31` `0x32` the street | houses as cuboids whose ledges run round the corner, awnings as pieces of their own, pavement with a curb, the cinema's board, sign, booth and pillars |
+| `0x32` the lot beside the cinema | wire, posts and boards of the fence; behind it crates, kegs and barrels, all painted from the one whole crate, keg and barrel of the drawing (`moved`) |
 | `0x02` `0x03` the mansion's front | the stepped wall, buttresses, gate pillars, railing, and in `0x02` the gate, bar by bar |
 | `0x68` the ship before the cliff | all of it: hull, stern and rudder, cabin, railings, mast with spar and crow's nest, props and cradle |
 | `0x62` the show's yard | three wagons: roof, front, sides, chassis, wheels with a tread and planks, stairs with beams, pennants from roof to roof; the stage on its frames, with poles and stairs |

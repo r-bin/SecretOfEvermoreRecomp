@@ -508,9 +508,13 @@ static int UpdateModel(void)
     /* The light needs the heights of a hand-made room too: they are what stops its rays. */
     /* Without depth the picture's own sheets are exact and a body is not. */
     const int level = Distance() <= 0 && M3dProfileOf(s_now.room);
+    const unsigned before = s_world.measured;
+    const uint64_t start = SDL_GetPerformanceCounter();
     const int world = (every || light || level || View() != kM3dArt) &&
                       M3dWorldUpdate(&s_world, s_now.room, g_ram, s_now.vram, s_now.tiles1, s_now.tiles2, s_now.cgram, s_now.shift_x, s_now.shift_y) &&
                       GridIsShown(s_world.bg1, s_world.bg2, s_world.cells_w, s_world.cells_h);
+    if (Log() && s_world.measured != before)
+        fprintf(stderr, "[maps3d] room $%02X: measured in %.1f ms\n", s_now.room, 1000.0 * (double)(SDL_GetPerformanceCounter() - start) / (double)SDL_GetPerformanceFrequency());
     s_lightable = world && light;
     s_world.nodes = View() == kM3dBones;
     s_world.view = View() == kM3dBones ? kM3dArt : View();      /* the bones are found in what is shown otherwise */
@@ -570,6 +574,7 @@ static int RecordHas(uint32_t record, int ox, int oy, int x, int y, int size)
 {
     if ((record >> 16) < 0xC0) return 0;
     const uint32_t at = record & 0x3FFFFF;
+    if (at + 1 >= 0x300000) return 0;
     const int count = g_rom[at];
     for (uint32_t c = at + g_rom[at + 1], i = 0; count <= 64 && (int)i < count && c + 3 < 0x300000; i++, c += 5)
         if (ox + (int8_t)g_rom[c + 1] == x && oy + (int8_t)g_rom[c + 2] == y && (g_rom[c] & 1 ? 16 : 8) == size) return 1;
@@ -1412,6 +1417,7 @@ void SoeMaps3dEndFrame(uint8_t *field, unsigned number)
     Wade();
     if (Water()) FindFigures();
     if (!UpdateModel() || !Buffers(w, h)) return;
+    NameRoom();                  /* before anyone asks for a sprite's colour: a new room has new arrays, and the old ones are gone */
     Took(kTimeModel);
 
     const float distance = Distance();
@@ -1428,7 +1434,6 @@ void SoeMaps3dEndFrame(uint8_t *field, unsigned number)
     const int bones = View() == kM3dBones, painted = !bones && s_world.view != kM3dShape;
     if (bones) DrawBones(&camera, w, h);
     Took(kTimeDraw);
-    NameRoom();
     FindHole();
     if (s_lightable) FindLights(&camera);
     DrawSprites(&camera, w, h);

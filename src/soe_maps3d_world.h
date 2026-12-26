@@ -242,12 +242,19 @@ void M3dRims(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32_t 
 void M3dLaid(M3dWorld *w, const uint8_t *rim, uint8_t *laid);
 void M3dPieces(M3dWorld *w, uint8_t *hangs, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, int rims);      /* BG1's heights, drawing by drawing; rims: BG1's flat patches and a path's ragged edge lie level */
 uint32_t M3dSurfaceColour(int surface);
+/* While a room is measured its graphics stand still and are asked for millions of times: then they lie here dot by dot, for both layers. */
+typedef struct M3dDots { const uint16_t *vram; uint32_t tiles[2]; uint8_t dot[2][0x400 * 64]; } M3dDots;
+extern M3dDots g_m3d_dots;       /* vram NULL: nobody measures */
 /* The CGRAM index each layer has at a room pixel. */
 static inline int M3dWorldDot(const uint16_t *vram, uint32_t tiles, uint16_t word, int x, int y)
 {
     x = word & 0x4000 ? 15 - (x & 15) : x & 15;
     y = word & 0x8000 ? 15 - (y & 15) : y & 15;
     const uint32_t c = (word + (uint32_t)(y >> 3) * 16 + (uint32_t)(x >> 3)) & 0x3FF, a = tiles + c * 16 + (uint32_t)(y & 7);
+    if (vram == g_m3d_dots.vram && (tiles == g_m3d_dots.tiles[0] || tiles == g_m3d_dots.tiles[1])) {
+        const int is = g_m3d_dots.dot[tiles != g_m3d_dots.tiles[0]][c * 64 + (uint32_t)(y & 7) * 8 + (uint32_t)(x & 7)];
+        return is ? (word >> 10 & 7) * 16 + is : 0;
+    }
     const uint32_t lo = vram[a & 0x7FFF], hi = vram[(a + 8) & 0x7FFF];
     const int bit = 7 - (x & 7);
     const int dot = (int)((lo >> bit & 1) | (lo >> (bit + 8) & 1) << 1 | (hi >> bit & 1) << 2 | (hi >> (bit + 8) & 1) << 3);

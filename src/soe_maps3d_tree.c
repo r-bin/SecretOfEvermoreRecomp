@@ -90,7 +90,8 @@ void M3dTreesFind(const M3dWorld *w, int room, const uint16_t *vram, uint32_t ti
     if (w->veil || w->apart) return;
     for (const M3dRough *l; (l = M3dRoughOf(room, &next));) any |= l->kind == kRoughTree;
     if (!any) return;
-    if (cells > s_cells) s_of = realloc(s_of, (size_t)cells), s_ground = realloc(s_ground, (size_t)cells * sizeof *s_ground), s_cells = cells;
+    if (cells > s_cells) free(s_of), free(s_ground), s_of = malloc((size_t)cells), s_ground = malloc((size_t)cells * sizeof *s_ground), s_cells = s_of && s_ground ? cells : 0;
+    if (!s_cells) return;
     memset(s_of, 0, (size_t)cells);
     /* A tree before the woods: what a wood's line covers too is its own. */
     for (int wood = 0; wood < 2; wood++) {
