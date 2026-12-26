@@ -17,9 +17,9 @@ Rating scale (strict): **5** nothing to do · **4** small stains · **3** visibl
 
 | Metric | Count |
 |---|---:|
-| Reviewed / Total | **18 / 127** |
+| Reviewed / Total | **36 / 127** |
 | Fixed & verified this audit | 1 |
-| Rating 5 / 4 / 3 / 2 / 1 (new strict, by Look) | 0 / 0 / 14 / 4 / 0 |
+| Rating 5 / 4 / 3 / 2 / 1 (new strict, by Look) | 0 / 0 / 27 / 9 / 0 |
 | Tiers: T1 (`After=3`) / T2 (`After=4`) / T3 (`Judge=4`) / T4 (flat/test) | 42 / 72 / 8 / 5 |
 
 ## Complete 127-room queue (worst → best)
@@ -44,24 +44,24 @@ Rating scale (strict): **5** nothing to do · **4** small stains · **3** visibl
 | 16 | `0x00` | 2/3 | 0/443/98 | reviewed | 2 | 3 | 3 px magenta tear NE wall (cell 1); red jumps max 98 | Laser pipe bases boxy (need round cylinders) | Red vents/turbines & floor sphere pop OK | Lamp leaks thru solid E wall (590,754); laser great | Minor loose grate strip south of gate | 1-px ladder grate tops; black streaked sides | M renderer-code (wall occlusion/sides) + quick-fix |
 | 17 | `0x5E` | 2/3 | 0/394/96 | fixed+verified | 3 | 3 | 33 px south border tears fixed (L1700/1703 828→832, 0.00% flat) | Crate pyramid merged mound (needs 3D crates) | Stacked crates/barrel/banner/banisters detach | Lamp leaks thru solid W wall (2,702) | Stairwell pit needs dark shaft (bug 124) | Wide blank/streaked outer wall slabs | R quick-fix landed + M needs-model |
 | 18 | `0x72` | 2/3 | 0/393/32 | reviewed | 3 | 3 | Black slab swallows NW corridor (318,318); clipped torch; alcove posts | Pillars/alcove corner double-posts need cuboids | Twin torches/banner/chairs/tiny trees | Lamp blowout in stained glass & pillar; toothed rims | Lifted slab hides courtyard behind it | Shadowed pillar sides near void merge black | M quick-fix (alcove posts/torch) + renderer-code |
-| 19 | `0x0E` | 2/3 | 0/392/160 | pending | – | – | – | – | – | – | – | – | – |
-| 20 | `0x7E` | 2/3 | 0/343/80 | pending | – | – | – | – | – | – | – | – | – |
-| 21 | `0x28` | 2/3 | 0/294/112 | pending | – | – | – | – | – | – | – | – | – |
-| 22 | `0x64` | 2/3 | 0/294/22 | pending | – | – | – | – | – | – | – | – | – |
-| 23 | `0x71` | 2/3 | 0/200/112 | pending | – | – | – | – | – | – | – | – | – |
-| 24 | `0x79` | 2/3 | 0/197/48 | pending | – | – | – | – | – | – | – | – | – |
-| 25 | `0x7A` | 2/3 | 0/197/72 | pending | – | – | – | – | – | – | – | – | – |
-| 26 | `0x04` | 2/3 | 0/142/23 | pending | – | – | – | – | – | – | – | – | – |
-| 27 | `0x13` | 2/3 | 0/132/48 | pending | – | – | – | – | – | – | – | – | – |
-| 28 | `0x74` | 2/3 | 0/49/96 | pending | – | – | – | – | – | – | – | – | – |
-| 29 | `0x4B` | 2/3 | 0/12/48 | pending | – | – | – | – | – | – | – | – | – |
-| 30 | `0x22` | 3/3 | 0/8032/110 | pending | – | – | – | – | – | – | – | – | – |
-| 31 | `0x3E` | 3/3 | 0/5817/47 | pending | – | – | – | – | – | – | – | – | – |
-| 32 | `0x51` | 3/3 | 0/3493/42 | pending | – | – | – | – | – | – | – | – | – |
-| 33 | `0x38` | 3/3 | 0/2317/34 | pending | – | – | – | – | – | – | – | – | – |
-| 34 | `0x39` | 3/3 | 0/1917/96 | pending | – | – | – | – | – | – | – | – | – |
-| 35 | `0x26` | 3/3 | 0/1634/32 | pending | – | – | – | – | – | – | – | – | – |
-| 36 | `0x1E` | 3/3 | 0/1159/68 | pending | – | – | – | – | – | – | – | – | – |
+| 19 | `0x0E` | 2/3 | 0/392/160 | reviewed | 3 | 3 | Jagged rubble (NE/SW); E stair cheek black dashes; leaning chairs | Table cuboid ok; stair cheeks/drapes/alcoves flat | Drapes, chairs/throne, NW armour, NE chest, rubble | Gorgeous stained-glass rays; minor white core; clean lamp | Clean inside; E border wedges x>=512 | kRoughSide ok; E stair cheek dashes & dark W side | R quick-fix + needs-model |
+| 20 | `0x7E` | 2/3 | 0/343/80 | reviewed | 3 | 2 | 3 acid machines detached from ceiling pipes (P2); leg seams y=352 | Machines are flat stacked cards; console/fans flat | 3 unified acid machines+pipes, grates, emitters | Bug 109 severe: machines crushed black vs acid | Detached dome exposes pipe stub; W border stripes | kRoughSide ok; narrow grey plates 1216/1376,350 | S renderer-code + R needs-model |
+| 21 | `0x28` | 2/3 | 0/294/112 | reviewed | 3 | 3 | SE stair shafts float; buried upper flames (1128/1240,1112); 6/9 void | Shrines solid; SE stair twin cols stacked cards | SE stair cols/lamp niches, skull piles, E torch | Unexplained lamp ghost shadow ~1190,1240-1260 (P9) | Clean interior; 6 tour stops in off-map void | Hall ok; exterior W dark stretch; paper-thin cols | R quick-fix (hump) + needs-model |
+| 22 | `0x64` | 2/3 | 0/294/22 | reviewed | 4 | 3 | Cleanest net (tall:0, max 22); orange fold SE pot ~288,200 | 4 tiny pyramids true 3D; N pillars blend in wall | SE large stone pot, N pillars, moss clump | Great lamp delta; crisp pyramid shadows; 0 ghosts | Clean interior; 1-px border streak x=0/336 | W & E cave walls heavily streaked black (no Side) | R quick-fix (kRoughSide + pot) |
+| 23 | `0x71` | 2/3 | 0/200/112 | reviewed | 3 | 3 | Side stair banister sawtooth; buried barrel pyr & banner; 3/9 void | Free foyer cols crisp; banisters shear; crates crushed | Barrel pyr, crates/counter, flush pillar torches | Great fluted bays; white lamp leak in SE slit (P8) | Deep black slit beside SE crates ~910-950,1480-1560 | Fluted ok; dark flat stair/foyer slit sides | R needs-model + quick-fix |
+| 24 | `0x79` | 2/3 | 0/197/48 | reviewed | 3 | 3 | Border tris slice gutters (P3/4/8); P7 turn overlap; 11 spout posts | Brick hall walls crisp; chests flat; gutter rim low | Chests, slime spouts, broken gutter grates | Clean lamps, 0 ghosts; slime paler/no scales | Black/red border tris cut gutters at x=0/1792 | Cleanest brick sides; wavy N mossy overhang | S renderer-code (borders/slime) + R quick-fix |
+| 25 | `0x7A` | 2/3 | 0/197/72 | reviewed | 3 | 3 | Detached/warped slime falls (Bug 107); N rim teeth; stair seam | Gutters boxy/pinched ends; heightfield cliff sheets | Both falling slime jets as upright cards | Strong lamp; faint lit line void P1; pale blowout | Dark gap behind left slime fall | Heavy vertical UV streak E/W walls (200..272) | S renderer-code + R quick-fix/needs-model |
+| 26 | `0x04` | 2/3 | 0/142/23 | reviewed | 4 | 3 | Tree-row zigzags; Boy clipped E leaves; Bug 17 bay bar gone | Well crisp 3D cylinder; N cliff slopes | E wood 6 strip bands -> cohesive 3D trees | White dual-lamp blowout (P5); blue/orange clash (P2) | Bright sand squares between E tree rows 330..384 | Stretched N cliff streaks; flat-cut E tree walls | S renderer-code + R quick-fix/needs-model |
+| 27 | `0x13` | 2/3 | 0/132/48 | reviewed | 3 | 3 | Black slit W of stairs (176..190,90..215); red stair flanks | Good 48px terrace; flat bridge plane; E block flat | W gnarled tree & S canopy flattened (kRoughLevel) | Crisp lamp delta; slit heightened on stairs (P4) | Tiny gap under E block; good W/S border extend | Stretched N cliff; compressed stair/E block sides | S renderer-code + R quick-fix/needs-model |
+| 28 | `0x74` | 2/3 | 0/49/96 | reviewed | 3 | 2 | 3 giant S pillars smashed flat (kRoughFlat); P7-9 void; vent warped | Upper hall solid; S columns flattened rugs | 3 giant S pillars, skull-pipe jets, round vent | Great torches P2; mist veil over skulls | Dark gap left of upper stair rail; P7-8 void edge | Stretched upper wall hides vent; no S col sides | S renderer-code + R needs-model (rough.inc:1407) |
+| 29 | `0x4B` | 2/3 | 0/12/48 | reviewed | 3 | 2 | ~95% pitch black; off-room W magenta stripes; E blue shards | 96px hall walls in bones; sawtooth S edges | Switch plates could get raised carved rim | Zero lamp ON/OFF delta (real-lamp rule unmet) | W off-room magenta bands hidden by black mask | Tiny lit rock arcs ok; rest hidden in darkness | S renderer-code (dark circle/tour) + R needs-model |
+| 30 | `0x22` | 3/3 | 0/8032/110 | reviewed | 2 | 2 | 5/9 black void; 8032 jumps (110px); straight cut seams (Bug 57) | Dead trees are spiked ridges; signpost flat/tilted | All dead trees, signpost, stumps, organic canopy | Blue/orange clash + ghost patch P2; Boy hidden P6 | 7/9 panels off-room magenta bands; sub-room cuts | Razor diagonal wall smear P2; severe trunk streaks | S renderer-code (wood/Bug 57) + R needs-model |
+| 31 | `0x3E` | 3/3 | 0/5817/47 | reviewed | 3 | 3 | 0 holes/tears; orange ramp fins on 4 basins; flat dirt mounds | Pipes/gutters 3D cylinders; side walls sloped ramps | U-shaped floor bone rings, stair treads, hatch | Near-zero Boy/Dog lamp delta (ON≈OFF); no pipe shadows | Clean south chasm void; leaning fins over void | side-1..4 pull edge dots across diagonal ramps | M needs-model (3e/shape.json) + renderer-code |
+| 32 | `0x51` | 3/3 | 0/3493/42 | reviewed | 3 | 3 | 16px stair-stepped hut walls; twisted rack bones; left hut bleed | Step-tiled walls (want smooth oval cylinder ×9) | Wooden spit/rack/stool, hearth rim rocks + smoke | Great window beam + fire glow; maroon foot; ON≈OFF lamp | Adjacent huts peek into left margin behind black | Stepped facets read as pale angled planks | M needs-model (oval cylinder×9) + renderer-code |
+| 33 | `0x38` | 3/3 | 0/2317/34 | reviewed | 2 | 3 | Large magenta W border holes (x<0, P2/5/6/8); stray dirt scrap P2 | Organic maze; flat paths; extruded bush banks | Palms/fan-ferns embedded flat; purple flowers flat | Great warm Boy + cool Dog lamp delta; 0 ghosts | W widescreen hole x<0 + E dashed jumps x≈1328 | Vertical mud/leaf bank slopes slightly stretched | S renderer-code (W border void) + R needs-model |
+| 34 | `0x39` | 3/3 | 0/1917/96 | reviewed | 2 | 2 | Sky y=0..372 giant flat cyan blocks (P1-5); tower crown vanished | Tower front-only (no W/E sides); castle-a/b/c sliced | Round drain well flat; arched windows unlit | Great Dog lamp on cobbles (P7); windows unlit | Tower crown gap; clean W castle extend | Tower W side missing black board; combed castle | M needs-model (39/shape.json) + S sky UV/clip |
+| 35 | `0x26` | 3/3 | 0/1634/32 | reviewed | 3 | 3 | Spiky yellow gourd dome fans; S gourd square dirt apron; NW shard | 3 gourds solid domes; S gourd boxy dirt seam | Yellow forest flowers flat; layered rim foliage | Textbook warm lamp ON/OFF delta; 0 ghosts | Seamless forest border fill (no 2D black bars) | S gourd square dirt apron edge; smooth canopy | M renderer-code (gourd cap/apron) + R flowers |
+| 36 | `0x1E` | 3/3 | 0/1159/68 | reviewed | 3 | 3 | Folded wing walls (70/250,110..160); 68px pillar combs; text box | Stone table crisp cuboid; front-only wing walls fold | Winged statue pillars, 3 E urn rims, skull plaques | Stunning torchlight + clean lamp delta; 0 ghosts | Pitch-black outer voids cleanly unlit (no haze) | Folded diagonal brick tris; stretched east-corner | R needs-model (1e/shape.json) + S corner close |
 | 37 | `0x41` | 3/3 | 0/523/24 | pending | – | – | – | – | – | – | – | – | – |
 | 38 | `0x21` | 3/3 | 0/466/89 | pending | – | – | – | – | – | – | – | – | – |
 | 39 | `0x27` | 3/3 | 0/396/34 | pending | – | – | – | – | – | – | – | – | – |
@@ -165,6 +165,11 @@ Rating scale (strict): **5** nothing to do · **4** small stains · **3** visibl
 | Near-black / 1-px-streaked `kRoughHall` vertical side walls & unlit black column caps | `0x00` `0x0F` `0x14` `0x23` `0x29` `0x2A` `0x2D` `0x5E` `0x72` | 6.Sides | renderer-code | open (P1) |
 | Uncovered `rough.inc` cliff/wood edges & flattened study/ravines | `0x05` `0x14` `0x23` `0x2B` `0x4F` `0x6B` | 1.Geom / 2.Cuboid | quick-fix / needs-model | open (P1) |
 | `0x5E` south border 4 px gap (`y=828` vs `832`) | `0x5E` (33 px tears) | 1.Geom / 5.Holes | quick-fix | **fixed+verified** |
+| Widescreen border holes, stray dirt scraps & black wedges slicing gutters | `0x0E` `0x38` `0x4B` `0x64` `0x79` `0x7E` `0x22` | 1.Geom / 5.Holes | renderer-code | open (P0) |
+| Dual-lamp exposure blowout / blue-orange split clash & weak/zero lamp delta in caverns/huts | `0x04` `0x22` `0x3E` `0x4B` `0x51` `0x74` `0x7A` | 4.Shadow | renderer-code | open (P1) |
+| Front-only `shape.json` walls fold diagonally / lack side faces | `0x1E` `0x39` `0x3E` | 2.Cuboid / 6.Sides | needs-model / renderer-code | open (P1) |
+| Sky backdrop UV/projection collapses into flat cyan blocks at top border | `0x39` (P1-5 + vanished crown) | 1.Geom / 5.Holes | renderer-code | open (P1) |
+| Flat-card hero props over glowing liquids / detached ceiling pipes (Bug 107/109) | `0x74` `0x7A` `0x7E` | 2.Cuboid / 3.PopOut / 4.Shadow | renderer-code / needs-model | open (P1) |
 
 ## Direct fixes landed in this audit
 
@@ -182,3 +187,13 @@ Rating scale (strict): **5** nothing to do · **4** small stains · **3** visibl
 - **Top systemic discovery:** `0x3B` has 141 internal magenta tears across 29 cliff-side cells because `Rim()` in `src/soe_maps3d_world.c:1945-2009` shifts `FaceSide()` X independently of the un-shifted 4 px plateau cap grid (and likely explains `0x3F`s remaining 21 tears too).
 - **Save-state & tour caveats:** `0x6B` east half (p3/p5/p7) has corrupted VRAM tiles in both 2D and 3D (needs clean save state). `0x06` 9-place tour missed the pyramid summit, tiny pyramids, and east cave pit (queue targeted `lab.mts look` close-ups).
 
+### Wave 2 (ranks 19–36: `0x0E` `0x7E` `0x28` `0x64` `0x71` `0x79` `0x7A` `0x04` `0x13` `0x74` `0x4B` `0x22` `0x3E` `0x51` `0x38` `0x39` `0x26` `0x1E`)
+
+- **Audited:** 18 / 18 rooms across 3D dramatic + lamps ON, 2D reference, `bones` skeleton, dramatic lamps OFF, and `heights/<r>.png` (full batch notes in gitignored `out/renderer/lab/audit-reports/batch-04..06.md`).
+- **Queued `rough.inc` quick-fixes (deferred while concurrent agent edits `src/soe_maps3d_rough.inc`):**
+  - `0x64`: add `kRoughSide` (e.g. `{ 0x64, kRoughSide, 192, 32, 224, 80, 0 }`) + detach SE pot `272..304,184..224`.
+  - `0x0E`: calm NE rubble `368..432,192..240`; `0x28`: flatten lamp-ON ghost-shadow hump `~1184..1216,1216..1248` (P9).
+  - `0x74`: shrink blanket `kRoughFlat` (`rough.inc:1407-1408`) that crushed 3 giant south fluted pillars into flat rugs.
+- **High-impact systemic findings:** Widescreen off-border magenta holes & gutter-slicing wedges (`0x38`, `0x79`, `0x4B`, `0x22`) are invisible to `audit-baseline.json`. `0x39` sky backdrop collapses into flat cyan blocks at `y=0..372` and loses the clock-tower crown (plus missing W/E side faces on `"tower"`). `0x7E` Bug 109 remains severe (machines crushed pitch-black and detached from exhaust pipes). `0x22` has 8,032 jumps (110 px) with 0 `rough.inc` lines.
+- **Confirmed fixed:** `0x04` Bug 17 bay bar gone; `0x13` Bug 19 bridge solid; `0x26` Bug 138 repaired; `0x7E` Bug 97 stays fixed.
+- **Tour coverage caveats:** `0x28` (6/9 void), `0x71` (3/9 void), `0x74` (3/9 void), `0x22` (5/9 void), `0x4B` (all 9 ~95% pitch black — darkness mask blocks real lamp), `0x51` (`51h1.sav` not separately run).
