@@ -29,6 +29,7 @@ One line made these rooms upright that were cloths before. **Not for** `0x07` `0
 | BG1 over a floor nobody sees, black itself or with one plain colour of BG2 below it, belongs to the block's top when raised stone lies south of it (`Crowns`) | the black above a pillar lay on the floor as a torn sheet (`0x71` `0x72`), a grating lay there a second time (`0x7E`) |
 | A `Block` as high as the hall is a piece of its wall: no light gets over it, and south of a floor that floor goes on in front of it, too | the black of its top lay on the ground a second time, a grey plate in the light of the windows (`0x7D`) |
 | Its `colours` is a doorway: so many rows from its foot are open wherever BG1 has no arch, and the painted floor stays on the ground (`0x7D`, 48 rows; the northern door of `0x12`, 64). The block is exactly as wide as the way | solid, it hid whoever walked from one house into the next |
+| The wall's top beside a doorway in the south is drawn half over ground one can walk: a `Flat` as high as the hall holds that half up, too (`0x63`) | the rim fell to the floor there, and both side walls ran on as wooden spears |
 | With open floor on both sides, at most three cells away, a pillar stands free: there the floor goes on behind it, not the black | dark strips on the carpet of `0x71` |
 
 **A floor full of things that block the way** (`0x49`: girders, pipes, machines). Do not name what lies on the ground. One `Flat` line makes the whole floor level, whatever blocks the way, and

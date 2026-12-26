@@ -186,11 +186,11 @@ function settle(z: Float32Array, w: number, h: number, tops?: Uint8Array, small 
 }
 
 export type Terraces = { faces: Face[]; gone: { layers: '12' | '2'; poly: [number, number][] }[]; shapes: Shape[]; clean: { to: Rect; from: [number, number]; under?: true; behind?: true }[] };
-/** `seam`: where a room says that one cliff ends and the next begins (`of` differs), and how high they meet. `level`: how high the ground or top of each dot lies (a cliff's dots do not count). `floors`: for a level, cells of plain ground to go on under what a face took. `side`: a piece of cliff for the sides nobody painted. */
-export function terraces({ r, w, h, is: paint, on: said }: Kinds, level: (x: number, y: number) => number, floors: (z: number, x: number, y: number) => [number, number][], side: Rect, { rim = 2, foot = 4, lip = 10, small = 200, name = 'cliff', things = [] as Rect[], arches = [] as { at: Rect; h: number }[], rest = false, moss = false, seam = undefined as { of: Uint8Array; h: number } | undefined } = {}): Terraces {
+/** `apart`: the upper layer scrolls on its own (a roof of leaves), so there is one sheet only and all rock lies on it. `sliver`: a patch of one level with fewer dots takes the level beside it; small for a slope, which is nothing but narrow strips. `seam`: where a room says that one cliff ends and the next begins (`of` differs), and how high they meet. `level`: how high the ground or top of each dot lies (a cliff's dots do not count). `floors`: for a level, cells of plain ground to go on under what a face took. `side`: a piece of cliff for the sides nobody painted. */
+export function terraces({ r, w, h, is: paint, on: said }: Kinds, level: (x: number, y: number) => number, floors: (z: number, x: number, y: number) => [number, number][], side: Rect, { rim = 2, foot = 4, lip = 10, small = 200, name = 'cliff', things = [] as Rect[], arches = [] as { at: Rect; h: number }[], rest = false, moss = false, apart = false, sliver = 420, seam = undefined as { of: Uint8Array; h: number } | undefined } = {}): Terraces {
     const is = paint.slice(), ragged = close(is, w, h), { of, list } = patches(is, w, h, seam?.of), z = new Float32Array(w * h), faces: Face[] = [], low = new Float32Array(w * h).fill(NaN), gone: Terraces['gone'] = [], taken = new Uint8Array(w * h);
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) z[y * w + x] = is[y * w + x] === CLIFF ? NaN : level(x, y);
-    settle(z, w, h, moss ? is : undefined);
+    settle(z, w, h, moss ? is : undefined, sliver);
     const near = (x: number, y: number, dy: number): number => { for (let k = 0; k < 6; k++) { const v = y + k * dy; if (v < 0 || v >= h) break; if (!Number.isNaN(z[v * w + x])) return z[v * w + x]; } return NaN; };
     // One cliff right above another: the upper one stands, and the lower one ends, as high as the room says.
     const met = (x: number, y: number, dy: number): number => { const v = near(x, y, dy); return seam && Number.isNaN(v) && y >= 0 && y < h && is[y * w + x] === CLIFF ? seam.h : v; };
@@ -265,6 +265,7 @@ export function terraces({ r, w, h, is: paint, on: said }: Kinds, level: (x: num
     });
     // Where thorns or claws lie on BG1 over the rock, the rock's paint is BG2's.
     const beneath = (pts: number[][]): boolean => {
+        if (apart) return true;
         if (!said) return false;
         let other = 0, own = 0;
         const [x0, x1, y0, y1] = [0, 1].flatMap(k => [Math.min(...pts.map(q => q[k])), Math.max(...pts.map(q => q[k]))]).map(Math.round);
@@ -302,6 +303,7 @@ export function terraces({ r, w, h, is: paint, on: said }: Kinds, level: (x: num
     const seen = node.slice();
     for (let ny = 1; ny + 1 < gh; ny++) for (let nx = 1; nx + 1 < gw; nx++) if (!seen[ny * gw + nx] && full[ny * gw + nx] && !wild[ny * gw + nx])
         for (const d of [-1, 1, -gw, gw, -gw - 1, -gw + 1, gw - 1, gw + 1]) node[ny * gw + nx] = Math.max(node[ny * gw + nx], seen[ny * gw + nx + d]);
+    if (apart) node.forEach((v, n) => { if (v) below[n] = v, node[n] = 0; });
     // What stands on the ground (a bush, a gourd) is cut out by a rule of its own, and that one knows the lower sheet only.
     for (const [x, y, tw, th] of things) { const up = level(x + tw / 2, y + th - 4); for (let ny = (y >> 2) - 1; up && ny <= y + th >> 2; ny++) for (let nx = (x >> 2) - 1; nx <= x + tw >> 2; nx++) { const n = ny * gw + nx; below[n] = up; if (nx * 4 >= x && ny * 4 >= y && nx * 4 < x + tw && ny * 4 < y + th) node[n] = 0; } }
     // Under an arch the way goes on, and who walks there walks below it.

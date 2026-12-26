@@ -19,6 +19,8 @@ A **face** is one piece of a real model: four corners in space, and the place of
 | `0x4C` before the temple | four jets of water, from their holes in the slanting walls down into the canal |
 | `0x19` the chess board | both railings of the western bridge |
 | `0x59` the canyon | every cliff, every rim, every side and the arch: see [Cliffs](#cliffs) |
+| `0x52` the volcano's top | the mountain round the pot as one `relief`: back wall, flanks, teeth, and the cells it hides painted with lava and rock |
+| `0x5B` the jungle's edge | plateau 96, ledge 48, and the path that climbs to it from both ends |
 | `0x67` Bugmuck | the same for its plateaus; the bug, the tar and the mud stay with their own rules ([giants.md](giants.md)) |
 
 ## How a face is said
@@ -90,6 +92,8 @@ With `rest` only the rock is described, and all other ground stays with the gene
 With `moss` too the rock stands in ground that slopes by those rules (`0x69`): only tops have rims, a foot is calmed over 8 dots, the lower sheet lies level with each top, and nodes without rock are left alone.
 With `seam` a room says where one cliff ends and the next begins, for paint does not tell two dark rocks apart (`0x5A`, front rock and ledge). Its undrawn sides are then faces of the room's own.
 Levels are as far apart as the cliffs between them are painted tall, or every face leans: 56, 56, 28, 44 and 48 in `0x69`. Heaps of pebbles and lit stones inside a cliff are named by hand.
+With `apart` everything lies on the lower sheet: in a room under leaves (`0x5B`) the upper one is the crowns, with a scroll of its own, and holds no rock.
+`sliver` is the smallest patch that is a level of its own, 420 dots; 40 where a path climbs in narrow slices, or they melt into slabs.
 A river behind a rock: let `floors` name water for the cells under its northern rim, and it moves there too.
 A cliff that begins and ends on what looks like one floor has two levels all the same: the step between them runs north and south, where nobody can see it (`0x67` at 270,65).
 Before building, colour the levels over the drawing and look: a wrong level shows at once.

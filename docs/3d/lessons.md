@@ -188,3 +188,7 @@ nothing to do with it. Found by a build with `-fsanitize=address`; then the line
 - **An outermost column with holes in it was never meant to be seen** (`0x1B` `0x7C`). The room ends one column earlier, and its ground goes on from there.
 - **A line tried from a file must read as the built one does:** a kind missing in the reader's list of names turned every later kind into its neighbour. The build checks that list now.
 - **A pipe that comes down a wall and then lies on the ground is no `Tube`:** a few `Flat` lines, each a step lower, keep it in one piece (`0x54`).
+- **`flat` against the game in several places, right after a room is described.** Our own flat picture is no witness. In `0x5B` it was the game's that showed a whole crown swallowed by the new plateau (1.62 % at one place, now 0.02).
+- **`clean` on BG2 does nothing by itself.** It says what lies under a dot that is taken away: a face or a `gone` entry has to take it first.
+- **Steam, lava and water move: compare the same frame with 2D before calling a dark bar a fault** (`0x73`).
+- **A picture repeats itself but for a sparkle of a dozen dots** (0.1 %). Is it more, or elsewhere in a second run, look; is it that, the change did not do it.

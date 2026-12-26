@@ -2,7 +2,7 @@
 
 Some rooms show cliffs, ramps and plateaus, and the game has no stairs there that would say how high each floor lies ([world.md §2](world.md)). The general rule then
 puts every floor on one height and lets rocks swell into hills. For such rooms a person writes down the few facts the picture tells the eye, and
-`src/soe_maps3d_terrace.c` does the rest. So far: the village `0x25`, the jungle's edge `0x5B`, the canyon `0x59`, the river `0x07`, the temple on its hill `0x69`,
+`src/soe_maps3d_terrace.c` does the rest. So far: the village `0x25`, the river `0x07`, the temple on its hill `0x69` (its path only),
 and by colour (below) the volcano `0x3B` and Magmar's cave `0x3F`.
 
 ## The lines

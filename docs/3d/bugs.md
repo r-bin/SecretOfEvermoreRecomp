@@ -21,7 +21,7 @@ An entry:
 ## Open
 
 ### 2. Dark rectangles and bars lie on flat ground or rock  (B)
-- **Where:** `0x25` at 553,360 (bar beside the palm), 440,320 (east of the hut); `0x36` at 265,286 (stone floor; its hump is the column 256,272 to 284, one node wide and 96 high); `0x5B` at 473 to 700,112 (two long bars over rock and leaves), 730 to 800,530 to 560 (row of teeth on the south-eastern rock), 670,600 (wedge); `0x18` edges of the great web floor and the bridge south of it at 130,470 and 210,470 (stand at 148,428); `0x2D` beside the tops of the wall pillars at 373,342, 532,402 and 620,407 (stand at 560,352); `0x0D` dark rectangles on the flagstones at 480,390 and 512,395 (first view)
+- **Where:** `0x25` at 553,360 (bar beside the palm), 440,320 (east of the hut); `0x36` at 265,286 (stone floor; its hump is the column 256,272 to 284, one node wide and 96 high); `0x18` edges of the great web floor and the bridge south of it at 130,470 and 210,470 (stand at 148,428); `0x2D` beside the tops of the wall pillars at 373,342, 532,402 and 620,407 (stand at 560,352); `0x0D` dark rectangles on the flagstones at 480,390 and 512,395 (first view)
 - **2D shows / 3D shows:** plain ground / dark boxes with straight edges
 - **Proof:** light off: still there; sheets 25-o-p, 25-c, 36-a-p, 5b-b-p-2, 5b-a-p-2, z1
 - **Likely cause:** a single cell or row stands lower or higher than its neighbours, and the step's side is filled dark, as in bug 1
@@ -325,12 +325,6 @@ rows at the height of the floor one stands on. The lamp hangs 20 above the floor
 - **Proof:** haze gone with light off, the two shades stay; sheets 6f, 71b, p1
 - **Likely cause:** black tiles are a real surface: some at the height of the wall, some on the floor, and light falls on both. Black outside the room should take no light and have one colour
 
-### 103. The dark weave over the gratings is missing  (C)
-- **Where:** `0x73` above every grating, e.g. 1744,320 (stand at 1808,284), 1980,370 (stand at 1950,430)
-- **2D shows / 3D shows:** the bricks fade into the dark through a woven pattern / a full red brick panel, the brightest thing in the room
-- **Proof:** light off: still there; sheet 73
-- **Likely cause:** the black dots of the upper layer over the panel are dropped as empty. Else the room is good
-
 ### 104. The black top of a southern wall covers pillars and torches that 2D shows  (B)
 - **Where:** `0x72` 272 to 304,590 to 640 and mirrored (stand at 332,528): two pillars gone, half the torch at 296,585; the same at 576,590 (stand at 600,250)
 - **2D shows / 3D shows:** pillars on both sides of the corridor, a torch on each / black up to the carpet, half a flame at its edge. From 332,640 the pillars are there
@@ -457,6 +451,8 @@ rows at the height of the floor one stands on. The lamp hangs 20 above the floor
 
 | Bug | Commit |
 |---|---|
+| 2. The bars over rock and leaves, the teeth and the wedge, `0x5B` only | the one of 2026-12-26, "The volcano's top": its cliffs from faces |
+| 103. The dark weave over the gratings, `0x73` | no bug: the bricks come and go with the game's steam, and 2D shows the same in the same frame |
 | 78. The slab of earth beside the path, 85. holes in the temple's terraces, 150. foreign ground and dark teeth along its upper rim, all `0x69` | the one of 2026-12-26, "Two more cliff rooms": the temple from faces, and the path goes down where its bank does |
 | 10. Withered plants with yellow blossoms burn like torches (`0x67`) | gone when the rooms were judged on 2026-12-25; which commit cured it was not looked up |
 | 16. The rope over the river breaks at each bank (`0x37` `0x4E`) | gone when the rooms were judged on 2026-12-25; which commit cured it was not looked up |

@@ -1663,16 +1663,32 @@ static float Corner(const M3dWorld *w, const float *height, const uint8_t *only,
     return w->marks[i] & kM3dStone && fabsf(height[i] - M3dHallTop(w, i)) < 2 ? M3dHallCorner(w, NULL, NULL, i, gx, gy) : M3dHallCorner(w, height, only, i, gx, gy);
 }
 
+/* How high a roof of leaves hangs over a corner of a cell: over a described plateau it lies on the rock, or the rock would swallow it, and comes down again beside it. */
+static float RoofOver(const M3dWorld *w, int x, int y)
+{
+    enum { kFar = 6, kDrop = 10, kOver = 8 };        /* cells; pixels per cell, from the second one on: the rim ends between two corners; pixels over the rock */
+    float h = kCanopy;
+    for (int dy = -kFar; w->described && dy <= kFar; dy++)
+        for (int dx = -kFar; dx <= kFar; dx++) {
+            const int gx = (x + 16 * dx) / kM3dNode, gy = (y + 16 * dy) / kM3dNode, far = abs(dx) > abs(dy) ? abs(dx) : abs(dy);
+            if (x + 16 * dx >= 0 && y + 16 * dy >= 0 && gx < w->nodes_w && gy < w->nodes_h) h = fmaxf(h, w->low[gy * w->nodes_w + gx] + kOver - (float)(kDrop * (far > 1 ? far - 1 : 0)));
+        }
+    return h;
+}
+
 /* A shifted sheet is not on the ground's grid: every node of the view gets its square, and empty dots leave holes. */
 static void Overhead(const M3dWorld *w, M3dModel *m, int texture)
 {
+    float row[2][kMaxSide + 1];
     M3dBeginMesh(m, texture, 0);
-    for (int y = w->y; y < w->y + w->view_h; y += 16)
-        for (int x = w->x; x < w->x + w->view_w; x += 16) {
-            const float x0 = (float)x, y0 = (float)y, x1 = (float)(x + 16), y1 = (float)(y + 16), h = kCanopy;
-            M3dQuad(m, (M3dVertex){ x0, h, y0 + h, x0, y0, 1 }, (M3dVertex){ x1, h, y0 + h, x1, y0, 1 },
-                    (M3dVertex){ x1, h, y1 + h, x1, y1, 1 }, (M3dVertex){ x0, h, y1 + h, x0, y1, 1 });
+    for (int y = w->y, k = 0; y <= w->y + w->view_h; y += 16, k ^= 1) {
+        for (int x = w->x, i = 0; x <= w->x + w->view_w; x += 16, i++) row[k][i] = RoofOver(w, x, y);
+        for (int x = w->x, i = 0; y > w->y && x < w->x + w->view_w; x += 16, i++) {
+            const float x0 = (float)x, y0 = (float)(y - 16), x1 = (float)(x + 16), y1 = (float)y, *a = row[k ^ 1] + i, *b = row[k] + i;
+            M3dQuad(m, (M3dVertex){ x0, a[0], y0 + a[0], x0, y0, 1 }, (M3dVertex){ x1, a[1], y0 + a[1], x1, y0, 1 },
+                    (M3dVertex){ x1, b[1], y1 + b[1], x1, y1, 1 }, (M3dVertex){ x0, b[0], y1 + b[0], x0, y1, 1 });
         }
+    }
 }
 
 enum { kPitStep = 36 };          /* pixels: from here on a step of the rim is a corner, not a bend */

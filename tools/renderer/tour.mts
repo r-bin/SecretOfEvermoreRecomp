@@ -5,8 +5,8 @@
 //        [--places 9]: how many; the borders come first        [--at x,y;x,y]: these instead, for one room
 //        [--view game]: or bones, shape, grid                 [--half 2]: a sheet shows every second dot, 1 all of them
 //        [--like tour]: the places of that folder again: before and after a change, or the flat picture (SOE_MAPS3D_DEPTH=2d), which has no heights to find places by
-//        [--against tour]: the same, and for every place how many dots differ by more than 10 from that folder's picture. A picture repeats itself to the dot,
-//                          so a room a change did not touch says 0.0. Before the change: --out before; after it: --against before --out after
+//        [--against tour]: the same, and for every place how many dots differ by more than 10 from that folder's picture. A picture repeats itself to the dot
+//                          but for a sparkle here and there (0.1 at most), so a room a change did not touch says 0.0. Before the change: --out before; after it: --against before --out after
 //        [--part 1/4]: a share of the rooms                    [--out name]: another folder beside tour/
 //        [--wait 150]: frames in each place; 60 where the room's script soon sends him on (0x6F)
 //   The picture is what the environment says (SOE_MAPS3D_*, SOE_WIDESCREEN), as with `lab.mts look`: without weather unless SOE_MAPS3D_WEATHER names one.

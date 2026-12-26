@@ -57,7 +57,7 @@ the Boy stands on.
 | Grass one can cut | ground whose leaves rise up to 4 px: [terraces.md](terraces.md) |
 | Painted animals and people | one upright flat card each: [panels.md](panels.md) |
 | Hanging | 44 px above the floor |
-| BG1 that scrolls at another speed than BG2 (the jungle `0x38`: 1.25 times) | one flat sheet at canopy height, moved by the difference |
+| BG1 that scrolls at another speed than BG2 (the jungle `0x38`: 1.25 times) | one flat sheet at canopy height, moved by the difference. Over a described plateau that is higher it lies on the rock and comes down beside it, 10 px a cell (`RoofOver`): the rock swallowed it before |
 | Scroll that changes down the screen (`0x52`: clouds and mist drift, the peaks stand still) | each layer's row is read with its band's scroll, the shape stays. The bands are an interrupt's list (`$90:9C3B`, pointer `$1518`): first lines, at +`$0C` BG1's scroll, at +`$18` BG2's; the first line only starts the list. The scroll registers still hold the last band's values when the frame begins |
 
 Inside, walls and black count as endless for light: nothing shines over them, as if there were a ceiling. Outside light passes

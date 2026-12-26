@@ -104,9 +104,6 @@
 { 0x49, kRoughCard, 528, 608, 560, 656, 0, 1 << 2 },   /* the rocket in its crater */
 { 0x50, kRoughPicture, 0, 0, 0, 0, 0 },   /* a sky and nothing else */
 { 0x52, kRoughHeaven, 0, 0, 0, 0, 1 },   /* a painted mountain country: no lamp, no shadow */
-{ 0x52, kRoughBlock, 256, 156, 260, 160, 0 },   /* the peak in the east is one piece: it fell into hovering blocks. The dot of ground leaves the sky behind it as it is */
-{ 0x52, kRoughCard, 256, 32, 416, 160, 1, 1 << 1 },   /* 1 high, so that the sky beside it goes on behind it, not the black filler of BG2 */
-{ 0x52, kRoughGap, 256, 80, 320, 160, 160 },   /* the pieces of rock BG2 has behind it lie back like the sky: they stood before it as blocks */
 { 0x53, kRoughPicture, 0, 0, 0, 0, 0 },   /* a river that rushes by */
 { 0x60, kRoughTall, 0, 0, 0, 0, 130 },   /* cellar */
 { 0x61, kRoughPicture, 0, 0, 0, 0, 0 },   /* a skyline */
@@ -162,10 +159,6 @@
 { 0x25, kRoughRamp, 340, 392, 456, 440, 40 },
 { 0x25, kRoughRamp, 456, 432, 560, 484, 28 },
 { 0x25, kRoughPost, 624, 528, 688, 592, 604 },   /* the palm below the terrace stands upright: its crown hung between two levels. (A tree or a card there joins the two floors, and the whole terrace sinks) */
-{ 0x5B, kRoughCliff, 0, 0, 0, 0, 48 },   /* the sand below, a path over the cliff, rock in the south-east */
-{ 0x5B, kRoughLevel, 620, 300, 0, 0, 0 },
-{ 0x5B, kRoughRampEast, 624, 96, 704, 176, 48 },
-{ 0x5B, kRoughRampWest, 500, 100, 600, 160, 48 },
 { 0x5B, kRoughFlat, 264, 200, 356, 256, 0 },   /* a bank of roots: painted low, nothing lies on top of it */
 { 0x5B, kRoughFlat, 600, 496, 900, 768, 0 },   /* rock as even as the path beside it, also where nobody walks */
 { 0x07, kRoughCliff, 0, 0, 0, 0, 48 },   /* sand on both banks of the river, rock and jungle above it */
@@ -1704,8 +1697,8 @@
 { 0x5E, kRoughBlock, 336, 432, 352, 528, 36 },
 { 0x5E, kRoughBlock, 320, 528, 352, 828, 36 },
 { 0x63, kRoughFlat, 544, 112, 672, 272, 0 },   /* the sleeping room: one level floor between straight walls; the furniture had bent them */
-{ 0x63, kRoughFlat, 544, 272, 592, 320, 0 },   /* the rim in the south is level with it */
-{ 0x63, kRoughFlat, 624, 272, 672, 320, 0 },
+{ 0x63, kRoughFlat, 576, 272, 592, 288, 64 },   /* the wall's top beside the doorway: half of its drawing counts as ground */
+{ 0x63, kRoughFlat, 624, 272, 656, 288, 64 },
 { 0x63, kRoughCard, 560, 96, 576, 128, 0 },   /* a chair */
 { 0x63, kRoughCard, 544, 112, 560, 128, 0 },   /* a tub */
 { 0x63, kRoughCard, 592, 96, 624, 128, 0 },   /* a red cloth over a trestle */

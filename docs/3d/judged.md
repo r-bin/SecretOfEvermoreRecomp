@@ -11,14 +11,14 @@ the left, 3D on the right) and did not know what had been repaired. After them f
 | Rating | 5 | 4 | 3 | 2 | 1 |
 |---|---|---|---|---|---|
 | Judge, 122 rooms | 0 | 8 | 63 | 50 | 1 |
-| with the repairers' own ratings where there is one, 2026-12-26 | 0 | 75 | 47 | 0 | 0 |
+| with the repairers' own ratings where there is one, 2026-12-26 | 0 | 79 | 43 | 0 | 0 |
 
 **No room is a 5.** Not judged: `0x15` (a test map) and the four flat pictures `0x50` `0x53` `0x61` `0x6A`.
 
 ## What to do next
 
-1. No room is at 2 any more. Four threes nobody has repaired yet (a dash under *After*): `0x52` is half done, then `0x5B` `0x63` `0x73`.
-2. The other rooms with cliffs (`0x07` `0x25` `0x5B` `0x5C` and more): their sides are still slopes and their rims combs. `0x59` `0x5A` `0x67` `0x69` have theirs from
+1. No room is at 2 any more, and none of the threes is without a repairer's look. What is left of each stands in its row.
+2. The other rooms with cliffs (`0x07` `0x25` `0x5C` and more): their sides are still slopes and their rims combs. `0x59` `0x5A` `0x5B` `0x67` `0x69` have theirs from
    [`cliffs.mts`](../renderer/faces.md#cliffs) now, which reads them off the paint. What a sheet cannot do at all (slanting wall ends, wagons, balconies) is modelled as faces too.
 3. `0x3B`: orange spikes where the shore steps down a cell; `0x3E`: the lower half of both jets (faces cured the same in `0x4C`); `0x39`: the clock tower has no western side.
 4. `0x14`: `lab.mts flat 14@218,106` differs in 1.11 % of the dots, above the limit of 1 %; it did before 2026-12-25 too. Nobody has looked for the cause.
@@ -111,7 +111,7 @@ Coordinates are room pixels. "(code)" and "(shape)" say where the cause was foun
 | `0x4E` | 2 | 4 | All slanting wall ends are models, looked at from six places |
 | `0x4F` | 2 | 3 | Dark box in the ledge, 384 to 400,320 to 352 (one trial, worse); grey band along the rim when seen from the north, 200 to 448,140; stretched rock where the ravine meets the western wall, 192,100 to 140 |
 | `0x51` | 3 | 3 | Those slashes, 290 to 310,60 to 110 at every hut; pale upright planks where the wall steps down a cell, 48 and 208,110 to 150 at every hut; black scratch under some windows, 100 to 140,88 |
-| `0x52` | 3 | – | Eastern peak is broken into hovering blocks with a black hole, 265 to 300,90 to 170; pale slabs hang in the sky at the western border |
+| `0x52` | 3 | 4 | The mountain round the pot is one piece from faces, back wall, flanks and teeth; no hovering blocks, no slabs in the sky. One view only, the scene holds the camera |
 | `0x54` | 3 | 4 | The six pipes beside the stairs come down the wall, bend and lie on the ground in one piece; the tube's foot is whole |
 | `0x55` | 3 | 4 | (shape) every rail reaches the next wall top, so no span lies slanting. Not looked at again: the lamps' gold on the canal |
 | `0x56` | 3 | 4 | (shape) rails as in `0x55`; the one at 1408,250 no longer lifts the corner of the bronze plate |
@@ -119,14 +119,14 @@ Coordinates are room pixels. "(code)" and "(shape)" say where the cause was foun
 | `0x58` | 2 | 4 | Idol hangs before its wall, the way out is whole and has its four torches. Tiny black remnants beside the upper two |
 | `0x59` | 2 | 4 | All cliffs, rims, sides and the arch from faces, three levels. Seen from 20 places. Left: small slits at the ends of steep rims; from 700,250 one sees ground behind the plateau's back |
 | `0x5A` | 3 | 4 | All rocks from faces, three levels, read off the paint; the river goes on behind the ledge and its bed is sand. Seen from all sides of the ledge. Left: the front rock's northern rim is broken into two or three pieces, 0 to 45,190 to 205 |
-| `0x5B` | 3 | – | Sunlight makes burnt patches with hard stepped edges, 660 to 690,460 to 520; two dark ledges cross the flat rock, 325 to 430,112 |
+| `0x5B` | 3 | 4 | All cliffs from faces: plateau, ledge and the path that climbs to it from both ends. The leaves lie on the plateau where it is high. The "burnt patches" are the game's own dapples. Left: a small dark step beside the ferns on the ledge |
 | `0x5C` | 3 | 4 | Looked at again beside 2D: the earth path is soft, no squares |
 | `0x5D` | 2 | 4 | The whole court is a model: walls, battlements, both ways out, the stone beasts; looked at from seven places |
 | `0x5E` | 2 | 3 | One board past the eastern border, 370,20 to 200 (seen from 266,190); thin slivers at the walls' feet, 16 to 40,470 to 520 and 32,700 to 780; the banisters' feet are painted twice, 150 and 200,320; the scraps in the stairwell not touched |
 | `0x5F` | 3 | 4 | Looked at again beside 2D: no steps of light on the black |
 | `0x60` | 3 | 4 | (code) candlesticks stand on the floor and light the wall without an edge; the slit behind the barrels is closed |
 | `0x62` | 3 | 4 | Wagons, stage and pennants are models, looked at from all sides |
-| `0x63` | 3 | – | Both side walls run past the room's south end as wooden spears, about 545 and 675,300 to 345 |
+| `0x63` | 3 | 4 | The side walls end at the room's corner, no spears |
 | `0x64` | 2 | 3 | Looked at again, nothing changed: the "holes" are the shadows painted beside the pyramids. Left: the side walls in the west and east are streaked and nearly black |
 | `0x65` | 3 | 4 | Looked at again beside 2D: the water is even; a little paler than in 2D |
 | `0x66` | 3 | 4 | Looked at again beside 2D: southern slope and leaves whole; a few leaves streaked at 480,360 |
@@ -141,7 +141,7 @@ Coordinates are room pixels. "(code)" and "(shape)" say where the cause was foun
 | `0x70` | 3 | 4 | Looked at again beside 2D: tower and battlement whole |
 | `0x71` | 2 | 3 | Free pillars are solid up to their black tops, the carpet goes on behind them. Not touched: boards at 560 to 610,440 to 540 with black slits, spikes beside the stairs 1850,720 |
 | `0x72` | 2 | 3 | Tops of the corridor pillars stand at their height, no scraps of carpet under the torches. Left: a dark patch with a toothed edge on the floor at 430 to 458,560 to 640 |
-| `0x73` | 3 | – | Red pipe above the grating 1390,130 torn to stumps; dark bars over the brick above gratings 280,60 and 1744,320 |
+| `0x73` | 3 | 4 | Nothing changed: the bars, the torn pipe and the glow are the steam over the gratings, as in 2D. Left: the sides of the recesses beside the gratings are black |
 | `0x74` | 2 | 3 | Looked at again: as bright as 2D. A veil of mist over cages and skulls; barrels at 640,520 not seen from the two places looked at |
 | `0x75` | 3 | 4 | Looked at again beside 2D: the round ends and the halos of the pipes are in the game's own drawing |
 | `0x76` | 3 | 4 | All trees are whole, also the three before the castle; no squares of hedge under them. A tip of leaves hangs by itself at 330,330 when seen from the north |
