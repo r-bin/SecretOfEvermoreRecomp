@@ -93,7 +93,8 @@ ours. A new wish gets a line here in the same commit that carries it out.
 | A window is the brightest light in its room, with visible rays, and not white-hot itself | `Beam` in [light.md](../renderer/light.md) |
 | Stained glass and openings to the outside are lights with rays; green torches are lights; pennants are none | [light.md](../renderer/light.md) |
 | Displays and monitors are lights while they are on; laser gates and lamps too; a heater is a large, intense one; a vent has a light under it | `Shine` in [light.md](../renderer/light.md) |
-| Rays through stained glass have the glass's colours | *Stained glass*, the same |
+| Rays through stained glass have the glass's colours | *A window is a beam*, the same |
+| A window is no hole with light coming out: its bars and its glass shape the light. Rays through the grid, and a patch on the floor in the shape of the window, the grid and the colours of its panes (2026-12-26) | *A window is a beam*, the same |
 | A lifting beam is more than a white shape, and is no part of the background | *The lifting beams* in [light.md](../renderer/light.md) |
 | Flags, armour and lamps stand apart from the wall, all over act 3 | `Card` in [props.md](../renderer/props.md) |
 | The giant pipes one crawls through are 3D models, pipes on walls are round | `Tube`, the same |

@@ -20,6 +20,8 @@ One section per release, newest first; the release page shows it. `VERSION` name
   whose cliffs stand upright, with the rims and folds they were drawn with, and the sand runs out into the mud. In the
   swamp the wooden walkways stand on their trees and one passes beneath them. The raptors' bushes are round, great ferns bow out of their beds, and among the bones the crystals stand tall over pits with upright walls. Shadows have soft edges instead of squares,
   and lamps shine beneath trees and walkways.
+- 3D maps, windows: the light has the shape of its window. Bars and twigs throw streaks into the dust and a pattern onto the floor, and stained glass
+  casts its colours on floor and tables.
 - 3D maps, castles: stairs that run sideways are even flights now, no heaps of planks. The two throne halls have their four levels, and the clock tower
   stands before its sky, with a level bridge that leads to its door. The great staircase of the castle climbs landing over landing.
   The old town has upright walls, buttresses, bridges and pennants on ropes, its market has a stage and three wagons on wheels, the half-timbered houses have straight walls, roofs and dormers, the sewer and the pipe maze are stone blocks with straight gutters and pipes, and pillars, battlements and statues stand whole. Autumn trees and whole woods stand upright on their trunks, and nobody sinks into the well's garden any more. Gourds hide nobody who stands before them, and the river in the dark cave is one sheet of water. Urns, pots, chests and metal bowls are things of their own now: opening one no longer bends the rock beside it. The floor of the temple's halls goes on beneath the heads of the columns, and the sewer's gutters run straight.

@@ -45,11 +45,11 @@ Coordinates are room pixels. "(code)" and "(shape)" say where the cause was foun
 | `0x09` | 3 | 4 | Decks still dark |
 | `0x0A` | 2 | 4 | All gates and buttresses are models, looked at along both walls |
 | `0x0B` | 2 | 4 | Front wall with battlements and spikes, buttresses and porches are models; black band and odd square gone |
-| `0x0C` | 4 | – | Side wall's rim kinks at its southern end (inn room only, the others never came into view) |
+| `0x0C` | 4 | – | Side wall's rim kinks at its southern end (inn room only, the others never came into view). Its three windows throw rays and a patch of light in the shape of their arches (2026-12-26) |
 | `0x0D` | 3 | 4 | The heaps of rubble and the great pillars stand upright. One red square of carpet beside the armours' heads at the great pillars (one sheet cannot hold armour and pillar at the same dot) |
 | `0x0E` | 2 | 3 | Black dashes along the stairs' edge 480,150 to 200; chairs behind the table lean a little |
 | `0x0F` | 2 | 3 | Pillars round 670,540, black wedges in the archways (bug 90), thin black lines in the dark round 600,120 |
-| `0x10` | 3 | 4 | Middle window bleached |
+| `0x10` | 3 | 4 | Middle window bleached. The windows throw their colours down the hall (2026-12-26) |
 | `0x11` | 3 | 4 | Nothing noted: the green flame and the hood are right again |
 | `0x12` | 3 | 4 | The northern door is an archway one walks through. A faint second line of its arch lies in the passage |
 | `0x13` | 2 | 3 | Black slits west of the stairs, 176 to 190,90 to 215 (not tried) |
@@ -112,7 +112,7 @@ Coordinates are room pixels. "(code)" and "(shape)" say where the cause was foun
 | `0x4D` | 3 | 4 | Torches, drapes and flags hang whole before the wall, no orange flood |
 | `0x4E` | 2 | 4 | All slanting wall ends are models, looked at from six places |
 | `0x4F` | 2 | 3 | Dark box in the ledge, 384 to 400,320 to 352 (one trial, worse); grey band along the rim when seen from the north, 200 to 448,140; stretched rock where the ravine meets the western wall, 192,100 to 140 |
-| `0x51` | 3 | 3 | Those slashes, 290 to 310,60 to 110 at every hut; pale upright planks where the wall steps down a cell, 48 and 208,110 to 150 at every hut; black scratch under some windows, 100 to 140,88 |
+| `0x51` | 3 | 3 | Those slashes, 290 to 310,60 to 110 at every hut; pale upright planks where the wall steps down a cell, 48 and 208,110 to 150 at every hut; black scratch under some windows, 100 to 140,88. The windows shine through their twigs, with a patterned patch on the floor (2026-12-26) |
 | `0x52` | 3 | 4 | The mountain round the pot is one piece from faces, back wall, flanks and teeth; no hovering blocks, no slabs in the sky. One view only, the scene holds the camera |
 | `0x54` | 3 | 4 | The six pipes beside the stairs come down the wall, bend and lie on the ground in one piece; the tube's foot is whole |
 | `0x55` | 3 | 4 | (shape) every rail reaches the next wall top, so no span lies slanting. Not looked at again: the lamps' gold on the canal |
@@ -139,10 +139,10 @@ Coordinates are room pixels. "(code)" and "(shape)" say where the cause was foun
 | `0x6C` | 4 | – | A square of paler grass stands up at 200 to 215,195 to 210 |
 | `0x6D` | 2 | 4 | Boss whole from three places; its shell is one trunk, no water between the parts |
 | `0x6E` | 3 | 4 | As `0x0D` |
-| `0x6F` | 3 | 4 | Torches hang at the walls with their flames, candlesticks stand. Left: the curtain in the north-west corner hangs in strips, 40,120 |
+| `0x6F` | 3 | 4 | Torches hang at the walls with their flames, candlesticks stand. Left: the curtain in the north-west corner hangs in strips, 40,120. Three stained windows cast their colours on the steps and the floor (2026-12-26) |
 | `0x70` | 3 | 4 | Looked at again beside 2D: tower and battlement whole |
 | `0x71` | 2 | 3 | Free pillars are solid up to their black tops, the carpet goes on behind them. Not touched: boards at 560 to 610,440 to 540 with black slits, spikes beside the stairs 1850,720 |
-| `0x72` | 2 | 3 | Tops of the corridor pillars stand at their height, no scraps of carpet under the torches. Left: a dark patch with a toothed edge on the floor at 430 to 458,560 to 640 |
+| `0x72` | 2 | 3 | Tops of the corridor pillars stand at their height, no scraps of carpet under the torches. Left: a dark patch with a toothed edge on the floor at 430 to 458,560 to 640. The tall windows throw their panes' colours on the carpet (2026-12-26) |
 | `0x73` | 3 | 4 | Nothing changed: the bars, the torn pipe and the glow are the steam over the gratings, as in 2D. Left: the sides of the recesses beside the gratings are black |
 | `0x74` | 2 | 3 | Looked at again: as bright as 2D. A veil of mist over cages and skulls; barrels at 640,520 not seen from the two places looked at |
 | `0x75` | 3 | 4 | Looked at again beside 2D: the round ends and the halos of the pipes are in the game's own drawing |
@@ -153,5 +153,5 @@ Coordinates are room pixels. "(code)" and "(shape)" say where the cause was foun
 | `0x7A` | 2 | 3 | Looked at again: fall and slab right. Slime paler than in 2D; paint of the eastern rock streaked beside the stairs, 250,60 to 160 |
 | `0x7B` | 2 | 4 | Crate at 48 to 72,325 split along its edge; ivy in the east lies flat, 1560,500 |
 | `0x7C` | 2 | 4 | Points of roofs that begin on the last rows stand alone in the dark, 440 and 1120,945; rails of the stairs taper at their feet, 1530,600 and 490,430 |
-| `0x7D` | 2 | 4 | Ten houses line by line (`Block`, `Card`): walls whole behind crates, beds and candlesticks, tables and desks stand, one walks through the five arches between the houses. Left: what stands before a southern wall is cut off at its foot, as it is drawn (620,176) |
+| `0x7D` | 2 | 4 | Ten houses line by line (`Block`, `Card`): walls whole behind crates, beds and candlesticks, tables and desks stand, one walks through the five arches between the houses. Left: what stands before a southern wall is cut off at its foot, as it is drawn (620,176). Each window's light has its grid and lies on the patch the game painted (2026-12-26) |
 | `0x7E` | 2 | 3 | Gratings lie on their walls once. Left: machines in the acid too dark, the pipe at 335,160, narrow grey plates beside the walls at 1216 and 1376,350 |

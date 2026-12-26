@@ -422,12 +422,12 @@ static int Alive(const M3dWorld *w, int room, int cell)
 }
 
 /* BG1 behind BG2, there only to be added to it by colour math: daylight on a wall (whether it is added: M3dLightsOfRoom). */
-static int Daylight(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, int cell)
+static int Daylight(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, int cell, int least)
 {
     if (w->apart || (w->bg1[cell] & kPriority) || !(w->bg2[cell] & kPriority)) return 0;
     int n = 0;
     for (int k = 0; k < 16; k++) n += M3dWorldDot(vram, tiles1, w->bg1[cell], (k & 3) * 4 + 1, (k >> 2) * 4 + 1) && M3dWorldDot(vram, tiles2, w->bg2[cell], (k & 3) * 4 + 1, (k >> 2) * 4 + 1);
-    return n >= 6;
+    return n >= least;
 }
 
 /* A light that is only a piece of a lake. */
@@ -445,6 +445,15 @@ static int Apart(const M3dWorld *w, int from)
     enum { kFar = 160 };
     for (int i = from; i < w->emitters; i++)
         for (int k = from; k < i; k++) if (abs(w->emitter[i].x0 - w->emitter[k].x0) < kFar && abs(w->emitter[i].y0 - w->emitter[k].y0) < kFar) return 0;
+    return 1;
+}
+/* Or two in some huts (0x51), and a row of them in one wall (0x0C): all of one height. */
+static int Alike(const M3dWorld *w, int from)
+{
+    for (int i = from; i < w->emitters; i++) {
+        const int wide = w->emitter[i].x1 - w->emitter[i].x0, tall = w->emitter[i].y1 - w->emitter[i].y0;
+        if (wide > 64 || tall < 48 || tall > 64 || tall != w->emitter[from].y1 - w->emitter[from].y0) return 0;
+    }
     return 1;
 }
 
@@ -1448,12 +1457,19 @@ static int Measure(M3dWorld *w, int room, const uint16_t *vram, uint32_t tiles1,
     FindEmitters(w, room, liquid);
     uint8_t *mark = calloc((size_t)(cw * w->cells_h), 1);
     if (mark) {
-        for (int i = 0; i < cw * w->cells_h; i++) mark[i] = (uint8_t)(Shines(w, i) ? kEmitStill : !w->outdoors && Daylight(w, vram, tiles1, tiles2, i) ? kEmitWindow : 0);
+        for (int i = 0; i < cw * w->cells_h; i++) mark[i] = (uint8_t)(Shines(w, i) ? kEmitStill : !w->outdoors && Daylight(w, vram, tiles1, tiles2, i, 6) ? kEmitWindow : 0);
         FindStill(w, mark, kEmitStill);
-        /* A room has a window or two (0x0C, 0x34, 0x3E). Where the rule finds more, BG1 is added to BG2 for something else (0x0E, 0x30, 0x64). */
+        /* A room has a window or two (0x18, 0x34). Where the rule finds more, BG1 is added to BG2 for something else (0x0E, 0x30, 0x64). */
         const int before = w->emitters;
         FindStill(w, mark, kEmitWindow);
-        if (w->emitters - before > kWindows && !Apart(w, before)) w->emitters = before;
+        if (w->emitters - before > kWindows && !Apart(w, before) && !Alike(w, before)) w->emitters = before;
+        /* A narrow arch fills less of the cells its top is in (0x0C). */
+        for (int i = before; i < w->emitters; i++) {
+            M3dEmitter *e = &w->emitter[i];
+            int over = 0;
+            for (int x = e->x0; x < e->x1 && e->y0 >= 16; x += 16) over |= Daylight(w, vram, tiles1, tiles2, (e->y0 / 16 - 1) * cw + x / 16, 2);
+            if (over) e->y0 -= 16;
+        }
         int next = 0, named = 0;
         for (const M3dRough *l; (l = M3dRoughOf(room, &next));) {
             if ((l->kind != kRoughWindow && l->kind != kRoughWell) || w->emitters >= kM3dMaxEmitters) continue;

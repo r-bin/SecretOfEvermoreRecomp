@@ -9,10 +9,9 @@
 
 enum { kM3dMaxLights = 24, kM3dMaxCasters = 48 };
 
-enum { kPanesX = 6, kPanesY = 10 };
-/* Stained glass: the colour of each part of a window against the whole window's, from its upper left corner; where that lies from the
- * light, and its size, in pixels. */
-typedef struct M3dGlass { int stained; float x, y, w, h, part[kPanesY][kPanesX][3]; } M3dGlass;
+/* What a window lets through (soe_maps3d_light.c, Look): its panes, bars and colours dot by dot. x, y: its upper left corner from the light, in pixels;
+ * `look` changes with what is drawn there. */
+typedef struct M3dGlass { const struct M3dPanes *panes; unsigned look; float x, y, w, h; } M3dGlass;
 
 typedef enum { kLightFlame, kLightLiquid, kLightShot, kLightSpell, kLightEffect, kLightAura, kLightWindow, kLightWell, kLightGlow, kLightSpark } M3dLightKind;     /* spark: a painted mark that shines, and burns nothing */
 

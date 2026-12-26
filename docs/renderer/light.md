@@ -17,7 +17,7 @@ The game has no lights, only bright pixels. Each frame the tracker collects them
 | Spell | the spell slots `$7E3564` (stride `$76`, active `+$14`, position `+$48`/`+$4A`) | the slot | **unproven**: no recording here ever made one |
 | Still fire | tiles someone described as shining ([tiles.md](../3d/tiles.md)): embers and hearths are painted once and never change. A candlestick shines at its top; one whose topmost tile is none that shines is out. A sign or a globe on a wall (the cinema's board) shines out over the pavement. Green fire counts too (`0x0D` `0x0F`), also where BG1's wall is added over it. Outdoors a moving thing with as much blue and green as red is a pennant, no flame (`0x62`) | the cluster | seen: the village's fire pit, the hut's hearth |
 | Window | BG1 cells behind BG2 that are there only to be added by colour math: daylight on a wall. Only indoors: outdoors the sun does that. More than two in a room are none unless they lie 160 px or more apart (a room with nine huts): there BG1 is added for something else | the cluster | seen: the hut's window |
-| Window by name | a `Window` line of the room ([world.md](world.md) §4): the halls of `0x0E` `0x0F` `0x14` `0x71` `0x72` `0x7D`, the stairs of `0x75`, the stained glass of `0x10`. Then what the rule above found there does not count | the line | seen |
+| Window by name | a `Window` line of the room ([world.md](world.md) §4): the halls of `0x0E` `0x0F` `0x14` `0x6F` `0x71` `0x72` `0x7D`, the stairs of `0x75`, the stained glass of `0x10`. Then what the rule above found there does not count | the line | seen |
 | Well | a `Well` line: a round opening in the ceiling (`0x6D`). Daylight falls straight down through it (`Shaft`), and shows in the damp air (`Mist`) | the line | seen |
 | Shine | a `Shine` line: a lamp, a display, a heater, a laser gate. Its light has the colour of its bright dots, on either layer, and is there only while there are enough of them: a dark screen gives none (`Shine`). A pale grey-green screen throws green light, purer than painted. The line's number is its reach: 144 px for the heaters of `0x42`, 96 as usual. Below 0 the light lies under a grating and shines upwards (the vents of `0x73`); what one sees of such a glow is painted dark, so less is enough. The dots shine themselves too | the line | seen: `0x42` `0x43` `0x45` `0x46` `0x47` `0x71` `0x73` `0x7E`; `0x00` only while its gates are off |
 | Lifting beam | a `Beam` line, see *The lifting beams* | the line | seen: nine rooms |
@@ -77,11 +77,16 @@ a lake shines from everywhere at once, so it has no hard shadow. Round small isl
 painted with many colours count only where a line calls them pits ([terraces.md](terraces.md)); such a pit is a fire in the floor, and gets one strong warm lamp over
 its middle besides (`M3dLavaLamps`), so whoever stands beside it throws a shadow. Before, one lamp per block of lava threw stripes over the rock.
 
-**A window is a beam, no lamp** (`Beam`, `Dust`): daylight enters through the panes and falls down into the room, growing wider and softer, onto the
-floor and whoever stands in it. Between us and the floor the beam itself shows, in streaks: 14 looks along the line of sight. The panes are the
-brightest thing in the room; the wall around them gets little. As a lamp before the wall it burned the wall white and left the floor dark.
-A pane is wide, so its shadows are soft: each spot looks at five places across it (`SeesWindow`) and is as bright as many of them it sees. Asked of the
-middle alone, furniture cut the patch on the floor into black blocks and stripes. A tall window (more than 48 pixels) shines less by itself, or its picture is lost in white.
+**A window is a beam, no lamp, and the beam has the window's shape** (`Look`, `Beam`, `Dust`, `Through`). Daylight enters through the panes and falls straight down into the room, growing a little wider and softer, onto the
+floor, the tables and whoever stands in it. What bars, lead or twigs keep out stays dark all the way: one sees it as streaks in the dust and as a pattern on the floor. What comes through a coloured pane has that pane's colour.
+- *The panes* (`Look`): once per window its picture is read dot by dot from the tiles on the screen. Light dots are glass, darker ones are bars. That makes a mask in three colours, purer than painted, because the drawing mixes every
+  colour with white glints. It is kept in four softnesses: the further below the window, the softer the one that is asked. Read again when a colour the window uses changes, freed with the room.
+- *Which colour is glass* is plain where the window is painted on the wall. In the rooms where the game adds a layer of light (`0x0C`, `0x18`, `0x34`, `0x51`) one layer holds only light, on the wall below the window too; `PaneOf` finds the
+  colour behind the brightest light, and keeps its patches of some size that lie high enough. Twigs are a dot thin there and count as thicker, or their shadow would be gone before it reaches the floor.
+- *The dust*: 16 looks along the line of sight, only within the beam. *The wall* gets little: as a lamp before the wall a window burned it white and left the floor dark. *The glass itself* shines by its own dots, not by the bars between.
+- *Straight down*, not aslant: below many windows the game painted a patch of light on the floor, and now both patches are one.
+- A pane is wide, so what stands before it throws a soft shadow: each spot looks at five places across it (`SeesWindow`) and is as bright as many of them it sees. Asked of the
+  middle alone, furniture cut the patch on the floor into black blocks and stripes. Dots that are painted bright take less of the light, or a painted patch would turn white.
 
 **The light ends softly in the black** (`FindRoom`, `Room`). Once for a room it is reckoned how far each node is from anything drawn; within 12 pixels the light fades out, node by node (by whole cells its end was a row of squares). Asked anew for every pixel by
 looking round, it fell off in squares. Black is what is black or a grey nearly as dark: dark earth has a hue and is ground (`Unlit` in `soe_maps3d_world.c`).
@@ -147,9 +152,6 @@ Most of a room never moves, so most of its light need not be asked again. What m
 | Fog, mist, sunbeams | asked at every fourth pixel, read in between where that is one surface (`AirOfRow`) |
 
 Two bands that touch may meet at one map pixel. So every second band is lit first and the rest after it (`Job.odd`): no two threads write there at once, and the picture is the same every time.
-
-**Stained glass** (`Glass`, `Through`). A window whose parts differ in hue throws its picture: 6 by 10 fields of the pane, each in its own colour and purer than painted, because the drawing mixes every colour with
-white glints. The beam in the dust and the patch on the floor look up the field they came through. Seen in `0x0E` `0x10` and the tall window of `0x72`. Plain windows (below 0.05 of difference; they measure 0.03) stay one warm light.
 
 **The lifting beams** (`Beam` lines, `src/soe_maps3d_beam.c`). The game paints them flat on the wall, a white shape. The owner found that boring and wanted them gone from the background. The wall
 is whole behind them on BG1, so it is shown without them; the beam itself is drawn after the light, as a column that stands free: a shell of light, bright at its edges, two bands that wind up around it, sparks that rise, and
