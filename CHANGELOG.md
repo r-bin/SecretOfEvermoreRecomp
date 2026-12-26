@@ -17,7 +17,7 @@ One section per release, newest first; the release page shows it. `VERSION` name
   have their own height, so a bush no longer blocks light like a tree. Drawing takes less time.
 - 3D maps, volcano, canyon and swamp: tunnels one walks through, ramps and steep walls in the lava caves, straight pipes that dip where two
   cross, small lava pits that light the cave. On the bug's plain thickets, weeds and bones stand whole on the mud. The canyon and the bug's plain have plateaus
-  whose cliffs stand upright, with the rims and folds they were drawn with, and the sand runs out into the mud. In the
+  whose cliffs stand upright, with the rims, notches and stairs they were drawn with, and the sand runs out into the mud. In the
   swamp the wooden walkways stand on their trees and one passes beneath them. The raptors' bushes are round, great ferns bow out of their beds, and among the bones the crystals stand tall over pits with upright walls. Shadows have soft edges instead of squares,
   and lamps shine beneath trees and walkways.
 - 3D maps, windows: the light has the shape of its window. Bars and twigs throw streaks into the dust and a pattern onto the floor, and stained glass

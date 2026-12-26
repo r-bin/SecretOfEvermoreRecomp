@@ -199,3 +199,4 @@ nothing to do with it. Found by a build with `-fsanitize=address`; then the line
 - **When the heights are right and the picture is not, ask the finished model:** list every triangle whose paint lies at that place, with its mesh. The spikes of `0x3B` had been put down to the two sheets for days; it was a third thing, a card.
 - **What moves is not always alive.** Upper-layer paint that moves became an upright card like a painted animal; in the volcano it is the lava's glow on rock, crust and pipes. One list of all such cards in all rooms showed the 60 wrong ones at once.
 - **`tour.mts` sorts its places from north to south:** the first picture need not be the first place named.
+- **Write the check for the mistake you just found.** One outline in `0x59` ran below a cliff's foot; ten lines that list every such place found four more in the same room, all of them known for weeks as "small slits".

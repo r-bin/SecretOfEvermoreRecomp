@@ -85,14 +85,21 @@ line of the net: so cliffs were combs, slats and boards. Its east, west and nort
 2. **The outline is closed.** Every few rows a dot or three of ground lie between two ledges. Such notches count as rock, and the ragged columns show the whole rock beside them (`moved`). A stone that touches the foot by a few dots is cut off.
 3. **Each cliff is a curtain.** Its columns side by side make a strand; it is cut where its rim or its foot bends, and every piece is one face from the top's height down to the ground's.
    Where two strands lie at different depths, a joint closes the slit.
+   **A notch** needs two walls nobody painted. Its foot is hidden behind the next rock's top: from the last drawn dot one more face goes down towards the lowest ground the cliff touches, as far as the rock before it hides it (`-cleft`).
+   And beside it the top ends sideways at a cliff that lies deeper: the notch's inner side reaches, row by row, from the top's edge to the cliff's surface (`-notch-`). Down to the ground both stood out below rocks that lean. Without them the canyon's western rock stood there in shards (`0x59`, seen from 240,410).
 4. **Each rim is a face too**, 10 dots of the top. So the edge one sees is the drawn one, not the net's.
-5. **The other sides** hang from the edges of the levels, painted with a piece of cliff (`side`). Where the cliff at their end is drawn shorter than the rock is high, they lean as it does.
+5. **The other sides** hang from the edges of the levels, painted with a piece of cliff (`side`). Where the cliff below their southern end is drawn shorter than the rock is high, they lean as it does, also with a piece of top between the two.
 6. **The net** lies flat under all that: each top lifted (`lift`), the ground going on below it, and `stand` for people. Bushes and gourds keep the lower sheet (`things`), an arch keeps its way (`arches`).
+   The ground goes on 20 dots under a top at its own height; when it fell to 0 there, every slit showed a pit of sand.
 
 What a room's program says: the levels as rough outlines, for they need not follow a cliff to the dot (`settle`); the plain ground to go on with under the rock; where the piece for the sides is.
 With `rest` only the rock is described, and all other ground stays with the general rules. In `0x67` the ground under the rock is sand, mud or tar, whichever shows at the rock's foot.
 With `moss` too the rock stands in ground that slopes by those rules (`0x69`): only tops have rims, a foot is calmed over 8 dots, the lower sheet lies level with each top, and nodes without rock are left alone.
 With `seam` a room says where one cliff ends and the next begins, for paint does not tell two dark rocks apart (`0x5A`, front rock and ledge). Its undrawn sides are then faces of the room's own.
+**An outline runs through the cliff, never below its foot**, or a strip of the ground under the rock rises with it and smears. `odd` in the answer of `terraces` lists each place where a top ends to the south without a cliff: print it.
+**Stones that touch a cliff sideways** rise with it as shards. `loose` takes one cell of each such drawing and makes it ground wherever its tile lies.
+**Stairs up a rock are part of the cliff**: give them the kind `CLIFF`, and a ramp with `stand` before all other shapes. As bands of four dots each they counted as slivers and hung in the air as one plate.
+**All that lies on a rock belongs into `things`**, bones and weeds too (`bare` gives their cells), or each lies on a square of other paint, one level lower (`0x67`).
 Levels are as far apart as the cliffs between them are painted tall, or every face leans: 56, 56, 28, 44 and 48 in `0x69`. Heaps of pebbles and lit stones inside a cliff are named by hand.
 With `apart` everything lies on the lower sheet: in a room under leaves (`0x5B`) the upper one is the crowns, with a scroll of its own, and holds no rock.
 `sliver` is the smallest patch that is a level of its own, 420 dots; 40 where a path climbs in narrow slices, or they melt into slabs.
