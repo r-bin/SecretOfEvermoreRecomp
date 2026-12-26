@@ -52,7 +52,7 @@ static void Release(M3dWorld *w)
     free(w->bg1); free(w->bg2); free(w->collision); free(w->moving);
     free(w->level); free(w->ground); free(w->over);
     free(w->tile1); free(w->tile2); free(w->said[0]); free(w->said[1]); free(w->meant); free(w->beside); free(w->pit); free(w->pit_over); free(w->solid); free(w->edged); free(w->relief); free(w->gloom); free(w->marks); free(w->grass); free(w->tinted); free(w->roofed); free(w->hutted); free(w->backing); free(w->plain); free(w->hut_bare);
-    free(w->walk); free(w->cover); free(w->low); free(w->high); free(w->top); free(w->top_down); free(w->crown); free(w->near_top); free(w->rim);
+    free(w->walk); free(w->cover); free(w->low); free(w->high); free(w->top); free(w->top_down); free(w->crown); free(w->near_top);
     memset(w, 0, sizeof *w);
     w->room = -1;
 }
@@ -72,8 +72,7 @@ static int Resize(M3dWorld *w, int cw, int ch)
     w->said[0] = malloc(nodes * sizeof(float)), w->said[1] = malloc(nodes * sizeof(float));
     w->meant = malloc(nodes), w->beside = calloc(nodes, sizeof *w->beside);
     w->pit = calloc(nodes, 1), w->pit_over = calloc(nodes, 1), w->solid = calloc(nodes, sizeof *w->solid), w->edged = calloc(nodes, 1), w->relief = calloc(nodes, sizeof *w->relief), w->gloom = calloc(nodes, sizeof *w->gloom), w->marks = calloc(nodes, 1), w->grass = calloc(cells, 1), w->tinted = calloc(nodes, 1), w->roofed = calloc(cells, 1), w->hutted = calloc(cells, 1), w->backing = calloc(cells, 1), w->plain = calloc(nodes, 1), w->hut_bare = calloc(cells, sizeof *w->hut_bare);
-    w->rim = calloc(nodes, 1);
-    if (w->rim && w->pit && w->pit_over && w->solid && w->edged && w->relief && w->gloom && w->marks && w->tinted && w->grass && w->roofed && w->hutted && w->backing && w->plain && w->hut_bare && w->meant && w->beside && w->said[0] && w->said[1] && w->tile1 && w->tile2 && w->level && w->ground && w->over && w->bg1 && w->bg2 && w->collision && w->moving && w->walk && w->cover && w->low && w->high && w->top && w->top_down && w->crown && w->near_top) return 1;
+    if (w->pit && w->pit_over && w->solid && w->edged && w->relief && w->gloom && w->marks && w->tinted && w->grass && w->roofed && w->hutted && w->backing && w->plain && w->hut_bare && w->meant && w->beside && w->said[0] && w->said[1] && w->tile1 && w->tile2 && w->level && w->ground && w->over && w->bg1 && w->bg2 && w->collision && w->moving && w->walk && w->cover && w->low && w->high && w->top && w->top_down && w->crown && w->near_top) return 1;
     Release(w);
     return 0;
 }
@@ -1463,7 +1462,6 @@ static int Measure(M3dWorld *w, int room, const uint16_t *vram, uint32_t tiles1,
     for (int i = 0; i < gw * gh; i++) stand += w->walk[i];
     if (stand * 50 < gw * gh) memset(w->walk, 1, (size_t)(gw * gh));
     w->edges = painted;
-    M3dStoneRims(w, room, vram, tiles1, tiles2, cgram);
     if (painted) M3dPaintLevels(w, room, paint);
     else if (!M3dTerraces(w, room, vram, tiles1, tiles2, cgram, leaves)) M3dLevels(w);
     FindHuts(w, vram, tiles1, tiles2);
@@ -1514,7 +1512,6 @@ static int Measure(M3dWorld *w, int room, const uint16_t *vram, uint32_t tiles1,
     else if (cliff) M3dTerraceRims(w, leaves);
     for (int i = 0; w->pits && i < gw * gh; i++) if (w->pit[i]) w->low[i] = w->high[i] = w->level[i], hangs[i] = 0;
     for (int i = 0; i < cw * w->cells_h; i++) w->roofed[i] = w->tile1[i] && w->tile1[i]->stands == kHangs && !M3dLeafy(vram, tiles1, w->bg1[i], cgram);
-    M3dStone(w, room, vram, tiles1, tiles2, cgram, hangs);
     M3dRavine(w, room, vram, tiles1, tiles2, hangs);
     w->halls = 0;
     M3dHalls(w, room, hangs, vram, tiles2);
@@ -1771,7 +1768,7 @@ static void Sides(const M3dWorld *w, M3dModel *m, int gx, int gy, const M3dVerte
     const float kIn = 3.5f;
     for (int k = 0; k < 3; k++) {
         const int nx = gx + kSides[k].dx, ny = gy + kSides[k].dy, n = ny * w->nodes_w + nx;
-        if (nx < 0 || nx >= w->nodes_w || ny >= w->nodes_h || (w->face.n && (kSides[k].dx || w->edges == 2 || (w->edges && w->edged[gy * w->nodes_w + gx] & 1)))) continue;      /* FaceSides */
+        if (nx < 0 || nx >= w->nodes_w || ny >= w->nodes_h || (w->face.n && (kSides[k].dx || (w->edges && w->edged[gy * w->nodes_w + gx] & 1)))) continue;      /* FaceSides */
         const float mine = w->high[gy * w->nodes_w + gx], next = w->cover[n] ? w->high[n] : w->low[n], low = w->thick ? fmaxf(next, mine - (float)w->thick) : next;
         if (mine - low <= kEdge) continue;
         M3dVertex up_a = v[kSides[k].a], up_b = v[kSides[k].b];
@@ -1900,7 +1897,6 @@ static int SetAside(const M3dWorld *w, const M3dVertex v[4])
 /* How far down one looks past the edge of a node: to its neighbour, or where that is a front of bare rock, to the front's foot. */
 static float Foot(const M3dWorld *w, int n)
 {
-    if (w->edges == 2) while (w->edged[n] == 1 && n + w->nodes_w < w->nodes_w * w->nodes_h) n += w->nodes_w;
     return w->cover[n] && w->edged[n] != 2 ? w->high[n] : w->low[n];
 }
 
@@ -1966,17 +1962,16 @@ static void FaceSides(const M3dWorld *w, M3dModel *m, int texture)
     for (int gy = w->y / kM3dNode; gy < (w->y + w->view_h) / kM3dNode; gy++)
         for (int gx = w->x / kM3dNode; gx < (w->x + w->view_w) / kM3dNode; gx++) {
             const int own = gy * gw + gx;
-            if (w->edges == 2 ? w->edged[own] == 2 || w->edged[own] == 8 : !(w->edged[own] & 1)) continue;
+            if (!(w->edged[own] & 1)) continue;
             /* A front painted too short for its height, or not at all, goes on down to the ground. */
             if (gy + 1 < w->nodes_h) {
                 const int n = own + gw;
                 const float low = w->cover[n] ? w->high[n] : w->low[n];
-                if (w->high[own] - low > kEdge && w->edged[n] != 2 && (w->edges == 2 || !w->edged[n])) {
+                if (w->high[own] - low > kEdge && !w->edged[n]) {
                     const float x0 = (float)(gx * kM3dNode), x1 = x0 + kM3dNode, h = w->high[own], z = (float)((gy + 1) * kM3dNode) + h;
                     M3dQuad(m, (M3dVertex){ x0, h, z, x0, kFaceTall - h, 0.9f }, (M3dVertex){ x1, h, z, x1, kFaceTall - h, 0.9f },
                             (M3dVertex){ x1, low, z, x1, kFaceTall - low, 0.9f }, (M3dVertex){ x0, low, z, x0, kFaceTall - low, 0.9f });
                 }
-                if (w->edges == 2 && w->edged[own] == 1) continue;       /* a front has no depth: the side is that of the top behind it */
             }
             for (int s = -1; s <= 1; s += 2) {
                 const int nx = gx + s, n = own + s;
@@ -2025,7 +2020,7 @@ static void Below(const M3dWorld *w, M3dModel *m, int texture)
 static void Under(const M3dWorld *w, M3dModel *m, int gx, int gy, const M3dVertex v[4], const float *height)
 {
     const int gw = w->nodes_w, own = gy * gw + gx, south = own + gw;
-    if (gy + 1 >= w->nodes_h || (w->edges == 2 ? w->edged[south] == 2 || w->edged[south] == 8 : !(w->edged[south] & 1 || w->edged[south] & 4))) return;
+    if (gy + 1 >= w->nodes_h || !(w->edged[south] & 1 || w->edged[south] & 4)) return;
     const float mine = height[own];
     float far = w->high[south] - mine;
     if (far <= kEdge) return;
@@ -2208,7 +2203,7 @@ static void Sheet(const M3dWorld *w, M3dModel *m, int texture, const float *heig
             if (edged == 4 && all) PipeSides(w, m, gx, gy, v);
             if (all && !w->flat && w->edged[gy * w->nodes_w + gx] & 1) Sides(w, m, gx, gy, v);
             /* Below a rim of bare rock the ground goes on too: the rim's own paint has holes. */
-            if (w->edges == 2 ? !w->flat && !hide && w->edged[gy * w->nodes_w + gx] != 1 && w->edged[gy * w->nodes_w + gx] != 2 : all && !w->flat && !w->edged[gy * w->nodes_w + gx]) Under(w, m, gx, gy, v, w->edges == 2 && all ? w->high : w->low);
+            if (all && !w->flat && !w->edged[gy * w->nodes_w + gx]) Under(w, m, gx, gy, v, w->low);
             const int pit = !w->flat && w->pits && w->pit[gy * w->nodes_w + gx] && (w->pits != 2 || !only || w->pit_over[gy * w->nodes_w + gx]);
             for (int k = 0; pit && k < 4; k++) v[k].y -= Depth(w, gx, gy, k), v[k].z = v[k].v + v[k].y;
             if (pit && !only) PitSides(w, m, gx, gy, v);

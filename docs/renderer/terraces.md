@@ -81,15 +81,8 @@ where it is. In a room told by colour nothing of the rock is an animal, whatever
 
 ## Bare rock
 
-`src/soe_maps3d_stone.c`, for `0x59` and `0x67`: grey rock on both layers, where neither walking nor a wall's colour of its own tells the plateau from its front. The
-line `kRoughStone` names the palettes of rock and of ground. Then the light decides:
-
-1. **Tops and fronts.** What is as light as the rock one walks on is a top, clearly darker rock is a front. Single dark nodes are cracks, tiny islands loose stones.
-2. **Fronts** stand on the ground south of them, one cliff tall, or as tall as the highest floor beside them. Without a top north of it a front is only a rim.
-3. **Tops** get their level from `kRoughLevel` points; the part one walks on and the part one cannot reach are filled apart.
-4. **Every side is upright** and shows rock. No floor flows from one level to the next but over a ramp (`Parted`).
-
-A new room of this kind needs one line for the rock and a point for each level. Look at its [height map](../3d/heights/README.md) first.
+Grey rock on both layers, where neither walking nor a wall's colour of its own tells the plateau from its front: `0x59` and `0x67`. Its tops and cliffs are read off the paint and built from faces,
+see [faces.md](faces.md#cliffs). The rule of the first days (`soe_maps3d_stone.c`, light and dark nodes of 4 dots) is gone.
 
 ## Grass one can cut
 
