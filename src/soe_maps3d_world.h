@@ -90,7 +90,7 @@ int M3dShapeBack(int room, int *next, float v[6]);
  * A hole dug so deep, its edges turned by 45 degrees: its northern and its southern corner. A piece of the rim of a ravine, from west to east.
  * A piece of a chasm between two floors: from its upper edge the wall falls, by so much at most; 0: it goes on level, a ledge down there.
  * A window or an opening with daylight behind it: its panes. v: how far its light reaches, 0 as usual.
- * A cuboid: the drawing of its top and, below that, its front, v rows high; below 0: people walk on it. A cutout that stands upright, its foot v above the ground.
+ * A cuboid: the drawing of its top and, below that, its front, v rows high; below 0: people walk on it; `colours` rows from its foot: a doorway. A cutout that stands upright, its foot v above the ground.
  * A part of a creature that stands upright on the foot of its lowest part, swollen by v towards us (soe_maps3d_boss.c); a grating so high over the
  * water that is painted with `colours`; a round opening in the ceiling with daylight over it: the place on the floor right below.
  * A pipe on BG1 in the colours of `colours`, straight or bent: round, cut out along its outline, its lowest row v above the ground.
@@ -110,6 +110,8 @@ typedef struct M3dRough { uint8_t room, kind; int16_t x0, y0, x1, y1, v; uint8_t
 const M3dRough *M3dRoughOf(int room, int *next);      /* the next line of this room after *next (start at 0), or NULL */
 
 enum { kM3dArt, kM3dGrid, kM3dShape, kM3dBones, kM3dViews };      /* bones: the lines of the shape alone (soe_maps3d_bones.c); the room itself is painted as art */
+
+#define kM3dCeiling 1000.0f          /* w->top of a wall inside: no light gets over it */
 
 /* A place in the room whose graphic keeps changing and has the colours of fire or magic. */
 enum { kM3dStone = 1, kM3dShining = 2, kM3dBeam = 4, kM3dHeaven = 8, kM3dMaybeHeaven = 16, kM3dHeavenOver = 32 /* BG1's dots there too */ };      /* stone of a hall's block (M3dHalls); a lamp or a display; the painted beam that is left out; painted sky, which no lamp lights and no shadow falls on; the same, but only its light blue and white dots */

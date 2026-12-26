@@ -36,7 +36,6 @@ enum { kBank7F = 0x10000, kCellsW = 0x08EE, kCellsH = 0x08F0, kPriority = 0x2000
 #define kTallThing 48.0f         /* a known tile of a pillar, a wall, a tree */
 #define kCrown 72.0f
 #define kCanopy 44.0f
-#define kCeiling 1000.0f
 #define kTear 24.0f
 #define kSide 0.62f              /* the light on a side nobody painted */
 
@@ -1089,7 +1088,7 @@ static void Occupy(M3dWorld *w, const uint8_t *hangs, const uint8_t *ledge)
                 if (k && (jet || body[cell])) continue;
                 const float h = k ? w->high[i] : w->low[i];
                 /* Inside, walls reach the ceiling: no light gets over them. What stands before one does not. */
-                const float top = !w->outdoors && !(k && h > w->low[i] + kM3dNode) && (w->ground[i] == kM3dWall || w->ground[i] == kM3dVoid) && h > w->level[i] + 12 ? kCeiling : h;
+                const float top = !w->outdoors && !(k && h > w->low[i] + kM3dNode) && (w->ground[i] == kM3dWall || w->ground[i] == kM3dVoid) && h > w->level[i] + 12 ? kM3dCeiling : h;
                 if (h > w->tallest) w->tallest = h;
                 if (h < 2 || (k && (!w->cover[i] || hangs[i] == kM3dHangs || hangs[i] == kM3dSmall))) continue;   /* a canopy with nothing under it lets light through */
                 const int z = y + (int)(h / kM3dNode);

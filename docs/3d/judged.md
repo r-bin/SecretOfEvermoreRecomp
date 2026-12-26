@@ -11,13 +11,13 @@ the left, 3D on the right) and did not know what had been repaired. After them f
 | Rating | 5 | 4 | 3 | 2 | 1 |
 |---|---|---|---|---|---|
 | Judge, 122 rooms | 0 | 8 | 63 | 50 | 1 |
-| with the repairers' own ratings where there is one, 2026-12-26 | 0 | 52 | 69 | 1 | 0 |
+| with the repairers' own ratings where there is one, 2026-12-26 | 0 | 53 | 69 | 0 | 0 |
 
 **No room is a 5.** Not judged: `0x15` (a test map) and the four flat pictures `0x50` `0x53` `0x61` `0x6A`.
 
 ## What to do next
 
-1. The one room that is still at 2, below: `0x7D`. Then the threes from `0x54` `0x55` `0x56` `0x5A` `0x60` on, which nobody has repaired yet; `0x52` is half done.
+1. No room is at 2 any more. The threes from `0x54` `0x55` `0x56` `0x5A` `0x60` on, which nobody has repaired yet; `0x52` is half done.
 2. The other rooms with cliffs (`0x07` `0x25` `0x5A` `0x5B` `0x5C` `0x69` and more): their sides are still slopes and their rims combs. `0x59` and `0x67` have theirs from
    [`cliffs.mts`](../renderer/faces.md#cliffs) now, which reads them off the paint. What a sheet cannot do at all (slanting wall ends, wagons, balconies) is modelled as faces too.
 3. `0x3B`: orange spikes where the shore steps down a cell; `0x3E`: the lower half of both jets (faces cured the same in `0x4C`); `0x39`: the clock tower has no western side.
@@ -151,5 +151,5 @@ Coordinates are room pixels. "(code)" and "(shape)" say where the cause was foun
 | `0x7A` | 2 | 3 | Looked at again: fall and slab right. Slime paler than in 2D; paint of the eastern rock streaked beside the stairs, 250,60 to 160 |
 | `0x7B` | 2 | 4 | Crate at 48 to 72,325 split along its edge; ivy in the east lies flat, 1560,500 |
 | `0x7C` | 2 | 4 | Points of roofs that begin on the last rows stand alone in the dark, 440 and 1120,945; rails of the stairs taper at their feet, 1530,600 and 490,430 |
-| `0x7D` | 2 | – | Pale slabs of wall stand free as spikes: 1235,40 to 130, 1035,480, 100,1090, 420,770 to 850; white splinters at the table 60,930 to 1000 |
+| `0x7D` | 2 | 4 | Ten houses line by line (`Block`, `Card`): walls whole behind crates, beds and candlesticks, tables and desks stand, one walks through the five arches between the houses. Left: what stands before a southern wall is cut off at its foot, as it is drawn (620,176) |
 | `0x7E` | 2 | 3 | Gratings lie on their walls once. Left: machines in the acid too dark, the pipe at 335,160, narrow grey plates beside the walls at 1216 and 1376,350 |

@@ -211,6 +211,7 @@ void M3dLightsOfRoom(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, u
             if (at && w->high[near] + (float)((k / 3 - 1) * kM3dNode) > h) h = w->high[near] + (float)((k / 3 - 1) * kM3dNode);
         }
         if (e->kind == kEmitFlame) M3dPropsFlame(x, y, &h);
+        if (window) M3dBlockFront(x, y, &h);
         /* A fire in a bowl or a ring of stones shines over its rim. */
         const int still = e->kind == kEmitStill, low = h < w->level[node] + 20, sign = still && !low && !w->cover[node];   /* on the wall itself */
         /* A flame hangs in front of its wall; a liquid shines from its surface. */

@@ -1110,8 +1110,10 @@
 { 0x7D, kRoughWindow, 272, 848, 304, 880, 0 },
 { 0x7D, kRoughWindow, 320, 848, 352, 880, 0 },
 { 0x7D, kRoughFlat, 832, 688, 944, 704, 0 },   /* a kitchen: the floor begins at the foot of the wall, */
-{ 0x7D, kRoughCard, 832, 672, 864, 692, 12, 0 },   /* a crate */
-{ 0x7D, kRoughCard, 912, 672, 944, 692, 12, 0 },   /* and barrels stand on it: the wall bent round them and tore its windows */
+{ 0x7D, kRoughCard, 832, 672, 864, 704, 0, 0 },   /* a crate */
+{ 0x7D, kRoughCard, 912, 672, 944, 704, 0, 0 },   /* and barrels stand on it: the wall bent round them and tore its windows */
+{ 0x7D, kRoughBlock, 832, 520, 864, 688, 56 },
+{ 0x7D, kRoughBlock, 912, 520, 944, 688, 56 },
 { 0x7D, kRoughCard, 944, 592, 1008, 640, 80, 1 << 6 },   /* four of the chimneys, each one piece on the foot of its fire */
 { 0x7D, kRoughCard, 944, 640, 992, 672, 48, 1 << 6 },
 { 0x7D, kRoughCard, 944, 672, 992, 708, 12, 1 << 6 },
@@ -1157,6 +1159,98 @@
 { 0x7D, kRoughCard, 128, 432, 144, 464, 0, 0 },
 { 0x7D, kRoughBlock, 384, 992, 432, 1036, 12 },   /* and two tables with weapons */
 { 0x7D, kRoughBlock, 464, 992, 512, 1036, 12 },
+{ 0x7D, kRoughBlock, 368, 304, 432, 346, 10 },   /* the table of weapons, and the one with six cases beside its planks, */
+{ 0x7D, kRoughBlock, 368, 704, 464, 747, 11 },
+{ 0x7D, kRoughBlock, 48, 304, 112, 330, 12 },   /* two desks, each with a part that runs north */
+{ 0x7D, kRoughBlock, 96, 278, 112, 316, 12 },
+{ 0x7D, kRoughBlock, 48, 848, 112, 874, 12 },
+{ 0x7D, kRoughBlock, 96, 822, 112, 860, 12 },
+{ 0x7D, kRoughCard, 432, 304, 464, 346, 0, 0 },   /* suits of armour, one behind another: they stood in one long blue cloth */
+{ 0x7D, kRoughCard, 480, 368, 512, 384, 28, 0 },
+{ 0x7D, kRoughCard, 480, 400, 512, 416, 28, 0 },
+{ 0x7D, kRoughCard, 480, 416, 512, 432, 28, 0 },
+{ 0x7D, kRoughCard, 480, 432, 512, 448, 28, 0 },
+{ 0x7D, kRoughCard, 480, 448, 512, 464, 28, 0 },
+{ 0x7D, kRoughCard, 480, 464, 512, 508, 0, 0 },
+{ 0x7D, kRoughCard, 368, 720, 400, 736, 28, 0 },
+{ 0x7D, kRoughCard, 368, 736, 400, 752, 28, 0 },
+{ 0x7D, kRoughCard, 368, 752, 400, 768, 28, 0 },
+{ 0x7D, kRoughCard, 368, 768, 400, 784, 28, 0 },
+{ 0x7D, kRoughCard, 368, 784, 400, 816, 12, 0 },
+{ 0x7D, kRoughCard, 496, 720, 528, 736, 28, 0 },
+{ 0x7D, kRoughCard, 496, 736, 528, 752, 28, 0 },
+{ 0x7D, kRoughCard, 496, 752, 528, 768, 28, 0 },
+{ 0x7D, kRoughCard, 496, 768, 528, 784, 28, 0 },
+{ 0x7D, kRoughCard, 496, 784, 528, 816, 12, 0 },
+{ 0x7D, kRoughBlock, 112, 216, 144, 288, 56, 48 },   /* four doors with a dark way behind them, drawn on the wall: the way ran on through the wall and out of the house */
+{ 0x7D, kRoughBlock, 880, 216, 912, 288, 56, 48 },
+{ 0x7D, kRoughBlock, 432, 824, 464, 896, 56, 48 },
+{ 0x7D, kRoughBlock, 112, 760, 144, 832, 56, 48 },
+{ 0x7D, kRoughCard, 416, 864, 432, 912, 0, 0 },   /* what stands before the last of them, */
+{ 0x7D, kRoughCard, 464, 864, 480, 912, 0, 0 },
+{ 0x7D, kRoughBlock, 400, 816, 432, 896, 56 },   /* the wall on both sides of that door, */
+{ 0x7D, kRoughCard, 400, 880, 416, 912, 0, 0 },
+{ 0x7D, kRoughBlock, 96, 216, 112, 288, 56 },   /* and beside two others, behind a desk */
+{ 0x7D, kRoughBlock, 96, 760, 112, 832, 56 },
+{ 0x7D, kRoughBlock, 464, 816, 528, 896, 56 },
+{ 0x7D, kRoughCard, 480, 880, 496, 912, 0, 0 },
+{ 0x7D, kRoughCard, 496, 864, 512, 912, 0, 0 },
+{ 0x7D, kRoughCard, 512, 896, 528, 912, 0, 0 },
+{ 0x7D, kRoughCard, 1040, 128, 1072, 176, 0, 0 },   /* crates and a chest before a window, and the wall behind them */
+{ 0x7D, kRoughCard, 1072, 136, 1104, 160, 0, 0 },
+{ 0x7D, kRoughBlock, 1040, 32, 1088, 144, 56 },
+{ 0x7D, kRoughGap, 1088, 208, 1168, 224, -56 },
+{ 0x7D, kRoughBlock, 608, 176, 656, 448, 56 },   /* two crates, a barrel and a candlestick beside each flight of stairs */
+{ 0x7D, kRoughCard, 608, 432, 640, 448, 16, 0 },
+{ 0x7D, kRoughCard, 608, 448, 640, 480, 0, 0 },
+{ 0x7D, kRoughCard, 640, 432, 656, 464, 0, 0 },
+{ 0x7D, kRoughCard, 656, 416, 672, 464, 0, 0 },
+{ 0x7D, kRoughBlock, 624, 520, 672, 848, 56 },
+{ 0x7D, kRoughCard, 624, 832, 656, 848, 16, 0 },
+{ 0x7D, kRoughCard, 624, 848, 656, 880, 0, 0 },
+{ 0x7D, kRoughCard, 656, 832, 672, 864, 0, 0 },
+{ 0x7D, kRoughCard, 672, 816, 688, 864, 0, 0 },
+{ 0x7D, kRoughCard, 816, 416, 832, 464, 0, 0 },   /* candlesticks beside a wall that begins there: it bent round them */
+{ 0x7D, kRoughCard, 832, 816, 848, 864, 0, 0 },
+{ 0x7D, kRoughCard, 1536, 512, 1552, 560, 0, 0 },
+{ 0x7D, kRoughFlat, 432, 288, 448, 304, 0 },
+{ 0x7D, kRoughBlock, 432, 32, 464, 288, 56 },   /* the wall behind a clock and a barrel */
+{ 0x7D, kRoughCard, 448, 272, 464, 304, 0, 0 },
+{ 0x7D, kRoughCard, 480, 384, 512, 400, 44, 0 },   /* the beam goes on between the suits of armour */
+{ 0x7D, kRoughFlat, 1664, 576, 1696, 616, 0 },   /* barrels before the southern wall: it rose round them */
+{ 0x7D, kRoughCard, 1664, 592, 1696, 608, 0, 0 },
+{ 0x7D, kRoughBlock, 1392, 472, 1424, 544, 56, 48 },   /* the fifth such door, its pillars and a barrel, */
+{ 0x7D, kRoughBlock, 1376, 472, 1392, 544, 56 },
+{ 0x7D, kRoughBlock, 1424, 472, 1456, 544, 56 },
+{ 0x7D, kRoughCard, 1440, 528, 1456, 560, 0, 0 },
+{ 0x7D, kRoughFlat, 1376, 544, 1392, 560, 0 },
+{ 0x7D, kRoughSide, 1344, 500, 1376, 540, 0 },   /* bare stone for the sides of the walls: curtains hung there */
+{ 0x7D, kRoughBlock, 1328, 32, 1392, 144, 56 },   /* the wall behind a bed and two candlesticks, */
+{ 0x7D, kRoughCard, 1328, 112, 1344, 160, 0, 0 },
+{ 0x7D, kRoughBlock, 1456, 32, 1520, 144, 56 },
+{ 0x7D, kRoughCard, 1456, 128, 1504, 160, 0, 0 },
+{ 0x7D, kRoughCard, 1504, 112, 1520, 160, 0, 0 },
+{ 0x7D, kRoughCard, 1344, 128, 1392, 160, 0, 0 },
+{ 0x7D, kRoughBlock, 1616, 240, 1648, 384, 56 },   /* and behind a crate */
+{ 0x7D, kRoughCard, 1616, 368, 1648, 400, 0, 0 },
+{ 0x7D, kRoughBlock, 1408, 166, 1440, 202, 11 },   /* tables with food and one with books, their chairs, and what a kitchen works on: all of it lay flat on the floor */
+{ 0x7D, kRoughBlock, 1536, 416, 1568, 458, 11 },
+{ 0x7D, kRoughCard, 1536, 432, 1552, 464, 0, 1 << 1 },
+{ 0x7D, kRoughCard, 1568, 416, 1584, 448, 0, 0 },
+{ 0x7D, kRoughBlock, 1632, 544, 1696, 582, 8 },
+{ 0x7D, kRoughBlock, 816, 320, 848, 359, 8 },
+{ 0x7D, kRoughCard, 816, 336, 832, 368, 0, 1 << 1 },
+{ 0x7D, kRoughCard, 848, 320, 864, 352, 0, 0 },
+{ 0x7D, kRoughBlock, 912, 448, 976, 488, 8 },
+{ 0x7D, kRoughBlock, 1072, 448, 1152, 488, 8 },
+{ 0x7D, kRoughCard, 1104, 432, 1120, 464, 8, 0 },
+{ 0x7D, kRoughCard, 1104, 464, 1120, 496, 0, 1 << 1 },
+{ 0x7D, kRoughCard, 1088, 432, 1104, 448, 0, 0 },
+{ 0x7D, kRoughCard, 1152, 448, 1168, 480, 0, 0 },
+{ 0x7D, kRoughBlock, 832, 720, 864, 760, 8 },
+{ 0x7D, kRoughCard, 832, 736, 848, 768, 0, 1 << 1 },
+{ 0x7D, kRoughCard, 864, 720, 880, 752, 0, 0 },
+{ 0x7D, kRoughBlock, 928, 848, 992, 888, 8 },
 { 0x54, kRoughHall, 0, 0, 0, 0, 72 },
 { 0x54, kRoughFlat, 0, 0, 96, 528, 0 },   /* the black outside is as low as the halls: it lay at 26 and lifted the walls beside it */
 { 0x54, kRoughFlat, 96, 288, 640, 464, 0 },

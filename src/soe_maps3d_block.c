@@ -13,14 +13,14 @@
 /* The upper board, the lower one and the post of a sign in the woods, on BG2 with the leaves around it: those are the first six colours. */
 static const uint32_t kSign[3] = { 0xDB1CD9C3, 0x83BF3A83, 0x906942B8 };
 static const uint32_t kPost = 0x906942B8;
-enum { kMaxBlocks = 24, kMaxCards = 96, kLeafColours = 6, kThick = 2, kStep = 16 };
+enum { kMaxBlocks = 64, kMaxCards = 96, kLeafColours = 6, kThick = 2, kDoorDeep = 16 /* pixels of wall round a doorway */, kStep = 16 };
 enum { kMaxTubes = 24, kTubeNodes = 768, kLeastRadius = 8, kOnWall = -1 };      /* kOnWall: a cutout's v, it hangs just before the wall */
-typedef struct Rect { int x0, y0, x1, y1, h, sign; float ground; int tube, colours, wall; } Rect;      /* tube: its number + 1 */
+typedef struct Rect { int x0, y0, x1, y1, h, sign; float ground; int tube, colours, wall; } Rect;      /* tube: its number + 1; colours of a block: how many rows from its foot are a doorway */
 /* A pipe is as thick as it is painted: a rectangle is as wide as its pipe, or a net of the usual thin ones. */
 static int Radius(const Rect *r) { return r->x1 - r->x0 == 48 && r->y1 - r->y0 > 48 ? 24 : kLeastRadius; }
 static float s_swell[kMaxTubes][kTubeNodes];      /* per corner of a tube's net: how far it comes towards us */
 static Rect s_block[kMaxBlocks], s_card[kMaxCards];
-static int s_blocks, s_cards;
+static int s_blocks, s_cards, s_hall;       /* s_hall: how high the walls of a hall are (soe_maps3d_hall.c) */
 
 static int In(const Rect *r, int x, int y) { return x >= r->x0 && x < r->x1 && y >= r->y0 && y < r->y1; }
 
@@ -66,9 +66,10 @@ static void Swell(const M3dWorld *w, Rect *r, const uint16_t *vram, uint32_t til
 void M3dBlocksFind(const M3dWorld *w, int room, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2)
 {
     int next = 0, tubes = 0;
-    s_blocks = s_cards = 0;
+    s_blocks = s_cards = s_hall = 0;
     if (w->veil) return;
     for (const M3dRough *l; (l = M3dRoughOf(room, &next));) {
+        if (l->kind == kRoughHall) s_hall = l->v;
         const int wall = l->kind == kRoughCard && l->v == kOnWall;
         /* While a room changes, its number is new and the map in memory may still be the smaller one before. */
         const Rect r = { l->x0, l->y0, l->x1 < w->w ? l->x1 : w->w, l->y1 < w->h ? l->y1 : w->h, wall ? 0 : l->v, 0, 0, 0, l->colours, wall };
@@ -170,7 +171,10 @@ int M3dBlockDot(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32
         *under = two;
         return 1;
     }
-    return BlockAt(x, y) ? 2 : 0;
+    const Rect *b = BlockAt(x, y);
+    /* The front of a doorway is a cutout: open where BG1 has no arch, and the floor of BG2 stays on the ground. */
+    if (b && b->colours && y >= b->y1 - abs(b->h) && (one || y < b->y1 - b->colours)) { *under = two; return 1; }
+    return b ? 2 : 0;
 }
 
 void M3dBlockShade(M3dWorld *w, int x0, int x1, float z0, float z1, float top)
@@ -195,7 +199,11 @@ void M3dBlocksStand(M3dWorld *w)
                 const int i = y / kM3dNode * w->nodes_w + x / kM3dNode;
                 w->low[i] = w->high[i] = b->ground, w->level[i] = b->ground + (b->h < 0 && y < b->y1 - high ? (float)high : 0);
             }
-        M3dBlockShade(w, b->x0, b->x1, (float)(b->y0 + high) + b->ground, (float)b->y1 + b->ground, b->ground + (float)high);
+        /* A piece of a hall's wall reaches the ceiling as the rest of it does: window light lay on it as a grey plate. */
+        b->wall = s_hall && !w->outdoors && high >= s_hall;
+        const float tallest = fmaxf(w->tallest, b->ground + (float)high);
+        if (!b->colours) M3dBlockShade(w, b->x0, b->x1, (float)(b->y0 + high) + b->ground, (float)b->y1 + b->ground, b->wall ? kM3dCeiling : b->ground + (float)high);
+        w->tallest = tallest;
     }
     for (int n = 0; n < s_cards; n++) {
         Rect *c = &s_card[n];
@@ -234,6 +242,13 @@ void M3dBlocksStand(M3dWorld *w)
     }
 }
 
+/* How high the front of a block is where this dot of it is painted; h stays where no block is. */
+void M3dBlockFront(float x, float y, float *h)
+{
+    const Rect *b = BlockAt((int)x, (int)y);
+    if (b) *h = b->ground + fminf((float)abs(b->h), (float)b->y1 - y);
+}
+
 static int Seen(const M3dWorld *w, const Rect *r) { return r->x0 < w->x + w->view_w && r->x1 > w->x && r->y0 < w->y + w->view_h && r->y1 > w->y; }
 
 /* A face of the drawing, in pieces: x from .. to, rows from .. to; `flat` on top at height h, else upright on the row z. */
@@ -246,6 +261,25 @@ static void Face(M3dModel *m, const Rect *r, int y0, int y1, int level, float h,
             M3dQuad(m, (M3dVertex){ (float)x, a, za, (float)x, (float)y, light }, (M3dVertex){ (float)xe, a, za, (float)xe, (float)y, light },
                     (M3dVertex){ (float)xe, b, zb, (float)xe, (float)ye, light }, (M3dVertex){ (float)x, b, zb, (float)x, (float)ye, light });
         }
+}
+
+/* Its top begins as far south as it is high. What lies before it no picture shows: the floor goes on, mirrored, as it does before the rest of the wall
+ * (M3dHallGaps). The black of the top lay there once more, grey in the light of a window. */
+static void Before(const M3dWorld *w, M3dModel *m, const Rect *b, float g, float top)
+{
+    enum { kMost = 16 };         /* nodes of floor that are taken */
+    for (int x = b->x0; x < b->x1; x += kM3dNode) {
+        int run = 0;
+        while (run < kMost && b->y0 / kM3dNode > run && fabsf(w->low[(b->y0 / kM3dNode - run - 1) * w->nodes_w + x / kM3dNode] - g) < 1) run++;
+        const float leg = (float)(run * kM3dNode), end = (float)b->y0 + g, x0 = (float)x, x1 = x0 + kM3dNode, y = g + 0.5f;
+        const float deep = b->colours ? (float)(b->y1 - b->colours - b->y0) : top - g;      /* the floor of a doorway is painted */
+        for (float from = 0, to; run && from < deep; from = to) {
+            const float turns = floorf(from / leg), in = from - turns * leg, back = (int)turns & 1 ? -1 : 1, va = (float)b->y0 - (back > 0 ? in : leg - in);
+            to = fminf(fminf(from + kStep, deep), (turns + 1) * leg);
+            const float vb = va - back * (to - from);
+            M3dQuad(m, (M3dVertex){ x0, y, end + from, x0, va, 1 }, (M3dVertex){ x1, y, end + from, x1, va, 1 }, (M3dVertex){ x1, y, end + to, x1, vb, 1 }, (M3dVertex){ x0, y, end + to, x0, vb, 1 });
+        }
+    }
 }
 
 /* What comes towards us rises as much, so from straight above it is where it was painted. */
@@ -274,7 +308,8 @@ void M3dBlocksModel(const M3dWorld *w, M3dModel *m)
         const float g = b->ground, top = g + (float)high;
         if (!Seen(w, b)) continue;
         Face(m, b, b->y0, b->y1 - high, 1, top, 0, 1);
-        Face(m, b, b->y1 - high, b->y1, 0, g, (float)b->y1 + g, 1);
+        if (!b->colours) Face(m, b, b->y1 - high, b->y1, 0, g, (float)b->y1 + g, 1);
+        if (b->wall && !w->flat) Before(w, m, b, g, top);
         for (int side = 0; side < 2 && !w->flat; side++)
             for (int y = b->y0; y < b->y1 - high; y += kStep) {
                 const int ye = y + kStep < b->y1 - high ? y + kStep : b->y1 - high;
@@ -283,7 +318,15 @@ void M3dBlocksModel(const M3dWorld *w, M3dModel *m)
                         (M3dVertex){ x, g, (float)ye + top, u, v - 1, 0.5f }, (M3dVertex){ x, g, (float)y + top, u, v - 1, 0.5f });
             }
     }
-    if (s_cards) M3dBeginMesh(m, 3, 0);
+    int doors = 0;
+    for (int n = 0; n < s_blocks; n++) doors += s_block[n].colours != 0;
+    if (s_cards || doors) M3dBeginMesh(m, 3, 0);
+    for (int n = 0; n < s_blocks && doors; n++) {
+        const Rect *b = &s_block[n];
+        const int high = abs(b->h);
+        if (!b->colours || !Seen(w, b)) continue;
+        for (int d = 0; d <= kDoorDeep && (!d || !w->flat); d += 2) Face(m, b, b->y1 - high + (d ? 2 : 0), b->y1, 0, b->ground, (float)(b->y1 - d) + b->ground, d ? d == kDoorDeep ? 0.7f : 0.45f : 1);
+    }
     for (int n = 0; n < s_cards; n++) {
         const Rect *c = &s_card[n];
         if (!Seen(w, c)) continue;

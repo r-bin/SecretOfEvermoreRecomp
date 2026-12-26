@@ -173,4 +173,6 @@ nothing to do with it. Found by a build with `-fsanitize=address`; then the line
 - **No shadow anywhere in an outdoor room: the program takes it for night.** Its rule counts black nodes; the mansion and the street needed `sun`.
 - **Let the story's scene play, too.** Four rounds had looked at `0x03` with the Boy in it; the scene itself was black for its last third. One picture every 60 frames shows that in ten seconds.
 - **A state from the story has the story's people and masks in it.** To judge a room's shape, make an empty one (`lab.mts empty`).
+- **Where can one walk? Ask the game's collision, not `heights.mts`:** our own lines mark what they cover as floor. Five arches of `0x7D` were nearly closed for good.
+- **A wall that breaks beside a thing: name the wall behind it as a `Block` and the thing as a `Card`.** Ground under a card counts as floor, so the card alone tears the wall.
 - **`flat` above 1 %: run it with the committed code before looking for the fault in your own.**
