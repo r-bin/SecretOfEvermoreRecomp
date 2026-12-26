@@ -18,9 +18,9 @@ Rating scale (strict): **5** nothing to do · **4** small stains · **3** visibl
 | Metric | Count |
 |---|---:|
 | Reviewed / Total | **127 / 127** |
-| Fixed & verified this audit | 10 |
+| Fixed & verified this audit | 11 |
 | Rating 5 / 4 / 3 / 2 / 1 (new strict, by Look) | 5 / 24 / 87 / 11 / 0 |
-| Rating 5 / 4 / 3 / 2 / 1 (new strict, by Net) | 5 / 29 / 69 / 24 / 0 |
+| Rating 5 / 4 / 3 / 2 / 1 (new strict, by Net) | 5 / 30 / 68 / 24 / 0 |
 | Tiers: T1 (`After=3`) / T2 (`After=4`) / T3 (`Judge=4`) / T4 (flat/test) | 42 / 72 / 8 / 5 |
 
 ## Complete 127-room queue (worst → best)
@@ -90,7 +90,7 @@ Rating scale (strict): **5** nothing to do · **4** small stains · **3** visibl
 | 61 | `0x6D` | 2/4 | 0/43/16 | reviewed | 4 | 3 | 0 holes/tears; pale tile scrap N foot (~185,220) & 2 wall patches | 176px rock shaft & flat grating over water solid | 4-part boss pops well (kRoughBody) | Water far brighter teal than 2D (Bug 131); square blue lamp tiles | Clean shaft walls | kRoughSide rock shaft clean | S water tint/lamp reflect + R N foot scraps |
 | 62 | `0x17` | 2/4 | 0/0/0 | reviewed | 2 | 4 | Large striped magenta border holes (y<0, x<0, x>=464); 0 internal | 3-tier bone bridges paper-thin kRoughPlane sheets | Give bridges underside/side thickness | Clean warm Boy-lamp delta (P4-9); 0 ghosts | Widescreen void border magenta holes (P1-3/5-8) | Paper-thin bridge edges without depth | S widescreen border skirt + R bridge thickness |
 | 63 | `0x4A` | 2/4 | 0/0/0 | reviewed | 4 | 3 | 0 holes/tears/jumps; horizontal room mirror seam at x=0/320 (6/9) | kRoughFlat flattens side pipes, S coils/tanks & stairs | Un-flatten side-wall pipes & S coils/tanks | Balanced Boy+Dog lamps inside room; 0 ghosts | Mirror seam past x=0 and x=320 | Flattened side pipes lack 3D sides | S narrow-room border mirror + R rough.inc |
-| 64 | `0x5D` | 2/4 | 0/0/0 | reviewed | 4 | 4 | 0 holes/tears/jumps; razor-clean court walls, merlons, gates & beasts | Walls, barred gates & curved beasts crisp 3D | 4 courtyard trees/bushes suppressed flat by shape.json | Barred gate shadows & parapet occlusion great | 39 clean fills; zero holes | paint side faces clean throughout | Mostly clean · R 4 courtyard trees in 5d/shape |
+| 64 | `0x5D` | 2/4 | 0/0/0 | fixed+verified | 5 | 4 | 0 holes/tears/jumps; razor-clean court walls, merlons, gates, beasts & planters; stray east BG1 tile `4d42` removed | Walls, barred gates, beasts & both 8 px stone planters crisp 3D | 4 `kRoughTree` courtyard trees stand upright (north pair centered in planters `z=400`) | Barred gate shadows, parapet occlusion & planter light great | 41 clean fills; zero holes | Paint side faces clean throughout | R needs-model fixed (`5d/gen.mts` + `rough.inc`, `flat` 0.00%) |
 | 65 | `0x70` | 3/4 | 0/8073/240 | reviewed | 2 | 3 | Striped magenta holes y<0 (P1/3/9); sawtooth arcade posts; Boy clipped P1 | Dramatic -144 bridge drop; jagged arcade posts | Clean arcade columns & roof accents | Boy lamp leaks down thru bridge deck (318,318, Bug 132) | y<0 magenta border holes; black gap clip (574,2) | Severe vertical UV smear on E palace flank (896..1072) | S y<0 skirt/bridge leak + R 70/shape.json |
 | 66 | `0x69` | 3/4 | 0/7941/108 | reviewed | 3 | 4 | 0 holes/tears; orange/yellow cliff-rim jump hatching fans (P1-3/7-8) | Strong cliffs.mts stepped temple (h<=432) | Large non-cuttable border ferns/palms flat | Crisp grass tufts (0 plank shadows); rich dual-lamp light | Seamless widescreen jungle extension | Mild stretch on sloped mossy cliff flanks | R needs-model (cliffs.mts flanks + border palms) |
 | 67 | `0x62` | 3/4 | 0/5815/46 | reviewed | 4 | 4 | 0 holes/tears; spine-w704 slightly clips SE hanging banner (P6) | Wagons, 3D wheels & stage crisp cuboids | Dynamic roof smoke (currently static cards) | Strong balanced lighting; 0 ghosts | Seamless widescreen fills | Mild 16px side-texture repeat on wagon flanks | Mostly clean · R spine-w704 trim in 62/shape |
@@ -176,7 +176,7 @@ Rating scale (strict): **5** nothing to do · **4** small stains · **3** visibl
 | Companion (`Dog`) height/scale desync & floating over void | `0x1A` (P5/P8/P9) | 1.Geom / 4.Shadow | renderer-code | open (P1) |
 | Lamp leaks through bridges/plateaus/roofs/canopies & hard water cutoff | `0x19` `0x1C` `0x21` `0x55` `0x59` `0x67` `0x70` `0x76` `0x7B` | 4.Shadow | renderer-code | open (P0) |
 | Narrow-room horizontal mirroring seam at `x=0` / `x=roomW` | `0x4A` (6/9 panels) | 1.Geom / 5.Holes | renderer-code | open (P1) |
-| `shape.json` suppresses `rough.inc` trees/props (`0x5D` flat trees) | `0x5D` (`0x58` scarab idol fixed via `Hang()` in `soe_maps3d.c`) | 3.PopOut | needs-model | open (P1) |
+| `shape.json` suppresses `rough.inc` trees/props (`0x5D` flat trees) | none (`0x58` scarab idol fixed via `Hang()`; `0x5D` trees were upright via `M3dTreesModel`, planters modelled) | 3.PopOut | needs-model | **fixed+verified** |
 
 ## Direct fixes landed in this audit
 
@@ -189,7 +189,8 @@ Rating scale (strict): **5** nothing to do · **4** small stains · **3** visibl
 | W1.3 | pending | S (renderer-code) | `0x58` | `Hang()` in `src/soe_maps3d.c` allows chains above anchor; `Paint()` in `src/soe_maps3d_world.c` keeps intact `bg2_ground` behind lifted `layers: "1"` panels | `58` P1–3 idol+chains restored (14.3% diff), exit torch slivers 100% gone, `0x57`/`0x68` clean, `flat` `0.00%`, `rooms-3d.test.mts` 14/14 |
 | W1.3b | `d62495a` | R (verified) | `0x14` | Verified on HEAD (`de86462`): pipes, 3 rounded globes, flyers, telescope, stove, crate/barrel & window rays all clean | `flat` `0.67%` (< 1%, down from `1.24%`), 0 holes/tears; no extra edits needed |
 | W1.4 | `f3bf4f3` | R (shape.json) | `0x23` | Lift 18 unlifted north/east/corridor walls + `deep:16` on `east-2` + 17 `clean behind:true` void fills in `23/shape.json` | `survey.mts 23`: jumps **1347→62 (−95.4%)**, tall **124→0**, worst **92→13 px**, `flat` `0.00%`, `rooms-3d.test.mts` 14/14 |
-| W1.5 | pending | S (renderer-code) | `0x2A` | `ColumnLimit()` + `ColumnFold()` + guard `kPastShaft` in `src/soe_maps3d_props.c` | `2a` P2/4/5/6/9 fixed (1.6–5.4% diff), `0x29` clean, `flat` `0.73%`, `rooms-3d.test.mts` 14/14 |
+| W1.5 | `73c85d2` | S (renderer-code) | `0x2A` | `ColumnLimit()` + `ColumnFold()` + guard `kPastShaft` in `src/soe_maps3d_props.c` | `2a` P2/4/5/6/9 fixed (1.6–5.4% diff), `0x29` clean, `flat` `0.73%`, `rooms-3d.test.mts` 14/14 |
+| W1.6 | pending | R (`gen.mts`+`rough.inc`) | `0x5D` | Add 3D 8 px stone planters, center north trees at `z=400`, remove stray BG1 tile `4d42` | `5d` P2–7 crisp (4.4–14.2% diff), 0 holes/tears/jumps, `flat` `0.00%`, `rooms-3d.test.mts` 14/14 |
 
 ## Wave-by-wave detailed findings
 

@@ -696,8 +696,8 @@
 { 0x05, kRoughTree, 110, 704, 210, 810, 0, 1 << 4 },
 { 0x05, kRoughTree, 608, 688, 768, 872, 0, 1 << 4 },
 { 0x05, kRoughTree, 704, 432, 768, 546, 0, 1 << 4 },
-{ 0x5D, kRoughTree, 16, 288, 112, 408, 0, 1 << 7 },   /* four trees at the gate */
-{ 0x5D, kRoughTree, 224, 288, 310, 408, 0, 1 << 7 },
+{ 0x5D, kRoughTree, 16, 288, 112, 400, 0, 1 << 7 },   /* four trees at the gate; north pair root in the planters' centre (z 400) */
+{ 0x5D, kRoughTree, 224, 288, 310, 400, 0, 1 << 7 },
 { 0x5D, kRoughTree, 32, 432, 112, 512, 0, 1 << 7 },
 { 0x5D, kRoughTree, 208, 432, 310, 512, 0, 1 << 7 },
 { 0x4F, kRoughTree, 156, 284, 260, 368, 0, 1 << 3 },   /* the lone tree south of the ravine */

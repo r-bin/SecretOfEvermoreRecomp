@@ -132,7 +132,7 @@ Coordinates are room pixels. "(code)" and "(shape)" say where the cause was foun
 | `0x5A` | 3 | 4 | All rocks from faces, three levels, read off the paint; the river goes on behind the ledge and its bed is sand. Seen from all sides of the ledge. Left: the front rock's northern rim is broken into two or three pieces, 0 to 45,190 to 205 |
 | `0x5B` | 3 | 4 | All cliffs from faces: plateau, ledge and the path that climbs to it from both ends. The leaves lie on the plateau where it is high. The "burnt patches" are the game's own dapples. Left: a small dark step beside the ferns on the ledge |
 | `0x5C` | 3 | 4 | Looked at again beside 2D: the earth path is soft, no squares |
-| `0x5D` | 2 | 4 | The whole court is a model: walls, battlements, both ways out, the stone beasts; looked at from seven places |
+| `0x5D` | 2 | 4 | The whole court is a model: walls, battlements, both ways out, the stone beasts, and both 8 px northern planters with centered trees and stray BG1 tile `4d42` removed (2026-12-26, `flat` 0.00%) |
 | `0x5E` | 2 | 3 | One board past the eastern border, 370,20 to 200 (seen from 266,190); thin slivers at the walls' feet, 16 to 40,470 to 520 and 32,700 to 780; the banisters' feet are painted twice, 150 and 200,320; the scraps in the stairwell not touched |
 | `0x5F` | 3 | 4 | Looked at again beside 2D: no steps of light on the black |
 | `0x60` | 3 | 4 | (code) candlesticks stand on the floor and light the wall without an edge; the slit behind the barrels is closed |
