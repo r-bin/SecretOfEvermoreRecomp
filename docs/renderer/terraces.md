@@ -36,6 +36,11 @@ In `src/soe_maps3d_rough.inc`, in room pixels:
 8. **A gap under a rim** without a line of its own lies one cliff above the next floor south of it. Is it really floor, it needs a `kRoughLevel`.
 9. **Far from every floor** a rock is as high as the nearest rock whose height is known, and one cliff above a floor that goes on behind its rim.
 
+**Give two floors with a painted cliff between them two heights**, even where one never walks from one to the other. `0x4F` had its terrace and its beach both on 0: seen from the beach that
+looked right, seen from the terrace the cliff was a ridge folded into boards. With the terrace a cliff's height up (96: measured from the rim to the foot in the drawing) the general rules above build it,
+and nothing had to be described. When a floor is raised, the room's other lines go with it: the number of a `kRoughFlat` is the floor's height, so an old 0 digs a pit into the terrace. The number of a
+`kRoughBlock` is the block's own height over its floor and stays; raised too, it stood before the ravine as a wall of 96 pixels.
+
 ## By colour: the volcano
 
 In a volcano nearly everything blocks the way: lava, its hardened crust, pipes, walls. Walking says little there, but each material has a palette of its
@@ -58,7 +63,7 @@ own. A line whose last number `colours` is set (bit 0: palette 0) speaks only of
 
 | `kRoughPit` | a pit so deep whose northern wall is painted, in any room: BG2 has the wall and the floor in these colours, BG1 the rim over them. The wall stands on the rim's line, column by column (`WallDepth`); its western and eastern sides get the same paint (`PitWalls`). Whether a side is needed is asked where the ground lies above that piece of floor, one pit's depth further north in the drawing: asked in the same row, diagonal rims grew spikes |
 | `kRoughCut` | a hole someone dug: an outline turned by 45 degrees between its northern and its southern corner, so deep, with walls of 90° (`M3dDug`). `0x2F` |
-| `kRoughEdge` | a piece of the rim of a ravine, from west to east. South of it the wall falls one pixel per row into the dark, at most so deep; on our side of the dark the ground is level again (`M3dRavine`). `0x4F` |
+| `kRoughEdge` | a piece of the rim of a ravine, from west to east. South of it the wall falls one pixel per row into the dark, at most so deep, from the height of the floor behind the rim; that floor goes on up to the rim. On our side of the dark the ground is level again (`M3dRavine`). `0x4F` |
 | `kRoughGap` | the same where the depth is painted nearly black and no colour tells its end: rectangles from north to south, each going on from what lies north of it. The wall falls at most so deep; 0 is a ledge down there (`M3dGaps`). `0x24` `0x29` `0x2D` |
 
 All other colours are wall: upright from the ground south of it, up to the rock above it. `M3dPaints` reads the colours, `M3dPaintSheets` makes the heights.

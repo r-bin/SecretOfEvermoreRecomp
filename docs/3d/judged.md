@@ -26,6 +26,16 @@ the left, 3D on the right) and did not know what had been repaired. After them f
 4. The light: since 2026-12-26 a picture is lifted where its walls make it darker than the ground (`Lift`, [light.md](../renderer/light.md)). Measured in one place of every room against 2D, the darkest are
    `0x30` `0x72` (75 %), `0x2A` (78 %), `0x0F` (81 %); before, sixteen rooms lay below 80 %, the lowest at 63.
 
+**Where the work of 2026-12-26 stopped.** Done that day: the Tinker's things `0x14`, three storeys in `0x17`, castle slits, windows and painted light, the canyon `0x59` and `0x67`, the terrace of `0x4F`. In this order it would go on:
+
+- `0x4F`: what its row names. Its net has more large jumps than before (1028, was 569; no holes): the cliffs are taller, and the ledge, 144 high, meets terrace and walls in bare steps. The ledge wants its own faces (`partly`).
+- `0x24`: black rectangles on the floor beneath pillars and torches, about 40 to 100 px left and right of the Boy at the fourth place of its tour. Cause not looked for.
+- Cliffs that are still slopes with combs at the rim: `0x07` `0x5C` `0x24` `0x29` `0x2E`. First ask whether the levels are said rightly ([terraces.md](../renderer/terraces.md)); only then `cliffs.mts`.
+- `0x71`: the other chambers, boards at 560 to 610,440 to 540, spikes at 1850,720, the furniture.
+- `0x59` left: small slits at the ends of steep rims, the ground behind the plateau's back from 700,250, a light wedge of sand near 40,1060. `0x67` left: thin grey slivers near 110,245, a dark wedge near 240,340. `0x4B`: white splinters at the shore, black slot 160,1424 to 1480.
+- `sun` is missing in outdoor rooms the program may take for night: `0x13` `0x19` `0x1B` `0x1D` `0x1F` `0x20` `0x21` `0x22` `0x25` `0x26` `0x27` `0x33` `0x38` `0x41` `0x5B` `0x5C` `0x66` `0x6C` `0x70` `0x76` `0x7A`. Not looked at one by one.
+- 162 tears are left in all rooms, 141 in `0x3B` and 21 in `0x3F`. `0x4B` looks nearly black in the story: that is the game's own circle of darkness round the Boy.
+
 ## Rooms
 
 Coordinates are room pixels. "(code)" and "(shape)" say where the cause was found.
@@ -110,7 +120,7 @@ Coordinates are room pixels. "(code)" and "(shape)" say where the cause was foun
 | `0x4C` | 2 | 4 | Buttresses, gate and the four jets are models, the wall behind the jets is whole |
 | `0x4D` | 3 | 4 | Torches, drapes and flags hang whole before the wall, no orange flood |
 | `0x4E` | 2 | 4 | All slanting wall ends are models, looked at from six places |
-| `0x4F` | 2 | 3 | Dark box in the ledge, 384 to 400,320 to 352 (one trial, worse); grey band along the rim when seen from the north, 200 to 448,140; stretched rock where the ravine meets the western wall, 192,100 to 140 |
+| `0x4F` | 2 | 3 | Terrace 96 above the beach since 2026-12-26: its front cliff stands, seen from both ends. Left: grey band along the ravine's near rim when seen from the north, 200 to 448,140 (the `Block` lines); dark patches in the western wall, 100 to 130,210 to 260, and in the eastern one, 430,200; dark boxes at the ledge, 384 to 400,300 to 352 and 400 to 440,420; black slit 170,480 |
 | `0x51` | 3 | 3 | Those slashes, 290 to 310,60 to 110 at every hut; pale upright planks where the wall steps down a cell, 48 and 208,110 to 150 at every hut; black scratch under some windows, 100 to 140,88. The windows shine through their twigs, with a patterned patch on the floor (2026-12-26) |
 | `0x52` | 3 | 4 | The mountain round the pot is one piece from faces, back wall, flanks and teeth; no hovering blocks, no slabs in the sky. One view only, the scene holds the camera |
 | `0x54` | 3 | 4 | The six pipes beside the stairs come down the wall, bend and lie on the ground in one piece; the tube's foot is whole |

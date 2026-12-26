@@ -701,17 +701,17 @@
 { 0x5D, kRoughTree, 32, 432, 112, 512, 0, 1 << 7 },
 { 0x5D, kRoughTree, 208, 432, 310, 512, 0, 1 << 7 },
 { 0x4F, kRoughTree, 156, 284, 260, 368, 0, 1 << 3 },   /* the lone tree south of the ravine */
-{ 0x4F, kRoughCliff, 0, 0, 0, 0, 64 },
-{ 0x4F, kRoughLevel, 320, 10, 0, 0, 0 },
-{ 0x4F, kRoughLevel, 300, 230, 0, 0, 0 },
+{ 0x4F, kRoughCliff, 0, 0, 0, 0, 96 },
+{ 0x4F, kRoughLevel, 320, 10, 0, 0, 96 },
+{ 0x4F, kRoughLevel, 300, 230, 0, 0, 96 },
 { 0x4F, kRoughLevel, 300, 610, 0, 0, 0 },
-{ 0x4F, kRoughLevel, 460, 370, 0, 0, 48 },
-{ 0x4F, kRoughFlat, 200, 144, 440, 192, 0 },
-{ 0x4F, kRoughFlat, 144, 256, 288, 400, 0 },
+{ 0x4F, kRoughLevel, 460, 370, 0, 0, 144 },
+{ 0x4F, kRoughFlat, 200, 144, 440, 192, 96 },
+{ 0x4F, kRoughFlat, 144, 256, 288, 400, 96 },
 { 0x4F, kRoughSide, 8, 56, 72, 120, 0 },
-{ 0x4F, kRoughFlat, 272, 272, 312, 304, 0 },   /* under a flower */
-{ 0x4F, kRoughFlat, 384, 256, 416, 288, 0 },   /* a dry bush at the foot of the ledge */
-{ 0x4F, kRoughFlat, 408, 200, 432, 224, 0 },
+{ 0x4F, kRoughFlat, 272, 272, 312, 304, 96 },   /* under a flower */
+{ 0x4F, kRoughFlat, 384, 256, 416, 288, 96 },   /* a dry bush at the foot of the ledge */
+{ 0x4F, kRoughFlat, 408, 200, 432, 224, 96 },
 { 0x4F, kRoughBlock, 192, 144, 448, 160, 0 },   /* the near rim of the ravine and a strip of the dark before it lie level: so the drop begins in the black and no longer pulls the ground into folds */
 { 0x4F, kRoughBlock, 304, 160, 336, 168, 0 },
 { 0x4F, kRoughBlock, 352, 160, 376, 168, 0 },

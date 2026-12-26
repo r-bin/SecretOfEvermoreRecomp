@@ -200,3 +200,6 @@ nothing to do with it. Found by a build with `-fsanitize=address`; then the line
 - **What moves is not always alive.** Upper-layer paint that moves became an upright card like a painted animal; in the volcano it is the lava's glow on rock, crust and pipes. One list of all such cards in all rooms showed the 60 wrong ones at once.
 - **`tour.mts` sorts its places from north to south:** the first picture need not be the first place named.
 - **Write the check for the mistake you just found.** One outline in `0x59` ran below a cliff's foot; ten lines that list every such place found four more in the same room, all of them known for weeks as "small slits".
+- **A cliff that is right from below and folded from above has the same height on both ends.** Look at the room's `kRoughLevel` lines before describing anything: four numbers cured `0x4F`, where a model of the whole front had been planned.
+- **Never look at a room from one floor only.** `0x4F` was rated by views from its beach and its path; the fault showed from the terrace's rim.
+- **A cut in the picture where the measured heights are right comes from something that stands before it:** a block, a card or a face. `kRoughBlock` hid the ravine's rim, not the ravine's own rule.
