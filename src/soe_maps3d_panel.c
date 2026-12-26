@@ -186,6 +186,14 @@ static void Cut(M3dModel *m, const M3dPanel *p, const int box[4])
     }
 }
 
+/* A straight piece of wall: there may be slits in it. */
+static int Upright(const M3dPanel *p, const int box[4])
+{
+    int square = p->points == 4 && p->up[0] == 0 && p->up[1] == -1;
+    for (int i = 0; i < p->points * 2 && square; i++) square = p->point[i] == box[i & 1] || p->point[i] == box[(i & 1) + 2];
+    return square;
+}
+
 void M3dPanelsModel(const M3dWorld *w, M3dModel *m, int texture, int plane)
 {
     if (!s_panels) return;
@@ -194,7 +202,9 @@ void M3dPanelsModel(const M3dWorld *w, M3dModel *m, int texture, int plane)
         int b[4];
         if (s_panel[n].plane != plane) continue;
         Bounds(&s_panel[n], b);
-        if (b[0] < w->x + w->view_w && b[2] > w->x && b[1] < w->y + w->view_h && b[3] > w->y) Cut(m, &s_panel[n], b);
+        if (b[0] >= w->x + w->view_w || b[2] <= w->x || b[1] >= w->y + w->view_h || b[3] <= w->y) continue;
+        if (plane && w->slits && !w->flat && Upright(&s_panel[n], b)) M3dSlitFace(w, m, b[0], b[1], b[2], b[3], s_panel[n].at[1] + s_panel[n].at[2]);
+        else Cut(m, &s_panel[n], b);
     }
 }
 

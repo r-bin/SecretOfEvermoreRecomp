@@ -320,7 +320,8 @@ void M3dBlocksModel(const M3dWorld *w, M3dModel *m)
         const float g = b->ground, top = g + (float)high;
         if (!Seen(w, b)) continue;
         Face(m, b, b->y0, b->y1 - high, 1, top, 0, 1);
-        if (!b->colours) Face(m, b, b->y1 - high, b->y1, 0, g, (float)b->y1 + g, 1);
+        if (!b->colours && w->slits && !w->flat) M3dSlitFace(w, m, b->x0, b->y1 - high, b->x1, b->y1, (float)b->y1 + g);
+        else if (!b->colours) Face(m, b, b->y1 - high, b->y1, 0, g, (float)b->y1 + g, 1);
         if (b->wall && !w->flat) Before(w, m, b, g, top);
         for (int side = 0; side < 2 && !w->flat; side++)
             for (int y = b->y0; y < b->y1 - high; y += kStep) {

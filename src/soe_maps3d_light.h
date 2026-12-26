@@ -11,8 +11,8 @@ enum { kM3dMaxLights = 24, kM3dMaxCasters = 48 };
 
 /* What a window lets through (soe_maps3d_light.c, Look): its panes, bars and colours dot by dot. x, y: its upper left corner from the light, in pixels;
  * `look` changes with what is drawn there. `down`, `in`: which way its beam goes, a unit vector: so much lower, and so far into the room. `own`: how bright its panes
- * themselves are. */
-typedef struct M3dGlass { const struct M3dPanes *panes; unsigned look; float x, y, w, h, down, in, own; } M3dGlass;
+ * themselves are. Of a slit (soe_maps3d_slit.c) also how deep it lies in the wall, half the width of its niche there and how high its sill's edge is, from the light; else `deep` is 0. */
+typedef struct M3dGlass { const struct M3dPanes *panes; unsigned look; float x, y, w, h, down, in, own, deep, half, sill; } M3dGlass;
 
 typedef enum { kLightFlame, kLightLiquid, kLightShot, kLightSpell, kLightEffect, kLightAura, kLightWindow, kLightWell, kLightGlow, kLightSpark } M3dLightKind;     /* spark: a painted mark that shines, and burns nothing */
 
@@ -83,5 +83,9 @@ float M3dReliefBright(int x, int y);      /* how much lighter the drawing is the
 
 /* Lights the picture: `scale` dots per game pixel, w x h dots; depth and id per dot. */
 void M3dTrace(const M3dLighting *l, uint32_t *px, const float *depth, const uint8_t *id, int w, int h, int scale);
+
+/* soe_maps3d_slit.c */
+void M3dSlitShape(const M3dEmitter *e, float row, M3dGlass *g);
+float M3dSlitSky(const M3dLight *a, float x, float y, float z, float nx, float ny, float nz);
 
 #endif

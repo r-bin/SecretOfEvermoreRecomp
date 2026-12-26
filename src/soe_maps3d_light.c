@@ -289,9 +289,9 @@ static const M3dPanes *Look(const M3dWorld *w, const M3dEmitter *e, const uint16
     static float part[kPanesH * kPanesW][3], thin[kPanesH * kPanesW];
     memset(thin, 0, sizeof thin);
     for (int i = 0; i < n; i++) {
-        const float most = (float)(c[i][0] > c[i][1] ? (c[i][0] > c[i][2] ? c[i][0] : c[i][2]) : c[i][1] > c[i][2] ? c[i][1] : c[i][2]), s = M3dClamp((most / (float)top - 0.5f) / 0.3f, 0, 1), least = (float)(c[i][0] < c[i][1] ? (c[i][0] < c[i][2] ? c[i][0] : c[i][2]) : c[i][1] < c[i][2] ? c[i][1] : c[i][2]), much = s * s * (3 - 2 * s) * (e->white ? M3dClamp((least / (float)top - 0.70f) / 0.2f, 0, 1) : 1);
+        const float most = (float)(c[i][0] > c[i][1] ? (c[i][0] > c[i][2] ? c[i][0] : c[i][2]) : c[i][1] > c[i][2] ? c[i][1] : c[i][2]), s = M3dClamp((most / (float)top - 0.5f) / 0.3f, 0, 1), much = s * s * (3 - 2 * s);
         for (int k = 0; k < 3; k++) { const float v = most > 0 ? (float)c[i][k] / most : 0; part[i][k] = much * v * v * v; }
-        if (clear) { const int x = i % p->w, y = i / p->w; for (int k = 0; k < 3; k++) part[i][k] = x >= kEdge && y >= kEdge && x < p->w - kEdge && y < p->h - kEdge ? 1.0f : 0; }
+        if (clear || e->sill) { const int x = i % p->w, y = i / p->w; for (int k = 0; k < 3; k++) part[i][k] = x >= kEdge && y >= kEdge && x < p->w - kEdge && y < p->h - kEdge ? 1.0f : 0; }
     }
     /* Twigs are a dot thin, and half their shadow would be gone on the way down. */
     if (added)
@@ -377,6 +377,7 @@ void M3dLightsOfRoom(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, u
         /* A fire in a bowl or a ring of stones shines over its rim. */
         const int still = e->kind == kEmitStill, low = h < w->level[node] + 20, sign = still && !low && !w->cover[node];   /* on the wall itself */
         /* A flame hangs in front of its wall; a liquid shines from its surface. */
+        if (e->sill) h -= M3dSlitDepth(w, x, y);
         if (clear) r = n, g = 0.97f * n, b = 0.88f * n;       /* what one sees in it is a roof under the sky; the light is that of the day */
         if (window) {
             const float most = fmaxf(r, fmaxf(g, b)) / 1.05f;          /* the wall's texture dims it: only its hue counts */
@@ -384,7 +385,8 @@ void M3dLightsOfRoom(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, u
             M3dLightSize(0x80000 + e->id, 0, 1.6f * sqrtf(fmaxf(1, xx / n - x * x)), 1.3f * sqrtf(fmaxf(1, yy / n - y * y)));
             M3dLightOver(0x80000 + e->id, w->level[node], 0);
             const float in = (float)(e->v % kClear ? e->v % kClear : kUsual) / 100, way = 1 / sqrtf(1 + in * in);
-            for (int k = 0; k < s_lights; k++) if (s_light[k].id == 0x80000 + e->id) s_light[k].glass = (M3dGlass){ panes, panes ? panes->look : 0, (float)e->x0 - x, (float)e->y0 - y, (float)(e->x1 - e->x0), (float)(e->y1 - e->y0), way, in * way, clear ? 0.5f : e->kind == kEmitWindow ? 0.8f : e->white ? 1 : yy / n - y * y > 340 ? 1.15f : 1.6f };
+            for (int k = 0; k < s_lights; k++) if (s_light[k].id == 0x80000 + e->id) s_light[k].glass = (M3dGlass){ panes, panes ? panes->look : 0, (float)e->x0 - x, (float)e->y0 - y, (float)(e->x1 - e->x0), (float)(e->y1 - e->y0), way, in * way, clear ? 0.5f : e->kind == kEmitWindow ? 0.8f : yy / n - y * y > 340 ? 1.15f : 1.6f, 0, 0, 0 };
+            for (int k = 0; k < s_lights && e->sill; k++) if (s_light[k].id == 0x80000 + e->id) M3dSlitShape(e, y, &s_light[k].glass);
         } else if (liquid && hot > 0.2f * n && e->x1 - e->x0 <= 64 && e->y1 - e->y0 <= 64) {
             /* White heat in it: no pool, but a great fire in a bowl. */
             const float most = fmaxf(r, fmaxf(g, b)) / 1.3f;
@@ -621,6 +623,9 @@ static float Cloud(float x, float z)
 /* Daylight through a window: a beam that falls straight into the room (the artists painted it so), a little wider and softer on its way. How steep, each window
  * has for itself: M3dGlass. */
 #define kWider 0.0006f            /* each pixel of its way */
+#define kSlitWider 0.007f         /* the sun is no point: through a slit that is what one sees */
+#define kSky 6.0f                 /* so much of the sky a slit shows is all a place can get, */
+#define kSkyPower 1.6f            /* and that is so bright */
 #define kNear 4.2f                /* the wall the window is in, and its frame: the beam only grazes them */
 
 /* Which light comes through a dot of the window (u, v from its upper left corner), when it has gone the way t since: what lies on the floor is the picture
@@ -649,9 +654,9 @@ static int Through(const M3dGlass *g, float u, float v, float t, float tint[3])
 /* How much of its light is at a place, in each colour. */
 static int Beam(const M3dLight *a, float x, float y, float z, float tint[3])
 {
-    const float t = (z - a->z) / a->glass.in, wide = 1 / (1 + kWider * M3dMost(t, 0));
+    const float t = (z - a->z) / a->glass.in, wide = 1 / (1 + (a->glass.deep > 0 ? kSlitWider : kWider) * M3dMost(t, 0));
     tint[0] = tint[1] = tint[2] = 0;
-    return t >= 0 && Through(&a->glass, (x - a->x) * wide - a->glass.x, (a->y - a->glass.down * t - y) * wide - a->glass.y, t, tint);
+    return t >= 0 && Through(&a->glass, (x - a->x) * wide - a->glass.x, (a->y - a->glass.down * t - y) * (a->glass.deep > 0 ? 1 : wide) - a->glass.y, t, tint);
 }
 
 /* The beam itself, seen in the dust of the room: what of it lies between a place and us, who look down from the south. We look across it, from the foot of the
@@ -666,7 +671,7 @@ static void Dust(const M3dLight *a, Point p, float dust[3])
     const float t0 = (p.z - a->z) / g->in, v0 = a->y - g->down * t0 - p.y - g->y, first = M3dMost(M3dMost(4, -t0 / on), (v0 - g->h) / less), last = v0 / less;
     if (last <= first) return;
     /* One column of the window for the whole look: it stands so steep that a bar would else smear over its neighbours. */
-    const float step = (last - first) / kLooks, half = (first + last) / 2, t1 = t0 + on * half, u = (p.x - a->x) / (1 + kWider * t1) - g->x;
+    const float step = (last - first) / kLooks, half = (first + last) / 2, t1 = t0 + on * half, u = (p.x - a->x) / (1 + (g->deep > 0 ? kSlitWider : kWider) * t1) - g->x;
     if (u < -kEdge || u > g->w + kEdge) return;
     const float some = step * (0.80f + 0.40f * Noise(u / 9 + 64, a->x / 16, 31));
     for (int k = 0; k < kLooks; k++) {
@@ -727,7 +732,7 @@ static float SeesWindow(const M3dLighting *l, const uint8_t *near, const M3dLigh
  * goes round every 512 pixels, more than one ever sees of a room. `y` is the height it was asked for: a roof and the floor behind it share a map pixel. */
 enum { kKept = 512, kLayers = 2, kSlots = kKept * kKept * kLayers, kPanesKept = 6, kTurns = 32 };
 typedef struct Kept { uint32_t tag; float y, shut; uint8_t clear, turn, what, round; } Kept;      /* round: how much stands farther round it, in 1/42 */
-typedef struct Pane { uint32_t tag; float y; uint16_t at, dust[3], tint[3]; uint8_t open[5]; } Pane;
+typedef struct Pane { uint32_t tag; float y; uint16_t at, sky, dust[3], tint[3]; uint8_t open[5]; } Pane;       /* sky: through a slit */
 enum { kInWall = 1, kIsLit = 2, kIsLamp = 4, kIsHeaven = 8, kMaybeHeaven = 16, kBars = 32 /* and 64, 128: how much of the sun bars take, in sevenths */ };         /* Kept.what: lies in what blocks the way; M3dWorldShines; described as shining; painted sky; where it is of the sky's colours */
 #define kSameHeight 1.5f           /* down a wall a map pixel is a pixel of height */
 #define kTint 4096.0f
@@ -863,7 +868,7 @@ static const Kept *KeptAt(const M3dLighting *l, Point p, Point from, int x, int 
 }
 
 /* The same for the light of a window. */
-static const Pane *PaneAt(const M3dLighting *l, int n, const M3dLight *a, Point p, Point from, int x, int row, Pane *spare)
+static const Pane *PaneAt(const M3dLighting *l, int n, const M3dLight *a, Point p, Point from, Point looks, int x, int row, Pane *spare)
 {
     const M3dWorld *w = l->world;
     const int in = n < kPanesKept && s_keep.window[n].pane && x >= 0 && row >= 0 && x < w->w && row < w->h;
@@ -874,11 +879,12 @@ static const Pane *PaneAt(const M3dLighting *l, int n, const M3dLight *a, Point 
     const float at = (float)Beam(a, from.x, from.y, from.z, tint), t = (from.z - a->z) / a->glass.in;
     Dust(a, p, dust);
     k->tag = tag, k->y = p.y, k->at = (uint16_t)(at * 65535);
+    k->sky = a->glass.deep > 0 ? (uint16_t)(M3dClamp(M3dSlitSky(a, p.x, p.y, p.z, looks.x, looks.y, looks.z) * kSky, 0, 1) * 65535) : 0;
     for (int c = 0; c < 3; c++) k->dust[c] = (uint16_t)(M3dClamp(dust[c], 0, 1) * 65535), k->tint[c] = (uint16_t)M3dClamp(tint[c] * kTint, 0, 65535);
     for (int i = 0; i < 5; i++) {
         Point way;
-        const float far = at > 0 && from.z - a->z > kNear ? ToPane(a, i, t, &way) : 0;
-        k->open[i] = far > 0 ? (uint8_t)(Clear(w, from, way.x, way.y, way.z, far - 18) * 255 + 0.5f) : 0;        /* a hut's wall leans, and is no obstacle to its own window */
+        const float far = at > 0 && from.z - a->z > (a->glass.deep > 0 ? 1 : kNear) ? ToPane(a, i, t, &way) : 0;
+        k->open[i] = far > 0 ? (uint8_t)(Clear(w, from, way.x, way.y, way.z, far - 18 - 2 * a->glass.deep) * 255 + 0.5f) : 0;        /* a hut's wall leans, and is no obstacle to its own window */
     }
     return k;
 }
@@ -961,8 +967,8 @@ static void FindNear(const Job *j, Run *r)
         r->beam[r->lights - 1] = 0;
         if (window) {
             /* Its beam and the dust in it, the panes: as wide as Beam and Dust reach. */
-            const float t = M3dMost(b.z - q->z, 0) / q->glass.in + 80, wide = 1 + kWider * t;
-            r->beam[r->lights - 1] = b.x > q->x + (q->glass.x - kEdge) * wide - 6 && a.x < q->x + (q->glass.x + q->glass.w + kEdge) * wide + 6;
+            const float t = M3dMost(b.z - q->z, 0) / q->glass.in + 80, wide = 1 + kWider * t, round = q->glass.deep > 0 ? 100 : 6;
+            r->beam[r->lights - 1] = b.x > q->x + (q->glass.x - kEdge) * wide - round && a.x < q->x + (q->glass.x + q->glass.w + kEdge) * wide + round;
         }
         panes += window;
     }
@@ -1075,10 +1081,11 @@ static void Daylight(const Job *j, Run *r, const M3dLight *a, const uint8_t *nea
         const Point p = { j->x[r->i + k], M3dMost(j->y[r->i + k], 0), j->z[r->i + k] }, from = { r->fx[k], r->fy[k], r->fz[k] };
         Pane fresh;
         const int id = j->id[dot + (size_t)(k * j->scale)];
-        const Pane *kept = PaneAt(l, which, a, p, from, col[k], row[k], &fresh);
+        const Pane *kept = PaneAt(l, which, a, p, from, (Point){ r->nx[k], r->ny[k], r->nz[k] }, col[k], row[k], &fresh);
         const float at = (float)kept->at * (1 / 65535.0f), deep = from.z - a->z, t = deep / a->glass.in;
         float glass[3];
-        const int large = a->tall > 24, pane = id == kM3dRoom && fabsf(deep) < 28 && Through(&a->glass, (float)col[k] + 0.5f - a->x - a->glass.x, (float)row[k] + 0.5f - (a->z - a->y) - a->glass.y, 0, glass) && glass[0] + glass[1] + glass[2] > 0.3f;
+        const float right = (float)col[k] + 0.5f - a->x - a->glass.x;
+        const int large = a->tall > 24, pane = id == kM3dRoom && fabsf(deep) < 28 && (a->glass.deep <= 0 || (right > 0 && right < a->glass.w && p.z - a->z < 1)) && Through(&a->glass, right, (float)row[k] + 0.5f - (a->z - a->y) - a->glass.y, 0, glass) && glass[0] + glass[1] + glass[2] > 0.3f;
         /* What is bright already takes less: a white cloth keeps its folds, and the light the game itself painted below a window is not there twice. */
         const uint32_t was = j->px[dot + (size_t)(k * j->scale)];
         const int wr = was >> 16 & 255, wg = was >> 8 & 255, wb = was & 255, lum = wr > wg ? (wr > wb ? wr : wb) : wg > wb ? wg : wb;
@@ -1087,10 +1094,11 @@ static void Daylight(const Job *j, Run *r, const M3dLight *a, const uint8_t *nea
         r->back[0][k] += thick * (float)kept->dust[0] * a->r, r->back[1][k] += thick * (float)kept->dust[1] * a->g, r->back[2][k] += thick * (float)kept->dust[2] * a->b;
         /* The panes themselves: the brightest thing in the room, with their drawing. */
         if (pane) {
-            const float v = M3dClamp(((float)(wr + wg) / 2 - 110) / 50, 0, 1) * a->glass.own;        /* lit already, where the game adds its light */
+            const float v = (a->glass.deep > 0 ? 1 : M3dClamp(((float)(wr + wg) / 2 - 110) / 50, 0, 1)) * a->glass.own;        /* lit already, where the game adds its light */
             for (int c = 0; c < 3; c++) own[c][k] = fmaxf(own[c][k], v);
         }
-        if (at <= 0 || deep <= kNear) continue;
+        if (kept->sky && !pane) Arrives(r, k, l->power * takes * (float)kept->sky * (kSkyPower / 65535.0f), 1, a->r, a->g, a->b);
+        if (at <= 0 || deep <= (a->glass.deep > 0 ? 1 : kNear)) continue;
         const float facing = M3dMost(0, r->ny[k] * a->glass.down - r->nz[k] * a->glass.in);
         const float s = l->power * (a->glass.panes && a->glass.panes->added ? 5.0f : 4.4f) * at * takes * (0.25f + 0.75f * facing);
         const float sees = SeesWindow(l, near, a, kept->open, p, id, t), tint[3] = { (float)kept->tint[0] * (1 / kTint) * a->r, (float)kept->tint[1] * (1 / kTint) * a->g, (float)kept->tint[2] * (1 / kTint) * a->b };

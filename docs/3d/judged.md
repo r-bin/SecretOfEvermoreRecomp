@@ -48,7 +48,7 @@ Coordinates are room pixels. "(code)" and "(shape)" say where the cause was foun
 | `0x0C` | 4 | – | Side wall's rim kinks at its southern end (inn room only, the others never came into view). Its three windows throw rays and a patch of light in the shape of their arches; the painted shafts on the wall are gone (2026-12-26) |
 | `0x0D` | 3 | 4 | The heaps of rubble and the great pillars stand upright. One red square of carpet beside the armours' heads at the great pillars (one sheet cannot hold armour and pillar at the same dot) |
 | `0x0E` | 2 | 3 | Black dashes along the stairs' edge 480,150 to 200; chairs behind the table lean a little |
-| `0x0F` | 2 | 3 | Its slits throw three bars each where the painted bar was (2026-12-26). Pillars round 670,540, black wedges in the archways (bug 90), thin black lines in the dark round 600,120 |
+| `0x0F` | 2 | 3 | Its slits lie in niches of their own depth and throw one slim streak, where the painted one was (2026-12-26). Pillars round 670,540, black wedges in the archways (bug 90), thin black lines in the dark round 600,120 |
 | `0x10` | 3 | 4 | Middle window bleached. The windows throw their colours down the hall (2026-12-26) |
 | `0x11` | 3 | 4 | Nothing noted: the green flame and the hood are right again |
 | `0x12` | 3 | 4 | The northern door is an archway one walks through. A faint second line of its arch lies in the passage |
@@ -141,11 +141,11 @@ Coordinates are room pixels. "(code)" and "(shape)" say where the cause was foun
 | `0x6E` | 3 | 4 | As `0x0D` |
 | `0x6F` | 3 | 4 | Torches hang at the walls with their flames, candlesticks stand. Left: the curtain in the north-west corner hangs in strips, 40,120. Three stained windows cast their colours on the steps and the floor (2026-12-26) |
 | `0x70` | 3 | 4 | Looked at again beside 2D: tower and battlement whole |
-| `0x71` | 2 | 3 | Free pillars are solid up to their black tops, the carpet goes on behind them. Not touched: boards at 560 to 610,440 to 540 with black slits, spikes beside the stairs 1850,720. In the northern chambers all windows are level, bookcases and a barrel stand before the wall, and the edge round a flight of stairs lies on the floor; in the chambers south of them it still stands up as a wall (2026-12-26) |
+| `0x71` | 2 | 3 | Free pillars are solid up to their black tops, the carpet goes on behind them. Not touched: boards at 560 to 610,440 to 540 with black slits, spikes beside the stairs 1850,720. In the northern chambers all windows are slits in niches of their own depth and level (one was folded in the middle, behind a chair), bookcases and a barrel stand before the wall, and the edge round a flight of stairs lies on the floor; in the chambers south of them it still stands up as a wall (2026-12-26) |
 | `0x72` | 2 | 3 | Tops of the corridor pillars stand at their height, no scraps of carpet under the torches. Left: a dark patch with a toothed edge on the floor at 430 to 458,560 to 640. The tall windows throw their panes' colours on the carpet (2026-12-26) |
 | `0x73` | 3 | 4 | Nothing changed: the bars, the torn pipe and the glow are the steam over the gratings, as in 2D. Left: the sides of the recesses beside the gratings are black |
 | `0x74` | 2 | 3 | Looked at again: as bright as 2D. A veil of mist over cages and skulls; barrels at 640,520 not seen from the two places looked at |
-| `0x75` | 3 | 4 | Light of the three windows on the landings, where it was painted (2026-12-26). Looked at again beside 2D: the round ends and the halos of the pipes are in the game's own drawing |
+| `0x75` | 3 | 4 | Its three slits lie in niches and throw a slim streak on each landing, where it was painted (2026-12-26). Looked at again beside 2D: the round ends and the halos of the pipes are in the game's own drawing |
 | `0x76` | 3 | 4 | All trees are whole, also the three before the castle; no squares of hedge under them. A tip of leaves hangs by itself at 330,330 when seen from the north |
 | `0x77` | 3 | 4 | Looked at again in an empty copy: the curtains hang whole |
 | `0x78` | 2 | 3 | Fire upright, shelf and window flat. Curtains beside the bay lean outwards; window scraps in the dark at 130 and 360,480 not touched |

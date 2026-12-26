@@ -477,12 +477,12 @@
 { 0x0E, kRoughWindow, 194, 66, 222, 160, 35 },   /* the hall's tall windows */
 { 0x0E, kRoughWindow, 242, 48, 302, 160, 35 },
 { 0x0E, kRoughWindow, 322, 66, 350, 160, 35 },
-{ 0x0F, kRoughWindow, 184, 18, 216, 52, 75 },   /* two in each of the small rooms in the north */
-{ 0x0F, kRoughWindow, 264, 18, 296, 52, 75 },
-{ 0x0F, kRoughWindow, 456, 18, 488, 52, 75 },
-{ 0x0F, kRoughWindow, 536, 18, 568, 52, 75 },
-{ 0x0F, kRoughWindow, 712, 18, 744, 52, 75 },
-{ 0x0F, kRoughWindow, 792, 18, 824, 52, 75 },
+{ 0x0F, kRoughSlit, 182, 20, 218, 59, 115, 16 },   /* two in each of the small rooms in the north */
+{ 0x0F, kRoughSlit, 262, 20, 298, 59, 115, 16 },
+{ 0x0F, kRoughSlit, 454, 20, 490, 59, 115, 16 },
+{ 0x0F, kRoughSlit, 534, 20, 570, 59, 115, 16 },
+{ 0x0F, kRoughSlit, 710, 20, 746, 59, 115, 16 },
+{ 0x0F, kRoughSlit, 790, 20, 826, 59, 115, 16 },
 { 0x10, kRoughWindow, 80, 32, 111, 146, 0 },   /* stained glass */
 { 0x10, kRoughWindow, 128, 32, 159, 146, 0 },
 { 0x10, kRoughWindow, 176, 17, 208, 146, 0 },
@@ -890,25 +890,27 @@
 { 0x6F, kRoughWindow, 159, 60, 192, 162, 35 },   /* the hall's stained glass */
 { 0x6F, kRoughWindow, 207, 46, 273, 162, 35 },
 { 0x6F, kRoughWindow, 288, 60, 321, 162, 35 },
-{ 0x71, kRoughWindow, 320, 48, 368, 96, 85, 1 },
-{ 0x71, kRoughWindow, 400, 48, 448, 96, 85, 1 },
-{ 0x71, kRoughWindow, 544, 48, 592, 96, 85, 1 },
-{ 0x71, kRoughWindow, 624, 48, 672, 96, 85, 1 },
-{ 0x71, kRoughWindow, 1216, 48, 1264, 96, 85, 1 },
-{ 0x71, kRoughWindow, 1296, 48, 1344, 96, 85, 1 },
-{ 0x71, kRoughWindow, 1440, 48, 1488, 96, 85, 1 },
-{ 0x71, kRoughWindow, 1520, 48, 1568, 96, 85, 1 },
-{ 0x71, kRoughWindow, 784, 32, 832, 80, 85, 1 },
-{ 0x71, kRoughWindow, 832, 32, 880, 80, 85, 1 },
-{ 0x71, kRoughWindow, 1008, 32, 1056, 80, 85, 1 },
-{ 0x71, kRoughWindow, 1056, 32, 1104, 80, 85, 1 },
-{ 0x72, kRoughWindow, 96, 64, 192, 112, 35 },
-{ 0x72, kRoughWindow, 784, 64, 880, 112, 35 },
+{ 0x71, kRoughSlit, 326, 52, 362, 91, 140, 16 },
+{ 0x71, kRoughSlit, 406, 52, 442, 91, 140, 16 },
+{ 0x71, kRoughSlit, 550, 52, 586, 91, 140, 16 },
+{ 0x71, kRoughSlit, 630, 52, 666, 91, 140, 16 },
+{ 0x71, kRoughSlit, 1222, 52, 1258, 91, 140, 16 },
+{ 0x71, kRoughSlit, 1302, 52, 1338, 91, 140, 16 },
+{ 0x71, kRoughSlit, 1446, 52, 1482, 91, 140, 16 },
+{ 0x71, kRoughSlit, 1526, 52, 1562, 91, 140, 16 },
+{ 0x71, kRoughSlit, 790, 36, 826, 75, 60, 16 },
+{ 0x71, kRoughSlit, 838, 36, 874, 75, 60, 16 },
+{ 0x71, kRoughSlit, 1014, 36, 1050, 75, 60, 16 },
+{ 0x71, kRoughSlit, 1062, 36, 1098, 75, 60, 16 },
+{ 0x72, kRoughSlit, 102, 68, 138, 107, 108, 16 },
+{ 0x72, kRoughSlit, 150, 68, 186, 107, 108, 16 },
+{ 0x72, kRoughSlit, 790, 68, 826, 107, 108, 16 },
+{ 0x72, kRoughSlit, 838, 68, 874, 107, 108, 16 },
 { 0x72, kRoughWindow, 320, 30, 352, 148, 35 },
 { 0x72, kRoughWindow, 624, 30, 656, 148, 35 },
-{ 0x75, kRoughWindow, 64, 16, 96, 64, 75 },
-{ 0x75, kRoughWindow, 240, 96, 272, 144, 75 },
-{ 0x75, kRoughWindow, 384, 176, 416, 224, 75 },
+{ 0x75, kRoughSlit, 54, 20, 90, 75, 98, 11 },
+{ 0x75, kRoughSlit, 230, 100, 266, 155, 98, 11 },
+{ 0x75, kRoughSlit, 374, 180, 410, 235, 98, 11 },
 { 0x7E, kRoughAcid, 192, 240, 960, 416, 0 },   /* the lake of acid */
 { 0x7E, kRoughCard, 304, 256, 368, 288, 73, 1 << 1 | 1 << 4 },   /* the first machine in the lake: its eyes are painted on BG2, */
 { 0x7E, kRoughCard, 224, 208, 416, 272, 89, 1 << 1 },   /* it stands upright, one piece on one foot, */
@@ -1030,12 +1032,14 @@
 { 0x71, kRoughFlat, 832, 1200, 948, 1224, 24 },
 { 0x71, kRoughFlat, 736, 1216, 832, 1224, 24 },
 { 0x71, kRoughBlock, 320, 0, 368, 112, 112 },   /* two bookcases and a chair before the wall: it stepped forward with them, and so did the light of its windows */
-{ 0x71, kRoughBlock, 400, 0, 432, 112, 112 },
+{ 0x71, kRoughBlock, 400, 0, 448, 112, 112 },
 { 0x71, kRoughCard, 320, 96, 352, 128, 0, 0 },
 { 0x71, kRoughCard, 352, 96, 368, 128, 0, 0 },
 { 0x71, kRoughCard, 400, 96, 432, 128, 0, 0 },
 { 0x71, kRoughFlat, 1472, 112, 1520, 160, 26 },   /* the edge round a flight of stairs that goes down: as a wall it carried the pillars behind it forward */
 { 0x71, kRoughFlat, 1248, 128, 1296, 176, 26 },
+{ 0x71, kRoughBlock, 544, 0, 592, 112, 112 },   /* a chair: half a window stood forward */
+{ 0x71, kRoughCard, 544, 96, 560, 128, 0, 0 },
 { 0x71, kRoughBlock, 1520, 0, 1568, 112, 112 },   /* a barrel */
 { 0x71, kRoughCard, 1520, 96, 1536, 128, 0, 0 },
 { 0x75, kRoughTube, 176, 272, 224, 432, -110, 1 << 2 },   /* the giant pipes */

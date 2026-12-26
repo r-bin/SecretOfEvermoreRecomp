@@ -1471,10 +1471,15 @@ static int Measure(M3dWorld *w, int room, const uint16_t *vram, uint32_t tiles1,
             if (over) e->y0 -= 16;
         }
         int next = 0, named = 0;
+        w->slits = 0;
         for (const M3dRough *l; (l = M3dRoughOf(room, &next));) {
-            if ((l->kind != kRoughWindow && l->kind != kRoughWell) || w->emitters >= kM3dMaxEmitters) continue;
+            if ((l->kind != kRoughWindow && l->kind != kRoughWell && l->kind != kRoughSlit) || w->emitters >= kM3dMaxEmitters) continue;
             if (!named++) w->emitters = before;       /* somebody looked: what the rule found is not needed */
-            w->emitter[w->emitters++] = (M3dEmitter){ (l->y0 >> 4) * cw + (l->x0 >> 4), l->x0, l->y0, l->x1, l->y1, l->kind == kRoughWell ? kEmitWell : kEmitPane, l->v, l->colours };
+            w->emitter[w->emitters++] = (M3dEmitter){ (l->y0 >> 4) * cw + (l->x0 >> 4), l->x0, l->y0, l->x1, l->y1, l->kind == kRoughWell ? kEmitWell : kEmitPane, l->v, 0, 0 };
+            if (l->kind != kRoughSlit) continue;
+            M3dEmitter *e = &w->emitter[w->emitters - 1];
+            const int middle = (l->x0 + l->x1) / 2;
+            e->half = middle - l->x0, e->x0 = middle - 2, e->x1 = middle + 2, e->sill = l->colours, e->y1 -= e->sill, w->slits++;
         }
         M3dRaysFind(w, vram, tiles1, tiles2);
         memset(w->marks, 0, (size_t)(gw * gh));
@@ -1925,9 +1930,10 @@ static void HungUp(M3dWorld *w, int room)
     int next = 0;
     for (int i = 0; i < w->nodes_w * w->nodes_h; i++) w->tinted[i] |= w->moving[(i / w->nodes_w >> 2) * w->cells_w + (i % w->nodes_w >> 2)] != 0;
     for (const M3dRough *l; (l = M3dRoughOf(room, &next));) {
-        if (l->kind != kRoughCard && l->kind != kRoughWindow) continue;
-        for (int y = l->y0 / kM3dNode; y < (l->y1 + kM3dNode - 1) / kM3dNode && y < w->nodes_h; y++)
-            for (int x = l->x0 / kM3dNode; x < (l->x1 + kM3dNode - 1) / kM3dNode && x < w->nodes_w; x++) w->tinted[y * w->nodes_w + x] = 1;
+        if (l->kind != kRoughCard && l->kind != kRoughWindow && l->kind != kRoughSlit) continue;
+        const int more = l->kind == kRoughSlit ? 6 : 0;      /* pixels: the stones round its niche */
+        for (int y = (l->y0 - more) / kM3dNode; y < (l->y1 + more + kM3dNode - 1) / kM3dNode && y < w->nodes_h; y++)
+            for (int x = (l->x0 - more) / kM3dNode; x < (l->x1 + more + kM3dNode - 1) / kM3dNode && x < w->nodes_w; x++) if (x >= 0 && y >= 0) w->tinted[y * w->nodes_w + x] = 1;
     }
 }
 
@@ -2317,6 +2323,7 @@ static void Sheet(const M3dWorld *w, M3dModel *m, int texture, const float *heig
                 const float px = (float)(cx * kM3dNode), py = (float)(cy * kM3dNode), h = w->halls ? Corner(w, height, only, cx, cy, gy * w->nodes_w + gx) : M3dCornerOf(w, all ? w->high : height, all ? NULL : only, cx, cy, height[gy * w->nodes_w + gx], hide ? 0 : w->edges);
                 v[k] = (M3dVertex){ px, h, py + h, px, py, w->wood && !w->flat && cx < w->nodes_w && cy < w->nodes_h ? w->gloom[cy * w->nodes_w + cx] : 1 };
             }
+            if (w->slits && !w->flat) for (int k = 0; k < 4; k++) { const float deep = M3dSlitDepth(w, v[k].u, v[k].v - (k >= 2 ? 0.01f : 0)); v[k].y -= deep, v[k].z -= deep; }      /* its ceiling is a Seam */
             const int edged = w->edges && !hide && !w->flat && (all || fabsf(height[gy * w->nodes_w + gx] - w->high[gy * w->nodes_w + gx]) < 1) ? w->edged[gy * w->nodes_w + gx] : 0;
             if (edged == 2 || edged & 4) for (int k = 0; k < 4; k++) v[k].y = Rounded(w, gx + (k == 1 || k == 2), gy + (k >= 2), gy * w->nodes_w + gx), v[k].z = v[k].v + v[k].y;
             if (edged == 4 && all) PipeSides(w, m, gx, gy, v);
