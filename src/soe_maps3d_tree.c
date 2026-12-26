@@ -13,7 +13,7 @@
 #include <string.h>
 
 enum { kMaxTrees = 120, kCell = 16, kFar = 12, kRim = 2, kOver = 32, kGraphic = 0x3FF };      /* kRim: so near to its edge a wood shows the ground */
-typedef struct Tree { int x0, y0, x1, y1, colours, wood; float ground; } Tree;
+typedef struct Tree { int x0, y0, x1, y1, colours, wood, part, over; float ground; } Tree;      /* part: v below 0, one of several lines along a crown's outline; over: how far its leaves go on up there in another's */
 static Tree s_tree[kMaxTrees];
 static int s_trees, s_cells;
 static uint8_t *s_of;         /* per cell: its tree + 1 */
@@ -43,7 +43,19 @@ static int Ground(const M3dWorld *w, int c, int colours, const uint16_t *vram, u
 {
     if (w->tile2[c] && w->tile2[c]->stands == kWater) return 0;      /* a tree on a bank stood on squares of river */
     if (w->faced && M3dFaceTakes(w, c % w->cells_w * kCell + kCell / 2, c / w->cells_w * kCell + kCell / 2, 1)) return 0;      /* a wall's top, not ground */
+    if (M3dHedgeLeaves(vram, tiles2, w->bg2[c])) return 0;      /* a green square lay under the crowns */
     return !s_of[c] && !Coloured(colours, w->bg2[c]) && !Empty(vram, tiles2, w->bg2[c]) && Empty(vram, tiles1, w->bg1[c]);
+}
+
+/* The ground at a tree's foot, nearest to this cell's column: a crown that reaches over a path stands on the grass all the same. -1: there is none. */
+static int AtFoot(const M3dWorld *w, const Tree *t, int cx, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2)
+{
+    for (int far = 0; far <= kFar; far++)
+        for (int k = 0; k < 4; k++) {
+            const int x = cx + (k & 1 ? far : -far), y = t->y1 / kCell - 1 + (k >> 1), c = y * w->cells_w + x;
+            if (x * kCell >= t->x0 && x * kCell < t->x1 && y >= 0 && y < w->cells_h && Ground(w, c, t->colours, vram, tiles1, tiles2)) return c;
+        }
+    return -1;
 }
 
 /* A cell beside a tree that is nothing but ground. Of those that lie about as near as the nearest: leaves if they are as near as anything (a tree in the
@@ -55,6 +67,7 @@ static int GroundOf(const M3dWorld *w, int cell, const int *often, const uint16_
     const int cx = cell % w->cells_w, cy = cell / w->cells_w, most = t->wood ? kRim : kFar;
     int best[2] = { -1, -1 }, points[2] = { 0 }, first[2] = { kFar + 1, kFar + 1 }, last = most;
     if (!Coloured(t->colours, w->bg2[cell]) && !Empty(vram, tiles2, w->bg2[cell])) return cell;
+    if (t->part) { const int at = AtFoot(w, t, cx, vram, tiles1, tiles2); if (at >= 0) return at; }
     for (int far = 1; far <= last; far++)
         for (int k = 0; k < 4; k++) {
             static const signed char dx[4] = { -1, 1, 0, 0 }, dy[4] = { 0, 0, 1, -1 };
@@ -86,7 +99,7 @@ void M3dTreesFind(const M3dWorld *w, int room, const uint16_t *vram, uint32_t ti
             if (l->kind != kRoughTree || (l->v > 0) != wood) continue;
             const int foot = (l->y1 + kCell - 1) & -kCell;      /* whole cells: a dot below the foot would lie under the ground */
             for (int y1 = foot; y1 > l->y0; y1 -= wood ? l->v : foot)
-                Plant(w, &(Tree){ l->x0, wood && y1 - l->v > l->y0 ? y1 - l->v : l->y0, l->x1, y1, l->colours, wood, 0 }, vram, tiles1, tiles2);
+                Plant(w, &(Tree){ l->x0, wood && y1 - l->v > l->y0 ? y1 - l->v : l->y0, l->x1, y1, l->colours, wood, l->v < 0, l->v < 0 ? -1 - l->v : kOver, 0 }, vram, tiles1, tiles2);
         }
     }
     M3dTreesGround(w, vram, tiles1, tiles2, cgram);
@@ -151,7 +164,7 @@ void M3dTreesModel(const M3dWorld *w, M3dModel *m)
         if (t->x0 >= w->x + w->view_w || t->x1 <= w->x || t->y0 >= w->y + w->view_h || t->y1 <= w->y) continue;
         const float z = (float)t->y1 + t->ground;
         /* The leaves right over it, of whatever tree, once more: seen from the side no ground shows between two rows, no crown is cut. */
-        for (int y = (t->y0 - kOver) & -kCell; y < t->y1; y += kCell)
+        for (int y = (t->y0 - t->over) & -kCell; y < t->y1; y += kCell)
             for (int x = t->x0 & -kCell; x < t->x1; x += kCell) {
                 if (x < 0 || y < 0 || x >= w->w || y >= w->h || !Mine(w, n, x, y)) continue;
                 const float a = t->ground + (float)(t->y1 - y), b = a - kCell, u0 = (float)x, u1 = u0 + kCell, v0 = (float)y, v1 = v0 + kCell;

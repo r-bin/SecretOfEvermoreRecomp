@@ -111,7 +111,7 @@ int M3dBlockNode(const M3dWorld *w, int node)
     return card && !card->wall && (!card->tube || OnTube(card, x, y)) ? 2 : 0;       /* round a pipe and behind a flag the wall goes on */
 }
 
-/* 0: neither. 1: a cutout's dot, *under the one behind it. 2: a block's. 3: a cutout's dot of BG2 that shines through BG1. */
+/* 0: neither. 1: a cutout's dot, *under the one behind it. 2: a block's. 3: a cutout's dot of BG2 that shines through BG1. 4: the same, just before the wall. */
 int M3dBlockDot(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, int x, int y, int one, int two, int *under)
 {
     const Rect *card = CardAt(x, y);
@@ -130,6 +130,7 @@ int M3dBlockDot(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32
         *under = dot;
         return 1;
     }
+    if (card && card->wall && one && two && card->colours >> (two >> 4) & 1 && !(card->colours >> (one >> 4) & 1)) { *under = one; return 4; }
     if (card && card->wall && !one && two && card->colours >> (two >> 4) & 1) {
         /* Painted on the wall itself: the stone beside it goes on behind it. */
         for (int k = 1; k < 8; k++) {
@@ -158,8 +159,8 @@ int M3dBlockDot(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32
     }
     /* Something on BG2 before a carpet that BG1 paints once more: the flame of a torch at a free pillar. */
     if (card && !card->sign && !card->tube && !card->wall && card->h > 0 && two && card->colours >> (two >> 4) & 1) { *under = one ? one : two; return one ? 3 : 1; }
-    /* Round the painted glow that carpet lies on the floor and nothing else. */
-    if (card && !card->sign && !card->tube && !card->wall && card->h > 0 && one && card->colours >> (w->bg2[row + (x >> 4)] >> 10 & 7) & 1 && !M3dWorldDot(vram, tiles2, w->bg2[row + (x >> 4)], x, y)) return 2;
+    /* Round the painted glow that carpet lies on the floor and nothing else, a pillar on the wall. */
+    if (card && !card->sign && !card->tube && (card->wall || card->h > 0) && one && card->colours >> (w->bg2[row + (x >> 4)] >> 10 & 7) & 1 && !M3dWorldDot(vram, tiles2, w->bg2[row + (x >> 4)], x, y)) return 2;
     if (card && !card->sign && one && (!card->colours || card->colours >> (one >> 4) & 1)) {
         /* The artist left out of BG2 what a thing hides: the tile beside it has it, if it has something on BG1 at all. */
         for (int k = 0; k < 4; k++) {
@@ -218,6 +219,12 @@ void M3dBlocksStand(M3dWorld *w)
                 most = fmaxf(most, w->cover[i] ? w->high[i] : w->low[i]);
             }
             c->ground = most - (float)(kM3dNode - 3);
+            /* A flame on BG2 that shines through a pillar on BG1: what moves was taken for a thing before the wall behind that pillar, and the pillar had a kink. */
+            for (int y = c->y0; y < c->y1; y += kM3dNode)
+                for (int x = c->x0; x < c->x1; x += kM3dNode) {
+                    const int i = y / kM3dNode * w->nodes_w + x / kM3dNode, cell = (y >> 4) * w->cells_w + (x >> 4);
+                    if (w->cover[i] && c->colours >> (w->bg2[cell] >> 10 & 7) & 1 && !(c->colours >> (w->bg1[cell] >> 10 & 7) & 1)) w->low[i] = w->high[i];
+                }
             continue;
         }
         int on = 0;

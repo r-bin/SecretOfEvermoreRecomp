@@ -129,7 +129,7 @@ cheaper than a real description. Such a line never changes a room that has a sha
 | `Window` | panes with daylight behind them ([light.md](light.md)) |
 | `Well` | a round opening in the ceiling: the place on the floor right below it |
 | `Shine` `Beam` `Acid` | a lamp, display or heater; a lifting beam; a lake that glows green ([light.md](light.md)). `Shine` with `colours` set says the opposite: nothing shines in this rectangle (the white claws and bubbles of `0x16` were taken for lamps) |
-| `Tree` | a tree in its palette, upright; with a number a wood in rows ([props.md](props.md)) |
+| `Tree` | a tree in its palette, upright; with a number a wood in rows, below 0 a part of a crown's outline ([props.md](props.md)) |
 | `Block` `Card` `Tube` | a cuboid, an upright cutout, a round pipe ([props.md](props.md)) |
 | `Body` `Grate` | a part of a creature that rises from the water, a grating level above it ([props.md](props.md)) |
 | `Picture` | left as the game draws it: no floor to stand a room on (a skyline, a waterfall) |

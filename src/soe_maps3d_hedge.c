@@ -35,6 +35,8 @@ static int Part(const uint16_t *vram, uint32_t tiles, uint16_t word)
     return IsOne(kLeaves, sizeof kLeaves / sizeof *kLeaves, is) ? kTop : IsOne(kFronts, sizeof kFronts / sizeof *kFronts, is) ? kFront : kOpen;
 }
 
+int M3dHedgeLeaves(const uint16_t *vram, uint32_t tiles, uint16_t word) { return Part(vram, tiles, word) != kOpen; }
+
 void M3dHedgesFind(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2)
 {
     const int cells = w->cells_w * w->cells_h;
@@ -46,7 +48,8 @@ void M3dHedgesFind(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uin
     if (!s_cells || w->apart || w->veil) return;
     for (int c = 0; c < cells; c++) {
         const int over = Part(vram, tiles1, w->bg1[c]);
-        s_hedge[c] = (uint8_t)(over ? over : Part(vram, tiles2, w->bg2[c]));
+        /* Under a tree's crown there is none: the tree's piece carried the leaves as a green square in its middle. */
+        s_hedge[c] = (uint8_t)(over ? over : M3dTreeAt(c) ? kOpen : Part(vram, tiles2, w->bg2[c]));
         s_below[c] = !over && s_hedge[c];
         s_foot[c] = 0, s_any += s_hedge[c] != kOpen;
     }

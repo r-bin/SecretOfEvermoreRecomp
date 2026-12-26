@@ -549,6 +549,48 @@
 { 0x1B, kRoughSparks, 96, 1584, 128, 1616, 0 },
 { 0x1B, kRoughSparks, 1120, 1584, 1152, 1616, 0 },
 { 0x1B, kRoughSparks, 320, 1648, 352, 1680, 0 },
+{ 0x1B, kRoughSparks, 128, 192, 144, 208, 0 },   /* and east of them */
+{ 0x1B, kRoughSparks, 1184, 192, 1200, 208, 0 },
+{ 0x1B, kRoughSparks, 160, 576, 176, 592, 0 },
+{ 0x1B, kRoughSparks, 1184, 576, 1200, 592, 0 },
+{ 0x1B, kRoughSparks, 384, 640, 400, 656, 0 },
+{ 0x1B, kRoughSparks, 768, 720, 784, 736, 0 },
+{ 0x1B, kRoughSparks, 928, 784, 944, 800, 0 },
+{ 0x1B, kRoughSparks, 224, 832, 240, 848, 0 },
+{ 0x1B, kRoughSparks, 1248, 832, 1264, 848, 0 },
+{ 0x1B, kRoughSparks, 944, 944, 960, 960, 0 },
+{ 0x1B, kRoughSparks, 192, 1184, 208, 1200, 0 },
+{ 0x1B, kRoughSparks, 1216, 1184, 1232, 1200, 0 },
+{ 0x1B, kRoughSparks, 160, 1584, 176, 1600, 0 },
+{ 0x1B, kRoughSparks, 1184, 1584, 1200, 1600, 0 },
+{ 0x1B, kRoughSparks, 384, 1648, 400, 1664, 0 },
+{ 0x1B, kRoughTree, 96, 176, 128, 224, 0, 1 << 6 },   /* the stumps, cut out: the pebbles beside them are ground */
+{ 0x1B, kRoughTree, 1152, 176, 1184, 224, 0, 1 << 6 },
+{ 0x1B, kRoughTree, 128, 560, 160, 608, 0, 1 << 6 },
+{ 0x1B, kRoughTree, 1152, 560, 1184, 608, 0, 1 << 6 },
+{ 0x1B, kRoughTree, 352, 624, 384, 672, 0, 1 << 6 },
+{ 0x1B, kRoughTree, 736, 704, 768, 752, 0, 1 << 6 },
+{ 0x1B, kRoughTree, 896, 768, 928, 816, 0, 1 << 6 },
+{ 0x1B, kRoughTree, 192, 816, 224, 864, 0, 1 << 6 },
+{ 0x1B, kRoughTree, 1216, 816, 1248, 864, 0, 1 << 6 },
+{ 0x1B, kRoughTree, 912, 928, 944, 976, 0, 1 << 6 },
+{ 0x1B, kRoughTree, 160, 1168, 192, 1216, 0, 1 << 6 },
+{ 0x1B, kRoughTree, 1184, 1168, 1216, 1216, 0, 1 << 6 },
+{ 0x1B, kRoughTree, 128, 1568, 160, 1616, 0, 1 << 6 },
+{ 0x1B, kRoughTree, 1152, 1568, 1184, 1616, 0, 1 << 6 },
+{ 0x1B, kRoughTree, 352, 1632, 384, 1680, 0, 1 << 6 },
+{ 0x1B, kRoughTree, 288, 112, 320, 128, 0, 1 << 6 }, { 0x1B, kRoughSparks, 320, 112, 336, 128, 0 },   /* the stones that lie there, and their pebbles */
+{ 0x1B, kRoughTree, 448, 144, 480, 160, 0, 1 << 6 }, { 0x1B, kRoughSparks, 480, 144, 496, 160, 0 },
+{ 0x1B, kRoughTree, 144, 176, 176, 192, 0, 1 << 6 }, { 0x1B, kRoughSparks, 176, 176, 192, 192, 0 },
+{ 0x1B, kRoughTree, 1200, 176, 1232, 192, 0, 1 << 6 }, { 0x1B, kRoughSparks, 1232, 176, 1248, 192, 0 },
+{ 0x1B, kRoughTree, 176, 560, 208, 576, 0, 1 << 6 }, { 0x1B, kRoughSparks, 208, 560, 224, 576, 0 },
+{ 0x1B, kRoughTree, 1200, 560, 1232, 576, 0, 1 << 6 }, { 0x1B, kRoughSparks, 1232, 560, 1248, 576, 0 },
+{ 0x1B, kRoughTree, 400, 624, 432, 640, 0, 1 << 6 }, { 0x1B, kRoughSparks, 432, 624, 448, 640, 0 },
+{ 0x1B, kRoughTree, 208, 1168, 240, 1184, 0, 1 << 6 }, { 0x1B, kRoughSparks, 240, 1168, 256, 1184, 0 },
+{ 0x1B, kRoughTree, 1232, 1168, 1264, 1184, 0, 1 << 6 }, { 0x1B, kRoughSparks, 1264, 1168, 1280, 1184, 0 },
+{ 0x1B, kRoughTree, 176, 1568, 208, 1584, 0, 1 << 6 }, { 0x1B, kRoughSparks, 208, 1568, 224, 1584, 0 },
+{ 0x1B, kRoughTree, 1200, 1568, 1232, 1584, 0, 1 << 6 }, { 0x1B, kRoughSparks, 1232, 1568, 1248, 1584, 0 },
+{ 0x1B, kRoughTree, 400, 1632, 432, 1648, 0, 1 << 6 }, { 0x1B, kRoughSparks, 432, 1632, 448, 1648, 0 },
 { 0x1F, kRoughFlat, 624, 0, 736, 64, 0 },   /* the rocky banks: painted cliffs down to the river, */
 { 0x1F, kRoughFlat, 640, 64, 720, 224, 0 },
 { 0x1F, kRoughFlat, 352, 32, 464, 208, 0 },
@@ -626,10 +668,9 @@
 { 0x76, kRoughTree, 64, 544, 160, 586, 0, 1 << 4 },
 { 0x76, kRoughTree, 160, 752, 240, 792, 0, 1 << 4 },
 { 0x76, kRoughTree, 336, 960, 432, 1002, 0, 1 << 4 },
-{ 0x76, kRoughTree, 352, 272, 496, 362, 0, 1 << 4 },   /* the wood before the castle */
-{ 0x76, kRoughTree, 336, 336, 432, 462, 0, 1 << 4 },
-{ 0x76, kRoughTree, 480, 640, 544, 746, 0, 1 << 4 },
-{ 0x76, kRoughTree, 544, 624, 624, 762, 0, 1 << 4 },
+{ 0x76, kRoughTree, 320, 336, 368, 462, -65, 1 << 4 }, { 0x76, kRoughTree, 368, 336, 400, 462, -17, 1 << 4 }, { 0x76, kRoughTree, 400, 368, 432, 462, -1, 1 << 4 },   /* the wood before the castle: the tree in front, along its crown */
+{ 0x76, kRoughTree, 368, 272, 496, 362, -1, 1 << 4 },   /* the two behind it */
+{ 0x76, kRoughTree, 480, 624, 624, 762, 0, 1 << 4 },   /* two trees, one piece: the western one's bough reaches over the other */
 { 0x76, kRoughTree, 0, 64, 832, 1120, 64, 1 << 4 },
 { 0x76, kRoughFlat, 624, 0, 832, 144, 0 },   /* the black in the east lies low: it stood as black walls */
 { 0x76, kRoughFlat, 544, 144, 832, 480, 0 },   /* the cliff and the black behind it: torn into wedges, with grass standing up from it */
@@ -741,6 +782,7 @@
 { 0x12, kRoughCard, 1168, 768, 1216, 832, 0, 1 << 4 },
 { 0x12, kRoughCard, 1600, 944, 1648, 1008, 0, 1 << 4 },
 { 0x12, kRoughCard, 896, 1104, 944, 1168, 0, 1 << 4 },
+{ 0x12, kRoughBlock, 960, 0, 992, 144, 48, 64 },   /* the arch over the northern door stands on its pillars, not behind them */
 { 0x7E, kRoughHall, 0, 0, 0, 0, 80 },
 { 0x7E, kRoughLow, 192, 240, 960, 416, 10 },   /* the lake: no block of stone, a little below its edge */
 { 0x79, kRoughHall, 0, 0, 0, 0, 48 },   /* sewer: blocks of stone, */
@@ -1043,6 +1085,9 @@
 { 0x0D, kRoughTree, 64, 672, 112, 848, 0, 1 << 7 },   /* the pillars at the sides */
 { 0x0D, kRoughTree, 480, 672, 528, 848, 0, 1 << 7 },
 { 0x0D, kRoughCard, 240, 752, 272, 800, 0, 1 << 2 },   /* and the armour before it */
+{ 0x0D, kRoughTree, 208, 656, 256, 752, 0, 1 << 7 },   /* the heaps of rubble at the great pillar: they were taken for wall */
+{ 0x0D, kRoughTree, 336, 688, 384, 752, 0, 1 << 7 },
+{ 0x6E, kRoughTree, 320, 608, 400, 800, 0, 1 << 7 },   /* the same great pillar, unbroken */
 { 0x0D, kRoughCard, 144, 544, 176, 592, -1 },
 { 0x0D, kRoughCard, 256, 544, 288, 592, -1 },
 { 0x0D, kRoughCard, 304, 544, 336, 592, -1 },
@@ -1816,3 +1861,13 @@
 { 0x7B, kRoughPost, 256, 640, 320, 760, 724 },
 { 0x7B, kRoughPost, 96, 528, 160, 640, 640 },   /* the slanting parapet behind them */
 { 0x7B, kRoughGap, 64, 240, 96, 304, 0 },   /* a hole in the street under the barrels in the west */
+{ 0x4D, kRoughCard, 48, 48, 64, 80, -1, 1 << 2 },   /* the torches on the pillars: only the flame, the pillar stays whole behind it */
+{ 0x4D, kRoughCard, 144, 48, 160, 80, -1, 1 << 2 },
+{ 0x4D, kRoughCard, 240, 48, 256, 80, -1, 1 << 2 },
+{ 0x4D, kRoughCard, 336, 48, 352, 80, -1, 1 << 2 },
+{ 0x4D, kRoughCard, 448, 48, 464, 80, -1, 1 << 2 },
+{ 0x4D, kRoughCard, 512, 48, 528, 80, -1, 1 << 2 },
+{ 0x4D, kRoughCard, 432, 0, 464, 48, -1, 1 << 4 },   /* and the drapes between them */
+{ 0x4D, kRoughCard, 512, 0, 544, 48, -1, 1 << 4 },
+{ 0x4D, kRoughCard, 192, 0, 224, 32, -1, 1 << 3 },   /* torn flags in the windows */
+{ 0x4D, kRoughCard, 384, 0, 416, 32, -1, 1 << 3 },

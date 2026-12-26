@@ -119,6 +119,8 @@ One section per release, newest first; the release page shows it. `VERSION` name
   the boss in the well is in one piece, and fire, shelf and window behind the throne stand straight.
 - 3D maps, castles and station: free pillars are solid up to their tops and the carpet goes on behind them, gratings lie on their walls only once. The rocks beside the
   ravine's path no longer fold.
+- 3D maps: trees whose crowns grow into each other stay whole, in the garden before the castle for one. The torches, drapes and flags of the great hall hang whole before their pillars.
+  Inside the giant insect nothing hangs in the openings any more. In the desert stumps and stones stand clear of their pebbles, and its western edge has no black bars.
 - God mode: press Start in the field to take off in the Windwalker from anywhere. Hold B over a fire pit to land.
 - Not measured yet: the small pack's speed on slow machines, above all with widescreen and 3D maps.
 - **New mod, *Room tour*:** look at all 127 rooms, or only those you tick, in the order one plays them or shuffled. The ^ key (left of 1) goes to the next, Shift held walks through

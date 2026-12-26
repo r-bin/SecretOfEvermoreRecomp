@@ -177,4 +177,10 @@ nothing to do with it. Found by a build with `-fsanitize=address`; then the line
 - **A wall that breaks beside a thing: name the wall behind it as a `Block` and the thing as a `Card`.** Ground under a card counts as floor, so the card alone tears the wall.
 - **`flat` above 1 %: run it with the committed code before looking for the fault in your own.**
 - **A rail or rope ends at the next wall top, not where its last post is painted.** Too short, its last span slants down to the floor (some 40 of them in `0x55` and `0x56`).
+- **`flat` finds lifted paint that nobody sees in the game.** A cell of BG2 that BG1 covers must stay down: in `0x16` 162 such cells hung in the openings and cut through the great root (5.2 % at one place, now 0.7).
+  A picture of the two flat frames with their difference beside them names the cells at once.
+- **A state in which the game itself stops is a bad state, not a fault of the renderer** (`0x16`: a sprite with a broken animation). Make an empty one.
+- **What moves is taken for a thing before the back wall.** The torches of `0x4D` bent their pillar until the wall's own card named them.
+- **An outermost column with holes in it was never meant to be seen** (`0x1B` `0x7C`). The room ends one column earlier, and its ground goes on from there.
+- **A line tried from a file must read as the built one does:** a kind missing in the reader's list of names turned every later kind into its neighbour. The build checks that list now.
 - **A pipe that comes down a wall and then lies on the ground is no `Tube`:** a few `Flat` lines, each a step lower, keep it in one piece (`0x54`).

@@ -51,6 +51,7 @@ void M3dTreesFind(const M3dWorld *w, int room, const uint16_t *vram, uint32_t ti
 /* Once more what ground goes on behind them, when the faces have taken theirs. */
 void M3dTreesGround(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, const uint16_t *cgram);
 int M3dTreeAt(int cell);
+int M3dHedgeLeaves(const uint16_t *vram, uint32_t tiles, uint16_t word);     /* what a hedge is drawn with, wherever it is */
 int M3dTreeDot(const M3dWorld *w, const uint16_t *vram, uint32_t tiles2, int x, int y, int one, int two, int *under);
 void M3dHiddenFind(M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, const uint16_t *cgram);
 void M3dHiddenFloor(const M3dWorld *w, M3dModel *m, int texture);

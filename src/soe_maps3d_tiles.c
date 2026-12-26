@@ -61,25 +61,28 @@ static int ReadLines(const char *file)
     static const char *const kName[] = {
     "Tall", "Drop", "Low", "Face", "Picture", "Sky", "Sparks", "Flat", "Cliff", "Level", "Ramp", "RampEast", "RampWest", "Grass", "Rock", "Thing",
     "RampNorthWest", "RampNorthEast", "Pipe", "Foot", "Tar", "Post", "Plane", "Shade", "Dip", "Pit", "Hall", "Side", "Cut", "Edge", "Gap", "Window",
-    "Block", "Card", "Body", "Grate", "Well", "Tube", "Stone", "Giant", "Shell", "Leg", "Limb", "Shine", "Beam", "Acid", "Tree", "Heaven"
+    "Block", "Card", "Body", "Grate", "Well", "Tube", "Giant", "Shell", "Leg", "Limb", "Shine", "Beam", "Acid", "Tree", "Heaven"
     };
+    _Static_assert(sizeof kName / sizeof *kName == kRoughHeaven + 1, "kName has the kinds of the enum, in its order");
     static M3dRough tried[kLines + kTried];
     char text[512];
     int n = 0;
     FILE *f = fopen(file, "r");
     if (!f) { fprintf(stderr, "[maps3d] cannot read %s\n", file); return kLines; }
     while (n < kLines + kTried && fgets(text, sizeof text, f)) {
-        const char *at = strchr(text, '{');
-        char name[32];
-        int v[8] = { 0 }, count = 1, kind = -1;
-        if (!at || at != text + strspn(text, " ")) continue;
-        at++, v[0] = Number(&at);
-        if (sscanf(at, ", kRough%31[A-Za-z]", name) != 1) continue;
-        for (int k = 0; k < (int)(sizeof kName / sizeof *kName); k++) if (!strcmp(kName[k], name)) kind = k;
-        at = strstr(at, name) + strlen(name);
-        while (count < 8 && *(at += strspn(at, " ")) == ',') at++, v[count++] = Number(&at);
-        if (kind < 0) { fprintf(stderr, "[maps3d] no such line: kRough%s\n", name); continue; }
-        tried[n++] = (M3dRough){ (uint8_t)v[0], (uint8_t)kind, (int16_t)v[1], (int16_t)v[2], (int16_t)v[3], (int16_t)v[4], (int16_t)v[5], (uint8_t)v[6] };
+        const char *at = text + strspn(text, " ");
+        /* Some rows of the file hold two or three lines. */
+        for (; *at == '{' && n < kLines + kTried; at += strspn(at, "}, ")) {
+            char name[32];
+            int v[8] = { 0 }, count = 1, kind = -1;
+            at++, v[0] = Number(&at);
+            if (sscanf(at, ", kRough%31[A-Za-z]", name) != 1) break;
+            for (int k = 0; k < (int)(sizeof kName / sizeof *kName); k++) if (!strcmp(kName[k], name)) kind = k;
+            at = strstr(at, name) + strlen(name);
+            while (count < 8 && *(at += strspn(at, " ")) == ',') at++, v[count++] = Number(&at);
+            if (kind < 0) { fprintf(stderr, "[maps3d] no such line: kRough%s\n", name); continue; }
+            tried[n++] = (M3dRough){ (uint8_t)v[0], (uint8_t)kind, (int16_t)v[1], (int16_t)v[2], (int16_t)v[3], (int16_t)v[4], (int16_t)v[5], (uint8_t)v[6] };
+        }
     }
     fclose(f);
     s_rough = tried;
