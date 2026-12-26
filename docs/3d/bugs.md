@@ -276,23 +276,11 @@ An entry:
 (middle column of the sheets `s..` and `t..`), beside it the heights as the light sees them (`top`, right column). A *hump* is a spot of `top` that throws the shadow. Rows are picture
 rows at the height of the floor one stands on. The lamp hangs 20 above the floor: whatever is higher throws a shadow to the end of the light, whatever is lower a short one.
 
-### 78. An upright slab of sand or earth stands in the way, invisible until light falls on it  (B)
-- **Where, humps:** `0x69` at 612 to 625,656 to 720 (stand at 600,690): the ground falls from 96 to 48 along one line
-- **2D shows / 3D shows:** flat sand; an even ramp / a board of the ground's colour, 30 to 48 high, one side lit, the other black
-- **Proof:** with the light off the one in `0x07` is a hair line, the one in `0x69` still a brown post; sheets s07, c1, d1. Both stand among the *Known faults* of terraces.md; with the lamps they are the worst spots of their rooms
-- **Likely cause:** `0x07`: a corner of the rock's box covers sand. `0x69`: the ramp starts beside ground that is already 48 higher, without a painted cliff
-
 ### 79. Rubble that lies flat becomes a wall  (B)
 - **Where, humps:** `0x07` the broken stones at the bridge's western end, 144 to 160,472 to 516 (10 to 25 high; stand at 200,480): all sand west of them is black; `0x05` four stones at 272 to 304,270 (54 high; stand at 290,350, 370,300): they rise on a black slit and throw a dark bar over the sand
 - **2D shows / 3D shows:** loose stones on the ground / a rail with the shadow of a house wall
 - **Proof:** lamps off: shadow gone, the slit in `0x05` stays; sheets t07, c4, d2
 - **Likely cause:** loose stones take the height of the bridge's deck, or in `0x05` of the wall behind them. They should lie on the floor (compare bug 52)
-
-### 85. Black, jagged holes in the temple's terraces  (B)
-- **Where:** `0x69` 325,372 and 455,375 (stand at 416,372), a hole with a slanting floor at 435,700 (stand at 600,690)
-- **2D shows / 3D shows:** the terrace's rim runs on, the cliff is whole / dark squares with corners bite into the rim, a pit opens in the cliff
-- **Proof:** sheet c2; shape, not light: the ground there lies far below its neighbours (`low` under the floor's level)
-- **Likely cause:** single cells that belong to no level keep the ground's height
 
 ### 88. A column's foot stands beside its shaft  (B)
 - **Where:** `0x24` 792,1110 to 1170 (stand at 852,1140): the foot is about 20 px left of the shaft, inside the wall; `0x2D` 192,1370 (stand at 228,1340): a black slit between shaft and foot
@@ -465,17 +453,11 @@ rows at the height of the floor one stands on. The lamp hangs 20 above the floor
 - **Likely cause:** general rule: roof, window and rock each take their height tile by tile
 - **Repair:** a line `kRoughFace` for the wall 700 to 768,320 to 384
 
-### 150. A strip of foreign ground and dark teeth lies along the rim of the temple's upper terrace  (B)
-- **Where:** `0x69` about 445 to 560,185 to 205, southern and eastern rim of the terrace 400 to 556,144 to 208 (seen when put at 640,104 or 604,88; coordinates worked out from the picture, +-10)
-- **2D shows / 3D shows:** pale flagstones up to a rounded edge / a dark green strip of jungle ground between flagstones and edge, at its eastern end a row of square dark teeth
-- **Proof:** skeleton: yellow fans along the same rim; sheets 69, 69-b, 69-2
-- **Likely cause:** terraces: the edge of the level (288 to 336) is cut in cells, and the paint filled in behind it comes from the jungle
-- **Repair:** general rule (what is filled in behind a terrace's rim should be the terrace's own floor)
-
 ## Repaired
 
 | Bug | Commit |
 |---|---|
+| 78. The slab of earth beside the path, 85. holes in the temple's terraces, 150. foreign ground and dark teeth along its upper rim, all `0x69` | the one of 2026-12-26, "Two more cliff rooms": the temple from faces, and the path goes down where its bank does |
 | 10. Withered plants with yellow blossoms burn like torches (`0x67`) | gone when the rooms were judged on 2026-12-25; which commit cured it was not looked up |
 | 16. The rope over the river breaks at each bank (`0x37` `0x4E`) | gone when the rooms were judged on 2026-12-25; which commit cured it was not looked up |
 | 19. The bridge's rail bends and its stones hang in the air (`0x13`) | gone when the rooms were judged on 2026-12-25; which commit cured it was not looked up |

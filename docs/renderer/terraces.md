@@ -81,7 +81,7 @@ where it is. In a room told by colour nothing of the rock is an animal, whatever
 
 ## Bare rock
 
-Grey rock on both layers, where neither walking nor a wall's colour of its own tells the plateau from its front: `0x59` and `0x67`. Its tops and cliffs are read off the paint and built from faces,
+Grey rock on both layers, where neither walking nor a wall's colour of its own tells the plateau from its front: `0x59`, `0x5A`, `0x67` and the temple of `0x69`, whose moss keeps these rules. Its tops and cliffs are read off the paint and built from faces,
 see [faces.md](faces.md#cliffs). The rule of the first days (`soe_maps3d_stone.c`, light and dark nodes of 4 dots) is gone.
 
 ## Grass one can cut
@@ -94,8 +94,9 @@ room's list of cell kinds, where those of the grass come first. Rooms: `0x05` `0
 1. Look at the whole room (`tools/renderer/rooms/rooms.mts look`), decide which grounds are one floor and how tall the cliffs are in tiles.
 2. Write the lines, build, and look with the grid on ([maps3d.md](../mods/maps3d.md)): a floor of the wrong height shows as a slope or a dark wall.
 3. A floor that swallows its neighbour has a gap in its rim: put a ramp there, or name the neighbour's level.
-4. A path that winds up a hill: add up the painted walls, 48 rows are one cliff. `0x69` has 0, 48, 96 and 144 for its path and 192 to 384 for the temple; where
+4. A path that winds up a hill: add up the painted walls, 48 rows are one cliff. `0x69` has 0, 48, 96 and 144 for its path and 192 to 424 for the temple; where
    two steps meet in one wall it is painted twice as tall. Name every stretch of the path, not only the first.
+5. A ramp beside a bank goes down in the same rows as the bank does. The one of `0x69` began 45 rows further south, and the difference stood there as a post.
 
 ## Taken for rock, and is none
 
@@ -108,5 +109,4 @@ room's list of cell kinds, where those of the grass come first. Rooms: `0x05` `0
 
 - `0x25`: narrow dark strips beside two palms, where the ground drops next to a ramp.
 - `0x07`: a thin dark hook on the sand at 390,390 and short ones at the bank; the rope sags a little beside the tuft at 345,48.
-- `0x69`: a dark upright board where the ramp in the east begins, at 620,690.
 - `0x59` and `0x67` are in [judged.md](../3d/judged.md).

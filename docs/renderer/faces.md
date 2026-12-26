@@ -87,6 +87,10 @@ line of the net: so cliffs were combs, slats and boards. Its east, west and nort
 
 What a room's program says: the levels as rough outlines, for they need not follow a cliff to the dot (`settle`); the plain ground to go on with under the rock; where the piece for the sides is.
 With `rest` only the rock is described, and all other ground stays with the general rules. In `0x67` the ground under the rock is sand, mud or tar, whichever shows at the rock's foot.
+With `moss` too the rock stands in ground that slopes by those rules (`0x69`): only tops have rims, a foot is calmed over 8 dots, the lower sheet lies level with each top, and nodes without rock are left alone.
+With `seam` a room says where one cliff ends and the next begins, for paint does not tell two dark rocks apart (`0x5A`, front rock and ledge). Its undrawn sides are then faces of the room's own.
+Levels are as far apart as the cliffs between them are painted tall, or every face leans: 56, 56, 28, 44 and 48 in `0x69`. Heaps of pebbles and lit stones inside a cliff are named by hand.
+A river behind a rock: let `floors` name water for the cells under its northern rim, and it moves there too.
 A cliff that begins and ends on what looks like one floor has two levels all the same: the step between them runs north and south, where nobody can see it (`0x67` at 270,65).
 Before building, colour the levels over the drawing and look: a wrong level shows at once.
 

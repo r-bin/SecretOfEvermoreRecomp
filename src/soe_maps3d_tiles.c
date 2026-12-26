@@ -242,7 +242,8 @@ int M3dShapeRoom(M3dWorld *w, int room)
             /* Who walks behind a thing on BG1 stands on BG2's floor; on a bridge over sunken water, on the bridge. */
             if (d->layers & 2) w->said[0][i] = h, w->meant[i] = (uint8_t)((w->meant[i] & ~2) | ((d->layers & 31) == 2 ? 2 : 0));      /* said for BG2 alone it beats the tile's own entry, as for BG1 */
             if (d->layers & 1) w->said[1][i] = h, w->meant[i] = (uint8_t)((w->meant[i] & 2) | ((d->layers & 31) == 1));
-            if (w->walk[i] && (d->layers & 2 || w->said[0][i] < -1) && (d->kind == kFloorAt || d->kind == kRampAlong)) w->level[i] = h;
+            /* Between terraces the lines say how high each floor lies, and what no description names (moss) rises from there. */
+            if (w->walk[i] && !w->terraces && (d->layers & 2 || w->said[0][i] < -1) && (d->kind == kFloorAt || d->kind == kRampAlong)) w->level[i] = h;
         }
     }
     if (any) Beneath(w);

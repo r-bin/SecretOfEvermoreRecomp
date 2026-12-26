@@ -5,14 +5,16 @@
 //        [--places 9]: how many; the borders come first        [--at x,y;x,y]: these instead, for one room
 //        [--view game]: or bones, shape, grid                 [--half 2]: a sheet shows every second dot, 1 all of them
 //        [--like tour]: the places of that folder again: before and after a change, or the flat picture (SOE_MAPS3D_DEPTH=2d), which has no heights to find places by
+//        [--against tour]: the same, and for every place how many dots differ by more than 10 from that folder's picture. A picture repeats itself to the dot,
+//                          so a room a change did not touch says 0.0. Before the change: --out before; after it: --against before --out after
 //        [--part 1/4]: a share of the rooms                    [--out name]: another folder beside tour/
 //        [--wait 150]: frames in each place; 60 where the room's script soon sends him on (0x6F)
-//   The picture is what the environment says (SOE_MAPS3D_*, SOE_WIDESCREEN), as with `lab.mts look`.
+//   The picture is what the environment says (SOE_MAPS3D_*, SOE_WIDESCREEN), as with `lab.mts look`: without weather unless SOE_MAPS3D_WEATHER names one.
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { measure } from './heights.mts';
 import { LAB, STATES, each, run } from './lab.mts';
-import { png } from './shots.mts';
+import { png, unpng } from './shots.mts';
 import { places } from './survey.mts';
 
 const WAIT = 150, EVERY = 5, LEAD = 1 + 6 + 4 * 3 + 1;       // frames: what the view needs to come to rest; pictures drawn in between; what the commands before the wait take
@@ -40,9 +42,21 @@ export function tourScript(at: At[], wait = WAIT): { script: string; frames: num
     return { script: [...script, 'quit', ''].join('\n'), frames };
 }
 
+/** How many of a hundred dots differ by more than 10 in one of their colours, for each picture of two sheets. */
+export function apart(a: Buffer, b: Buffer, wide: number, w: number, h: number, count: number, cols: number): number[] {
+    const sum = new Array<number>(count).fill(0);
+    for (let i = 0; i < a.length; i += 4) {
+        const x = i / 4 % wide, y = Math.floor(i / 4 / wide), n = Math.floor(y / h) * cols + Math.floor(x / w);
+        if (n < count && Math.max(Math.abs(a[i] - b[i]), Math.abs(a[i + 1] - b[i + 1]), Math.abs(a[i + 2] - b[i + 2])) > 10) sum[n]++;
+    }
+    return sum.map(v => v * 100 / (w * h));
+}
+
 async function main(argv: string[]): Promise<void> {
     const names: string[] = [], opt: Record<string, string> = {};
     for (let i = 0; i < argv.length; i++) if (argv[i].startsWith('--')) opt[argv[i].slice(2)] = argv[++i]; else names.push(argv[i].toLowerCase().replace(/^0x/, ''));
+    if (opt.against) opt.like = opt.against;
+    if (opt.against && (opt.out ?? 'tour') === opt.against) throw new Error('--against: give another --out, or the pictures to compare with are written over');
     const [part, parts] = (opt.part ?? '1/1').split('/').map(Number), half = +(opt.half ?? 2), dir = join(LAB, opt.out ?? 'tour');
     const rooms = (names.length ? names : readdirSync(STATES).filter(f => /^[0-9a-f]{2}\.sav$/.test(f)).map(f => f.slice(0, 2)).sort()).filter((_, i) => i % parts === part - 1);
     mkdirSync(dir, { recursive: true });
@@ -79,10 +93,12 @@ async function main(argv: string[]): Promise<void> {
         if (!pics.length) { console.log(`${room}: no picture, see ${join(from, 'run.log')}`); return; }
         const cols = 3, w = pics[0].w + 6, h = pics[0].h + 6, sheet = Buffer.alloc(Math.min(cols, pics.length) * w * h * Math.ceil(pics.length / cols) * 4, 90), wide = Math.min(cols, pics.length) * w;
         pics.forEach((p, n) => { for (let y = 0; y < p.h; y++) p.data.copy(sheet, ((Math.floor(n / cols) * h + y) * wide + n % cols * w) * 4, y * p.w * 4, (y + 1) * p.w * 4); });
+        const old = opt.against && existsSync(join(LAB, opt.against, `${room}.png`)) ? unpng(readFileSync(join(LAB, opt.against, `${room}.png`))) : null;
+        const other = old && (old.width !== wide || old.data.length !== sheet.length ? 'another size' : `differs by ${apart(sheet, old.data, wide, w, h, pics.length, cols).map(v => v.toFixed(1)).join(' ')} %`);
         writeFileSync(join(dir, `${room}.png`), png(sheet, wide));
         writeFileSync(join(dir, `${room}.txt`), `room ${room}, ${pics.length} places in reading order, ${cols} in a row\n${said.join('\n')}\n`);
         rmSync(from, { recursive: true, force: true });
-        console.log(`${room}: ${pics.length} places, ${log.match(/[\d.]+ ms a frame/g)?.at(-1) ?? 'no time'}`);
+        console.log(`${room}: ${pics.length} places, ${log.match(/[\d.]+ ms a frame/g)?.at(-1) ?? 'no time'}${other ? `, ${other}` : ''}`);
     });
     if (!existsSync(dir)) return;
     console.log(dir);

@@ -90,7 +90,8 @@ export function read(decoder: Decoder, id: number, { ground, light, reach = 4, f
 
 /** A cliff as its columns run on side by side: from x0, the row where each column begins and the row after its last. */
 type Strand = { x0: number; a: number[]; b: number[] };
-function strands(of: Int32Array, id: number, w: number, h: number, first: number): Strand[] {
+/** `speck`: a run of fewer than 4 dots joins the next one if no more than so many dots lie between, and the foot may jump by a cell: moss hides it there. */
+function strands(of: Int32Array, id: number, w: number, h: number, first: number, speck = 0): Strand[] {
     const done: Strand[] = [];
     let open: Strand[] = [];
     for (let x = 0; x < w; x++) {
@@ -99,13 +100,14 @@ function strands(of: Int32Array, id: number, w: number, h: number, first: number
             if (of[y * w + x] !== id) continue;
             let end = y;
             while (end < h && of[end * w + x] === id) end++;
-            if (here.length && y - here[here.length - 1][1] < 3) here[here.length - 1][1] = end; else here.push([y, end]);
+            const last = here[here.length - 1];
+            if (last && (y - last[1] < 3 || (y - last[1] <= speck && Math.min(end - y, last[1] - last[0]) < 4))) last[1] = end; else here.push([y, end]);
             y = end;
         }
         const next: Strand[] = [], meets = (s: Strand, [a, b]: [number, number]): boolean => a < s.b[s.b.length - 1] && b > s.a[s.a.length - 1];
         for (const v of here) {
             const from = open.filter(s => meets(s, v)), only = from.length === 1 && here.filter(o => meets(from[0], o)).length === 1;
-            if (only && Math.abs(from[0].a[from[0].a.length - 1] - v[0]) <= 10 && Math.abs(from[0].b[from[0].b.length - 1] - v[1]) <= 10) from[0].a.push(v[0]), from[0].b.push(v[1]), next.push(from[0]); else next.push({ x0: x, a: [v[0]], b: [v[1]] });
+            if (only && Math.abs(from[0].a[from[0].a.length - 1] - v[0]) <= 10 && Math.abs(from[0].b[from[0].b.length - 1] - v[1]) <= (speck ? 18 : 10)) from[0].a.push(v[0]), from[0].b.push(v[1]), next.push(from[0]); else next.push({ x0: x, a: [v[0]], b: [v[1]] });
         }
         done.push(...open.filter(s => !next.includes(s)));
         open = next;
@@ -131,7 +133,7 @@ const calm = (v: number[], reach: number): number[] => v.map((_, i) => { const p
 
 /** An edge of a top without a painted cliff, followed row by row (its west and east) or column by column (its north). */
 type Edge = { from: number; at: number[]; high: number; low: number; east: boolean };
-function rims(z: Float32Array, w: number, h: number, along: 'rows' | 'columns'): Edge[] {
+function rims(z: Float32Array, w: number, h: number, along: 'rows' | 'columns', tops?: Uint8Array): Edge[] {
     const [n, m] = along === 'rows' ? [h, w] : [w, h], at = (i: number, k: number): number => along === 'rows' ? z[i * w + k] : z[k * w + i], done: Edge[] = [];
     let open: Edge[] = [];
     for (let i = 0; i < n; i++) {
@@ -140,6 +142,7 @@ function rims(z: Float32Array, w: number, h: number, along: 'rows' | 'columns'):
             const a = at(i, k - 1), b = at(i, k);
             if (!(Math.abs(a - b) >= 8)) continue;                     // also where one of them is a cliff
             const east = a > b;                                         // the top ends here; else it begins
+            if (tops) { const c = east ? k - 1 : k; if (tops[along === 'rows' ? i * w + c : c * w + i] !== TOP) continue; }      // moss that rises beside a rock is none
             if (along === 'columns' && east) continue;                  // a southern edge has a cliff
             const high = Math.max(a, b), low = Math.min(a, b), same = open.find(e => e.east === east && e.high === high && e.low === low && Math.abs(e.at[e.at.length - 1] - k) <= 4 && !next.includes(e));
             if (same) same.at.push(k), next.push(same); else next.push({ from: i, at: [k], high, low, east });
@@ -166,10 +169,10 @@ function close(is: Uint8Array, w: number, h: number, tall = 16, deep = 5): Uint8
 }
 
 /** The levels are said by hand, with outlines that never follow a cliff to the dot. A sliver of one level beside a cliff takes the level of the ground it touches most. */
-function settle(z: Float32Array, w: number, h: number, small = 420): void {
+function settle(z: Float32Array, w: number, h: number, tops?: Uint8Array, small = 420): void {
     const seen = new Uint8Array(w * h), todo = new Int32Array(w * h);
     for (let start = 0; start < w * h; start++) {
-        if (seen[start] || Number.isNaN(z[start])) continue;
+        if (seen[start] || Number.isNaN(z[start]) || (tops && tops[start] !== TOP)) continue;
         const beside = new Map<number, number>();
         let end = 1;
         todo[0] = start, seen[start] = 1;
@@ -183,29 +186,31 @@ function settle(z: Float32Array, w: number, h: number, small = 420): void {
 }
 
 export type Terraces = { faces: Face[]; gone: { layers: '12' | '2'; poly: [number, number][] }[]; shapes: Shape[]; clean: { to: Rect; from: [number, number]; under?: true; behind?: true }[] };
-/** `level`: how high the ground or top of each dot lies (a cliff's dots do not count). `floors`: for a level, cells of plain ground to go on under what a face took. `side`: a piece of cliff for the sides nobody painted. */
-export function terraces({ r, w, h, is: paint, on: said }: Kinds, level: (x: number, y: number) => number, floors: (z: number, x: number, y: number) => [number, number][], side: Rect, { rim = 2, foot = 4, lip = 10, small = 200, name = 'cliff', things = [] as Rect[], arches = [] as { at: Rect; h: number }[], rest = false } = {}): Terraces {
-    const is = paint.slice(), ragged = close(is, w, h), { of, list } = patches(is, w, h), z = new Float32Array(w * h), faces: Face[] = [], low = new Float32Array(w * h).fill(NaN), gone: Terraces['gone'] = [], taken = new Uint8Array(w * h);
+/** `seam`: where a room says that one cliff ends and the next begins (`of` differs), and how high they meet. `level`: how high the ground or top of each dot lies (a cliff's dots do not count). `floors`: for a level, cells of plain ground to go on under what a face took. `side`: a piece of cliff for the sides nobody painted. */
+export function terraces({ r, w, h, is: paint, on: said }: Kinds, level: (x: number, y: number) => number, floors: (z: number, x: number, y: number) => [number, number][], side: Rect, { rim = 2, foot = 4, lip = 10, small = 200, name = 'cliff', things = [] as Rect[], arches = [] as { at: Rect; h: number }[], rest = false, moss = false, seam = undefined as { of: Uint8Array; h: number } | undefined } = {}): Terraces {
+    const is = paint.slice(), ragged = close(is, w, h), { of, list } = patches(is, w, h, seam?.of), z = new Float32Array(w * h), faces: Face[] = [], low = new Float32Array(w * h).fill(NaN), gone: Terraces['gone'] = [], taken = new Uint8Array(w * h);
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) z[y * w + x] = is[y * w + x] === CLIFF ? NaN : level(x, y);
-    settle(z, w, h);
+    settle(z, w, h, moss ? is : undefined);
     const near = (x: number, y: number, dy: number): number => { for (let k = 0; k < 6; k++) { const v = y + k * dy; if (v < 0 || v >= h) break; if (!Number.isNaN(z[v * w + x])) return z[v * w + x]; } return NaN; };
+    // One cliff right above another: the upper one stands, and the lower one ends, as high as the room says.
+    const met = (x: number, y: number, dy: number): number => { const v = near(x, y, dy); return seam && Number.isNaN(v) && y >= 0 && y < h && is[y * w + x] === CLIFF ? seam.h : v; };
     const take = (x: number, y: number, under: number): void => { if (x < 0 || y < 0 || x >= w || y >= h) return; taken[y * w + x] = 1; if (Number.isNaN(low[y * w + x])) low[y * w + x] = under; };
     list.forEach((p, id) => {
         if (p.kind !== CLIFF || p.size < small) return;
-        const all = strands(of, id, w, h, p.first / w | 0), most = Math.max(...all.flatMap(s => s.a.map((a, i) => near(s.x0 + i, a - 1, -1))).filter(v => !Number.isNaN(v)), 0);
+        const all = strands(of, id, w, h, p.first / w | 0, moss ? 8 : 0), most = Math.max(...all.flatMap(s => s.a.map((a, i) => near(s.x0 + i, a - 1, -1))).filter(v => !Number.isNaN(v)), 0);
         const hangs = all.some(s => s.a.some((a, i) => a > 0 && is[(a - 1) * w + s.x0 + i] === TOP));
         const ends: { x: number; east: boolean; a: number; b: number; t: number; f: number }[] = [];
         all.forEach((s, k) => {
             const n = s.a.length, up: number[] = [], down: number[] = [];
             for (let i = 0; i < n; i++) {
-                const x = s.x0 + i, tall = s.b[i] - s.a[i], above = near(x, s.a[i] - 1, -1), below = near(x, s.b[i], 1), under = Number.isNaN(below) ? 0 : below;
+                const x = s.x0 + i, tall = s.b[i] - s.a[i], above = met(x, s.a[i] - 1, -1), below = met(x, s.b[i], 1), under = Number.isNaN(below) ? 0 : below;
                 // Under a top it hangs from it. A stone, a patch without any top above it, stands on the ground there. Without either (the side of a rock) it stands on the ground below.
                 const stone = !hangs && !Number.isNaN(above) && above <= under, rimmed = !stone && !Number.isNaN(above) && (above > under || above === most || is[(s.a[i] - 1) * w + x] === TOP);
                 const top = stone ? above + tall : rimmed ? above : Math.min(most, under + tall), stands = stone ? above : under < top ? Math.max(under, top - tall * 2.4) : top - tall;
                 up.push(top), down.push(stands);
                 for (let y = s.a[i]; y < s.b[i]; y++) take(x, y, under < top ? under : Math.max(0, Math.min(under, stands)));
             }
-            const a = edges(s.a), b = edges(s.b), t = edges(calm(up, 3)), f = edges(calm(down, 3)), at = cuts([a, b, t, f], [rim, foot, 2, 6], 40);
+            const a = edges(s.a), b = edges(s.b), t = edges(calm(up, 3)), f = edges(calm(down, moss ? 8 : 3)), at = cuts([a, b, t, f], [rim, foot, 2, 6], 40);
             // The ragged columns at both ends show the whole rock beside them.
             const torn = (i: number): boolean => { for (let y = s.a[i]; y < s.b[i]; y++) if (ragged[y * w + s.x0 + i]) return true; return false; }, bad = [0, 0];
             while (bad[0] < 6 && bad[0] < n / 3 && torn(bad[0])) bad[0]++;
@@ -221,7 +226,7 @@ export function terraces({ r, w, h, is: paint, on: said }: Kinds, level: (x: num
                 const shift = pair[1] <= bad[0] ? bad[0] : pair[0] >= n - bad[1] ? -bad[1] : 0;
                 faces.push({ id: `${name}-${id}-${k}-${q}`, corners: [high[0], high[1], feet[1], feet[0]], ...(shift ? { moved: [shift, 0] } : { takes: true }) } as Face);
                 if (shift) gone.push({ layers: '12', poly: [[xs[0], a[pair[0]]], [xs[1], a[pair[1]]], [xs[1], b[pair[1]]], [xs[0], b[pair[0]]]].map(p => p.map(Math.round) as [number, number]) });
-                if (!pair.every(e => t[e] === t[pair[0]] && near(s.x0 + Math.min(e, n - 1), Math.floor(a[e]) - 1, -1) === t[e])) continue;
+                if (!pair.every(e => t[e] === t[pair[0]] && near(s.x0 + Math.min(e, n - 1), Math.floor(a[e]) - 1, -1) === t[e] && !(moss && is[Math.max(0, Math.floor(a[e]) - 2) * w + s.x0 + Math.min(e, n - 1)] !== TOP))) continue;
                 faces.push({ id: `${name}-${id}-${k}-${q}-lip`, corners: [[xs[0], high[0][1] - lip, t[pair[0]]], [xs[1], high[1][1] - lip, t[pair[0]]], high[1], high[0]], casts: 'solid' });
                 gone.push({ layers: '12', poly: [[xs[0], high[0][1] - t[pair[0]] - lip + 1], [xs[1], high[1][1] - t[pair[1]] - lip + 1], [xs[1], a[pair[1]]], [xs[0], a[pair[0]]]].map(p => p.map(Math.round) as [number, number]) });
                 for (let e = pair[0]; e < pair[1]; e++) for (let y = Math.floor(a[e] - lip); y < a[e]; y++) take(s.x0 + e, y, low[s.a[e] * w + s.x0 + e]);
@@ -232,10 +237,10 @@ export function terraces({ r, w, h, is: paint, on: said }: Kinds, level: (x: num
             const rows = [Math.max(p1.a, p2.a), Math.min(p1.b, p2.b)], on = (e: typeof p1, y: number): Corner => { const v = e.t + (e.f - e.t) * (y - e.a) / Math.max(1, e.b - e.a); return [e.x, y + v, v]; };
             if (rows[1] - rows[0] < 4) continue;
             const c: Corner[] = [on(p1, rows[0]), on(p2, rows[0]), on(p2, rows[1]), on(p1, rows[1])], deep = Math.max(Math.abs(c[0][1] - c[1][1]), Math.abs(c[2][1] - c[3][1]));
-            if (deep > 1 && deep < 80) faces.push({ id: `${name}-${id}-joint-${p1.x}-${rows[0]}`, corners: c, ...(deep > 3 ? { paint: side } : {}) } as Face);
+            if (deep > 1 && deep < 80) faces.push({ id: `${name}-${id}-joint-${p1.x}-${rows[0]}`, corners: c, ...(deep > (moss ? 16 : 3) ? { paint: side } : {}) } as Face);
         }
     });
-    for (const along of ['rows', 'columns'] as const) rims(z, w, h, along).forEach((e, k) => {
+    for (const along of ['rows', 'columns'] as const) rims(z, w, h, along, moss ? is : undefined).forEach((e, k) => {
         const v = edges(calm(e.at, 2)), at = cuts([v], [rim], 48), rows = along === 'rows';
         // Where the cliff at its southern end is painted lower than the top is high, the rock leans back: its side does too, or it would hang below its foot.
         let lean = 0;
@@ -248,7 +253,7 @@ export function terraces({ r, w, h, is: paint, on: said }: Kinds, level: (x: num
         }
         const spot = (i: number, k_: number, up: number): Corner => rows ? [k_, i + up, up] : [i, k_ + up, up];
         for (let q = 0; q + 1 < at.length; q++) {
-            const [i, j] = [at[q], at[q + 1]], [a, b] = [e.from + i, e.from + j], into = e.east ? -lip : lip, out = e.east ? 4 : -4, id = `${name}-${rows ? 'side' : 'back'}-${k}-${q}`;
+            const [i, j] = [at[q], at[q + 1]], [a, b] = [e.from + i, e.from + j], into = e.east ? -lip : lip, out = (e.east ? 1 : -1) * (moss ? 1 : 4), id = `${name}-${rows ? 'side' : 'back'}-${k}-${q}`;
             // The rim of the top as drawn. The sheets keep the row of dots at its inner edge, or a slit would show between the two.
             faces.push({ id: `${id}-lip`, corners: [spot(a, v[i], e.high), spot(b, v[j], e.high), spot(b, v[j] + into, e.high), spot(a, v[i] + into, e.high)], casts: 'solid' });
             const inner = into - Math.sign(into), poly = [[a, v[i] + inner], [b, v[j] + inner], [b, v[j] + out], [a, v[i] + out]].map(([m, n_]): [number, number] => (rows ? [n_, m] : [m, n_]).map(Math.round) as [number, number]);
@@ -269,14 +274,15 @@ export function terraces({ r, w, h, is: paint, on: said }: Kinds, level: (x: num
     for (const f of faces) if (!f.paint && beneath(f.corners.map(c => [c[0], c[1] - c[2]]))) f.layers = '2';
     for (const g of gone) if (beneath(g.poly)) g.layers = '2';
     // The net: every node as high as the top it shows, lifted off the ground, which goes on below it.
-    const gw = w >> 2, gh = h >> 2, node = new Float32Array(gw * gh), below = new Float32Array(gw * gh), stand = new Float32Array(gw * gh).fill(NaN), clean: Terraces['clean'] = [], shapes: Shape[] = [], full = new Uint8Array(gw * gh), said1 = new Float32Array(gw * gh), said2 = new Float32Array(gw * gh);
+    const gw = w >> 2, gh = h >> 2, node = new Float32Array(gw * gh), below = new Float32Array(gw * gh), stand = new Float32Array(gw * gh).fill(NaN), clean: Terraces['clean'] = [], shapes: Shape[] = [], full = new Uint8Array(gw * gh), wild = new Uint8Array(gw * gh), said1 = new Float32Array(gw * gh), said2 = new Float32Array(gw * gh);
     for (let ny = 0; ny < gh; ny++) for (let nx = 0; nx < gw; nx++) {
         const count = new Map<number, number>(), n = ny * gw + nx;
-        let covered = 0, base = 1e9, open = 0, other = 0, rock = 0;
+        let covered = 0, base = 1e9, open = 0, other = 0, rock = 0, green = 0;
         for (let k = 0; k < 16; k++) {
             const i = (ny * 4 + (k >> 2)) * w + nx * 4 + (k & 3), v = z[i];
             if (said && said[i] & 4) other++;
             if (taken[i] || is[i] !== GROUND) rock++;
+            if (is[i] === GROUND) green++;
             if (taken[i]) covered++, base = Math.min(base, low[i]);
             if (!Number.isNaN(v)) count.set(v, (count.get(v) ?? 0) + 1), open += r.open[i];
         }
@@ -285,11 +291,16 @@ export function terraces({ r, w, h, is: paint, on: said }: Kinds, level: (x: num
         if (dots > 8 && open > 4) stand[n] = most;
         // It stays on the lower sheet with its rock.
         if (other > 4 && node[n]) below[n] = node[n], node[n] = 0;
+        if (moss && !rock) node[n] = 0, below[n] = 0, stand[n] = NaN;      // the general rules' own
+        wild[n] = +(moss && green > 8);
         if (rest) said1[n] = +(rock > 0 && other < 5), said2[n] = +(rock > 0);
     }
-    // One node more under what the faces took, so that the last dots of the top beside them do not hang on a slope.
+    // Terraces above terraces: the lower sheet does not go on at the height of the ground but at each top's own. Lower, it dropped as deep as the room is high and its cuts showed as bars; only 2 lower,
+    // it left the upper one at every border with higher moss and came out above the leaves.
+    for (let n = 0; moss && n < gw * gh; n++) if (node[n] && !below[n]) below[n] = node[n];
+    // One node more under what the faces took, so that the last dots of the top beside them do not hang on a slope. Not where moss grows: BG2's rock would come up over its leaves.
     const seen = node.slice();
-    for (let ny = 1; ny + 1 < gh; ny++) for (let nx = 1; nx + 1 < gw; nx++) if (!seen[ny * gw + nx] && full[ny * gw + nx])
+    for (let ny = 1; ny + 1 < gh; ny++) for (let nx = 1; nx + 1 < gw; nx++) if (!seen[ny * gw + nx] && full[ny * gw + nx] && !wild[ny * gw + nx])
         for (const d of [-1, 1, -gw, gw, -gw - 1, -gw + 1, gw - 1, gw + 1]) node[ny * gw + nx] = Math.max(node[ny * gw + nx], seen[ny * gw + nx + d]);
     // What stands on the ground (a bush, a gourd) is cut out by a rule of its own, and that one knows the lower sheet only.
     for (const [x, y, tw, th] of things) { const up = level(x + tw / 2, y + th - 4); for (let ny = (y >> 2) - 1; up && ny <= y + th >> 2; ny++) for (let nx = (x >> 2) - 1; nx <= x + tw >> 2; nx++) { const n = ny * gw + nx; below[n] = up; if (nx * 4 >= x && ny * 4 >= y && nx * 4 < x + tw && ny * 4 < y + th) node[n] = 0; } }

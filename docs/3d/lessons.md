@@ -44,6 +44,10 @@ surprises you. Wishes of the owner are in [owner-rules.md](owner-rules.md).
 - **The skeleton finds the place, the paint decides.** Leaves at the height of the canopy were perfect lines and terrible paint: steep and even is still a paint pulled long. Look at both before
   keeping a number.
 - **A clean net is not a good room.** `0x4F` `0x69` and `0x6B` have no hole and no tear, and a player still sees a fault at once. The survey says where to look, never that a room is done.
+- **A picture repeats itself to the dot.** Same state, same places, same seed: a room a change did not touch differs by 0.0 %. `tour.mts --out before`, change, `tour.mts --against before --out after`:
+  30 seconds for 26 rooms, and only what differs has to be looked at.
+- **Our own flat picture is no witness.** It showed a pale line round the moss of `0x69`, and I took it for the drawing; the game has none. `lab.mts flat` in several places of a new description comes before any comparison by eye.
+- **What a rule picks "from the room" changes when the room's description does.** The river of `0x5A` got a gourd for its bed as soon as its rock was described. After a new description look at the water and the light too, not only at the rock.
 - **Filling holes is wrong where the hole is meant.** Speck and gap filling copied scraps of the bridges into the abyss below them. A room says how deep its dark begins (`kAbyss`).
 - **Try a rule for all rooms on all rooms, and only then keep it.** The bank of leaves was right in `0x27` at the first try; 54 other outdoor rooms had to show less than 0.1 % of change before it stayed.
 

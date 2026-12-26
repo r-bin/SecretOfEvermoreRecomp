@@ -13,6 +13,7 @@
 //   node tools/renderer/lab.mts play                         # checked: copies the lab's program to build/, as ...-3d
 //   SOE_LAB=<name> node tools/renderer/lab.mts freeze        # a lab of one's own: keeps today's program; look, flat and go with the same SOE_LAB use it
 //   x,y: where the Boy is put, in room pixels (God mode is on: he may stand anywhere). SOE_MAPS3D_* pass through.
+//   No weather, nothing that flies or drifts, no smoke: pictures show the maps. SOE_MAPS3D_WEATHER=changing (or storm, …): all of it, as players see it.
 import { execFileSync, spawn } from 'node:child_process';
 import { constants, copyFileSync, cpSync, existsSync, linkSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
 import { cpus } from 'node:os';
@@ -162,6 +163,10 @@ export async function run(job: Run): Promise<string> {
     return kept;
 }
 
+/** What moves over a map and hides it. Naming any weather brings all of it back: the owner's wish of 2026-12-26 (docs/3d/owner-rules.md). */
+const QUIET: Record<string, string> = process.env.SOE_MAPS3D_WEATHER ? {} : { SOE_MAPS3D_WEATHER: 'off', SOE_MAPS3D_THUNDER: 'off', SOE_MAPS3D_SANDSTORM: 'off',
+    ...Object.fromEntries(['CLOUDS', 'RAIN', 'SNOW', 'FOG', 'SWAMP', 'BOG', 'GODRAYS', 'FIREFLIES', 'ANTS', 'INSECTS', 'MACHINES', 'SAND', 'SMOKE'].map(n => [`SOE_MAPS3D_${n}`, '0'])) };
+
 async function inPlace(job: Run, dir: string, rom: string): Promise<void> {
     for (const d of ['saves', 'dump', 'shot', 'mods/preloaded']) mkdirSync(join(dir, d), { recursive: true });
     symlinkSync(join(BUILD, 'assets'), join(dir, 'assets'));
@@ -173,7 +178,7 @@ async function inPlace(job: Run, dir: string, rom: string): Promise<void> {
     if (existsSync(join(BUILD, 'keybinds.ini'))) copyFileSync(join(BUILD, 'keybinds.ini'), join(dir, 'keybinds.ini'));
     if (job.state) copyFileSync(job.state, join(dir, 'saves/save0.sav'));
     writeFileSync(join(dir, 'script.txt'), job.script);
-    const env = { ...(job.rom ? {} : { SOE_GOD_MODE: '1', SOE_MAPS3D: '1' }), SOE_MAPS3D_DEBUG: '1', SOE_MAPS3D_VIEW: 'game', SOE_MAPS3D_LOG: '1', ...process.env, SDL_VIDEODRIVER: 'dummy', SDL_VIDEO_DRIVER: 'dummy',
+    const env = { ...(job.rom ? {} : { SOE_GOD_MODE: '1', SOE_MAPS3D: '1' }), ...QUIET, SOE_MAPS3D_DEBUG: '1', SOE_MAPS3D_VIEW: 'game', SOE_MAPS3D_LOG: '1', ...process.env, SDL_VIDEODRIVER: 'dummy', SDL_VIDEO_DRIVER: 'dummy',
         SDL_AUDIODRIVER: 'dummy', SDL_AUDIO_DRIVER: 'dummy', SNESRECOMP_DUMP_DIR: join(dir, 'dump'), SOE_MAPS3D_SHOT: join(dir, 'shot'), SOE_MAPS3D_SHOT_FRAMES: String(job.frame ?? 0), ...job.env };
     const child = spawn('./game', ['--no-launcher', '--script', 'script.txt', rom], { cwd: dir, env, stdio: ['ignore', 'pipe', 'pipe'], timeout: job.timeout ?? 100000 });
     let log = '';

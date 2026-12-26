@@ -6,7 +6,7 @@
 import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { basename, join } from 'node:path';
-import { crc32, deflateSync } from 'node:zlib';
+import { crc32, deflateSync, inflateSync } from 'node:zlib';
 import { REPO, defaultRom } from '../compare/paths.mts';
 import { defaultExe, runRecomp } from '../compare/recomp.mts';
 
@@ -31,6 +31,15 @@ export function png(bgrx: Buffer, width: number, zoom = 1): Buffer {
     const head = Buffer.alloc(13);
     head.writeUInt32BE(w, 0); head.writeUInt32BE(h, 4); head[8] = 8; head[9] = 2;
     return Buffer.concat([Buffer.from([0x89, 0x50, 0x4E, 0x47, 13, 10, 26, 10]), chunk('IHDR', head), chunk('IDAT', deflateSync(raw)), chunk('IEND', Buffer.alloc(0))]);
+}
+
+/** A picture `png` wrote, as rows of BGRX again. Only that kind: 8 bit RGB, no row filter. */
+export function unpng(file: Buffer): { width: number; data: Buffer } {
+    const width = file.readUInt32BE(16), height = file.readUInt32BE(20), parts: Buffer[] = [];
+    for (let at = 8; at < file.length; at += 12 + file.readUInt32BE(at)) if (file.toString('latin1', at + 4, at + 8) === 'IDAT') parts.push(file.subarray(at + 8, at + 8 + file.readUInt32BE(at)));
+    const raw = inflateSync(Buffer.concat(parts)), data = Buffer.alloc(width * height * 4);
+    for (let i = 0; i < width * height; i++) { const from = Math.floor(i / width) * (width * 3 + 1) + 1 + i % width * 3; data[i * 4] = raw[from + 2], data[i * 4 + 1] = raw[from + 1], data[i * 4 + 2] = raw[from]; }
+    return { width, data };
 }
 
 async function main(argv: string[]): Promise<void> {

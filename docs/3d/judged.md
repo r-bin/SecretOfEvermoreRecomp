@@ -11,14 +11,14 @@ the left, 3D on the right) and did not know what had been repaired. After them f
 | Rating | 5 | 4 | 3 | 2 | 1 |
 |---|---|---|---|---|---|
 | Judge, 122 rooms | 0 | 8 | 63 | 50 | 1 |
-| with the repairers' own ratings where there is one, 2026-12-26 | 0 | 73 | 49 | 0 | 0 |
+| with the repairers' own ratings where there is one, 2026-12-26 | 0 | 75 | 47 | 0 | 0 |
 
 **No room is a 5.** Not judged: `0x15` (a test map) and the four flat pictures `0x50` `0x53` `0x61` `0x6A`.
 
 ## What to do next
 
-1. No room is at 2 any more. Six threes nobody has repaired yet (a dash under *After*): `0x5A` `0x69` need their cliffs from the paint (point 2), `0x52` is half done, then `0x5B` `0x63` `0x73`.
-2. The other rooms with cliffs (`0x07` `0x25` `0x5A` `0x5B` `0x5C` `0x69` and more): their sides are still slopes and their rims combs. `0x59` and `0x67` have theirs from
+1. No room is at 2 any more. Four threes nobody has repaired yet (a dash under *After*): `0x52` is half done, then `0x5B` `0x63` `0x73`.
+2. The other rooms with cliffs (`0x07` `0x25` `0x5B` `0x5C` and more): their sides are still slopes and their rims combs. `0x59` `0x5A` `0x67` `0x69` have theirs from
    [`cliffs.mts`](../renderer/faces.md#cliffs) now, which reads them off the paint. What a sheet cannot do at all (slanting wall ends, wagons, balconies) is modelled as faces too.
 3. `0x3B`: orange spikes where the shore steps down a cell; `0x3E`: the lower half of both jets (faces cured the same in `0x4C`); `0x39`: the clock tower has no western side.
 4. `0x14`: `lab.mts flat 14@218,106` differs in 1.11 % of the dots, above the limit of 1 %; it did before 2026-12-25 too. Nobody has looked for the cause.
@@ -118,7 +118,7 @@ Coordinates are room pixels. "(code)" and "(shape)" say where the cause was foun
 | `0x57` | 4 | – | Torch beside the free-standing gate hangs loose in the air, 1080,714; short gap in the rail at the gate's roof, 990,430 |
 | `0x58` | 2 | 4 | Idol hangs before its wall, the way out is whole and has its four torches. Tiny black remnants beside the upper two |
 | `0x59` | 2 | 4 | All cliffs, rims, sides and the arch from faces, three levels. Seen from 20 places. Left: small slits at the ends of steep rims; from 700,250 one sees ground behind the plateau's back |
-| `0x5A` | 3 | – | Fringe of hanging teeth along the eastern side of the upper cliff, 70 to 95,40 to 110; sand patch shredded into dark slivers, 0 to 25,205 |
+| `0x5A` | 3 | 4 | All rocks from faces, three levels, read off the paint; the river goes on behind the ledge and its bed is sand. Seen from all sides of the ledge. Left: the front rock's northern rim is broken into two or three pieces, 0 to 45,190 to 205 |
 | `0x5B` | 3 | – | Sunlight makes burnt patches with hard stepped edges, 660 to 690,460 to 520; two dark ledges cross the flat rock, 325 to 430,112 |
 | `0x5C` | 3 | 4 | Looked at again beside 2D: the earth path is soft, no squares |
 | `0x5D` | 2 | 4 | The whole court is a model: walls, battlements, both ways out, the stone beasts; looked at from seven places |
@@ -132,7 +132,7 @@ Coordinates are room pixels. "(code)" and "(shape)" say where the cause was foun
 | `0x66` | 3 | 4 | Looked at again beside 2D: southern slope and leaves whole; a few leaves streaked at 480,360 |
 | `0x67` | 2 | 4 | All cliffs from faces, three levels, the bug as before; hedges and claws whole. Seen from 13 places; the game itself stops when the Boy is put beside tar, so the south-west and the north-east were not. Left: bright cells beside the tar at 180,325 |
 | `0x68` | 2 | 4 | The whole ship is a model; looked at from the deck, the beach, both cliffs, the yard and the crow's nest. The lift's chain is bent when one stands inside the western cliff |
-| `0x69` | 3 | – | Upper terrace 560 to 700,100 to 145: moss strips and dark stair-shaped teeth in the paving; root blade stands at 625,660 to 760 |
+| `0x69` | 3 | 4 | The stepped temple from faces, its levels as tall as its cliffs are painted; the moss beside it as before. No post any more at 620,690: the path goes down where its bank does. Seen from 20 places; `flat` 0.00 to 0.19 % in five. Left: a small dark spike in the moss near 215,600 |
 | `0x6B` | 2 | 3 | Both ridges beside the path lie level, only free boulders stand; no folds and wedges. One brown square under the edge of the western crown, 16 to 32,288 |
 | `0x6C` | 4 | – | A square of paler grass stands up at 200 to 215,195 to 210 |
 | `0x6D` | 2 | 4 | Boss whole from three places; its shell is one trunk, no water between the parts |

@@ -693,7 +693,8 @@ void M3dGrassBumps(M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32_t 
             const int c = cgram[dot], r = c & 31, g = c >> 5 & 31, b = c >> 10 & 31;
             leaves += g > r && g - b >= 4 && g >= 9;
         }
-        w->low[i] = w->level[i] + kBump * (float)leaves / 16;
+        /* A tuft in the middle of a slope, where nobody gets, grows on the slope. */
+        w->low[i] = (w->walk[i] ? w->level[i] : w->low[i]) + kBump * (float)leaves / 16;
         if (w->cover[i] && !w->apart) w->high[i] = w->low[i];
     }
 }

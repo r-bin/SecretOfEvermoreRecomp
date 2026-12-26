@@ -60,7 +60,7 @@ ours. A new wish gets a line here in the same commit that carries it out.
 | Small lava pools (`0x3C`) are pits, very full, with 90° edges | the same |
 | The sand pits `0x59` have three levels: sand, the stone path 3 tiles above it, and a plateau nobody reaches 3 tiles above that. The arch to the acid rain is flat on top and level with the plateau | [faces.md](../renderer/faces.md#cliffs) |
 | Bugmuck's mud runs out into the sand without a cliff | the same |
-| The sides and the back of a cliff are 90° walls, never slopes | the same; still slopes in `0x5B` `0x69` `0x07` `0x25` |
+| The sides and the back of a cliff are 90° walls, never slopes | the same; still slopes in `0x5B` `0x07` `0x25` |
 | Cracked grey rock in the volcano is a ramp, the brown beside it a steep wall | [terraces.md](../renderer/terraces.md), *By colour* |
 | One walks through the volcano's tunnels, not over them: the game says who is on which level | `kRoughPlane`, the same page |
 | The gutters of `0x3D` run straight and level; where two cross, the lower one dips a little and passes below | `kRoughDip`, the same page |
@@ -129,5 +129,6 @@ ours. A new wish gets a line here in the same commit that carries it out.
 | Rule | Where |
 |---|---|
 | Keep a picture of every step, faults too | `out/renderer/archive/`, never in git |
+| While the maps are worked on, no weather and no mode that has nothing to do with them (2026-12-26) | `QUIET` in `tools/renderer/lab.mts`; God mode stays, it puts the Boy anywhere |
 | After each pushed batch the owner's program is renewed: `build/SecretOfEvermoreSNESRecomp-3d` | `lab.mts play` |
 | The owner's own test runs with this mod and widescreen only | `build/mods/preloaded/state.toml`, theirs |

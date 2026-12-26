@@ -5,6 +5,8 @@ import { readFileSync } from 'node:fs';
 import type { Room } from '../tools/renderer/rooms/room.mts';
 import { doorScript, emptyRoomRom, place, standScript } from '../tools/renderer/lab.mts';
 import { faults, parse, picture, shade } from '../tools/renderer/heights.mts';
+import { png, unpng } from '../tools/renderer/shots.mts';
+import { apart } from '../tools/renderer/tour.mts';
 import { buildModel, lint } from '../tools/renderer/rooms/shape.mts';
 import type { Shape, ShapeFile, Thing, ThingsFile } from '../tools/renderer/rooms/shape.mts';
 
@@ -117,6 +119,17 @@ test('height maps: a dump is read, floors get their colours, what sticks out is 
     assert.ok(found.some(f => Math.abs(f.x - 40) <= 4 && Math.abs(f.y - 40) <= 4), JSON.stringify(found));
     assert.equal(picture(flat, 48).toString('latin1', 1, 4), 'PNG');
 });
+test('two tours: a picture is read back as it was written, and only the place that changed differs', () => {
+    // two pictures of 4 x 4 side by side, one dot of the second one brighter
+    const a = Buffer.alloc(8 * 4 * 4, 40), b = Buffer.from(a);
+    b.fill(90, (1 * 8 + 6) * 4, (1 * 8 + 6) * 4 + 3);
+    const back = unpng(png(b, 8));
+    assert.equal(back.width, 8);
+    assert.deepEqual([back.data[(1 * 8 + 6) * 4], back.data[0]], [90, 40]);
+    assert.deepEqual(apart(a, back.data, 8, 4, 4, 2, 2), [0, 100 / 16]);
+    assert.deepEqual(apart(a, a, 8, 4, 4, 2, 2), [0, 0]);
+});
+
 test('no line of the rooms is lost in a comment', () => {
     const table = readFileSync(new URL('../src/soe_maps3d_rough.inc', import.meta.url), 'utf8');
     assert.deepEqual((table.match(/\/\*[\s\S]*?\*\//g) ?? []).filter(c => /^\{ 0x/m.test(c)), []);

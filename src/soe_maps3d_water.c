@@ -88,13 +88,19 @@ static const M3dTile *Shown(const M3dWorld *w, int cell)
     return w->tile2[from / w->nodes_w / 4 * w->cells_w + from % w->nodes_w / 4];
 }
 
-/* The commonest 2 x 2 cells of level floor: what a pool's floor looks like, if anything in the room says it. */
+/* Ground as low as the room's water, by the room's description: a river's sand, though nobody can walk there. */
+static int Bank(const M3dWorld *w, int node, float surface) { return w->described && !w->cover[node] && !isnan(w->said[0][node]) && fabsf(w->low[node] - surface) < 8; }
+
+/* The commonest 2 x 2 cells of level floor: what a pool's floor looks like, if anything in the room says it. Where one walks on
+ * a rock above the river only (0x5A), hardly any two pieces of floor are alike: then the ground at the water says it. */
 static void FindBed(const M3dWorld *w)
 {
     const int cw = w->cells_w, ch = w->cells_h;
     int best = 0;
+    float surface = 1e9f;
     s.bed_x = -1;
-    for (int cy = 0; cy + 1 < ch; cy++)
+    for (int c = 0; c < cw * ch; c++) if (IsWater(w->tile2[c]) || IsWater(w->tile1[c])) surface = fminf(surface, w->low[c / cw * 4 * w->nodes_w + c % cw * 4]);
+    for (int bank = 0; bank < 2 && best < 4; bank++) for (int cy = 0; cy + 1 < ch; cy++)
         for (int cx = 0; cx + 1 < cw; cx++) {
             const uint16_t *a = &w->bg2[cy * cw + cx];
             int floor = 1, n = 0;
@@ -103,7 +109,7 @@ static void FindBed(const M3dWorld *w)
                 floor = !IsWater(w->tile2[cell]) && !w->moving[cell];
                 for (int q = 0; q < 16 && floor; q++) {
                     const int node = ((cell / cw) * 4 + (q >> 2)) * w->nodes_w + (cell % cw) * 4 + (q & 3);
-                    floor = w->ground[node] == kM3dFloor && !w->cover[node];
+                    floor = bank ? Bank(w, node, surface) : w->ground[node] == kM3dFloor && !w->cover[node];
                 }
             }
             if (!floor) continue;
@@ -169,6 +175,14 @@ static int Drawn(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, int c
     return n >= 4;
 }
 
+/* A face took BG2's dot, or it lies up on a rock, and the ground the description names for this place is water: a river going on behind that rock. */
+static int Behind(const M3dWorld *w, const uint16_t *vram, uint32_t tiles2, int x, int y)
+{
+    const int gw = w->nodes_w, node = y / kM3dNode * gw + x / kM3dNode, to = node + w->beside[node], cell = (to / gw >> 2) * w->cells_w + (to % gw >> 2);
+    const M3dTile *t = to != node && (w->meant[node] & 4 || M3dFaceTakes(w, x, y, 1)) ? w->tile2[cell] : NULL;
+    return IsWater(t) && (!IsShore(t) || Wet(w, t, M3dWorldDot(vram, tiles2, w->bg2[cell], to % gw * kM3dNode + x % kM3dNode, to / gw * kM3dNode + y % kM3dNode)));
+}
+
 void M3dWaterFind(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2)
 {
     const int cells = w->cells_w * w->cells_h;
@@ -192,7 +206,7 @@ void M3dWaterFind(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint
             const int cell = (y >> 4) * w->cells_w + (x >> 4), i = y * s.w + x;
             const int on = w->apart || M3dSunken(w, cell) || M3dFaceTakes(w, x, y, 0) ? 0 : M3dWorldDot(vram, tiles1, w->bg1[cell], x, y), one = on == w->backing[cell] ? 0 : on, above = one && Wet(w, w->tile1[cell], one);
             const M3dTile *below = Shown(w, cell);
-            const int under = IsWater(below) && !M3dFaceTakes(w, x, y, 1) && (!IsShore(below) || Wet(w, below, M3dWorldDot(vram, tiles2, w->bg2[cell], x, y)));
+            const int under = (IsWater(below) && !M3dFaceTakes(w, x, y, 1) && (!IsShore(below) || Wet(w, below, M3dWorldDot(vram, tiles2, w->bg2[cell], x, y)))) || (w->faced && Behind(w, vram, tiles2, x, y));
             const int open = above || (under && (!one || w->moving[cell]));     /* nothing stands here */
             s.pool[i] = (uint8_t)(above || under);
             const int node = (y / kM3dNode) * w->nodes_w + x / kM3dNode;
@@ -819,7 +833,7 @@ static void Show(int band, int bands, void *data)
             if (w->view == kM3dGrid && (!(rx & 15) || !(ry & 15))) continue;      /* its lines stay */
             const uint32_t leaf = p->leaves ? Leaf(p, ix, iy) : 0, c = leaf ? leaf : s.tar ? Tar(p, ix, iy) : Dot(p, ix, iy);
             if (above) *over = c;
-            if (IsWater(w->tile2[cell])) *under = c;
+            if (!above || IsWater(w->tile2[cell])) *under = c;
         }
 }
 

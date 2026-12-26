@@ -62,7 +62,7 @@ run along at that speed and go round corners. Two patterns take turns, each for 
 
 | Part | How |
 |---|---|
-| Bed | the room's commonest 32x32 pixels of level floor, repeated. What a whole row or column of it has more or less than the rest is taken away (`Even`): a step was copied into the pools of `0x0B` as a line right across at every 32nd pixel; moved by the slope (refraction), with the distance from the rim more in the colour the game gives this water |
+| Bed | the room's commonest 32x32 pixels of level floor, repeated; where hardly two pieces are alike, of the ground at the water (`Bank`: in `0x5A` one walks on the rock only, and a gourd lay all over the river). What a whole row or column of it has more or less than the rest is taken away (`Even`): a step was copied into the pools of `0x0B` as a line right across at every 32nd pixel; moved by the slope (refraction), with the distance from the rim more in the colour the game gives this water |
 | Tint | clear water filters blue. The greener than blue the game's own colour is, the more filter, depth and sky follow it: the swamp of `0x01` |
 | Leaves | strongly green dots, much brighter than the water, lie on it and rock with the waves; they do not count for its colour |
 | Light on the bed | a net of light (`Net`): rays through a small field of waves, bent by its slopes and counted where they meet the bed, 32 pictures that go round, worked out when the first room with water is drawn. Two sizes of it take turns from place to place. The slope of the real waves moves it. Its lines are broad and faint (six passes of blur) and it belongs to the shallows, 50 pixels from the shore; sharp ones were the first thing one saw in every room with water. Over deep water broad patches grow lighter and darker instead, as where a breeze comes and goes. Rings that something made are lenses besides: brighter under a crest |
@@ -92,6 +92,7 @@ softened, mirrors hardly anything and is dull (`M3dWaterShine`). The palette cha
 
 - Water lies level with the floor round it unless the room's space is described ([3d/shape-language.md](../3d/shape-language.md)); `0x4C`'s lies 16 lower.
 - The bed is invented: the game has none.
+- Behind a rock made of faces the river goes on where the room's description names water for the hidden cell (`Behind`).
 - **The room's border is no shore** and the last three pixels before it are painted like the ones beside them; past it the water goes on mirrored, with its light. Left as the game draws them they were the plain blue bars across the bays and rivers of `0x04` `0x40`.
 - Out of sight the waves stand still: only the part with water one sees is reckoned.
 - A mirror image starts at the first thing north of the water, whatever its height.

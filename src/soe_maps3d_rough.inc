@@ -189,7 +189,7 @@
 { 0x69, kRoughLevel, 400, 1100, 0, 0, 0 },
 { 0x69, kRoughRamp, 224, 896, 256, 960, 48 },   /* the ladder */
 { 0x69, kRoughRamp, 448, 900, 640, 1040, 48 },
-{ 0x69, kRoughRamp, 624, 690, 744, 780, 48 },
+{ 0x69, kRoughRamp, 612, 646, 744, 704, 48 },
 { 0x69, kRoughRamp, 160, 570, 288, 640, 48 },
 { 0x69, kRoughLevel, 480, 650, 0, 0, 96 },
 { 0x69, kRoughLevel, 300, 536, 0, 0, 144 },
@@ -200,13 +200,14 @@
 { 0x69, kRoughLevel, 216, 740, 0, 0, 48 },
 { 0x69, kRoughLevel, 388, 448, 0, 0, 192 },   /* the temple */
 { 0x69, kRoughLevel, 624, 436, 0, 0, 192 },
-{ 0x69, kRoughLevel, 416, 304, 0, 0, 240 },
-{ 0x69, kRoughLevel, 688, 296, 0, 0, 240 },
-{ 0x69, kRoughLevel, 400, 240, 0, 0, 288 },
-{ 0x69, kRoughLevel, 688, 212, 0, 0, 288 },
-{ 0x69, kRoughLevel, 776, 208, 0, 0, 288 },
-{ 0x69, kRoughLevel, 480, 176, 0, 0, 336 },
-{ 0x69, kRoughLevel, 604, 88, 0, 0, 384 },
+{ 0x69, kRoughLevel, 416, 304, 0, 0, 248 },
+{ 0x69, kRoughLevel, 688, 296, 0, 0, 248 },
+{ 0x69, kRoughLevel, 400, 240, 0, 0, 304 },
+{ 0x69, kRoughLevel, 688, 212, 0, 0, 304 },
+{ 0x69, kRoughLevel, 776, 208, 0, 0, 304 },
+{ 0x69, kRoughLevel, 480, 176, 0, 0, 332 },
+{ 0x69, kRoughLevel, 604, 88, 0, 0, 376 },
+{ 0x69, kRoughLevel, 540, 20, 0, 0, 432 },
 /* How many of the room's kinds of cells are grass to be cut: they come first. */
 { 0x05, kRoughGrass, 0, 0, 0, 0, 9 },
 { 0x07, kRoughGrass, 0, 0, 0, 0, 7 },
@@ -237,22 +238,6 @@
 { 0x41, kRoughGrass, 0, 0, 0, 0, 29 },
 { 0x5B, kRoughGrass, 0, 0, 0, 0, 17 },
 { 0x69, kRoughGrass, 0, 0, 0, 0, 29 },
-{ 0x69, kRoughFlat, 272, 364, 304, 384, 240 },   /* the terrace reaches to its rim, and the rock below it stands: dark holes bit into it */
-{ 0x69, kRoughFlat, 304, 352, 352, 384, 240 },
-{ 0x69, kRoughPost, 304, 384, 352, 416, 432 },
-{ 0x69, kRoughGap, 272, 384, 320, 432, 48 },
-{ 0x69, kRoughFlat, 400, 352, 432, 384, 240 },   /* the windows of the temple: the floor above and the front around each stood out as a square lid */
-{ 0x69, kRoughPost, 400, 384, 432, 416, 432 },
-{ 0x69, kRoughGap, 400, 384, 432, 416, 48 },
-{ 0x69, kRoughFlat, 640, 304, 672, 336, 240 },
-{ 0x69, kRoughPost, 640, 336, 672, 368, 384 },
-{ 0x69, kRoughGap, 640, 336, 672, 384, 48 },
-{ 0x69, kRoughFlat, 568, 400, 608, 440, 192 },
-{ 0x69, kRoughPost, 576, 440, 608, 480, 496 },
-{ 0x69, kRoughGap, 576, 440, 608, 480, 48 },
-{ 0x69, kRoughFlat, 368, 448, 400, 476, 192 },
-{ 0x69, kRoughPost, 368, 476, 400, 512, 528 },
-{ 0x69, kRoughGap, 368, 476, 400, 512, 48 },
 /* The volcano: its colours tell lava, crust and pipes (ground) from walls and from the grey rock one walks on. Palettes as bits. */
 { 0x3B, kRoughCliff, 0, 0, 0, 0, 48, 0 },
 { 0x3B, kRoughLow, 0, 0, 0, 0, 0, 1 << 1 | 1 << 3 },   /* lava, its crust, the way out */

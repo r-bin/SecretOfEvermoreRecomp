@@ -1510,7 +1510,7 @@ static int Measure(M3dWorld *w, int room, const uint16_t *vram, uint32_t tiles1,
     if (!w->apart) Known(w, hangs, cliff > 0);
     M3dPosts(w, room, hangs);
     /* What goes on under a roof or under leaves (a trunk, a wall, a plant) never comes through them. */
-    for (int i = 0; !w->apart && i < gw * gh; i++) if (w->cover[i] && (!w->described || !isnan(w->said[1][i])) && w->low[i] > w->high[i]) w->low[i] = w->high[i];
+    for (int i = 0; !w->apart && i < gw * gh; i++) if (w->cover[i] && (!w->described || w->terraces || !isnan(w->said[1][i])) && w->low[i] > w->high[i]) w->low[i] = w->high[i];
     for (int i = 0; i < gw * gh; i++) if (under[i] || front[i] || rough.kind[i] == kRoughSparks + 1) w->low[i] = w->high[i] = w->level[i], hangs[i] = 0;
     if ((w->outdoors || M3dPropsFlowers()) && !w->veil) Beds(w, vram, tiles1, tiles2, cgram, hangs, cliff ? leaves : NULL);
     if (w->outdoors && !w->veil && !w->apart && !w->described && !cliff) Woods(w, vram, tiles1, tiles2, cgram, hangs);
