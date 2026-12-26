@@ -2,7 +2,7 @@
 // net; whether a room looks right only a picture says, and one picture says it for one place.
 //
 //   node tools/renderer/tour.mts [room ...]        # needs `lab.mts build` and states (`lab.mts go`); a sheet and its places for each room in out/renderer/lab/tour/
-//        [--places 9]: how many; the borders come first        [--at x,y;x,y]: these instead, for one room
+//        [--places 9]: how many; the borders come first        [--at x,y;x,y]: these instead, for one room; x,y,2: on that collision plane, where two ways cross
 //        [--view game]: or bones, shape, grid                 [--half 2]: a sheet shows every second dot, 1 all of them
 //        [--like tour]: the places of that folder again: before and after a change, or the flat picture (SOE_MAPS3D_DEPTH=2d), which has no heights to find places by
 //        [--against tour]: the same, and for every place how many dots differ by more than 10 from that folder's picture. A picture repeats itself to the dot
@@ -13,13 +13,12 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { measure } from './heights.mts';
-import { LAB, STATES, each, run } from './lab.mts';
+import { LAB, STATES, each, planeAt, putThere, run } from './lab.mts';
 import { png, unpng } from './shots.mts';
 import { places } from './survey.mts';
 
-const WAIT = 150, EVERY = 5, LEAD = 1 + 6 + 4 * 3 + 1;       // frames: what the view needs to come to rest; pictures drawn in between; what the commands before the wait take
-type At = { x: number; y: number };
-const word = (v: number): string => Buffer.from([v & 255, v >> 8 & 255]).toString('hex');
+const WAIT = 150, EVERY = 5;       // frames: what the view needs to come to rest; pictures drawn in between
+type At = { x: number; y: number; plane?: number };
 
 /** Those that lie furthest from each other, so that a few of them show most of the room. */
 export function spread(all: At[], n: number): At[] {
@@ -35,9 +34,10 @@ export function tourScript(at: At[], wait = WAIT): { script: string; frames: num
     const script = ['turbo on'], frames: number[] = [];
     let now = 1;
     for (const p of at) {
-        script.push('loadstate 0', 'wait 5', ...[[0x4EA3, p.x], [0x4EA5, p.y], [0x4F51, p.x - 20], [0x4F53, p.y + 6]].map(([a, v]) => `pokefor ${a.toString(16)} ${word(v)} 3`), `wait ${wait}`);
-        frames.push(Math.floor((now + LEAD + wait - EVERY) / EVERY) * EVERY);
-        now += LEAD + wait;
+        const put = putThere(p.x, p.y, p.plane), lead = 1 + 6 + put.length * 3 + 1;      // what the commands before the wait take
+        script.push('loadstate 0', 'wait 5', ...put, `wait ${wait}`);
+        frames.push(Math.floor((now + lead + wait - EVERY) / EVERY) * EVERY);
+        now += lead + wait;
     }
     return { script: [...script, 'quit', ''].join('\n'), frames };
 }
@@ -62,7 +62,7 @@ async function main(argv: string[]): Promise<void> {
     mkdirSync(dir, { recursive: true });
     await each(rooms, async room => {
         let at: At[];
-        if (opt.at) at = opt.at.split(';').map(p => { const [x, y] = p.split(',').map(Number); return { x, y }; });
+        if (opt.at) at = opt.at.split(';').map(p => { const [x, y, plane] = p.split(',').map(Number); return { x, y, plane }; });
         else if (opt.like) {
             const file = join(LAB, opt.like, `${room}.txt`);
             if (!existsSync(file)) { console.log(`${room}: not in ${opt.like}`); return; }
@@ -75,7 +75,7 @@ async function main(argv: string[]): Promise<void> {
         }
         if (!at.length) { console.log(`${room}: nowhere to stand`); return; }
         at.sort((a, b) => a.y - b.y || a.x - b.x);
-        const { script, frames } = tourScript(at, +(opt.wait ?? WAIT));
+        const { script, frames } = tourScript(at.map(p => ({ ...p, plane: p.plane ?? planeAt(room, p.x, p.y) })), +(opt.wait ?? WAIT));
         const from = await run({ name: `tour-${room}`, state: join(STATES, `${room}.sav`), script, timeout: 60000 + 30000 * at.length,
             env: { SOE_MAPS3D_EVERY: String(EVERY), SOE_MAPS3D_SHOT_FRAMES: frames.join(','), SOE_MAPS3D_SEED: '7', ...(opt.view ? { SOE_MAPS3D_VIEW: opt.view } : {}) } });
         const shots = readdirSync(join(from, 'shot')), log = readFileSync(join(from, 'run.log'), 'utf8'), pics: { w: number; h: number; data: Buffer }[] = [], said: string[] = [];

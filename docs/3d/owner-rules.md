@@ -65,6 +65,7 @@ ours. A new wish gets a line here in the same commit that carries it out.
 | The sides and the back of a cliff are 90° walls, never slopes | the same; still slopes in `0x07` |
 | Cracked grey rock in the volcano is a ramp, the brown beside it a steep wall | [terraces.md](../renderer/terraces.md), *By colour* |
 | One walks through the volcano's tunnels, not over them: the game says who is on which level | `kRoughPlane`, the same page |
+| The bone room `0x17` has three layers of paths, top, middle and bottom (2026-12-26) | *Three storeys*, [panels.md](../renderer/panels.md) |
 | The gutters of `0x3D` run straight and level; where two cross, the lower one dips a little and passes below | `kRoughDip`, the same page |
 | The bushes of the raptors (`0x5C`) are big round bushes; the big ferns pop out too, but make no huge bulge | [props.md](../renderer/props.md) |
 | The crystals of `0x27` are huge bodies; its pits have 90° walls, and the spikes in them are only decoration | `kRoughPit`, [terraces.md](../renderer/terraces.md) |

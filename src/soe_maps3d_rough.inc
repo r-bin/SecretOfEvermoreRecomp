@@ -112,6 +112,19 @@
 { 0x66, kRoughFlat, 304, 128, 768, 608, 0 },
 { 0x66, kRoughFlat, 272, 160, 304, 608, 0 },   /* a gourd stands north of it */
 { 0x66, kRoughFlat, 220, 130, 272, 608, 0 },   /* the meadows and the planks into them begin here; north of it are leaves */
+{ 0x17, kRoughPlane, 0, 0, 464, 176, 40, 1 },   /* bridges of bone in three storeys: who walks on which, the game says; the first line that fits counts */
+{ 0x17, kRoughPlane, 80, 160, 144, 528, 40, 1 },
+{ 0x17, kRoughPlane, 320, 160, 384, 528, 40, 1 },
+{ 0x17, kRoughPlane, 0, 528, 464, 560, 40, 1 },
+{ 0x17, kRoughPlane, 144, 384, 320, 416, 0, 1 },
+{ 0x17, kRoughPlane, 0, 240, 464, 272, -40, 2 },
+{ 0x17, kRoughPlane, 144, 272, 320, 384, -40, 2 },
+{ 0x17, kRoughPlane, 208, 384, 240, 736, -40, 2 },
+{ 0x17, kRoughPlane, 176, 704, 288, 736, -40, 2 },
+{ 0x17, kRoughPlane, 0, 384, 464, 416, 0, 2 },
+{ 0x17, kRoughRod, 112, 176, 112, 512, 5018, 20 },   /* the long spines throw their shadow on the galleries below, */
+{ 0x17, kRoughRod, 352, 176, 352, 512, 5018, 20 },
+{ 0x17, kRoughRod, 176, 402, 288, 402, 4982, 18 },   /* the middle gallery on the spine beneath it */
 { 0x67, kRoughLow, 0, 180, 1376, 1168, 0 },   /* the ground among the tar */
 { 0x67, kRoughTar, 0, 0, 0, 0, 1 },
 { 0x67, kRoughGiant, 7, 1 << 4 | 1 << 6, 1, 1, 48 },   /* the great bug: */

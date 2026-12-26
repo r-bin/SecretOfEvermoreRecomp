@@ -113,6 +113,8 @@ surprises you. Wishes of the owner are in [owner-rules.md](owner-rules.md).
 ## Heights, found with the maps (2026-12-24)
 
 - **A map of the heights shows in a second what twenty pictures of a room hide.** Look at it before and after a change.
+- **A picture of the wrong plane shows a wrong room.** `look` and `tour` put the Boy on the collision plane of the place itself; where two ways cross, say it (`17@232,400,2` is the path below the bridge). Before, he
+  kept the plane of the door he came by and shimmered through the bridge he should have stood on.
 - **Ask the game's data before the paint.** Tunnels: the collision plane of each character says who is above and who below; the walkable cells drawn behind BG1 are the mouths.
 - **The same colour can mean two things on two layers.** Lava round islands lies on BG1, tunnels' black too: a rule that reads BG2 only leaves squares.
 - **A painted shadow can be one single colour.** In `0x3D` it is one index of the palette, so it can be told from the pipes dot by dot.

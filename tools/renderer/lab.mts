@@ -13,12 +13,14 @@
 //   node tools/renderer/lab.mts play                         # checked: copies the lab's program to build/, as ...-3d
 //   SOE_LAB=<name> node tools/renderer/lab.mts freeze        # a lab of one's own: keeps today's program; look, flat and go with the same SOE_LAB use it
 //   x,y: where the Boy is put, in room pixels (God mode is on: he may stand anywhere). SOE_MAPS3D_* pass through.
+//   Where two ways cross, x,y,1 or x,y,2 says on which collision plane; elsewhere the place itself does.
 //   No weather, nothing that flies or drifts, no smoke: pictures show the maps. SOE_MAPS3D_WEATHER=changing (or storm, …): all of it, as players see it.
 import { execFileSync, spawn } from 'node:child_process';
 import { constants, copyFileSync, cpSync, existsSync, linkSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
 import { cpus } from 'node:os';
 import { basename, join, resolve } from 'node:path';
 import { REPO, defaultRom } from '../compare/paths.mts';
+import { openDecoder, type Decoder } from './decoder.mts';
 import { png } from './shots.mts';
 
 // SOE_LAB=<name>: a lab of one's own beside this one, with a program that stays the same while others build (`freeze`), its own runs and sheets.
@@ -32,16 +34,35 @@ type Run = { name: string; state?: string; script: string; env?: Record<string, 
 const word = (v: number): string => Buffer.from([v & 255, v >> 8 & 255]).toString('hex');
 
 /** `06` or `06@430,960`. */
-export function place(text: string): { room: string; x?: number; y?: number; name: string } {
-    const m = text.toLowerCase().match(/^(?:0x)?([0-9a-f]{1,2})(?:@(\d+),(\d+))?$/);
+export function place(text: string): { room: string; x?: number; y?: number; plane?: number; name: string } {
+    const m = text.toLowerCase().match(/^(?:0x)?([0-9a-f]{1,2})(?:@(\d+),(\d+)(?:,([12]))?)?$/);
     if (!m) throw new Error(`${text}: a room in hex, or room@x,y`);
     const room = m[1].padStart(2, '0');
-    return m[2] ? { room, x: +m[2], y: +m[3], name: `${room}-${m[2]}-${m[3]}` } : { room, name: room };
+    return m[2] ? { room, x: +m[2], y: +m[3], ...(m[4] ? { plane: +m[4] } : {}), name: `${room}-${m[2]}-${m[3]}` } : { room, name: room };
 }
 
+/** The commands that put the Boy and the Dog somewhere; `plane`: the collision plane one is on there (0: leave it), or he stands below a bridge he should stand on. */
+export function putThere(x: number, y: number, plane = 0): string[] {
+    const planes = plane ? [[0x4EA1, plane << 4], [0x4F4F, plane << 4]] : [];
+    return [[0x4EA3, x], [0x4EA5, y], [0x4F51, x - 20], [0x4F53, y + 6], ...planes].map(([a, v]) => `pokefor ${a.toString(16)} ${word(v)} 3`);
+}
+
+/** The collision plane of a place by the room's own data: 0 where two of them cross, and without EVERSCRIPT=<checkout>. */
+const collisions = new Map<string, number[][]>();
+export function planeAt(room: string, x: number, y: number): number {
+    if (!collisions.has(room)) {
+        const from = process.env.EVERSCRIPT;      // without its decoder everybody keeps the plane he came on
+        if (from && existsSync(join(from, 'dist/games'))) decoder ??= openDecoder();
+        collisions.set(room, decoder ? decoder.maps.decodeRoom(decoder.rom, parseInt(room, 16)).collisionWords : []);
+    }
+    const plane = (collisions.get(room)![y >> 4]?.[x >> 4] ?? 0) >> 4 & 3;
+    return plane === 3 ? 0 : plane;
+}
+let decoder: Decoder | undefined;
+
 /** Load the state, put the Boy (and the Dog beside him) somewhere, let the room settle, dump. Fast-forward shifts animations by a frame. */
-export function standScript(at: { x?: number; y?: number }, frames: number, turbo = true): string {
-    const put = at.x === undefined ? [] : [[0x4EA3, at.x], [0x4EA5, at.y!], [0x4F51, at.x - 20], [0x4F53, at.y! + 6]].map(([a, v]) => `pokefor ${a.toString(16)} ${word(v)} 3`);
+export function standScript(at: { x?: number; y?: number; plane?: number }, frames: number, turbo = true): string {
+    const put = at.x === undefined ? [] : putThere(at.x, at.y!, at.plane);
     return ['loadstate 0', ...turbo ? ['turbo on'] : [], 'wait 10', ...put, `wait ${frames + 20}`, 'dump z', 'quit', ''].join('\n');
 }
 
@@ -252,10 +273,13 @@ async function empty(places: string[], frames: number): Promise<void> {
     });
 }
 
+/** Where nobody said it: the plane of the place itself. */
+const onPlane = (p: ReturnType<typeof place>): ReturnType<typeof place> => p.x === undefined ? p : { ...p, plane: p.plane ?? planeAt(p.room, p.x, p.y!) };
+
 async function look(places: string[], opt: Record<string, string>): Promise<void> {
     const at = places.map(place), frame = +(opt.frame ?? 280), pics: { width: number; data: Buffer }[] = [];
     await each(at.map((p, n) => ({ p, n })), async ({ p, n }) => {
-        const dir = await run({ name: `look-${p.name}`, state: join(STATES, `${p.room}.sav`), frame, script: opt.script ? readFileSync(opt.script, 'utf8') : standScript(p, frame), env: opt.view ? { SOE_MAPS3D_VIEW: opt.view } : {} });
+        const dir = await run({ name: `look-${p.name}`, state: join(STATES, `${p.room}.sav`), frame, script: opt.script ? readFileSync(opt.script, 'utf8') : standScript(onPlane(p), frame), env: opt.view ? { SOE_MAPS3D_VIEW: opt.view } : {} });
         const shot = readdirSync(join(dir, 'shot')).find(f => f.startsWith(`${frame}-window-`));
         if (!shot) throw new Error(`${p.name}: the mod drew nothing at frame ${frame}, see ${join(dir, 'run.log')}`);
         pics[n] = { width: +shot.match(/-(\d+)\.bgrx/)![1], data: readFileSync(join(dir, 'shot', shot)) };
@@ -273,7 +297,7 @@ async function flat(places: string[]): Promise<void> {
     const off = { SOE_MAPS3D_DEPTH: '2d', SOE_MAPS3D_LIGHT: 'off', SOE_MAPS3D_WATER: '0', SOE_MAPS3D_SMOKE: '0', SOE_MAPS3D_SCALE: '1' };
     const at = places.map(place), pic = (n: string): Buffer => readFileSync(join(WORK, 'runs', n, 'dump/z.fb.bgrx'));
     await each(at.flatMap(p => [0, 1].map(m => ({ p, m }))), async ({ p, m }) => {
-        await run({ name: `flat${m}-${p.name}`, state: join(STATES, `${p.room}.sav`), script: standScript(p, 280, false), env: { ...off, SOE_MAPS3D: String(m) } });
+        await run({ name: `flat${m}-${p.name}`, state: join(STATES, `${p.room}.sav`), script: standScript(onPlane(p), 280, false), env: { ...off, SOE_MAPS3D: String(m) } });
     });
     for (const p of at) {
         if (![0, 1].every(m => existsSync(join(WORK, 'runs', `flat${m}-${p.name}`, 'dump/z.fb.bgrx')))) continue;

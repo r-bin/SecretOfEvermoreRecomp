@@ -54,7 +54,8 @@ us rises by as much.
 - **A `Ball`** is as round as its box is tall. `v` is how high its lowest row hangs; 1000 more: its left half is behind a wall, 2000 more: the right one.
 - **Their shadow is reckoned from their form, not from the net** (`src/soe_maps3d_rod.c`). The net's heights know only what is massive down to the floor. So each pipe is a rod with round ends, each globe a ball, and a ray from a
   lamp, the sun or a window is asked how near it passes. Where no lamp shines, a soft shadow falls down to the right, as if the light from everywhere came mostly from the upper left; that is how the pictures are drawn.
-- **A `Rod` line is only a shadow.** What is made of faces (flying machines, telescope, stove) gets one or a few: from dot to dot of the picture, on the ground row `v`, with `colours` as its radius.
+- **A `Rod` line is only a shadow.** What is made of faces (flying machines, telescope, stove) gets one or a few: from dot to dot of the picture, on the ground row `v`, with `colours` as its radius. From 2500 on `v` says instead that it lies level,
+  `v - 5000` high: the bone bridges of `0x17` that cross above others.
 - **Brass is no fire.** A globe's painted gleam was taken for a flame and lit the floor brown (`M3dBlockBrass`).
 - **What stands before a window is dark against it**, and little of the lit dust lies over it, or it looks like glass.
 

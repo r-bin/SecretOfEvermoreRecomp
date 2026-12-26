@@ -11,11 +11,11 @@ the left, 3D on the right) and did not know what had been repaired. After them f
 | Rating | 5 | 4 | 3 | 2 | 1 |
 |---|---|---|---|---|---|
 | Judge, 122 rooms | 0 | 8 | 63 | 50 | 1 |
-| with the repairers' own ratings where there is one, 2026-12-26 | 0 | 83 | 39 | 0 | 0 |
+| with the repairers' own ratings where there is one, 2026-12-26 | 1 | 83 | 38 | 0 | 0 |
 
 **2026-12-26:** a fresh 7-category audit of all 127 rooms (worst → best) is tracked in [room-audit-2026-12-26.md](room-audit-2026-12-26.md).
 
-**No room is a 5.** Not judged: `0x15` (a test map) and the four flat pictures `0x50` `0x53` `0x61` `0x6A`.
+**One room is a 5:** `0x17`, by its repairer's eye; the owner has not seen it yet. Not judged: `0x15` (a test map) and the four flat pictures `0x50` `0x53` `0x61` `0x6A`.
 
 ## What to do next
 
@@ -54,7 +54,7 @@ Coordinates are room pixels. "(code)" and "(shape)" say where the cause was foun
 | `0x13` | 2 | 3 | Black slits west of the stairs, 176 to 190,90 to 215 (not tried) |
 | `0x14` | 1 | 4 | Pipes, three globes, both flying machines, telescope, stove, crate and barrel stand free of the wall and throw shadows; shelves are level boards (2026-12-26). The two openings let in white light, the lit tiles below them are gone. Seen from twelve places: stairs, railings, table and book stand whole. Side walls near black; `flat` 0.69 % at 218,106 |
 | `0x16` | 3 | 4 | No paint hangs in the openings any more, the great root is whole; `flat` 0.00 to 0.71 % in eight places (5.2 before). A few dark scraps low in the depth, 480 to 560,700 |
-| `0x17` | 2 | 4 | The Boy is seen in all exits, also at 462,554; at 2,390 only the border of the room cuts him. No scrap of rock at the upper edge any more |
+| `0x17` | 2 | 5 | Three storeys (2026-12-26): one path runs beneath the other two, spines cross above the galleries, with shadows; ribs droop, arches hang. Seen from fifteen places on both collision planes. The Boy is seen in all exits, also at 462,554 |
 | `0x18` | 3 | 4 | The foot of the second red leg is drawn out a little, 64 and 320,185 |
 | `0x19` | 2 | 4 | Hedges are whole, the squares in the lawn gone, railings of the western bridge modelled. Left: a strip of grass against the rock beyond the eastern hedge, 1200,290 |
 | `0x1A` | 3 | 3 | Hard-edged panels of the back wall |

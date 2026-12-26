@@ -51,6 +51,16 @@ path cell by cell; every rib, tooth and rim hung between two depths. These four 
 6. **What the raised pieces uncover** is cleaned: `clean` with `behind`, cell by cell, like one cell that is black. A room has 700 to 3,300 such cells, so a program writes them.
 7. **Cut a raised floor where the wall in front of it begins.** The floor of `0x16` ran on under its southern wall and swallowed it: `flat` showed 10.7 % instead of 0.67.
 
+**Three storeys in `0x17`** (2026-12-26). All its bridges lay on one level, so the paths that cross looked like a grid on the floor. The collision planes tell who passes below whom: where two ways cross, a cell is open to
+both planes, and the cells north and south of it have one, those east and west the other. From that: mound, long spines and southern gallery 40 up, middle gallery at 0, northern gallery and the spine in the middle 40 down.
+
+- **How far apart?** Whoever walks one storey must stay in front of what hangs above it, as in the game. The mound's arches hang 80 rows north of the northern gallery's edge: more than 80 between them, and he walks behind the arches.
+- **What a bridge hides goes on below it** as `faces`, painted from the piece beside it or from its twin (`moved`). They reach one dot under their neighbours, or a crack shows.
+- **People** get their height from `kRoughPlane` lines ([terraces.md](terraces.md)): one line for each way, the first that fits counts.
+- **Fringes hang one dot before the edge,** the arches right at it: black showed between floor and fringe as soon as one looked from another storey.
+- **Ribs beside a spine droop** in three strips. In one piece they had a ridge that cut the spine's back in two.
+- **Shadows:** a level `kRoughRod` below each long spine ([props.md](props.md)).
+
 **Such rooms are written by a program, not by hand.** They are one drawing repeated: `0x48` is 4 x 4 times one cabin, `0x17` is alike on both sides of x 232. For the bone rooms every *cell* of each layer gets a
 word (`floor` `face` `fringe` `teeth` `side` `beast`), and the program makes the pieces from the words. What `0x17` taught it, by the tiles' graphics, named most of `0x16`. The programs lie
 beside the descriptions, `out/renderer/rooms/<room>/gen.mts`, on the one machine that has those: change the program and run it again, never its `shape.json`.

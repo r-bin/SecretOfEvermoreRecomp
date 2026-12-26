@@ -278,10 +278,15 @@ static void Rods(const Rect *r, float base, float z)
 void M3dBlocksStand(M3dWorld *w)
 {
     M3dRodsForget();
-    /* What is a shadow only: from one dot of the drawing to another, in the plane that stands on the ground row v; as thick as its colours say. */
+    /* What is a shadow only: from one dot of the drawing to another, in the plane that stands on the ground row v, or level, v - kLevelRod high; as thick as its colours say. */
+    enum { kLevelRod = 5000 };
     int next = 0;
-    for (const M3dRough *l; !w->veil && (l = M3dRoughOf(w->room, &next));)
-        if (l->kind == kRoughRod) M3dRodAdd(l->x0, (float)(l->v - l->y0), l->v, l->x1, (float)(l->v - l->y1), l->v, l->colours);
+    for (const M3dRough *l; !w->veil && (l = M3dRoughOf(w->room, &next));) {
+        const float high = (float)(l->v - kLevelRod);
+        if (l->kind != kRoughRod) continue;
+        if (l->v < kLevelRod / 2) M3dRodAdd(l->x0, (float)(l->v - l->y0), l->v, l->x1, (float)(l->v - l->y1), l->v, l->colours);
+        else M3dRodAdd(l->x0, high, (float)l->y0 + high, l->x1, high, (float)l->y1 + high, l->colours);
+    }
     for (int n = 0; n < s_blocks; n++) {
         Rect *b = &s_block[n];
         const int high = abs(b->h);
