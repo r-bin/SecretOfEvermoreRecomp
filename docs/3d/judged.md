@@ -11,15 +11,15 @@ the left, 3D on the right) and did not know what had been repaired. After them f
 | Rating | 5 | 4 | 3 | 2 | 1 |
 |---|---|---|---|---|---|
 | Judge, 122 rooms | 0 | 8 | 63 | 50 | 1 |
-| with the repairers' own ratings where there is one, 2026-12-26 | 0 | 48 | 69 | 5 | 0 |
+| with the repairers' own ratings where there is one, 2026-12-26 | 0 | 52 | 69 | 1 | 0 |
 
 **No room is a 5.** Not judged: `0x15` (a test map) and the four flat pictures `0x50` `0x53` `0x61` `0x6A`.
 
 ## What to do next
 
-1. The rooms that are still at 2, below: `0x17` `0x19` `0x59` `0x67` `0x7D`. Then the threes from `0x54` `0x55` `0x56` `0x5A` `0x60` on, which nobody has repaired yet; `0x52` is half done.
-2. A cause that no line of a room cures, in `0x59`: `M3dStone` puts ground hidden under a rim at height 0 even between a path at 48 and a top at 96, and the side is then drawn as a board.
-   What a sheet cannot do at all (slanting wall ends, wagons, balconies) is modelled as [faces](../renderer/faces.md) now.
+1. The one room that is still at 2, below: `0x7D`. Then the threes from `0x54` `0x55` `0x56` `0x5A` `0x60` on, which nobody has repaired yet; `0x52` is half done.
+2. The other rooms with cliffs (`0x07` `0x25` `0x5A` `0x5B` `0x5C` `0x69` and more): their sides are still slopes and their rims combs. `0x59` and `0x67` have theirs from
+   [`cliffs.mts`](../renderer/faces.md#cliffs) now, which reads them off the paint. What a sheet cannot do at all (slanting wall ends, wagons, balconies) is modelled as faces too.
 3. `0x3B`: orange spikes where the shore steps down a cell; `0x3E`: the lower half of both jets (faces cured the same in `0x4C`); `0x39`: the clock tower has no western side.
 4. `0x14`: `lab.mts flat 14@218,106` differs in 1.11 % of the dots, above the limit of 1 %; it did before 2026-12-25 too. Nobody has looked for the cause.
 5. The light: since 2026-12-26 a picture is lifted where its walls make it darker than the ground (`Lift`, [light.md](../renderer/light.md)). Measured in one place of every room against 2D, the darkest are
@@ -53,9 +53,9 @@ Coordinates are room pixels. "(code)" and "(shape)" say where the cause was foun
 | `0x13` | 2 | 3 | Black slits west of the stairs, 176 to 190,90 to 215 (not tried) |
 | `0x14` | 1 | 3 | Looked at again from six places: stairs, railings, table, globe and pipes whole. Side walls near black; `flat` 1.24 % at 218,106 |
 | `0x16` | 3 | – | Loose grey squares hang in the wall's openings, 379,50 and 454,87; pale scraps along the eastern root, 750 to 815,975 to 1090 |
-| `0x17` | 2 | 2 | Upper exits 462,410 and 2,390: Boy seen again (at 2,390 cut in two by the edge of the opening). 462,554: still nothing of him, cause in the shape. A dark scrap of rock hangs at the picture's upper edge when one stands in the lower exits |
+| `0x17` | 2 | 4 | The Boy is seen in all exits, also at 462,554; at 2,390 only the border of the room cuts him. No scrap of rock at the upper edge any more |
 | `0x18` | 3 | 4 | The foot of the second red leg is drawn out a little, 64 and 320,185 |
-| `0x19` | 2 | 2 | Single squares of hedge in the lawn, 104,528, 1024,808, 1096 to 1160,245 (code); strips of grass beyond the eastern border at 1190,260 |
+| `0x19` | 2 | 4 | Hedges are whole, the squares in the lawn gone, railings of the western bridge modelled. Left: a strip of grass against the rock beyond the eastern hedge, 1200,290 |
 | `0x1A` | 3 | 3 | Hard-edged panels of the back wall |
 | `0x1B` | 3 | – | Pebbles beside the stumps stretched into wings; ladder of black holes along the western border |
 | `0x1C` | 2 | 4 | The balcony is a model that steps out over the columns; no shelf, no open beam. The lamp's light on the pool still ends at an upright line |
@@ -117,7 +117,7 @@ Coordinates are room pixels. "(code)" and "(shape)" say where the cause was foun
 | `0x56` | 3 | – | Corner of the bronze floor plate torn off, stands apart as a dark box, 1405,250; rail spans lie slanting over a black wedge, 0 to 25,892 |
 | `0x57` | 4 | – | Torch beside the free-standing gate hangs loose in the air, 1080,714; short gap in the rail at the gate's roof, 990,430 |
 | `0x58` | 2 | 4 | Idol hangs before its wall, the way out is whole and has its four torches. Tiny black remnants beside the upper two |
-| `0x59` | 2 | 2 | Hollow boxes at the western border gone, the path there is one level (seen from 2,306 and 30,370). Worst fault open (code): brown boards with sand painted on them for the sides of the rims, 48 to 72,784 to 850 and 656 to 672,1008 to 1090; splinters 600,1100 and black points 60,960 not cured |
+| `0x59` | 2 | 4 | All cliffs, rims, sides and the arch from faces, three levels. Seen from 20 places. Left: small slits at the ends of steep rims; from 700,250 one sees ground behind the plateau's back |
 | `0x5A` | 3 | – | Fringe of hanging teeth along the eastern side of the upper cliff, 70 to 95,40 to 110; sand patch shredded into dark slivers, 0 to 25,205 |
 | `0x5B` | 3 | – | Sunlight makes burnt patches with hard stepped edges, 660 to 690,460 to 520; two dark ledges cross the flat rock, 325 to 430,112 |
 | `0x5C` | 3 | – | Bare earth path breaks into dark squares with ruler edges wherever light falls on it, 225 to 257,195 to 225 and 224 to 242,355 to 394 (**the dark squares are cured since**, not rated again) |
@@ -130,7 +130,7 @@ Coordinates are room pixels. "(code)" and "(shape)" say where the cause was foun
 | `0x64` | 2 | 3 | Looked at again, nothing changed: the "holes" are the shadows painted beside the pyramids. Left: the side walls in the west and east are streaked and nearly black |
 | `0x65` | 3 | – | Water full of dark and pale squares with hard steps, 1220 to 1270,850 to 930, 1100 to 1200,1520 to 1578; milky, 2D near black |
 | `0x66` | 3 | – | Leaves on the southern slope 180 to 300,530 to 580 pulled into streaks and yellow shards; damage digits torn at 118,558 |
-| `0x67` | 2 | – | Claw 610 to 800,545 to 715 cut into jumping slats; thorn hedges 150 to 240,150 to 220, 390 to 465,215 to 300 in pieces |
+| `0x67` | 2 | 4 | All cliffs from faces, three levels, the bug as before; hedges and claws whole. Seen from 13 places; the game itself stops when the Boy is put beside tar, so the south-west and the north-east were not. Left: bright cells beside the tar at 180,325 |
 | `0x68` | 2 | 4 | The whole ship is a model; looked at from the deck, the beach, both cliffs, the yard and the crow's nest. The lift's chain is bent when one stands inside the western cliff |
 | `0x69` | 3 | – | Upper terrace 560 to 700,100 to 145: moss strips and dark stair-shaped teeth in the paving; root blade stands at 625,660 to 760 |
 | `0x6B` | 2 | 3 | Both ridges beside the path lie level, only free boulders stand; no folds and wedges. One brown square under the edge of the western crown, 16 to 32,288 |

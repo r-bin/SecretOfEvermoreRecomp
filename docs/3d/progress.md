@@ -10,23 +10,23 @@ stay flat sprites, and the game notices nothing of it. Imperfections are fine; a
 | Part | State | Page |
 |---|---|---|
 | Every room in 3D by a general rule and a line per room where it fails | 123 of 127 rooms; shapes are guesses. `0x50` `0x53` `0x61` `0x6A` stay flat: single pictures without a floor to build on | [world](../renderer/world.md) |
-| Rooms described by agents and by hand | 41 of 127 tell their things; 46 their space | below |
+| Rooms described by agents and by hand | 41 of 127 tell their things; 50 their space | below |
 | Light: flames, glowing and bubbling lava, spells, windows, act 4 weapons; ray-traced shadows | works | [light](../renderer/light.md) |
 | Shadows of clouds outdoors | works | [light](../renderer/light.md) |
 | Weather, sun, fog, sunbeams, sand, small animals | works, without sound | [weather](../renderer/weather.md) |
-| Terraces: levels, ramps, equally tall cliffs, walkways and pipes one passes under | `0x07` `0x25` `0x3B` `0x3D` `0x3F` `0x59` `0x5B` `0x65` `0x67` `0x69` | [terraces](../renderer/terraces.md) |
+| Terraces: levels, ramps, equally tall cliffs, walkways and pipes one passes under | `0x07` `0x25` `0x3B` `0x3D` `0x3F` `0x5B` `0x65` `0x69`; `0x59` `0x67` from faces | [terraces](../renderer/terraces.md) |
 | A giant one walks through, tar as a liquid | `0x67` | [giants](../renderer/giants.md) |
 | Gourds, raptor bushes, crystals, flowers, mushrooms and fire pits stand on their own, in every room | works | [props](../renderer/props.md) |
 | Painted people flat like the Boy; statues, buttresses and trees from flat pieces; temples and mazes from exact blocks | people in every room; the rest in `0x08` `0x1C` `0x1D`; blocks in `0x2A` `0x2B` `0x2C` `0x55` `0x56` `0x57`; bridges and platforms over a dark depth in `0x16` `0x17` `0x1A` `0x48` | [panels](../renderer/panels.md) |
 | Halls, caves, castles and stations stamped into stone | 38 rooms | [halls](../renderer/halls.md) |
 | Skeleton view for debugging: the edges of a room instead of its paint | works, key 1 | [bones](../renderer/bones.md) |
-| Modelled pieces with sides of their own: houses, awnings, a gate with the shadow of its bars, a whole ship, show wagons, a stage, a statue, a ruined court, a balcony, the buttresses of the city wall | `0x02` `0x03` `0x31` `0x32` `0x68`; `0x5D`; parts of `0x08` `0x0A` `0x0B` `0x1C` `0x3A` `0x4C` `0x4E` `0x62` | [faces](../renderer/faces.md) |
+| Modelled pieces with sides of their own: houses, awnings, a gate with the shadow of its bars, a whole ship, show wagons, a stage, a statue, a ruined court, a balcony, the buttresses of the city wall, whole cliffs | `0x02` `0x03` `0x31` `0x32` `0x68`; `0x5D`; every cliff of `0x59` `0x67`; parts of `0x08` `0x0A` `0x0B` `0x19` `0x1C` `0x3A` `0x4C` `0x4E` `0x62` | [faces](../renderer/faces.md) |
 | Smoke over fire pits and hearths, simulated | works | [smoke](../renderer/smoke.md) |
 | Living water: waves, mirror images, shores | works where water is described | [water](../renderer/water.md) |
 | Painted shadows replaced by real ones | in `0x0A` `0x0C` `0x3E`; everywhere else both show | [tiles](tiles.md) |
 | Height maps of all rooms, and the spots that look wrong in them | 123 rooms, `tools/renderer/heights.mts` | [heights](heights/README.md) |
 | Speed at 3x, the owner's settings | about half the time of 2026-12-24 (eight rooms, median 48 %) | [speed](../renderer/speed.md), [checks](../mods/maps3d.md) |
-| Every room judged beside the game's own picture | 122 rooms, now: none is a 5, 48 a 4, 69 a 3, 5 a 2 | [judged](judged.md) |
+| Every room judged beside the game's own picture | 122 rooms, now: none is a 5, 52 a 4, 69 a 3, 1 a 2 | [judged](judged.md) |
 | Seen by us | still pictures from headless runs only; the owner plays it in a window | |
 
 ## Start here
@@ -52,8 +52,10 @@ on one sheet and buckles (33 42 44 45 49 54). In tall or wide rooms the camera s
 | after the seven worst of the rest: `0x16` `0x17` `0x1A` `0x27` `0x28` `0x48` `0x49` | 7,493 | 288,281 | 16,856 |
 | 2026-12-25, after the seams ([bones.md](../renderer/bones.md)) and two rounds through the rooms | 265 | 247,705 | 15,094 |
 | 2026-12-26, with modelled pieces in fourteen rooms ([faces.md](../renderer/faces.md)) | 265 | 242,596 | 14,588 |
+| the same day, with the cliffs of `0x59` and `0x67` from faces | 162 | 277,116 | 15,679 |
 
-**The 265 tears left** lie in four rooms: `0x3B` 141, `0x59` 94, `0x3F` 21, `0x67` 9. A jump is no fault by itself: every wall and every cliff is one.
+**The 162 tears left** lie in two rooms: `0x3B` 141, `0x3F` 21. A jump is no fault by itself: every wall and every cliff is one. Where faces show a cliff the net drops straight down behind them,
+unseen: that alone makes 15,542 jumps in `0x59` and 27,223 in `0x67`.
 
 The halls alone: 30,503 tears became 1,588 and 74,095 jumps 11,482. **Most jumps on 2026-12-24:** `0x7C` 21,500, `0x3C` 18,308, `0x0D` 10,365, `0x62` 9,593, `0x70` 8,068, `0x22` 8,032, `0x69` 7,953, `0x7B` 7,728,
 `0x37` 7,409, `0x4E` 6,758. **Most tears:** `0x3B` 1,808, `0x67` 1,049, `0x59` 1,013, `0x3F` 748, `0x27` 412. (The 170,927 jumps in the message of commit 4586a41 are wrong:

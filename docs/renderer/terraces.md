@@ -113,8 +113,7 @@ room's list of cell kinds, where those of the grass come first. Rooms: `0x05` `0
 
 ## Known faults
 
-- `0x59`: thin slivers at slanting edges; a wedge at the eastern rim, 640,840. `0x67`: a black sliver at 1200 to 1216,0 to 60.
 - `0x25`: narrow dark strips beside two palms, where the ground drops next to a ramp.
 - `0x07`: a thin dark hook on the sand at 390,390 and short ones at the bank; the rope sags a little beside the tuft at 345,48.
 - `0x69`: a dark upright board where the ramp in the east begins, at 620,690.
-- `0x67` is in [giants.md](giants.md).
+- `0x59` and `0x67` are in [judged.md](../3d/judged.md).

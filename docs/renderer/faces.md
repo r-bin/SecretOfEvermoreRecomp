@@ -17,6 +17,9 @@ A **face** is one piece of a real model: four corners in space, and the place of
 | `0x5D` the ruined court | all of its walls with battlements, rims and dark inner sides, both ways out, the two stone beasts (`relief`) |
 | `0x1C` the arena | the balcony over the northern side: it steps out over every pair of columns, with a carved frieze and a dark underside |
 | `0x4C` before the temple | four jets of water, from their holes in the slanting walls down into the canal |
+| `0x19` the chess board | both railings of the western bridge |
+| `0x59` the canyon | every cliff, every rim, every side and the arch: see [Cliffs](#cliffs) |
+| `0x67` Bugmuck | the same for its plateaus; the bug, the tar and the mud stay with their own rules ([giants.md](giants.md)) |
 
 ## How a face is said
 
@@ -67,8 +70,32 @@ layer `"1"` and for `"2"` (the sheets). So the edges are straight, and the groun
 3. Take the sheets' copy away (`takes`, `gone`), name the ground behind it (`clean`).
 4. Look from both ends of the room, not only from the middle: a wrong depth shows only from the side.
 
+## Cliffs
+
+**Why.** A rock with a flat top, seen from above and in front, is painted in two shades: the light top and the dark cliff below it. A sheet has to bend at the rim and at the foot, on a net of 4 dots, and a rim is no
+line of the net: so cliffs were combs, slats and boards. Its east, west and north sides nobody painted at all.
+
+`tools/renderer/rooms/cliffs.mts` reads the paint dot by dot and builds the rock from faces. A room's program says only how high each top lies. It works in this order:
+
+1. **`read`: what is each dot?** Rock is told from ground by its hue, or by its palette where the room says so (`rock`); light rock is a top, dark rock a cliff. Small patches become what lies round them.
+2. **The outline is closed.** Every few rows a dot or three of ground lie between two ledges. Such notches count as rock, and the ragged columns show the whole rock beside them (`moved`). A stone that touches the foot by a few dots is cut off.
+3. **Each cliff is a curtain.** Its columns side by side make a strand; it is cut where its rim or its foot bends, and every piece is one face from the top's height down to the ground's.
+   Where two strands lie at different depths, a joint closes the slit.
+4. **Each rim is a face too**, 10 dots of the top. So the edge one sees is the drawn one, not the net's.
+5. **The other sides** hang from the edges of the levels, painted with a piece of cliff (`side`). Where the cliff at their end is drawn shorter than the rock is high, they lean as it does.
+6. **The net** lies flat under all that: each top lifted (`lift`), the ground going on below it, and `stand` for people. Bushes and gourds keep the lower sheet (`things`), an arch keeps its way (`arches`).
+
+What a room's program says: the levels as rough outlines, for they need not follow a cliff to the dot (`settle`); the plain ground to go on with under the rock; where the piece for the sides is.
+With `rest` only the rock is described, and all other ground stays with the general rules. In `0x67` the ground under the rock is sand, mud or tar, whichever shows at the rock's foot.
+A cliff that begins and ends on what looks like one floor has two levels all the same: the step between them runs north and south, where nobody can see it (`0x67` at 270,65).
+Before building, colour the levels over the drawing and look: a wrong level shows at once.
+
 ## Traps
 
+- **`stand` comes first.** Said last, the people's height also lifted the lower sheet, and holes with sand in them lay on every top.
+- **A dot a face took is a hole in a lifted sheet**, and one sees the ground below through it. Take one row less than the rim shows, or a slit stays between the two.
+
+- **A rule that runs after the descriptions undoes them.** The bug's rule had the last word on every rock in `0x67`, and no cliff showed though all were built. It leaves a described room's rocks alone now.
 - **Gray places on BG1 are no paint.** The game adds BG1 as shade there; a face painted from it is gray. Paint it from `"2"`.
 - **`takes` needs clean ground.** Without an `under` cell the sheet fills the hole from the cells beside it: gravel showed through the deck. If the sheet's copy
   lies in the very same place, leave `takes` out.
@@ -82,5 +109,7 @@ layer `"1"` and for `"2"` (the sheets). So the edges are straight, and the groun
 
 ## Limits
 
-3072 faces a room, 24 of them with `bars`; paint 512 pixels wide, 2048 rows together. More of either is an error of `shapes.mts`. No measurable cost where a room has none; the ship, with 322,
-takes 3.2 ms a frame, the street 2.6, the mansion 2.5 (3x, one game at a time, 2026-12-26). The court `0x5D`, the largest so far with 439, takes 3.3, the yard of `0x62` with 318 takes 2.6.
+4096 faces a room, 24 of them with `bars`; paint 512 pixels wide, 2048 rows together. More of either is an error of `shapes.mts`. The tall paint is packed first, and paint within other paint is not kept twice
+(before, a room that was too full lost its last faces without a word). No measurable cost where a room has none; the ship, with 322,
+takes 3.2 ms a frame, the street 2.6, the mansion 2.5 (3x, one game at a time, 2026-12-26). The court `0x5D` with 439 takes 3.3, the yard of `0x62` with 318 takes 2.6.
+The canyon `0x59`, with 3,600 the largest by far, takes 4.5.

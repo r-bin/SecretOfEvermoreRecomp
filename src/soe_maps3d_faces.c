@@ -11,7 +11,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-enum { kMaxFaces = 3072, kMaxTall = 2048, kMaxBars = 24 };
+enum { kMaxFaces = 4096, kMaxTall = 2048, kMaxBars = 24 };
 #define kSpan 16.0f              /* no edge is longer: the camera's depth bends a long one */
 
 typedef struct Face { const M3dFaceSaid *said; int x, y, w, h, u, v; } Face;      /* the paint's place in the drawing, and in the texture */
@@ -58,11 +58,40 @@ static void Take(const M3dWorld *w, const Face *f)
         }
 }
 
+static int Taller(const void *a, const void *b)
+{
+    const int i = *(const int *)a, j = *(const int *)b, more = s.face[j].h - s.face[i].h;
+    return more ? more : i - j;
+}
+
+/* The paint of all faces side by side in one texture, the tall ones first, so that little of a shelf stays empty. What lies within the paint of an earlier one
+ * shares it. tools/renderer/rooms/shapes.mts does the same sum and refuses a room that has no place. */
+static void Pack(void)
+{
+    static int order[kMaxFaces];
+    int n = 0, shelf = 0, across = 0;
+    for (int i = 0; i < s.faces; i++) if (!(s.face[i].said->how & kFaceUnseen)) order[n++] = i;
+    qsort(order, (size_t)n, sizeof *order, Taller);
+    for (int i = 0; i < n; i++) {
+        Face *f = &s.face[order[i]];
+        const Face *in = NULL;
+        for (int k = 0; k < i && !in; k++) {
+            const Face *o = &s.face[order[k]];
+            if (f->x >= o->x && f->y >= o->y && f->x + f->w <= o->x + o->w && f->y + f->h <= o->y + o->h && !((o->said->how ^ f->said->how) & 3)) in = o;
+        }
+        if (in) { f->u = in->u + f->x - in->x, f->v = in->v + f->y - in->y; continue; }
+        if (across + f->w > kM3dFacesWide) s.tall += shelf, shelf = across = 0;
+        f->u = across, f->v = s.tall, across += f->w;
+        if (f->h > shelf) shelf = f->h;
+    }
+    s.tall += shelf;
+}
+
 int M3dFacesFind(M3dWorld *w, int room)
 {
     s.faces = s.bars = 0, s.tall = 0, s.room = room, s.read = w->measured - 1, s.painted = NULL;
     const M3dFaceSaid *d;
-    int shelf = 0, across = 0, takes = 0;
+    int takes = 0;
     for (int next = 0; s.faces < kMaxFaces && (d = M3dShapeFace(room, &next)) != NULL;) {
         Face f = { d, d->paint[0], d->paint[1], d->paint[2], d->paint[3], 0, 0 };
         if (!f.w) {
@@ -80,19 +109,10 @@ int M3dFacesFind(M3dWorld *w, int room)
         }
         if (f.w <= 0 || f.h <= 0 || (f.w > kM3dFacesWide && !(d->how & kFaceUnseen))) continue;
         takes |= d->how & (kFaceTakes | kFaceGone);
-        if (d->how & kFaceUnseen) { s.face[s.faces++] = f; continue; }
-        int same = 0;
-        while (same < s.faces && (s.face[same].said->how & kFaceUnseen || s.face[same].x != f.x || s.face[same].y != f.y || s.face[same].w != f.w || s.face[same].h != f.h || (s.face[same].said->how ^ d->how) & 3)) same++;
-        if (same < s.faces) f.u = s.face[same].u, f.v = s.face[same].v;
-        else {
-            if (across + f.w > kM3dFacesWide) s.tall += shelf, shelf = across = 0;
-            if (s.tall + f.h > kMaxTall) continue;
-            f.u = across, f.v = s.tall, across += f.w;
-            if (f.h > shelf) shelf = f.h;
-        }
         s.face[s.faces++] = f;
     }
-    s.tall += shelf;
+    Pack();
+    if (s.tall > kMaxTall) s.faces = s.tall = 0;
     const size_t bytes = ((size_t)w->w * (size_t)w->h + 3) / 4;
     if (takes && bytes > s.bytes) free(s.takes), s.takes = malloc(bytes), s.bytes = s.takes ? bytes : 0;
     if (s.bytes) memset(s.takes, 0, s.bytes);

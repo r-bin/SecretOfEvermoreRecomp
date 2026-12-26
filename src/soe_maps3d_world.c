@@ -2657,7 +2657,8 @@ static void Paint(int band, int bands, void *data)
             if (planes && !one && !two && !w->flat && !abyss) two = Speck(w, vram, tiles1, tiles2, rx, ry);
             if (one && !w->flat && one == w->backing[(ry >> 4) * w->cells_w + (rx >> 4)]) one = 0;
             if (one && w->faced && M3dFaceTakes(w, rx, ry, 0)) one = 0;
-            if (w->faced && M3dFaceTakes(w, rx, ry, 1)) two = Bare(w, vram, tiles2, rx, ry) & 0x7F;
+            const int bare = w->faced && M3dFaceTakes(w, rx, ry, 1);
+            if (bare) two = Bare(w, vram, tiles2, rx, ry) & 0x7F;
             const int over = one && (!two || line1[x] >= 0x80 || line2[x] < 0x80);
             const size_t o = (size_t)y * (size_t)w->view_w + (size_t)x;
             uint32_t ground = colour[two];
@@ -2730,7 +2731,7 @@ static void Paint(int band, int bands, void *data)
                 ground = colour[M3dWorldDot(vram, tiles2, w->bg2[cell], fill & 15, fill >> 4)];
             }
             if (over && !two && w->halls && !w->flat && w->moving[cell]) ground = cover;      /* round a torch's flame BG2 is empty, the floor is on BG1 */
-            if (over && w->smoke) { const int bare = M3dPitDot(w, cell, rx, ry, one); if (bare != one) cover = colour[bare]; }
+            if (over && w->smoke) { const int pit = M3dPitDot(w, cell, rx, ry, one); if (pit != one) cover = colour[pit]; }
             /* The artist hid things under the leaves that hang over the room: halves of bushes, bare edges. With depth one looks a little
              * under the leaves, and finds more leaves. */
             if (over && !w->flat && !w->apart && w->tile1[cell] && w->tile1[cell]->stands == kHangs && w->roofed[cell]) { if (!two && (two = BelowRoof(w, vram, tiles2, rx, ry))) ground = colour[two]; }
@@ -2758,7 +2759,7 @@ static void Paint(int band, int bands, void *data)
                 continue;
             }
             if (plane) { m->texture[1].argb[o] = 0; continue; }
-            m->texture[1].argb[o] = !over && !lifted ? 0 : M3dAs(w->view && !w->apart ? Tinted(w, w->over, w->high, rx, ry, cover) : cover, black ? kM3dIsGround : over ? roof1 : roof2);
+            m->texture[1].argb[o] = !over && (!lifted || bare) ? 0 : M3dAs(w->view && !w->apart ? Tinted(w, w->over, w->high, rx, ry, cover) : cover, black ? kM3dIsGround : over ? roof1 : roof2);
         }
     }
 #undef ARGB

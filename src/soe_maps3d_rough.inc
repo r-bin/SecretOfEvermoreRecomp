@@ -117,23 +117,6 @@
 { 0x66, kRoughFlat, 220, 130, 272, 608, 0 },   /* the meadows and the planks into them begin here; north of it are leaves */
 { 0x67, kRoughLow, 0, 180, 1376, 1168, 0 },   /* the ground among the tar */
 { 0x67, kRoughTar, 0, 0, 0, 0, 1 },
-{ 0x67, kRoughCliff, 0, 0, 0, 0, 48 },
-{ 0x67, kRoughLevel, 560, 740, 0, 0, 0 },
-{ 0x67, kRoughStone, 1 << 4, 1 << 6 | 1 << 1, 2, 1, 48 },   /* plateaus; the sand between them runs out into the mud */
-{ 0x67, kRoughLevel, 110, 60, 0, 0, 0 },
-{ 0x67, kRoughLevel, 200, 50, 0, 0, 48 },
-{ 0x67, kRoughLevel, 272, 20, 0, 0, 48 },
-{ 0x67, kRoughLevel, 500, 135, 0, 0, 48 },
-{ 0x67, kRoughLevel, 290, 400, 0, 0, 48 },
-{ 0x67, kRoughLevel, 30, 60, 0, 0, 48 },
-{ 0x67, kRoughLevel, 24, 600, 0, 0, 48 },
-{ 0x67, kRoughLevel, 40, 740, 0, 0, 48 },
-{ 0x67, kRoughLevel, 600, 450, 0, 0, 48 },
-{ 0x67, kRoughLevel, 1120, 120, 0, 0, 48 },
-{ 0x67, kRoughLevel, 1290, 60, 0, 0, 48 },
-{ 0x67, kRoughLevel, 1290, 10, 0, 0, 48 },
-{ 0x67, kRoughLevel, 1360, 420, 0, 0, 48 },
-{ 0x67, kRoughLevel, 800, 16, 0, 0, 96 },
 { 0x67, kRoughGiant, 7, 1 << 4 | 1 << 6, 1, 1, 48 },   /* the great bug: */
 { 0x67, kRoughShell, 912, 72, 1072, 192, 76 },   /* its head, */
 { 0x67, kRoughShell, 864, 192, 1136, 640, 104 },   /* what bears the legs, */
@@ -146,8 +129,6 @@
 { 0x67, kRoughLeg, 1056, 544, 1312, 640, 48 },
 { 0x67, kRoughPlane, 592, 330, 1376, 1168, 0, 2 },   /* who walks in the mud, also beneath the bug's legs */
 { 0x67, kRoughLimb, 592, 548, 736, 720, 48 },   /* the one leg that reaches the ground */
-{ 0x67, kRoughGap, 208, 236, 240, 276, 0 },   /* the mud goes on behind the north-western corner of the plateau: a black hole gaped there */
-{ 0x67, kRoughGap, 1372, 76, 1376, 144, 48 },   /* the last column of the southern cliff in the north-east: it stood out into the strip beyond the border as black bars */
 { 0x6A, kRoughPicture, 0, 0, 0, 0, 0 },   /* a waterfall one falls down */
 { 0x6D, kRoughTall, 0, 0, 0, 0, 176 },   /* the bottom of a well, */
 { 0x6D, kRoughWell, 128, 276, 304, 452, 0 },   /* its mouth high above, */
@@ -187,38 +168,6 @@
 { 0x5B, kRoughRampWest, 500, 100, 600, 160, 48 },
 { 0x5B, kRoughFlat, 264, 200, 356, 256, 0 },   /* a bank of roots: painted low, nothing lies on top of it */
 { 0x5B, kRoughFlat, 600, 496, 900, 768, 0 },   /* rock as even as the path beside it, also where nobody walks */
-{ 0x59, kRoughCliff, 0, 0, 0, 0, 48 },   /* a canyon of sand between rocks one walks on */
-{ 0x59, kRoughStone, 1 << 2, 1 << 1, 1, 1, 48 },
-{ 0x59, kRoughLevel, 330, 540, 0, 0, 0 },
-{ 0x59, kRoughLevel, 508, 300, 0, 0, 0 },
-{ 0x59, kRoughRamp, 496, 200, 576, 232, 48 },   /* through the cave */
-{ 0x59, kRoughRamp, 128, 1056, 176, 1120, 48 },
-{ 0x59, kRoughLevel, 10, 10, 0, 0, 96 },
-{ 0x59, kRoughLevel, 24, 170, 0, 0, 48 },
-{ 0x59, kRoughLevel, 780, 230, 0, 0, 48 },
-{ 0x59, kRoughLevel, 700, 200, 0, 0, 48 },
-{ 0x59, kRoughLevel, 90, 480, 0, 0, 48 },
-{ 0x59, kRoughLevel, 200, 990, 0, 0, 48 },
-{ 0x59, kRoughLevel, 130, 1200, 0, 0, 48 },
-{ 0x59, kRoughLevel, 610, 760, 0, 0, 48 },
-{ 0x59, kRoughLevel, 450, 745, 0, 0, 48 },
-{ 0x59, kRoughLevel, 650, 1170, 0, 0, 48 },
-{ 0x59, kRoughLevel, 24, 360, 0, 0, 48 },
-{ 0x59, kRoughLevel, 40, 380, 0, 0, 48 },
-{ 0x59, kRoughLow, 432, 328, 536, 416, 0 },   /* rubble across the way out of the cave */
-{ 0x59, kRoughFlat, 184, 476, 204, 500, 48 },   /* cracks at the edge of the path that stood up as towers */
-{ 0x59, kRoughFlat, 96, 668, 116, 692, 48 },
-{ 0x59, kRoughFlat, 284, 960, 308, 980, 48 },
-{ 0x59, kRoughFlat, 588, 476, 596, 516, 48 },
-{ 0x59, kRoughFlat, 588, 796, 612, 872, 48 },
-{ 0x59, kRoughFlat, 544, 336, 608, 368, 48 },   /* the top of the rock beside the eastern path: it stood twice as high as the path */
-{ 0x59, kRoughFlat, 376, 772, 396, 796, 0 },   /* pebbles at the foot of two rocks: they stood up as thin posts */
-{ 0x59, kRoughFlat, 440, 996, 452, 1032, 0 },
-{ 0x59, kRoughFlat, 576, 444, 608, 464, 0 },   /* the sand and the pebbles below it are no step of rock */
-{ 0x59, kRoughFlat, 564, 464, 588, 508, 0 },
-{ 0x59, kRoughFlat, 0, 304, 16, 320, 48 },   /* a cell of the western path stood twice as high as the rest */
-{ 0x59, kRoughGap, 0, 356, 12, 396, 0 },   /* the ground hidden under the rims beside the paths is as high as the path: it lay deep below, and a board with sand painted on it stood in the hole */
-{ 0x59, kRoughGap, 12, 380, 32, 416, 0 },
 { 0x07, kRoughCliff, 0, 0, 0, 0, 48 },   /* sand on both banks of the river, rock and jungle above it */
 { 0x07, kRoughLevel, 100, 304, 0, 0, 0 },
 { 0x07, kRoughLevel, 464, 184, 0, 0, 0 },
@@ -1636,8 +1585,6 @@
 { 0x06, kRoughTree, 1104, 192, 1280, 864, 64, 1 << 7 },
 { 0x06, kRoughTree, 1152, 960, 1280, 1312, 64, 1 << 7 },
 { 0x06, kRoughTree, 176, 1184, 1152, 1312, 64, 1 << 7 },
-{ 0x17, kRoughBlock, 448, 384, 464, 408, 0 },   /* the two upper side exits: the rock on the last column of the path was one upright piece with the opening, and it hid the Boy: it lies flat. (The same line at 528 for the lower ones drew a streaked scrap into the dark) */
-{ 0x17, kRoughBlock, 0, 384, 16, 408, 0 },
 { 0x01, kRoughFlat, 160, 128, 272, 160, 30 },   /* the planks round the hut lie as high as its balcony: they were cut out in steps. Each piece is a flat block, */
 { 0x01, kRoughFlat, 184, 164, 188, 168, 30 },   /* its height is asked for here, south of the first */
 { 0x01, kRoughBlock, 176, 144, 256, 160, 0 },

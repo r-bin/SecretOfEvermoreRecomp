@@ -181,13 +181,31 @@ function describe(id: string, file: ShapeFile): void {
         }
     }
 }
+/* How many rows the paint of these faces needs: the sum of Pack in src/soe_maps3d_faces.c. */
+function tallness(own: string[]): number {
+    const all = own.flatMap(l => {
+        const [, how, ...n] = l.match(/-?\w+/g)!.map(Number), at = [0, 3, 6, 9].map(k => [n[k], n[k + 1] - n[k + 2]]), [px, py, pw, ph] = n.slice(12), xs = at.map(p => p[0]), ys = at.map(p => p[1]);
+        const box = pw ? [px, py, pw, ph] : [Math.min(...xs) + px, Math.min(...ys) + py, Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)];
+        return how & 768 || box[2] <= 0 || box[3] <= 0 || box[2] > 512 ? [] : [[...box, how & 3]];
+    }).sort((a, b) => b[3] - a[3]);
+    let rows = 0, shelf = 0, across = 0;
+    all.forEach(([x, y, w, h, on], i) => {
+        for (let k = 0; k < i; k++) { const o = all[k]; if (o[4] === on && x >= o[0] && y >= o[1] && x + w <= o[0] + o[2] && y + h <= o[1] + o[3]) return; }
+        if (across + w > 512) rows += shelf, shelf = across = 0;
+        across += w, shelf = Math.max(shelf, h);
+    });
+    return rows + shelf;
+}
 /* The program keeps no more (kMaxPanels in src/soe_maps3d_panel.c, the others in src/soe_maps3d_faces.c), and what is over the limit would lie on the ground without a word. */
-const kMaxPanels = 1024, kMaxFaces = 3072, kMaxBars = 24, pieces = new Map<string, number>();
+const kMaxPanels = 1024, kMaxFaces = 4096, kMaxBars = 24, pieces = new Map<string, number>();
 for (const l of lines) if (/ k(Panel|Plane|Thing)On,/.test(l)) pieces.set(l.slice(2, 6), (pieces.get(l.slice(2, 6)) ?? 0) + 1);
 for (const [room, count] of pieces) if (count > kMaxPanels) throw new Error(`room ${room}: ${count} planes and panels, the program keeps ${kMaxPanels}`);
 for (const room of new Set(faces.map(l => l.slice(2, 6)))) {
     const own = faces.filter(l => l.startsWith(`{ ${room},`)), bars = own.filter(l => +l.split(', ')[1] & 16).length;
     if (own.length > kMaxFaces || bars > kMaxBars) throw new Error(`room ${room}: ${own.length} faces, ${bars} of them with bars; the program keeps ${kMaxFaces} and ${kMaxBars}`);
+    const tall = tallness(own);
+    if (tall > 2048) throw new Error(`room ${room}: the paint of its faces is ${tall} rows high, the program keeps 2048 (kMaxTall)`);
+    if (tall > 1024) console.log(`room ${room}: the paint of its ${own.length} faces takes ${tall} of 2048 rows`);
 }
 const rows: string[] = [];
 for (let i = 0; i < points.length; i += 24) rows.push(points.slice(i, i + 24).join(', ') + ',');

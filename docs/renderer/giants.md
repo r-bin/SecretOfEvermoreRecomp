@@ -45,6 +45,6 @@ whole tiles; bubbles and banks keep their own dots. In `src/soe_maps3d_water.c` 
 
 ## Known faults
 
-- A withered bush that hangs over a rock's edge is smeared over it (`0x67` at 640,480).
+- The rocks round the bug are faces now ([faces.md](faces.md#cliffs)); the bug itself keeps the rules of this page.
 - The body ends in deep shadow under the legs: the game paints black there and our own shadow comes on top.
 - Bugmuck's inside (`0x66`) is a green swamp with a palette of its own and still has guessed ground.

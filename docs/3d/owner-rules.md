@@ -49,7 +49,7 @@ ours. A new wish gets a line here in the same commit that carries it out.
 | Mushrooms, and the face in the hole, stand up as flat cutouts too | [props.md](../renderer/props.md) |
 | The village lies on a hill: levels where the huts are, ramps where steps are painted, cliffs and no hills between them | [terraces.md](../renderer/terraces.md) |
 | Grass one can cut is flat ground with small bumps, one per tuft; on a ramp it follows the ramp | [terraces.md](../renderer/terraces.md) |
-| A cliff is a cliff: upright, flat on top, all of one room equally tall, 3 tiles in `0x5B` and the canyon `0x59` | [terraces.md](../renderer/terraces.md) |
+| A cliff is a cliff: upright, flat on top, all of one room equally tall, 3 tiles in `0x5B` and the canyon `0x59` | [terraces.md](../renderer/terraces.md); `0x59` `0x67`: [faces.md](../renderer/faces.md#cliffs) |
 | The volcano `0x3B`: grey rock 3 tiles high and upright, crust and lava one level; the wall at the back 4 to 5 tiles, 90° | [terraces.md](../renderer/terraces.md), *By colour* |
 | Magmar's cave `0x3F`: lava and crust are one flat level, the grid of pipes lies level above it, we stand on the pipes; the pipes and Magmar have volume; the wall is 4 to 5 tiles, 90° | the same |
 | Walls the game never shows from the side (the volcano) have the pattern of the north wall | [terraces.md](../renderer/terraces.md) |
@@ -58,7 +58,7 @@ ours. A new wish gets a line here in the same commit that carries it out.
 | The great bug in Bugmuck (`0x67`) pops out of the map and looks stunning; its legs are hollow, one walks in them sideways and under them only north and south | [giants.md](../renderer/giants.md) |
 | Bugmuck's upper level is a plateau 3 tiles above the ground; along the north wall lies a higher one nobody can walk on | [giants.md](../renderer/giants.md) |
 | Small lava pools (`0x3C`) are pits, very full, with 90° edges | the same |
-| The sand pits `0x59` have three levels: sand, the stone path 3 tiles above it, and a plateau nobody reaches 3 tiles above that. The arch to the acid rain is flat on top and level with the plateau | [terraces.md](../renderer/terraces.md), *Bare rock* |
+| The sand pits `0x59` have three levels: sand, the stone path 3 tiles above it, and a plateau nobody reaches 3 tiles above that. The arch to the acid rain is flat on top and level with the plateau | [faces.md](../renderer/faces.md#cliffs) |
 | Bugmuck's mud runs out into the sand without a cliff | the same |
 | The sides and the back of a cliff are 90° walls, never slopes | the same; still slopes in `0x5B` `0x69` `0x07` `0x25` |
 | Cracked grey rock in the volcano is a ramp, the brown beside it a steep wall | [terraces.md](../renderer/terraces.md), *By colour* |
