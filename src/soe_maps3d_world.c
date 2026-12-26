@@ -1742,24 +1742,42 @@ int M3dWorldUpdate(M3dWorld *w, int room, const uint8_t *wram, const uint16_t *v
 enum { kEdge = 10 };             /* pixels: where neighbours of a room with upright edges differ by more, one of them has a side */
 
 /* A corner's height: the mean of the nodes around it; of those BG1 covers, for the cover. A described cover is torn where it jumps:
- * a roof does not hang together with the wall behind it. */
-float M3dCornerOf(const M3dWorld *w, const float *height, const uint8_t *only, int gx, int gy, float mine, int edges)
+ * a roof does not hang together with the wall behind it. With `edges`, the corner's four nodes are joined along their shared edges where
+ * neighbours differ by at most kEdge, so a sloped wall stays welded when its diagonal pair exceeds kEdge. */
+static float CornerOf(const M3dWorld *w, const float *height, const uint8_t *only, int gx, int gy, int own, float mine, int edges)
 {
-    float sum = 0, all = 0, flat = 0;
-    int n = 0, any = 0, flush = 1, flats = 0;
-    for (int y = gy - 1; y <= gy; y++)
-        for (int x = gx - 1; x <= gx; x++) {
-            if (x < 0 || y < 0 || x >= w->nodes_w || y >= w->nodes_h) continue;
-            const int i = y * w->nodes_w + x;
-            all += w->low[i], any++;
-            /* The foot of a described wall or thing touches the ground beside it. */
-            if (only && !only[i] && w->described && mine < kTear / 3 && fabsf(w->low[i] - mine) < kTear / 3) { sum += w->low[i], n++; continue; }
-            if (only && (!only[i] || (w->described && fabsf(height[i] - mine) > kTear))) continue;
-            if (edges && fabsf(height[i] - mine) > kEdge) continue;
-            if (w->edges && !(w->edged[i] == 1 || w->edged[i] == 2)) flat += height[i], flats++;
-            sum += height[i], n++;
-            flush &= fabsf(height[i] - w->low[i]) < 1;
-        }
+    int idx[4], keep[4] = { 0 }, in[4] = { 0 }, any = 0;
+    float h[4] = { 0 }, all = 0;
+    for (int k = 0; k < 4; k++) {
+        const int x = gx - 1 + (k & 1), y = gy - 1 + (k >> 1);
+        if (x < 0 || y < 0 || x >= w->nodes_w || y >= w->nodes_h) continue;
+        const int i = y * w->nodes_w + x;
+        idx[k] = i, all += w->low[i], any++;
+        /* The foot of a described wall or thing touches the ground beside it. */
+        if (only && !only[i] && w->described && mine < kTear / 3 && fabsf(w->low[i] - mine) < kTear / 3) { h[k] = w->low[i], keep[k] = 1; continue; }
+        if (only && (!only[i] || (w->described && fabsf(height[i] - mine) > kTear))) continue;
+        h[k] = height[i], keep[k] = 1;
+        if (i == own || (own < 0 && fabsf(h[k] - mine) < 1e-4f)) in[k] = 1;
+    }
+    if (edges) {
+        static const int kA[4] = { 0, 0, 1, 2 }, kB[4] = { 1, 2, 3, 3 };
+        if (!in[0] && !in[1] && !in[2] && !in[3])
+            for (int k = 0; k < 4; k++) if (keep[k] && fabsf(h[k] - mine) <= kEdge) in[k] = 1;
+        for (int pass = 0; pass < 3; pass++)
+            for (int p = 0; p < 4; p++) {
+                const int a = kA[p], b = kB[p];
+                if ((in[a] || in[b]) && keep[a] && keep[b] && fabsf(h[a] - h[b]) <= kEdge) in[a] = in[b] = 1;
+            }
+    } else for (int k = 0; k < 4; k++) in[k] = keep[k];
+    float sum = 0, flat = 0;
+    int n = 0, flush = 1, flats = 0;
+    for (int k = 0; k < 4; k++) {
+        if (!in[k]) continue;
+        const int i = idx[k];
+        if (w->edges && !(w->edged[i] == 1 || w->edged[i] == 2)) flat += h[k], flats++;
+        sum += h[k], n++;
+        flush &= fabsf(h[k] - w->low[i]) < 1;
+    }
     if (flats) return flat / (float)flats;       /* a wall meets the ground at the ground's height, or a line stays open */
     /* A cover that lies on the ground or in a wall keeps to it at its edges too, or a gap opens there. */
     if (only && w->described && flush && any) return all / (float)any;
@@ -1768,10 +1786,15 @@ float M3dCornerOf(const M3dWorld *w, const float *height, const uint8_t *only, i
     return n ? sum / (float)n : 0;
 }
 
+float M3dCornerOf(const M3dWorld *w, const float *height, const uint8_t *only, int gx, int gy, float mine, int edges)
+{
+    return CornerOf(w, height, only, gx, gy, -1, mine, edges);
+}
+
 /* A corner of node i in one of the sheets. The stone of a hall is one body, whichever layers it is painted on. */
 static float Corner(const M3dWorld *w, const float *height, const uint8_t *only, int gx, int gy, int i)
 {
-    if (!w->halls || w->flat) return M3dCornerOf(w, height, only, gx, gy, height[i], w->edges);
+    if (!w->halls || w->flat) return CornerOf(w, height, only, gx, gy, i, height[i], w->edges);
     return w->marks[i] & kM3dStone && fabsf(height[i] - M3dHallTop(w, i)) < 2 ? M3dHallCorner(w, NULL, NULL, i, gx, gy) : M3dHallCorner(w, height, only, i, gx, gy);
 }
 
@@ -2330,7 +2353,7 @@ static void Sheet(const M3dWorld *w, M3dModel *m, int texture, const float *heig
             const int all = w->edges && !hide && !only == !w->cover[gy * w->nodes_w + gx];       /* what one sees hangs together, whichever layer it is on */
             for (int k = 0; k < 4; k++) {
                 const int cx = gx + (k == 1 || k == 2), cy = gy + (k >= 2);
-                const float px = (float)(cx * kM3dNode), py = (float)(cy * kM3dNode), h = w->halls ? Corner(w, height, only, cx, cy, gy * w->nodes_w + gx) : M3dCornerOf(w, all ? w->high : height, all ? NULL : only, cx, cy, height[gy * w->nodes_w + gx], hide ? 0 : w->edges);
+                const float px = (float)(cx * kM3dNode), py = (float)(cy * kM3dNode), h = w->halls ? Corner(w, height, only, cx, cy, gy * w->nodes_w + gx) : CornerOf(w, all ? w->high : height, all ? NULL : only, cx, cy, gy * w->nodes_w + gx, height[gy * w->nodes_w + gx], hide ? 0 : w->edges);
                 v[k] = (M3dVertex){ px, h, py + h, px, py, w->wood && !w->flat && cx < w->nodes_w && cy < w->nodes_h ? w->gloom[cy * w->nodes_w + cx] : 1 };
             }
             if (w->slits && !w->flat) for (int k = 0; k < 4; k++) { const float deep = M3dSlitDepth(w, v[k].u, v[k].v - (k >= 2 ? 0.01f : 0)); v[k].y -= deep, v[k].z -= deep; }      /* its ceiling is a Seam */

@@ -34,7 +34,7 @@ the left, 3D on the right) and did not know what had been repaired. After them f
 - `0x71`: the other chambers, boards at 560 to 610,440 to 540, spikes at 1850,720, the furniture.
 - `0x59` left: small slits at the ends of steep rims, the ground behind the plateau's back from 700,250, a light wedge of sand near 40,1060. `0x67` left: thin grey slivers near 110,245, a dark wedge near 240,340. `0x4B`: white splinters at the shore, black slot 160,1424 to 1480.
 - `sun` is missing in outdoor rooms the program may take for night: `0x13` `0x19` `0x1B` `0x1D` `0x1F` `0x20` `0x21` `0x22` `0x25` `0x26` `0x27` `0x33` `0x38` `0x41` `0x5B` `0x5C` `0x66` `0x6C` `0x70` `0x76` `0x7A`. Not looked at one by one.
-- 162 tears are left in all rooms, 141 in `0x3B` and 21 in `0x3F`. `0x4B` looks nearly black in the story: that is the game's own circle of darkness round the Boy.
+- **0 tears left across `0x3B` (141→0) and `0x3F` (21→0)** (fixed 2026-12-26 in `CornerOf()`, `src/soe_maps3d_world.c`). `0x4B` looks nearly black in the story: that is the game's own circle of darkness round the Boy.
 
 ## Rooms
 

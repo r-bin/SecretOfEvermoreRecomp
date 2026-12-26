@@ -18,9 +18,9 @@ Rating scale (strict): **5** nothing to do · **4** small stains · **3** visibl
 | Metric | Count |
 |---|---:|
 | Reviewed / Total | **127 / 127** |
-| Fixed & verified this audit | 2 |
-| Rating 5 / 4 / 3 / 2 / 1 (new strict, by Look) | 5 / 20 / 87 / 15 / 0 |
-| Rating 5 / 4 / 3 / 2 / 1 (new strict, by Net) | 5 / 23 / 68 / 28 / 3 |
+| Fixed & verified this audit | 4 |
+| Rating 5 / 4 / 3 / 2 / 1 (new strict, by Look) | 5 / 20 / 88 / 14 / 0 |
+| Rating 5 / 4 / 3 / 2 / 1 (new strict, by Net) | 5 / 25 / 68 / 27 / 2 |
 | Tiers: T1 (`After=3`) / T2 (`After=4`) / T3 (`Judge=4`) / T4 (flat/test) | 42 / 72 / 8 / 5 |
 
 ## Complete 127-room queue (worst → best)
@@ -28,7 +28,7 @@ Rating scale (strict): **5** nothing to do · **4** small stains · **3** visibl
 | # | Room | Prev (J/A) | Base (T/J/W) | Status | Net | Look | 1.Geom | 2.Cuboid | 3.PopOut | 4.Shadow | 5.Holes | 6.Sides | 7.Scope & summary |
 |---:|---|---|---|---|---:|---:|---|---|---|---|---|---|---|
 | 1 | `0x14` | 1/3 | 0/618/172 | reviewed | 2 | 3 | kRoughFlat 48 flattens central study; globes skewed; flat>1% | Stairwell/desk/shelves/pipes flattened; curved walls | Globes, chandelier, lecterns, bookshelves | Clean Boy lamp (0 ghost shadows); great window rays | South void out-of-bounds clips Boy | Dark curved side walls vs fluted stone | M needs-model (rough.inc:1340) |
-| 2 | `0x3B` | 2/3 | 141/441/80 | reviewed | 1 | 2 | 141 tears in 29 cliff-side cells; south orange spikes; floating L-bracket | Plateaus 90° OK; blocky south lava lip | Gourds in alcove/crust dark & flat | Cool cyan lamp clashes w/ warm lava; no bounce | Sawtooth south teeth; NE exit dip | Rim() shifts FaceSide() off cap grid (world.c:1945) | S renderer-code (world.c:1945-2009) |
+| 2 | `0x3B` | 2/3 | 141/441/80 | fixed+verified | 4 | 3 | 141→0 tears (`CornerOf` 4-neighbor edge connectivity in `world.c:1747`); south spikes/L-bracket absent on HEAD | Plateaus 90° OK; smooth south lava lip on HEAD | Gourds in alcove/crust dark & flat | Cool cyan lamp clashes w/ warm lava; no bounce | Smooth south edge on HEAD; NE exit clean | Continuous sloped rock walls welded (0 tears) | S renderer-code fixed (`world.c:1747`, `flat` 0.00%) |
 | 3 | `0x0F` | 2/3 | 0/3406/78 | reviewed | 3 | 3 | 0 holes/tears; pitch-black pillar caps; workbench south cut | Walls/arches crisp; crates/workbench need depth | Banner/armors/torches great; rubble flat | Lamp leaks thru outer wall (38/970,350); dark stairwell | Black band hides N alcove flames/stairs | Jagged black caps; dark east jamb | M renderer-code + quick-fix |
 | 4 | `0x2A` | 2/3 | 0/3379/112 | reviewed | 3 | 3 | 0 holes/tears; stretched orange flame streaks up back cols | Exact blocks/fire bowl crisp; pit posts stretch | N-wall niche statues flat (should detach) | 2D orange smudges remain; cool lamp whitens Dog | Clean dark pit walls | Flat black octagonal caps; cobble stretch | M renderer-code + needs-model |
 | 5 | `0x78` | 2/3 | 0/3314/171 | reviewed | 2 | 3 | Border hole E gallery (442,194); 4 warped void window wedges | Stairs/hearth solid; central bay bowed | Banners/armors/gargoyles great; curtains lean | Cool lamp blows out hearth; leaks thru W wall | Void window wedges; abrupt E edge | Plumb curtains & E outer wall missing | M renderer-code + needs-model |
@@ -141,7 +141,7 @@ Rating scale (strict): **5** nothing to do · **4** small stains · **3** visibl
 | 112 | `0x48` | 3/4 | 0/0/0 | reviewed | 2 | 3 | 2 striped-magenta holes P8 (x<0) & P4 (~670,560..600); blade cuts Dog P3 | Single-sided angled wings; legs/engines flat sawtooth | Closed wing cuboids, 3D legs/engines & 2 missing plates | Balanced cabin lighting; 0 ghosts | 2 magenta holes (P4/P8); 24-block cap omits 2 plates | Paper-thin angled wings & flat sawtooth legs | S 24-block cap/border + R 48/shape wings |
 | 113 | `0x5F` | 3/4 | 0/0/0 | reviewed | 4 | 3 | 0 holes/tears/jumps (kRoughSparks flat); P5 Bug 99 slanting black edge | Invisible maze stays flat as wanted | ok (invisible maze) | P2 bluish square halo on spike trap; Dog blue P1-9 | P5 slanting #000000/#0f0f0f boundary (Bug 99) | Flat maze (no side walls) | S lamp/Dog tint on invisible maze & Bug 99 |
 | 114 | `0x65` | 3/4 | 0/0/0 | reviewed | 4 | 3 | 0 holes/tears/jumps; h=64 wooden walkways/ramps crisp (minor facets) | Walkways/gourds crisp; grassy banks & NW stump flat h=0 | Giant NW stump (P1), swamp snags, banks & lotus | Paler water than 2D; cyan/yellow water glare (P4-6/9) | Seamless widescreen water fills | Minor ramp-edge facets P2/3/6 | R needs-model (banks/stump) + S water glare |
-| 115 | `0x3F` | 4/– | 21/226/184 | reviewed | 2 | 3 | 21 internal magenta tears P1-4 (~120..144,0..64 NW cliff-pipe seam) | Stepped slab Magmar & pipes; P6 pipe jog; shore hooks | 3D round pipes & sculpted Magmar | Stark cyan Dog lamp clash against blazing lava (P1-5) | 21 tears confirm Rim()/FaceSide() bug (world.c:1945); x=2/382 clip | Vertical sawtooth tear column along NW cliff seam | S renderer-code P0 (world.c:1945) + R Magmar |
+| 115 | `0x3F` | 4/– | 21/226/184 | fixed+verified | 4 | 3 | 21→0 tears (`CornerOf` 4-neighbor edge connectivity in `world.c:1747`) | Stepped slab Magmar & pipes; P6 pipe jog; shore hooks | 3D round pipes & sculpted Magmar | Stark cyan Dog lamp clash against blazing lava (P1-5) | 0 tears; x=2/382 clip | Welded continuous rock walls (0 tears) | S renderer-code fixed (`world.c:1747`, `flat` 0.00%) |
 | 116 | `0x1D` | 4/– | 0/2786/149 | reviewed | 3 | 3 | P1 clips h=230..342 palace & squashes Boy (y=2); 5/9 tour void stops | Fire trench, round:10 pillars & crowd solid; unclosed flanks | Clean NW wall flames (P6); brighten dark crowd/stands | Stands & crowd too dark; tour missed arena drum | Unclosed stretched stands/city flanks in void (P2/5) | Stretched 149px stands/city flanks | S y=2 clip + R 1d/shape flanks + arena re-tour |
 | 117 | `0x57` | 4/– | 0/2127/36 | reviewed | 4 | 4 | 0 holes/tears/red (max 36); loose gate torch (1080,714); rail step (990,430) | Crisp 48px sandstone cuboids, arches, spikes & 3D urns | Anchor loose gate torch 1080,714 | Rich torchlight; cool Dog spot on sandstone; Bug 123 S wall | Seamless widescreen fills (P1/8) | Clean connected sandstone block sides | Mostly clean · R torch/rail + S Dog lamp |
 | 118 | `0x0C` | 4/– | 0/1207/44 | reviewed | 3 | 3 | 0 holes/tears/red (max 44); counter/crates/barrels buckle (Bug 32) | Clean stone walls/dividers; things:[] leaves furniture warped | 3D inn counter, crates & barrel stacks in 0c/shape | Great arched-window shafts; Dog glows cyan (P3/4) | Seamless widescreen fills; camera lock hid SW bedroom | Side-wall rims kink at south end (P5) | R needs-model 0c/shape furniture + bedroom re-tour |
@@ -159,7 +159,7 @@ Rating scale (strict): **5** nothing to do · **4** small stains · **3** visibl
 
 | Theme | Rooms affected | Category | Effort | Status |
 |---|---|---|---|---|
-| `Rim()` shifts `FaceSide()` X off plateau cap grid (`src/soe_maps3d_world.c:1945-2009`) | `0x3B` (141 tears) & `0x3F` (21 tears) — **100% of all 162 baseline tears confirmed!** | 1.Geom / 6.Sides | renderer-code | open (P0) |
+| `M3dCornerOf()` filtered diagonal corner nodes independently by `kEdge`, tearing sloped rock walls (`src/soe_maps3d_world.c:1747`) | `0x3B` (141 tears) & `0x3F` (21 tears) — **162 / 162 tears eliminated** | 1.Geom / 6.Sides | renderer-code | **fixed+verified** |
 | Boy cool blue-white lamp leaks through solid walls & clashes/blows out warm/daylight/water scenes | `0x00` `0x01` `0x06` `0x0F` `0x2A` `0x2B` `0x2D` `0x3B` `0x4F` `0x5E` `0x72` `0x78` (12/18!) | 4.Shadow | renderer-code | open (P0) |
 | `kRoughTree` turns woods into boxy Lego brick walls & border slabs | `0x06` `0x2B` `0x2F` | 2.Cuboid / 3.PopOut / 6.Sides | renderer-code | open (P1) |
 | Stepped full-tile plank shadows under low grass tufts & swamp plants (bug 13) | `0x01` `0x05` `0x06` `0x2F` | 4.Shadow | renderer-code | open (P1) |
@@ -183,7 +183,8 @@ Rating scale (strict): **5** nothing to do · **4** small stains · **3** visibl
 | Wave | Commit | Scope | Rooms | Summary | Verification |
 |---|---|---|---|---|---|
 | W1 | `4a35ed1` | R (quick-fix) | `0x5E` | Extend `src/soe_maps3d_rough.inc` lines 1700 & 1703 from `y=828` → `832` | `SOE_MAPS3D_ROUGH` trial: 33 px magenta tears eliminated; `flat` `0.00 %`; `rooms-3d.test.mts` pass |
-| Final | pending | R (quick-fix) | `0x64` | Add `{ 0x64, kRoughSide, 192, 32, 224, 80, 0 }` to `src/soe_maps3d_rough.inc` | `SOE_MAPS3D_ROUGH` trial: W & E cave walls textured rock (diff 1.3–4.9% in 3D); `flat` `0.95 %` |
+| Final | `3a11d92` | R (quick-fix) | `0x64` | Add `{ 0x64, kRoughSide, 192, 32, 224, 80, 0 }` to `src/soe_maps3d_rough.inc` | `SOE_MAPS3D_ROUGH` trial: W & E cave walls textured rock (diff 1.3–4.9% in 3D); `flat` `0.95 %` |
+| W1.1 | pending | S (renderer-code) | `0x3B` `0x3F` | `CornerOf()` in `src/soe_maps3d_world.c` welds `edges` corners by 4-neighbor `<= kEdge` connectivity | `survey.mts`: **0 tears** in `0x3B` (141→0) & `0x3F` (21→0), `0x59` jumps 15542→12368; `flat` `0.00%`/`0.00%`/`0.02%`; `rooms-3d.test.mts` 14/14 |
 
 ## Wave-by-wave detailed findings
 

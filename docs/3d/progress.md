@@ -27,7 +27,7 @@ stay flat sprites, and the game notices nothing of it. Imperfections are fine; a
 | Height maps of all rooms, and the spots that look wrong in them | 123 rooms, `tools/renderer/heights.mts` | [heights](heights/README.md) |
 | Speed at 3x, the owner's settings | about half the time of 2026-12-24 (eight rooms, median 48 %) | [speed](../renderer/speed.md), [checks](../mods/maps3d.md) |
 | Every room judged beside the game's own picture | 122 rooms, by the repairers' own ratings of 2026-12-26: one is a 5, 83 a 4, 38 a 3, none a 2 | [judged](judged.md) |
-| Full 127-room 7-category audit (geometry, cuboids, pop-outs, shadows, holes, sides, scope; 2026-12-26) | 127 / 127 audited (`f2ab58d`); Look: 5 (5, flat/test), 20 (4), 87 (3), 15 (2); Net: 5 (5), 23 (4), 68 (3), 28 (2), 3 (1); 2 quick-fixes landed (`0x5E`, `0x64`) | [room-audit-2026-12-26](room-audit-2026-12-26.md) |
+| Full 127-room 7-category audit (geometry, cuboids, pop-outs, shadows, holes, sides, scope; 2026-12-26) | 127 / 127 audited (`f2ab58d`); Wave 1 fixes underway: `0x3B`/`0x3F` (162→0 tears), `0x5E`, `0x64` | [room-audit-2026-12-26](room-audit-2026-12-26.md) |
 | Seen by us | still pictures from headless runs only; the owner plays it in a window | |
 
 ## Start here
@@ -55,8 +55,8 @@ on one sheet and buckles (33 42 44 45 49 54). In tall or wide rooms the camera s
 | 2026-12-26, with modelled pieces in fourteen rooms ([faces.md](../renderer/faces.md)) | 265 | 242,596 | 14,588 |
 | the same day, with the cliffs of `0x59` and `0x67` from faces | 162 | 277,116 | 15,679 |
 
-**The 162 tears left** lie in two rooms: `0x3B` 141, `0x3F` 21. A jump is no fault by itself: every wall and every cliff is one. Where faces show a cliff the net drops straight down behind them,
-unseen: that alone makes 15,542 jumps in `0x59` and 27,223 in `0x67`.
+**All 162 tears from 2026-12-26 (`0x3B`: 141, `0x3F`: 21) are closed** by `CornerOf()` 4-neighbor edge connectivity in `src/soe_maps3d_world.c`. A jump is no fault by itself: every wall and every cliff is one. Where faces show a cliff the net drops straight down behind them,
+unseen: that alone makes 12,368 jumps in `0x59` (down from 15,542) and 27,223 in `0x67`.
 
 The halls alone: 30,503 tears became 1,588 and 74,095 jumps 11,482. **Most jumps on 2026-12-24:** `0x7C` 21,500, `0x3C` 18,308, `0x0D` 10,365, `0x62` 9,593, `0x70` 8,068, `0x22` 8,032, `0x69` 7,953, `0x7B` 7,728,
 `0x37` 7,409, `0x4E` 6,758. **Most tears:** `0x3B` 1,808, `0x67` 1,049, `0x59` 1,013, `0x3F` 748, `0x27` 412. (The 170,927 jumps in the message of commit 4586a41 are wrong:
