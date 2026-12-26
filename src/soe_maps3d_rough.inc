@@ -883,6 +883,9 @@
 { 0x71, kRoughShine, 1184, 624, 1216, 656, 0 },
 { 0x71, kRoughShine, 416, 1024, 448, 1056, 0 },
 { 0x71, kRoughShine, 1408, 1024, 1440, 1056, 0 },
+{ 0x6F, kRoughWindow, 159, 60, 192, 162, 0 },   /* the hall's stained glass */
+{ 0x6F, kRoughWindow, 207, 46, 273, 162, 0 },
+{ 0x6F, kRoughWindow, 288, 60, 321, 162, 0 },
 { 0x71, kRoughWindow, 320, 48, 368, 96, 0 },
 { 0x71, kRoughWindow, 400, 48, 448, 96, 0 },
 { 0x71, kRoughWindow, 544, 48, 592, 96, 0 },
@@ -1697,10 +1700,10 @@
 { 0x5E, kRoughGap, 312, 4, 320, 372, -96 },
 { 0x5E, kRoughBlock, 0, 0, 32, 432, 60 },   /* where BG1 paints it, black blocks */
 { 0x5E, kRoughBlock, 0, 432, 16, 528, 0 },
-{ 0x5E, kRoughBlock, 0, 528, 32, 828, 0 },
+{ 0x5E, kRoughBlock, 0, 528, 32, 832, 0 },
 { 0x5E, kRoughBlock, 320, 0, 352, 432, 60 },
 { 0x5E, kRoughBlock, 336, 432, 352, 528, 36 },
-{ 0x5E, kRoughBlock, 320, 528, 352, 828, 36 },
+{ 0x5E, kRoughBlock, 320, 528, 352, 832, 36 },
 { 0x63, kRoughFlat, 544, 112, 672, 272, 0 },   /* the sleeping room: one level floor between straight walls; the furniture had bent them */
 { 0x63, kRoughFlat, 576, 272, 592, 288, 64 },   /* the wall's top beside the doorway: half of its drawing counts as ground */
 { 0x63, kRoughFlat, 624, 272, 656, 288, 64 },
