@@ -132,7 +132,8 @@ cheaper than a real description. Such a line never changes a room that has a sha
 | `Well` | a round opening in the ceiling: the place on the floor right below it |
 | `Shine` `Beam` `Acid` | a lamp, display or heater; a lifting beam; a lake that glows green ([light.md](light.md)). `Shine` with `colours` set says the opposite: nothing shines in this rectangle (the white claws and bubbles of `0x16` were taken for lamps) |
 | `Tree` | a tree in its palette, upright; with a number a wood in rows, below 0 a part of a crown's outline ([props.md](props.md)) |
-| `Block` `Card` `Tube` | a cuboid, an upright cutout, a round pipe ([props.md](props.md)) |
+| `Block` `Card` `Tube` `Ball` | a cuboid, an upright cutout, a round pipe, a globe ([props.md](props.md)) |
+| `Rod` | only the shadow of something thin or round that is made of faces ([props.md](props.md)) |
 | `Body` `Grate` | a part of a creature that rises from the water, a grating level above it ([props.md](props.md)) |
 | `Picture` | left as the game draws it: no floor to stand a room on (a skyline, a waterfall) |
 | `Heaven` | painted sky or a painted far country: it keeps its brightness, no lamp lights it, no shadow falls on it. Only the light: its shape other lines say. In a room of `Sky` whatever is light blue or white between the towers is that by itself. Of BG2 alone; with 1 as its number of BG1 too (`0x52`). Past the border the room goes on mirrored, and its sky with it |

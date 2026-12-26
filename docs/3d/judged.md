@@ -23,8 +23,7 @@ the left, 3D on the right) and did not know what had been repaired. After them f
 2. The other rooms with cliffs (`0x07` `0x5C` and more): their sides are still slopes and their rims combs. `0x25` `0x59` `0x5A` `0x5B` `0x67` `0x69` have theirs from
    [`cliffs.mts`](../renderer/faces.md#cliffs) now, which reads them off the paint. What a sheet cannot do at all (slanting wall ends, wagons, balconies) is modelled as faces too.
 3. `0x3E`: the lower half of both jets (faces cured the same in `0x4C`); `0x39`: the clock tower has no western side.
-4. `0x14`: `lab.mts flat 14@218,106` differs in 1.11 % of the dots, above the limit of 1 %; it did before 2026-12-25 too. Nobody has looked for the cause.
-5. The light: since 2026-12-26 a picture is lifted where its walls make it darker than the ground (`Lift`, [light.md](../renderer/light.md)). Measured in one place of every room against 2D, the darkest are
+4. The light: since 2026-12-26 a picture is lifted where its walls make it darker than the ground (`Lift`, [light.md](../renderer/light.md)). Measured in one place of every room against 2D, the darkest are
    `0x30` `0x72` (75 %), `0x2A` (78 %), `0x0F` (81 %); before, sixteen rooms lay below 80 %, the lowest at 63.
 
 ## Rooms
@@ -53,7 +52,7 @@ Coordinates are room pixels. "(code)" and "(shape)" say where the cause was foun
 | `0x11` | 3 | 4 | Nothing noted: the green flame and the hood are right again |
 | `0x12` | 3 | 4 | The northern door is an archway one walks through. A faint second line of its arch lies in the passage |
 | `0x13` | 2 | 3 | Black slits west of the stairs, 176 to 190,90 to 215 (not tried) |
-| `0x14` | 1 | 3 | The two openings let in white light, the lit tiles below them are gone (2026-12-26). Next: pipes and instruments as bodies of their own, with shadows. Looked at again from six places: stairs, railings, table, globe and pipes whole. Side walls near black; `flat` 1.24 % at 218,106 |
+| `0x14` | 1 | 4 | Pipes, three globes, both flying machines, telescope, stove, crate and barrel stand free of the wall and throw shadows; shelves are level boards (2026-12-26). The two openings let in white light, the lit tiles below them are gone. Seen from twelve places: stairs, railings, table and book stand whole. Side walls near black; `flat` 0.69 % at 218,106 |
 | `0x16` | 3 | 4 | No paint hangs in the openings any more, the great root is whole; `flat` 0.00 to 0.71 % in eight places (5.2 before). A few dark scraps low in the depth, 480 to 560,700 |
 | `0x17` | 2 | 4 | The Boy is seen in all exits, also at 462,554; at 2,390 only the border of the room cuts him. No scrap of rock at the upper edge any more |
 | `0x18` | 3 | 4 | The foot of the second red leg is drawn out a little, 64 and 320,185 |

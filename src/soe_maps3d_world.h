@@ -43,6 +43,7 @@ struct M3dWorld;
 /* The space somebody described for this room (docs/3d/shape-language.md): per node the height of BG2 and of BG1, NAN where nobody
  * said; and the level of the floors one stands on. 0: the room is not described. */
 int M3dShapeRoom(struct M3dWorld *w, int room);
+int M3dShapePartly(int room);
 void M3dShapePart(struct M3dWorld *w);             /* a room of the general rules with some described rock in it: that rock, once they are through */
 /* A wall that is the front of a block (a podium, a house): its ends, the picture row and the height of its foot, how high and how
  * deep it is, how high at the back, and whether its top is unpainted. The next one after *next (start at 0), or 0. */
@@ -110,7 +111,7 @@ enum { kRoughTall, kRoughDrop, kRoughLow, kRoughFace, kRoughPicture, kRoughSky, 
        kRoughCliff, kRoughLevel, kRoughRamp, kRoughRampEast, kRoughRampWest, kRoughGrass, kRoughRock, kRoughThing, kRoughRampNorthWest, kRoughRampNorthEast,
        kRoughPipe, kRoughFoot, kRoughTar, kRoughPost, kRoughPlane, kRoughShade, kRoughDip, kRoughPit, kRoughHall, kRoughSide, kRoughCut, kRoughEdge, kRoughGap, kRoughWindow, kRoughBlock, kRoughCard, kRoughBody, kRoughGrate, kRoughWell, kRoughTube,
        kRoughGiant, kRoughShell, kRoughLeg, kRoughLimb,
-       kRoughShine, kRoughBeam, kRoughAcid, kRoughTree, kRoughHeaven, kRoughLit, kRoughSlit };      /* soe_maps3d_body.c */
+       kRoughShine, kRoughBeam, kRoughAcid, kRoughTree, kRoughHeaven, kRoughLit, kRoughSlit, kRoughBall, kRoughRod };      /* soe_maps3d_body.c */
 typedef struct M3dRough { uint8_t room, kind; int16_t x0, y0, x1, y1, v; uint8_t colours; } M3dRough;
 const M3dRough *M3dRoughOf(int room, int *next);      /* the next line of this room after *next (start at 0), or NULL */
 
@@ -220,6 +221,17 @@ int M3dGlassAt(const M3dWorld *w, int x, int y, int *over);
 float M3dSlitDepth(const M3dWorld *w, float x, float row);
 void M3dSlitFace(const M3dWorld *w, M3dModel *m, int x0, int y0, int x1, int y1, float foot);
 unsigned M3dGlassLooks(void);
+/* soe_maps3d_rod.c: what hangs or stands free and is round, as light meets it. Rods have round ends; one without a length is a ball. How much of a ray passes them
+ * (`of`: only these, NULL: all), and how much of the light from everywhere they keep from a surface that looks towards n. */
+enum { kM3dMaxRods = 192 };
+typedef struct M3dRods { int n; uint8_t rod[kM3dMaxRods]; } M3dRods;
+void M3dRodsForget(void);
+void M3dRodAdd(float x0, float y0, float z0, float x1, float y1, float z1, float r);
+int M3dRodsAny(void);
+int M3dRodsTouch(float x, float y, float z);      /* this place is the surface of one */
+void M3dRodsBetween(float px, float py, float pz, float qx, float qy, float qz, float wide, M3dRods *out);      /* those less than `wide` off the way from p to q */
+float M3dRodsClear(const M3dRods *of, float px, float py, float pz, float dx, float dy, float dz, float far);
+float M3dRodsHang(float px, float py, float pz, float nx, float ny, float nz);
 
 /* Reads the room; 0 when WRAM holds none. Shapes are measured again when the grid or the set of moving graphics changed. */
 int M3dWorldUpdate(M3dWorld *w, int room, const uint8_t *wram, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2,

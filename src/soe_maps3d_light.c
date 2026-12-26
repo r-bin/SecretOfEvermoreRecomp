@@ -731,8 +731,8 @@ static float SeesWindow(const M3dLighting *l, const uint8_t *near, const M3dLigh
 /* Most of a room never moves, and so what the sun and the windows reach of it never changes. It is asked once for a map pixel and kept, in a table that
  * goes round every 512 pixels, more than one ever sees of a room. `y` is the height it was asked for: a roof and the floor behind it share a map pixel. */
 enum { kKept = 512, kLayers = 2, kSlots = kKept * kKept * kLayers, kPanesKept = 6, kTurns = 32 };
-typedef struct Kept { uint32_t tag; float y, shut; uint8_t clear, turn, what, round; } Kept;      /* round: how much stands farther round it, in 1/42 */
-typedef struct Pane { uint32_t tag; float y; uint16_t at, sky, dust[3], tint[3]; uint8_t open[5]; } Pane;       /* sky: through a slit */
+typedef struct Kept { uint32_t tag; float y, shut; uint8_t clear, turn, what, round, hang; } Kept;      /* round: how much stands farther round it, in 1/42; hang: how much of the light from everywhere round things keep from it */
+typedef struct Pane { uint32_t tag; float y; uint16_t at, sky, dust[3], tint[3]; uint8_t open[5], stands; } Pane;       /* sky: through a slit; stands: on something round that stands before the wall */
 enum { kInWall = 1, kIsLit = 2, kIsLamp = 4, kIsHeaven = 8, kMaybeHeaven = 16, kBars = 32 /* and 64, 128: how much of the sun bars take, in sevenths */ };         /* Kept.what: lies in what blocks the way; M3dWorldShines; described as shining; painted sky; where it is of the sky's colours */
 #define kSameHeight 1.5f           /* down a wall a map pixel is a pixel of height */
 #define kTint 4096.0f
@@ -835,7 +835,7 @@ static void Keep(const M3dLighting *l, const M3dLight *light, int lights)
 }
 
 /* What of a place never changes, for the sun and the light from everywhere. `from`: just off its surface. */
-static const Kept *KeptAt(const M3dLighting *l, Point p, Point from, int x, int row, Kept *spare)
+static const Kept *KeptAt(const M3dLighting *l, Point p, Point from, Point looks, int x, int row, Kept *spare)
 {
     const M3dWorld *w = l->world;
     const int in = s_keep.kept && x >= 0 && row >= 0 && x < w->w && row < w->h, late = (row & (kTurns - 1)) >= s_keep.turned;
@@ -856,12 +856,13 @@ static const Kept *KeptAt(const M3dLighting *l, Point p, Point from, int x, int 
         float round = 0;
         for (int i = 0; i < 6; i++) round += M3dClamp((TopSoft(w, from.x + kFar[i][0], from.z + kFar[i][1]) - p.y - 3) / 36, 0, 1);
         k->round = (uint8_t)(round * 42 + 0.5f);
+        k->hang = M3dRodsAny() ? (uint8_t)(M3dRodsHang(p.x, p.y, p.z, looks.x, looks.y, looks.z) * 255 + 0.5f) : 0;
         k->y = p.y, k->tag = tag;
     }
     k->turn = (uint8_t)(turn - 1);
     if (l->sun > 0) {
         const float *sun = s_keep.sun[late];
-        k->clear = (uint8_t)(Clear(w, from, sun[0], sun[1], sun[2], 130) * 255 + 0.5f), k->turn = turn;
+        k->clear = (uint8_t)(Clear(w, from, sun[0], sun[1], sun[2], 130) * M3dRodsClear(NULL, p.x, p.y, p.z, sun[0], sun[1], sun[2], 130) * 255 + 0.5f), k->turn = turn;
         if (w->faced && M3dFacesBar()) k->what = (uint8_t)((k->what & (kBars - 1)) | (int)((1 - M3dFacesClear(p.x, p.y, p.z, sun[0], sun[1], sun[2], 130)) * 7 + 0.5f) * kBars);
     }
     return k;
@@ -880,11 +881,12 @@ static const Pane *PaneAt(const M3dLighting *l, int n, const M3dLight *a, Point 
     Dust(a, p, dust);
     k->tag = tag, k->y = p.y, k->at = (uint16_t)(at * 65535);
     k->sky = a->glass.deep > 0 ? (uint16_t)(M3dClamp(M3dSlitSky(a, p.x, p.y, p.z, looks.x, looks.y, looks.z) * kSky, 0, 1) * 65535) : 0;
+    k->stands = (uint8_t)M3dRodsTouch(p.x, p.y, p.z);
     for (int c = 0; c < 3; c++) k->dust[c] = (uint16_t)(M3dClamp(dust[c], 0, 1) * 65535), k->tint[c] = (uint16_t)M3dClamp(tint[c] * kTint, 0, 65535);
     for (int i = 0; i < 5; i++) {
         Point way;
         const float far = at > 0 && from.z - a->z > (a->glass.deep > 0 ? 1 : kNear) ? ToPane(a, i, t, &way) : 0;
-        k->open[i] = far > 0 ? (uint8_t)(Clear(w, from, way.x, way.y, way.z, far - 18 - 2 * a->glass.deep) * 255 + 0.5f) : 0;        /* a hut's wall leans, and is no obstacle to its own window */
+        k->open[i] = far > 0 ? (uint8_t)(Clear(w, from, way.x, way.y, way.z, far - 18 - 2 * a->glass.deep) * M3dRodsClear(NULL, p.x, p.y, p.z, way.x, way.y, way.z, far) * 255 + 0.5f) : 0;        /* a hut's wall leans, and is no obstacle to its own window */
     }
     return k;
 }
@@ -1038,6 +1040,8 @@ static void Shines(const Job *j, Run *r, int which)
     const float colour = a->r + a->g + a->b;
     const int bars = l->world->faced && M3dFacesBar();
     if (most * colour < 0.01f) return;
+    M3dRods rods = { 0 };
+    if (M3dRodsAny()) M3dRodsBetween((r->a.x + r->b.x) / 2, (r->a.y + r->b.y) / 2, (r->a.z + r->b.z) / 2, a->x, a->y, a->z, 2 + (fabsf(r->b.x - r->a.x) + fabsf(r->b.y - r->a.y) + fabsf(r->b.z - r->a.z)) / 2, &rods);
     uint8_t between[kM3dMaxCasters + 1];
     Between(j, r, a, j->near[which], between);
     for (int k = 0; k < r->n; k++) {
@@ -1045,6 +1049,7 @@ static void Shines(const Job *j, Run *r, int which)
         if (s * colour < 0.01f) continue;
         const Point p = { j->x[r->i + k], M3dMost(j->y[r->i + k], 0), j->z[r->i + k] };
         if (bars) s *= M3dFacesClear(p.x, p.y, p.z, dx[k], dy[k], dz[k], away[k] - 4);
+        if (rods.n) s *= M3dRodsClear(&rods, p.x, p.y, p.z, dx[k], dy[k], dz[k], away[k] - 4);
         const int own = id[k * j->scale];
         if (own == kM3dRoom && a->roof > 0 && p.y > a->roof - 8) continue;       /* carried through a tunnel: nothing of it reaches the rock above */
         float clear = Sees(which, (dx[k] <= 0 ? 1 + way[k] : 3 - way[k]) * (kWays / 4), flat[k], rise[k], r->skin[k] > kRing ? OwnWall(r, k, a, flat[k]) : r->skin[k]);
@@ -1085,12 +1090,12 @@ static void Daylight(const Job *j, Run *r, const M3dLight *a, const uint8_t *nea
         const float at = (float)kept->at * (1 / 65535.0f), deep = from.z - a->z, t = deep / a->glass.in;
         float glass[3];
         const float right = (float)col[k] + 0.5f - a->x - a->glass.x;
-        const int large = a->tall > 24, pane = id == kM3dRoom && fabsf(deep) < 28 && (a->glass.deep <= 0 || (right > 0 && right < a->glass.w && p.z - a->z < 1)) && Through(&a->glass, right, (float)row[k] + 0.5f - (a->z - a->y) - a->glass.y, 0, glass) && glass[0] + glass[1] + glass[2] > 0.3f;
+        const int large = a->tall > 24, pane = id == kM3dRoom && fabsf(deep) < 28 && (a->glass.deep <= 0 || (right > 0 && right < a->glass.w && p.z - a->z < 1)) && Through(&a->glass, right, (float)row[k] + 0.5f - (a->z - a->y) - a->glass.y, 0, glass) && glass[0] + glass[1] + glass[2] > 0.3f && !kept->stands;
         /* What is bright already takes less: a white cloth keeps its folds, and the light the game itself painted below a window is not there twice. */
         const uint32_t was = j->px[dot + (size_t)(k * j->scale)];
         const int wr = was >> 16 & 255, wg = was >> 8 & 255, wb = was & 255, lum = wr > wg ? (wr > wb ? wr : wb) : wg > wb ? wg : wb;
         const float takes = pane ? 1 : 1 - 0.72f * M3dClamp((float)(lum - 100) / 110, 0, 1);
-        const float thick = l->power * takes * (pane && large ? 0.22f : 0.62f) * (1 / 65535.0f);       /* a tall window keeps its picture */
+        const float thick = l->power * takes * ((pane && large) || kept->stands ? 0.22f : 0.62f) * (1 / 65535.0f);       /* a tall window keeps its picture, and what stands before it its shape */
         r->back[0][k] += thick * (float)kept->dust[0] * a->r, r->back[1][k] += thick * (float)kept->dust[1] * a->g, r->back[2][k] += thick * (float)kept->dust[2] * a->b;
         /* The panes themselves: the brightest thing in the room, with their drawing. */
         if (pane) {
@@ -1100,7 +1105,7 @@ static void Daylight(const Job *j, Run *r, const M3dLight *a, const uint8_t *nea
         if (kept->sky && !pane) Arrives(r, k, l->power * takes * (float)kept->sky * (kSkyPower / 65535.0f), 1, a->r, a->g, a->b);
         if (at <= 0 || deep <= (a->glass.deep > 0 ? 1 : kNear)) continue;
         const float facing = M3dMost(0, r->ny[k] * a->glass.down - r->nz[k] * a->glass.in);
-        const float s = l->power * (a->glass.panes && a->glass.panes->added ? 5.0f : 4.4f) * at * takes * (0.25f + 0.75f * facing);
+        const float s = l->power * (a->glass.panes && a->glass.panes->added ? 5.0f : 4.4f) * at * takes * (kept->stands ? facing : 0.25f + 0.75f * facing);      /* what stands before the window is dark against it */
         const float sees = SeesWindow(l, near, a, kept->open, p, id, t), tint[3] = { (float)kept->tint[0] * (1 / kTint) * a->r, (float)kept->tint[1] * (1 / kTint) * a->g, (float)kept->tint[2] * (1 / kTint) * a->b };
         Arrives(r, k, s, sees, tint[0], tint[1], tint[2]);
         /* Black straw would swallow the picture of the window: nothing is so black that daylight does not show on it. */
@@ -1195,7 +1200,7 @@ static void LightRun(const Job *j, int x, int y, int n)
         /* What lies below the floor (a sunken pool) gets the light of its rim: the heights that stop rays know no pits. */
         p.y = M3dMost(p.y, 0);
         r.fx[k] = p.x + r.nx[k] * 3, r.fy[k] = p.y + r.ny[k] * 2 + 1, r.fz[k] = p.z + r.nz[k] * 5;
-        still[k] = KeptAt(l, p, (Point){ r.fx[k], r.fy[k], r.fz[k] }, col[k], row[k], &spare[k]);
+        still[k] = KeptAt(l, p, (Point){ r.fx[k], r.fy[k], r.fz[k] }, (Point){ r.nx[k], r.ny[k], r.nz[k] }, col[k], row[k], &spare[k]);
         if (id == kM3dRoom && still[k]->what & (kIsHeaven | kMaybeHeaven) && (still[k]->what & kIsHeaven || SkyBlue(j->px[dot + (size_t)(k * scale)], l->sheen / 18))) {
             /* As bright as the hour: the sun is always on it. */
             for (int c = 0; c < 3; c++) lit[c] = l->ambient * l->sky_rgb[c] + l->sun * l->sun_rgb[c];
@@ -1206,7 +1211,7 @@ static void LightRun(const Job *j, int x, int y, int n)
         r.skin[k] = id == kM3dRoom && ((r.ny[k] < 0.6f && still[k]->shut > 0) || still[k]->what & kInWall) ? 40 : kRing;
         /* Only now: how far a place lies off its surface goes by the mesh, or nothing could be kept of it. */
         const float form = dry && (l->relief > 0 || snow.much > 0) ? Form(j, &r, k, x + k, y, &snow, (float)still[k]->round * (1 / 42.0f)) : 1;
-        const float ambient = l->ambient * (1 - 0.07f * still[k]->shut) * (sand[k] >= 0 ? sand[k] : 1) * form, heat = j->lava ? M3dLavaHeat(p.x, p.y, p.z) * l->power * 0.75f : 0;
+        const float ambient = l->ambient * (1 - 0.07f * still[k]->shut) * (1 - (float)still[k]->hang * (1 / 255.0f)) * (sand[k] >= 0 ? sand[k] : 1) * form, heat = j->lava ? M3dLavaHeat(p.x, p.y, p.z) * l->power * 0.75f : 0;
         base[0][k] = ambient * l->sky_rgb[0] + heat * (green ? 0.40f : 1), base[1][k] = ambient * l->sky_rgb[1] + heat * (green ? 0.9f : 0.42f), base[2][k] = ambient * l->sky_rgb[2] + heat * 0.10f;
         own[0][k] = own[1][k] = own[2][k] = 0;
         if (r.water[k]) j->lies[i] = kOnWater;
@@ -1263,6 +1268,7 @@ static void LightRun(const Job *j, int x, int y, int n)
                 const float x = r.fx[k] - a->x, z = r.fz[k] - a->z - 50, off = 1 - sqrtf(x * x + z * z) / 150;
                 back[k] = l->power * 0.30f * (off > 0 ? off : 0);
             }
+            for (int k = 0; k < n; k++) if (r.live[k]) back[k] *= 1 - (float)still[k]->hang * (1 / 255.0f);
             for (int k = 0; k < n; k++) base[0][k] += back[k] * a->r, base[1][k] += back[k] * a->g, base[2][k] += back[k] * a->b;
             if (r.beam[which]) Daylight(j, &r, a, j->near[r.light[which]], r.pane[which], col, row, own);
         } else Shines(j, &r, r.light[which]);

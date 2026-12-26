@@ -1525,15 +1525,25 @@ static int Measure(M3dWorld *w, int room, const uint16_t *vram, uint32_t tiles1,
     M3dTreesFind(w, room, vram, tiles1, tiles2, cgram);
     M3dHedgesFind(w, vram, tiles1, tiles2);
     M3dBlocksFind(w, room, vram, tiles1, tiles2);
+    int lamps = 0;
+    for (int k = 0; k < w->emitters; k++) if (!M3dBlockBrass(&w->emitter[k])) w->emitter[lamps++] = w->emitter[k];
+    w->emitters = lamps;
     const float cliff = M3dCliffs(room);
     w->terraces = cliff > 0;
     int black = 0;
+    /* In a room described in part the general rules see the room without what faces take away. */
+    const int taken = M3dShapePartly(room) && M3dFacesFind(w, room) > 0;
     for (int y = 0; y < gh; y++)
         for (int x = 0; x < gw; x++) {
             const int i = y * gw + x, cell = (y >> 2) * cw + (x >> 2), px = (x & 3) * 4 + 2, py = (y & 3) * 4 + 2;
             w->walk[i] = (uint8_t)(liquid[cell] || !SoeCollisionSolid(Blocks(w->collision[cell]), px, py));
             int drawn = 0;
             for (int k = 0; k < 4 && !drawn && !w->veil && !M3dSunken(w, cell); k++) drawn = M3dWorldDot(vram, tiles1, w->bg1[cell], px - 1 + (k & 1) * 2, py - 1 + (k >> 1) * 2);
+            if (drawn && taken) {
+                int left = 0;
+                for (int k = 0; k < 16 && !left; k++) left = M3dWorldDot(vram, tiles1, w->bg1[cell], px - 2 + (k & 3), py - 2 + (k >> 2)) && !M3dFaceTakes(w, x * kM3dNode + (k & 3), y * kM3dNode + (k >> 2), 0);
+                if (!left) drawn = 0;
+            }
             for (int k = 0; painted && k < 16 && !drawn; k++) drawn = M3dWorldDot(vram, tiles1, w->bg1[cell], px - 2 + (k & 3), py - 2 + (k >> 2));      /* a single dot is torn off there */
             w->cover[i] = (uint8_t)(drawn != 0);
             if (w->grass[cell] || (cliff && drawn && w->collision[cell] & 0x40)) w->walk[i] = 1;       /* a rim one walks behind blocks only those on it */
@@ -1541,7 +1551,7 @@ static int Measure(M3dWorld *w, int room, const uint16_t *vram, uint32_t tiles1,
             /* The plate a lifting beam lands on. */
             if (OnPlate(w, i)) w->walk[i] = 1;
             /* A gourd is no part of the room's sheets: the floor goes on at its foot. */
-            const int prop = M3dHedgeAt(cell) || M3dTreeAt(cell) || M3dBlockNode(w, i) ? 2 : M3dPropsNode(w, i);
+            const int block = M3dBlockNode(w, i), prop = M3dHedgeAt(cell) || M3dTreeAt(cell) ? 2 : block ? block : M3dPropsNode(w, i);
             if (prop) w->cover[i] &= M3dHedgeBelow(cell), w->walk[i] |= prop == 2;
             const uint16_t c = cgram[drawn ? drawn : M3dWorldDot(vram, tiles2, w->bg2[cell], px, py)];
             black += (c & 31) + (c >> 5 & 31) + (c >> 10 & 31) < 6;

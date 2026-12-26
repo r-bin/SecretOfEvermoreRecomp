@@ -494,11 +494,16 @@
 { 0x14, kRoughLit, 0xE | 5 << 10, 0x2A | 6 << 10, 96, 128, 0 },
 { 0x14, kRoughLit, 0xE | 5 << 10, 0xE | 6 << 10, 160, 224, 0 },
 { 0x14, kRoughLit, 0x120 | 5 << 10, 0x120 | 7 << 10, 0, 0, 0 },
-{ 0x14, kRoughTube, 208, 8, 224, 96, 2, 1 << 1 },   /* pipes: before the northern wall, */
-{ 0x14, kRoughTube, 240, 20, 256, 64, 34, 1 << 1 },
-{ 0x14, kRoughTube, 256, 36, 272, 80, 18, 1 << 1 },
-{ 0x14, kRoughTube, 288, 20, 304, 76, 22, 1 << 1 },
-{ 0x14, kRoughTube, 144, 112, 160, 188, 8, 1 << 1 },   /* at the sides, */
+{ 0x14, kRoughTube, 208, 8, 224, 96, 16, 1 << 1 },   /* pipes: they hang well before the northern wall, */
+{ 0x14, kRoughTube, 240, 20, 256, 64, 48, 1 << 1 },
+{ 0x14, kRoughTube, 256, 36, 272, 80, 32, 1 << 1 },
+{ 0x14, kRoughTube, 288, 20, 304, 80, 32, 1 << 1 },
+{ 0x14, kRoughBall, 208, 132, 240, 188, 1000, 1 << 4 },   /* two globes, each half behind a side wall, */
+{ 0x14, kRoughBall, 272, 132, 304, 188, 2000, 1 << 4 },
+{ 0x14, kRoughBall, 212, 176, 228, 192, 2, 1 << 4 },   /* and the brass balls on the left one */
+{ 0x14, kRoughBall, 220, 132, 236, 148, 44, 1 << 4 },
+{ 0x14, kRoughBall, 292, 128, 304, 140, 48, 1 << 4 },
+{ 0x14, kRoughTube, 144, 112, 160, 188, 60, 1 << 1 },   /* at the sides, */
 { 0x14, kRoughTube, 336, 112, 352, 224, 0, 1 << 1 },
 { 0x14, kRoughTube, 352, 112, 368, 224, 0, 1 << 1 },
 { 0x14, kRoughTube, 192, 320, 208, 400, 0, 1 << 1 },   /* beside the stairs, */
@@ -1367,7 +1372,23 @@
 { 0x10, kRoughHall, 0, 0, 0, 0, 176 },
 { 0x14, kRoughHall, 0, 0, 0, 0, 144 },
 { 0x14, kRoughFlat, 128, 316, 384, 560, 48 },   /* the sunken part with its stairs, niches and shelves is level with the gallery round it: as steps its slanting rails were splinters */
-{ 0x14, kRoughCard, 224, 444, 288, 510, 9, 1 << 4 },   /* the iron globe before it */
+{ 0x14, kRoughBall, 224, 452, 288, 508, 0, 1 << 4 },   /* the iron globe before it, with its brass ball */
+{ 0x14, kRoughBall, 232, 496, 256, 512, 0, 1 << 4 },
+{ 0x14, kRoughRod, 196, 14, 256, 14, 194, 7 },   /* shadows: the flying machine under the roof, */
+{ 0x14, kRoughRod, 288, 14, 348, 14, 194, 7 },
+{ 0x14, kRoughRod, 272, 16, 272, 30, 206, 14 },
+{ 0x14, kRoughRod, 344, 170, 456, 170, 354, 3 },   /* the unfinished one, */
+{ 0x14, kRoughRod, 324, 158, 344, 170, 354, 3 },
+{ 0x14, kRoughRod, 456, 170, 476, 158, 354, 3 },
+{ 0x14, kRoughRod, 354, 184, 446, 184, 364, 3 },
+{ 0x14, kRoughRod, 400, 172, 400, 194, 360, 13 },
+{ 0x14, kRoughRod, 229, 68, 237, 88, 168, 5 },   /* the telescope and its legs, */
+{ 0x14, kRoughRod, 232, 88, 228, 104, 166, 3 },
+{ 0x14, kRoughRod, 233, 88, 236, 104, 166, 3 },
+{ 0x14, kRoughRod, 160, 218, 160, 224, 292, 12 },   /* stove, crate and barrel on the shelves, */
+{ 0x14, kRoughRod, 334, 242, 338, 242, 312, 10 },
+{ 0x14, kRoughRod, 360, 240, 360, 248, 312, 7 },
+{ 0x14, kRoughRod, 360, 282, 360, 300, 335, 6 },   /* the stand with the book */
 { 0x14, kRoughCard, 160, 476, 176, 512, 9, 1 << 3 },   /* the candlestick beside the desk */
 { 0x2E, kRoughHall, 0, 0, 0, 0, 128 },
 { 0x30, kRoughHall, 0, 0, 0, 0, 96 },

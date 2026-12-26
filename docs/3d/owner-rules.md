@@ -103,6 +103,7 @@ ours. A new wish gets a line here in the same commit that carries it out.
 | A lifting beam is more than a white shape, and is no part of the background | *The lifting beams* in [light.md](../renderer/light.md) |
 | Flags, armour and lamps stand apart from the wall, all over act 3 | `Card` in [props.md](../renderer/props.md) |
 | The giant pipes one crawls through are 3D models, pipes on walls are round | `Tube`, the same |
+| The Tinker's decoration and pipes are no part of the room: each is a 3D model of its own and throws a shadow (2026-12-26) | *Pipes, globes and instruments stand free*, the same |
 | No weird shadows in a window's rays: soft, no blocks or stripes | `SeesWindow` in [light.md](../renderer/light.md) |
 | Fires smoke, as a simulation | [smoke.md](../renderer/smoke.md) |
 | Around a stove it is bright, not dark; no blocky shadows from a stump or at a hut's door | [light.md](../renderer/light.md) |

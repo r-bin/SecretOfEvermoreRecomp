@@ -61,9 +61,9 @@ static int ReadLines(const char *file)
     static const char *const kName[] = {
     "Tall", "Drop", "Low", "Face", "Picture", "Sky", "Sparks", "Flat", "Cliff", "Level", "Ramp", "RampEast", "RampWest", "Grass", "Rock", "Thing",
     "RampNorthWest", "RampNorthEast", "Pipe", "Foot", "Tar", "Post", "Plane", "Shade", "Dip", "Pit", "Hall", "Side", "Cut", "Edge", "Gap", "Window",
-    "Block", "Card", "Body", "Grate", "Well", "Tube", "Giant", "Shell", "Leg", "Limb", "Shine", "Beam", "Acid", "Tree", "Heaven", "Lit", "Slit"
+    "Block", "Card", "Body", "Grate", "Well", "Tube", "Giant", "Shell", "Leg", "Limb", "Shine", "Beam", "Acid", "Tree", "Heaven", "Lit", "Slit", "Ball", "Rod"
     };
-    _Static_assert(sizeof kName / sizeof *kName == kRoughSlit + 1, "kName has the kinds of the enum, in its order");
+    _Static_assert(sizeof kName / sizeof *kName == kRoughRod + 1, "kName has the kinds of the enum, in its order");
     static M3dRough tried[kLines + kTried];
     char text[512];
     int n = 0;
@@ -201,7 +201,7 @@ static void Beneath(M3dWorld *w)
     }
 }
 
-static int Partly(int room)
+int M3dShapePartly(int room)
 {
     for (size_t i = 0; i < sizeof kPartly; i++) if (kPartly[i] == room) return 1;
     return 0;
@@ -264,7 +264,7 @@ int M3dShapeRoom(M3dWorld *w, int room)
             else if (hidden && w->meant[node] & 4) w->beside[node] = (to / w->cells_w * 4 - y) * w->nodes_w + to % w->cells_w * 4 - x;      /* behind a wall */
         }
     }
-    if (!any || !Partly(room)) return any;
+    if (!any || !M3dShapePartly(room)) return any;
     memset(w->meant, 0, (size_t)n);          /* the general rules ask it, too, and mean their own marks */
     w->partly = 1;
     return 0;

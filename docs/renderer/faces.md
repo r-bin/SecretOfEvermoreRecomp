@@ -108,6 +108,8 @@ So a `shape.json` with `"partly": true` changes nothing but what it names. The r
 
 - **What a hut hides needs a bank too.** In 3D one sees behind the hut. The foot goes on behind it, and its paint comes from the bank beside it (`moved`), never from the hut's own dots.
 - **Leaves over a bank** rise with it, by their distance to the rim; else they hang in the air before it or cut through it.
+- **What stands on a shelf needs the shelf first.** In `0x14` the bookcases became level boards (`64`, `80` and `96` high) between two pillars; then stove, crate and barrel stand on them.
+  Where a face takes BG1's dots, the corner there no longer counts as covered by the upper sheet, or the pillar's paint hides what stands behind it.
 - **A palm on BG1 is a post** (`kRoughPost`): its box and the row of its foot. Without it the crown takes the height of the ground behind it and tears off its trunk.
   Where the rim of a bank leans out behind the trunk, take a foot a step further north.
 

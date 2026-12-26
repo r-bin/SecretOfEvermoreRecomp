@@ -58,6 +58,7 @@ One sample per game pixel, for the finished picture:
    **What has air below it stops the sun, not a lamp** (`M3dWorld.crown`): a tree's crown beside its trunk (more than 24 px of air), wood one walks
    beneath (a room with a `Plane` line and a `Rock` thickness), ribs that fill less than 0.6 of their outline. Of a crown only the trunk
    stands in `top`. Where the ground rises towards the viewer, the rows between two nodes are filled; left empty they were combs of shadow.
+   **Pipes, globes and instruments are no heights but rods and balls** (`src/soe_maps3d_rod.c`): *Pipes, globes and instruments stand free* in [props.md](props.md).
 4. Characters are cards facing the light with their sprites' silhouette, so the Boy throws a shadow shaped like the Boy.
 5. **Whoever carries a light throws no shadow in it** (`carrier`).
 6. **Light goes down a ledge, not up.** A light remembers the floor it burns over (`floor`): what is no higher does not stop it. A ledge,

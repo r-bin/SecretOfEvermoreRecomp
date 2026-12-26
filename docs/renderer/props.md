@@ -49,6 +49,15 @@ Behind a lifted card the ground beside it goes on, unless BG2 has the same floor
 distance to that outline, as a circle is, so a bend is as round as a straight piece. All three keep each dot where the game paints it, seen from straight above: what comes towards
 us rises by as much.
 
+**Pipes, globes and instruments stand free** (the Tinker's room `0x14`). The game painted them flat on the wall, so in 3D they were bulges in it and threw no shadow.
+- **A `Tube` that begins 8 pixels or more above the ground hangs.** The wall behind it goes on, with the paint found below the pipe, and nothing of it reaches the floor (`Behind`, `M3dBlockNode`).
+- **A `Ball`** is as round as its box is tall. `v` is how high its lowest row hangs; 1000 more: its left half is behind a wall, 2000 more: the right one.
+- **Their shadow is reckoned from their form, not from the net** (`src/soe_maps3d_rod.c`). The net's heights know only what is massive down to the floor. So each pipe is a rod with round ends, each globe a ball, and a ray from a
+  lamp, the sun or a window is asked how near it passes. Where no lamp shines, a soft shadow falls down to the right, as if the light from everywhere came mostly from the upper left; that is how the pictures are drawn.
+- **A `Rod` line is only a shadow.** What is made of faces (flying machines, telescope, stove) gets one or a few: from dot to dot of the picture, on the ground row `v`, with `colours` as its radius.
+- **Brass is no fire.** A globe's painted gleam was taken for a flame and lit the floor brown (`M3dBlockBrass`).
+- **What stands before a window is dark against it**, and little of the lit dust lies over it, or it looks like glass.
+
 **The dark wood** (`0x1F` to `0x22`, `src/soe_maps3d_wood.c`; the bark's graphics say that a room is this wood). All of it is on BG2, trees and path alike, so it was one carpet. Trunks are half round and stand
 on their roots, the trees far behind are one upright row, and the undergrowth is a bank 28 pixels high with an upright southern edge;
 the meadow one walks on stays 3 pixels high, or the bank would look low. A bank and a trunk darken the ground around their feet (`Shade`): the drawing itself is so dark that height alone does not show.
