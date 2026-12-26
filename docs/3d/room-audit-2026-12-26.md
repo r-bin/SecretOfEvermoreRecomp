@@ -17,9 +17,9 @@ Rating scale (strict): **5** nothing to do · **4** small stains · **3** visibl
 
 | Metric | Count |
 |---|---:|
-| Reviewed / Total | **54 / 127** |
+| Reviewed / Total | **72 / 127** |
 | Fixed & verified this audit | 1 |
-| Rating 5 / 4 / 3 / 2 / 1 (new strict, by Look) | 0 / 3 / 39 / 12 / 0 |
+| Rating 5 / 4 / 3 / 2 / 1 (new strict, by Look) | 0 / 10 / 49 / 13 / 0 |
 | Tiers: T1 (`After=3`) / T2 (`After=4`) / T3 (`Judge=4`) / T4 (flat/test) | 42 / 72 / 8 / 5 |
 
 ## Complete 127-room queue (worst → best)
@@ -80,24 +80,24 @@ Rating scale (strict): **5** nothing to do · **4** small stains · **3** visibl
 | 52 | `0x02` | 2/4 | 0/4191/255 | reviewed | 1 | 2 | Raw 02: upper mansion roof/dome missing (h>=255 magenta) | Gate/posts/wall/gargoyles great; wall under W trees | Dense W/E foliage flat sheet; gate bars crisp 3D | P4-5 upper facade very dark; gate bar shadows great | Huge magenta hole upper mansion (h>=255 clip) | Vertical orange/red corner seam W edge (190,446) | S height>=255 clip + check 02-scene |
 | 53 | `0x08` | 2/4 | 0/4076/79 | reviewed | 3 | 4 | 0 holes/tears; tiny SW roof red cluster; calm canal | Houses, cols, walls & both canal bridges crisp 3D | 3 plaza trees are blob canopies over thin trunks | Smooth warm lamp pools; minor plaza hot-spot | ok (widescreen fills W wall cleanly) | Slight diag stretch inner E gate buttress (762,418) | R needs-model (3 trees, E gate buttress) |
 | 54 | `0x1C` | 2/4 | 0/1712/121 | reviewed | 3 | 3 | 0 holes/tears; red border spikes P5/7/9; shaft notches | Balcony/cols/fountain/S walls solid (Bug 53 fixed) | Broken cart (~510,410), barrel/pot/urns, blob trees | Hard upright lamp cutoff on fountain pool (578,322) | ok (check border edges P5/7/9) | Saw-tooth notches on col shafts; NW dark smudge | S water lamp cutoff + R cart/urns/shafts |
-| 55 | `0x58` | 2/4 | 0/1536/72 | pending | – | – | – | – | – | – | – | – | – |
-| 56 | `0x68` | 2/4 | 0/1364/235 | pending | – | – | – | – | – | – | – | – | – |
-| 57 | `0x4C` | 2/4 | 0/794/63 | pending | – | – | – | – | – | – | – | – | – |
-| 58 | `0x46` | 2/4 | 0/788/144 | pending | – | – | – | – | – | – | – | – | – |
-| 59 | `0x40` | 2/4 | 0/590/105 | pending | – | – | – | – | – | – | – | – | – |
-| 60 | `0x7D` | 2/4 | 0/443/56 | pending | – | – | – | – | – | – | – | – | – |
-| 61 | `0x6D` | 2/4 | 0/43/16 | pending | – | – | – | – | – | – | – | – | – |
-| 62 | `0x17` | 2/4 | 0/0/0 | pending | – | – | – | – | – | – | – | – | – |
-| 63 | `0x4A` | 2/4 | 0/0/0 | pending | – | – | – | – | – | – | – | – | – |
-| 64 | `0x5D` | 2/4 | 0/0/0 | pending | – | – | – | – | – | – | – | – | – |
-| 65 | `0x70` | 3/4 | 0/8073/240 | pending | – | – | – | – | – | – | – | – | – |
-| 66 | `0x69` | 3/4 | 0/7941/108 | pending | – | – | – | – | – | – | – | – | – |
-| 67 | `0x62` | 3/4 | 0/5815/46 | pending | – | – | – | – | – | – | – | – | – |
-| 68 | `0x3D` | 3/4 | 0/5413/48 | pending | – | – | – | – | – | – | – | – | – |
-| 69 | `0x6E` | 3/4 | 0/5307/149 | pending | – | – | – | – | – | – | – | – | – |
-| 70 | `0x1F` | 3/4 | 0/4259/65 | pending | – | – | – | – | – | – | – | – | – |
-| 71 | `0x75` | 3/4 | 0/3630/128 | pending | – | – | – | – | – | – | – | – | – |
-| 72 | `0x11` | 3/4 | 0/3569/143 | pending | – | – | – | – | – | – | – | – | – |
+| 55 | `0x58` | 2/4 | 0/1536/72 | reviewed | 3 | 2 | Missing golden winged scarab idol+chains (176..368,0..96) vs 2D | Walls & podiums crisp; idol missing | Restore/pop out golden winged scarab idol+chains | Cool blue Dog lamp circle on floor (P8); slivers by torches | Tiny black slivers upper exit torches (190/322,500) | Walls & podium sides clean | R needs-model (58/shape.json idol) + S lamp |
+| 56 | `0x68` | 2/4 | 0/1364/235 | reviewed | 3 | 3 | 0 holes/tears; red jumps upper cave arch, lift chains & aft rail | 3D ship model great; flat crane (~250,650) & crate cards | Crane, crates/barrels, lift chain cleanup | 4-5 oversized diagonal plank shadows on sand; cyan water glare | Seamless widescreen beach fill | Ship hull & cliff sides clean | S plank shadows/water glare + R crane/chains |
+| 57 | `0x4C` | 2/4 | 0/794/63 | reviewed | 4 | 4 | 0 holes/tears; Bug 120 fixed; tiny NE rim red jump (x>336,y<32) | Portcullis, way-out, buttresses & podiums solid 3D | 4 water jets & statues great | Bar/statue shadows great; blue glare portcullis + hotspot | Wall behind 4 jets whole | Buttresses & gate jambs clean | Mostly clean · R NE rim + S portcullis glare |
+| 58 | `0x46` | 2/4 | 0/788/144 | reviewed | 3 | 3 | All 9 panels locked to Ruffleberg cutscene (needs empty 46) | N hall kRoughTube pipes ok; flat turbine/CRT | Turbine, CRT console (S room/corridor unchecked) | CRT glow good; N hall light balanced | Small stair-base creases (352/640,208) | Stretched metallic side walls (no kRoughSide) | R quick-fix (kRoughSide) + empty 46 re-tour |
+| 59 | `0x40` | 2/4 | 0/590/105 | reviewed | 3 | 3 | 0 holes/tears/red; straight horizontal seam y=480 S gorge | Rock step 0->16 seam; straight leaf cut 224..288,112 | Trim leaves 224..288,112; smooth S gorge rock | Golden/white lamp blowout S shore; cyan water glare; rings | Clean border fills | y=480 straight horizontal rock seam | R quick-fix (y=480 step/leaves) + S glare |
+| 60 | `0x7D` | 2/4 | 0/443/56 | reviewed | 3 | 4 | Standout window sunbeams; tour P6/9 hit off-map void (Bug 112 unchecked) | 10 houses crisp; stepped 3-tier chimney (1648..1712) | 3D chimney & crate/barrel volumes | Great sunbeam grids & dark-hall lamp delta; 0 ghosts | Faint void haze above N wall (y=2) | Clean house sides; stepped chimney card | R needs-model (chimney/crates) + re-tour SE |
+| 61 | `0x6D` | 2/4 | 0/43/16 | reviewed | 4 | 3 | 0 holes/tears; pale tile scrap N foot (~185,220) & 2 wall patches | 176px rock shaft & flat grating over water solid | 4-part boss pops well (kRoughBody) | Water far brighter teal than 2D (Bug 131); square blue lamp tiles | Clean shaft walls | kRoughSide rock shaft clean | S water tint/lamp reflect + R N foot scraps |
+| 62 | `0x17` | 2/4 | 0/0/0 | reviewed | 2 | 4 | Large striped magenta border holes (y<0, x<0, x>=464); 0 internal | 3-tier bone bridges paper-thin kRoughPlane sheets | Give bridges underside/side thickness | Clean warm Boy-lamp delta (P4-9); 0 ghosts | Widescreen void border magenta holes (P1-3/5-8) | Paper-thin bridge edges without depth | S widescreen border skirt + R bridge thickness |
+| 63 | `0x4A` | 2/4 | 0/0/0 | reviewed | 4 | 3 | 0 holes/tears/jumps; horizontal room mirror seam at x=0/320 (6/9) | kRoughFlat flattens side pipes, S coils/tanks & stairs | Un-flatten side-wall pipes & S coils/tanks | Balanced Boy+Dog lamps inside room; 0 ghosts | Mirror seam past x=0 and x=320 | Flattened side pipes lack 3D sides | S narrow-room border mirror + R rough.inc |
+| 64 | `0x5D` | 2/4 | 0/0/0 | reviewed | 4 | 4 | 0 holes/tears/jumps; razor-clean court walls, merlons, gates & beasts | Walls, barred gates & curved beasts crisp 3D | 4 courtyard trees/bushes suppressed flat by shape.json | Barred gate shadows & parapet occlusion great | 39 clean fills; zero holes | paint side faces clean throughout | Mostly clean · R 4 courtyard trees in 5d/shape |
+| 65 | `0x70` | 3/4 | 0/8073/240 | reviewed | 2 | 3 | Striped magenta holes y<0 (P1/3/9); sawtooth arcade posts; Boy clipped P1 | Dramatic -144 bridge drop; jagged arcade posts | Clean arcade columns & roof accents | Boy lamp leaks down thru bridge deck (318,318, Bug 132) | y<0 magenta border holes; black gap clip (574,2) | Severe vertical UV smear on E palace flank (896..1072) | S y<0 skirt/bridge leak + R 70/shape.json |
+| 66 | `0x69` | 3/4 | 0/7941/108 | reviewed | 3 | 4 | 0 holes/tears; orange/yellow cliff-rim jump hatching fans (P1-3/7-8) | Strong cliffs.mts stepped temple (h<=432) | Large non-cuttable border ferns/palms flat | Crisp grass tufts (0 plank shadows); rich dual-lamp light | Seamless widescreen jungle extension | Mild stretch on sloped mossy cliff flanks | R needs-model (cliffs.mts flanks + border palms) |
+| 67 | `0x62` | 3/4 | 0/5815/46 | reviewed | 4 | 4 | 0 holes/tears; spine-w704 slightly clips SE hanging banner (P6) | Wagons, 3D wheels & stage crisp cuboids | Dynamic roof smoke (currently static cards) | Strong balanced lighting; 0 ghosts | Seamless widescreen fills | Mild 16px side-texture repeat on wagon flanks | Mostly clean · R spine-w704 trim in 62/shape |
+| 68 | `0x3D` | 3/4 | 0/5413/48 | reviewed | 4 | 3 | 0 holes/tears; gutter end-post blurs to 48px mound (748,1176 P9); P6 slit | Straight gutters & kRoughDip crossings crisp; curved basins stepped | Smooth curved basin rims & end-post | 0 ghosts; Dog cool lamp contrasts unlit dark lava | Seamless widescreen lava/crust fill; tiny P6 corner slit | 16px stair-stepped curved basin fronts | R quick-fix (748,1176 post) + S lava/lamp |
+| 69 | `0x6E` | 3/4 | 0/5307/149 | reviewed | 4 | 4 | 0 holes/tears; Bug 44 great pillar fixed; minor stair sawteeth; 3/9 void | Great pillar & hall cuboids crisp | Armours & banners pop nicely | Great torchlight & lamp delta; 0 void haze | Notched P1 door-wall edge; check 160,190 Bug 94 | Clean masonry sides; stepped south-tops (P9) | Mostly clean · follow-up look at 160,190 |
+| 70 | `0x1F` | 3/4 | 0/4259/65 | reviewed | 3 | 3 | Scene-locked to x~110..480 (needs empty 1f); 6 spiky kRoughTube stumps | Platform cuboid crisp; bridge rails fragmented tooth boxes | Round rock stumps & continuous bridge rails | Scene-locked (lamps unchecked on E bank/SW corner) | Unchecked SW 0..40,320..340 (needs empty 1f) | Stepped rock stumps & smeared right river cliffs | R needs-model (stumps/rails) + empty 1f |
+| 71 | `0x75` | 3/4 | 0/3630/128 | reviewed | 2 | 3 | Striped magenta W border hole (x<0 P2); Bug 15 stair brick fan; boiler red fans | Slit-window niches solid; boiler domes serrated | Smooth cylindrical boiler domes & pipes | Slit sunbeams great; mild P2 Boy+sunbeam blowout | Widescreen W border hole x<0 (38,126 P2) | Diagonal brick fan under stairs; serrated boiler sides | S W border hole/stair fan + R boilers |
+| 72 | `0x11` | 3/4 | 0/3569/143 | reviewed | 3 | 3 | Scene-locked to lower/mid hall (needs empty 11); 3 red fans on S statues | Lower parapet/statues solid; lintel wires tangle | 3 mid candelabras flat on floor | Warm hearth+green flame great; Dog blue glow on void wall P5 | Upper gallery y=0..350 hidden by scene lock | Clean hall sides; P7 floor washout | R candelabras/lintel + S void glow + empty 11 |
 | 73 | `0x35` | 3/4 | 0/3245/46 | pending | – | – | – | – | – | – | – | – | – |
 | 74 | `0x55` | 3/4 | 0/3230/36 | pending | – | – | – | – | – | – | – | – | – |
 | 75 | `0x5B` | 3/4 | 0/3055/72 | pending | – | – | – | – | – | – | – | – | – |
@@ -174,6 +174,8 @@ Rating scale (strict): **5** nothing to do · **4** small stains · **3** visibl
 | Height ≥ 255 clipping erases upper mansion roof/dome in raw tour | `0x02` (P1-3 full magenta hole) | 1.Geom / 5.Holes | renderer-code | open (P0) |
 | Companion (`Dog`) height/scale desync & floating over void | `0x1A` (P5/P8/P9) | 1.Geom / 4.Shadow | renderer-code | open (P1) |
 | Lamp leaks down through bridges/plateaus/cave roofs & hard water cutoff | `0x19` `0x1C` `0x21` `0x59` `0x67` `0x7B` | 4.Shadow | renderer-code | open (P0) |
+| Narrow-room horizontal mirroring seam at `x=0` / `x=roomW` | `0x4A` (6/9 panels) | 1.Geom / 5.Holes | renderer-code | open (P1) |
+| `shape.json` suppresses `rough.inc` trees/props (`0x5D` flat trees, `0x58` missing scarab idol) | `0x58` `0x5D` | 3.PopOut | needs-model | open (P1) |
 
 ## Direct fixes landed in this audit
 
@@ -209,3 +211,11 @@ Rating scale (strict): **5** nothing to do · **4** small stains · **3** visibl
 - **Critical new defects:** `0x02` raw tour loses upper mansion roof/dome (height ≥ 255 clip → full magenta hole); `0x59` & `0x7B` squash Boy horizontally at `y=2`; `0x1A` Dog height/scale desync; `0x7C` NE striped magenta hole (`1610,146`, `rough.inc` cap starts at `y=176`); `0x59` SW magenta hole (`126,1230`) + wrapped beige crenellated blocks past `x<0`; `0x30` broken hammock (`rough.inc:1585`) & 2–4 depth cabin north walls; `0x19` bridge lamp leak (`6,550`, Bug 132).
 - **Confirmed fixed:** `0x21` Bug 137; `0x27` Bug 139; `0x24` Bug 136 inside halls; `0x0A` Bug 30; `0x1C` Bug 53.
 - **Follow-ups:** check `02-scene`, `empty 3c` (E channel), `0x0B` Bug 41 (`916,547`, `1010,547`), and `0x24` central chasm.
+
+### Wave 4 (ranks 55–72: `0x58` `0x68` `0x4C` `0x46` `0x40` `0x7D` `0x6D` `0x17` `0x4A` `0x5D` `0x70` `0x69` `0x62` `0x3D` `0x6E` `0x1F` `0x75` `0x11`)
+
+- **Audited:** 18 / 18 rooms across 3D dramatic + lamps ON, 2D reference, `bones` skeleton, dramatic lamps OFF, and `heights/<r>.png` (full batch notes in gitignored `out/renderer/lab/audit-reports/batch-10..12.md`).
+- **New 4/5 Look rooms (+7, total 10):** `0x4C` (4/4), `0x5D` (4/4), `0x62` (4/4), `0x6E` (4/4), `0x7D` (3/4), `0x69` (3/4), `0x17` (2/4 — border holes only).
+- **Notable defects caught:** `0x58` golden winged scarab idol & chains missing in 3D (`176..368,0..96`); `0x5D` 4 courtyard trees flattened by `shape.json`; `0x70` bridge deck lamp leak (`318,318`, Bug 132), `y<0` magenta holes, and smeared E palace flank (`896..1072`); `0x17` & `0x75` widescreen border magenta holes; `0x4A` horizontal room-mirror seam at `x=0/320`; `0x40` `y=480` horizontal gorge seam; `0x6D` bright teal water + square blue reflections under grating (Bug 131).
+- **Confirmed fixed:** `0x4C` Bug 120; `0x6E` Bug 44 great central pillar.
+- **Scene-locked / partial coverage caveats:** `0x46` (Ruffleberg cutscene), `0x1F` (dialog lock), `0x11` (dialog lock hiding upper gallery) need `empty` re-tours; `0x7D` SE chambers & `0x6E` `160,190` need targeted follow-up looks.
