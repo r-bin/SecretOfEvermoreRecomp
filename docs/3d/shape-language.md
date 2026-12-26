@@ -99,6 +99,9 @@ makes steps: buttresses, statues in several parts, a tree's crown before its tru
 `"planes": true` beside `"room"` makes every raised (`lift`) wall, ramp and floor an exact flat piece with a back, for temples and mazes of blocks
 ([panels.md](../renderer/panels.md), *Rooms of exact pieces*).
 
+`faces` in this file are pieces of a real 3D model, each with four corners in space: house sides, awnings, gates with a thickness, the whole ship of `0x68`. With them come `gone`, `hollow` and `sun`:
+[faces.md](../renderer/faces.md).
+
 `clean` in this file names ground nobody sees in the game and 3D does: `{ "to": [x,y,w,h], "from": [x,y] }` paints those cells of BG2 like others (the carpet of `0x0F` is painted too long under its pillars). With
 `"behind": true` it is the ground behind lifted walls, all of it like the one cell `from`: black where a castle's wall has nothing behind it.
 

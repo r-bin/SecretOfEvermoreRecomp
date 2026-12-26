@@ -36,12 +36,13 @@ ours. A new wish gets a line here in the same commit that carries it out.
 | Statues stand on solid blocks | `deep`, `lid` |
 | A round hut is an uneven cylinder with an uneven cone on top, never a bent front; all huts of one drawing are identical | [huts.md](../renderer/huts.md) |
 | Pits and wells are perfect cylinders | one ellipse for both walls |
-| The street of the first scene (`0x31`, no collision): one front after the other, each with its own form. Awnings lean at 45°, the cinema has its sign, booth and doors. The cinema and the last house are the same in both years. The collision in the middle of `0x31` only traps the Boy and says nothing about shape | `0x31` `0x32` |
-| The mansion's front `0x02` (the four notes of 2026-12-23): a wall with taller posts at its end and the gate between, mirrored; stairs that go round the corner; the entrance level with posts and statues; the balcony one can walk on, a wall before it | `0x02`, taken over from `0x03` |
+| The street of the first scene (`0x31`, no collision): one front after the other, every house a cuboid with straight sides, both ends of the street alike. Awnings lean at 45° and hang apart from the wall as decoration; the pavement is a body with a curb. The cinema has its sign, booth and doors. The cinema and the last house are the same in both years. The collision in the middle of `0x31` only traps the Boy and says nothing about shape | `0x31` `0x32` |
+| The mansion's front `0x02` (the four notes of 2026-12-23): a wall with taller posts at its end and the gate between, mirrored; nothing of the wall lies in the leaves, the gate is a body and throws the shadow of its bars (2026-12-26); stairs that go round the corner; the entrance level with posts and statues; the balcony one can walk on, a wall before it | `0x02`, taken over from `0x03` |
 | The boss of `0x6D` pops out and looks menacing, in several parts; the grating lies flat, clearly above the water; daylight falls through a hole as wide as the well | [props.md](../renderer/props.md) |
 | In the dark wood every tree is a body and the grass at the border has volume; signs are 3D | the same |
 | The hedges of the mazes are full cubes, rather higher than drawn: nobody may think one can walk through | the same |
 | A castle's wall is equally high all along, with the door carved into it (`0x0F`) | `poly` of a wall in [shape-language.md](shape-language.md) |
+| The whole ship before the cliff (`0x68`) is a 3D model | [faces.md](../renderer/faces.md) |
 | Pipes, tables and chairs are bodies, a slab is a cuboid | [props.md](../renderer/props.md) |
 | Gourds look like the drawing, in every room | [props.md](../renderer/props.md) |
 | Flowers stand up as flat cutouts over a green floor; leaves make no huge bulges | [props.md](../renderer/props.md) |
@@ -70,7 +71,7 @@ ours. A new wish gets a line here in the same commit that carries it out.
 | A house fills its corner up to the wall and has no holes | `0x08`, `Lends` in `src/soe_maps3d_world.c` |
 | Buttresses are smooth; a statue is split into segments; a tree's crown stands a little before its trunk | `panels` in [shape-language.md](shape-language.md) |
 | Rooms of act 2 are stamped into brick: stone up to the ceiling, 90° sides, mostly one depth, the hidden passage inside the wall | [halls.md](../renderer/halls.md) |
-| The makers' test map `0x15` is flat; its yellow marks shine | `Sparks` in [world §4](../renderer/world.md) |
+| The makers' test map `0x15` is flat; its yellow marks shine and do not smoke | `Sparks` in [world §4](../renderer/world.md) |
 | The pyramid is a stepped pyramid with plateaus; its cracks are paint. The light yellow ground before it is flat; the tiny pyramids are real ones | `0x06`, [props.md](../renderer/props.md) |
 | The arena `0x1D` has a trench with burning fire round the fighting ground, no bump; its pillars are cylinders; the heads in the front rows are flat planes | `0x1D`, panels |
 | Pillars are bodies, what decorates them is a flat plane before them | `0x1C`, `0x2B`, panels |

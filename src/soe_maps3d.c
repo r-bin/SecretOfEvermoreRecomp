@@ -1017,7 +1017,7 @@ static void LightUp(const M3dCamera *camera, int w, int h)
         const float far = light[i].radius + 40;
         if (fabsf(light[i].x - (float)(s_now.scroll_x + 128)) > (float)(s_drawn_w / 2) + far || fabsf(light[i].z - light[i].y - (float)(s_now.scroll_y + kLines / 2)) > (float)(kLines / 2) + far) continue;
         near++;
-        mood.lit |= light[i].kind == kLightFlame || light[i].kind == kLightLiquid || (light[i].kind == kLightGlow && light[i].radius >= 140);
+        mood.lit |= light[i].kind == kLightFlame || light[i].kind == kLightSpark || light[i].kind == kLightLiquid || (light[i].kind == kLightGlow && light[i].radius >= 140);
     }
     const float lone = s_sprites.box[1].x1 < 0 && s_sprites.box[2].x1 < 0 && near <= 2;
     mood.lone = mood.lone < 0 ? lone : mood.lone + (lone - mood.lone) * 0.1f;
@@ -1310,11 +1310,14 @@ static float ViewLevel(void)
     static int room = -1;
     const Owners *o = &s_now.owners;
     if (s_shown != &s_world_model || !o->count) return 0;
-    /* In a scene the camera goes its own way, and what it shows (a balcony, a roof) counts, not where the Boy waits. */
+    /* In a scene the camera goes its own way, and what it shows (a balcony, a roof) counts, not where the Boy waits. He is 40 tall; one the game does not
+     * draw (he is inside the house of 0x03) counts less the further the camera leaves him, or the view would jump when he is all out of it. */
     const float bx = o->o[0].x - (float)s_now.scroll_x, by = o->o[0].y - (float)s_now.scroll_y;
-    const int away = bx < -40 || bx > 296 || by < -40 || by > kLines + 60, cx = (s_now.scroll_x + 128) / kM3dNode, cy = (s_now.scroll_y + kLines / 2) / kM3dNode;
-    const float to = away && cx >= 0 && cy >= 0 && cx < s_world.nodes_w && cy < s_world.nodes_h ? s_world.low[cy * s_world.nodes_w + cx] : LevelOf(&o->o[0]);
-    level = room == s_now.room ? level + (to - level) * Ease(away ? 0.06f : 0.15f) : to;
+    const int cx = (s_now.scroll_x + 128) / kM3dNode, cy = (s_now.scroll_y + kLines / 2) / kM3dNode;
+    float away = bx < -40 || bx > 296 || by < -40 || by > kLines + 40 ? 1 : s_sprites.box[1].x1 < 0 ? M3dClamp((fabsf(by - kLines / 2) - 40) / 64, 0, 1) : 0;
+    if (cx < 0 || cy < 0 || cx >= s_world.nodes_w || cy >= s_world.nodes_h) away = 0;
+    const float his = LevelOf(&o->o[0]), to = away > 0 ? his + (s_world.low[cy * s_world.nodes_w + cx] - his) * away : his;
+    level = room == s_now.room ? level + (to - level) * Ease(away > 0 ? 0.06f + 0.1f * M3dClamp(fabsf(to - level) / 200, 0, 1) : 0.15f) : to;      /* a pan up a house is fast */
     room = s_now.room;
     return level;
 }

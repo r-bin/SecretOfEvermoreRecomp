@@ -82,7 +82,8 @@ projection every room must give the game's picture back, whatever the heights ar
 
 Ground under BG1 was often never painted. Behind a described thing the ground beside it goes on there (`Beside`). Where a lifted roof slides off such ground, a dark copy of the roof fills the hole.
 
-The picture is drawn at its own size on the Boy's level. In a scene whose camera leaves him, the level in the middle of the screen counts (`ViewLevel`):
+The picture is drawn at its own size on the Boy's level. In a scene whose camera leaves him, the level in the middle of the screen counts (`ViewLevel`), little by little when the game does not draw him
+(in `0x03` he is inside the house while the picture climbs to the balcony):
 the pan up the mansion's front `0x02` keeps its size.
 
 A room stays the game's flat picture when BG1 or BG2 is off, in Mode 7, and where §4 says so. The one exception is a dark cave (`0x4B`):

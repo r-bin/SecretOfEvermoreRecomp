@@ -103,8 +103,12 @@ One section per release, newest first; the release page shows it. `VERSION` name
 - 3D maps: see-through floors and shades (the palace, the arena) look as in the game.
 - 3D maps, acts 3 and 4: the castles and the space station have upright walls. Flags, armour and lamps stand apart from them, windows throw rays, the giant pipes are
   round. Lamps, laser gates, heaters and vents give light, and so do displays while they are on. The lifting beams are columns of light with sparks, and the acid glows.
-- 3D maps: light through stained glass has the glass's colours. The street of the first scene has upright houses, awnings and the same cinema as later.
-- 3D maps: the ship before the cliff stands on its beach, with decks, ladders and ledges at their real heights. The winged idol hangs on its wall again,
+- 3D maps: light through stained glass has the glass's colours. The street of the first scene has solid houses with straight sides, awnings that hang before them, a raised
+  pavement and the same cinema as later.
+- 3D maps: the ship before the cliff is a whole model, from the keel and the rudder over cabin and railings up to the crow's nest, and stands on its props on the beach. The
+  wall before the mansion is out of the leaves, and its gate is a real one: the sun throws the shadow of every bar. The shining marks of the test map no longer smoke.
+- 3D maps: when a scene looks up a house, the view climbs with it. Before, the talk on the mansion's balcony was a black picture.
+- 3D maps: the winged idol hangs on its wall again,
   the boss in the well is in one piece, and fire, shelf and window behind the throne stand straight.
 - 3D maps, castles and station: free pillars are solid up to their tops and the carpet goes on behind them, gratings lie on their walls only once. The rocks beside the
   ravine's path no longer fold.

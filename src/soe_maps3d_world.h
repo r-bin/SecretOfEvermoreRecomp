@@ -47,6 +47,7 @@ int M3dShapeRoom(struct M3dWorld *w, int room);
  * deep it is, how high at the back, and whether its top is unpainted. The next one after *next (start at 0), or 0. */
 typedef struct M3dBlock { int x0, x1, foot; float base, height, deep, ridge; int lid; } M3dBlock;
 void M3dShapeStands(struct M3dWorld *w, int room);        /* the roofs a scene puts someone on, where nobody can walk */
+int M3dShapeSunny(int room);                       /* said to have a sun, however dark its drawing is */
 int M3dShapeAlive(int room, float x, float y);      /* an animal or a person is painted at this map pixel */
 int M3dShapeBlock(int room, int *next, M3dBlock *b);
 /* A piece of the drawing on a plane of its own: its outline (x, y), a place (x, y, height), what the height gains per pixel, how far it bows. */
@@ -134,6 +135,7 @@ typedef struct M3dWorld {
     int halls;                   /* rooms stamped into one block of stone (soe_maps3d_hall.c) */
     int terraces;                /* its floors lie on different heights, with cliffs between them (soe_maps3d_terrace.c) */
     int described;               /* somebody did in this room */
+    int faced;                   /* parts of it are 3D models (soe_maps3d_faces.c) */
     int huts;                    /* round huts, all of one drawing (docs/renderer/huts.md): */
     struct { int x, y; float ground; } hut[kM3dMaxHuts];
     uint16_t hut_word[kM3dHutCells * kM3dHutCells];     /* the drawing's cells as this room has them, */

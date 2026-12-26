@@ -167,4 +167,10 @@ nothing to do with it. Found by a build with `-fsanitize=address`; then the line
 - **A lit thing on a lifted wall is a `panel`, not an entry of `things.json`:** as a thing it stayed behind the wall.
 - **After the second wrong guess, print what the rule decides for that one cell.** The dark squares of `0x71` took three guesses and three builds; one line written to a file showed that the floor was right all along and another rule painted over it.
 - **What a guess left behind goes out again** once the real cause is found, or the next reader takes it for a rule with a reason.
+- **A house needs a side, not a better slope.** Three rounds had bent the street's fronts round the corner (`ramp`, `Side`, mirrored paint); as cuboids of [faces](../renderer/faces.md) they were right
+  at once. The same goes for all that goes round or has a back: a hull, a gate, an awning before a wall.
+- **Look from both ends of a room.** The street was rated 3 from its middle; the owner stood at its end and saw triangles.
+- **No shadow anywhere in an outdoor room: the program takes it for night.** Its rule counts black nodes; the mansion and the street needed `sun`.
+- **Let the story's scene play, too.** Four rounds had looked at `0x03` with the Boy in it; the scene itself was black for its last third. One picture every 60 frames shows that in ten seconds.
+- **A state from the story has the story's people and masks in it.** To judge a room's shape, make an empty one (`lab.mts empty`).
 - **`flat` above 1 %: run it with the committed code before looking for the fault in your own.**

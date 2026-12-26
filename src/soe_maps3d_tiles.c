@@ -2,7 +2,7 @@
  * 3D maps: what somebody said about single tiles (docs/3d/tiles.md) and about the space of whole rooms
  * (docs/3d/shape-language.md). Someone looked at them; the general rule only guesses.
  */
-#include "soe_maps3d_world.h"
+#include "soe_maps3d_faces.h"
 
 #include <math.h>
 #include <stddef.h>
@@ -244,11 +244,12 @@ int M3dShapeRoom(M3dWorld *w, int room)
     }
     if (any) Beneath(w);
     for (size_t k = 0; any && k < sizeof kClean / sizeof *kClean; k++) {
-        const int c = kClean[k].cell & 0x7FFF, hidden = kClean[k].cell >> 15, to = kClean[k].clean, x = c % w->cells_w * 4, y = c / w->cells_w * 4;
+        const int c = kClean[k].cell & 0x7FFF, hidden = kClean[k].cell >> 15, to = kClean[k].clean & 0x7FFF, under = kClean[k].clean >> 15, x = c % w->cells_w * 4, y = c / w->cells_w * 4;
         if (kClean[k].room != room || c >= w->cells_w * w->cells_h || to >= w->cells_w * w->cells_h) continue;
         for (int i = 0; i < 16; i++) {
             const int node = (y + (i >> 2)) * w->nodes_w + x + (i & 3);
-            if (!(w->meant[node] & 4) && !hidden) w->meant[node] |= 16, w->beside[node] = (to / w->cells_w * 4 - y) * w->nodes_w + to % w->cells_w * 4 - x;
+            if (under) w->beside[node] = (to / w->cells_w * 4 - y) * w->nodes_w + to % w->cells_w * 4 - x;      /* only where a face takes a dot away */
+            else if (!(w->meant[node] & 4) && !hidden) w->meant[node] |= 16, w->beside[node] = (to / w->cells_w * 4 - y) * w->nodes_w + to % w->cells_w * 4 - x;
             else if (hidden && w->meant[node] & 4) w->beside[node] = (to / w->cells_w * 4 - y) * w->nodes_w + to % w->cells_w * 4 - x;      /* behind a wall */
         }
     }
@@ -306,6 +307,19 @@ int M3dShapePanel(int room, int *next, M3dPanel *p)
         return 1;
     }
     return 0;
+}
+
+int M3dShapeSunny(int room)
+{
+    for (size_t i = 0; i < sizeof kSunny; i++) if (kSunny[i] == room) return 1;
+    return 0;
+}
+
+const M3dFaceSaid *M3dShapeFace(int room, int *next)
+{
+    for (size_t k = (size_t)*next; k < sizeof kFaces / sizeof *kFaces; k++)
+        if (kFaces[k].room == room && kFaces[k].how) { *next = (int)k + 1; return &kFaces[k]; }
+    return NULL;
 }
 
 int M3dShapeBack(int room, int *next, float v[6])

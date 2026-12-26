@@ -1,0 +1,284 @@
+/*
+ * 3D maps, faces (docs/renderer/faces.md).
+ *
+ * The room's sheets and panels only know what the game shows: every dot of the drawing, once, at some height. A house seen from beside has a wall nobody
+ * drew, a gate has a thickness, a ship has a hull that goes round. Those are faces: four corners in space and a place of the drawing they are painted from,
+ * dot for dot as large as the game draws it. All paint of a room lies in one texture.
+ */
+#include "soe_maps3d_faces.h"
+
+#include <math.h>
+#include <stdlib.h>
+#include <string.h>
+
+enum { kMaxFaces = 3072, kMaxTall = 2048, kMaxBars = 24 };
+#define kSpan 16.0f              /* no edge is longer: the camera's depth bends a long one */
+
+typedef struct Face { const M3dFaceSaid *said; int x, y, w, h, u, v; } Face;      /* the paint's place in the drawing, and in the texture */
+/* What throws a shadow through its dots: a corner and its two edges in space (x, y up, z south), with what the ray needs of them. */
+typedef struct Bar { const Face *f; float a[3], e[3], g[3], n[3], ee, gg, eg, det; } Bar;
+
+static struct {
+    Face face[kMaxFaces];
+    int faces, tall, room, bars;
+    Bar bar[kMaxBars];
+    unsigned read;               /* w->measured when the dots were read */
+    uint8_t *dot;                /* per dot of the texture: its colour, 0 none */
+    size_t dots;
+    uint8_t *takes;              /* two bits per dot of the room: it is no longer BG1's sheet's, BG2's */
+    size_t bytes;
+    uint16_t cgram[128];
+    uint8_t brightness[32];
+    const uint32_t *painted;     /* the texture that has the colours above */
+} s = { .room = -1 };
+
+static float Long(const int16_t *a, const int16_t *b)
+{
+    const float x = (float)(b[0] - a[0]), y = (float)(b[1] - a[1]), z = (float)(b[2] - a[2]);
+    return sqrtf(x * x + y * y + z * z);
+}
+
+/* The dots of the drawing a face shows as the game does: an outline of four corners. */
+static int Shows(const M3dFaceSaid *d, float x, float y)
+{
+    int in = 0;
+    for (int i = 0, j = 3; i < 4; j = i++) {
+        const float xi = d->at[i][0], yi = (float)(d->at[i][1] - d->at[i][2]), xj = d->at[j][0], yj = (float)(d->at[j][1] - d->at[j][2]);
+        if ((yi > y) != (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) in = !in;
+    }
+    return in;
+}
+
+static void Take(const M3dWorld *w, const Face *f)
+{
+    for (int y = f->y > 0 ? f->y : 0; y < f->y + f->h && y < w->h; y++)
+        for (int x = f->x > 0 ? f->x : 0; x < f->x + f->w && x < w->w; x++) {
+            const size_t i = (size_t)y * (size_t)w->w + (size_t)x;
+            if (f->said->paint[2] || Shows(f->said, (float)x + 0.5f, (float)y + 0.5f)) s.takes[i >> 2] |= (uint8_t)((f->said->how & 3) << (i & 3) * 2);
+        }
+}
+
+int M3dFacesFind(M3dWorld *w, int room)
+{
+    s.faces = s.bars = 0, s.tall = 0, s.room = room, s.read = w->measured - 1, s.painted = NULL;
+    const M3dFaceSaid *d;
+    int shelf = 0, across = 0, takes = 0;
+    for (int next = 0; s.faces < kMaxFaces && (d = M3dShapeFace(room, &next)) != NULL;) {
+        Face f = { d, d->paint[0], d->paint[1], d->paint[2], d->paint[3], 0, 0 };
+        if (!f.w) {
+            int x1 = -(1 << 20), y1 = -(1 << 20);
+            f.x = f.y = 1 << 20;
+            for (int k = 0; k < 4; k++) {
+                const int x = d->at[k][0], y = d->at[k][1] - d->at[k][2];
+                if (x < f.x) f.x = x;
+                if (x > x1) x1 = x;
+                if (y < f.y) f.y = y;
+                if (y > y1) y1 = y;
+            }
+            f.w = x1 - f.x, f.h = y1 - f.y;
+        }
+        if (f.w <= 0 || f.h <= 0 || (f.w > kM3dFacesWide && !(d->how & kFaceUnseen))) continue;
+        takes |= d->how & (kFaceTakes | kFaceGone);
+        if (d->how & kFaceUnseen) { s.face[s.faces++] = f; continue; }
+        int same = 0;
+        while (same < s.faces && (s.face[same].said->how & kFaceUnseen || s.face[same].x != f.x || s.face[same].y != f.y || s.face[same].w != f.w || s.face[same].h != f.h || (s.face[same].said->how ^ d->how) & 3)) same++;
+        if (same < s.faces) f.u = s.face[same].u, f.v = s.face[same].v;
+        else {
+            if (across + f.w > kM3dFacesWide) s.tall += shelf, shelf = across = 0;
+            if (s.tall + f.h > kMaxTall) continue;
+            f.u = across, f.v = s.tall, across += f.w;
+            if (f.h > shelf) shelf = f.h;
+        }
+        s.face[s.faces++] = f;
+    }
+    s.tall += shelf;
+    const size_t bytes = ((size_t)w->w * (size_t)w->h + 3) / 4;
+    if (takes && bytes > s.bytes) free(s.takes), s.takes = malloc(bytes), s.bytes = s.takes ? bytes : 0;
+    if (s.bytes) memset(s.takes, 0, s.bytes);
+    for (int i = 0; i < s.faces; i++) {
+        const Face *f = &s.face[i];
+        if (f->said->how & (kFaceTakes | kFaceGone) && s.bytes >= bytes) Take(w, f);
+        if (!(f->said->how & kFaceBars) || s.bars == kMaxBars) continue;
+        Bar b = { .f = f };
+        const int16_t (*p)[3] = f->said->at;
+        for (int k = 0; k < 3; k++) { static const int kAxis[3] = { 0, 2, 1 }; const int c = kAxis[k]; b.a[k] = p[0][c], b.e[k] = (float)(p[1][c] - p[0][c]), b.g[k] = (float)(p[3][c] - p[0][c]); }
+        for (int k = 0; k < 3; k++) { const int m = (k + 1) % 3, n = (k + 2) % 3; b.n[k] = b.e[m] * b.g[n] - b.e[n] * b.g[m], b.ee += b.e[k] * b.e[k], b.gg += b.g[k] * b.g[k], b.eg += b.e[k] * b.g[k]; }
+        b.det = b.ee * b.gg - b.eg * b.eg;
+        if (b.det > 0) s.bar[s.bars++] = b;
+    }
+    return s.faces;
+}
+
+static void Between(const int16_t at[4][3], float a, float b, float out[3])
+{
+    for (int k = 0; k < 3; k++) {
+        const float top = (float)at[0][k] + (float)(at[1][k] - at[0][k]) * a, low = (float)at[3][k] + (float)(at[2][k] - at[3][k]) * a;
+        out[k] = top + (low - top) * b;
+    }
+}
+
+/* What stands on posts: the light finds nothing solid under it, and it hangs over what lies there. */
+static void Hollow(M3dWorld *w, const M3dFaceSaid *d)
+{
+    const float low = d->at[0][2];
+    for (int z = d->at[0][1] / kM3dNode; z < d->at[2][1] / kM3dNode && z < w->nodes_h; z++)
+        for (int x = d->at[0][0] / kM3dNode; x < d->at[2][0] / kM3dNode && x < w->nodes_w; x++) {
+            const int n = z * w->nodes_w + x;
+            if (w->top[n] <= low) continue;
+            w->crown[n] = fmaxf(w->crown[n], w->top[n]), w->top[n] = low, w->top_down[n] = fminf(w->top_down[n], low);
+        }
+}
+
+void M3dFacesStand(M3dWorld *w)
+{
+    for (int i = 0; i < s.faces; i++) if (s.face[i].said->how & kFaceHollow) Hollow(w, s.face[i].said);
+    for (int i = 0; i < s.faces; i++) {
+        const M3dFaceSaid *d = s.face[i].said;
+        if (!(d->how & (kFaceSolid | kFaceAir))) continue;
+        float *to = d->how & kFaceSolid ? w->top : w->crown, p[3];
+        const int across = (int)(fmaxf(Long(d->at[0], d->at[1]), Long(d->at[3], d->at[2])) / 2) + 1, down = (int)(fmaxf(Long(d->at[0], d->at[3]), Long(d->at[1], d->at[2])) / 2) + 1;
+        for (int k = 0; k <= across * down + across + down; k++) {
+            Between(d->at, ((float)(k % (across + 1)) * 0.98f + 0.01f * (float)across) / (float)across, ((float)(k / (across + 1)) * 0.98f + 0.01f * (float)down) / (float)down, p);
+            const int x = (int)floorf(p[0]) / kM3dNode, z = (int)floorf(p[1]) / kM3dNode, n = z * w->nodes_w + x;
+            if (p[0] < 0 || p[1] < 0 || x >= w->nodes_w || z >= w->nodes_h) continue;
+            to[n] = fmaxf(to[n], p[2]);
+            if (d->how & kFaceSolid) w->top_down[n] = fmaxf(w->top_down[n], p[2]);
+            w->tallest = fmaxf(w->tallest, p[2]);
+        }
+    }
+}
+
+int M3dFacesTall(void) { return s.faces ? s.tall : 1; }
+
+int M3dFacesTexture(M3dModel *m)
+{
+    s.painted = NULL;
+    return M3dAddTexture(m, 0, 0, s.faces ? kM3dFacesWide : 1, M3dFacesTall());
+}
+
+int M3dFaceTakes(const M3dWorld *w, int x, int y, int layer)
+{
+    if (!s.faces || !s.bytes || w->flat || x < 0 || y < 0 || x >= w->w || y >= w->h) return 0;
+    const size_t i = (size_t)y * (size_t)w->w + (size_t)x;
+    return s.takes[i >> 2] >> ((i & 3) * 2 + (size_t)layer) & 1;
+}
+
+static void Read(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2)
+{
+    for (int i = 0; i < s.faces; i++) {
+        const Face *f = &s.face[i];
+        const int how = f->said->how;
+        for (int y = 0; y < f->h && !(how & kFaceUnseen); y++)
+            for (int x = 0; x < f->w; x++) {
+                const int px = f->x + x, py = f->y + y, cell = (py >> 4) * w->cells_w + (px >> 4);
+                int dot = 0;
+                if (px >= 0 && py >= 0 && px < w->w && py < w->h) {
+                    if (how & 1) dot = M3dWorldDot(vram, tiles1, w->bg1[cell], px & 15, py & 15);
+                    if (!dot && how & 2) dot = M3dWorldDot(vram, tiles2, w->bg2[cell], px & 15, py & 15);
+                }
+                s.dot[(size_t)(f->v + y) * kM3dFacesWide + (size_t)(f->u + x)] = (uint8_t)(dot & 127);
+            }
+    }
+}
+
+void M3dFacesPaint(const M3dWorld *w, M3dTexture *t, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, const M3dColours *c)
+{
+    const size_t n = (size_t)kM3dFacesWide * (size_t)s.tall;
+    if (!s.faces || t->h < s.tall) return;
+    const int fresh = s.read != w->measured;
+    if (fresh) {
+        if (n > s.dots) free(s.dot), s.dot = malloc(n), s.dots = s.dot ? n : 0;
+        if (!s.dots) { s.faces = s.bars = 0; return; }
+        Read(w, vram, tiles1, tiles2);
+        s.read = w->measured;
+    }
+    if (!fresh && s.painted == t->argb && !memcmp(s.brightness, c->brightness, sizeof s.brightness) && !memcmp(s.cgram, c->cgram, sizeof s.cgram)) return;
+    memcpy(s.cgram, c->cgram, sizeof s.cgram), memcpy(s.brightness, c->brightness, sizeof s.brightness), s.painted = t->argb;
+    uint32_t colour[128] = { 0 };
+    for (int i = 1; i < 128; i++) {
+        const uint16_t v = c->cgram[i];
+        const uint8_t *b = c->brightness;
+        colour[i] = M3dAs(0xFF000000u | (uint32_t)b[v & 31] << 16 | (uint32_t)b[v >> 5 & 31] << 8 | b[v >> 10 & 31], kM3dIsThing);
+    }
+    for (size_t i = 0; i < n; i++) t->argb[i] = colour[s.dot[i]];
+}
+
+/* Where to cut a side of this length: at every end of the paint, and nothing longer than kSpan. How many pieces; `at` their ends. */
+static int Cuts(float length, float paint, float at[], int most)
+{
+    int n = 0;
+    at[0] = 0;
+    while (at[n] < length - 0.01f && n + 1 < most) {
+        const float turn = paint > 0 ? (floorf(at[n] / paint + 0.001f) + 1) * paint : length;
+        at[n + 1] = fminf(fminf(at[n] + kSpan, turn), length), n++;
+    }
+    return n;
+}
+
+void M3dFacesModel(const M3dWorld *w, M3dModel *m, int texture)
+{
+    enum { kMostCuts = 256 };
+    static const float kMargin = 48;
+    if (w->flat || !s.faces) return;
+    M3dBeginMesh(m, texture, 0);
+    for (int i = 0; i < s.faces; i++) {
+        const Face *f = &s.face[i];
+        const M3dFaceSaid *d = f->said;
+        float x0 = 1e9f, x1 = -1e9f, y0 = 1e9f, y1 = -1e9f, a[kMostCuts], b[kMostCuts];
+        for (int k = 0; k < 4; k++) {
+            const float x = d->at[k][0], y = (float)(d->at[k][1] - d->at[k][2]);
+            x0 = fminf(x0, x), x1 = fmaxf(x1, x), y0 = fminf(y0, y), y1 = fmaxf(y1, y);
+        }
+        if (d->how & kFaceUnseen || x1 < (float)w->x - kMargin || x0 > (float)(w->x + w->view_w) + kMargin || y1 < (float)w->y - kMargin || y0 > (float)(w->y + w->view_h) + kMargin) continue;
+        const float wide = fmaxf(Long(d->at[0], d->at[1]), Long(d->at[3], d->at[2])), tall = fmaxf(Long(d->at[0], d->at[3]), Long(d->at[1], d->at[2]));
+        const int shown = !d->paint[2], whole = shown || d->how & kFaceStretch, na = Cuts(wide, whole ? 0 : (float)f->w, a, kMostCuts), nb = Cuts(tall, whole ? 0 : (float)f->h, b, kMostCuts);
+        for (int q = 0; q < nb; q++)
+            for (int p = 0; p < na; p++) {
+                M3dVertex v[4];
+                for (int k = 0; k < 4; k++) {
+                    const float s0 = a[p + (k == 1 || k == 2)], t0 = b[q + (k > 1)];
+                    float at[3], u, r;
+                    Between(d->at, s0 / wide, t0 / tall, at);
+                    if (shown) u = at[0] - (float)f->x, r = at[1] - at[2] - (float)f->y;
+                    else if (whole) u = s0 / wide * (float)f->w, r = t0 / tall * (float)f->h;
+                    else {
+                        /* Every second piece is mirrored, so that the paint goes on without a seam. */
+                        const int turn = (int)floorf((a[p] + a[p + 1]) / 2 / (float)f->w), down = (int)floorf((b[q] + b[q + 1]) / 2 / (float)f->h), mirror = !(d->how & kFaceStraight);
+                        u = s0 - (float)(turn * f->w), r = t0 - (float)(down * f->h);
+                        if (mirror && turn & 1) u = (float)f->w - u;
+                        if (mirror && down & 1) r = (float)f->h - r;
+                    }
+                    v[k] = (M3dVertex){ at[0], at[2], at[1], u + (float)f->u, r + (float)f->v, 1 };
+                }
+                M3dQuad(m, v[0], v[1], v[2], v[3]);
+            }
+    }
+}
+
+int M3dFacesBar(void) { return s.bars; }
+
+float M3dFacesClear(float px, float py, float pz, float dx, float dy, float dz, float far)
+{
+    static const float kBeside[5][2] = { { 0, 0 }, { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 } }, kNear = 3, kShade = 0.88f;
+    float clear = 1;
+    for (int i = 0; s.dot && i < s.bars; i++) {
+        const Bar *b = &s.bar[i];
+        const float towards = b->n[0] * dx + b->n[1] * dy + b->n[2] * dz, qx = b->a[0] - px, qy = b->a[1] - py, qz = b->a[2] - pz;
+        if (fabsf(towards) < 1e-4f) continue;
+        const float t = (b->n[0] * qx + b->n[1] * qy + b->n[2] * qz) / towards;
+        if (t < kNear || t > far) continue;
+        const float hx = dx * t - qx, hy = dy * t - qy, hz = dz * t - qz, he = hx * b->e[0] + hy * b->e[1] + hz * b->e[2], hg = hx * b->g[0] + hy * b->g[1] + hz * b->g[2];
+        const float u = (he * b->gg - hg * b->eg) / b->det, v = (hg * b->ee - he * b->eg) / b->det;
+        if (u < -0.05f || v < -0.05f || u > 1.05f || v > 1.05f) continue;
+        /* The further off, the softer. */
+        const Face *f = b->f;
+        const float soft = fminf(0.4f + t * 0.012f, 1.6f);
+        int covered = 0;
+        for (int k = 0; k < 5; k++) {
+            const int x = M3dFloor(u * (float)f->w + kBeside[k][0] * soft), y = M3dFloor(v * (float)f->h + kBeside[k][1] * soft);
+            if (x >= 0 && y >= 0 && x < f->w && y < f->h) covered += s.dot[(size_t)(f->v + y) * kM3dFacesWide + (size_t)(f->u + x)] != 0;
+        }
+        clear *= 1 - kShade * (float)covered / 5;
+    }
+    return clear;
+}

@@ -14,10 +14,10 @@ import type { Model, Point, Rect, Shape, ShapeFile, Thing, ThingsFile } from './
 const ROOT = resolve(import.meta.dirname, '../../..'), OUT = join(ROOT, 'out/renderer/rooms'), TARGET = join(ROOT, 'src/soe_maps3d_shapes.inc');
 const KIND: Record<Shape['kind'], string> = { floor: 'kFloorAt', liquid: 'kPoolAt', wall: 'kWallOn', ramp: 'kRampAlong', bank: 'kBankUp', dome: 'kDomeOver', cone: 'kConeOver', void: 'kEmpty' };
 const kColumn = 100;     // as in src/soe_maps3d_panel.c
-const points: number[] = [], lines: string[] = [];
+const points: number[] = [], lines: string[] = [], faces: string[] = [];
 const decoder = openDecoder();
 let rooms = 0, unmatched = 0;
-const clean: string[] = [];
+const clean: string[] = [], sunny: string[] = [];
 const corners = ([x, y, w, h]: Rect): Point[] => [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
 
 /** A rectangle without others, as rectangles: rows cut at every edge, equal neighbours joined. */
@@ -111,7 +111,7 @@ function planes(id: string, file: ShapeFile): void {
 const CACHE = join(ROOT, 'out/renderer/rooms/.shapes'), tools = createHash('sha256');
 for (const f of ['shapes.mts', 'shape.mts', 'room.mts', '../decoder.mts', '../scene.mts']) tools.update(readFileSync(join(import.meta.dirname, f)));
 const toolsHash = tools.digest('hex');
-type Kept = { points: number[]; lines: string[]; clean: string[]; unmatched: number };
+type Kept = { points: number[]; lines: string[]; clean: string[]; faces: string[]; unmatched: number };
 /** `{ room, kind, layers, area, areas, foot, feet, ...`: the two places in the list of points move by `by`; a place nobody uses stays 0. */
 const moved = (line: string, by: number): string => line.replace(/^(\{ \w+, \w+, \d+, )(\d+), (\d+), (\d+), (\d+)/, (_, a, area, areas, foot, feet) => `${a}${line.includes('kBackOn') || line.includes('kSideOn') ? area : +area + by}, ${areas}, ${USES_FOOT.test(line) ? +foot + by : foot}, ${feet}`);
 const USES_FOOT = /, k(FloorAt|PoolAt|WallOn|RampAlong|BankUp|DomeOver|ConeOver|Empty), /;
@@ -120,15 +120,16 @@ for (const id of readdirSync(OUT).filter(d => existsSync(join(OUT, d, 'shape.jso
     const text = readFileSync(join(OUT, id, 'shape.json'), 'utf8'), things_ = join(OUT, id, 'things.json');
     const key = createHash('sha256').update(toolsHash).update(decoder.rom).update(text).update(existsSync(things_) ? readFileSync(things_) : '').digest('hex'), kept = join(CACHE, `${id}-${key.slice(0, 16)}.json`);
     rooms++;
+    if ((JSON.parse(text) as ShapeFile).sun) sunny.push(`0x${id.toUpperCase()}`);
     if (existsSync(kept)) {
         const k = JSON.parse(readFileSync(kept, 'utf8')) as Kept, by = points.length / 2;
-        points.push(...k.points), lines.push(...k.lines.map(l => moved(l, by))), clean.push(...k.clean), unmatched += k.unmatched;
+        points.push(...k.points), lines.push(...k.lines.map(l => moved(l, by))), clean.push(...k.clean), faces.push(...k.faces), unmatched += k.unmatched;
         continue;
     }
-    const from = { points: points.length, lines: lines.length, clean: clean.length, unmatched };
+    const from = { points: points.length, lines: lines.length, clean: clean.length, faces: faces.length, unmatched };
     describe(id, JSON.parse(text) as ShapeFile);
     mkdirSync(CACHE, { recursive: true });
-    writeFileSync(kept, JSON.stringify({ points: points.slice(from.points), lines: lines.slice(from.lines).map(l => moved(l, -from.points / 2)), clean: clean.slice(from.clean), unmatched: unmatched - from.unmatched } satisfies Kept));
+    writeFileSync(kept, JSON.stringify({ points: points.slice(from.points), lines: lines.slice(from.lines).map(l => moved(l, -from.points / 2)), clean: clean.slice(from.clean), faces: faces.slice(from.faces), unmatched: unmatched - from.unmatched } satisfies Kept));
 }
 
 function describe(id: string, file: ShapeFile): void {
@@ -145,14 +146,23 @@ function describe(id: string, file: ShapeFile): void {
     if (file.planes) planes(id, file);
     if (file.clean) {
         const across = loadRoom(decoder, parseInt(id, 16)).cw;
-        for (const { to: [x, y, w, h], from, behind } of file.clean) for (let dy = 0; dy < h; dy += 16) for (let dx = 0; dx < w; dx += 16)
-            clean.push(`{ 0x${id.toUpperCase()}, ${((y + dy >> 4) * across + (x + dx >> 4)) + (behind ? 0x8000 : 0)}, ${behind ? (from[1] >> 4) * across + (from[0] >> 4) : (from[1] + dy >> 4) * across + (from[0] + dx >> 4)} },`);
+        for (const { to: [x, y, w, h], from, behind, under } of file.clean) for (let dy = 0; dy < h; dy += 16) for (let dx = 0; dx < w; dx += 16)
+            clean.push(`{ 0x${id.toUpperCase()}, ${((y + dy >> 4) * across + (x + dx >> 4)) + (behind ? 0x8000 : 0)}, ${behind ? (from[1] >> 4) * across + (from[0] >> 4) : ((from[1] + dy >> 4) * across + (from[0] + dx >> 4)) + (under ? 0x8000 : 0)} },`);
     }
     for (const p of file.panels ?? []) for (const [dx, dy] of [[0, 0], ...(p.repeat ?? [])]) {
         const [a, an] = put((p.poly ?? corners(p.at!)).map(([x, y]) => [x + dx, y + dy])), foot = p.foot ?? 0, base = p.base ?? 0;
         const [from, to] = p.a && p.b ? [p.a, p.b] : [[0, foot, base], [0, foot - 100, base + 100]];
         lines.push(`{ 0x${id.toUpperCase()}, kPanelOn, ${p.layers === '2' ? 2 : p.layers === '12' ? 3 : 1}, ${a}, ${an}, 0, ${p.round ? kColumn + p.round : p.bow ?? 0}, { ${[from[0] + dx, from[1] + dy, from[2], to[0] + dx, to[1] + dy, to[2]].map(number).join(', ')} } },`);
     }
+    for (const f of file.faces ?? []) {
+        if (f.corners?.length !== 4 || f.corners.flat().some(v => !Number.isFinite(v))) throw new Error(`room ${id}, face ${f.id}: it needs four corners [x, row, height]`);
+        const how = +({ 1: 1, 2: 2, 12: 3 })[f.layers ?? '12']! + (f.fit === 'stretch' ? 4 : f.fit === 'straight' ? 8 : 0) + (f.casts ? { bars: 16, solid: 32, air: 64 }[f.casts] : 0) + (f.takes ? 128 : 0);
+        faces.push(`{ 0x${id.toUpperCase()}, ${how}, { ${f.corners.map(c => `{ ${c.map(Math.round).join(', ')} }`).join(', ')} }, { ${(f.paint ?? [0, 0, 0, 0]).map(Math.round).join(', ')} } },`);
+    }
+    for (const { layers, at: [x, y, w, h] } of file.gone ?? [])
+        faces.push(`{ 0x${id.toUpperCase()}, ${256 + { 1: 1, 2: 2, 12: 3 }[layers]}, { { ${x}, ${y}, 0 }, { ${x + w}, ${y}, 0 }, { ${x + w}, ${y + h}, 0 }, { ${x}, ${y + h}, 0 } }, { ${x}, ${y}, ${w}, ${h} } },`);
+    for (const { at: [x, y, w, h], h: z } of file.hollow ?? [])
+        faces.push(`{ 0x${id.toUpperCase()}, 512, { { ${x}, ${y}, ${z} }, { ${x + w}, ${y}, ${z} }, { ${x + w}, ${y + h}, ${z} }, { ${x}, ${y + h}, ${z} } }, { 0, 0, 1, 1 } },`);
     if (!existsSync(join(OUT, id, 'things.json'))) return;
     const r = loadRoom(decoder, parseInt(id, 16)), things = JSON.parse(readFileSync(join(OUT, id, 'things.json'), 'utf8')) as ThingsFile, m = buildModel(r, things, file);
     shades(r, m, things.things);
@@ -168,10 +178,14 @@ function describe(id: string, file: ShapeFile): void {
         }
     }
 }
-/* The program keeps no more (kMaxPanels in src/soe_maps3d_panel.c), and what is over the limit would lie on the ground without a word. */
-const kMaxPanels = 1024, pieces = new Map<string, number>();
+/* The program keeps no more (kMaxPanels in src/soe_maps3d_panel.c, the others in src/soe_maps3d_faces.c), and what is over the limit would lie on the ground without a word. */
+const kMaxPanels = 1024, kMaxFaces = 3072, kMaxBars = 24, pieces = new Map<string, number>();
 for (const l of lines) if (/ k(Panel|Plane|Thing)On,/.test(l)) pieces.set(l.slice(2, 6), (pieces.get(l.slice(2, 6)) ?? 0) + 1);
 for (const [room, count] of pieces) if (count > kMaxPanels) throw new Error(`room ${room}: ${count} planes and panels, the program keeps ${kMaxPanels}`);
+for (const room of new Set(faces.map(l => l.slice(2, 6)))) {
+    const own = faces.filter(l => l.startsWith(`{ ${room},`)), bars = own.filter(l => +l.split(', ')[1] & 16).length;
+    if (own.length > kMaxFaces || bars > kMaxBars) throw new Error(`room ${room}: ${own.length} faces, ${bars} of them with bars; the program keeps ${kMaxFaces} and ${kMaxBars}`);
+}
 const rows: string[] = [];
 for (let i = 0; i < points.length; i += 24) rows.push(points.slice(i, i + 24).join(', ') + ',');
 writeFileSync(TARGET, `/* Generated by tools/renderer/rooms/shapes.mts from ${rooms} rooms (docs/3d/shape-language.md); do not edit. */
@@ -182,9 +196,15 @@ ${rows.join('\n') || '0,'}
 static const Described kDescribed[] = {
 ${lines.join('\n') || '{ 0 },'}
 };
-/* room, a cell of BG2 with a painted shadow, a cell with the same floor and none; + 0x8000: ground hidden behind a wall, and what it is */
+/* room, a cell of BG2 with a painted shadow, a cell with the same floor and none; cell + 0x8000: ground hidden behind a wall, and what it is; clean + 0x8000: only where a face takes a dot away */
 static const struct { uint8_t room; uint16_t cell, clean; } kClean[] = {
 ${clean.join('\n') || '{ 0 },'}
 };
+/* rooms whose drawing is dark all over and that have a sun (or a moon) all the same */
+static const uint8_t kSunny[] = { ${sunny.join(', ') || '0xFF'} };
+/* the pieces of 3D models: room, how, corners (x, ground row, height), paint (soe_maps3d_faces.h) */
+static const M3dFaceSaid kFaces[] = {
+${faces.join('\n') || '{ 0 },'}
+};
 `);
-console.log(`${TARGET}: ${lines.length} shapes, ${points.length / 2} points, ${rooms} rooms; ${clean.length} cells of painted shadow, ${unmatched} without a clean twin`);
+console.log(`${TARGET}: ${lines.length} shapes, ${points.length / 2} points, ${rooms} rooms; ${faces.length} faces; ${clean.length} cells of painted shadow, ${unmatched} without a clean twin`);

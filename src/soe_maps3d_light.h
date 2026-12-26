@@ -14,7 +14,7 @@ enum { kPanesX = 6, kPanesY = 10 };
  * light, and its size, in pixels. */
 typedef struct M3dGlass { int stained; float x, y, w, h, part[kPanesY][kPanesX][3]; } M3dGlass;
 
-typedef enum { kLightFlame, kLightLiquid, kLightShot, kLightSpell, kLightEffect, kLightAura, kLightWindow, kLightWell, kLightGlow } M3dLightKind;
+typedef enum { kLightFlame, kLightLiquid, kLightShot, kLightSpell, kLightEffect, kLightAura, kLightWindow, kLightWell, kLightGlow, kLightSpark } M3dLightKind;     /* spark: a painted mark that shines, and burns nothing */
 
 /* One light, in world pixels; velocity in pixels a frame. The same light keeps its id for as long as it burns. */
 typedef struct M3dLight {

@@ -39,8 +39,17 @@ export interface ThingsFile { room: string; things: Thing[]; fills?: Fill[]; res
 /** `bow`: a cushion. `round`: an upright column, so much nearer in its middle than at its sides, whose foot is said.
  *  A piece of the drawing on a plane of its own: an upright card (foot, base) or a slope from `a` to `b` (each x, y, height). */
 export interface Panel { id: string; layers?: '1' | '2' | '12'; at?: Rect; poly?: Point[]; repeat?: Point[]; foot?: number; base?: number; a?: [number, number, number]; b?: [number, number, number]; bow?: number; round?: number }
+/** One piece of a 3D model (docs/renderer/faces.md): four corners `[x, ground row, height]` from the upper left one round to the lower left, seen from outside.
+ *  `paint`: a rectangle of the drawing, repeated at its own size and mirrored each time; left out: what the game shows there. `fit`: "stretch" it over the face, or
+ *  repeat it "straight". `casts`: a shadow through its own dots ("bars"), as a solid down to the ground, or with "air" below. `takes`: its dots leave the sheets. */
+export interface Face { id: string; corners: [Corner, Corner, Corner, Corner]; layers?: '1' | '2' | '12'; paint?: Rect; fit?: 'stretch' | 'straight'; casts?: 'bars' | 'solid' | 'air'; takes?: boolean }
+/** Dots that leave the sheets without a face: rails, bars and leaves that faces show elsewhere. */
+export interface Gone { layers: '1' | '2' | '12'; at: Rect }
+export type Corner = [number, number, number];
 /** planes: every lifted wall, ramp and floor is drawn as a flat piece of its own, and what stands before them as a card. */
-export interface ShapeFile { room: string; planes?: boolean; clean?: { to: Rect; from: Point; behind?: boolean }[]; shapes: Shape[]; things?: Thing[]; panels?: Panel[]; notes?: string[] }
+/** `hollow`: above `h` nothing is solid there for the light, what stands there hangs in the air: a ship on posts, a bridge. */
+/** `sun`: the room has one, however much of its drawing is black (the program takes such a picture for one of the night and lets nothing throw a shadow). */
+export interface ShapeFile { room: string; planes?: boolean; sun?: boolean; clean?: { to: Rect; from: Point; behind?: boolean; under?: boolean }[]; shapes: Shape[]; things?: Thing[]; panels?: Panel[]; faces?: Face[]; gone?: Gone[]; hollow?: { at: Rect; h: number }[]; notes?: string[] }
 export interface Placed { thing: Thing; dx: number; dy: number; mask: number[]; hidden: number[]; foot: number; base: number }   // hidden: its BG2 dots behind another thing on BG1
 export interface Model {
     plate: Uint8Array; ground: Float32Array;      /** the room without its things */

@@ -20,6 +20,7 @@
 #include "soe_debug_overlay.h"
 #include "soe_maps3d_lava.h"
 #include "soe_maps3d_props.h"
+#include "soe_maps3d_faces.h"
 #include "soe_maps3d_panel.h"
 #include "soe_maps3d_water.h"
 
@@ -1453,7 +1454,7 @@ static int Measure(M3dWorld *w, int room, const uint16_t *vram, uint32_t tiles1,
             const uint16_t c = cgram[drawn ? drawn : M3dWorldDot(vram, tiles2, w->bg2[cell], px, py)];
             black += (c & 31) + (c >> 5 & 31) + (c >> 10 & 31) < 6;
         }
-    w->sunny = w->outdoors && black * 12 < gw * gh;
+    w->sunny = w->outdoors && (black * 12 < gw * gh || M3dShapeSunny(room));
     if (cliff) memcpy(under, w->walk, (size_t)(gw * gh));
     Trodden(w, liquid, cgram, vram, tiles1, tiles2);
     if (cliff) OnlyReached(w, under), memset(under, 0, (size_t)(gw * gh));
@@ -1540,6 +1541,8 @@ static int Measure(M3dWorld *w, int room, const uint16_t *vram, uint32_t tiles1,
     M3dHedgesStand(w);
     M3dBlocksStand(w);
     M3dTreesStand(w);
+    w->faced = M3dFacesFind(w, room) > 0;
+    M3dFacesStand(w);
     Around(w, w->top, w->near_top);
     M3dClassifyCover(w, hangs);
     M3dPanelsFind(w, room, vram, tiles1);
@@ -2190,7 +2193,7 @@ static void Sheet(const M3dWorld *w, M3dModel *m, int texture, const float *heig
     for (int gy = w->y / kM3dNode; gy < (w->y + w->view_h) / kM3dNode; gy++)
         for (int gx = w->x / kM3dNode; gx < (w->x + w->view_w) / kM3dNode; gx++) {
             if (!w->flat && (gx < w->west || gx >= w->east || gy < w->north)) continue;      /* Border goes on from here */
-            if (only && !only[gy * w->nodes_w + gx]) continue;
+            if (only && !only[gy * w->nodes_w + gx] && !w->flat) continue;      /* flat: also the line of single dots a node is not covered for */
             M3dVertex v[4];
             const int hide = w->edged[gy * w->nodes_w + gx] == 8;       /* a giant's: it hangs together, whatever its neighbours do */
             const int all = w->edges && !hide && !only == !w->cover[gy * w->nodes_w + gx];       /* what one sees hangs together, whichever layer it is on */
@@ -2282,7 +2285,7 @@ static void Border(const M3dWorld *w, M3dModel *m, int texture, const float *hei
         }
 }
 
-static int Shaded(const M3dWorld *w, int x, int y) { return (w->described ? w->shadows : w->halls) && w->meant[(y / kM3dNode) * w->nodes_w + x / kM3dNode] & 16; }
+static int Shaded(const M3dWorld *w, int x, int y) { return (w->described ? w->shadows || (w->faced && !w->flat) : w->halls) && w->meant[(y / kM3dNode) * w->nodes_w + x / kM3dNode] & 16; }
 
 /* BG2's dot of the bare ground that belongs here. */
 static int Bare(const M3dWorld *w, const uint16_t *vram, uint32_t tiles2, int x, int y)
@@ -2652,6 +2655,8 @@ static void Paint(int band, int bands, void *data)
             const int abyss = planes && !w->flat && w->low[ry / kM3dNode * w->nodes_w + rx / kM3dNode] < -kAbyss;
             if (planes && !one && !two && !w->flat && !abyss) two = Speck(w, vram, tiles1, tiles2, rx, ry);
             if (one && !w->flat && one == w->backing[(ry >> 4) * w->cells_w + (rx >> 4)]) one = 0;
+            if (one && w->faced && M3dFaceTakes(w, rx, ry, 0)) one = 0;
+            if (w->faced && M3dFaceTakes(w, rx, ry, 1)) two = Bare(w, vram, tiles2, rx, ry) & 0x7F;
             const int over = one && (!two || line1[x] >= 0x80 || line2[x] < 0x80);
             const size_t o = (size_t)y * (size_t)w->view_w + (size_t)x;
             uint32_t ground = colour[two];
@@ -2812,7 +2817,7 @@ int M3dWorldModel(M3dWorld *w, M3dModel *m, const uint16_t *vram, uint32_t tiles
     if (x1 <= x0 || y1 <= y0) return 0;
     w->x = x0, w->y = y0, w->view_w = x1 - x0, w->view_h = y1 - y0;
     const int planes = M3dPanelsPlane() ? w->view_w : 1;
-    if (m->textures != 7 || m->texture[5].w != planes || m->texture[4].w != w->h + kFaceTall || m->texture[0].w != w->view_w || m->texture[0].h != w->view_h) {
+    if (m->textures != 8 || m->texture[7].h != M3dFacesTall() || m->texture[5].w != planes || m->texture[4].w != w->h + kFaceTall || m->texture[0].w != w->view_w || m->texture[0].h != w->view_h) {
         M3dFreeModel(m);
         M3dAddTexture(m, x0, y0, w->view_w, w->view_h);
         M3dAddTexture(m, x0, y0, w->view_w, w->view_h);
@@ -2821,6 +2826,7 @@ int M3dWorldModel(M3dWorld *w, M3dModel *m, const uint16_t *vram, uint32_t tiles
         M3dAddTexture(m, 0, 0, w->h + kFaceTall, kFaceTall);
         M3dAddTexture(m, x0, y0, planes, planes > 1 ? w->view_h : 1);
         M3dSideTexture(m);
+        M3dFacesTexture(m);
         if (m->failed) { M3dFreeModel(m); return 0; }
         s_paint.cause.room = -1;
     }
@@ -2829,6 +2835,7 @@ int M3dWorldModel(M3dWorld *w, M3dModel *m, const uint16_t *vram, uint32_t tiles
     if (news) {
         PaintFace(w, &m->texture[4], vram, tiles1, tiles2, c);
         M3dSidePaint(w, m, 6, vram, tiles1, tiles2, c);
+        M3dFacesPaint(w, &m->texture[7], vram, tiles1, tiles2, c);
         if (w->huts) PaintHut(w, &m->texture[2], vram, tiles1, tiles2, c);
         M3dPropsLook(vram, tiles2);
     }
@@ -2842,6 +2849,7 @@ int M3dWorldModel(M3dWorld *w, M3dModel *m, const uint16_t *vram, uint32_t tiles
     PaintSeen(w, m, vram, tiles1, tiles2, c);
     s_paint.whole = 1;
     m->vertices = m->meshes = 0, s_side.n = 0, M3dSideBegin();
+    M3dFacesModel(w, m, 7);
     /* The cover first: where both lie at one height the first drawn stays. */
     if (w->apart && !w->veil) Overhead(w, m, 1);
     else if (!w->veil) Sheet(w, m, 1, w->high, w->cover), Border(w, m, 1, w->high, w->cover);

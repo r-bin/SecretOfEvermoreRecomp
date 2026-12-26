@@ -70,7 +70,8 @@ function build(): void {
     }
     const flags = readFileSync(join(BUILD, OBJECTS, 'flags.make'), 'utf8'), flag = (k: string): string => flags.match(new RegExp(`^${k} = (.*)$`, 'm'))?.[1] ?? '';
     // What CMakeLists.txt adds for a single file stands apart: without it the lab once measured, and drew, with -O1.
-    const own = (f: string): string => (flags.match(new RegExp(`/src/${f.replace('.', '\\.')}\\.o_OPTIONS = (.*)$`, 'm'))?.[1] ?? '').replaceAll(';', ' ');
+    const told = (f: string): string | undefined => flags.match(new RegExp(`/src/${f.replace('.', '\\.')}\\.o_OPTIONS = (.*)$`, 'm'))?.[1];
+    const own = (f: string): string => (told(f) ?? (flags.includes(`/src/${f}.o`) || !ours.includes(f) ? '' : told('soe_maps3d.c')) ?? '').replaceAll(';', ' ');     // a file newer than the copy: as its neighbours
     const src = join(REPO, 'src'), ours = readdirSync(src).filter(f => f.startsWith('soe_maps3d')), time = (f: string): number => existsSync(f) ? statSync(f).mtimeMs : 0;
     // A header concerns every file, a table (.inc) only the one that includes it.
     const shared = Math.max(...ours.filter(f => f.endsWith('.h')).map(f => time(join(src, f)))), tables = ours.filter(f => f.endsWith('.inc'));

@@ -5,7 +5,7 @@ animation: smoke rises because it is hot, curls, drifts with the wind and is tor
 
 **Where:** fire pits, burning or cold, and wide beds of embers such as hearths (less than half as strong). Every other warm flame that is
 no candle (a torch) sends up a thin thread of it, beginning above the flame. Up to ten at once, on and near the screen. The cold pit has its smoke painted on; those
-strokes are darkened into the ashes, so there are not two smokes.
+strokes are darkened into the ashes, so there are not two smokes. The shining marks of the test map `0x15` are paint, not fire: they send up none (`kLightSpark`).
 
 **How one frame goes.** Every plume has an upright pane of air, 48 x 96 game pixels, facing us:
 

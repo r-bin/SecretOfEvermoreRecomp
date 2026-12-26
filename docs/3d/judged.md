@@ -11,7 +11,7 @@ the left, 3D on the right) and did not know what had been repaired. After them f
 | Rating | 5 | 4 | 3 | 2 | 1 |
 |---|---|---|---|---|---|
 | Judge, 122 rooms | 0 | 8 | 63 | 50 | 1 |
-| with the repairers' own ratings where there is one | 0 | 36 | 76 | 10 | 0 |
+| with the repairers' own ratings where there is one, 2026-12-26 | 0 | 37 | 76 | 9 | 0 |
 
 **No room is a 5.** Not judged: `0x15` (a test map) and the four flat pictures `0x50` `0x53` `0x61` `0x6A`.
 
@@ -23,8 +23,9 @@ the left, 3D on the right) and did not know what had been repaired. After them f
    - `0x59`: `M3dStone` puts ground hidden under a rim at height 0 even between a path at 48 and a top at 96, and the side is then drawn as a board.
    - `0x4E`, `0x4C`: a slanting wall end shares one sheet with the wall behind it. It wants a panel of its own in the room's description.
 3. `0x3B`: orange spikes where the shore steps down a cell; `0x3E`: the lower half of both jets; `0x39`: the clock tower has no western side; `0x3A`: jamb and floor of the western doorway do not meet.
-4. `0x14`: `lab.mts flat 14@218,106` differs in 1.26 % of the dots, above the limit of 1 %; it did before 2026-12-25 too. Nobody has looked for the cause.
-5. The light: `0x79` is a quarter darker than 2D. `0x02` is by almost half in a tour; whether the story's scene is too, nobody has measured.
+4. `0x14`: `lab.mts flat 14@218,106` differs in 1.11 % of the dots, above the limit of 1 %; it did before 2026-12-25 too. Nobody has looked for the cause.
+5. The light on tall fronts: `0x79` is a quarter darker than 2D, the mansion in the scenes of `0x02` and `0x03` by almost half, the street `0x31` by a fifth. Measured in `0x03`: *Relief* takes 15 points,
+   the wall's own steps in the height map keep about 15 points of the sun away, and *corners* (`Kept.shut`: every wall counts what rises behind it) some more. Weather and clouds have no part in it.
 
 ## Rooms
 
@@ -34,8 +35,8 @@ Coordinates are room pixels. "(code)" and "(shape)" say where the cause was foun
 |---|---|---|---|
 | `0x00` | 2 | 3 | Looked at again: floor whole, brightness as in 2D. Grating walls hide the Boy half at 350,770; loose piece of grating at 410,745 |
 | `0x01` | 2 | 3 | Steps at both ends of the balcony, 155,140 and 275,140, and a thin slot along its rail; yellow and blue patch (bug 132) not touched |
-| `0x02` | 2 | 2 | Looked at again and measured: 60 % as bright as 2D in the tour (it was 41 %), 112 % with the light off. The tour has the Boy and the Dog in the room; the story's scene has not, and `lone` in `LightUp` brightens only that: measure it there before changing the light. Balcony rails at 200,420 and 390,420 are fans |
-| `0x03` | 3 | – | Balcony rails at 75,420 and 260,420 are fans; bushes at 300,618 and 20,630 missing |
+| `0x02` | 2 | 3 | The wall, its railing and the gate are models, the gate throws the shadow of its bars. Front of the house too dark in the story's scene: 49 to 66 % of 2D (item 5). Balcony rails at 200,420 and 390,420 are fans |
+| `0x03` | 3 | 3 | In the scene the camera climbs to the balcony with the picture (it stayed below, and all was black). Front too dark, 50 to 55 %. Balcony rails at 75,420 and 260,420 are fans; bushes at 300,618 and 20,630 missing |
 | `0x04` | 2 | 3 | Squares of sand between the rows at the eastern border, 350 to 410,150 to 300; the lamp draws a dark oblong on the crowns at 330,130 |
 | `0x05` | 2 | 3 | At 2,182 the crown hides the Boy (as before); front striped sideways; dark square 80 to 110,215; 272 to 304,270 and 386,8 not tried |
 | `0x06` | 2 | 3 | Looked at again: crown and pit whole, water paler and greyer than in 2D |
@@ -80,8 +81,8 @@ Coordinates are room pixels. "(code)" and "(shape)" say where the cause was foun
 | `0x2E` | 3 | 4 | Western side wall 48 to 64,0 to 100 smeared upright |
 | `0x2F` | 2 | 3 | Straight upper edges where the wood has no edge in the drawing, 0 to 80,370 and 976 to 1040,625; a scrap of leaves at 816,590; rocks in the north 590 to 690,0 to 100 stretched |
 | `0x30` | 3 | 3 | Northern wall of both cabins stands in two to four depths, 450 to 540,430 to 500 and 720 to 1000,384 to 470 (that alone keeps it from a 4); pier of rock 272 to 336,140 to 240 striped |
-| `0x31` | 3 | 3 | Both awnings straight from the pavement (220,150 and 930,150); chevrons at 144 to 160,0 to 112 and the long point at 960 to 976,32 to 112 only from the street's ends (2,62), where the described ramp is seen from the side. All of it is BG2 in one palette with the pavement: a card would lift the pavement too |
-| `0x32` | 3 | 4 | Upper edge of the sign and the cinema's front bowed (shape); hard step where the lamps' light ends on both pillars. Two places in an empty copy, x above 460 not looked at |
+| `0x31` | 3 | 4 | Houses are cuboids with ledges that run round the corner, awnings hang free, the pavement has a curb; both ends, the middle and the cinema looked at |
+| `0x32` | 3 | 4 | The same houses; six places looked at. Hard step where the lamps' light ends on both pillars |
 | `0x33` | 4 | – | Leaves in the south-western corner pulled into slanting streaks, 15 to 90,150 to 230 |
 | `0x34` | 3 | 4 | No line: Boy at 134,286 seen down to the waist now, cured in the code (2D: to the knees); one place looked at |
 | `0x35` | 3 | 4 | Hide on its frame leans to one side, 505 and 880,140; walls elsewhere still in two halves 12 px apart, no slit seen |
@@ -132,7 +133,7 @@ Coordinates are room pixels. "(code)" and "(shape)" say where the cause was foun
 | `0x65` | 3 | – | Water full of dark and pale squares with hard steps, 1220 to 1270,850 to 930, 1100 to 1200,1520 to 1578; milky, 2D near black |
 | `0x66` | 3 | – | Leaves on the southern slope 180 to 300,530 to 580 pulled into streaks and yellow shards; damage digits torn at 118,558 |
 | `0x67` | 2 | – | Claw 610 to 800,545 to 715 cut into jumping slats; thorn hedges 150 to 240,150 to 220, 390 to 465,215 to 300 in pieces |
-| `0x68` | 2 | 4 | Described anew: beach 0, lower ledge 100, paths and deck 195, upper ledges 330. Stern, windows, ladders and rails straight; six places looked at |
+| `0x68` | 2 | 4 | The whole ship is a model; looked at from the deck, the beach, both cliffs, the yard and the crow's nest. The lift's chain is bent when one stands inside the western cliff |
 | `0x69` | 3 | – | Upper terrace 560 to 700,100 to 145: moss strips and dark stair-shaped teeth in the paving; root blade stands at 625,660 to 760 |
 | `0x6B` | 2 | 3 | Both ridges beside the path lie level, only free boulders stand; no folds and wedges. One brown square under the edge of the western crown, 16 to 32,288 |
 | `0x6C` | 4 | – | A square of paler grass stands up at 200 to 215,195 to 210 |

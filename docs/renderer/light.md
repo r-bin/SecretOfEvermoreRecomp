@@ -12,7 +12,7 @@ The game has no lights, only bright pixels. Each frame the tracker collects them
 |---|---|---|---|
 | Flame | small clusters of tiles that change by 8 or more dots at a time and have fire colours (inside also other bright colours: displays, teleporters). Across all rooms real flames change 33 dots or more, guards shifting their weight 4 or fewer | the cluster | seen: torches, campfire, candles |
 | Liquid | large moving patches in fire colours that are no lava, one light per 3x3 cells. Lava has a rule of its own: *Lava* below | the block | |
-| Spark | the yellow marks of the makers' test map `0x15` (`Sparks` in [world §4](world.md)), one per 2x2 cells | the block | seen |
+| Spark | the yellow marks of the makers' test map `0x15` (`Sparks` in [world §4](world.md)), one per 2x2 cells. They burn nothing: no smoke | the block | seen |
 | Shot | the projectile pool `$7E6387`, 8 slots of 44 bytes: position, height, sprite | the slot | seen: the Bazooka's shell, 8 px a frame |
 | Spell | the spell slots `$7E3564` (stride `$76`, active `+$14`, position `+$48`/`+$4A`) | the slot | **unproven**: no recording here ever made one |
 | Still fire | tiles someone described as shining ([tiles.md](../3d/tiles.md)): embers and hearths are painted once and never change. A candlestick shines at its top; one whose topmost tile is none that shines is out. A sign or a globe on a wall (the cinema's board) shines out over the pavement. Green fire counts too (`0x0D` `0x0F`), also where BG1's wall is added over it. Outdoors a moving thing with as much blue and green as red is a pennant, no flame (`0x62`) | the cluster | seen: the village's fire pit, the hut's hearth |
@@ -95,6 +95,11 @@ their lamps. The first picture of the story (`0x02`) was hardly to be seen.
 **What shines is never darker than painted** (`M3dWorldShines`): embers, a sign. Only its bright dots, so letters stay readable.
 
 **A great fire in a bowl** changes like a pool of lava, and would shine as weakly. White heat in more than a fifth of a small patch makes it a flame.
+
+**Bars throw a grid** (`M3dFacesClear`, [faces.md](faces.md)): a gate or railing described as `bars` is asked dot by dot, for the sun and for every lamp. That part of the
+sun's shadow stays out of *Soft shadows*, or the bars would run together.
+
+**A dark drawing is taken for night** (more than one node in twelve black): then no sun throws a shadow. Streets that are only black at their edges say `sun` in their description.
 
 **A fire is not shaded by its own bowl** (`near`): tops within its own cells do not count. Before, the hearth's rim cut a black rectangle into the floor.
 

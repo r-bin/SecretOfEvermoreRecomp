@@ -6,6 +6,7 @@
  * through the characters' silhouettes. How narrowly a ray clears an edge makes the shadow's edge soft.
  */
 #include "soe_maps3d_light.h"
+#include "soe_maps3d_faces.h"
 #include "soe_maps3d_props.h"
 #include "soe_maps3d_lava.h"
 #include "soe_maps3d_water.h"
@@ -227,7 +228,7 @@ void M3dLightsOfRoom(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, u
         } else if (liquid) M3dLightSeen(0x10000 + e->id, kLightLiquid, x, h + 5, y + h, k * r / n / 31, k * g / n / 31, k * b / n / 31, 72);
         else if (e->kind == kEmitSpark) {
             const float most = fmaxf(r, fmaxf(g, b));
-            M3dLightSeen(0x20000 + e->id, kLightFlame, x, h + 10, y + h + 4, 2 * r / most, 2 * g / most, 2 * b / most, 72);
+            M3dLightSeen(0x20000 + e->id, kLightSpark, x, h + 10, y + h + 4, 2 * r / most, 2 * g / most, 2 * b / most, 72);
         } else {
             const float up = still ? 14 : 6, most = fmaxf(r, fmaxf(g, b)), s = still ? 1.1f / most : k / n / 31;   /* embers glow stronger than they are painted */
             M3dLightSeen(0x20000 + e->id, kLightFlame, x, h + up, y + h + (still ? sign ? 16 : 2 : 9), s * r, s * g, s * b, still ? 136 : 104);
@@ -551,7 +552,7 @@ static float SeesWindow(const M3dLighting *l, const uint8_t *near, const M3dLigh
 enum { kKept = 512, kLayers = 2, kSlots = kKept * kKept * kLayers, kPanesKept = 6, kTurns = 32 };
 typedef struct Kept { uint32_t tag; float y, shut; uint8_t clear, turn, what, round; } Kept;      /* round: how much stands farther round it, in 1/42 */
 typedef struct Pane { uint32_t tag; float y; uint16_t at, dust[3], tint[3]; uint8_t open[5]; } Pane;
-enum { kInWall = 1, kIsLit = 2, kIsLamp = 4, kIsHeaven = 8, kMaybeHeaven = 16 };         /* Kept.what: lies in what blocks the way; M3dWorldShines; described as shining; painted sky; where it is of the sky's colours */
+enum { kInWall = 1, kIsLit = 2, kIsLamp = 4, kIsHeaven = 8, kMaybeHeaven = 16, kBars = 32 /* and 64, 128: how much of the sun bars take, in sevenths */ };         /* Kept.what: lies in what blocks the way; M3dWorldShines; described as shining; painted sky; where it is of the sky's colours */
 #define kSameHeight 1.5f           /* down a wall a map pixel is a pixel of height */
 #define kTint 4096.0f
 
@@ -680,6 +681,7 @@ static const Kept *KeptAt(const M3dLighting *l, Point p, Point from, int x, int 
     if (l->sun > 0) {
         const float *sun = s_keep.sun[late];
         k->clear = (uint8_t)(Clear(w, from, sun[0], sun[1], sun[2], 130) * 255 + 0.5f), k->turn = turn;
+        if (w->faced && M3dFacesBar()) k->what = (uint8_t)((k->what & (kBars - 1)) | (int)((1 - M3dFacesClear(p.x, p.y, p.z, sun[0], sun[1], sun[2], 130)) * 7 + 0.5f) * kBars);
     }
     return k;
 }
@@ -844,13 +846,15 @@ static void Shines(const Job *j, Run *r, int which)
         most = M3dMost(most, much[k]);
     }
     const float colour = a->r + a->g + a->b;
+    const int bars = l->world->faced && M3dFacesBar();
     if (most * colour < 0.01f) return;
     uint8_t between[kM3dMaxCasters + 1];
     Between(j, r, a, j->near[which], between);
     for (int k = 0; k < r->n; k++) {
-        const float s = much[k];
+        float s = much[k];
         if (s * colour < 0.01f) continue;
         const Point p = { j->x[r->i + k], M3dMost(j->y[r->i + k], 0), j->z[r->i + k] };
+        if (bars) s *= M3dFacesClear(p.x, p.y, p.z, dx[k], dy[k], dz[k], away[k] - 4);
         const int own = id[k * j->scale];
         if (own == kM3dRoom && a->roof > 0 && p.y > a->roof - 8) continue;       /* carried through a tunnel: nothing of it reaches the rock above */
         float clear = Sees(which, (dx[k] <= 0 ? 1 + way[k] : 3 - way[k]) * (kWays / 4), flat[k], rise[k], r->skin[k]);
@@ -1033,7 +1037,8 @@ static void LightRun(const Job *j, int x, int y, int n)
             if (!r.live[k] || facing <= 0) continue;
             const Point p = { j->x[first + k], M3dMost(j->y[first + k], 0), j->z[first + k] };
             const float cloud = l->clouds > 0 ? 1 - l->clouds * Cloud(p.x - p.y * lean_x + l->wind_x, p.z - p.y * lean_z + l->wind_z) : 1;
-            const float s = l->sun * cloud * fminf(sand[k] >= 0 ? 1.4f : 1, facing * 1.25f);
+            /* The shadow of bars is kept out of what is blurred (Soften): it would run together. */
+            const float s = l->sun * cloud * fminf(sand[k] >= 0 ? 1.4f : 1, facing * 1.25f) * (1 - (float)(still[k]->what / kBars) * (1 / 7.0f));
             const float clear = (float)still[k]->clear * (1 / 255.0f) * PastCasters(l, r.sun, p, j->id[dot + (size_t)(k * scale)], 0, sx, sy, sz, 130);
             Arrives(&r, k, s, clear, l->sun_rgb[0], l->sun_rgb[1], l->sun_rgb[2]);
             if (r.water[k]) {

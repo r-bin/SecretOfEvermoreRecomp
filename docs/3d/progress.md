@@ -20,12 +20,13 @@ stay flat sprites, and the game notices nothing of it. Imperfections are fine; a
 | Painted people flat like the Boy; statues, buttresses and trees from flat pieces; temples and mazes from exact blocks | people in every room; the rest in `0x08` `0x1C` `0x1D`; blocks in `0x2A` `0x2B` `0x2C` `0x55` `0x56` `0x57`; bridges and platforms over a dark depth in `0x16` `0x17` `0x1A` `0x48` | [panels](../renderer/panels.md) |
 | Halls, caves, castles and stations stamped into stone | 38 rooms | [halls](../renderer/halls.md) |
 | Skeleton view for debugging: the edges of a room instead of its paint | works, key 1 | [bones](../renderer/bones.md) |
+| Modelled pieces with sides of their own: houses, awnings, a gate with the shadow of its bars, a whole ship | `0x02` `0x03` `0x31` `0x32` `0x68` | [faces](../renderer/faces.md) |
 | Smoke over fire pits and hearths, simulated | works | [smoke](../renderer/smoke.md) |
 | Living water: waves, mirror images, shores | works where water is described | [water](../renderer/water.md) |
 | Painted shadows replaced by real ones | in `0x0A` `0x0C` `0x3E`; everywhere else both show | [tiles](tiles.md) |
 | Height maps of all rooms, and the spots that look wrong in them | 123 rooms, `tools/renderer/heights.mts` | [heights](heights/README.md) |
 | Speed at 3x, the owner's settings | about half the time of 2026-12-24 (eight rooms, median 48 %) | [speed](../renderer/speed.md), [checks](../mods/maps3d.md) |
-| Every room judged beside the game's own picture | 122 rooms: none is a 5, 8 a 4, 63 a 3, 50 a 2, one a 1. 76 were repaired once more after that | [judged](judged.md) |
+| Every room judged beside the game's own picture | 122 rooms, now: none is a 5, 37 a 4, 76 a 3, 9 a 2 | [judged](judged.md) |
 | Seen by us | still pictures from headless runs only; the owner plays it in a window | |
 
 ## Start here
@@ -35,8 +36,7 @@ the bug of `0x67`. **Left of them:** short dark lines beside the doors of the ho
 the camera; neither the shape tables nor the light of `a6dd5a9` cause them. Thin slits in the paving beside a house's left wall were not found again.
 
 **Not every room is good yet.** [judged.md](judged.md) has the rating of every room of 2026-12-25, what is left in it and what to do next: start there. Older and finer grained: the *Ratings* below and [bugs.md](bugs.md).
-Quick ones from the last testers, a line each and not tried yet: a second `Flat` line in `0x66` (bug 146), a `Tree` line in `0x4F` (144), the clean sample for the walls of `0x51` (145). Larger ones that want a description: the ship in
-`0x68` (130), the eastern stairwell of `0x0D` (34 44), the round huts of `0x51`. Seen on the sheets by the repairer and not in the list yet: strong fog in `0x21` `0x37` `0x40` `0x44` `0x45` `0x48` `0x49` `0x1A` hides
+Quick ones from the last testers, a line each and not tried yet: a second `Flat` line in `0x66` (bug 146), a `Tree` line in `0x4F` (144), the clean sample for the walls of `0x51` (145). Larger ones that want a description: the eastern stairwell of `0x0D` (34 44), the round huts of `0x51`. Seen on the sheets by the repairer and not in the list yet: strong fog in `0x21` `0x37` `0x40` `0x44` `0x45` `0x48` `0x49` `0x1A` hides
 much of the room since the weather came; since 2026-12-25 it is a third thinner, the owner has not said yet whether that is right. Largest cause: blocked ground gets its height tile by tile from its
 paint (15 16 36 44 62 63 65 68). Where a room has cliffs, lines for terraces cure it, as in `0x07` and `0x69`. Second cause: a tall thing (pillar, statue, column) gets several heights
 on one sheet and buckles (33 42 44 45 49 54). In tall or wide rooms the camera still moves at frame 130: use `--frame 300` in `0x37`, 420 in the east of `0x2D`.
@@ -90,8 +90,8 @@ the separation (classes, things, plate; [pipeline.md](pipeline.md)). All of them
 | Room | Things | Space | Judged | Note |
 |---|---|---|---|---|
 | `0x01` swamp hut | ✅ | ✅ | – | most painted shadows lie on water and stay |
-| `0x02` the mansion's front, years before | ✅ | ✅ | – | the same house as `0x03`, 128 px further east; gate shut |
-| `0x03` the mansion's front | ✅ | ✅ | – | |
+| `0x02` the mansion's front, years before | ✅ | ✅ | – | the same house as `0x03`, 128 px further east; gate shut, a body of bars whose shadow falls on the path; the wall and its railing are [faces](../renderer/faces.md) |
+| `0x03` the mansion's front | ✅ | ✅ | – | the wall as in `0x02` |
 | `0x04` Crustacia's fire pit | ✅ | – | 5 4 4 | its bay is living water; hard edges at the cliff foot behind the east crowns |
 | `0x06` outside the pyramid | ✅ | ✅ | – | stepped pyramid with plateaus; its cracks are paint |
 | `0x08` `0x0B` `0x1C` `0x1D` `0x1E` Nobilia | ✅ | ✅ | – | `0x08`: the opening in the square's right wall has ragged edges |
@@ -107,8 +107,8 @@ the separation (classes, things, plate; [pipeline.md](pipeline.md)). All of them
 | `0x2C` | ✅ | ✅ | 4 4 4 | exact blocks; its shafts stay dark patches in the floor |
 | `0x11` `0x78` the two throne halls | – | ✅ | – | one plan, by hand: entry 0, hall 42, landings 78, gallery 152. `0x11` was seen from its scene's place only |
 | `0x39` courtyard and clock tower | – | ✅ | – | by hand; the Boy climbs behind the tower's windows, the camera goes with him |
-| `0x31` the street of the first scene | ✅ | ✅ | – | by hand after the owner's notes: awnings at 45° with their striped side panels, leaning roofs, dormers, the cinema. Until 2026-12-24 the game showed it flat: a description was dropped where BG1 scrolls by itself (the bushes). Left: the cinema's west edge is smeared towards the alley |
-| `0x32` the same street later | ✅ | ✅ | – | by hand: fence, heap, meters, hydrant, dustbins; the cinema glows |
+| `0x31` the street of the first scene | ✅ | ✅ | – | by hand after the owner's notes: houses as cuboids, awnings apart from them at 45°, pavement with a curb, leaning roofs, dormers, the cinema ([faces](../renderer/faces.md)). Until 2026-12-24 the game showed it flat: a description was dropped where BG1 scrolls by itself (the bushes) |
+| `0x32` the same street later | ✅ | ✅ | – | the same houses as `0x31`; fence, heap, meters, hydrant, dustbins; the cinema glows |
 | `0x34` Strong Heart's hut, inside | ✅ | ✅ | – | |
 | `0x36` | ✅ | – | 4 4 4 | |
 | `0x3A` the arena | – | ✅ | – | by hand after the owner's drawing |
