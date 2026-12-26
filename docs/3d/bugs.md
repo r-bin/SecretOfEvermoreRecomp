@@ -429,12 +429,6 @@ rows at the height of the floor one stands on. The lamp hangs 20 above the floor
 - **Likely cause:** general rule: roof, window and rock each take their height tile by tile
 - **Repair:** a line `kRoughFace` for the wall 700 to 768,320 to 384
 
-### 152. Height ≥ 255 clipping erases the upper mansion in raw tours  (A)
-- **Where:** `0x02` and `0x03` upper mansion/balcony (`balcony` `h=334`, `wall-3` up to `510`, tour panels P1–P3)
-- **2D shows / 3D shows:** upper mansion facade, dome and balcony / pitch-black void and full-panel striped magenta holes
-- **Proof:** `audit-3d/02.png`, `audit-3d/03.png`, `audit-bones/02.png`, `audit-bones/03.png`, `docs/3d/heights/02.png`, `docs/3d/heights/03.png`
-- **Likely cause:** height storage/clipping at `>= 255` in raw tour states (contrast with `02-scene` / `03-scene`)
-
 ### 153. Boy and Dog sprites squash horizontally at the northern room border `y=2`  (B)
 - **Where:** `0x1B`, `0x1D`, `0x32`, `0x59`, `0x76`, `0x7B` (plus top-edge clipping in `0x12`, `0x54`, `0x5B`)
 - **2D shows / 3D shows:** normal character sprite at northern edge / flattened 3–4 px horizontal sliver
@@ -476,6 +470,7 @@ rows at the height of the floor one stands on. The lamp hangs 20 above the floor
 | Bug | Commit |
 |---|---|
 | `0x5E` south border 33 px magenta tears (`y=828..832`) | `4a35ed1` (2026-12-26): extended `src/soe_maps3d_rough.inc` lines 1700 & 1703 from `828` to `832` |
+| 152. Upper mansion/balcony/dome erased in raw `0x02` and `0x03` tours (`depth < 1` clip) | 2026-12-26 Wave 1.2: `ViewLevel(distance)` in `src/soe_maps3d.c` keeps visible `s_world.low` at `depth >= distance * 0.5f` (`02-scene`/`03-scene` 0.0% diff, `flat` 0.00%) |
 | 151. All 162 remaining tears in `0x3B` (141) and `0x3F` (21) along sloped rock walls | 2026-12-26 Wave 1.1: `CornerOf()` in `src/soe_maps3d_world.c` welds `edges` corners by 4-neighbor `<= kEdge` connectivity (diagonal pairs > `kEdge` no longer tear walls; `0x59` jumps 15542→12368; `flat` 0.00% on `3b`/`3f`) |
 | 15. Heavily streaked near-black west & east cave side walls (`0x64` only) | 2026-12-26 audit: added `{ 0x64, kRoughSide, 192, 32, 224, 80, 0 }` (`flat` 0.95 %) |
 | 2. The bars over rock and leaves, the teeth and the wedge, `0x5B` only | the one of 2026-12-26, "The volcano's top": its cliffs from faces |

@@ -1317,7 +1317,7 @@ static int GameShowsHim(void)
 }
 
 /* The Boy's floor, eased: on stairs the picture's size would jump. */
-static float ViewLevel(void)
+static float ViewLevel(float distance)
 {
     static float level;
     static int room = -1;
@@ -1329,7 +1329,28 @@ static float ViewLevel(void)
     const int cx = (s_now.scroll_x + 128) / kM3dNode, cy = (s_now.scroll_y + kLines / 2) / kM3dNode;
     float away = bx < -40 || bx > 296 || by < -40 || by > kLines + 40 ? 1 : by > kLines / 2 + 40 && !GameShowsHim() ? M3dClamp((by - kLines / 2 - 40) / 64, 0, 1) : 0;
     if (cx < 0 || cy < 0 || cx >= s_world.nodes_w || cy >= s_world.nodes_h) away = 0;
-    const float his = LevelOf(&o->o[0]), to = away > 0 ? his + (s_world.low[cy * s_world.nodes_w + cx] - his) * away : his;
+    const float his = LevelOf(&o->o[0]);
+    float to = away > 0 ? his + (s_world.low[cy * s_world.nodes_w + cx] - his) * away : his;
+    /* Keep tall visible surfaces in front of the camera plane so nothing clips behind depth < 1 (e.g. upper mansion walls in 0x02/0x03). */
+    if (distance > 0 && s_world.low && s_world.nodes_w > 0 && s_world.nodes_h > 0) {
+        const float cz = (float)(s_now.scroll_y + kLines / 2), keep = distance * 0.5f;
+        const int extra = (s_drawn_w - 256) / 2;
+        const int x0 = s_now.scroll_x - extra > 0 ? (s_now.scroll_x - extra) / kM3dNode : 0;
+        const int x1 = (s_now.scroll_x + 256 + extra) / kM3dNode < s_world.nodes_w ? (s_now.scroll_x + 256 + extra) / kM3dNode : s_world.nodes_w - 1;
+        const int y0 = s_now.scroll_y > 0 ? s_now.scroll_y / kM3dNode : 0;
+        const int y1 = (s_now.scroll_y + kLines) / kM3dNode < s_world.nodes_h ? (s_now.scroll_y + kLines) / kM3dNode : s_world.nodes_h - 1;
+        float need = to;
+        for (int ny = y0; ny <= y1; ny += 2) {
+            const float row = (float)(ny * kM3dNode);
+            for (int nx = x0; nx <= x1; nx += 2) {
+                const float h = s_world.low[ny * s_world.nodes_w + nx];
+                if (!isfinite(h)) continue;
+                const float req = h + (row - cz - keep) * 0.5f;
+                if (req > need) need = req;
+            }
+        }
+        to = need;
+    }
     level = room == s_now.room ? level + (to - level) * Ease(away > 0 ? 0.06f + 0.1f * M3dClamp(fabsf(to - level) / 200, 0, 1) : 0.15f) : to;      /* a pan up a house is fast */
     room = s_now.room;
     return level;
@@ -1423,7 +1444,7 @@ void SoeMaps3dEndFrame(uint8_t *field, unsigned number)
 
     const float distance = Distance();
     M3dCamera camera = { (float)(s_now.scroll_x + 128), (float)(s_now.scroll_y + kLines / 2), distance, (float)s_scale,
-                               (float)w / 2, (float)h / 2, ViewLevel() };
+                               (float)w / 2, (float)h / 2, ViewLevel(distance) };
     Follow(&camera);
     if (!M3dLookAt(s_shown, &camera, w, h)) return;
     if (s_shown == &s_world_model) {
