@@ -685,49 +685,68 @@ static void Pyramid(M3dModel *m, int n)
     }
 }
 
+/* How far down column n's drawing is visible before another column in the same file hides it, or kColumnTall if none does. */
+static float ColumnLimit(int n)
+{
+    float limit = (float)kColumnTall;
+    for (int k = 0; k < s_columns; k++)
+        if (s_column[k].x == s_column[n].x && s_column[k].y > s_column[n].y && (float)(s_column[k].y - s_column[n].y) < limit)
+            limit = (float)(s_column[k].y - s_column[n].y);
+    return limit;
+}
+
 /* A point of ring r of a column, `at` of kRound steps round it, 0 in the east, then the front. What faces away from us has the dots of the front. */
 static M3dVertex ColumnPoint(int n, int r, int at)
 {
     const float turn = 6.2831853f * (float)at / kRound, side = cosf(turn), front = sinf(turn);
     const float *a = kRingOf[r], x = (float)(s_column[n].x + kColumnMid) + a[1] * side, h = s_column[n].ground + 154.5f - a[0];
     const float inside = 0.98f;                                     /* the outermost dots are the ground's already */
-    float v = a[0] + a[2] * fabsf(front) * inside;
-    /* The foot of one that stands behind another one's top was never drawn: its shaft goes on. */
-    for (int k = 0; k < s_columns && r > 2; k++)
-        if (s_column[k].x == s_column[n].x && s_column[k].y > s_column[n].y && (float)s_column[n].y + v >= (float)s_column[k].y) v = (float)(s_column[k].y - s_column[n].y) - 1;
+    const float v = a[0] + a[2] * fabsf(front) * inside;
     return (M3dVertex){ x, h, (float)s_column[n].y + 154.5f + s_column[n].ground + a[2] * front, (float)(s_column[n].x + kColumnMid) + a[1] * side * inside, (float)s_column[n].y + v, front < -0.01f ? 0.6f : 1 };
+}
+
+static float ColumnFold(float y0, float v, float limit)
+{
+    if (limit >= (float)kColumnTall) return v;
+    const float max_v = y0 + limit - 1.0f, min_v = y0 + 30.0f;
+    return v > max_v ? fmaxf(min_v, 2.0f * max_v - v) : v;
 }
 
 static void Column(M3dModel *m, int n)
 {
     /* The lid, as drawn. */
     const float mx = (float)(s_column[n].x + kColumnMid), mv = (float)s_column[n].y + 14.5f, h = s_column[n].ground + 140, mz = (float)s_column[n].y + 154.5f + s_column[n].ground;
+    const float y0 = (float)s_column[n].y, limit = ColumnLimit(n);
     for (int at = 0; at < kRound; at++) {
         M3dVertex a = ColumnPoint(n, 0, at), b = ColumnPoint(n, 0, at + 1);
         a.v = mv + (a.z - mz) * 0.95f, b.v = mv + (b.z - mz) * 0.95f, a.light = b.light = 1;
         M3dTriangle(m, (M3dVertex){ mx, h, mz, mx, mv, 1 }, a, b);
     }
-    /* A step of the shaft is no taller than a tile, or the camera's depth would bend its paint. */
+    /* A step of the shaft is no taller than a tile, or the camera's depth would bend its paint.
+     * When another column hides the foot, sample 1:1 down to the cutoff and mirror back up instead of stretching the cut row. */
     for (int r = 0; r + 1 < kColumnRings; r++) {
-        const int steps = (int)((kRingOf[r + 1][0] - kRingOf[r][0]) / 16) + 1;
+        const float span = kRingOf[r + 1][0] - kRingOf[r][0];
+        const int steps = (int)(span / (limit < (float)kColumnTall && r >= 2 ? 10.0f : 16.0f)) + 1;
         for (int s = 0; s < steps; s++)
             for (int at = 0; at < kRound; at++) {
                 M3dVertex q[4] = { ColumnPoint(n, r, at), ColumnPoint(n, r, at + 1), ColumnPoint(n, r + 1, at + 1), ColumnPoint(n, r + 1, at) }, p[4];
                 for (int k = 0; k < 4; k++) {
                     const M3dVertex *a = &q[k == 1 || k == 2], *b = &q[k == 1 || k == 2 ? 2 : 3];
                     const float t = (float)(s + (k > 1)) / (float)steps;
-                    p[k] = (M3dVertex){ a->x + (b->x - a->x) * t, a->y + (b->y - a->y) * t, a->z + (b->z - a->z) * t, a->u + (b->u - a->u) * t, a->v + (b->v - a->v) * t, a->light };
+                    const float raw_v = a->v + (b->v - a->v) * t;
+                    p[k] = (M3dVertex){ a->x + (b->x - a->x) * t, a->y + (b->y - a->y) * t, a->z + (b->z - a->z) * t, a->u + (b->u - a->u) * t, r >= 2 ? ColumnFold(y0, raw_v, limit) : raw_v, a->light };
                 }
                 M3dQuad(m, p[0], p[1], p[2], p[3]);
             }
     }
-    /* What of the flames reaches past the shaft. */
-    for (int east = 0; east < 2; east++) {
-        const float x0 = mx + (east ? 15.0f : -16.0f - kPastShaft), x1 = x0 + kPastShaft + 1, y = (float)s_column[n].y, z = mz + 4;
-        const float up = s_column[n].ground + 154.5f + 4;
-        M3dQuad(m, (M3dVertex){ x0, up - kFlamesFrom, z, x0, y + kFlamesFrom, 1 }, (M3dVertex){ x1, up - kFlamesFrom, z, x1, y + kFlamesFrom, 1 },
-                (M3dVertex){ x1, up - kFlamesTo, z, x1, y + kFlamesTo, 1 }, (M3dVertex){ x0, up - kFlamesTo, z, x0, y + kFlamesTo, 1 });
-    }
+    /* What of the flames reaches past the shaft; omit when a closer column hides that flame band. */
+    if (limit > (float)kFlamesTo)
+        for (int east = 0; east < 2; east++) {
+            const float x0 = mx + (east ? 15.0f : -16.0f - kPastShaft), x1 = x0 + kPastShaft + 1, z = mz + 4;
+            const float up = s_column[n].ground + 154.5f + 4;
+            M3dQuad(m, (M3dVertex){ x0, up - kFlamesFrom, z, x0, y0 + kFlamesFrom, 1 }, (M3dVertex){ x1, up - kFlamesFrom, z, x1, y0 + kFlamesFrom, 1 },
+                    (M3dVertex){ x1, up - kFlamesTo, z, x1, y0 + kFlamesTo, 1 }, (M3dVertex){ x0, up - kFlamesTo, z, x0, y0 + kFlamesTo, 1 });
+        }
 }
 
 static void Bush(M3dModel *m, int n)

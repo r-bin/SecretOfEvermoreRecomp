@@ -18,9 +18,9 @@ Rating scale (strict): **5** nothing to do · **4** small stains · **3** visibl
 | Metric | Count |
 |---|---:|
 | Reviewed / Total | **127 / 127** |
-| Fixed & verified this audit | 9 |
-| Rating 5 / 4 / 3 / 2 / 1 (new strict, by Look) | 5 / 23 / 88 / 11 / 0 |
-| Rating 5 / 4 / 3 / 2 / 1 (new strict, by Net) | 5 / 28 / 70 / 24 / 0 |
+| Fixed & verified this audit | 10 |
+| Rating 5 / 4 / 3 / 2 / 1 (new strict, by Look) | 5 / 24 / 87 / 11 / 0 |
+| Rating 5 / 4 / 3 / 2 / 1 (new strict, by Net) | 5 / 29 / 69 / 24 / 0 |
 | Tiers: T1 (`After=3`) / T2 (`After=4`) / T3 (`Judge=4`) / T4 (flat/test) | 42 / 72 / 8 / 5 |
 
 ## Complete 127-room queue (worst → best)
@@ -30,7 +30,7 @@ Rating scale (strict): **5** nothing to do · **4** small stains · **3** visibl
 | 1 | `0x14` | 1/3 | 0/618/172 | fixed+verified | 4 | 4 | Re-verified HEAD after `d62495a` (`flat` 1.24%→0.67%, 0 holes/tears); pipes/3 globes/flyers crisp | Central study intentionally `kRoughFlat 48` (clean, no splinters); upper props solid 3D | 3 rounded `kRoughBall` globes, flyers, telescope, stove, crate/barrel free-standing | Crisp white window rays, rod shadows, 0 ghost shadows; baked smudges gone | South void matches 2D identically | Gothic outer side walls near black (systemic `kRoughHall`) | S/R verified after `d62495a` (`flat` 0.67%, no extra edits needed) |
 | 2 | `0x3B` | 2/3 | 141/441/80 | fixed+verified | 4 | 3 | 141→0 tears (`CornerOf` 4-neighbor edge connectivity in `world.c:1747`); south spikes/L-bracket absent on HEAD | Plateaus 90° OK; smooth south lava lip on HEAD | Gourds in alcove/crust dark & flat | Cool cyan lamp clashes w/ warm lava; no bounce | Smooth south edge on HEAD; NE exit clean | Continuous sloped rock walls welded (0 tears) | S renderer-code fixed (`world.c:1747`, `flat` 0.00%) |
 | 3 | `0x0F` | 2/3 | 0/3406/78 | reviewed | 3 | 3 | 0 holes/tears; pitch-black pillar caps; workbench south cut | Walls/arches crisp; crates/workbench need depth | Banner/armors/torches great; rubble flat | Lamp leaks thru outer wall (38/970,350); dark stairwell | Black band hides N alcove flames/stairs | Jagged black caps; dark east jamb | M renderer-code + quick-fix |
-| 4 | `0x2A` | 2/3 | 0/3379/112 | reviewed | 3 | 3 | 0 holes/tears; stretched orange flame streaks up back cols | Exact blocks/fire bowl crisp; pit posts stretch | N-wall niche statues flat (should detach) | 2D orange smudges remain; cool lamp whitens Dog | Clean dark pit walls | Flat black octagonal caps; cobble stretch | M renderer-code + needs-model |
+| 4 | `0x2A` | 2/3 | 0/3379/112 | fixed+verified | 4 | 4 | Stretched orange column curtains fixed (`ColumnLimit`/`ColumnFold` in `props.c`); 0 tears/holes | Exact blocks, fire bowl & 5×2 columns crisp 3D | 4 north-wall niche statues already detached `panels` (+31 px) | Clean dynamic light; cool lamp tint systemic; baked BG2 ovals authentic | Clean dark pit walls | Clean fluted shafts fading to stone plinths; authentic black lids | S renderer-code fixed (`soe_maps3d_props.c`, `flat` 0.73%) |
 | 5 | `0x78` | 2/3 | 0/3314/171 | reviewed | 2 | 3 | Border hole E gallery (442,194); 4 warped void window wedges | Stairs/hearth solid; central bay bowed | Banners/armors/gargoyles great; curtains lean | Cool lamp blows out hearth; leaks thru W wall | Void window wedges; abrupt E edge | Plumb curtains & E outer wall missing | M renderer-code + needs-model |
 | 6 | `0x06` | 2/3 | 0/3022/123 | reviewed | 3 | 2 | Crack ~630,750; skewed diamond; 8/9 spots missed summit/pit | Pyramid crisp; woods are boxy hedge walls | Tree blocks need trunk+crown; verify tiny pyramids | 2 baked obelisk shadows; plank shadows; beach cone | Water paler/greyer than 2D | Flat boxy leaf-walls on forest borders | M renderer-code + needs-model |
 | 7 | `0x05` | 2/3 | 0/2789/63 | reviewed | 2 | 3 | E cliff 448..768 torn (95 red px, max 63); black cliff-foot band | W cliff clean; E cliff & outcrops unmodelled | Crowns disconnected from dark trunks | Stepped tuft plank shadows (bug 13) | Dark unfilled band y=160..224 | E cliff transition smeared/torn | M quick-fix (trial y=160 too low) + renderer-code |
@@ -188,7 +188,8 @@ Rating scale (strict): **5** nothing to do · **4** small stains · **3** visibl
 | W1.2 | `de86462` | S (renderer-code) | `0x02` `0x03` | `ViewLevel(distance)` in `src/soe_maps3d.c` keeps visible `s_world.low` at `depth >= distance * 0.5f` | `02`/`03` P1–5 restored (47–93% diff), `02-scene`/`03-scene` 0.0% diff, `flat` `0.00%`/`0.00%`, `rooms-3d.test.mts` 14/14 |
 | W1.3 | pending | S (renderer-code) | `0x58` | `Hang()` in `src/soe_maps3d.c` allows chains above anchor; `Paint()` in `src/soe_maps3d_world.c` keeps intact `bg2_ground` behind lifted `layers: "1"` panels | `58` P1–3 idol+chains restored (14.3% diff), exit torch slivers 100% gone, `0x57`/`0x68` clean, `flat` `0.00%`, `rooms-3d.test.mts` 14/14 |
 | W1.3b | `d62495a` | R (verified) | `0x14` | Verified on HEAD (`de86462`): pipes, 3 rounded globes, flyers, telescope, stove, crate/barrel & window rays all clean | `flat` `0.67%` (< 1%, down from `1.24%`), 0 holes/tears; no extra edits needed |
-| W1.4 | pending | R (shape.json) | `0x23` | Lift 18 unlifted north/east/corridor walls + `deep:16` on `east-2` + 17 `clean behind:true` void fills in `23/shape.json` | `survey.mts 23`: jumps **1347→62 (−95.4%)**, tall **124→0**, worst **92→13 px**, `flat` `0.00%`, `rooms-3d.test.mts` 14/14 |
+| W1.4 | `f3bf4f3` | R (shape.json) | `0x23` | Lift 18 unlifted north/east/corridor walls + `deep:16` on `east-2` + 17 `clean behind:true` void fills in `23/shape.json` | `survey.mts 23`: jumps **1347→62 (−95.4%)**, tall **124→0**, worst **92→13 px**, `flat` `0.00%`, `rooms-3d.test.mts` 14/14 |
+| W1.5 | pending | S (renderer-code) | `0x2A` | `ColumnLimit()` + `ColumnFold()` + guard `kPastShaft` in `src/soe_maps3d_props.c` | `2a` P2/4/5/6/9 fixed (1.6–5.4% diff), `0x29` clean, `flat` `0.73%`, `rooms-3d.test.mts` 14/14 |
 
 ## Wave-by-wave detailed findings
 

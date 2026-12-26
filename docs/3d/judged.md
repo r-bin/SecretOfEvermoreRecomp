@@ -83,7 +83,7 @@ Coordinates are room pixels. "(code)" and "(shape)" say where the cause was foun
 | `0x27` | 3 | 3 | Black and leaf squares painted on BG2 under the skull are seen from the side, 340 to 390,96 to 176; dark bar 416,545 to 600 is the pit's eastern wall, painted black |
 | `0x28` | 2 | 3 | Of the upper flames at 1128 and 1240,1112 only the tips are seen; the hind columns' shafts end 32 px above the steps |
 | `0x29` | 2 | 3 | In the chasm on the east side a pale disc on a brown board 545,150 to 220; ledge 112 to 192,144 to 216 dim and ragged |
-| `0x2A` | 2 | 3 | Cobbles on the inner side walls of the shafts, 208 to 240,368 to 480; the four painted light spots beside the columns appear twice, 60 to 130,190 to 270 |
+| `0x2A` | 2 | 4 | Stacked columns no longer stretch orange flame curtains over hidden lower shafts (`ColumnLimit`/`ColumnFold` in `src/soe_maps3d_props.c`, 2026-12-26, `flat` 0.73%); 4 north-wall statues already detached `panels` |
 | `0x2B` | 2 | 3 | Crowns end straight at the room's border, 0 and 1104 (where the drawing ends); north-western wood 0 to 96,16 to 176 still sheared in rows (as trees it bared a black plank behind the column's slab 16 to 48,160); black strip 830,0 to 200 |
 | `0x2C` | 4 | – | Rubble beside the floor plate repeated three times in a row, 200 to 260,260; small black shreds at the great columns' feet |
 | `0x2D` | 2 | 3 | Striped brown patches below the rims further north, 384 to 416,1184 to 1210 and 830 to 870,1184; the walls between the halls are streaked; small black squares beside the heads at 160, 336 and 912 |
