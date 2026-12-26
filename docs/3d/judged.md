@@ -76,7 +76,7 @@ Coordinates are room pixels. "(code)" and "(shape)" say where the cause was foun
 | `0x20` | 3 | 4 | Looked at again beside 2D: burnt patches gone, the wood's black bushes are the game's own. In the north the wood ends on the grass in a straight line |
 | `0x21` | 3 | 3 | Dark upright streaks in the lake at 256 (the room's last column is empty on both layers); small teeth along the cave's upper edge |
 | `0x22` | 3 | 3 | Sheet only, no try: the wood's own code shapes trunk 240,20 (a trunk without a foot is a ridge) and the cuts at the pieces' edges; mist over the path 80 to 150 |
-| `0x23` | 2 | 3 | Steep dark slab 416 to 432,352 to 416; Boy at 300,500 beside the block (perspective, now shimmers) |
+| `0x23` | 2 | 4 | All 18 remaining north/east/corridor walls lifted with `behind: true` void fill and `east-2` closed (`deep: 16`, 2026-12-26): jumps 1347→62, tall 124→0, worst 92→13 px, `flat` 0.00% |
 | `0x24` | 3 | 3 | Grey spikes at the chasm's edge 500 to 545,590 to 625; columns at 512 to 560,528 to 608 have feet a step before the shaft (as cards they tore the torch between them) |
 | `0x25` | 3 | 4 | All banks from faces, also behind the huts; the palms stand on their trunks, the leaves lie on the banks. Seen from 24 places; `flat` 0.00 to 0.19 % in five. The cold pits smoke on purpose: the game paints smoke over them. Left: leaves of the great bush at 610,690 drawn out along its western edge |
 | `0x26` | 3 | 3 | The black shard in the western gourd is a leaf tip on BG1, 80 to 96,96 to 112, that the flat picture draws over it too; the gourd's body takes both layers, no line parts them. Rest of the room good |

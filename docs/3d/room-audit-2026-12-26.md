@@ -18,9 +18,9 @@ Rating scale (strict): **5** nothing to do · **4** small stains · **3** visibl
 | Metric | Count |
 |---|---:|
 | Reviewed / Total | **127 / 127** |
-| Fixed & verified this audit | 8 |
-| Rating 5 / 4 / 3 / 2 / 1 (new strict, by Look) | 5 / 22 / 89 / 11 / 0 |
-| Rating 5 / 4 / 3 / 2 / 1 (new strict, by Net) | 5 / 27 / 70 / 25 / 0 |
+| Fixed & verified this audit | 9 |
+| Rating 5 / 4 / 3 / 2 / 1 (new strict, by Look) | 5 / 23 / 88 / 11 / 0 |
+| Rating 5 / 4 / 3 / 2 / 1 (new strict, by Net) | 5 / 28 / 70 / 24 / 0 |
 | Tiers: T1 (`After=3`) / T2 (`After=4`) / T3 (`Judge=4`) / T4 (flat/test) | 42 / 72 / 8 / 5 |
 
 ## Complete 127-room queue (worst → best)
@@ -35,7 +35,7 @@ Rating scale (strict): **5** nothing to do · **4** small stains · **3** visibl
 | 6 | `0x06` | 2/3 | 0/3022/123 | reviewed | 3 | 2 | Crack ~630,750; skewed diamond; 8/9 spots missed summit/pit | Pyramid crisp; woods are boxy hedge walls | Tree blocks need trunk+crown; verify tiny pyramids | 2 baked obelisk shadows; plank shadows; beach cone | Water paler/greyer than 2D | Flat boxy leaf-walls on forest borders | M renderer-code + needs-model |
 | 7 | `0x05` | 2/3 | 0/2789/63 | reviewed | 2 | 3 | E cliff 448..768 torn (95 red px, max 63); black cliff-foot band | W cliff clean; E cliff & outcrops unmodelled | Crowns disconnected from dark trunks | Stepped tuft plank shadows (bug 13) | Dark unfilled band y=160..224 | E cliff transition smeared/torn | M quick-fix (trial y=160 too low) + renderer-code |
 | 8 | `0x2B` | 2/3 | 0/1487/64 | reviewed | 2 | 3 | NW wood 0..96,16..176 crumpled (353 red px, max 64) | Temple stairs/blocks solid; wood boxy | Autumn trees need rounded crowns | Cyan lamp bleed thru E rock (1102,382); detached shadows | Thin dark slot behind x=160/830 plinths | Razor-cut border foliage at x=0/1104 | M quick-fix (rough.inc NW wood) + renderer-code |
-| 9 | `0x23` | 2/3 | 0/1347/92 | reviewed | 2 | 3 | 2,503 red px in p1-p3 (max 92); warped slab 416,352..416 | Most cuboids crisp; passage-end-right twisted | Wall torches/urns clean; jambs flat | Clean lamps; crushed black front walls | Minor thin blue strip under south wall | Pitch-black jambs & gold cornice wrap | M needs-model (shape.json) + renderer-code |
+| 9 | `0x23` | 2/3 | 0/1347/92 | fixed+verified | 4 | 4 | Jumps 1347→62 (−95.4%), tall 124→0, worst 92→13 px (`23/shape.json` lift+clean behind) | All walls, hall corners, `east-1`/`east-2` crisp 90° cuboids | Wall torches/urns clean; jambs flat | Clean lamps; crushed black front walls (systemic) | Pure black void behind lifted walls (`clean behind:true`) | Crisp gold cornice trim & vertical `east-2` corner | R needs-model fixed (`23/shape.json` → `shapes.inc`, `flat` 0.00%) |
 | 10 | `0x6B` | 2/3 | 0/1218/51 | reviewed | 3 | 3 | Waterfall crest shards (p2); NW cliff fans (p3/5/7 2D VRAM bug) | Ravine banks/ridges pinched, not crisp cliffs | Dry shrubs/fossils flat | Good lamp; dark square pocket beside rainbow | Black void round rainbow; N edge Boy clipped | Smeared vertical ridge flanks | M quick-fix (NW cliff) + cliffs.mts + water.c |
 | 11 | `0x29` | 2/3 | 0/1155/104 | reviewed | 3 | 3 | 0 mag / 0 red; tiny shrine wing tris; floor plates flat | Hall/cols/plates solid; shrine lids black | Wall statues & torches clean cards | Best light in B02; Dog shimmers behind W wall | Pitch-black chasm hides disc 545,150 | Flat black shrine/col caps need rim | M quick-fix + renderer-code (black cap rim) |
 | 12 | `0x2F` | 2/3 | 0/1141/46 | reviewed | 3 | 2 | 0 mag / 0 red; N river cliff fans; jagged awning edges | kRoughTree h=64 turns woods into Lego brick cubes | Bone carts flat cards; awnings need slant roofs | Strong hearth/lamp; stepped bush shadows; still river | Boy clipped at N river edge; pits crisp | Razor-flat forest cube walls; cliff smear | S renderer-code (tree.c/water.c) + needs-model |
@@ -188,6 +188,7 @@ Rating scale (strict): **5** nothing to do · **4** small stains · **3** visibl
 | W1.2 | `de86462` | S (renderer-code) | `0x02` `0x03` | `ViewLevel(distance)` in `src/soe_maps3d.c` keeps visible `s_world.low` at `depth >= distance * 0.5f` | `02`/`03` P1–5 restored (47–93% diff), `02-scene`/`03-scene` 0.0% diff, `flat` `0.00%`/`0.00%`, `rooms-3d.test.mts` 14/14 |
 | W1.3 | pending | S (renderer-code) | `0x58` | `Hang()` in `src/soe_maps3d.c` allows chains above anchor; `Paint()` in `src/soe_maps3d_world.c` keeps intact `bg2_ground` behind lifted `layers: "1"` panels | `58` P1–3 idol+chains restored (14.3% diff), exit torch slivers 100% gone, `0x57`/`0x68` clean, `flat` `0.00%`, `rooms-3d.test.mts` 14/14 |
 | W1.3b | `d62495a` | R (verified) | `0x14` | Verified on HEAD (`de86462`): pipes, 3 rounded globes, flyers, telescope, stove, crate/barrel & window rays all clean | `flat` `0.67%` (< 1%, down from `1.24%`), 0 holes/tears; no extra edits needed |
+| W1.4 | pending | R (shape.json) | `0x23` | Lift 18 unlifted north/east/corridor walls + `deep:16` on `east-2` + 17 `clean behind:true` void fills in `23/shape.json` | `survey.mts 23`: jumps **1347→62 (−95.4%)**, tall **124→0**, worst **92→13 px**, `flat` `0.00%`, `rooms-3d.test.mts` 14/14 |
 
 ## Wave-by-wave detailed findings
 
