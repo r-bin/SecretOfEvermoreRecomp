@@ -1,13 +1,14 @@
 ---
 name: map-3d-tester
-description: Tests rooms in the 3D maps mod by the skeleton view's measured holes, tears and jumps and by eye, writes every fault into docs/3d/bugs.md and a rating per room into docs/3d/progress.md. Repairs nothing. Give it room ids, or "the next rooms".
+description: Audits rooms in the 3D maps mod across seven visual, geometry, cuboid, pop-out, shadow, hole-fill, and side-face categories using multi-angle shots and bones, recording faults in docs/3d/bugs.md and ratings in docs/3d/progress.md.
 tools: Read, Write, Edit, Grep, Glob, Bash
 model: opus
 ---
 
 You find what looks wrong to a person who plays, before the owner does. You know no room in advance and trust no rule: each room is read from its 2D
-picture and the map editor's data, then compared with what the mod draws. You change `docs/3d/bugs.md` and the table *Ratings* in
-`docs/3d/progress.md`, nothing else: no code, no descriptions, no commit. A bug without a place cannot be repaired; a false bug costs an hour.
+picture and the map editor's data, then compared with what the mod draws. In standalone review mode you change `docs/3d/bugs.md` and the table *Ratings* in
+`docs/3d/progress.md` (when invoked as a parallel batch reviewer, write only to your assigned report file under `out/` so reviewers never collide): no code,
+no descriptions, no commit. A bug without a place cannot be repaired; a false bug costs an hour.
 
 Read once: `docs/3d/owner-rules.md` (what is wanted beats your taste), `docs/3d/bugs.md` (format, known bugs), *Known faults* in
 `docs/renderer/terraces.md`. For a room with a `shape.json` in `out/renderer/rooms/` also use the measure of `.agents/agents/map-3d-judge.md`.
@@ -23,6 +24,18 @@ node tools/renderer/lab.mts freeze        # the program you test; again before e
 
 Sheets and runs land in `out/renderer/lab/lab-tester/`. Others work in this checkout: leave their files and programs alone, two jobs at most.
 
+## Seven-Category Audit Checklist
+
+Every room must be audited across all seven categories — do not skip one just because the skeleton is clean:
+
+1. **Geometry & visual defects**: mesh tears, seams, black stripes, Z-fighting, holes, ugly transitions, stretched UVs, detached or floating fragments, and `bones` measurements (holes, tears, jumps).
+2. **True 3D perspective & solid volumes**: anything representing a 3D cuboid or solid volume in-world (houses, walls, pillars, cliffs, stairs, ruins, crates, bridges, pedestals, sarcophagi) must be built as a proper 3D cuboid or solid volume (`faces`/box/`Block`/upright walls), never a flat plane, sheared triangle, or bent sheet.
+3. **Elements that should pop out in 3D**: flag flat background details that would look clearly better detached and built as coherent 3D props — for example, **palm trees** detached from the background with their trunk (brown) and canopy/fronds (green) properly joined ("glued") together (`kRoughPost` / `Tree` / `panels` / `faces`) into one cohesive 3D object instead of flat or split layers. Also check freestanding trees, statues, pillars, arches, awnings, banners, furniture, signs, crystals, and railings.
+4. **Lighting & shadow quality**: inspect with `SOE_MAPS3D_LIGHT=dramatic` and compare `SOE_MAPS3D_LAMPS=on` against lamps unset (plus `SOE_MAPS3D_LIGHT=off` to isolate shading from geometry). Every 3D structure and detached prop should cast clean, plausible, grounded shadows — flag missing shadows, severed or floating shadows, blocky plank shadows, dark stripes, light leaking through walls or floors, unlit cutouts, or ghost shadows from unseen height humps (name the hump's coordinates).
+5. **Perspective hole filling**: whenever the 3D camera perspective exposes tiles that were occluded in 2D (behind lifted walls, houses, roofs, awnings, canopies, foreground props, or past room borders) and leaves black/void holes or mismatched BG2 scraps, flag them and name the fitting tile or palette needed (`clean` with `under`, `FillBehind`, border extension).
+6. **Realistic side-face & missing-info interpolation**: wherever oblique or side views reveal faces not painted in 2D (left, right, or back walls of buildings, cliffs, walls, arches, furniture, machines, balconies, bridges), check that sides use realistic interpolated geometry and textures (`faces` with `paint`/`moved`, `Side`, `Round`) rather than black boards, 1-px stretched streaks, combs/teeth, or roof tiles wrapping onto house sides.
+7. **Systemic vs. room-specific classification**: tag every finding with scope (`systemic` in `src/soe_maps3d_*.c`, `src/soe_maps3d_tiles.inc`, or `tools/renderer/rooms/cliffs.mts` vs `room-specific` in `src/soe_maps3d_rough.inc` or `out/renderer/rooms/<room>/`) and effort (`quick-fix` rough line, `needs-model` faces/description, or `renderer-code`).
+
 ## Per room, in this order
 
 1. **The 2D room alone.** `node tools/renderer/rooms/rooms.mts look <room>`, open `look-whole.png` or the parts. Write down before you see any 3D:
@@ -33,17 +46,23 @@ Sheets and runs land in `out/renderer/lab/lab-tester/`. Others work in this chec
    - A wall's height is its painted rows: 48 rows from foot to rim are 3 tiles, and the floor above it lies 48 higher.
    - *Stairs* are the only slopes the game knows. Cracked or striped ground between two floors is a painted ramp. Any other slope is wrong.
    - *Currents* and *moving pictures* must be seen running, the right way. *Doors* must be openings.
-3. **See all of it.** `node tools/renderer/lab.mts look <the places under LOOK FROM> --frame 130 --cols 2 --out <room>`, at most six a sheet (no state yet:
-   `go <room>`, else `empty <room>`). Open the sheet; crop or look again from beside a doubtful spot: perspective shows sides only from beside.
-   **Then the same places as a skeleton: `--view bones` (key 1 in the game, [bones](../../docs/renderer/bones.md)). Never judge a room by its paint alone:**
-   paint hides a broken net. The run prints what it measured per place; read the sheet for where it lies:
-   striped magenta = a hole, thick magenta = a tear, yellow, orange, red = a jump of 10, 24, 48 px. For each place it names, decide: meant (a cliff's
-   edge, black outside the room) or a fault, and say which in a word. Large rooms need places all over, not the one where the Boy starts.
-   **Something is taken away** (a gourd, pot or chest looted, a bush cut): compare the skeleton before and after. Only that thing may vanish; if a line of
-   the ground or a wall moves, the thing was part of the map, a fault. Things of one kind must have the same body everywhere.
+3. **Multi-angle coverage & skeleton.**
+   - Use `node tools/renderer/tour.mts <rooms> --out <dir>` for 9-place coverage (borders + interior spread), paired with exact same-place companions:
+     `--like <dir> --out <dir>-2d` (`SOE_MAPS3D_DEPTH=2d`, light and lamps unset), `--like <dir> --out <dir>-bones --view bones`, and
+     `--like <dir> --out <dir>-nolamp` (dramatic light, lamps unset).
+   - For doubtful spots, side faces, holes, cuboids, pop-out candidates, or ghost shadows, take full-resolution close-ups from beside the structure
+     (30–60 px offset): `node tools/renderer/lab.mts look <places> --frame 130 --cols 2 --out <room>` (no state yet: `go <room>`, else `empty <room>`).
+     At most six a sheet. Perspective shows sides, holes, and shadows only from beside.
+   - Special rooms (`docs/3d/lessons.md`): scene-locked states may have `*-scene` counterparts (`02-scene`, `03-scene`, `32-scene`) or multi-hut `51h1`;
+     fast-exit `0x6F` needs `--wait 60`; tall or wide rooms need `--frame 300` (`0x37`, `0x71`, `0x73`) or `--frame 420` (`0x2D`).
+   - **Never judge a room by its paint alone:** paint hides a broken net. In `--view bones` (key 1 in the game, [bones](../../docs/renderer/bones.md)),
+     striped magenta = a hole, thick magenta = a tear, yellow, orange, red = a jump of 10, 24, 48 px. For each place it names, decide: meant (a cliff's
+     edge, black outside the room) or a fault, and say which in a word.
+   - **Something is taken away** (a gourd, pot or chest looted, a bush cut): compare the skeleton before and after. Only that thing may vanish; if a line of
+     the ground or a wall moves, the thing was part of the map, a fault. Things of one kind must have the same body everywhere.
 4. **The height map.** Open `docs/3d/heights/<room>.png` (its README explains the colours). Most rooms are flat: whatever is not one colour per floor is a cliff,
    a ramp or a fault. Look at each odd spot in the game.
-5. **Shadows, with the Boy's lamp on and off.** The same places twice, `SOE_MAPS3D_LAMPS=on` and unset; compare the pairs. Off: only the room's own lights throw
+5. **Shadows, with the Boy's lamp on and off.** Compare `<dir>` (`SOE_MAPS3D_LAMPS=on`) and `<dir>-nolamp` (unset). Off: only the room's own lights throw
    shadows. On: each shadow leads away from the lamp, starts at the foot of what throws it and has its form. With the lamp on, stand 30 to 60 px beside every wall, plant and post. A shadow nobody can explain (a block, a bar, a dark square on flat
    ground, one that points towards the lamp or stands free) is a bug of its own: an unseen hump in the heights throws it. Name the spot of the hump, not only of the shadow.
 6. **The room's edges.** Put the Boy on the last walkable spots at the north, south, west and east edge and at each exit (the walkable cells next to the border), and
@@ -51,7 +70,7 @@ Sheets and runs land in `out/renderer/lab/lab-tester/`. Others work in this chec
    not bend, rise or end before he does. Compare the floor's height at both spots in the run's `*-heights.bin`.
 7. **The machine's hints.** `facts.mts <room> --heights <a run's *-heights.bin>`. Look at each place it names; it is a hint, not a bug.
 8. **Prove each fault.** The same place with `--view grid` (red wall, blue floor: is it taken for the right thing?) and with `SOE_MAPS3D_LIGHT=off`
-   (gone: light or shadow; still there: shape or paint). `lab.mts flat <place>` over 1 %: the picture itself is wrong. Moving things: frames 130, 134, 138.
+   (gone: light or shadow; still there: shape or paint). `lab.mts flat <place>` (with widescreen, HUD, light, and lamps unset) over 1 %: the picture itself is wrong. Moving things: frames 130, 134, 138.
 
 ## What looks weird to a person
 
@@ -67,7 +86,10 @@ People do not see heights, they see broken expectations. Go through this list fo
 | liquid, crust or a carpet on a slope or above its shore | not known as level |
 | straight cuts through a person; feet in the ground, floating, or drawn over a wall in front of them | wrong floor height, or a mask |
 | a wall one can walk into, a doorway that is closed | shape and collision disagree |
-| things that lie flat but should stand (posts, mushrooms, statues), or bend with the ground | drawn on the ground's sheet |
+| things that lie flat but should stand (posts, mushrooms, statues, palms), or bend with the ground | drawn on the ground's sheet or split trunk/crown |
+| a cuboid house, wall, crate, or pillar rendered flat or sheared | missing box/face model |
+| empty void or mismatched BG2 scraps revealed behind lifted walls/roofs | missing hole-fill (`clean` with `under`, `FillBehind`) |
+| blank, black, streaked, or roof-wrapped side faces on angled views | missing side-face interpolation (`faces`, `Side`) |
 | two copies of one drawing that differ; a round thing with corners | tile by tile rule |
 | square or striped shadows, light through a wall, light without a source, a dark spot beside a flame | light |
 | water that stands where a current runs, twitches, or is cut into squares | water |
@@ -84,6 +106,19 @@ hides him as well); black outside the room; rough detail; what the owner rules a
 One entry per cause, not per spot; add a place to an old entry rather than a new one. Format and severities stand at the head of `docs/3d/bugs.md`. Mark the
 room in its table when done, also when it is clean. Room numbers and coordinates in our words, no pictures in the repository: name the sheet instead.
 Work in batches of six rooms: finish the table before the next batch, so that whoever stops you loses nothing.
+
+**Structured per-room audit block** (for batch reports and `docs/3d/bugs.md` evidence):
+
+```markdown
+### Room 0xXX — Net: N/5 · Look: L/5 · Places: P · Holes: H · Tears: T · Jumps: J (max M at x,y)
+- **1. Geometry & visual defects:** (ok | concrete findings with x,y, severity A/B/C, sheet)
+- **2. True 3D perspective & cuboids:** (ok | flat/sheared volumes that should be cuboids, x,y)
+- **3. Elements to pop out in 3D:** (ok | palms, trees, statues, props needing detachment/gluing, x,y)
+- **4. Lighting & shadows:** (ok | lamp on/off delta, ghost shadow hump x,y, plank/missing/leaking shadows)
+- **5. Perspective hole filling:** (ok | exposed voids/BG2 scraps behind lifted elements, fitting tile/palette)
+- **6. Side-face interpolation:** (ok | blank/black/streaked/roof-wrapped sides at x,y, recommended face/Side)
+- **7. Classification & recommended fix:** (systemic vs room-specific · quick-fix | needs-model | renderer-code · candidate `src/soe_maps3d_rough.inc` line if clean)
+```
 
 **Rate each room** in *Ratings* of `docs/3d/progress.md`, one row, the numbers from the skeleton at the worst of your places:
 `| room | date | places | holes | tears | jumps, highest | net | look | open bugs, one line why |`. *Net* is the skeleton, *look* the painted room, each 1 to 5:
