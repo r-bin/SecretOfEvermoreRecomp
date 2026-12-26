@@ -21,28 +21,16 @@ An entry:
 ## Open
 
 ### 2. Dark rectangles and bars lie on flat ground or rock  (B)
-- **Where:** `0x25` at 553,360 (bar beside the palm), 440,320 (east of the hut); `0x36` at 265,286 (stone floor; its hump is the column 256,272 to 284, one node wide and 96 high); `0x18` edges of the great web floor and the bridge south of it at 130,470 and 210,470 (stand at 148,428); `0x2D` beside the tops of the wall pillars at 373,342, 532,402 and 620,407 (stand at 560,352); `0x0D` dark rectangles on the flagstones at 480,390 and 512,395 (first view)
+- **Where:** `0x36` at 265,286 (stone floor; its hump is the column 256,272 to 284, one node wide and 96 high); `0x18` edges of the great web floor and the bridge south of it at 130,470 and 210,470 (stand at 148,428); `0x2D` beside the tops of the wall pillars at 373,342, 532,402 and 620,407 (stand at 560,352); `0x0D` dark rectangles on the flagstones at 480,390 and 512,395 (first view)
 - **2D shows / 3D shows:** plain ground / dark boxes with straight edges
 - **Proof:** light off: still there; sheets 25-o-p, 25-c, 36-a-p, 5b-b-p-2, 5b-a-p-2, z1
 - **Likely cause:** a single cell or row stands lower or higher than its neighbours, and the step's side is filled dark, as in bug 1
-
-### 3. A palm's crown is torn from its trunk and smeared  (B)
-- **Where:** `0x25` at 658,572 (stand at 816,652 or 700,560)
-- **2D shows / 3D shows:** crown on a trunk / the crown leans to the left as a stretched sheet, a second rag of it hangs over the bush below; from other places the same palm is whole
-- **Proof:** grid: crown cells hang between two levels; sheets 25-p-2, 25-g-p, 25-c
-- **Likely cause:** canopy pulled over the terrace's step: crown and trunk take their height from different grounds
 
 ### 4. A person beside a cliff is cut to a thin strip  (A)
 - **Where:** `0x25` woman at 439,457 (stand at 252,508); `0x23` the Boy at 300,500 beside the block to his right: a strip of him is left; a foe at 111,460 (stand at 176,548); `0x19` the Boy at 400,624 beside a hedge: half of him is left; `0x2A` the Boy at 576,548 beside a pillar
 - **2D shows / 3D shows:** the whole woman / a strip 4 px wide
 - **Proof:** seen at frames 130 and 134; sheets 25-b-p, 25-x-p. The Boy at 444 to 456,456 is whole when the camera is over him, so it needs the side view
 - **Likely cause:** the rising cliff cell she touches hides her from the west; her sprite should win against the cell she stands in
-
-### 5. The hollow behind a hut is painted in slabs  (C)
-- **Where:** `0x25` at 644,270 and 540,560 (stand at 700,200 and 700,560)
-- **2D shows / 3D shows:** the hut covers it / once the hut stands lower on the screen, upright dark slabs with squares of ground between them
-- **Proof:** light off: still there; sheet 25-o-p
-- **Likely cause:** what lies behind the taken-out hut is filled tile by tile
 
 ### 6. Standing flowers leave stripes above or behind them, some are only stripes  (B)
 - **Where:** `0x36` 170,350 and 120,340; `0x38` 487,745, 270,880; `0x5B` 437,408 (dark square behind the flower); `0x4F` blue flowers 290,300 and 120,330, 270,330 (stand at 276,340, 448,368): only thin stalks, beside one an upright slab of sand that lights up in the lamp; `0x4F` all five blue flowers, the ground under the one at 290,310 rises to 16
@@ -55,12 +43,6 @@ An entry:
 - **2D shows / 3D shows:** separate leaves / leaf dots stretched three to five times, slanting
 - **Proof:** sheets 36-a-p, z1
 - **Likely cause:** the edge of the bed falls to the ground within one cell and one sheet spans it
-
-### 8. A cold fire pit smokes  (C)
-- **Where:** `0x25` 384,497 (stand at 252,508)
-- **2D shows / 3D shows:** grey ashes without a flame / a grey puff over it
-- **Proof:** sheet 25-b-p
-- **Likely cause:** the tile table takes the pit for a burning one
 
 ### 9. Dark leaves in the foreground cover things and people that 2D leaves free  (B)
 - **Where:** `0x41` gourd at 492,519 gone from 632,444, the Dog at 268,520 more than half hidden from 288,520, the Boy at 224,236 half hidden; `0x05` crowns lean over the sand at 400,636
@@ -452,6 +434,8 @@ rows at the height of the floor one stands on. The lamp hangs 20 above the floor
 | Bug | Commit |
 |---|---|
 | 2. The bars over rock and leaves, the teeth and the wedge, `0x5B` only | the one of 2026-12-26, "The volcano's top": its cliffs from faces |
+| 2. Dark bars beside the palm and the hut, 3. the torn crown of a palm, 5. slabs in the hollow behind a hut, all `0x25` | the one of 2026-12-26, "The village's banks" |
+| 8. A cold fire pit smokes, `0x25` | no bug: the game paints smoke over the cold pit, ours replaces the painted strokes ([smoke.md](../renderer/smoke.md)) |
 | 103. The dark weave over the gratings, `0x73` | no bug: the bricks come and go with the game's steam, and 2D shows the same in the same frame |
 | 78. The slab of earth beside the path, 85. holes in the temple's terraces, 150. foreign ground and dark teeth along its upper rim, all `0x69` | the one of 2026-12-26, "Two more cliff rooms": the temple from faces, and the path goes down where its bank does |
 | 10. Withered plants with yellow blossoms burn like torches (`0x67`) | gone when the rooms were judged on 2026-12-25; which commit cured it was not looked up |

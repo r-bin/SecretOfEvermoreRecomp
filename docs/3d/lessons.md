@@ -192,3 +192,5 @@ nothing to do with it. Found by a build with `-fsanitize=address`; then the line
 - **`clean` on BG2 does nothing by itself.** It says what lies under a dot that is taken away: a face or a `gone` entry has to take it first.
 - **Steam, lava and water move: compare the same frame with 2D before calling a dark bar a fault** (`0x73`).
 - **A picture repeats itself but for a sparkle of a dozen dots** (0.1 %). Is it more, or elsewhere in a second run, look; is it that, the change did not do it.
+- **Before calling something a fault, read what the page of that module says about it.** The cold pits' smoke stood in two lists as a fault; the game paints it, and [smoke.md](../renderer/smoke.md) said so.
+- **One thing wrong in a room full of general rules: describe only that thing** (`partly`, [faces.md](../renderer/faces.md#described-in-part)). The village's huts, palms and bushes were right already.

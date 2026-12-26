@@ -14,7 +14,7 @@ stay flat sprites, and the game notices nothing of it. Imperfections are fine; a
 | Light: flames, glowing and bubbling lava, spells, windows, act 4 weapons; ray-traced shadows | works | [light](../renderer/light.md) |
 | Shadows of clouds outdoors | works | [light](../renderer/light.md) |
 | Weather, sun, fog, sunbeams, sand, small animals | works, without sound | [weather](../renderer/weather.md) |
-| Terraces: levels, ramps, equally tall cliffs, walkways and pipes one passes under | `0x07` `0x25` `0x3B` `0x3D` `0x3F` `0x65`, the path of `0x69`; `0x59` `0x5A` `0x5B` `0x67` and the temple of `0x69` from faces | [terraces](../renderer/terraces.md) |
+| Terraces: levels, ramps, equally tall cliffs, walkways and pipes one passes under | `0x07` `0x25` `0x3B` `0x3D` `0x3F` `0x65`, the path of `0x69`; `0x59` `0x5A` `0x5B` `0x67`, the banks of `0x25` and the temple of `0x69` from faces | [terraces](../renderer/terraces.md) |
 | A giant one walks through, tar as a liquid | `0x67` | [giants](../renderer/giants.md) |
 | Gourds, raptor bushes, crystals, flowers, mushrooms and fire pits stand on their own, in every room | works | [props](../renderer/props.md) |
 | Painted people flat like the Boy; statues, buttresses and trees from flat pieces; temples and mazes from exact blocks | people in every room; the rest in `0x08` `0x1C` `0x1D`; blocks in `0x2A` `0x2B` `0x2C` `0x55` `0x56` `0x57`; bridges and platforms over a dark depth in `0x16` `0x17` `0x1A` `0x48` | [panels](../renderer/panels.md) |
@@ -71,10 +71,10 @@ pipes and wall pipes are round, the lift's platform is a step higher, the liftin
 `0x54` shows a planter's paint on the sides of its walls; `0x6F` could not be seen, one leaves it at once, so it has no windows yet.
 
 **Asked by the owner on 2026-12-24, still open:** the halls inside the temple (`0x24` `0x28` `0x29` `0x2D`; `0x2A` and `0x2C` are done) as plain cuboids like its outside, which also holds the bugs 86 and 88 to 95 (the chasms are done); a root bank among ferns that bulges too much (room not found yet: one of `0x38` `0x41` `0x5B` `0x5C` `0x25` `0x26` `0x36`); the legs of the bug in `0x67`, and who walks beneath them still pops up at times; the mouth of the arch in
-`0x59` at 700,250; upright sides also in `0x07` `0x25`. Then the suspicious [height maps](heights/README.md): `0x06` `0x0D` `0x19` `0x1D` `0x28` `0x69` `0x76`.
+`0x59` at 700,250; upright sides also in `0x07`. Then the suspicious [height maps](heights/README.md): `0x06` `0x0D` `0x19` `0x1D` `0x28` `0x69` `0x76`.
 
 1. The next batches by how many tiles they explain: `6f 17 79`, then `5d 07 64`. With them 40 rooms cover 90 % of all cells of the game.
-2. Space for the rooms that have only their things: `0x04` `0x25` `0x36` `0x3F` `0x4A` `0x51` `0x5C` `0x77`.
+2. Space for the rooms that have only their things: `0x04` `0x36` `0x3F` `0x4A` `0x51` `0x5C` `0x77`.
 3. The faults below.
 
 Asked by the owner on 2026-12-23: **bump maps for tiles.** Since 2026-12-25 there is a first form of it for the whole picture ([light.md](../renderer/light.md), *Relief*); per tile and class it is still open. Possible without new art. `Rays` in `src/soe_maps3d_light.c` has a surface normal per game

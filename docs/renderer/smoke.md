@@ -4,7 +4,7 @@ Fires in the mod [3D maps](../mods/maps3d.md) smoke (`src/soe_maps3d_smoke.c`, o
 animation: smoke rises because it is hot, curls, drifts with the wind and is torn along by whoever walks through it. Drawing only; the game knows nothing of it.
 
 **Where:** fire pits, burning or cold, and wide beds of embers such as hearths (less than half as strong). Every other warm flame that is
-no candle (a torch) sends up a thin thread of it, beginning above the flame. Up to ten at once, on and near the screen. The cold pit has its smoke painted on; those
+no candle (a torch) sends up a thin thread of it, beginning above the flame. Up to ten at once, on and near the screen. The game paints smoke over the cold pit, so it smokes here too, on purpose; the painted
 strokes are darkened into the ashes, so there are not two smokes. The shining marks of the test map `0x15` are paint, not fire: they send up none (`kLightSpark`).
 
 **How one frame goes.** Every plume has an upright pane of air, 48 x 96 game pixels, facing us:

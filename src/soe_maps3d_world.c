@@ -1537,6 +1537,7 @@ static int Measure(M3dWorld *w, int room, const uint16_t *vram, uint32_t tiles1,
     M3dBoss(w, room, vram, tiles1, cgram, hangs);
     M3dPropsRings(w);
     M3dGiant(w, room, vram, tiles1, tiles2, cgram, hangs);
+    M3dShapePart(w);
     FindLedges(w, ledge);
     Occupy(w, hangs, ledge);
     OccupyHuts(w);
@@ -1564,7 +1565,7 @@ static int Measure(M3dWorld *w, int room, const uint16_t *vram, uint32_t tiles1,
     free(laid);
     free(leaves);
     free(paint);
-    if (w->described) M3dShapeStands(w, room);
+    if (w->described || w->partly) M3dShapeStands(w, room);
     w->measured++;
     return 1;
 }

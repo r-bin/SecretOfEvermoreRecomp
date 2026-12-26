@@ -118,7 +118,7 @@ enum { kFloorAt, kPoolAt, kWallOn, kRampAlong, kBankUp, kDomeOver, kConeOver, kE
  * rows with their heights, how far it reaches down.
  * `layers`: 1 BG1, 2 BG2, 4 a tree's crown, 8 painted on BG2 but no ground, 16 an animal or a person, 32 a roof someone stands on. A wall's further numbers: how deep the block behind it
  * is, how high at its back, 1 for a top nobody painted. */
-typedef struct Described { uint8_t room, kind, layers; uint16_t area, areas, foot, feet; float v[6]; } Described;
+typedef struct Described { uint8_t room, kind, layers; uint32_t area; uint16_t areas; uint32_t foot; uint16_t feet; float v[6]; } Described;
 #include "soe_maps3d_shapes.inc"
 
 static int Inside(const Described *d, float x, float y)
@@ -201,10 +201,17 @@ static void Beneath(M3dWorld *w)
     }
 }
 
+static int Partly(int room)
+{
+    for (size_t i = 0; i < sizeof kPartly; i++) if (kPartly[i] == room) return 1;
+    return 0;
+}
+
 int M3dShapeRoom(M3dWorld *w, int room)
 {
     const int n = w->nodes_w * w->nodes_h;
     int any = 0;
+    w->partly = 0;
     memset(w->meant, 0, (size_t)n), memset(w->beside, 0, (size_t)n * sizeof *w->beside);      /* also of a room nobody described: M3dHallBehind adds to them */
     for (size_t k = 0; k < sizeof kDescribed / sizeof *kDescribed; k++) {
         Described entry = kDescribed[k], *d = &entry;
@@ -257,7 +264,19 @@ int M3dShapeRoom(M3dWorld *w, int room)
             else if (hidden && w->meant[node] & 4) w->beside[node] = (to / w->cells_w * 4 - y) * w->nodes_w + to % w->cells_w * 4 - x;      /* behind a wall */
         }
     }
-    return any;
+    if (!any || !Partly(room)) return any;
+    memset(w->meant, 0, (size_t)n);          /* the general rules ask it, too, and mean their own marks */
+    w->partly = 1;
+    return 0;
+}
+
+void M3dShapePart(M3dWorld *w)
+{
+    for (int i = 0; w->partly && i < w->nodes_w * w->nodes_h; i++) {
+        if (isnan(w->said[0][i])) continue;
+        w->low[i] = w->said[0][i];
+        if (!w->cover[i] || w->high[i] < w->low[i]) w->high[i] = w->low[i];
+    }
 }
 
 void M3dShapeStands(M3dWorld *w, int room)

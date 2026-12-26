@@ -181,7 +181,8 @@ int M3dFaceTakes(const M3dWorld *w, int x, int y, int layer)
 {
     if (!s.faces || !s.bytes || w->flat || x < 0 || y < 0 || x >= w->w || y >= w->h) return 0;
     const size_t i = (size_t)y * (size_t)w->w + (size_t)x;
-    return s.takes[i >> 2] >> ((i & 3) * 2 + (size_t)layer) & 1;
+    /* The room before may have been smaller, and this one takes nothing. */
+    return i >> 2 < s.bytes && s.takes[i >> 2] >> ((i & 3) * 2 + (size_t)layer) & 1;
 }
 
 static void Read(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2)
@@ -208,7 +209,7 @@ void M3dFacesPaint(const M3dWorld *w, M3dTexture *t, const uint16_t *vram, uint3
     if (!s.faces || t->h < s.tall) return;
     const int fresh = s.read != w->measured;
     if (fresh) {
-        if (n > s.dots) free(s.dot), s.dot = malloc(n), s.dots = s.dot ? n : 0;
+        if (n > s.dots) free(s.dot), s.dot = calloc(n, 1), s.dots = s.dot ? n : 0;         /* no face covers all of it */
         if (!s.dots) { s.faces = s.bars = 0; return; }
         Read(w, vram, tiles1, tiles2);
         s.read = w->measured;

@@ -58,6 +58,8 @@ a clean patch of that size is repeated over `to`. Holes without a fill get the n
   "things": [], "notes": [] }
 ```
 
+With `"partly": true` beside `room` the room keeps all general rules, and only what is named here changes ([faces.md](../renderer/faces.md#described-in-part)).
+
 **Later shapes overwrite earlier ones**, so go from large to small. What no shape covers keeps a first guess (floor levels from stairs).
 
 | Kind | Fields | Heights |

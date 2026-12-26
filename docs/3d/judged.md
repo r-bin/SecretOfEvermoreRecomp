@@ -11,14 +11,14 @@ the left, 3D on the right) and did not know what had been repaired. After them f
 | Rating | 5 | 4 | 3 | 2 | 1 |
 |---|---|---|---|---|---|
 | Judge, 122 rooms | 0 | 8 | 63 | 50 | 1 |
-| with the repairers' own ratings where there is one, 2026-12-26 | 0 | 79 | 43 | 0 | 0 |
+| with the repairers' own ratings where there is one, 2026-12-26 | 0 | 80 | 42 | 0 | 0 |
 
 **No room is a 5.** Not judged: `0x15` (a test map) and the four flat pictures `0x50` `0x53` `0x61` `0x6A`.
 
 ## What to do next
 
 1. No room is at 2 any more, and none of the threes is without a repairer's look. What is left of each stands in its row.
-2. The other rooms with cliffs (`0x07` `0x25` `0x5C` and more): their sides are still slopes and their rims combs. `0x59` `0x5A` `0x5B` `0x67` `0x69` have theirs from
+2. The other rooms with cliffs (`0x07` `0x5C` and more): their sides are still slopes and their rims combs. `0x25` `0x59` `0x5A` `0x5B` `0x67` `0x69` have theirs from
    [`cliffs.mts`](../renderer/faces.md#cliffs) now, which reads them off the paint. What a sheet cannot do at all (slanting wall ends, wagons, balconies) is modelled as faces too.
 3. `0x3B`: orange spikes where the shore steps down a cell; `0x3E`: the lower half of both jets (faces cured the same in `0x4C`); `0x39`: the clock tower has no western side.
 4. `0x14`: `lab.mts flat 14@218,106` differs in 1.11 % of the dots, above the limit of 1 %; it did before 2026-12-25 too. Nobody has looked for the cause.
@@ -67,7 +67,7 @@ Coordinates are room pixels. "(code)" and "(shape)" say where the cause was foun
 | `0x22` | 3 | 3 | Sheet only, no try: the wood's own code shapes trunk 240,20 (a trunk without a foot is a ridge) and the cuts at the pieces' edges; mist over the path 80 to 150 |
 | `0x23` | 2 | 3 | Steep dark slab 416 to 432,352 to 416; Boy at 300,500 beside the block (perspective, now shimmers) |
 | `0x24` | 3 | 3 | Grey spikes at the chasm's edge 500 to 545,590 to 625; columns at 512 to 560,528 to 608 have feet a step before the shaft (as cards they tore the torch between them) |
-| `0x25` | 3 | 3 | Cold fire pits smoke (light, no line for it); square-edged dark patches beside the hearth 790,500; rock behind the hut at 880,520 in steps |
+| `0x25` | 3 | 4 | All banks from faces, also behind the huts; the palms stand on their trunks, the leaves lie on the banks. Seen from 24 places; `flat` 0.00 to 0.19 % in five. The cold pits smoke on purpose: the game paints smoke over them. Left: leaves of the great bush at 610,690 drawn out along its western edge |
 | `0x26` | 3 | 3 | The black shard in the western gourd is a leaf tip on BG1, 80 to 96,96 to 112, that the flat picture draws over it too; the gourd's body takes both layers, no line parts them. Rest of the room good |
 | `0x27` | 3 | 3 | Black and leaf squares painted on BG2 under the skull are seen from the side, 340 to 390,96 to 176; dark bar 416,545 to 600 is the pit's eastern wall, painted black |
 | `0x28` | 2 | 3 | Of the upper flames at 1128 and 1240,1112 only the tips are seen; the hind columns' shafts end 32 px above the steps |

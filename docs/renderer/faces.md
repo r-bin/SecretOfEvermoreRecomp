@@ -21,6 +21,7 @@ A **face** is one piece of a real model: four corners in space, and the place of
 | `0x59` the canyon | every cliff, every rim, every side and the arch: see [Cliffs](#cliffs) |
 | `0x52` the volcano's top | the mountain round the pot as one `relief`: back wall, flanks, teeth, and the cells it hides painted with lava and rock |
 | `0x5B` the jungle's edge | plateau 96, ledge 48, and the path that climbs to it from both ends |
+| `0x25` the village | its earth banks, also the pieces hidden behind the huts; everything else stays with the general rules ([Described in part](#described-in-part)) |
 | `0x67` Bugmuck | the same for its plateaus; the bug, the tar and the mud stay with their own rules ([giants.md](giants.md)) |
 
 ## How a face is said
@@ -97,6 +98,17 @@ With `apart` everything lies on the lower sheet: in a room under leaves (`0x5B`)
 A river behind a rock: let `floors` name water for the cells under its northern rim, and it moves there too.
 A cliff that begins and ends on what looks like one floor has two levels all the same: the step between them runs north and south, where nobody can see it (`0x67` at 270,65).
 Before building, colour the levels over the drawing and look: a wrong level shows at once.
+
+### Described in part
+
+**Why.** The village `0x25` has huts, palms and bushes, all made by general rules, and banks of earth that these rules draw as slopes. A room that is described loses the rules: one would have to write down every hut.
+So a `shape.json` with `"partly": true` changes nothing but what it names. The rules run as in any room; after them each named corner of the lower sheet gets its height, faces and `clean` count as usual, and
+`stand` lifts people. The room's program writes only corners whose height differs from what the rules give.
+
+- **What a hut hides needs a bank too.** In 3D one sees behind the hut. The foot goes on behind it, and its paint comes from the bank beside it (`moved`), never from the hut's own dots.
+- **Leaves over a bank** rise with it, by their distance to the rim; else they hang in the air before it or cut through it.
+- **A palm on BG1 is a post** (`kRoughPost`): its box and the row of its foot. Without it the crown takes the height of the ground behind it and tears off its trunk.
+  Where the rim of a bank leans out behind the trunk, take a foot a step further north.
 
 ## Traps
 

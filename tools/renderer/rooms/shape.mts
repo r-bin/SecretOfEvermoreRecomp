@@ -48,8 +48,9 @@ export interface Gone { layers: '1' | '2' | '12'; at?: Rect; poly?: [Point, Poin
 export type Corner = [number, number, number];
 /** planes: every lifted wall, ramp and floor is drawn as a flat piece of its own, and what stands before them as a card. */
 /** `hollow`: above `h` nothing is solid there for the light, what stands there hangs in the air: a ship on posts, a bridge. */
-/** `sun`: the room has one, however much of its drawing is black (the program takes such a picture for one of the night and lets nothing throw a shadow). */
-export interface ShapeFile { room: string; planes?: boolean; sun?: boolean; clean?: { to: Rect; from: Point; behind?: boolean; under?: boolean }[]; shapes: Shape[]; things?: Thing[]; panels?: Panel[]; faces?: Face[]; gone?: Gone[]; hollow?: { at: Rect; h: number }[]; notes?: string[] }
+/** `sun`: the room has one, however much of its drawing is black (the program takes such a picture for one of the night and lets nothing throw a shadow).
+ *  `partly`: the general rules keep the room, its trees, bushes and huts too; only the nodes named here get their height, on the lower sheet, and only faces stand on them. */
+export interface ShapeFile { room: string; planes?: boolean; sun?: boolean; partly?: boolean; clean?: { to: Rect; from: Point; behind?: boolean; under?: boolean }[]; shapes: Shape[]; things?: Thing[]; panels?: Panel[]; faces?: Face[]; gone?: Gone[]; hollow?: { at: Rect; h: number }[]; notes?: string[] }
 export interface Placed { thing: Thing; dx: number; dy: number; mask: number[]; hidden: number[]; foot: number; base: number }   // hidden: its BG2 dots behind another thing on BG1
 export interface Model {
     plate: Uint8Array; ground: Float32Array;      /** the room without its things */

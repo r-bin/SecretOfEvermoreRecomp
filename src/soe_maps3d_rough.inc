@@ -159,6 +159,11 @@
 { 0x25, kRoughRamp, 340, 392, 456, 440, 40 },
 { 0x25, kRoughRamp, 456, 432, 560, 484, 28 },
 { 0x25, kRoughPost, 624, 528, 688, 592, 604 },   /* the palm below the terrace stands upright: its crown hung between two levels. (A tree or a card there joins the two floors, and the whole terrace sinks) */
+{ 0x25, kRoughPost, 543, 304, 600, 386, 384 },   /* so do the other five */
+{ 0x25, kRoughPost, 878, 384, 938, 480, 478 },
+{ 0x25, kRoughPost, 223, 512, 282, 592, 590 },
+{ 0x25, kRoughPost, 734, 480, 796, 560, 568 },   /* a step before the bank it hides: that one's rim leans out over its foot */
+{ 0x25, kRoughPost, 398, 592, 458, 672, 670 },
 { 0x5B, kRoughFlat, 264, 200, 356, 256, 0 },   /* a bank of roots: painted low, nothing lies on top of it */
 { 0x5B, kRoughFlat, 600, 496, 900, 768, 0 },   /* rock as even as the path beside it, also where nobody walks */
 { 0x07, kRoughCliff, 0, 0, 0, 0, 48 },   /* sand on both banks of the river, rock and jungle above it */

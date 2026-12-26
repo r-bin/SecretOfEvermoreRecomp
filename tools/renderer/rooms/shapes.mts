@@ -17,7 +17,7 @@ const kColumn = 100;     // as in src/soe_maps3d_panel.c
 const points: number[] = [], lines: string[] = [], faces: string[] = [];
 const decoder = openDecoder();
 let rooms = 0, unmatched = 0;
-const clean: string[] = [], sunny: string[] = [];
+const clean: string[] = [], sunny: string[] = [], partly: string[] = [];
 const corners = ([x, y, w, h]: Rect): Point[] => [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
 
 /** A rectangle without others, as rectangles: rows cut at every edge, equal neighbours joined. */
@@ -121,6 +121,7 @@ for (const id of readdirSync(OUT).filter(d => existsSync(join(OUT, d, 'shape.jso
     const key = createHash('sha256').update(toolsHash).update(decoder.rom).update(text).update(existsSync(things_) ? readFileSync(things_) : '').digest('hex'), kept = join(CACHE, `${id}-${key.slice(0, 16)}.json`);
     rooms++;
     if ((JSON.parse(text) as ShapeFile).sun) sunny.push(`0x${id.toUpperCase()}`);
+    if ((JSON.parse(text) as ShapeFile).partly) partly.push(`0x${id.toUpperCase()}`);
     if (existsSync(kept)) {
         const k = JSON.parse(readFileSync(kept, 'utf8')) as Kept, by = points.length / 2;
         points.push(...k.points), lines.push(...k.lines.map(l => moved(l, by))), clean.push(...k.clean), faces.push(...k.faces), unmatched += k.unmatched;
@@ -223,6 +224,8 @@ ${clean.join('\n') || '{ 0 },'}
 };
 /* rooms whose drawing is dark all over and that have a sun (or a moon) all the same */
 static const uint8_t kSunny[] = { ${sunny.join(', ') || '0xFF'} };
+/* rooms of the general rules, of which only some rock is described */
+static const uint8_t kPartly[] = { ${partly.join(', ') || '0xFF'} };
 /* the pieces of 3D models: room, how, corners (x, ground row, height), paint (soe_maps3d_faces.h) */
 static const M3dFaceSaid kFaces[] = {
 ${faces.join('\n') || '{ 0 },'}
