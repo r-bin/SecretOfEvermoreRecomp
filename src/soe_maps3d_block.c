@@ -13,15 +13,15 @@
 /* The upper board, the lower one and the post of a sign in the woods, on BG2 with the leaves around it: those are the first six colours. */
 static const uint32_t kSign[3] = { 0xDB1CD9C3, 0x83BF3A83, 0x906942B8 };
 static const uint32_t kPost = 0x906942B8;
-enum { kMaxBlocks = 64, kMaxCards = 96, kLeafColours = 6, kThick = 2, kDoorDeep = 16 /* pixels of wall round a doorway */, kStep = 16 };
-enum { kMaxTubes = 24, kTubeNodes = 768, kLeastRadius = 8, kOnWall = -1, kHangsFree = 8 };      /* kOnWall: a cutout's v, it hangs just before the wall; a pipe higher than kHangsFree above the floor stands on none */
+enum { kMaxBlocks = 64, kMaxCards = 96, kMaxFaces = 32, kLeafColours = 6, kThick = 2, kDoorDeep = 16 /* pixels of wall round a doorway */, kStep = 16 };
+enum { kMaxTubes = 24, kTubeNodes = 768, kLeastRadius = 8, kOnWall = -1, kHangsFree = 8, kNearFloor = 6 /* cells */ };      /* kOnWall: a cutout's v, it hangs just before the wall; a pipe higher than kHangsFree above the floor stands on none */
 typedef struct Rect { int x0, y0, x1, y1, h, sign; float ground; int tube, colours, wall, ball; float mid; } Rect;      /* tube: its number + 1; ball: it is round all over, as tall as its box, 2 its left half is behind a wall, 3 its right one; mid: the column of its middle; colours of a block: how many rows from its foot are a doorway */
 /* A pipe is as thick as it is painted: a rectangle is as wide as its pipe, or a net of the usual thin ones. */
 static int Radius(const Rect *r) { return r->ball ? (r->y1 - r->y0) / 2 : r->x1 - r->x0 == 48 && r->y1 - r->y0 > 48 ? 24 : kLeastRadius; }
 static float s_swell[kMaxTubes][kTubeNodes];      /* per corner of a tube's net: how far it comes towards us */
 static uint8_t s_drawn[kMaxTubes][kTubeNodes];    /* per square: something of it is drawn there */
-static Rect s_block[kMaxBlocks], s_card[kMaxCards];
-static int s_blocks, s_cards, s_hall;       /* s_hall: how high the walls of a hall are (soe_maps3d_hall.c) */
+static Rect s_block[kMaxBlocks], s_card[kMaxCards], s_face[kMaxFaces];      /* s_face: a wall that is named (Face) */
+static int s_blocks, s_cards, s_faces, s_hall;       /* s_hall: how high the walls of a hall are (soe_maps3d_hall.c) */
 
 static int In(const Rect *r, int x, int y) { return x >= r->x0 && x < r->x1 && y >= r->y0 && y < r->y1; }
 
@@ -103,7 +103,7 @@ static void Swell(const M3dWorld *w, Rect *r, const uint16_t *vram, uint32_t til
 void M3dBlocksFind(const M3dWorld *w, int room, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2)
 {
     int next = 0, tubes = 0;
-    s_blocks = s_cards = s_hall = 0;
+    s_blocks = s_cards = s_faces = s_hall = 0;
     M3dRodsForget();
     if (w->veil) return;
     for (const M3dRough *l; (l = M3dRoughOf(room, &next));) {
@@ -114,6 +114,7 @@ void M3dBlocksFind(const M3dWorld *w, int room, const uint16_t *vram, uint32_t t
         const Rect r = { l->x0, l->y0, l->x1 < w->w ? l->x1 : w->w, l->y1 < w->h ? l->y1 : w->h, wall ? 0 : ball ? l->v % 1000 : l->v, 0, 0, 0, l->colours, wall, ball ? 1 + l->v / 1000 : 0, 0 };
         if (r.x0 < 0 || r.y0 < 0 || r.x1 <= r.x0 || r.y1 <= r.y0) continue;
         if (l->kind == kRoughBlock && s_blocks < kMaxBlocks) s_block[s_blocks++] = r;
+        if (l->kind == kRoughFace && s_faces < kMaxFaces) s_face[s_faces++] = r;
         if (l->kind == kRoughCard && s_cards < kMaxCards) s_card[s_cards++] = r;
         if ((l->kind == kRoughTube || r.ball) && s_cards < kMaxCards && tubes < kMaxTubes) {
             s_card[s_cards] = r, s_card[s_cards].tube = ++tubes;
@@ -147,12 +148,19 @@ static int OnTube(const Rect *r, int x, int y)
     return swell[0] > 0 || swell[1] > 0 || swell[across] > 0 || swell[across + 1] > 0;
 }
 
+int M3dBlockFace(int x, int y)
+{
+    for (int n = 0; n < s_faces; n++) if (In(&s_face[n], x, y)) return 1;
+    return 0;
+}
+
 int M3dBlockNode(const M3dWorld *w, int node)
 {
     const int x = node % w->nodes_w * kM3dNode, y = node / w->nodes_w * kM3dNode;
     if (BlockAt(x, y)) return 2;
     const Rect *card = CardAt(x, y);
     if (!card || card->wall || (card->tube && !OnTube(card, x, y))) return 0;       /* round a pipe and behind a flag the wall goes on */
+    if (M3dBlockFace(x, y)) return 0;      /* and behind crates before a wall that is named: its foot was their upper edge */
     return card->tube && card->h > kHangsFree ? 3 : 2;
 }
 
@@ -207,10 +215,11 @@ int M3dBlockDot(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32
     if (card && !card->sign && !card->tube && !card->wall && card->h > 0 && one && card->colours >> (one >> 4) & 1) {
         /* A statue on its plinth: behind it the artist put filler, the ground goes on as beside it. */
         *under = two;
-        /* Floor of its own there, the same as right above or below the thing (behind a torch at a pillar): it stays, whatever carpet lies beside it. */
+        /* Floor of its own there, the same as right above or below the thing (behind a torch at a pillar): it stays, whatever carpet lies beside it.
+         * At the head of a great column the same stone is filler: it hung in the chasm as a plate (0x29). */
         const int up = (card->y0 >> 4) - 1, down = (card->y1 + 15) >> 4, col = x >> 4;
         for (int k = 0; k < 2 && two; k++)
-            if ((up - k >= 0 && w->bg2[(up - k) * cw + col] == w->bg2[row + col]) || (down + k < w->cells_h && w->bg2[(down + k) * cw + col] == w->bg2[row + col])) return 1;
+            if ((up - k >= 0 && (y >> 4) - up < kNearFloor && w->bg2[(up - k) * cw + col] == w->bg2[row + col]) || (down + k < w->cells_h && down - (y >> 4) < kNearFloor && w->bg2[(down + k) * cw + col] == w->bg2[row + col])) return 1;
         for (int k = 1; k < 10; k++) {
             const int at = x + (k & 1 ? -16 : 16) * ((k + 1) / 2);
             if (at < 0 || at >= w->w || CardAt(at, y)) continue;

@@ -18,11 +18,41 @@ enum { kAlwaysOpen = 0x2000, kFar = 0x7FFF };
 /* 0 no stairs, 1 straight, 2 rises to the east, 3 rises to the west. */
 static int StairsOf(uint16_t word) { return (word & kAlwaysOpen) && (word & 15) <= 2 ? 1 + (word & 15) : 0; }
 
+/* A flight the game's data does not call stairs, though it is painted as one and joins two storeys: a line gives its rectangle and how high it climbs to the north (kRoughRamp in a room
+ * without terraces). Its rails go up with it. */
+enum { kFlights = 8 };
+static const M3dRough *s_flight[kFlights];
+static int s_flights;
+
+static const M3dRough *FlightAt(const M3dWorld *w, int node)
+{
+    const int x = node % w->nodes_w * kM3dNode, y = node / w->nodes_w * kM3dNode;
+    for (int k = 0; k < s_flights; k++) if (x >= s_flight[k]->x0 && x < s_flight[k]->x1 && y >= s_flight[k]->y0 && y < s_flight[k]->y1) return s_flight[k];
+    return NULL;
+}
+
+/* What of a flight nobody walks on lies as high as the step beside it. 1: this node is such a one. */
+int M3dFlightRail(M3dWorld *w, int node)
+{
+    const M3dRough *l = s_flights && !w->walk[node] ? FlightAt(w, node) : NULL;
+    if (!l) return 0;
+    const int x = node % w->nodes_w, first = node - x;
+    for (int d = 1; d < (l->x1 - l->x0) / kM3dNode; d++)
+        for (int k = -1; k <= 1; k += 2) {
+            const int at = x + k * d;
+            if (at * kM3dNode < l->x0 || at * kM3dNode >= l->x1 || (w->collision[(first / w->nodes_w >> 2) * w->cells_w + (at >> 2)] & 15) == 15 || !w->walk[first + at]) continue;
+            w->level[node] = w->level[first + at];
+            return 1;
+        }
+    return 0;
+}
+
 /* A flight that runs sideways has edges of 45 degrees: cells half blocked, which carry no stair bit though half of them is steps. As level floor
  * they joined the steps crosswise, and the flight fell to splinters. */
 static int Stairs(const M3dWorld *w, int node)
 {
     const int cw = w->cells_w, cx = node % w->nodes_w >> 2, cy = node / w->nodes_w >> 2, cell = cy * cw + cx, own = StairsOf(w->collision[cell]), shape = w->collision[cell] & 15;
+    if (s_flights && w->walk[node] && FlightAt(w, node)) return 1;
     if (own || shape == 0 || shape == 15) return own;
     const int near[4] = { cx ? cell - 1 : cell, cx + 1 < cw ? cell + 1 : cell, cy ? cell - cw : cell, cy + 1 < w->cells_h ? cell + cw : cell };
     for (int k = 0; k < 4; k++) { const int kind = StairsOf(w->collision[near[k]]); if (kind > 1) return kind; }
@@ -64,7 +94,9 @@ static void Walk(M3dWorld *w, int start, uint8_t *seen, int *place, int number, 
             if ((here == 1 || there == 1) && here != there && dx) continue;
             if (closed && OpenNode(w, n)) { waits = 1; continue; }
             seen[n] = 1;
-            w->level[n] = M3dClamp(w->level[i] + (here ? Climb(here, dx, dy) : Climb(there, dx, dy)), -kHighest, kHighest);
+            const M3dRough *flight = s_flights ? FlightAt(w, here ? i : n) : NULL;
+            const float up = flight ? (float)(-dy * kM3dNode * flight->v) / (float)(flight->y1 - flight->y0) : here ? Climb(here, dx, dy) : Climb(there, dx, dy);
+            w->level[n] = M3dClamp(w->level[i] + up, -kHighest, kHighest);
             if (there) stairs[steps++] = n; else floor[floors++] = n;
         }
         if (waits) shut[shuts++] = i;
@@ -181,8 +213,12 @@ void M3dLevels(M3dWorld *w, int room)
     uint8_t *seen = calloc((size_t)n, 1);
     int *floor = malloc((size_t)n * sizeof *floor), *stairs = malloc((size_t)n * sizeof *stairs), *place = calloc((size_t)n, sizeof *place), *shut = malloc((size_t)n * sizeof *shut), any = 0, places = 0;
     memset(w->level, 0, (size_t)n * sizeof *w->level);
-    for (int i = 0; i < w->cells_w * w->cells_h && !any; i++) any = StairsOf(w->collision[i]);
     int next = 0;
+    s_flights = 0;
+    for (const M3dRough *l; (l = M3dRoughOf(room, &next));) if (l->kind == kRoughRamp && s_flights < kFlights) s_flight[s_flights++] = l;
+    any = s_flights;
+    for (int i = 0; i < w->cells_w * w->cells_h && !any; i++) any = StairsOf(w->collision[i]);
+    next = 0;
     for (const M3dRough *l; (l = M3dRoughOf(room, &next));) any |= w->storeys |= l->kind == kRoughLevel;
     if (any && seen && floor && stairs && place && shut) {
         if (w->storeys) CutShafts(w, room);
@@ -256,6 +292,7 @@ static void SplitBlocked(M3dWorld *w, int *todo)
 
 void M3dClassify(M3dWorld *w, const uint8_t *liquid, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, const uint16_t *cgram)
 {
+    if (w->terraces) s_flights = 0;
     const int gw = w->nodes_w, gh = w->nodes_h, cells = w->cells_w * w->cells_h;
     uint8_t *tint = calloc((size_t)cells, 1);            /* 1 green, 2 black */
     int *todo = malloc((size_t)(gw * gh) * sizeof *todo);

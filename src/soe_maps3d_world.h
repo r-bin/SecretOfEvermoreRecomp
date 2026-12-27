@@ -253,6 +253,7 @@ int M3dWorldModel(M3dWorld *w, M3dModel *m, const uint16_t *vram, uint32_t tiles
 void M3dWorldPaint(M3dWorld *w, M3dModel *m, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, const M3dColours *c);
 void M3dWorldDump(const M3dWorld *w, const char *file);      /* all heights and classes, for tools/renderer */
 /* soe_maps3d_class.c: the floors' heights (after walk); what BG2 is; what BG1 is (after the heights); a class's colour. */
+int M3dFlightRail(struct M3dWorld *w, int node);
 void M3dLevels(M3dWorld *w, int room);
 /* soe_maps3d_terrace.c: how tall this room's cliffs are, 0: it has no terraces; its kinds of grass; the floors' heights instead of M3dLevels;
  * the walls between them; the grass on them. */

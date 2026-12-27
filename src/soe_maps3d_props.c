@@ -466,7 +466,9 @@ void M3dPropsStand(M3dWorld *w)
     for (int n = 0; n < s_gourds; n++) {
         const int x0 = s_gourd[n].x, y0 = s_gourd[n].y;
         const float ground = s_gourd[n].ground = M3dWorldLevel(w, x0 + kGourd / 2, y0 + kGourd + 2 < w->h ? y0 + kGourd + 2 : w->h - 1);
-        for (int y = y0 + kGourd / 2; y < y0 + s_gourd[n].rows; y += kM3dNode)
+        /* On BG2 the ground is painted with it: its upper half too stands before nothing but ground. */
+        const int at = y0 / 16 * w->cells_w + x0 / 16;
+        for (int y = s_cell[1][at] && !s_cell[0][at] ? y0 : y0 + kGourd / 2; y < y0 + s_gourd[n].rows; y += kM3dNode)
             for (int x = x0; x < x0 + kGourd; x += kM3dNode) { const int i = y / kM3dNode * gw + x / kM3dNode; w->low[i] = w->high[i] = w->level[i] = ground; }
         /* To the light it is a round thing on its feet. */
         const float mx = (float)x0 + 16, mz = (float)y0 + 21 + ground;

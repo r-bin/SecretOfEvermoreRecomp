@@ -33,6 +33,8 @@ static struct {
     uint8_t *dot;                /* per dot of the texture: its colour */
     uint8_t *wall;               /* per node, asked in squares: the hall's wall round about, + 2; 1: none; 0: nobody asked yet */
     uint8_t *mine;               /* per node: the front its side takes, + 1; 0xFF: none; 0: nobody asked yet */
+    uint8_t *lit;                /* per node: how bright its picture is; 0: nobody asked yet */
+    int outside[128];            /* how many nodes of what lies around the hall have which colour */
     size_t nodes;
     Set *set;                    /* the sides of this model */
     int sets, held, room, blank; /* held: how many there is room for; blank: the texture is new, nothing is painted on it yet */
@@ -63,7 +65,7 @@ static int Faces(const M3dWorld *w, int i)
 static int DotAt(const M3dWorld *w, int x, int y)
 {
     const int cell = (y >> 4) * w->cells_w + (x >> 4), dot = M3dWorldDot(s.vram, s.tiles1, w->bg1[cell], x & 15, y & 15);
-    return (dot ? dot : M3dWorldDot(s.vram, s.tiles2, w->bg2[cell], x & 15, y & 15)) & 127;
+    return (dot && !M3dWorldShade(w, dot & 127) ? dot : M3dWorldDot(s.vram, s.tiles2, w->bg2[cell], x & 15, y & 15)) & 127;
 }
 
 /* How much of the paint between these nodes has which colour of the palette. The largest share. */
@@ -238,13 +240,14 @@ void M3dSidePaint(const M3dWorld *w, M3dModel *m, int texture, const uint16_t *v
     const size_t n = (size_t)t->w * (size_t)t->h, nodes = (size_t)w->nodes_w * (size_t)w->nodes_h;
     const int fresh = s.read != w->measured || s.room != w->room;
     s.vram = vram, s.tiles1 = tiles1, s.tiles2 = tiles2;
-    for (int x = 0; x < t->w; x++) t->argb[(size_t)(kFronts * kRows) * (size_t)t->w + (size_t)x] = 0xFF000000u;
     if (fresh) {
-        if (nodes > s.nodes) free(s.mine), free(s.wall), s.mine = malloc(nodes), s.wall = malloc(nodes), s.nodes = s.mine && s.wall ? nodes : 0;
+        for (int x = 0; x < t->w; x++) t->argb[(size_t)(kFronts * kRows) * (size_t)t->w + (size_t)x] = 0xFF000000u;
+        if (nodes > s.nodes) free(s.mine), free(s.wall), free(s.lit), s.mine = malloc(nodes), s.wall = malloc(nodes), s.lit = malloc(nodes), s.nodes = s.mine && s.wall && s.lit ? nodes : 0;
         if (!s.dot) s.dot = calloc(n, 1);
         s.fronts = 0, s.read = w->measured, s.room = w->room;
         if (!s.dot || !s.nodes) return;
-        memset(s.mine, 0, nodes), memset(s.wall, 0, nodes);
+        memset(s.mine, 0, nodes), memset(s.wall, 0, nodes), memset(s.lit, 0, nodes), memset(s.outside, 0, sizeof s.outside);
+        for (int i = 0; w->halls && i < (int)nodes; i++) if (w->ground[i] == kM3dVoid || w->marks[i] & kM3dNowhere) s.outside[DotAt(w, i % w->nodes_w * kM3dNode + (i & 2) + 1, i / w->nodes_w * kM3dNode + 1)]++;
         /* A dark or a crowded hall has only poor ones. */
         Find(w, 0.92f, kLeastWide, kLeastTall);
         if (w->halls && !s.fronts) Find(w, 1, 2, 3);
@@ -259,6 +262,12 @@ void M3dSidePaint(const M3dWorld *w, M3dModel *m, int texture, const uint16_t *v
         colour[i] = M3dAs(0xFF000000u | (uint32_t)b[v & 31] << 16 | (uint32_t)b[v >> 5 & 31] << 8 | b[v >> 10 & 31], kM3dIsGround);
     }
     for (size_t i = 0; i < (size_t)(s.fronts * kRows) * (size_t)t->w; i++) t->argb[i] = colour[s.dot[i]];
+    /* Around the hall there is not always black: a dark pattern, a dark grey. What nobody sees of a wall has that colour. */
+    enum { kDark = 48 };
+    float sum[3] = { 0 }, all = 0;
+    for (int i = 0; i < 128; i++) for (int k = 0; k < 3; k++) sum[k] += (float)s.outside[i] * (float)(colour[i] >> 8 * k & 255), all += k ? 0 : (float)s.outside[i];
+    const uint32_t is = all > 0 && sum[0] + sum[1] + sum[2] < 3 * kDark * all ? M3dAs(0xFF000000u | (uint32_t)(sum[2] / all) << 16 | (uint32_t)(sum[1] / all) << 8 | (uint32_t)(sum[0] / all), kM3dIsGround) : 0xFF000000u;
+    for (int x = 0; x < t->w; x++) t->argb[(size_t)(kFronts * kRows) * (size_t)t->w + (size_t)x] = is;
 }
 
 void M3dSideBegin(void) { s.sets = 0; }
@@ -519,10 +528,45 @@ static int Rim(const M3dWorld *w, int node, const M3dVertex a[2], const M3dVerte
     return 1;
 }
 
+/* How bright a node of the picture is, 1 to 255. */
+static int Bright(const M3dWorld *w, int at)
+{
+    if (!s.lit[at]) {
+        int sum = 0;
+        for (int k = 0; k < 4; k++) { const uint16_t v = s.cgram[DotAt(w, at % w->nodes_w * kM3dNode + (k & 1) * 2 + 1, at / w->nodes_w * kM3dNode + (k >> 1) * 2 + 1)]; sum += (v & 31) + (v >> 5 & 31) + (v >> 10 & 31); }
+        s.lit[at] = (uint8_t)(1 + sum * 254 / (4 * 93));
+    }
+    return s.lit[at];
+}
+
+/* How high above its foot the wall is painted at all whose foot lies next to node i: south of it for the block's top, north of it for a floor. 0: not to be said. A cave's rock ends in a
+ * dark rim and then in nothing, well below the block's top: a side of clear rock that went on up there stood before the black as a spike (0x64, 0x30). A door is dark too,
+ * so what counts is the highest place that is nearly as bright as that rock. */
+static float Painted(const M3dWorld *w, int i, float tall, int front)
+{
+    enum { kLeastTall = 32, kMean = 4 /* nodes: the pattern of the dark has bright dots too */ };
+    const int gw = w->nodes_w, n = gw * w->nodes_h;
+    const Front *f = &s.front[front];
+    int foot = i;
+    if (w->walk[i]) { while (foot >= gw && w->walk[foot - gw]) foot -= gw; if (foot < gw) return 0; }
+    else { while (foot < n && !w->walk[foot]) foot += gw; if (foot >= n) return 0; }
+    float rock = 0;
+    for (int k = 0; k < 16; k++) { const uint16_t v = s.cgram[f->key << 4 | k]; rock += f->share[k] * (float)((v & 31) + (v >> 5 & 31) + (v >> 10 & 31)); }
+    rock *= 254.0f / 93;
+    for (int up = (int)tall / kM3dNode; up >= kLeastTall / kM3dNode; up--) {
+        int sum = 0;
+        for (int k = 0; k < kMean; k++) { const int at = foot - (up - k) * gw; if (at >= 0 && !w->walk[at]) sum += Bright(w, at); }
+        if ((float)sum > rock * 0.72f * kMean) return (float)(up * kM3dNode);
+    }
+    return 0;
+}
+
 /* Upright between two columns, wherever the one is higher than the other. */
 static void Cut(const M3dWorld *w, const Profile *l, const Profile *r, float x)
 {
-    enum { kMeets = 1, kShort = 40 /* pixels of depth */ };
+    enum { kMeets = 1, kShort = 40 /* pixels of depth */, kTall = 48 };
+    int first = 0, last = 0, left = 0;       /* the whole side this piece belongs to */
+    float far = 0, near = 0;
     for (int z = 0; z < l->n;) {
         const float d = l->h[z] - r->h[z];
         const Profile *up = d > 0 ? l : r, *down = d > 0 ? r : l;
@@ -539,7 +583,20 @@ static void Cut(const M3dWorld *w, const Profile *l, const Profile *r, float x)
         const float over = n > 1 ? rise : 0, under = n > 1 ? fall : 0, z0 = (float)(l->from + z), z1 = z0 + (float)n, in = z0 - (begins ? kLeans : 0);
         const M3dVertex a[2] = { { x, up->h[z] - over / 2, in, 0, 0, kDim }, { x, up->h[z] + ((float)n - 0.5f) * over, z1, 0, 0, kDim } };
         const M3dVertex b[2] = { { x, down->h[z] - under / 2, in, 0, 0, kDim }, { x, down->h[z] + ((float)n - 0.5f) * under, z1, 0, 0, kDim } };
-        if (black || !Rim(w, up->of[z], a, b, d > 0 ? -1 : 1, 0)) Drop(&a[0], &a[1], &b[0], &b[1], fminf(w->level[up->of[z]], fminf(b[0].y, b[1].y)), d > 0, front);
+        if (black || !Rim(w, up->of[z], a, b, d > 0 ? -1 : 1, 0)) {
+            const float ground = fminf(w->level[up->of[z]], fminf(b[0].y, b[1].y)), tall = fmaxf(a[0].y, a[1].y) - ground;
+            /* From the wall behind to the front before it: as high as each of them is painted. */
+            if (!black && tall >= kTall && (z >= last || (d > 0) != left)) {
+                for (last = z + 1, left = d > 0; last < l->n && up->of[last] >= 0 && down->of[last] >= 0 && up->h[last] - down->h[last] >= kMeets;) last++;
+                first = z, far = Painted(w, down->of[z], tall, front), near = Painted(w, up->of[last - 1], tall, front);
+                if (far <= 0) far = near; else if (near <= 0) near = far;
+            }
+            const float at = far + (near - far) * (float)(z - first) / (float)(last - first), to = far + (near - far) * (float)(z + n - first) / (float)(last - first);
+            if (!black && tall >= kTall && far > 0 && fminf(a[0].y - at, a[1].y - to) > ground + kM3dNode && ground + at > b[0].y && ground + to > b[1].y) {
+                const M3dVertex c[2] = { { x, ground + at, a[0].z, 0, 0, kDim }, { x, ground + to, a[1].z, 0, 0, kDim } };
+                Drop(&a[0], &a[1], &c[0], &c[1], ground, d > 0, kBlack), Drop(&c[0], &c[1], &b[0], &b[1], ground, d > 0, front);
+            } else Drop(&a[0], &a[1], &b[0], &b[1], ground, d > 0, front);
+        }
         z += n;
     }
 }

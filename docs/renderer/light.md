@@ -120,7 +120,7 @@ sun's shadow stays out of *Soft shadows*, or the bars would run together.
 little, and a picture full of house (`0x03`) had 53 % of the drawing's light left. So the room's part of the picture is added up once a frame, and as far as it is darker than 90 % of what level ground gets
 in the same light, dark places are lifted, the darker the more. What is as bright as the ground does not change. Evening, clouds and a room darkened for its fires dim that ground too, so they stay.
 
-**A dark drawing is taken for night** (more than one node in twelve black): then no sun throws a shadow. Streets that are only black at their edges say `sun` in their description.
+**A dark drawing is taken for night:** more than one node in twelve black, and the ground one walks on dark too (`kDay`: the mean of red + green + blue over the walkable ground that is not black; 13 at most by night, 17 and more by day). Black *round* a drawing is no night: for it the hedges of `0x19`, the rocks of `0x1B`, the bridge of `0x7A` and eleven more rooms threw no shadow until 2026-12-28. `sun` in a description says it by hand (`0x02` `0x03` `0x31`).
 
 **A fire is not shaded by its own bowl** (`near`): tops within its own cells do not count. Before, the hearth's rim cut a black rectangle into the floor.
 

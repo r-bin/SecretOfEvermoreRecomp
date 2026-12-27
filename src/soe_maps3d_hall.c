@@ -4,10 +4,11 @@
  * The drawing shows of the block only the walls that face us; the rest is black, and black says nothing about a height. So everything between
  * the floors is as high as the block, whatever is painted there, and each wall ends at its floor. A passage hidden in the black is a floor like any other.
  */
-#include "soe_maps3d_world.h"
+#include "soe_maps3d_props.h"
 
 #include <math.h>
 #include <stdlib.h>
+#include <string.h>
 
 enum { kLeastBlack = 64, kLeastFloor = 80, kWidest = 16 };       /* nodes: a pillar or an urn in the room is no part of the block */
 
@@ -81,6 +82,74 @@ static int Doorway(const M3dWorld *w, int c, int foot)
     return 0;
 }
 
+/* A single node nobody can stand on, in the middle of a floor: the collision's rounding at a slant, not a wall. It stopped the counting of Proud(). */
+static void Specks(M3dWorld *w)
+{
+    const int gw = w->nodes_w;
+    for (int i = gw + 1; i + gw + 1 < gw * w->nodes_h; i++) if (!w->walk[i] && w->walk[i - gw] && w->walk[i + gw] && (w->walk[i - 1] || w->walk[i + 1])) w->walk[i] = 1;
+}
+
+static int IsWet(const M3dWorld *w, int i)
+{
+    const int c = i / w->nodes_w / 4 * w->cells_w + i % w->nodes_w / 4;
+    return w->ground[i] == kM3dLiquid || (w->tile2[c] && w->tile2[c]->stands == kWater);
+}
+
+/* The water's edge: the game blocks a thin strip there so that nobody steps in. Small, nothing drawn over it, water on one side and dry floor on the other: that is a shore and
+ * as level as both. Two hundred little walls stood along the lake of 0x4B. */
+static void Shores(M3dWorld *w, int *todo)
+{
+    enum { kMostShore = 100 };       /* nodes: a longer one has a rock in it */
+    const int gw = w->nodes_w, n = gw * w->nodes_h;
+    uint8_t *seen = calloc((size_t)n, 1);
+    for (int s = 0; seen && s < n; s++) {
+        if (seen[s] || w->walk[s]) continue;
+        int end = 1, covered = 0, water = 0, dry = 0;
+        todo[0] = s, seen[s] = 1;
+        for (int k = 0; k < end; k++) {
+            const int i = todo[k], x = i % gw;
+            covered += w->cover[i] != 0, water += IsWet(w, i);
+            /* The bank's tile may lie still, then what moves begins a cell or two further on; or it moves as a whole, and so far off is the first dry one. */
+            for (int far = 4; far <= 8; far += 4) {
+                const int to[4] = { x + far < gw ? i + far : -1, x >= far ? i - far : -1, i + far * gw < n ? i + far * gw : -1, i - far * gw };
+                for (int d = 0; d < 4; d++) if (to[d] >= 0) { if (IsWet(w, to[d])) water++; else dry += w->walk[to[d]]; }
+            }
+            for (int dy = -1; dy <= 1; dy++)
+                for (int dx = -1; dx <= 1; dx++) {
+                    const int to = i + dy * gw + dx;
+                    if (x + dx < 0 || x + dx >= gw || to < 0 || to >= n) continue;
+                    if (w->walk[to]) { if (IsWet(w, to)) water++; else dry++; }
+                    else if (!seen[to]) seen[to] = 1, todo[end++] = to;
+                }
+        }
+        if (end <= kMostShore && water && dry && covered * 4 < end) for (int k = 0; k < end; k++) {
+            const int i = todo[k];
+            if (w->high[i] == w->low[i]) w->high[i] = w->level[i];
+            w->walk[i] = 1, w->low[i] = w->level[i];
+        }
+    }
+    free(seen);
+}
+
+/* A splinter: one or two columns whose foot lies further south than that of both their neighbours, however far. No wall is that thin, and no post before one: with its own foot it stood
+ * in the room like a pole as high as the wall (0x64). How many rows it stands out; 0: it is wider. */
+static int Splinter(const M3dWorld *w, int x, int foot)
+{
+    enum { kDeep = 32 };         /* nodes */
+    const int gw = w->nodes_w;
+    int wide = 1, least = kDeep;
+    for (int s = 0; s < 2; s++)
+        for (int d = 1, back = 0; !back; d++) {
+            const int c = x + (s ? d : -d);
+            if (c < 0 || c >= gw) return 0;
+            while (back < kDeep && foot - 1 - back >= 0 && w->walk[(foot - 1 - back) * gw + c]) back++;
+            if (back == kDeep || (back < 2 && ++wide > 2)) return 0;       /* a doorway, or the wall itself */
+            if (back < 2) back = 0;
+            else least = back < least ? back : least;
+        }
+    return least;
+}
+
 /* A pot, a chair, a heap of stones before a wall is painted into it: the column it stands in has its foot further south, and with it the whole wall above
  * would step forward. How many rows it stands out from the wall beside it, on both its sides or on the one that is not the corner of the room; 0: it does
  * not, or it is too large for that. */
@@ -126,6 +195,45 @@ static void HiddenFeet(M3dWorld *w)
         const int at = c / w->cells_w * 4 * w->nodes_w + c % w->cells_w * 4;
         for (int k = 0; k < 16; k++) { const int i = at + (k >> 2) * w->nodes_w + (k & 3); w->walk[i] = 1, w->level[i] = w->level[i - (k & 3) - 1], w->low[i] = w->low[i - (k & 3) - 1], w->high[i] = w->high[i - (k & 3) - 1]; }
     }
+}
+
+/* Behind a rail that runs askew one cannot walk up to its foot, though BG2 paints the floor on until there. Taken for the rail's own stone these scraps of floor stood upright behind it as
+ * ragged teeth (the banisters of 0x5E). South of a floor, what BG2 paints like floor one walks on elsewhere is floor; what BG1 has there stands before it. */
+static void FloorGoesOn(M3dWorld *w, uint8_t *stone, uint8_t *hangs)
+{
+    enum { kKinds = 0x2000, kDeep = 10, kAside = 2 /* nodes */ };
+    static uint16_t walked[kKinds], all[kKinds];
+    const int gw = w->nodes_w, cw = w->cells_w, cells = cw * w->cells_h;
+    uint8_t *part = calloc((size_t)cells, 1);       /* per cell: one can walk on some of it */
+    if (!part) return;
+    memset(walked, 0, sizeof walked), memset(all, 0, sizeof all);
+    for (int c = 0; c < cells; c++) {
+        int open = 0;
+        for (int k = 0; k < 16; k++) { const int i = (c / cw * 4 + (k >> 2)) * gw + c % cw * 4 + (k & 3); open += w->walk[i] && !w->cover[i], part[c] |= w->walk[i]; }
+        all[w->bg2[c] % kKinds]++, walked[w->bg2[c] % kKinds] = (uint16_t)(walked[w->bg2[c] % kKinds] + (open == 16));
+    }
+    for (int i = gw; i < gw * w->nodes_h; i++) {
+        if (stone[i] != 1 || !w->walk[i - gw]) continue;
+        /* Askew: the floor ends in another row right beside it. */
+        int askew = 0, end = i;
+        for (int d = -kAside; d <= kAside; d++) {
+            const int x = i % gw + d, o = i + d;
+            if (d && x >= 0 && x < gw) askew |= w->walk[o] ? !w->walk[o + gw < gw * w->nodes_h ? o + gw : o] : !w->walk[o - gw] && o >= 2 * gw && w->walk[o - 2 * gw];
+        }
+        if (!askew) continue;
+        for (; end < gw * w->nodes_h && stone[end] == 1 && end - i <= kDeep * gw; end += gw) {
+            const int cell = (end / gw >> 2) * cw + (end % gw >> 2), kind = w->bg2[cell] % kKinds;
+            if (w->ground[end] == kM3dVoid || walked[kind] < 2 || walked[kind] * 3 < all[kind]) break;
+            if (!w->cover[end] && !part[cell]) break;               /* the top of a southern wall may be the same grating as the floor (0x54) */
+        }
+        if (end - i > kDeep * gw) continue;           /* a wall on BG1 with a floor under all of it */
+        for (int k = i; k < end; k += gw) {
+            const int flat = !w->cover[k];
+            w->low[k] = w->level[k] = w->level[i - gw], stone[k] = 4;
+            if (flat) w->high[k] = w->low[k], hangs[k] = 0;
+        }
+    }
+    free(part);
 }
 
 /* What BG1 draws over a floor nobody sees, black itself or with nothing but black below it, and with raised stone south of it: the top of the block goes on there. On the floor
@@ -255,10 +363,11 @@ int M3dHalls(M3dWorld *w, int room, uint8_t *hangs, const uint16_t *vram, uint32
     int next = 0, any = 0;
     for (const M3dRough *l; (l = M3dRoughOf(room, &next));) any |= l->kind == kRoughHall;
     if (!any) return 0;
-    HiddenFeet(w);
+    HiddenFeet(w), Specks(w);
     uint8_t *stone = calloc((size_t)n, 1), *slim = calloc((size_t)n, 1), *none = calloc((size_t)n, 1), *way = calloc((size_t)n, 1);
     int16_t *depth = calloc((size_t)n, sizeof *depth);
     int *todo = malloc((size_t)n * sizeof *todo);
+    if (todo) Shores(w, todo);
     if (slim && todo) Slim(w, slim, hangs, todo);
     next = 0;
     for (const M3dRough *l; stone && depth && todo && (l = M3dRoughOf(room, &next));) {
@@ -299,8 +408,8 @@ int M3dHalls(M3dWorld *w, int room, uint8_t *hangs, const uint16_t *vram, uint32
             if (!depth[i]) { foot = y; continue; }                  /* the block ends here, and what stands on its edge stands upright */
             if (stone[i] != 1) continue;
             /* What stands before the wall at its foot stays on the ground, and what is painted of it above that on the wall. A bucket may stand before a bed. */
-            if (foot == y + 1 && (w->walk[foot * gw + x] || stone[foot * gw + x] == 4))
-                for (int n = Proud(w, slim, x, foot); n > 0; n--, foot--) {
+            if (foot == y + 1 && !M3dBlockFace(x * kM3dNode, y * kM3dNode) && (w->walk[foot * gw + x] || stone[foot * gw + x] == 4))
+                for (int out = Splinter(w, x, foot), n = out ? out : Proud(w, slim, x, foot); n > 0; n--, foot--) {
                     const int o = (foot - 1) * gw + x;
                     w->low[o] = w->high[o] = w->level[o] = w->level[foot * gw + x], hangs[o] = 0, stone[o] = 4;
                 }
@@ -311,7 +420,7 @@ int M3dHalls(M3dWorld *w, int room, uint8_t *hangs, const uint16_t *vram, uint32
             w->high[i] = w->low[i], hangs[i] = 0;
         }
     }
-    if (stone && depth && todo) Edges(w, stone, depth, todo);
+    if (stone && depth && todo) FloorGoesOn(w, stone, hangs), Edges(w, stone, depth, todo);
     /* A pillar in the room is one piece on one foot: column by column its drawing had several. What lies on the floor stays there. */
     for (int s = 0; stone && depth && todo && s < n; s++) {
         if (stone[s] == 1 || stone[s] == 4 || !w->cover[s] || !depth[s]) continue;

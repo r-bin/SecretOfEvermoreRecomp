@@ -200,7 +200,8 @@ void M3dWaterFind(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint
     }
     memset(s.dots, 0, sizeof s.dots);
     for (int c = 0; c < cells; c++) for (int k = 0; IsWater(w->tile2[c]) && !IsShore(w->tile2[c]) && k < 64; k++) s.dots[M3dWorldDot(vram, tiles2, w->bg2[c], k % 8 * 2, k / 8 * 2)]++;
-    /* Pixels to the edge. The room's border is none: the water goes on there. */
+    /* Pixels to the edge. The room's border is none: the water goes on there. Nor is the first column that nobody painted: a surf of grey patches stood before it in the lake of 0x21. */
+#define PAST(x, y) ((x) < w->west * kM3dNode || (x) >= w->east * kM3dNode || (y) < w->north * kM3dNode)
     for (int y = 0; y < s.h; y++)
         for (int x = 0; x < s.w; x++) {
             const int cell = (y >> 4) * w->cells_w + (x >> 4), i = y * s.w + x;
@@ -214,9 +215,9 @@ void M3dWaterFind(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint
             s.sunk[i] = (uint8_t)(s.pool[i] ? M3dClamp(drop, 0, 255) : 0);
             s.shore[i] = (uint16_t)(!open ? y + 1 : y ? s.shore[i - s.w] : 0);
             const int up = y ? s.rim[i - s.w] : 255, left = x ? s.rim[i - 1] : 255, least = (up < left ? up : left) + 1;
-            s.rim[i] = (uint8_t)(!s.pool[i] ? 0 : least > 255 ? 255 : least);
+            s.rim[i] = (uint8_t)(PAST(x, y) ? 255 : !s.pool[i] ? 0 : least > 255 ? 255 : least);
             const int by = y ? s.beach[i - s.w] : 255, at = x ? s.beach[i - 1] : 255, near = (by < at ? by : at) + 1;
-            s.beach[i] = (uint8_t)(!open ? 0 : near > 255 ? 255 : near);
+            s.beach[i] = (uint8_t)(PAST(x, y) ? 255 : !open ? 0 : near > 255 ? 255 : near);
             if (!s.pool[i]) s.high[i] = s.speed[i] = s.z[i] = 0;
         }
     for (int i = s.w * s.h - 1; i >= 0; i--) {
@@ -225,6 +226,7 @@ void M3dWaterFind(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint
         const int at = i % s.w + 1 < s.w ? s.beach[i + 1] : 255, by = i + s.w < s.w * s.h ? s.beach[i + s.w] : 255, near = (at < by ? at : by) + 1;
         if (s.beach[i] > near) s.beach[i] = (uint8_t)near;
     }
+#undef PAST
     /* What falls into a pool lands in the lowest of its cells. Only what somebody named falls: foam on a shore moves too. And it moves itself: a lily or a
      * reed stands still on water that moves, and once threw rings all over the river. */
     s.falls = 0;
@@ -827,9 +829,10 @@ static void Show(int band, int bands, void *data)
             if (M3dSunken(w, cell)) *over = 0;
             const int above = *over && Wet(w, w->tile1[cell], w->tile1[cell] == &kM3dShoreTile ? M3dWorldDot(p->vram, p->tiles1, w->bg1[cell], rx, ry) : 0);
             s.seen[i] = (uint8_t)(above || !*over);
-            /* At the room's border the field has no neighbours: it goes on there as three pixels further in. Left as it was drawn, and mirrored past the border,
-             * it was a plain blue bar across every bay that reaches one. */
-            const int ix = rx < 3 ? 3 : rx >= s.w - 3 ? s.w - 4 : rx, iy = ry < 3 ? 3 : ry >= s.h - 3 ? s.h - 4 : ry;
+            /* At the room's border the field has no neighbours: it goes on there as the pixels further in, folded back. Left as it was drawn, and mirrored past the border,
+             * it was a plain blue bar across every bay that reaches one; the same pixel three times was a comb of streaks. */
+            const int end = w->east * kM3dNode < s.w ? w->east * kM3dNode : s.w;
+            const int ix = rx < 3 ? 6 - rx : rx >= end - 3 && rx < end ? 2 * (end - 4) - rx : rx >= s.w - 3 ? s.w - 4 : rx, iy = ry < 3 ? 6 - ry : ry >= s.h - 3 ? 2 * (s.h - 4) - ry : ry;
             if (w->view == kM3dGrid && (!(rx & 15) || !(ry & 15))) continue;      /* its lines stay */
             const uint32_t leaf = p->leaves ? Leaf(p, ix, iy) : 0, c = leaf ? leaf : s.tar ? Tar(p, ix, iy) : Dot(p, ix, iy);
             if (above) *over = c;

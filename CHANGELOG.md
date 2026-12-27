@@ -29,6 +29,9 @@ One section per release, newest first; the release page shows it. `VERSION` name
   People no longer vanish or turn to shadows in cave mouths, doorways and holes in walls, nobody leaps onto the house he comes out of, whoever falls down a shaft falls, and rooms keep their shape while a scene plays.
   Both openings are measured frame by frame: the one that plays by itself, and a new game up to the laboratory. In the laboratory the platform floats and its stairs are even; doors that open no longer push their frame forward;
   a white flash is white. Indoors, more rooms have a southern wall as high as the northern one.
+- 3D maps, the rooms: crates, barrels and jars stand before a straight wall instead of pulling it into spikes; the village huts have upright walls; a great flight of stairs that was only painted
+  now climbs; the lake in the cave has a level shore; gourds, pots and trees no longer carry a square of ground behind them, and painted shade no longer lies about as grey plates.
+  Hedges, rocks and bridges in fourteen more places throw a shadow in the sun.
 - 3D maps, light: hearths, fire pits and lit windows shine now. Light falls down over a ledge but not up. The Boy and the Dog throw
   no shadow in their own glow, and the outline of a spell glows itself. In the places described so far, bushes, stones and furniture
   have their own height, so a bush no longer blocks light like a tree. Drawing takes less time.

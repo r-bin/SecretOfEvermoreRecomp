@@ -1,6 +1,6 @@
 # 3D maps: progress
 
-The one page that says where the 3D work stands. What and why: [README.md](README.md). Updated with every batch; last on 2026-12-27.
+The one page that says where the 3D work stands. What and why: [README.md](README.md). Updated with every batch; last on 2026-12-28.
 
 **Goal:** Secret of Evermore looks as it always did, but its rooms have depth, light and water. The camera stays the game's own, characters
 stay flat sprites, and the game notices nothing of it. Imperfections are fine; a room that looks worse than in 2D is not.
@@ -18,7 +18,7 @@ stay flat sprites, and the game notices nothing of it. Imperfections are fine; a
 | A giant one walks through, tar as a liquid | `0x67` | [giants](../renderer/giants.md) |
 | Gourds, raptor bushes, crystals, flowers, mushrooms and fire pits stand on their own, in every room | works | [props](../renderer/props.md) |
 | Painted people flat like the Boy; statues, buttresses and trees from flat pieces; temples and mazes from exact blocks | people in every room; the rest in `0x08` `0x1C` `0x1D`; blocks in `0x2A` `0x2B` `0x2C` `0x55` `0x56` `0x57`; bridges and platforms over a dark depth in `0x16` `0x17` `0x1A` `0x48` | [panels](../renderer/panels.md) |
-| Halls, caves, castles and stations stamped into stone | 38 rooms | [halls](../renderer/halls.md) |
+| Halls, caves, castles, huts and stations stamped into stone | 39 rooms | [halls](../renderer/halls.md) |
 | Skeleton view for debugging: the edges of a room instead of its paint | works, key 1 | [bones](../renderer/bones.md) |
 | Modelled pieces with sides of their own: houses, awnings, a gate with the shadow of its bars, a whole ship, show wagons, a stage, a statue, a ruined court, a balcony, the buttresses of the city wall, whole cliffs | `0x02` `0x03` `0x31` `0x32` `0x68`; `0x5D`; every cliff of `0x59` `0x5A` `0x67` and of the temple in `0x69`; parts of `0x08` `0x0A` `0x0B` `0x19` `0x1C` `0x3A` `0x4C` `0x4E` `0x62` | [faces](../renderer/faces.md) |
 | Smoke over fire pits and hearths, simulated | works | [smoke](../renderer/smoke.md) |
@@ -28,7 +28,7 @@ stay flat sprites, and the game notices nothing of it. Imperfections are fine; a
 | Painted shadows replaced by real ones | in `0x0A` `0x0C` `0x3E`; everywhere else both show | [tiles](tiles.md) |
 | Height maps of all rooms, and the spots that look wrong in them | 123 rooms, `tools/renderer/heights.mts` | [heights](heights/README.md) |
 | Speed at 3x, the owner's settings | about half the time of 2026-12-24 (eight rooms, median 48 %) | [speed](../renderer/speed.md), [checks](../mods/maps3d.md) |
-| Every room judged beside the game's own picture | 122 rooms, by the repairers' own ratings of 2026-12-27: one is a 5, 85 a 4, 36 a 3, none a 2 | [judged](judged.md) |
+| Every room judged beside the game's own picture | 122 rooms, by the repairers' own ratings of 2026-12-28: 1 a 5, 106 a 4, 15 a 3, none a 2 | [judged](judged.md) |
 | Full 127-room 7-category audit (geometry, cuboids, pop-outs, shadows, holes, sides, scope; 2026-12-26) | 127 / 127 audited (`f2ab58d`); Wave 2 paused cleanly (single agent): **24 rooms fixed+verified** (incl. `0x3B`/`0x3F`, `0x02`/`0x03`, `0x05`, `0x06`, `0x0F`, `0x14`, `0x23`, `0x25`, `0x2A`, `0x2B`, `0x39`, `0x42`, `0x4F`, `0x58`, `0x59`, `0x5D`, `0x5E`, `0x64`, `0x74`, `0x78`, `0x7C`, `0x7E`); 3 Wave 2 `Look=2` rooms left (`0x22`, `0x2F`, `0x4B`) | [room-audit-2026-12-26](room-audit-2026-12-26.md) |
 | Seen by us | still pictures from headless runs only; the owner plays it in a window | |
 
@@ -39,7 +39,7 @@ the bug of `0x67`. **Left of them:** short dark lines beside the doors of the ho
 the camera; neither the shape tables nor the light of `a6dd5a9` cause them. Thin slits in the paving beside a house's left wall were not found again.
 
 **Not every room is good yet.** [judged.md](judged.md) has the rating of every room of 2026-12-25, what is left in it and what to do next: start there. Older and finer grained: the *Ratings* below and [bugs.md](bugs.md).
-Quick ones from the last testers, a line each and not tried yet: a second `Flat` line in `0x66` (bug 146), the clean sample for the walls of `0x51` (145). Larger ones that want a description: the eastern stairwell of `0x0D` (34 44), the round huts of `0x51`. Seen on the sheets by the repairer and not in the list yet: strong fog in `0x21` `0x37` `0x40` `0x44` `0x45` `0x48` `0x49` `0x1A` hides
+Quick ones from the last testers, a line each and not tried yet: a second `Flat` line in `0x66` (bug 146). Larger ones that want a description: the eastern stairwell of `0x0D` (34 44). Seen on the sheets by the repairer and not in the list yet: strong fog in `0x21` `0x37` `0x40` `0x44` `0x45` `0x48` `0x49` `0x1A` hides
 much of the room since the weather came; since 2026-12-25 it is a third thinner, the owner has not said yet whether that is right. Largest cause: blocked ground gets its height tile by tile from its
 paint (15 16 36 44 62 63 65 68). Where a room has cliffs, lines for terraces cure it, as in `0x07` and `0x69`. Second cause: a tall thing (pillar, statue, column) gets several heights
 on one sheet and buckles (33 42 44 45 49 54). In tall or wide rooms the camera still moves at frame 130: use `--frame 300` in `0x37`, 420 in the east of `0x2D`.

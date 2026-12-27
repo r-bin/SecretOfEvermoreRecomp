@@ -728,7 +728,7 @@
 { 0x6B, kRoughTree, 224, 80, 304, 170, 0, 1 << 2 },
 { 0x6B, kRoughTree, 128, 0, 368, 60, 0, 1 << 2 },
 { 0x6B, kRoughTree, 0, 96, 48, 172, 0, 1 << 2 },
-{ 0x6B, kRoughTree, 0, 272, 64, 376, 0, 1 << 2 },
+{ 0x6B, kRoughTree, 0, 272, 64, 376, 0, 1 << 2 | 1 << 5 },   /* with the sand's palette, or sand is taken for the ground behind the leaves: a brown square */
 { 0x6B, kRoughTree, 320, 208, 416, 282, 0, 1 << 2 },
 { 0x6B, kRoughTree, 352, 256, 416, 316, 0, 1 << 2 },
 { 0x6B, kRoughTree, 416, 160, 480, 282, 0, 1 << 2 },
@@ -748,9 +748,9 @@
 { 0x6B, kRoughFlat, 224, 160, 256, 192, 0 },   /* a loose scrap over the abyss */
 { 0x04, kRoughTree, 144, 32, 368, 112, 80, 1 << 2 },   /* the wood round the ring of stone: one row for each cluster of the drawing, cut where a wider one begins below */
 { 0x04, kRoughTree, 144, 112, 368, 176, 64, 1 << 2 },
-{ 0x04, kRoughTree, 144, 176, 336, 240, 64, 1 << 2 },
-{ 0x04, kRoughTree, 144, 240, 336, 304, 64, 1 << 2 },
-{ 0x04, kRoughTree, 336, 224, 368, 256, 32, 1 << 2 },
+{ 0x04, kRoughTree, 144, 176, 336, 224, 48, 1 << 2 },
+{ 0x04, kRoughTree, 144, 256, 336, 304, 48, 1 << 2 },
+{ 0x04, kRoughTree, 320, 224, 368, 256, 32, 1 << 2 },
 { 0x04, kRoughTree, 144, 304, 368, 400, 96, 1 << 2 },
 { 0x04, kRoughSparks, 336, 176, 368, 224, 0 },   /* the two ways out to the east lead over the leaves: they lie flat */
 { 0x04, kRoughSparks, 336, 256, 368, 304, 0 },
@@ -1418,13 +1418,11 @@
 { 0x4A, kRoughFlat, 32, 380, 288, 448, 0 },   /* the coils, bends and tanks beside the stairs in the south lie as in the flat picture */
 { 0x4B, kRoughHall, 0, 0, 0, 0, 96 },
 { 0x4B, kRoughSide, 336, 1184, 392, 1228, 0 },   /* what the rock is made of at its sides: its finest front. They were flat striped boards */
-{ 0x4B, kRoughFlat, 208, 1492, 232, 1536, 0 },   /* the shore there is level: white splinters stood on it */
-{ 0x51, kRoughTall, 0, 0, 0, 0, 56 },
+{ 0x51, kRoughHall, 0, 0, 0, 0, 76 },    /* as cloths their walls stepped down with a pale plank at every step */
 { 0x51, kRoughFlat, 0, 184, 800, 304, 0 },
 { 0x51, kRoughFlat, 32, 160, 96, 184, 0 },
 { 0x51, kRoughFlat, 0, 488, 800, 608, 0 },
 { 0x51, kRoughFlat, 0, 792, 800, 896, 0 },
-{ 0x51, kRoughSide, 208, 36, 236, 64, 0 },   /* the outer sides of the huts are of the dark around them: rags of the inner wall hung beside each */
 { 0x5E, kRoughHall, 0, 0, 0, 0, 96 },
 { 0x5F, kRoughFlat, 0, 0, 848, 16, 0 },
 { 0x5F, kRoughSparks, 0, 16, 848, 896, 0 },   /* the dark maze: all that is painted is floor, and its walls are found by touch. As a hall they shone in the lamp, and they hid people */
@@ -1440,7 +1438,7 @@
 { 0x60, kRoughHall, 0, 0, 0, 0, 96 },
 { 0x63, kRoughHall, 0, 0, 0, 0, 64 },
 { 0x64, kRoughHall, 0, 0, 0, 0, 128 },
-{ 0x64, kRoughSide, 192, 32, 224, 80, 0 },   /* clean cave rock for both west and east side walls */
+{ 0x64, kRoughSide, 224, 40, 256, 92, 0 },   /* clean cave rock for both west and east side walls */
 { 0x6F, kRoughHall, 0, 0, 0, 0, 160 },
 { 0x6F, kRoughFlat, 0, 352, 496, 464, 0 },   /* floor, rim and black in the south: it stood as a stair with floor behind it */
 { 0x6F, kRoughBlock, 160, 240, 320, 304, 16 },   /* the table */
@@ -1627,7 +1625,6 @@
 { 0x30, kRoughFlat, 64, 624, 128, 656, 0 },
 { 0x30, kRoughBlock, 176, 112, 240, 160, 16 },   /* table and bench */
 { 0x30, kRoughBlock, 64, 160, 128, 192, 16 },
-{ 0x30, kRoughCard, 224, 224, 304, 272, 0 },   /* the hammock between its posts */
 { 0x30, kRoughCard, 64, 560, 160, 620, 4, 1 << 3 },   /* a pile of crates, painted on both layers */
 { 0x30, kRoughCard, 176, 528, 240, 592, 0, 1 << 3 },   /* a pile of barrels */
 { 0x30, kRoughCard, 144, 128, 176, 160, 0, 0xFD },   /* green cauldrons; palette 1 is the rock behind them */
@@ -1679,7 +1676,7 @@
 { 0x13, kRoughCliff, 0, 0, 0, 0, 48 },   /* a terrace above the path, told by colours because the black trees need a line with theirs */
 { 0x13, kRoughLow, 0, 0, 368, 384, 0, 1 << 1 },   /* the path and its grass */
 { 0x13, kRoughRock, 224, 32, 352, 176, 0, 1 << 1 | 1 << 2 | 1 << 3 },   /* the terrace and the rock behind it, */
-{ 0x13, kRoughRock, 176, 96, 224, 144, 0, 1 << 1 | 1 << 2 },   /* its western rim */
+{ 0x13, kRoughRock, 184, 96, 224, 144, 0, 1 << 1 | 1 << 2 },   /* its western rim */
 { 0x13, kRoughRock, 192, 144, 224, 240, 0, 1 << 1 | 1 << 2 | 1 << 6 },   /* and the steps */
 { 0x13, kRoughRamp, 192, 144, 224, 240, 48 },
 { 0x13, kRoughRock, 112, 0, 208, 32, 0, 1 << 1 },   /* behind the bridge */
@@ -1762,15 +1759,23 @@
 { 0x5E, kRoughBlock, 128, 624, 224, 640, 10 },
 { 0x5E, kRoughFlat, 16, 464, 48, 528, 60 },   /* the black south of the two side doors is level with their landings: a strip of planks hung in the air there */
 { 0x5E, kRoughFlat, 304, 464, 336, 528, 60 },
-{ 0x5E, kRoughFlat, 144, 224, 160, 320, 46 },   /* the banisters of the great stairs go down with them: they leaned against the ceiling, with a black gap before the steps */
-{ 0x5E, kRoughFlat, 192, 224, 208, 320, 46 },
-{ 0x5E, kRoughGap, 32, 4, 64, 372, -120 },   /* the black on both sides is one height with the top of the walls: it had four, and at every step a board of masonry hung in the dark. */
-{ 0x5E, kRoughGap, 288, 4, 312, 372, -120 },
-{ 0x5E, kRoughGap, 312, 4, 320, 372, -96 },
-{ 0x5E, kRoughBlock, 0, 0, 32, 432, 60 },   /* where BG1 paints it, black blocks */
+{ 0x5E, kRoughRamp, 144, 224, 208, 304, 40 },    /* the great stairs: the collision says nothing of steps. They climb now, and their banisters with them */
+{ 0x5E, kRoughFlat, 144, 304, 160, 320, 46 },
+{ 0x5E, kRoughBlock, 80, 208, 144, 224, 10 },    /* the balcony's railing */
+{ 0x5E, kRoughBlock, 208, 208, 272, 224, 10 },
+{ 0x5E, kRoughGap, 64, 224, 144, 352, 48 },     /* the masonry below the balcony falls to the lower floor */
+{ 0x5E, kRoughGap, 208, 224, 288, 352, 48 },
+{ 0x5E, kRoughFlat, 192, 304, 208, 320, 46 },
+{ 0x5E, kRoughGap, 32, 4, 48, 372, -102 },
+{ 0x5E, kRoughGap, 64, 4, 80, 224, -42 },
+{ 0x5E, kRoughGap, 272, 4, 288, 224, -42 },
+{ 0x5E, kRoughGap, 48, 4, 64, 372, -174 },   /* the black on both sides is one height with the top of the walls: it had four, and at every step a board of masonry hung in the dark. */
+{ 0x5E, kRoughGap, 288, 4, 312, 372, -174 },
+{ 0x5E, kRoughGap, 312, 4, 320, 372, -150 },
+{ 0x5E, kRoughBlock, 0, 0, 32, 432, 102 },   /* where BG1 paints it, black blocks */
 { 0x5E, kRoughBlock, 0, 432, 16, 528, 0 },
 { 0x5E, kRoughBlock, 0, 528, 32, 832, 0 },
-{ 0x5E, kRoughBlock, 320, 0, 352, 432, 60 },
+{ 0x5E, kRoughBlock, 320, 0, 352, 432, 102 },
 { 0x5E, kRoughBlock, 336, 432, 352, 528, 36 },
 { 0x5E, kRoughBlock, 320, 528, 352, 832, 36 },
 { 0x63, kRoughFlat, 544, 112, 672, 272, 0 },   /* the sleeping room: one level floor between straight walls; the furniture had bent them */
@@ -1932,3 +1937,43 @@
 { 0x4D, kRoughCard, 512, 0, 544, 48, -1, 1 << 4 },
 { 0x4D, kRoughCard, 192, 0, 224, 32, -1, 1 << 3 },   /* torn flags in the windows */
 { 0x4D, kRoughCard, 384, 0, 416, 32, -1, 1 << 3 },
+/* 0x00: the black on both sides of the southern way belongs to the walls' top: a loose square of floor hung in it. */
+{ 0x00, kRoughGap, 288, 848, 336, 872, -96 },
+{ 0x00, kRoughGap, 288, 872, 336, 880, -88 },
+{ 0x00, kRoughGap, 400, 848, 448, 872, -96 },
+{ 0x00, kRoughGap, 400, 872, 448, 880, -88 },
+/* 0x13: a strip of the terrace's grass lay a cliff too low, a black slit beside the stairs, and the rock there had no front. */
+{ 0x13, kRoughRock, 192, 80, 224, 96, 0, 1 << 1 | 1 << 2 },
+{ 0x13, kRoughPost, 176, 144, 192, 208, 194 },
+/* Shade the artists painted as one plain colour on BG1: the renderer has shadows of its own, and as a piece of wood or stone it lay on the ground as a plate. */
+{ 0x4F, kRoughShade, 0, 0, 0, 0, 0x1F, 0 },
+{ 0x04, kRoughShade, 0, 0, 0, 0, 0x1F, 0 },
+{ 0x2F, kRoughShade, 0, 0, 0, 0, 0x1F, 0 },
+{ 0x68, kRoughShade, 0, 0, 0, 0, 0x1F, 0 },
+{ 0x64, kRoughShade, 0, 0, 0, 0, 0x5F, 0 },
+/* 0x04: the row between two crowns has the fringe of both: cut at its border, one crown ended square. */
+{ 0x04, kRoughTree, 144, 224, 320, 256, 32, 1 << 2 },
+/* 0x29: the chasm's wall under the half column: its foot ended the floor there, the wall lay 32 pixels too far back, and a pale disc hung in the chasm. */
+{ 0x29, kRoughFlat, 528, 100, 560, 144, 34 },
+/* Furniture before a wall: what is drawn stands as a card, and the wall goes on behind it down to its own foot (Face). Before, the wall came forward to the front of each crate and
+ * jar, in spikes as high as the room. 0x30: crates, barrels and jars; */
+{ 0x30, kRoughCard, 464, 464, 528, 544, 4, 1 << 3 },
+{ 0x30, kRoughCard, 720, 416, 784, 480, 0, 1 << 3 },
+{ 0x30, kRoughCard, 992, 416, 1056, 480, 0, 1 << 3 },
+{ 0x30, kRoughCard, 848, 448, 880, 480, 0, 1 << 3 },
+{ 0x30, kRoughCard, 784, 448, 816, 480, 0, 1 << 6 },
+{ 0x30, kRoughCard, 880, 448, 912, 480, 0, 1 << 6 },
+{ 0x30, kRoughFlat, 976, 448, 992, 480, 0 },
+{ 0x30, kRoughFace, 464, 432, 528, 512, 0 },
+{ 0x30, kRoughFace, 720, 384, 816, 448, 0 },
+{ 0x30, kRoughFace, 976, 384, 1056, 448, 0 },
+{ 0x30, kRoughFace, 304, 240, 336, 256, 0 },
+/* 0x64: the pot; */
+{ 0x64, kRoughCard, 272, 160, 304, 190, 0, 1 << 5 },
+/* 0x71: a crate before the shelf, a table, and the walls beside both stairs, whose foot is that of the stairs. */
+{ 0x71, kRoughFace, 576, 416, 608, 512, 0 },
+{ 0x71, kRoughCard, 576, 496, 608, 528, 0, 1 << 2 },
+{ 0x71, kRoughFlat, 1840, 816, 1872, 848, 26 },
+{ 0x71, kRoughFlat, 16, 816, 48, 848, 26 },
+{ 0x71, kRoughBlock, 1504, 928, 1600, 976, 16 },
+{ 0x71, kRoughFace, 1504, 816, 1600, 928, 0 },

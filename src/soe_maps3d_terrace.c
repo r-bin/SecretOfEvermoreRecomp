@@ -382,7 +382,9 @@ void M3dGaps(M3dWorld *w, int room, uint8_t *hangs)
             for (int y = l->y0 / kM3dNode; y < l->y1 / kM3dNode && y < w->nodes_h; y++) {
                 const int i = y * w->nodes_w + x;
                 w->low[i] = from - fminf((float)(y * kM3dNode + 2 - l->y0), l->v), w->walk[i] = 0;
-                if (!w->cover[i]) w->high[i] = w->low[i];
+                const int block = w->halls && l->v > 0 && w->marks[i] & kM3dStone;       /* rubble on BG1 that lies in the shaft: as part of the block it stood up in thorns (0x5E) */
+                if (!w->cover[i] || block) w->high[i] = w->low[i];
+                if (block) w->marks[i] &= (uint8_t)~kM3dStone;
                 if (w->storeys && l->v > 0) w->level[i] = w->low[i];
                 hangs[i] = 0;
             }

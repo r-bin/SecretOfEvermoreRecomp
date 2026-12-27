@@ -139,6 +139,7 @@ cheaper than a real description. Such a line never changes a room that has a sha
 | `Block` `Card` `Tube` `Ball` | a cuboid, an upright cutout, a round pipe, a globe ([props.md](props.md)) |
 | `Rod` | only the shadow of something thin or round that is made of faces ([props.md](props.md)) |
 | `Body` `Grate` | a part of a creature that rises from the water, a grating level above it ([props.md](props.md)) |
+| `Shade` | the number of a dot (palette × 16 + colour) that is painted shade and nothing else: one plain grey on BG1 beside trees and rocks. It is left out, the room has shadows of its own; as a surface it was a grey plate. Inside a `Card` only the ring round the thing goes, for a body may use the same grey |
 | `Picture` | left as the game draws it: no floor to stand a room on (a skyline, a waterfall) |
 | `Heaven` | painted sky or a painted far country: it keeps its brightness, no lamp lights it, no shadow falls on it. Only the light: its shape other lines say. In a room of `Sky` whatever is light blue or white between the towers is that by itself. Of BG2 alone; with 1 as its number of BG1 too (`0x52`). Past the border the room goes on mirrored, and its sky with it |
 
@@ -152,6 +153,7 @@ cheaper than a real description. Such a line never changes a room that has a sha
 - The southern rim of a cave or hall stood as a stair with floor behind it: one `Flat` over everything south of the floor (`0x2E` `0x30` `0x5E` `0x60` `0x63` `0x64`), across the whole width, or stripes appear.
 - The black outside may count as floor and then fights with the floor that goes on beneath the walls, in black squares: `Flat` at -2 (`0x00`).
 - `Gap` with a number below 0 raises the painted top of a wall one can walk up to, without making it floor: battlements (`0x5D`).
+- `Tree` with every palette of the drawing below the leaves in `colours`, or a scrap of it is taken for the plain ground behind the tree: a brown square (`0x6B`).
 - Leaves some other room describes beat `Drop` and `Flat`. `Gap` presses BG2 down, `Post` with a row far in the north BG1 (the wood at the foot of `0x19`).
 - A `Card` with a number up to 8 is drawn 2 pixels thick (6 gave candlesticks and chairs a comb on their upper edge), one with 9 or more has no thickness.
 - A torch on a free block needs a `Block` of its own before the block's line, or its flame is lost.

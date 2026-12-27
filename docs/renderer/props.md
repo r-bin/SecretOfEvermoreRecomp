@@ -39,6 +39,8 @@ Two numbers matter: the slope (`kBank`, 0.45) and the height (`kWood`, 18). As h
 **Leaves under a canopy.** BG2 often goes on below the leaves of BG1, with drawings nobody was meant to see. With depth one sees past the edge of
 the canopy, so what lies there is painted as dark leaves. Not in the flat picture, where nothing slides.
 
+**A gourd on BG2** is painted together with its ground. So the ground is level under all four of its tiles, not only under the lower two: the upper ones count as a standing thing in the tile table, and a brown box stood behind each such gourd (`0x26` `0x38` `0x41`).
+
 **Named by a line of the room** ([world.md](world.md) §4), because no graphic tells it: a `Block` is a cuboid with the drawing on its top and front (the slab before the bridge in `0x1F`, the
 table of `0x0E`; one walks on the slab). In a hall it can be a piece of wall or a doorway ([halls.md](halls.md)), and a named window on it shines from where it is painted. A `Card` is an upright cutout (chairs, bowls on the table). A statue is a `Card` in its palette, on a `Block` if it has a plinth (`0x19`, `0x2B`): with a height and colours the ground beside it goes on behind it, because the artist left filler there. With the number -1 it hangs three pixels before the wall it is painted on, and the stone beside it goes on behind it: the flags of act 3's castles, the displays of `0x45`. With `colours` as well it carries what BG2 paints under a pillar of BG1: the torches and drapes of `0x4D`. Their glow stays on the wall, the dark holder goes with the flame.
 What hangs 32 pixels high or more and is wider than tall (the rope over the river of `0x07`: a `Tube`) throws no shadow; it was a wall's.

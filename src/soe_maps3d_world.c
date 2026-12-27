@@ -40,6 +40,7 @@ enum { kBank7F = 0x10000, kCellsW = 0x08EE, kCellsH = 0x08F0, kPriority = 0x2000
 #define kCrown 72.0f
 #define kCanopy 44.0f
 #define kTear 24.0f
+#define kDay 14                  /* red, green and blue together: the ground's mean by day. By night it is 13 at most, in the darkest day room 17 */
 #define kSide 0.62f              /* the light on a side nobody painted */
 
 /* The rooms under the open sky, a bit each. The picture does not tell: a jungle at night has more black in it than a cellar. */
@@ -1534,7 +1535,7 @@ static int Measure(M3dWorld *w, int room, const uint16_t *vram, uint32_t tiles1,
     w->emitters = lamps;
     const float cliff = M3dCliffs(room);
     w->terraces = cliff > 0;
-    int black = 0;
+    int black = 0, seen = 0, light = 0;
     /* In a room described in part the general rules see the room without what faces take away. */
     const int taken = M3dShapePartly(room) && M3dFacesFind(w, room) > 0;
     for (int y = 0; y < gh; y++)
@@ -1558,10 +1559,13 @@ static int Measure(M3dWorld *w, int room, const uint16_t *vram, uint32_t tiles1,
             const int block = M3dBlockNode(w, i), prop = M3dHedgeAt(cell) || M3dTreeAt(cell) ? 2 : block ? block : M3dPropsNode(w, i);
             if (prop) w->cover[i] &= M3dHedgeBelow(cell), w->walk[i] |= prop == 2;
             const uint16_t c = cgram[drawn ? drawn : M3dWorldDot(vram, tiles2, w->bg2[cell], px, py)];
-            black += (c & 31) + (c >> 5 & 31) + (c >> 10 & 31) < 6;
+            const int bright = (c & 31) + (c >> 5 & 31) + (c >> 10 & 31);
+            if (bright < 6) black++;
+            else if (w->walk[i]) seen++, light += bright;
         }
     ReadRough(w, room, &rough, 1);
-    w->sunny = w->outdoors && (black * 12 < gw * gh || M3dShapeSunny(room));
+    /* A night is drawn dark where one walks. Black round the drawing is no night: hedges and rocks threw no shadow for it. */
+    w->sunny = w->outdoors && (black * 12 < gw * gh || light > seen * kDay || M3dShapeSunny(room));
     if (cliff) memcpy(under, w->walk, (size_t)(gw * gh));
     Trodden(w, liquid, cgram, vram, tiles1, tiles2);
     if (cliff) OnlyReached(w, under), memset(under, 0, (size_t)(gw * gh));
@@ -1580,6 +1584,8 @@ static int Measure(M3dWorld *w, int room, const uint16_t *vram, uint32_t tiles1,
     /* A swamp blocks the way and is no wall. Its floors keep the levels they have without it. */
     for (int i = 0; i < gw * gh; i++) if ((rough.kind[i] == kRoughLow + 1 || rough.kind[i] == kRoughSparks + 1 || rough.kind[i] == kRoughFlat + 1) && !w->walk[i]) w->walk[i] = sunk[i] = 1;
     for (int i = 0; i < gw * gh; i++) if (rough.kind[i] == kRoughFlat + 1) w->level[i] = rough.v[i], rough.v[i] = 0;
+    for (int i = 0; !w->terraces && i < gw * gh; i++) under[i] = (uint8_t)M3dFlightRail(w, i);
+    for (int i = 0; !w->terraces && i < gw * gh; i++) if (under[i]) w->walk[i] = sunk[i] = 1, rough.kind[i] = kRoughFlat + 1, rough.v[i] = 0, under[i] = 0;
     for (int i = 0; w->pits && i < gw * gh; i++) if (w->pit[i]) w->walk[i] = 1;
     GroundHuts(w, under);
     M3dClassify(w, liquid, vram, tiles1, tiles2, cgram);
@@ -2050,7 +2056,7 @@ static void PaintFace(const M3dWorld *w, M3dTexture *t, const uint16_t *vram, ui
                 const int b = (t->h - 1 - y) % (2 * w->face.tall), up = b < w->face.tall ? b : 2 * w->face.tall - 1 - b;
                 const int rx = w->face.x * kM3dNode + px, ry = w->face.foot[px / kM3dNode] - 1 - up, cell = (ry >> 4) * w->cells_w + (rx >> 4);
                 int dot = M3dWorldDot(vram, tiles1, w->bg1[cell], rx & 15, ry & 15);
-                if (!dot) dot = M3dWorldDot(vram, tiles2, w->bg2[cell], rx & 15, ry & 15);
+                if (!dot || M3dWorldShade(w, dot & 127)) dot = M3dWorldDot(vram, tiles2, w->bg2[cell], rx & 15, ry & 15);
                 dots[(size_t)y * (size_t)t->w + (size_t)x] = (uint8_t)(dot & 127);
             }
     read = w->measured;
@@ -2801,6 +2807,18 @@ static int BeamsOwn(const M3dWorld *w, int x, int y)
     return (w->bg1[cell] >> 10 & 7) == (w->bg2[(y >> 4) * w->cells_w + (x >> 4)] >> 10 & 7);
 }
 
+/* A dot in the colours of the painted shade goes, for our light throws its own. A thing with an outline of its own (Card) may be painted with the same grey: its body keeps it, only the
+ * ring of shade round it goes (the pot of 0x64). */
+static int ShadeAway(const M3dWorld *w, const uint8_t *line, int x, int x0, int x1, int rx, int ry)
+{
+    enum { kAcross = 32 };
+    if (!M3dBlockCard(rx, ry)) return (line[x] & 0x7F) == w->shade || M3dWorldAt(w, w->high, (float)rx, (float)ry) < 1;
+    int west = 0, east = 0;
+    for (int d = 1; d < kAcross && !west && x - d >= x0 && line[x - d] & 15; d++) west = !M3dWorldShade(w, line[x - d] & 0x7F);
+    for (int d = 1; d < kAcross && !east && x + d < x1 && line[x + d] & 15; d++) east = !M3dWorldShade(w, line[x + d] & 0x7F);
+    return !west || !east;
+}
+
 enum { kAbyss = 100 };       /* ground this deep in a room of exact pieces is the dark below its bridges: nothing is painted down there */
 static void Paint(int band, int bands, void *data)
 {
@@ -2838,7 +2856,7 @@ static void Paint(int band, int bands, void *data)
         for (int x = x0; x < x1; x++) {
             if (!(x & 15) && !need[(x + w->x) >> 4]) { x += 15; continue; }
             const int rx = x + w->x;
-            int one = w->veil || (w->shade && !w->flat && w->shadows && ((line1[x] & 0x7F) == w->shade || (M3dWorldShade(w, line1[x] & 0x7F) && M3dWorldAt(w, w->high, (float)rx, (float)ry) < 1))) ? 0 : line1[x] & 0x7F;
+            int one = w->veil || (w->shade && !w->flat && w->shadows && M3dWorldShade(w, line1[x] & 0x7F) && ShadeAway(w, line1, x, x0, x1, rx, ry)) ? 0 : line1[x] & 0x7F;
             int two = line2[x] & 0x7F;
             const int ray = rays && one && two ? M3dRayAt(w, rx, ry) : 0;
             /* A bookcase below the window keeps its own sheet, and behind it the wall goes on as beside the light. */
@@ -2870,7 +2888,8 @@ static void Paint(int band, int bands, void *data)
             if (over && !w->flat) { const int floor = M3dHiddenDot(w, vram, tiles2, rx, ry); if (floor) two = floor, ground = colour[two]; }
             if (over && !two && !w->flat && !w->terraces) two = Beside(w, vram, tiles2, rx, ry), ground = colour[two];
             if (over && !two && !w->flat && w->halls && rx >= 0 && ry >= 0 && rx < w->w && ry < w->h) two = FloorBelow(w, vram, tiles2, rx, ry), ground = colour[two];
-            if (over && !(ground & 0xF0F0F0)) ground = 0xFF000000u | (colour[one] >> 2 & 0x3F3F3F);
+            if (over && !two && M3dSunken(w, (ry >> 4) * w->cells_w + (rx >> 4))) ground = colour[one];      /* under falling water BG1 has no sheet of its own: through the holes of the water's tile one sees it, not the dark copy (the jets of 0x3E) */
+            else if (over && !(ground & 0xF0F0F0)) ground = 0xFF000000u | (colour[one] >> 2 & 0x3F3F3F);
             if (!w->flat && w->huts && w->hutted[(ry >> 4) * w->cells_w + (rx >> 4)]) {
                 /* Paint of a hut: the body has it. */
                 const int cell = (ry >> 4) * w->cells_w + (rx >> 4), mine = w->hutted[cell], from = w->hut_bare[cell];

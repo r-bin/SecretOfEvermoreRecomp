@@ -30,9 +30,10 @@ So the net is closed by construction, whatever heights the room was given.
 - **Deeper: a wall of the same room.** `Find` collects the room's fronts: columns side by side whose feet lie nearly in one row, of one palette. Those that reach the
   top of the block are walls; a bed or a crate before a wall is none, and once gave a whole room its blue side. For each square of eight nodes the material that
   most of the walls round about have is taken, so a side does not change its paint every few tiles. Each front lies in a texture of its own, mirrored so that it goes on for ever.
+- **No higher than its paint** (`Painted`, `Cut`): many walls are painted black towards the top. A side drew its rock up to the block's edge all the same and stood over the wall like a board. Now it ends on the line from where the far wall's paint ends to where the near one's does.
 - **`Side` lines** name a front by hand where the guess is wrong: `0x2D` (the green of pillars), `0x45` (the planks of the throne), `0x51` (rock with a crystal in it).
 
-- **What looks away from everything is black** (`Unseen`): the outer side of a hall's block, beyond which there is only the black round the room. Painted, a grey wall stood in the void.
+- **What looks away from everything has the colour of the void** (`Unseen`, `outside`): the outer side of a hall's block, beyond which there is only the dark round the room. Painted, a grey wall stood there; plain black, a black one in rooms whose dark is brown or grey (`0x30`).
 - **A floor that breaks off low** (`Rim`: up to 32 pixels, no wall below it) shows its own painted rim there, drawn out at most 2.9 times. A side wall's paint made a foreign stripe of it.
 - **Straight stairs hang together with their own flight only** (`Steps`): corners shared with the wall or the floor beside them made dark splinters along both edges.
 

@@ -60,6 +60,7 @@ void M3dTreesStand(M3dWorld *w);
 void M3dTreesModel(const M3dWorld *w, M3dModel *m);
 int M3dBlockNode(const M3dWorld *w, int node);      /* 0: none; 2: floor below it; 3: it hangs, and what is behind it goes on */
 int M3dBlockBrass(const M3dEmitter *e);      /* no light: a globe that gleams */
+int M3dBlockFace(int x, int y);      /* a wall that a line names (Face): it keeps its foot and goes on behind what stands before it */
 int M3dBlockCard(int x, int y);      /* a free cutout stands here */
 int M3dBlockDot(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, int x, int y, int one, int two, int *under);
 void M3dBlocksStand(M3dWorld *w);

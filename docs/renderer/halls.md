@@ -31,6 +31,11 @@ One line made these rooms upright that were cloths before. **Not for** `0x07` `0
 | A `Block` as high as the hall is a piece of its wall: no light gets over it, and south of a floor that floor goes on in front of it, too | the black of its top lay on the ground a second time, a grey plate in the light of the windows (`0x7D`) |
 | Its `colours` is a doorway: so many rows from its foot are open wherever BG1 has no arch, and the painted floor stays on the ground (`0x7D`, 48 rows; the northern door of `0x12`, 64). The block is exactly as wide as the way | solid, it hid whoever walked from one house into the next |
 | The wall's top beside a doorway in the south is drawn half over ground one can walk: a `Flat` as high as the hall holds that half up, too (`0x63`) | the rim fell to the floor there, and both side walls ran on as wooden spears |
+| The water's edge is no wall (`Shores`): a blocked patch of at most 100 nodes, nothing drawn over it, water on one side and dry floor on the other, is as level as both | the game blocks a strip there so that nobody steps in: 200 low walls along the lake of `0x4B` |
+| One blocked node in the middle of a floor is floor (`Specks`); one or two columns whose foot lies further south than that of both neighbours take theirs (`Splinter`) | the collision's rounding at a slant: a pole as high as the wall in `0x64` |
+| Behind a slanted edge of the floor that BG1 covers, BG2's floor goes on (`FloorGoesOn`) | stone began in the middle of the floor there, with teeth along the edge |
+| Stairs the collision does not know are a `Ramp` line, in a hall too: the steps climb that many pixels to the north, whoever walks on them climbs, the rails beside them go along (`M3dFlightRail`) | the great stairs of `0x5E` were a painted floor between two leaning boards |
+| A `Gap` with a number above 0 is the wall below a balcony: it falls that far, then lies level; rubble on BG1 lies down there too | black, or thorns (`0x5E`) |
 | With open floor on both sides, at most three cells away, a pillar stands free: there the floor goes on behind it, not the black | dark strips on the carpet of `0x71` |
 
 ## A room is a box
@@ -47,12 +52,15 @@ that strip is the wall's *top*, not a low front. Built as it is drawn, the room 
 | A plate that floats is a `Slab` line: no sides, nothing holds it up, the floor below goes on in its shadow. Only its stairs touch the ground | the podium of `0x46`; the owner: "a free floating platform with stairs leading up to it" |
 
 `node tools/renderer/boxes.mts` measures it: every indoor room's southern side against its northern wall. 2026-12-27: 67 rooms, 11 without a low side. Halls are nearly right by the rules above. **The worst are no halls yet:** the pyramid's maze `0x55` `0x56` (strip 4 for a wall of 94),
-the wood of `0x48`, the huts `0x51`, then `0x0F` `0x2A` `0x78` `0x6E` `0x0C` `0x11` `0x75` `0x57` `0x3E` `0x1E` `0x39` `0x23` `0x58` `0x2C` `0x34` `0x17` `0x18`. Halls with places left: `0x4B` `0x71` `0x24` `0x12` `0x7D` `0x2D` `0x47` `0x30` `0x79` `0x0D` `0x29`. `0x3B` `0x3C` `0x35` `0x36` are caves or clearings: no boxes.
-A way out, a balcony, a counter or a pit in the south is no fault. A `Hall` line alone does not always do it: `0x51` got upright side walls and a torn rim of the floor, and stayed as it was.
+the wood of `0x48`, then `0x0F` `0x2A` `0x78` `0x6E` `0x0C` `0x11` `0x75` `0x57` `0x3E` `0x1E` `0x39` `0x23` `0x58` `0x2C` `0x34` `0x17` `0x18`. Halls with places left: `0x4B` `0x71` `0x24` `0x12` `0x7D` `0x2D` `0x47` `0x30` `0x79` `0x0D` `0x29`. `0x3B` `0x3C` `0x35` `0x36` are caves or clearings: no boxes.
+A way out, a balcony, a counter or a pit in the south is no fault. `0x51` got a torn rim of its floor from a `Hall` line at first; since the floor goes on behind a slanted edge (below) that line alone was enough. Try one again where it failed before.
 
 **A floor full of things that block the way** (`0x49`: girders, pipes, machines). Do not name what lies on the ground. One `Flat` line makes the whole floor level, whatever blocks the way, and
 only what really stands gets a line after it: three machines as `Block`, their pipes as `Tube` with the pipes' palettes, the lifting beam as `Beam`. 28 lines, and its jumps went from 19,661 to 523.
 Later lines win, so the order is hall, floor, bodies.
+
+**Furniture before a wall.** A crate, a shelf or a barrel is drawn into the wall's column, so the wall came forward to its front, in a spike as high as the room. Two lines: a `Card` in the thing's palette over the thing, and a
+`Face` over the wall from its top down to *its own* foot row, behind the thing (`M3dBlockFace`). A table: a `Block`, and the `Face` above it. Never a `Block` in the middle of a wall: it flattens the wall and slants what stands beside it (`0x71`). `0x30` has eight of them.
 
 **Behind a free pillar** BG2 often holds the wall it was copied from. The game never shows it; in 3D the pillar's top leans away and it would lie on the floor. `M3dHallBehind`
 paints what BG1 hides wholly, and no open floor of the room has, like the nearest open floor (`beside`, as in described rooms). Its marks are cleared for every room
