@@ -1629,7 +1629,7 @@ static int Measure(M3dWorld *w, int room, const uint16_t *vram, uint32_t tiles1,
     if (w->halls) HungUp(w, room);
     FindFace(w, room, w->halls);
     if (w->halls && !w->face.n) FindFace(w, room, 0);
-    if (w->halls && !w->described) M3dHallBehind(w, vram, tiles1);
+    if (w->halls && !w->described) M3dHallBehind(w, vram, tiles1, tiles2);
     if (w->described) FindFront(w);
     M3dLavaBehind(w);
     M3dGrassBumps(w, vram, tiles1, tiles2, cgram);

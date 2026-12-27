@@ -98,7 +98,7 @@ Coordinates are room pixels. "(code)" and "(shape)" say where the cause was foun
 | `0x36` | 3 | 4 | Purple flower 232,344 with a few upright stripes; mirrored rows of small leaf tips past the western border, x below 0,150 to 230 (code: border) |
 | `0x37` | 3 | 4 | Hard square edges of light on the leaves, 540,1850 (code: light on leaves far below); column 703,1420 to 1500 upright now |
 | `0x38` | 3 | 3 | Upper slopes of bushes drawn out into stripes, 330 to 390,900 to 940; dark leaves hide more than in 2D. Seen in an empty copy, 3 places |
-| `0x39` | 3 | 3 | Sky fault cured by two lines. Western side of the clock tower still a black board, 496,330 to 430: nothing is drawn there between the described front and the wall (code or shape: the tower needs a side) |
+| `0x39` | 3 | 4 | Sky shaft above tower closed (`kRoughHeaven`), tower W/E/back/stepped crown modelled, `castle-a/b/c` lifted with sides (2026-12-27): jumps 1917→1240, tall 198→122, worst 96→56 px, `flat` 0.00% |
 | `0x3A` | 3 | 4 | The western doorway has a jamb, a lintel and a floor |
 | `0x3B` | 2 | 4 | No orange spikes any more: shore and crust had been taken for painted animals and stood up as cards. Seen from twelve places. Left: a thin line of lava beside the plateau at 930,900 (its side ends a step early) |
 | `0x3C` | 2 | 4 | Walls beside the lava channel lie back as slopes and step where the front begins, 1632 to 1664,500 to 600 and 1712,500 to 600; tops of the walls end in steps against the black. Seen in an empty copy of the room (the scene holds the camera), 11 places |
@@ -107,7 +107,7 @@ Coordinates are room pixels. "(code)" and "(shape)" say where the cause was foun
 | `0x3F` | 4 | – | Lava glares, girl and pipes burnt orange by it; little black hooks hang over the shore at 45,145 |
 | `0x40` | 2 | 4 | Leaves behind the middle peaks end in a straight upper edge, 224 to 288,112 (seen from the south); water veils the feet of the rocks; rings at 123,374 and 274,339 (code) |
 | `0x41` | 3 | 3 | No line possible, not looked at anew: the dark leaves hang at one height for the whole room (kCanopy) and hide by parallax what 2D shows, pod's lid 488,163, gourd 492,519; stepped light streak 680,450 to 520 |
-| `0x42` | 3 | 4 | Thin black and red scraps on the floor east of the heaters by the western wall, 66,250 66,360; small steps along the outer edge of the great machine's pipes, 640,128 to 160 (4 px nodes); wires bend at walls (code) |
+| `0x42` | 3 | 4 | `Empty2()` in `M3dHallBehind()` skips empty BG2 void (`0xa800`), eliminating all 1,096 pitch-black floor cutout pixels behind heaters (2026-12-27, `flat` 0.00%); minor 4 px NE pipe elbows remain |
 | `0x43` | 3 | 4 | No line: pipe at 730,130 cured in the code, seen; dark bent bands in the paint of both side walls, 16 and 768,130 to 280 (code: side paint) |
 | `0x44` | 3 | 4 | Loose rim west of the way out, 480 to 544,224 to 232; other halls seen at 230,446 only |
 | `0x45` | 3 | 4 | A faint upright edge in the light at 160,300 to 440, seen from 104,404 |
@@ -163,4 +163,4 @@ Coordinates are room pixels. "(code)" and "(shape)" say where the cause was foun
 | `0x7B` | 2 | 4 | Crate at 48 to 72,325 split along its edge; ivy in the east lies flat, 1560,500 |
 | `0x7C` | 2 | 4 | Points of roofs that begin on the last rows stand alone in the dark, 440 and 1120,945; rails of the stairs taper at their feet, 1530,600 and 490,430 |
 | `0x7D` | 2 | 4 | Ten houses line by line (`Block`, `Card`): walls whole behind crates, beds and candlesticks, tables and desks stand, one walks through the five arches between the houses. Left: what stands before a southern wall is cut off at its foot, as it is drawn (620,176). Each window's light has its grid and falls where the game had painted it, level along a wall, and through the two balcony doors too (2026-12-26) |
-| `0x7E` | 2 | 3 | Gratings lie on their walls once. Left: machines in the acid too dark, the pipe at 335,160, narrow grey plates beside the walls at 1216 and 1376,350 |
+| `0x7E` | 2 | 3 | Indoor south-facing relief/AO crush fixed (`Form()` in `src/soe_maps3d_light.c`, 2026-12-27, `flat` 0.00%): all 3 acid machines gleam metallic grey-blue; exhaust pipe `335,160` & narrow plates `1216/1376,350` still `needs-model` |

@@ -323,7 +323,7 @@ rows at the height of the floor one stands on. The lamp hangs 20 above the floor
 - **Where:** `0x7E` all machines, 330,0 to 230, 590,0 to 230 (stand at 688,440, 400,440)
 - **2D shows / 3D shows:** bright blue-grey pipes with highlights round a round mask / black pipes against glowing acid; the column in the middle is torn, acid shows through the mask in squares
 - **Proof:** with light off the pipes have their colours again, the holes stay; grid: water lines run through the machine; sheets 7e, 7e2
-- **2026-12-26 diagnostic:** disabling relief (`SOE_MAPS3D_RELIEF=0`) eliminates the severe pitch-black crushing on all 3 machines and metallic walls — south-facing vertical planes take an excessive normal-map darkening penalty compounded by acid glow exposure scaling.
+- **Status (2026-12-27):** Pitch-black crushing fixed by `Form()` in `src/soe_maps3d_light.c` (cancels indoor south-face `turn` crush −22% & softens vertical `rim` AO `0.055→0.01925`, `flat` 0.00%). Exhaust pipe `335,160` & flat-card machines remain `needs-model`; upward green acid bounce (`kReach=64` in `lava.c`) optional.
 - **Likely cause:** light/relief normal falloff on south-facing vertical walls + acid glow exposure scaling. Holes: tiles of BG2 inside the machine count as acid
 
 ### 112. A black post cuts through the wall of a room  (B)
@@ -466,6 +466,7 @@ rows at the height of the floor one stands on. The lamp hangs 20 above the floor
 | Bug | Commit |
 |---|---|
 | `0x5E` south border 33 px magenta tears (`y=828..832`) | `4a35ed1` (2026-12-26): extended `src/soe_maps3d_rough.inc` lines 1700 & 1703 from `828` to `832` |
+| 115. Pitch-black floor cutouts behind heaters in `0x42` (1,096 px) | 2026-12-27 Wave 2.3: `Empty2()` in `M3dHallBehind()` (`src/soe_maps3d_hall.c`) skips transparent BG2 void (`0xa800`), eliminating all 1,096 black cutout pixels (`flat` 0.00%; `43`/`46`/`6f` 0 tears, `flat` 0.00–0.19%) |
 | 156. Missing golden winged scarab idol & chains and upper exit-torch black holes (`0x58`) | 2026-12-26 Wave 1.3: `Hang()` in `src/soe_maps3d.c` allows chains extending above anchor (`y0 < o->y`) when bulk hangs below; `Paint()` in `src/soe_maps3d_world.c` fills lifted `layers: "1"` panel cutouts with intact `bg2_ground` (`flat` 0.00%, `0x57`/`0x68` clean) |
 | 152. Upper mansion/balcony/dome erased in raw `0x02` and `0x03` tours (`depth < 1` clip) | 2026-12-26 Wave 1.2: `ViewLevel(distance)` in `src/soe_maps3d.c` keeps visible `s_world.low` at `depth >= distance * 0.5f` (`02-scene`/`03-scene` 0.0% diff, `flat` 0.00%) |
 | 151. All 162 remaining tears in `0x3B` (141) and `0x3F` (21) along sloped rock walls | 2026-12-26 Wave 1.1: `CornerOf()` in `src/soe_maps3d_world.c` welds `edges` corners by 4-neighbor `<= kEdge` connectivity (diagonal pairs > `kEdge` no longer tear walls; `0x59` jumps 15542→12368; `flat` 0.00% on `3b`/`3f`) |

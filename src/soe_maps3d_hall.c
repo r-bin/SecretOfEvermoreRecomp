@@ -324,11 +324,18 @@ static int Hides(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, int c
     return 1;
 }
 
+/* BG2 paints nothing here: void, not floor. */
+static int Empty2(const M3dWorld *w, const uint16_t *vram, uint32_t tiles2, int cell)
+{
+    for (int k = 0; k < 256; k++) if (M3dWorldDot(vram, tiles2, w->bg2[cell], k & 15, k >> 4)) return 0;
+    return 1;
+}
+
 /* Behind a free pillar the artist left the wall it was copied from: the game never shows it, but in 3D the pillar's top leans away and it lies on the
  * floor. What BG1 hides wholly and nobody sees on an open floor anywhere in the room is painted like the nearest open floor. Below the pillar itself it
  * stays behind the pillar. Where the picture is black north of the wall it is black behind it too, unless the floor goes on beside it on both
  * sides: the pillar stands free. */
-void M3dHallBehind(M3dWorld *w, const uint16_t *vram, uint32_t tiles1)
+void M3dHallBehind(M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2)
 {
     enum { kFar = 8, kWide = 3 /* cells */, kWords = 0x2000, kOften = 4 /* cells: fewer, and it is a doorway's */, kShade = 12 /* nodes */ };
     static const int kWay[4][2] = { { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 } };
@@ -337,7 +344,7 @@ void M3dHallBehind(M3dWorld *w, const uint16_t *vram, uint32_t tiles1)
     if (!free_of) { free(floor); return; }
     for (int c = 0; floor && c < cw * ch; c++) {
         const int n = c / cw * 4 * gw + c % cw * 4;
-        int open = !w->moving[c];
+        int open = !w->moving[c] && !Empty2(w, vram, tiles2, c);
         for (int k = 0; k < 16 && open; k++) { const int i = n + (k >> 2) * gw + (k & 3); open = w->walk[i] && !w->cover[i]; }
         uint8_t *often = &seen[w->bg2[c] & (kWords - 1)];
         if (open) floor[c] = 1, *often = (uint8_t)(*often + (*often < kOften));

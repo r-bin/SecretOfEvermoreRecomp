@@ -1143,9 +1143,12 @@ static float Form(const Job *j, Run *r, int k, int x, int y, const M3dSnow *snow
     const float a = nx - right * e.x - below * f.x, b = ny - right * e.y - below * f.y, c = nz - right * e.z - below * f.z, len = 1 / sqrtf(a * a + b * b + c * c);
     r->nx[k] = a * len, r->ny[k] = b * len, r->nz[k] = c * len;
     /* The sky is brighter over the left shoulder, as the pictures are drawn. Level ground keeps its own brightness; what turns away loses some. The sun does
-     * the same by itself, so under one there is less of it. */
-    const float turn = -0.45f * r->nx[k] + 0.78f * r->ny[k] + 0.435f * r->nz[k] - 0.78f, part = M3dMost(l->relief, snow->much) * (l->sun > 0 ? 0.45f : 0.75f);
-    return M3dClamp(1 + part * (turn > 0 ? 1.1f : 0.85f) * turn, 0.45f, 1.35f) * (1 - 0.055f * l->relief * round) * (1 - 0.30f * snow->much * snow->trodden);
+     * the same by itself, so under one there is less of it. Indoors, south-facing vertical fronts already carry the drawing's shading, so keep the local
+     * relief tilt while avoiding an artificial darkening crush on walls, cards, and machines. */
+    const float flat = M3dClamp(ny, 0, 1), south = l->sun > 0 ? 0 : M3dMost(0, nz) * (1 - flat);
+    const float turn = -0.45f * r->nx[k] + 0.78f * r->ny[k] + 0.435f * r->nz[k] + 0.345f * south - 0.78f, part = M3dMost(l->relief, snow->much) * (l->sun > 0 ? 0.45f : 0.75f);
+    const float rim = 0.055f * (l->sun > 0 ? 1 : 0.35f + 0.65f * flat);
+    return M3dClamp(1 + part * (turn > 0 ? 1.1f : 0.85f) * turn, 0.45f, 1.35f) * (1 - rim * l->relief * round) * (1 - 0.30f * snow->much * snow->trodden);
 }
 
 static void LightRun(const Job *j, int x, int y, int n)

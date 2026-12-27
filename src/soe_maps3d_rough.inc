@@ -75,6 +75,12 @@
 { 0x39, kRoughFace, 0, 0, 704, 372, 0 },   /* the sky behind the wall */
 { 0x39, kRoughFace, 495, 0, 600, 500, 0 },   /* the tower */
 { 0x39, kRoughHeaven, 0, 0, 496, 372, 1 },   /* the painted sky and the plants before it: lamps turned them blue and yellow */
+{ 0x39, kRoughHeaven, 496, 0, 600, 130, 1 },   /* sky above the clock tower */
+{ 0x39, kRoughHeaven, 496, 130, 512, 160, 1 },
+{ 0x39, kRoughHeaven, 512, 130, 528, 140, 1 },
+{ 0x39, kRoughHeaven, 560, 130, 576, 140, 1 },
+{ 0x39, kRoughHeaven, 576, 130, 600, 160, 1 },
+{ 0x39, kRoughHeaven, 592, 160, 600, 372, 1 },
 { 0x39, kRoughHeaven, 600, 0, 704, 372, 1 },
 { 0x49, kRoughHall, 0, 0, 0, 0, 112 },   /* a hall with girders and pipes on the ground: even, whatever blocks the way */
 { 0x49, kRoughFlat, 32, 176, 928, 736, 0 },
