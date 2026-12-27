@@ -5,8 +5,10 @@
  *   levels    a cliff is painted dark at its top and orange at its foot. Those rims are held, the sea is held at 0, and everything
  *             between relaxes like a sheet of rubber: plateaus stay level, and where a cliff ends the ground becomes a slope.
  *   rock      rises with the distance from its rim, broken by ridges; the crater is a cone of its own
- *   woods     a canopy with crowns; dunes and boulders as they are painted
- *   light     once for the whole world: who sees the sun, and how much of the sky
+ *   woods     are ground with trees on it (soe_maps3d_grove.c); far away their crowns are a roof laid over it
+ *   rivers    run downhill to the open sea, whose distance along the water says which way
+ *
+ * The picture is a sketch, not a model: outlines are drawn soft and cut anew by whoever colours them, so no dot of it is seen as a square.
  */
 #include "soe_maps3d_flight.h"
 
@@ -15,8 +17,6 @@
 #include <string.h>
 
 #include "soe_maps3d_model.h"
-
-const float kM3dLandSun[3] = { -0.5735f, 0.6428f, -0.5080f };
 
 enum { kStep = 2, kGrid = kLandSize / kStep };
 #define kCliff 9.0f               /* how high a cliff is */
@@ -47,17 +47,17 @@ static int TileIs(int t)
 enum { kGrey = 4, kOrange = 5, kGreen = 6, kBlue = 7, kPurple = 8, kFlame = 9, kSandRow = 11, kBlack = 12, kSeaRow = 13 };
 static int Row(int dot) { return dot >> 3; }
 
-static M3dLandKind KindOf(int tile, int dot)
+static M3dLandKind KindOf(int tile_id, int dot)
 {
     const int row = Row(dot);
-    switch (tile) {
+    switch (TileIs(tile_id)) {
     case kTileWood: return row == kGreen || row == kOrange || row == kGrey || row == kPurple ? kLandWood : kLandGround;
     case kTileSea: return row == kSeaRow || row == kBlue ? kLandSea : kLandGround;
     case kTileRiver: return row == kSeaRow || row == kBlue ? kLandLake : kLandGround;
     case kTileCliff: return row == kOrange || row == kPurple ? kLandCliff : kLandGround;
     case kTileRock: return row == kFlame || row == kOrange ? kLandLava : row == kPurple || row == kBlack || row == kGrey ? kLandRock : kLandGround;
     case kTileTar: return row == kBlack || row == kGrey ? kLandTar : kLandGround;
-    case kTileStone: return row == kGrey || row == kPurple || row == kSeaRow ? kLandStone : kLandGround;
+    case kTileStone: return tile_id == 0x31 ? kLandStone : kLandGround;      /* walls and roofs stand on ground: the marks */
     default: return kLandGround;
     }
 }
@@ -103,6 +103,24 @@ static void Distances(float *far)
             v = M3dLeast(v, M3dLeast(far[M3dLandAt(x + 1, z)], far[M3dLandAt(x, z + 1)]) + 1);
             *f = M3dLeast(v, M3dLeast(far[M3dLandAt(x + 1, z + 1)], far[M3dLandAt(x - 1, z + 1)]) + 1.4142f);
         }
+    }
+}
+
+/* The mean over a square, by running sums along rows and then columns. */
+static void Mean(const float *from, float *to, float *spare, int reach)
+{
+    const float part = 1 / (float)(2 * reach + 1);
+    for (int z = 0; z < kLandSize; z++) {
+        float sum = 0;
+        for (int x = -reach; x <= reach; x++) sum += from[M3dLandAt(x, z)];
+        for (int x = 0; x < kLandSize; x++) { spare[z * kLandSize + x] = sum * part; sum += from[M3dLandAt(x + reach + 1, z)] - from[M3dLandAt(x - reach, z)]; }
+    }
+    float sum[kLandSize] = { 0 };
+    for (int z = -reach; z <= reach; z++) for (int x = 0; x < kLandSize; x++) sum[x] += spare[M3dLandAt(x, z)];
+    for (int z = 0; z < kLandSize; z++) {
+        float *t = to + z * kLandSize;
+        const float *add = spare + ((z + reach + 1) & kLandMask) * kLandSize, *take = spare + ((z - reach) & kLandMask) * kLandSize;
+        for (int x = 0; x < kLandSize; x++) t[x] = sum[x] * part, sum[x] += add[x] - take[x];
     }
 }
 
@@ -206,7 +224,7 @@ static void LevelLakes(M3dLand *l, float *up)
 
 /* ---- the shape ---- */
 
-typedef struct Shaping { M3dLand *l; const float *sheet, *rock, *wood, *sea; float crater_x, crater_z; int crater; } Shaping;
+typedef struct Shaping { M3dLand *l; const float *sheet, *rock, *wood, *sea; float crater_x, crater_z; int crater; } Shaping;     /* rock, wood, sea: distances, evened out */
 
 /* Crowns of trees: the nearest of the points strewn over cells of four dots. */
 static float Crowns(int x, int z)
@@ -225,8 +243,8 @@ static float Ridges(float x, float z)
 {
     /* The ridges wander: straight ones follow the grid of the noise. */
     const float wx = x + 9 * (Noise(x, z, 16, 21) - 0.5f), wz = z + 9 * (Noise(x, z, 16, 22) - 0.5f);
-    const float a = 1 - fabsf(2 * Noise(wx, wz, 32, 1) - 1), b = 1 - fabsf(2 * Noise(wx, wz, 16, 2) - 1), c = 1 - fabsf(2 * Noise(wx, wz, 8, 3) - 1), d = 1 - fabsf(2 * Noise(x, z, 4, 6) - 1);
-    return 0.42f * a * a * a + 0.38f * b * b + 0.26f * c * c * (0.3f + b) + 0.06f * d;
+    const float a = 1 - fabsf(2 * Noise(wx, wz, 32, 1) - 1), b = 1 - fabsf(2 * Noise(wx, wz, 16, 2) - 1), c = 1 - fabsf(2 * Noise(wx, wz, 8, 3) - 1), d = 1 - fabsf(2 * Noise(wx, wz, 4, 6) - 1);
+    return 0.42f * a * a * a + 0.38f * b * b + 0.26f * c * c * (0.3f + b) + 0.10f * d * d * (0.4f + c);
 }
 
 static void ShapeBand(int band, int bands, void *data)
@@ -234,115 +252,128 @@ static void ShapeBand(int band, int bands, void *data)
     const Shaping *s = data;
     M3dLand *l = s->l;
     for (int z = kLandSize * band / bands; z < kLandSize * (band + 1) / bands; z++) for (int x = 0; x < kLandSize; x++) {
-        const int i = z * kLandSize + x, tile = l->tile[(z >> 3) * kLandTiles + (x >> 3)];
+        const int i = z * kLandSize + x;
         const M3dLandKind kind = (M3dLandKind)l->kind[i];
         float up = SheetAt(s->sheet, x, z);
+        l->canopy[i] = 0;
         if (kind == kLandSea) { l->up[i] = 0; continue; }
-        up += 1.6f * (1 - 1 / (1 + s->sea[i] * 0.18f)) + 0.5f * M3dLeast(s->sea[i] / 12, 1) * (Noise((float)x, (float)z, 16, 4) - 0.3f);       /* out of the water, and never quite flat */
-        if (kind == kLandWood) up += M3dSmoothstep(s->wood[i] / 2.2f) * (1.7f + 1.7f * Crowns(x, z) + 1.1f * Noise((float)x, (float)z, 8, 5));
-        if (kind == kLandRock || kind == kLandLava) {
-            const float d = s->rock[i];
-            up += kPeaks * (1 - expf(-d / 15)) * (0.42f + 1.0f * Ridges((float)x, (float)z)) + 1.2f * M3dLeast(d, 2) * 0.5f;
+        up += 1.6f * (1 - 1 / (1 + s->sea[i] * 0.18f)) + 0.7f * M3dLeast(s->sea[i] / 12, 1) * (Noise((float)x, (float)z, 16, 4) - 0.3f);       /* out of the water, and never quite flat */
+        l->canopy[i] = M3dSmoothstep((s->wood[i] - 0.4f) / 2) * (1.9f + 1.9f * Crowns(x, z) + 0.9f * Noise((float)x, (float)z, 8, 5));
+        const float d = s->rock[i];
+        if (d > 0.2f) {
+            const float in = M3dSmoothstep(d / 3);
+            up += in * (kPeaks * (1 - expf(-d / 15)) * (0.42f + 1.0f * Ridges((float)x, (float)z)) + 0.6f);
         }
         if (s->crater) {
             float dx = (float)x + 0.5f - s->crater_x, dz = (float)z + 0.5f - s->crater_z;
             const float r = sqrtf(dx * dx + dz * dz);
             if (r < 40) {
-                const float bent = r + 1.6f * (Noise((float)x, (float)z, 8, 9) - 0.5f) * M3dSmoothstep(r / 12), cone = 29 - 0.95f * M3dMost(bent - 5.6f, 0) + 0.012f * bent * bent;
-                const float hole = 20.5f + 8.5f * M3dSmoothstep((bent - 3.2f) / 2.4f);
-                if (kind == kLandRock || kind == kLandLava) up = M3dMost(up * M3dSmoothstep((r - 7) / 6), cone);
-                if (bent < 5.6f) up = hole;
+                const float gully = 1 - fabsf(2 * Noise(atan2f(dz, dx) * 20.4f + 64, r * 0.35f, 4, 14) - 1);
+                const float bent = r + 1.6f * (Noise((float)x, (float)z, 8, 9) - 0.5f) * M3dSmoothstep(r / 12), cone = 29 - 0.95f * M3dMost(bent - 7.6f, 0) + 0.012f * bent * bent - 1.5f * gully * M3dSmoothstep((bent - 8) / 8);
+                const float hole = 23.5f + 6.2f * M3dSmoothstep((bent - 5.6f) / 2.0f);          /* as wide as the drawn lava */
+                if (d > 0.2f) up = M3dMost(up * M3dSmoothstep((r - 9) / 6), cone);
+                if (bent < 7.6f) up = hole;
             }
         }
-        if (kind == kLandLake) up -= 1.1f;
-        if (kind == kLandTar) up -= 1.4f;
-        if (tile == 0x0F) { const float dx = (float)(x & 7) - 3.3f, dz = (float)(z & 7) - 3.3f; up += 2.3f * sqrtf(M3dMost(0, 1 - (dx * dx + dz * dz) / 11)); }       /* a boulder */
         l->up[i] = up;
     }
 }
+
+static int IsDune(int t) { return t == 0x34 || t == 0x35 || t == 0x3C || t == 0x3D || t == 0x55 || t == 0x56 || t == 0x5C; }
 
 /* Dunes are painted as light and dark: the paint, evened out, is their height. */
 static int Dunes(M3dLand *l)
 {
     static const uint8_t kLight[8] = { 7, 6, 5, 4, 3, 2, 1, 0 };          /* 88 the lightest sand .. 95 */
-    float *rough = malloc(kLandDots * sizeof *rough);
-    if (!rough) return 0;
+    float *rough = malloc(kLandDots * sizeof *rough), *a = malloc(kLandDots * sizeof *a), *b = malloc(kLandDots * sizeof *b);
+    if (!rough || !a || !b) { free(rough), free(a), free(b); return 0; }
     for (int i = 0; i < kLandDots; i++) rough[i] = Row(l->dot[i]) == kSandRow ? (float)kLight[l->dot[i] & 7] : 3.5f;
+    Mean(rough, a, b, 2), Mean(a, rough, b, 2);
     for (int z = 0; z < kLandSize; z++) for (int x = 0; x < kLandSize; x++) {
         const int i = z * kLandSize + x, t = l->tile[(z >> 3) * kLandTiles + (x >> 3)];
-        if (l->kind[i] != kLandGround || !(t == 0x34 || t == 0x35 || t == 0x3C || t == 0x3D || t == 0x55 || t == 0x56 || t == 0x5C)) continue;
-        float sum = 0;
-        for (int j = -2; j <= 2; j++) for (int k = -2; k <= 2; k++) sum += rough[M3dLandAt(x + k, z + j)];
-        l->up[i] += (sum / 25 - 4) * 0.55f;
+        if (l->kind[i] == kLandGround && IsDune(t)) l->up[i] += (rough[i] - 4) * 0.62f;
     }
-    free(rough);
+    free(rough), free(a), free(b);
     return 1;
 }
 
-/* A little smoother than the dots, but not over a rim. */
-static int Soften(M3dLand *l, float *spare)
+/* ---- soft outlines ---- */
+
+/* One kind of ground as a mask one can cut anywhere: 128 is its outline. */
+typedef struct Softening { const M3dLand *l; int which; uint8_t *to, *spare; } Softening;
+
+static int Belongs(const M3dLand *l, int i, int which)
 {
-    memcpy(spare, l->up, kLandDots * sizeof *spare);
-    for (int z = 0; z < kLandSize; z++) for (int x = 0; x < kLandSize; x++) {
-        const int i = z * kLandSize + x;
-        if (l->kind[i] == kLandSea || l->kind[i] == kLandLake || l->kind[i] == kLandTar) continue;
-        const float mean = (spare[M3dLandAt(x - 1, z)] + spare[M3dLandAt(x + 1, z)] + spare[M3dLandAt(x, z - 1)] + spare[M3dLandAt(x, z + 1)]) * 0.25f;
-        l->up[i] = spare[i] * 0.5f + mean * 0.5f;
+    const int k = l->kind[i];
+    switch (which) {
+    case kSoftWater: return k == kLandSea || k == kLandLake;
+    case kSoftWood: return k == kLandWood;
+    case kSoftRock: return k == kLandRock || k == kLandLava;
+    case kSoftSand: return k == kLandGround && IsDune(l->tile[(i / kLandSize >> 3) * kLandTiles + (i % kLandSize >> 3)]);
+    case kSoftCliff: return k == kLandCliff;
+    case kSoftPaved: return k == kLandStone;
+    default: return k == kLandTar;
     }
-    return 1;
 }
 
-/* Huts, stalls, ruins: what is drawn on the ground in no colour of the ground rises with the distance from its outline, as a roof does. */
-static void Outlines(M3dLand *l, float *in)
+static void AcrossBand(int band, int bands, void *data)
 {
-    for (int i = 0; i < kLandDots; i++) {
-        const int t = l->tile[(i / kLandSize >> 3) * kLandTiles + (i % kLandSize >> 3)], row = Row(l->dot[i]);
-        const int thing = (t >= 0x68 && t <= 0x71 && t != 0x6A && t != 0x6B && t != 0x6C && t != 0x6D) || t == 0x76 || t == 0x77 || t == 0x04 || t == 0x05 || t == 0x0C || t == 0x0D;
-        in[i] = thing && row != kSandRow && row != kGreen ? kFar : 0;
+    const Softening *s = data;
+    for (int z = kLandSize * band / bands; z < kLandSize * (band + 1) / bands; z++) {
+        uint8_t is[kLandSize + 4];
+        for (int x = -2; x < kLandSize + 2; x++) is[x + 2] = (uint8_t)Belongs(s->l, M3dLandAt(x, z), s->which);
+        for (int x = 0; x < kLandSize; x++) s->spare[z * kLandSize + x] = (uint8_t)(is[x] + is[x + 4] + 4 * (is[x + 1] + is[x + 3]) + 6 * is[x + 2]);
     }
-    Distances(in);
-    for (int i = 0; i < kLandDots; i++) if (in[i] > 0) l->up[i] += 0.8f + 1.3f * M3dLeast(in[i], 3.5f);
+}
+static void DownBand(int band, int bands, void *data)
+{
+    const Softening *s = data;
+    for (int z = kLandSize * band / bands; z < kLandSize * (band + 1) / bands; z++) {
+        const uint8_t *r[5];
+        for (int j = 0; j < 5; j++) r[j] = s->spare + ((z + j - 2) & kLandMask) * kLandSize;
+        for (int x = 0; x < kLandSize; x++) { const int v = r[0][x] + r[4][x] + 4 * (r[1][x] + r[3][x]) + 6 * r[2][x]; s->to[z * kLandSize + x] = (uint8_t)(v >= 255 ? 255 : v); }
+    }
+}
+static void Soft(const M3dLand *l, uint8_t *spare)
+{
+    for (int k = 0; k < kSofts; k++) {
+        Softening s = { l, k, l->soft[k], spare };
+        M3dParallel(AcrossBand, &s), M3dParallel(DownBand, &s);
+    }
 }
 
-/* ---- light ---- */
+/* ---- which way the water runs ---- */
 
-static void SunBand(int band, int bands, void *data)
+/* How far it is to the open sea along the water, in dots; what lies apart stays at 0 and stands still. */
+static int Runs(M3dLand *l, float *spare, float *other)
 {
-    M3dLand *l = data;
-    const float flat = sqrtf(kM3dLandSun[0] * kM3dLandSun[0] + kM3dLandSun[2] * kM3dLandSun[2]), dx = kM3dLandSun[0] / flat, dz = kM3dLandSun[2] / flat, rise = kM3dLandSun[1] / flat;
-    for (int z = kLandSize * band / bands; z < kLandSize * (band + 1) / bands; z++) for (int x = 0; x < kLandSize; x++) {
-        const int i = z * kLandSize + x;
-        const float from = l->solid[i] + 0.15f;
-        float lit = 1;
-        for (float t = 1; t < 40 && from + t * rise < l->top && lit > 0; t += t < 8 ? 0.8f : 1.6f) {
-            const float over = M3dLandUp(l->solid, (float)x + 0.5f + dx * t, (float)z + 0.5f + dz * t) - (from + t * rise);
-            lit = M3dLeast(lit, 1 - (over / t + 0.05f) * 9);         /* the farther the edge, the softer */
+    int *queue = malloc(kLandDots * sizeof *queue), n = 0;
+    if (!queue) return 0;
+    for (int i = 0; i < kLandDots; i++) l->run[i] = l->kind[i] == kLandLake ? -1 : 0;
+    for (int i = 0; i < kLandDots; i++) if (l->kind[i] == kLandSea) queue[n++] = i;
+    for (int at = 0; at < n; at++) {
+        const int i = queue[at], x = i % kLandSize, z = i / kLandSize;
+        /* Over a bridge, a fall or a gap in the drawing the river goes on. */
+        for (int j = -2; j <= 2; j++) for (int k = -2; k <= 2; k++) {
+            const int next = M3dLandAt(x + k, z + j);
+            if (l->run[next] < 0) l->run[next] = l->run[i] + sqrtf((float)(j * j + k * k)), queue[n++] = next;
         }
-        l->sun[i] = (uint8_t)(M3dClamp(lit, 0, 1) * 255);
     }
-}
-
-/* The mean over a square, by running sums along rows and then columns. */
-static void Mean(const float *from, float *to, float *spare, int reach)
-{
-    const float part = 1 / (float)(2 * reach + 1);
-    for (int z = 0; z < kLandSize; z++) {
-        float sum = 0;
-        for (int x = -reach; x <= reach; x++) sum += from[M3dLandAt(x, z)];
-        for (int x = 0; x < kLandSize; x++) { spare[z * kLandSize + x] = sum * part; sum += from[M3dLandAt(x + reach + 1, z)] - from[M3dLandAt(x - reach, z)]; }
+    free(queue);
+    /* Evened out among the water alone, so that the current has no steps. */
+    for (int i = 0; i < kLandDots; i++) if (l->run[i] < 0) l->run[i] = 0;
+    for (int round = 0; round < 3; round++) {
+        for (int i = 0; i < kLandDots; i++) spare[i] = l->run[i];
+        for (int z = 0; z < kLandSize; z++) for (int x = 0; x < kLandSize; x++) {
+            const int i = z * kLandSize + x;
+            if (l->kind[i] != kLandLake) continue;
+            float sum = 0, all = 0;
+            for (int j = -1; j <= 1; j++) for (int k = -1; k <= 1; k++) { const int m = M3dLandAt(x + k, z + j); if (l->kind[m] == kLandLake) sum += spare[m], all++; }
+            l->run[i] = sum / all;
+        }
     }
-    float sum[kLandSize] = { 0 };
-    for (int z = -reach; z <= reach; z++) for (int x = 0; x < kLandSize; x++) sum[x] += spare[M3dLandAt(x, z)];
-    for (int z = 0; z < kLandSize; z++) for (int x = 0; x < kLandSize; x++) { to[z * kLandSize + x] = sum[x] * part; sum[x] += spare[M3dLandAt(x, z + reach + 1)] - spare[M3dLandAt(x, z - reach)]; }
-}
-
-static void Light(M3dLand *l, float *a, float *b)
-{
-    M3dParallel(SunBand, l);
-    Mean(l->solid, a, b, 3);
-    for (int i = 0; i < kLandDots; i++) l->open[i] = (uint8_t)(M3dClamp(1 - M3dMost(a[i] - l->solid[i], 0) * 0.11f, 0.45f, 1) * 255);
-    Mean(l->solid, a, b, 12);
-    for (int i = 0; i < kLandDots; i++) l->open[i] = (uint8_t)((float)l->open[i] * M3dClamp(1 - M3dMost(a[i] - l->solid[i], 0) * 0.035f, 0.6f, 1));
+    (void)other;
+    return 1;
 }
 
 /* ---- all of it ---- */
@@ -360,6 +391,15 @@ static void Corners(M3dLand *l)
             l->corner[level][z * n + x] = sum / 16;
         }
     }
+    /* The roof of the woods, for the coarser levels only. */
+    for (int level = 1; level < 4; level++) {
+        const int n = kLandSize >> level, step = 1 << level;
+        for (int z = 0; z < n; z++) for (int x = 0; x < n; x++) {
+            float sum = 0;
+            for (int j = -step / 2; j < step / 2; j++) for (int i = -step / 2; i < step / 2; i++) sum += l->canopy[M3dLandAt(x * step + i, z * step + j)];
+            l->roof[level - 1][z * n + x] = sum / (float)(step * step);
+        }
+    }
     memset(l->rises, 0, sizeof l->rises);
     for (int z = 0; z < kLandSize; z++) for (int x = 0; x < kLandSize; x++) if (l->up[z * kLandSize + x] > 0)
         for (int k = 0; k < 4; k++) l->rises[((z + (k >> 1)) & kLandMask) / 32 * (kLandSize / 32) + ((x + (k & 1)) & kLandMask) / 32] = 1;
@@ -368,12 +408,15 @@ static void Corners(M3dLand *l)
 static int Room(M3dLand *l)
 {
     if (l->dot) return 1;
-    uint8_t *bytes = malloc(kLandDots * 5);
-    float *floats = malloc((kLandDots * 3 + kLandDots / 4 + kLandDots / 16 + kLandDots / 64) * sizeof *floats);
+    uint8_t *bytes = malloc(kLandDots * (2 + kSofts));
+    float *floats = malloc((kLandDots * 4 + kSolidDots + (kLandDots / 4 + kLandDots / 16 + kLandDots / 64) * 2) * sizeof *floats);
     if (!bytes || !floats) { free(bytes); free(floats); return 0; }
-    l->dot = bytes, l->kind = bytes + kLandDots, l->sun = bytes + 2 * kLandDots, l->open = bytes + 3 * kLandDots, l->shore = bytes + 4 * kLandDots;
-    l->up = floats, l->solid = floats + kLandDots, l->corner[0] = l->solid + kLandDots;
+    l->dot = bytes, l->kind = bytes + kLandDots;
+    for (int i = 0; i < kSofts; i++) l->soft[i] = bytes + (2 + i) * kLandDots;
+    l->up = floats, l->canopy = floats + kLandDots, l->run = l->canopy + kLandDots, l->solid = l->run + kLandDots, l->corner[0] = l->solid + kSolidDots;
     for (int i = 1; i < 4; i++) l->corner[i] = l->corner[i - 1] + (kLandDots >> 2 * (i - 1));
+    l->roof[0] = l->corner[3] + kLandDots / 64;
+    for (int i = 1; i < 3; i++) l->roof[i] = l->roof[i - 1] + (kLandDots >> 2 * i);
     return 1;
 }
 
@@ -394,7 +437,7 @@ int M3dLandOf(M3dLand *l, const uint16_t *vram)
     for (int z = 0; z < kLandSize; z++) for (int x = 0; x < kLandSize; x++) {
         const int t = l->tile[(z >> 3) * kLandTiles + (x >> 3)], dot = vram[t * 64 + (z & 7) * 8 + (x & 7)] >> 8;
         l->dot[z * kLandSize + x] = (uint8_t)dot;
-        l->kind[z * kLandSize + x] = (uint8_t)KindOf(TileIs(t), dot);
+        l->kind[z * kLandSize + x] = (uint8_t)KindOf(t, dot);
     }
     float *rock = malloc(kLandDots * sizeof *rock), *wood = malloc(kLandDots * sizeof *wood), *sea = malloc(kLandDots * sizeof *sea), *sheet = malloc(kGrid * kGrid * sizeof *sheet);
     int ok = rock && wood && sea && sheet && Levels(l, sheet);
@@ -405,24 +448,36 @@ int M3dLandOf(M3dLand *l, const uint16_t *vram)
             sea[i] = l->kind[i] == kLandSea ? 0 : kFar;
         }
         Distances(rock), Distances(wood), Distances(sea);
-        Shaping s = { .l = l, .sheet = sheet, .rock = rock, .wood = wood, .sea = sea };
-        for (int i = 0; i < kLandTiles * kLandTiles; i++) if (l->tile[i] == 0x58) s.crater = 1, s.crater_x = (float)(i % kLandTiles * 8) + 7.6f, s.crater_z = (float)(i / kLandTiles * 8) + 7.6f;
-        M3dParallel(ShapeBand, &s);
-        ok = Dunes(l);
-        LevelLakes(l, l->up);
-        Soften(l, rock);
-        Outlines(l, rock);
-        /* On water: how far the land is. */
-        for (int i = 0; i < kLandDots; i++) wood[i] = l->kind[i] == kLandSea || l->kind[i] == kLandLake ? kFar : 0;
-        Distances(wood);
-        for (int i = 0; i < kLandDots; i++) l->shore[i] = (uint8_t)M3dLeast(wood[i] * 4, 255);
+        float *spare = malloc(kLandDots * sizeof *spare), *even = malloc(kLandDots * sizeof *even);
+        uint8_t *bytes = malloc(kLandDots);
+        ok = spare && even && bytes;
+        if (ok) {
+            Mean(rock, even, spare, 2), memcpy(rock, even, kLandDots * sizeof *rock);
+            Mean(wood, even, spare, 1), memcpy(wood, even, kLandDots * sizeof *wood);
+            Mean(sea, even, spare, 1), memcpy(sea, even, kLandDots * sizeof *sea);
+            Shaping s = { .l = l, .sheet = sheet, .rock = rock, .wood = wood, .sea = sea };
+            for (int i = 0; i < kLandTiles * kLandTiles; i++) if (l->tile[i] == 0x58) s.crater = 1, s.crater_x = (float)(i % kLandTiles * 8) + 7.6f, s.crater_z = (float)(i / kLandTiles * 8) + 7.6f;
+            l->crater = s.crater, l->crater_x = s.crater_x, l->crater_z = s.crater_z;
+            M3dParallel(ShapeBand, &s);
+            LevelLakes(l, l->up);
+            Soft(l, bytes);
+            /* Evened out; ridges keep half of their edge. Then the beds of rivers and of the bog are let in along their soft outlines. */
+            Mean(l->up, even, spare, 1), Mean(even, wood, spare, 1);
+            for (int i = 0; i < kLandDots; i++) {
+                if (l->kind[i] == kLandSea) { l->up[i] = 0; continue; }
+                l->up[i] = l->soft[kSoftRock][i] > 128 ? l->up[i] * 0.6f + even[i] * 0.4f : wood[i];
+                l->up[i] -= 1.1f * M3dSmoothstep((float)(l->soft[kSoftWater][i] - 40) / 170) * (l->kind[i] == kLandLake || l->soft[kSoftWater][i] < 128 ? 1.0f : 0) + 1.3f * M3dSmoothstep((float)(l->soft[kSoftTar][i] - 40) / 170);
+            }
+            ok = Dunes(l) && Runs(l, spare, even);
+        }
+        free(spare), free(even), free(bytes);
         l->fires = 0;
-        if (s.crater) l->fire[l->fires++] = (M3dFire){ s.crater_x, 21, s.crater_z, 5, 1 };
-        memcpy(l->solid, l->up, kLandDots * sizeof *l->solid);
+        if (l->crater) l->fire[l->fires++] = (M3dFire){ l->crater_x, 24, l->crater_z, 5, 1 };
+        for (int z = 0; z < kSolidSize; z++) for (int x = 0; x < kSolidSize; x++) l->solid[z * kSolidSize + x] = M3dLandUp(l->up, ((float)x + 0.5f) * 0.5f, ((float)z + 0.5f) * 0.5f);
         M3dLandMarks(l);
+        M3dGrovePlant(l);
         l->top = 0;
-        for (int i = 0; i < kLandDots; i++) l->top = M3dMost(l->top, l->solid[i]);
-        Light(l, rock, wood);
+        for (int i = 0; i < kSolidDots; i++) l->top = M3dMost(l->top, l->solid[i]);
         Corners(l);
         l->built = name;
     }

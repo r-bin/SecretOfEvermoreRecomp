@@ -12,9 +12,11 @@ One section per release, newest first; the release page shows it. `VERSION` name
   guessed from where one can walk, so some are wrong. The light also works on the flat
   2D picture (Depth: None). New options: Light and Rooms. New feature
   *3D debugging*: keys 1 to 6 show the grid or the bare skeleton of the room, give the Boy and the Dog lamps, and switch light, depth, weather and the sun. Off by default, only the picture changes.
-- **3D maps, the flights: the world below is a landscape now.** The glider and the red ship fly over mountains, cliffs, woods, dunes and waves, past the volcano, the arena, both castles and
-  the giant bug, and over the fires where one can land; their smoke shows the way from afar. The machines have a body, lean into curves and throw a shadow. View, steering and landing places are
-  the game's. Also in widescreen. Option *Flights over a landscape*.
+- **3D maps, the flights: the world below is a landscape now.** The glider and the red ship fly over mountains, cliffs, woods of single trees, dunes, rivers that flow and a sea with
+  breakers, past the volcano, the arena, Nobilia's market, both castles and the giant bug, and over the fires where one can land; their smoke shows the way from afar. What is big
+  throws its shadow. Weather and hours are those of the rooms, with whirls of sand in the desert and mist over the swamp; rain, snow and clouds go by as fast as one flies.
+  The machines are the game's sprites without their squares, on a body that leans into curves. The camera climbs over what is in its way; steering and landing places are the game's.
+  Also in widescreen. Option *Flights over a landscape*.
 - New mod *Flights* (off by default): M starts the next of the game's eleven flights, Shift+M the one before, from anywhere and also in the middle of one.
 - 3D maps, cutscenes: the camera no longer zooms in and out over every roof and wall. It climbs where the game's own picture climbs, and glides where the Boy goes up stairs.
   Both openings are measured frame by frame: the one that plays by itself, and a new game up to the laboratory. In the laboratory the platform floats and its stairs are even; doors that open no longer push their frame forward;

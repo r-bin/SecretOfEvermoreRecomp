@@ -4,10 +4,12 @@
  * The game draws the ground as a plane through a camera without any pitch: a line of the screen shows it at H / (line - level)
  * map dots a screen dot. H, the level and the focal length follow from the registers and from what the engine steers by, so our camera
  * is the game's, and whatever lies at height 0 is drawn exactly where the game draws it. Its horizon is not where that plane
- * ends but where its band of haze begins; the ground here sinks away so that it ends there.
+ * ends but where its band of haze begins; the ground here sinks away so that it ends there. The game knows no mountains: over high land and
+ * high walls our camera climbs, along a hill of its own that is smooth (M3dGroundLift), and never flies into anything.
  *
- * The land is a mesh of pieces of 32x32 dots, finer nearby. What it hides is settled first, with nothing but a distance and a
- * face per dot; soe_maps3d_ground.c then colours each dot once.
+ * The land is a mesh of pieces of 32x32 dots, finer nearby; every tree near enough is a model. What hides what is settled first, with nothing
+ * but a distance and a face per dot; soe_maps3d_ground.c then colours each dot once, and where one thing ends before another the picture is
+ * smoothed along the edge.
  */
 #include "soe_maps3d_flight.h"
 
@@ -17,9 +19,10 @@
 
 #include "soe_maps3d_model.h"
 
-enum { kPiece = 32, kLevels = 4, kPieceDots = kPiece + 1, kMaxPieces = 1600, kNoFace = 0 };
+enum { kPiece = 32, kLevels = 4, kPieceDots = kPiece + 1, kMaxPieces = 1600, kNoFace = 0, kMaxStands = 7000 };
 #define kPerDot (9972.0f)             /* $7F:0000: how many map dots a screen dot is, x 256 x 256 */
-#define kNearest 6.0f
+#define kNearest 4.0f
+#define kClear 13.0f                  /* how far the camera stays above all there is */
 #define kLensAbove 330.0f              /* seen from above the game has no perspective; this much */
 
 M3dDials M3dReadDials(const uint8_t *wram)
@@ -39,7 +42,14 @@ static float Misses(const M3dDials *d, const int *matrix)
     return fabsf(sinf(turn) * wide - (float)matrix[0]) + fabsf(-cosf(turn) * wide - (float)matrix[1]);
 }
 
-static int EyeOf(M3dEye *e, const M3dFlightView *v, int wide, int scale)
+/* Over high land the camera climbs, gently: it begins to before it has to. */
+static float Lifted(const M3dLand *l, const M3dEye *e, float high)
+{
+    const float need = M3dMost(M3dGroundLift(l, e->x + e->ahead[0] * 6, e->z + e->ahead[2] * 6), M3dGroundLift(l, e->x, e->z)) + kClear - high, soft = 3.0f;
+    return need > soft * 6 ? high + need : high + soft * logf(1 + expf(need / soft));
+}
+
+static int EyeOf(M3dEye *e, const M3dLand *l, const M3dFlightView *v, int wide, int scale)
 {
     const int *m = v->matrix, mx = Signed13(m[4]), my = Signed13(m[5]), side = (wide - kFlightWide) / 2;
     const float cx = (float)(mx - Signed13(m[6])), lines = (float)(my - Signed13(m[7]) - 1);
@@ -54,16 +64,17 @@ static int EyeOf(M3dEye *e, const M3dFlightView *v, int wide, int scale)
         const float ahead[3] = { cosf(turn), 0, -sinf(turn) }, right[3] = { sinf(turn), 0, cosf(turn) };
         cy = (float)(60 + d->line) - 9 * 256 / (float)d->step, f = lines - cy;
         if (f < 40) return 0;
-        e->x = (float)mx - ahead[0] * high, e->z = (float)my - ahead[2] * high, e->up = high;
+        e->x = (float)mx - ahead[0] * high, e->z = (float)my - ahead[2] * high;
         e->tilt = v->depth ? (float)(15 - d->roll) * 0.0081f : 0;
         const float c = 1 / sqrtf(1 + e->tilt * e->tilt), s = e->tilt * c;
         for (int i = 0; i < 3; i++) e->ahead[i] = ahead[i], e->right[i] = right[i] * c, e->down[i] = right[i] * s;
         e->right[1] = s, e->down[1] = -c;
         e->sky_line = 106 + d->line + d->sky;        /* line + 73 + 1, scrolled by 32 + sky ($80:E293, $14C8) */
         e->dip = ((float)(d->line + 73) - cy) / f;
-        const float edge = 4 * high / (3 * e->dip);
-        e->bend = v->depth ? high / (3 * edge * edge * edge * edge) : 0, e->brim = v->depth ? edge * 1.6f : 4000;
-        e->relief = v->depth ? M3dLeast(1, high / 34) : 0;
+        e->up = v->depth ? Lifted(l, e, high) : high;
+        const float edge = 4 * e->up / (3 * e->dip);
+        e->bend = v->depth ? e->up / (3 * edge * edge * edge * edge) : 0, e->brim = v->depth ? edge * 1.6f : 4000;
+        e->relief = v->depth ? 1 : 0;
     } else {
         const float dot = sqrtf((float)(m[0] * m[0] + m[2] * m[2])) / 256;
         if (dot < 0.02f) return 0;
@@ -79,8 +90,10 @@ static int EyeOf(M3dEye *e, const M3dFlightView *v, int wide, int scale)
 
 /* ---- the pieces ---- */
 
-typedef struct Spot { float x, y, near; } Spot;     /* near 0: behind the picture */
+typedef M3dSpot Spot;
 typedef struct Piece { int x, z, level, first, columns; float far, top, bottom; } Piece;
+
+typedef struct Stand { int tree, first; const M3dTreeModel *model; float x, z, size, tall, top, bottom; } Stand;      /* a tree near enough; x, z: of its nearest image */
 
 typedef struct Mesh {
     const M3dShot *shot;
@@ -90,6 +103,9 @@ typedef struct Mesh {
     int mark[kMaxMarks];
     float mark_x[kMaxMarks], mark_z[kMaxMarks], mark_top[kMaxMarks], mark_bottom[kMaxMarks];
     int marks;
+    Stand stand[kMaxStands];
+    int stands, stand_spots, stand_room;
+    Spot *stand_spot;
 } Mesh;
 
 static float LevelEnds(const M3dEye *e, int level) { return 0.19f * e->f * (float)(1 << level) * 3 / (float)e->scale; }
@@ -122,6 +138,35 @@ static int InSight(const M3dEye *e, float dx, float dz, float up, float reach)
 }
 
 static int ByFar(const void *a, const void *b) { const float d = ((const Piece *)a)->far - ((const Piece *)b)->far; return (d > 0) - (d < 0); }
+
+/* Every tree in sight, coarser the farther it is; the last ones shrink into the roof the wood is from there on. */
+static int FindTrees(Mesh *m, const M3dLand *l)
+{
+    const M3dEye *e = &m->shot->eye;
+    const int plot = kLandSize / kPlots, x0 = M3dFloor((e->x - kTreesEnd) / (float)plot), x1 = M3dFloor((e->x + kTreesEnd) / (float)plot), z0 = M3dFloor((e->z - kTreesEnd) / (float)plot), z1 = M3dFloor((e->z + kTreesEnd) / (float)plot);
+    m->stands = m->stand_spots = 0;
+    for (int z = z0; z <= z1; z++) for (int x = x0; x <= x1; x++) {
+        const int at = (z & (kPlots - 1)) * kPlots + (x & (kPlots - 1)), first = l->plot[at], last = l->plot[at + 1];
+        const float dx = ((float)x + 0.5f) * (float)plot - e->x, dz = ((float)z + 0.5f) * (float)plot - e->z;
+        if (first == last || dx * dx + dz * dz + e->up * e->up > (kTreesEnd + 12.0f) * (kTreesEnd + 12.0f) || !InSight(e, dx, dz, 12, 26)) continue;
+        for (int i = first; i < last && m->stands < kMaxStands; i++) {
+            const M3dTree *t = &l->tree[i];
+            const float tx = e->x + M3dNearby(t->x - e->x), tz = e->z + M3dNearby(t->z - e->z), far = sqrtf((tx - e->x) * (tx - e->x) + (tz - e->z) * (tz - e->z) + e->up * e->up), until = t->kind == kTreeBush ? kTreesEnd * 0.8f : kTreesEnd;
+            if (far > until) continue;
+            const float grown = 1 - M3dSmoothstep((far - until + 34) / 34) * 0.92f;
+            Stand *s = &m->stand[m->stands++];
+            *s = (Stand){ .tree = i, .first = m->stand_spots, .model = M3dGroveModel((M3dTreeKind)t->kind, far < 56 ? 0 : far < 104 ? 1 : 2), .x = tx, .z = tz, .size = t->size * grown, .tall = t->tall * grown };
+            m->stand_spots += s->model->dots;
+        }
+    }
+    if (m->stand_spots > m->stand_room) {
+        free(m->stand_spot);
+        m->stand_room = m->stand_spots * 5 / 4;
+        m->stand_spot = malloc((size_t)m->stand_room * sizeof *m->stand_spot);
+        if (!m->stand_spot) { m->stand_room = m->stands = 0; return 0; }
+    }
+    return 1;
+}
 
 static int FindPieces(Mesh *m, const M3dLand *l)
 {
@@ -164,17 +209,19 @@ static int FindPieces(Mesh *m, const M3dLand *l)
     return (m->spot || !m->spots) && (m->mark_spot || !l->mark_dots);
 }
 
-/* Height of a corner on a level: the farther it is, the more it takes from the next one, so neither a seam nor a jump shows. */
+/* Height of a corner on a level: the farther it is, the more it takes from the next one, so neither a seam nor a jump shows. Where trees are no
+ * models any more, the roof of their wood lies on it. */
 static float CornerUp(const M3dLand *l, const M3dEye *e, int x, int z, int level)
 {
-    const int all = (kLandSize >> level) - 1, cx = x >> level, cz = z >> level;
-    const float up = l->corner[level][(cz & all) * (all + 1) + (cx & all)];
+    const int all = (kLandSize >> level) - 1, cx = x >> level, cz = z >> level, own = (cz & all) * (all + 1) + (cx & all);
+    const float dx = (float)x - e->x, dz = (float)z - e->z, far = sqrtf(dx * dx + dz * dz + e->up * e->up), wood = level ? M3dRoof(far) : 0;
+    const float up = l->corner[level][own] + (wood > 0 ? wood * l->roof[level - 1][own] : 0);
     if (level == kLevels - 1) return up;
-    const float dx = (float)x - e->x, dz = (float)z - e->z, ends = LevelEnds(e, level), part = (sqrtf(dx * dx + dz * dz + e->up * e->up) / ends - 0.7f) / 0.3f;
+    const float part = (far / LevelEnds(e, level) - 0.7f) / 0.3f;
     if (part <= 0) return up;
     const int half = all >> 1, x0 = cx >> 1, z0 = cz >> 1, x1 = x0 + (cx & 1), z1 = z0 + (cz & 1);
-    const float *next = l->corner[level + 1];
-#define At(a, b) next[((b) & half) * (half + 1) + ((a) & half)]
+    const float *next = l->corner[level + 1], *over = l->roof[level];
+#define At(a, b) (next[((b) & half) * (half + 1) + ((a) & half)] + wood * over[((b) & half) * (half + 1) + ((a) & half)])
     /* Halfway along the coarse mesh's own edges, its diagonal too. */
     const float coarse = (cx & cz & 1) ? (At(x1, z0) + At(x0, z1)) * 0.5f : (At(x0, z0) + At(x1, z1)) * 0.5f;
 #undef At
@@ -209,35 +256,42 @@ static void PlaceBand(int band, int bands, void *data)
         }
         Rows(m->mark_spot + k->dots, k->dot_count, &m->mark_top[i], &m->mark_bottom[i]);
     }
+    /* Trees stir in the wind, their tops the most. */
+    const float wind = 0.012f + (m->shot->sky_now ? 0.05f * M3dLeast(m->shot->sky_now->wind, 2) : 0), time = m->shot->time;
+    for (int i = band; i < m->stands; i += bands) {
+        Stand *s = &m->stand[i];
+        const M3dTree *t = &l->tree[s->tree];
+        const float c = t->c * s->size, d = t->s * s->size, sway = t->kind == kTreeRock ? 0 : wind * s->tall * (0.6f + sinf(time * 2.3f + t->x * 0.19f + t->z * 0.13f));
+        Spot *to = m->stand_spot + s->first;
+        for (int k = 0; k < s->model->dots; k++) { const M3dMarkDot *p = &s->model->dot[k]; to[k] = SpotOf(e, s->x + p->x * c - p->z * d + sway * p->up, t->up + p->up * s->tall, s->z + p->x * d + p->z * c + sway * p->up * 0.4f); }
+        Rows(to, s->model->dots, &s->top, &s->bottom);
+    }
 }
 
 /* ---- drawing ---- */
 
-static void Edge(const Spot *a, const Spot *b, float y, float *lo, float *hi)
+/* Rows from top to bottom between its long side and the two short ones. Each side is always reckoned from its upper end, so two triangles that share
+ * one agree on it to the bit, and no dot between them is left out. */
+void M3dSide3(const M3dShot *s, const Spot *a, const Spot *b, const Spot *c, uint32_t face, int y0, int y1)
 {
-    if (a->y > b->y) { const Spot *t = a; a = b, b = t; }
-    if (!(a->y <= y && y < b->y)) return;
-    const float x = a->x + (y - a->y) * (b->x - a->x) / (b->y - a->y);
-    *lo = M3dLeast(*lo, x), *hi = M3dMost(*hi, x);
-}
-
-static void Triangle(const M3dShot *s, const Spot *a, const Spot *b, const Spot *c, int face, int y0, int y1)
-{
-    if (a->near <= 0 || b->near <= 0 || c->near <= 0) return;
+    const Spot *up = a, *mid = b, *low = c, *t;
+    if (up->y > mid->y) t = up, up = mid, mid = t;
+    if (mid->y > low->y) t = mid, mid = low, low = t;
+    if (up->y > mid->y) t = up, up = mid, mid = t;
+    if (low->y < (float)y0 || up->y > (float)y1 || a->near <= 0 || b->near <= 0 || c->near <= 0) return;
     const float abx = b->x - a->x, aby = b->y - a->y, acx = c->x - a->x, acy = c->y - a->y, area = abx * acy - aby * acx;
     if (area <= 0) return;                                               /* its back */
-    const float top = M3dLeast(a->y, M3dLeast(b->y, c->y)), bottom = M3dMost(a->y, M3dMost(b->y, c->y));
-    if (bottom < (float)y0 || top > (float)y1 || M3dMost(a->x, M3dMost(b->x, c->x)) < 0 || M3dLeast(a->x, M3dLeast(b->x, c->x)) > (float)s->eye.w) return;
+    const int first = M3dCeil(M3dMost(up->y, (float)y0) - 0.5f), last = M3dCeil(M3dLeast(low->y, (float)y1) - 0.5f), w = s->eye.w;
+    if (first >= last || M3dMost(a->x, M3dMost(b->x, c->x)) < 0 || M3dLeast(a->x, M3dLeast(b->x, c->x)) > (float)w) return;
     const float abn = b->near - a->near, acn = c->near - a->near, per = 1 / area, across = (abn * acy - acn * aby) * per, downward = (acn * abx - abn * acx) * per;
-    const int first = M3dCeil(M3dMost(top, (float)y0) - 0.5f), last = M3dCeil(M3dLeast(bottom, (float)y1) - 0.5f);
-    for (int y = first < y0 ? y0 : first; y < last; y++) {
-        const float row = (float)y + 0.5f;
-        float lo = 1e9f, hi = -1e9f;
-        Edge(a, b, row, &lo, &hi), Edge(b, c, row, &lo, &hi), Edge(c, a, row, &lo, &hi);
-        const int x0 = M3dCeil(M3dMost(lo, 0) - 0.5f), x1 = M3dCeil(M3dLeast(hi, (float)s->eye.w) - 0.5f);
-        float *near = s->near + (size_t)y * (size_t)s->eye.w, d = a->near + (row - a->y) * downward + ((float)x0 + 0.5f - a->x) * across;
-        uint16_t *of = s->face + (size_t)y * (size_t)s->eye.w;
-        for (int x = x0; x < x1; x++, d += across) if (d > near[x]) near[x] = d, of[x] = (uint16_t)face;
+    const float all = (low->x - up->x) / (low->y - up->y), upper = mid->y > up->y ? (mid->x - up->x) / (mid->y - up->y) : 0, lower = low->y > mid->y ? (low->x - mid->x) / (low->y - mid->y) : 0;
+    float *near = s->near + (size_t)first * (size_t)w;
+    uint32_t *of = s->face + (size_t)first * (size_t)w;
+    for (int y = first; y < last; y++, near += w, of += w) {
+        const float row = (float)y + 0.5f, one = up->x + (row - up->y) * all, two = row < mid->y ? up->x + (row - up->y) * upper : mid->x + (row - mid->y) * lower;
+        const int x0 = M3dCeil(M3dMost(M3dLeast(one, two), 0) - 0.5f), x1 = M3dCeil(M3dLeast(M3dMost(one, two), (float)w) - 0.5f);
+        float d = a->near + (row - a->y) * downward + ((float)x0 + 0.5f - a->x) * across;
+        for (int x = x0; x < x1; x++, d += across) if (d > near[x]) near[x] = d, of[x] = face;
     }
 }
 
@@ -253,8 +307,15 @@ static void DrawBand(int band, int bands, void *data)
         const M3dMark *k = &l->mark[m->mark[i]];
         for (int t = k->first; t < k->first + k->count; t++) {
             const M3dMarkTriangle *q = &l->mark_triangle[t];
-            Triangle(s, &m->mark_spot[q->dot[0] + k->dots], &m->mark_spot[q->dot[1] + k->dots], &m->mark_spot[q->dot[2] + k->dots], q->face + 1, y0, y1);
+            M3dSide3(s, &m->mark_spot[q->dot[0] + k->dots], &m->mark_spot[q->dot[1] + k->dots], &m->mark_spot[q->dot[2] + k->dots], (uint32_t)q->face + 1, y0, y1);
         }
+    }
+    for (int i = 0; i < m->stands; i++) {
+        const Stand *t = &m->stand[i];
+        if (t->bottom < (float)y0 || t->top > (float)y1) continue;
+        const Spot *at = m->stand_spot + t->first;
+        for (int k = 0; k < t->model->triangles; k++)
+            M3dSide3(s, &at[t->model->triangle[k].dot[0]], &at[t->model->triangle[k].dot[1]], &at[t->model->triangle[k].dot[2]], kTreeFace | (uint32_t)t->model->triangle[k].part << kTreePartShift | (uint32_t)t->tree, y0, y1);
     }
     for (int i = 0; i < m->pieces; i++) {
         const Piece *p = &m->piece[i];
@@ -263,24 +324,123 @@ static void DrawBand(int band, int bands, void *data)
         for (int z = 0; z < n - 1; z++) {
             const Spot *a = m->spot + p->first + z * n, *b = a + n;
             for (int x = 0; x < n - 1; x++) {
-                Triangle(s, &a[x], &a[x + 1], &b[x], kNoFace, y0, y1);
-                Triangle(s, &a[x + 1], &b[x + 1], &b[x], kNoFace, y0, y1);
+                M3dSide3(s, &a[x], &a[x + 1], &b[x], kNoFace, y0, y1);
+                M3dSide3(s, &a[x + 1], &b[x + 1], &b[x], kNoFace, y0, y1);
             }
         }
     }
     M3dGroundBand(s, y0, y1);
-    if (s->view->depth) M3dFires(s, y0, y1);
-    M3dCraft(s, y0, y1);
 }
 
-/* What the air adds: the game's glow by lines below its horizon, moved to the distances these lines show of the sea. */
+/* ---- the finished picture ---- */
+
+static uint32_t *s_rough;                     /* as it was before its edges were smoothed */
+
+static void KeepBand(int band, int bands, void *data)
+{
+    const M3dShot *s = data;
+    const size_t w = (size_t)s->eye.w, y0 = (size_t)(s->eye.h * band / bands), y1 = (size_t)(s->eye.h * (band + 1) / bands);
+    memcpy(s_rough + y0 * w, s->out + y0 * w, (y1 - y0) * w * 4);
+}
+
+static inline int Light8(uint32_t c) { return (int)((c >> 16 & 255) * 5 + (c >> 8 & 255) * 9 + (c & 255) * 2) >> 4; }
+
+static uint32_t RoughAt(const M3dEye *e, float x, float y)
+{
+    const int ix = M3dFloor(x), iy = M3dFloor(y);
+    if (ix < 0 || iy < 0 || ix + 1 >= e->w || iy + 1 >= e->h) return s_rough[(size_t)(iy < 0 ? 0 : iy >= e->h ? e->h - 1 : iy) * (size_t)e->w + (size_t)(ix < 0 ? 0 : ix >= e->w ? e->w - 1 : ix)];
+    const uint32_t *a = s_rough + (size_t)iy * (size_t)e->w + ix, *b = a + e->w, kx = (uint32_t)((x - (float)ix) * 256);
+    return M3dMix4(M3dMix4(a[0], a[1], kx), M3dMix4(b[0], b[1], kx), (uint32_t)((y - (float)iy) * 256));
+}
+
+/* Where one thing ends before another, a dot takes the mean along the edge. */
+static void SmoothBand(const M3dShot *s, int y0, int y1)
+{
+    const M3dEye *e = &s->eye;
+    const int w = e->w;
+    for (int y = y0 < 1 ? 1 : y0; y < y1 && y < e->h - 1; y++) {
+        const float *near = s->near + (size_t)y * (size_t)w;
+        const uint32_t *face = s->face + (size_t)y * (size_t)w, *c = s_rough + (size_t)y * (size_t)w;
+        uint32_t *out = s->out + (size_t)y * (size_t)w;
+        for (int x = 1; x < w - 1; x++) {
+            const float n = near[x], step = n * 0.045f;
+            const int edge = fabsf(near[x + 1] - n) > step || fabsf(near[x - 1] - n) > step || fabsf(near[x + w] - n) > step || fabsf(near[x - w] - n) > step
+                || (n > 0 && (face[x] | face[x + 1] | face[x + w]) && (face[x] != face[x + 1] || face[x] != face[x + w] || face[x] != face[x - 1] || face[x] != face[x - w]));
+            if (!edge) continue;
+            const int nw = Light8(c[x - w - 1]), ne = Light8(c[x - w + 1]), sw = Light8(c[x + w - 1]), se = Light8(c[x + w + 1]), lo = nw + ne - sw - se, hi = nw + sw - ne - se, own = Light8(c[x]);
+            const int least = nw < ne ? nw : ne, less = sw < se ? sw : se, most = nw > ne ? nw : ne, more = sw > se ? sw : se, dark = least < less ? least : less, light = most > more ? most : more;
+            if ((light > own ? light : own) - (dark < own ? dark : own) < 8) continue;
+            const int al = lo < 0 ? -lo : lo, ah = hi < 0 ? -hi : hi;
+            const float k = 1 / ((float)(al < ah ? al : ah) + 6), dx = M3dClamp(-(float)lo * k, -4, 4), dy = M3dClamp((float)hi * k, -4, 4);
+            const uint32_t one = M3dMix4(RoughAt(e, (float)x - dx * 0.17f, (float)y - dy * 0.17f), RoughAt(e, (float)x + dx * 0.17f, (float)y + dy * 0.17f), 128);
+            const uint32_t two = M3dMix4(one, M3dMix4(RoughAt(e, (float)x - dx * 0.5f, (float)y - dy * 0.5f), RoughAt(e, (float)x + dx * 0.5f, (float)y + dy * 0.5f), 128), 128);
+            const int far = Light8(two);
+            out[x] = far < (dark < own ? dark : own) || far > (light > own ? light : own) ? one : two;
+        }
+    }
+}
+
+static void FinishBand(int band, int bands, void *data)
+{
+    const M3dShot *s = data;
+    const int y0 = s->eye.h * band / bands, y1 = s->eye.h * (band + 1) / bands;
+    if (s->view->depth) SmoothBand(s, y0, y1), M3dFires(s, y0, y1), M3dGale(s, y0, y1, 0);
+    M3dCraft(s, y0, y1);
+    if (s->view->depth) M3dGale(s, y0, y1, 1);
+}
+
+/* ---- light and air ---- */
+
+/* The map is painted with the light from the north-west, and level ground in the sun has just its painted colour: whatever the hour and the weather
+ * are, both parts of the light are counted against that. The hours are the rooms' own (soe_maps3d_weather.c). */
+static void Light(M3dShot *s)
+{
+    static const float kOwn[3] = { -0.60f, 0.52f, -0.608f }, kDrawn[3] = { 1, 0.97f, 0.88f };
+    const M3dSky *k = s->sky_now;
+    static M3dLighting l;
+    memset(&l, 0, sizeof l);
+    /* From straight above every shadow is to be seen, so it is lighter there: together as light as the drawing. */
+    l.ambient = s->eye.split ? 0.50f : 0.61f, l.sun = s->eye.split ? 0.50f : 0.53f, l.power = 1, l.clouds = 0.42f;
+    if (k) M3dSkyLight(&l);
+    else for (int c = 0; c < 3; c++) l.sun_rgb[c] = kDrawn[c], l.sky_rgb[c] = 1;
+    const int drawn = !k || k->wish.sun == kSunDrawn;
+    s->sun[0] = drawn ? kOwn[0] : l.sun_x, s->sun[1] = drawn ? kOwn[1] : M3dMost(l.sun_y, 0.2f), s->sun[2] = drawn ? kOwn[2] : -l.sun_z;
+    const float one = 1 / sqrtf(M3dDot3(s->sun, s->sun)), high = drawn ? 1 : M3dLeast(l.sun_y / 0.78f, 1.1f);
+    for (int c = 0; c < 3; c++) s->sun[c] *= one, s->sun_rgb[2 - c] = l.sun * l.sun_rgb[c] / kDrawn[c] * high, s->sky_rgb[2 - c] = l.ambient * l.sky_rgb[c] + 0.55f * l.flash;
+    s->clouds = l.clouds, s->night = k ? k->night : 0, s->lamps = 0.4f + 0.6f * s->night, s->wet = k ? k->wet : 0, s->white = k ? k->white : 0, s->cover = k ? k->cover : 0;
+    s->white_all = k && k->wish.weather == kWeatherSnow;
+}
+
+/* How fast the world goes by. */
+static void Pace(M3dShot *s)
+{
+    static float x, z, speed, way;
+    static unsigned number;
+    const unsigned gone = s->view->number - number;
+    const float dx = M3dNearby(s->eye.x - x), dz = M3dNearby(s->eye.z - z), far = sqrtf(dx * dx + dz * dz);
+    if (gone > 0 && gone < 8 && far < 6.0f * (float)gone) speed += (far * 60 / (float)gone - speed) * 0.12f, way += far;
+    else if (gone) speed = 0;
+    x = s->eye.x, z = s->eye.z, number = s->view->number;
+    s->speed = speed, s->drift = way;
+    s->pace[0] = far > 1e-3f ? dx / far * speed : 0, s->pace[1] = far > 1e-3f ? dz / far * speed : 0;
+}
+
+/* What the air adds: the game's glow by lines below its horizon, moved to the distances these lines show of the sea. Rain, snow and blown sand
+ * take the view as well. */
 static void Mist(M3dShot *s)
 {
     const M3dEye *e = &s->eye;
     s->mist_from = 1 / M3dMost(e->brim, 1);
-    memset(s->mist, 0, sizeof s->mist);
+    memset(s->mist, 0, sizeof s->mist), memset(s->fog, 0, sizeof s->fog);
     if (!e->split) return;
     const float horizon = powf(e->up / (3 * M3dMost(e->bend, 1e-20f)), 0.25f);
+    const M3dSky *k = s->sky_now;
+    const float thick = k ? 0.34f * k->rain + 0.18f * k->storm + 0.55f * k->snow + 0.75f * k->sand + 0.05f * k->cover : 0, dust = k ? k->sand : 0;
+    s->fog_rgb = s->haze[2];
+    const M3dColour sand = { 104 * (s->sky_rgb[0] + s->sun_rgb[0]), 166 * (s->sky_rgb[1] + s->sun_rgb[1]), 208 * (s->sky_rgb[2] + s->sun_rgb[2]) };
+    s->fog_rgb = (M3dColour){ s->fog_rgb.b + (sand.b - s->fog_rgb.b) * dust, s->fog_rgb.g + (sand.g - s->fog_rgb.g) * dust, s->fog_rgb.r + (sand.r - s->fog_rgb.r) * dust };
+    /* So does the horizon behind it. */
+    for (int i = 0; i < kHaze && dust > 0; i++) { const float part = dust * M3dClamp(1.1f - (float)i / kHaze, 0, 1); s->haze[i] = (M3dColour){ s->haze[i].b + (sand.b - s->haze[i].b) * part, s->haze[i].g + (sand.g - s->haze[i].g) * part, s->haze[i].r + (sand.r - s->haze[i].r) * part }; }
     for (int i = 0; i <= kMists; i++) {
         const float near = s->mist_from + (float)i / kMists * (1.0f / 60 - s->mist_from), far = M3dLeast(1 / near, horizon);
         const float lines = M3dClamp(e->f / (float)e->scale * ((e->up + e->bend * far * far * far * far) / far - e->dip), 0, kHaze);
@@ -288,6 +448,8 @@ static void Mist(M3dShot *s)
         const float part = lines - (float)at;
         const M3dColour none = { 0, 0, 0 }, a = at < kHaze ? s->glow[at] : none, b = at + 1 < kHaze ? s->glow[at + 1] : none;
         s->mist[i] = (M3dColour){ a.b + (b.b - a.b) * part, a.g + (b.g - a.g) * part, a.r + (b.r - a.r) * part };
+        const float deep = M3dMost(1 / near - 40, 0) / 150;
+        s->fog[i] = 1 - expf(-thick * deep * (0.5f + deep));
     }
 }
 
@@ -298,24 +460,34 @@ int M3dFlightDraw(const M3dFlightView *v, uint32_t *out, int wide, int scale)
     static M3dShot shot;
     static size_t room;
     static float *near;
-    static uint16_t *face;
-    if (!M3dLandOf(&land, v->vram) || !EyeOf(&shot.eye, v, wide, scale)) return 0;
+    static uint32_t *face;
+    if (!M3dLandOf(&land, v->vram) || !M3dGrainMake()) return 0;
+    shot.view = v, shot.land = &land, shot.out = out, shot.time = (float)(v->number % 216000) / 60;
+    M3dGroundLight(&shot);
+    if (!EyeOf(&shot.eye, &land, v, wide, scale)) return 0;
     const size_t dots = (size_t)shot.eye.w * (size_t)shot.eye.h;
     if (dots > room) {
-        free(near), free(face);
-        near = malloc(dots * sizeof *near), face = malloc(dots * sizeof *face);
-        room = near && face ? dots : 0;
+        free(near), free(face), free(s_rough);
+        near = malloc(dots * sizeof *near), face = malloc(dots * sizeof *face), s_rough = malloc(dots * sizeof *s_rough);
+        room = near && face && s_rough ? dots : 0;
         if (!room) return 0;
     }
-    shot.view = v, shot.land = &land, shot.out = out, shot.near = near, shot.face = face, shot.time = (float)(v->number % 216000) / 60;
+    shot.near = near, shot.face = face;
     mesh.shot = &shot;
-    M3dGroundLight(&shot);
+    Pace(&shot);
+    M3dGaleBegin(&shot);
+    Light(&shot);
+    if (v->depth && !M3dShadeMake(&land, shot.sun)) return 0;
+    M3dSeaBegin(&shot);
     M3dSkyRead(&shot);
     M3dCraftRead(&shot);
     Mist(&shot);
-    if (!FindPieces(&mesh, &land)) return 0;
-    if (!v->depth) mesh.pieces = mesh.marks = 0;
+    M3dGaleFill(&shot);
+    if (!FindPieces(&mesh, &land) || !FindTrees(&mesh, &land)) return 0;
+    if (!v->depth) mesh.pieces = mesh.marks = mesh.stands = 0;
     M3dParallel(PlaceBand, &mesh);
     M3dParallel(DrawBand, &mesh);
+    if (v->depth) M3dParallel(KeepBand, &shot);
+    M3dParallel(FinishBand, &shot);
     return 1;
 }

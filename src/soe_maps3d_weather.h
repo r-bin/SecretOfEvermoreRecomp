@@ -45,6 +45,8 @@ typedef struct M3dSky {
 
 /* A frame further. Before the lights are looked for. */
 const M3dSky *M3dWeatherStep(const M3dWish *wish, int room, int veil, float fade);
+/* The same for a flight, over a kind of country instead of a room: what changes from one to the next changes slowly. */
+const M3dSky *M3dWeatherAbove(const M3dWish *wish, M3dPlace place, float fade);
 const M3dSky *M3dSkyNow(void);
 /* Changes the light the room would have without weather into what the sky makes of it. */
 void M3dSkyLight(M3dLighting *l);

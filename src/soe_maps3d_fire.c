@@ -75,33 +75,43 @@ static void Flame(const M3dShot *s, const M3dFire *f, int which, int y0, int y1)
     }
 }
 
-static void Smoke(const M3dShot *s, const M3dFire *f, int which, int y0, int y1)
+void M3dCloudAt(const M3dShot *s, const M3dCloud *c, int y0, int y1)
 {
     const M3dEye *e = &s->eye;
-    const float tall = f->lava ? 26 : 17, thick = f->lava ? 0.5f : 0.4f;
+    float sx, sy;
+    Patch p;
+    const float near = M3dSeenAt(e, c->x, c->up / M3dMost(e->relief, 0.3f) * e->relief, c->z, &sx, &sy);
+    if (near <= 0) return;
+    const float size = c->size * e->f * near;
+    if (size < 0.6f || c->thick < 0.004f || !PatchAt(e, sx, sy, near, size, size, size, y0, y1, &p)) return;
+    const M3dColour lit = { c->colour.b * (s->sky_rgb[0] + s->sun_rgb[0]), c->colour.g * (s->sky_rgb[1] + s->sun_rgb[1]), c->colour.r * (s->sky_rgb[2] + s->sun_rgb[2]) }, dot = M3dMisty(s, lit, 1 / near, (e->cy - sy) / e->f);
+    const float fine = (float)(c->shape & 255) * 1.7f, gone = 1 / near, deep = 1 / M3dMost(c->size, 0.1f), side = -M3dDot3(s->sun, e->right), above = M3dDot3(s->sun, e->down);
+    const int rough = size < 5;
+    for (int y = p.y0; y < p.y1; y++) for (int x = p.x0; x < p.x1; x++) {
+        const size_t at = (size_t)y * (size_t)e->w + (size_t)x;
+        const float u = ((float)x + 0.5f - sx) / size, v = ((float)y + 0.5f - sy) / size, r = u * u + v * v;
+        if (r >= 1) continue;
+        float before = 1;
+        if (s->near[at] > 0) { before = (1 / s->near[at] - gone) * deep + 0.5f; if (before <= 0) continue; if (before > 1) before = 1; }        /* no edge where it meets the ground */
+        /* Its edge is where the noise lets it be: no ball. */
+        const float n = rough ? 0.5f : 0.55f * Noise(u * 1.7f + fine, v * 1.7f + fine + c->age * 2) + 0.30f * Noise(u * 3.9f + fine, v * 3.9f - fine) + 0.15f * Noise(u * 9 - fine, v * 9 + fine);
+        const float body = rough ? 1 - r : M3dSmoothstep((1 - r) * 1.25f + (n - 0.5f) * 2.4f - 0.42f) * (1 - r * r), light = 1 - (u * side + v * above) * c->light + (rough ? 0 : (n - 0.5f) * 0.35f);
+        Over(s, at, (M3dColour){ dot.b * light, dot.g * light, dot.r * light }, M3dClamp(c->thick * body * 1.5f * before, 0, 0.88f));
+    }
+}
+
+static void Smoke(const M3dShot *s, const M3dFire *f, int which, int y0, int y1)
+{
+    const float tall = f->lava ? 26 : 17, thick = (f->lava ? 0.5f : 0.4f) * (s->eye.split ? 1 : 0.22f) /* from above one looks through all of it at once */, wind = s->sky_now ? 0.6f + s->sky_now->wind : 1;
     for (int i = kPuffs - 1; i >= 0; i--) {
         const float turn = s->time * (f->lava ? 0.045f : 0.07f) + (float)i / kPuffs, age = turn - floorf(turn);
         const int life = (int)floorf(turn) * kPuffs + i;
-        const float lean = Hash(life, which) - 0.5f, up = f->up + (f->lava ? 1 : 3) + age * tall, reach = f->size * (0.35f + age * (f->lava ? 1.5f : 1.9f));
-        float sx, sy;
-        Patch p;
-        const float near = M3dSeenAt(e, f->x + age * (9 + lean * 5), up / M3dMost(e->relief, 0.3f) * e->relief, f->z + age * (3 + lean * 7), &sx, &sy);
-        if (near <= 0) continue;
-        const float size = reach * e->f * near, alpha = thick * M3dLeast(age * 7, 1) * (1 - age) * (1 - age * 0.3f);
-        if (size < 0.6f || !PatchAt(e, sx, sy, near, size, size, size, y0, y1, &p)) continue;
+        const float lean = Hash(life, which) - 0.5f;
         M3dColour grey = M3dCgram(s->view->cgram[kSmoke]);
         grey = (M3dColour){ grey.b * 0.6f + 60, grey.g * 0.6f + 58, grey.r * 0.6f + 58 };
         if (age < 0.25f) { const M3dColour glow = M3dCgram(s->view->cgram[kRed]); const float k = (0.25f - age) * 1.8f; grey = (M3dColour){ grey.b + (glow.b - grey.b) * k, grey.g + (glow.g - grey.g) * k, grey.r + (glow.r - grey.r) * k }; }
-        const M3dColour c = M3dMisty(s, grey, 1 / near, (e->cy - sy) / e->f);
-        const float fine = (float)(life & 255) * 1.7f;
-        for (int y = p.y0; y < p.y1; y++) for (int x = p.x0; x < p.x1; x++) {
-            const size_t at = (size_t)y * (size_t)e->w + (size_t)x;
-            if (s->near[at] > near) continue;
-            const float u = ((float)x + 0.5f - sx) / size, v = ((float)y + 0.5f - sy) / size, r = u * u + v * v;
-            if (r >= 1) continue;
-            const float n = size < 5 ? 0.5f : Noise(u * 1.8f + fine, v * 1.8f + fine + age * 2), body = (1 - r) * (0.55f + 0.9f * n), light = 1 + (-u * 0.5f - v * 0.6f) * 0.28f;
-            Over(s, at, (M3dColour){ c.b * light, c.g * light, c.r * light }, M3dClamp(alpha * body * 1.5f, 0, 0.8f));
-        }
+        const M3dCloud c = { .x = f->x + age * (9 + lean * 5) * wind, .up = f->up + (f->lava ? 1 : 3) + age * tall, .z = f->z + age * (3 + lean * 7), .size = f->size * (0.35f + age * (f->lava ? 1.5f : 1.9f)), .thick = thick * M3dLeast(age * 7, 1) * (1 - age) * (1 - age * 0.3f), .age = age, .light = 0.28f, .shape = life, .colour = grey };
+        M3dCloudAt(s, &c, y0, y1);
     }
 }
 

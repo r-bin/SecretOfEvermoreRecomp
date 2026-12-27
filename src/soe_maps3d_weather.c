@@ -140,7 +140,9 @@ static void Lightning(void)
     if (s_sky.flash < 0.004f || s_sky.wish.thunder == kThunderOff) s_sky.flash = 0;
 }
 
-const M3dSky *M3dWeatherStep(const M3dWish *wish, int room, int veil, float fade)
+enum { kAloft = 0x100 };        /* the room of a flight */
+
+static const M3dSky *Step(const M3dWish *wish, int room, M3dPlace place, int open, float fade)
 {
     if (!s.started) {
         const char *seed = getenv("SOE_MAPS3D_SEED");
@@ -150,7 +152,7 @@ const M3dSky *M3dWeatherStep(const M3dWish *wish, int room, int veil, float fade
     }
     const int entered = room != s_sky.room || !s_sky.time, other = entered || memcmp(&s_sky.wish, wish, sizeof *wish);
     s_sky.time++;
-    s_sky.wish = *wish, s_sky.room = room, s_sky.place = veil ? kPlacePlain : M3dPlaceOf(room), s_sky.open = !veil && M3dSkyOver(room), s_sky.fade = fade;
+    s_sky.wish = *wish, s_sky.room = room, s_sky.place = place, s_sky.open = open, s_sky.fade = fade;
     s_sky.busy = s_sky.place != kPlacePlain;
     Front();
 
@@ -202,6 +204,9 @@ const M3dSky *M3dWeatherStep(const M3dWish *wish, int room, int veil, float fade
     }
     return &s_sky;
 }
+
+const M3dSky *M3dWeatherStep(const M3dWish *wish, int room, int veil, float fade) { return Step(wish, room, veil ? kPlacePlain : M3dPlaceOf(room), !veil && M3dSkyOver(room), fade); }
+const M3dSky *M3dWeatherAbove(const M3dWish *wish, M3dPlace place, float fade) { return Step(wish, kAloft, place, 1, fade); }
 
 void M3dSkyLight(M3dLighting *l)
 {

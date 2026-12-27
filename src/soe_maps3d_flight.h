@@ -1,16 +1,21 @@
 /*
  * 3D maps, the flights (docs/renderer/flight.md): the Mode 7 world as a landscape one flies over.
  *
- *   land    soe_maps3d_land.c    the game's map of 128x128 tiles becomes heights, kinds of ground and light, once a flight
- *   marks   soe_maps3d_marks.c   what stands on it: walls, towers, temples, the arena, the great bug, fire pits
- *   sky     soe_maps3d_sky.c     the game's sky and its haze, smooth, at any width
+ *   land    soe_maps3d_land.c    the game's map of 128x128 tiles becomes heights, outlines and river courses, once a flight
+ *   marks   soe_maps3d_marks.c   what stands on it: walls, castles, towns, the arena, the great bug, fire pits
+ *   grove   soe_maps3d_grove.c   trees, bushes and boulders, each a small model
+ *   shade   soe_maps3d_shade.c   who sees the sun, for the whole world and any hour
+ *   grain   soe_maps3d_grain.c   sand, stone, leaves, tiles: patterns finer than the map
+ *   sky     soe_maps3d_sky.c     the game's sky and its haze, smooth, at any width, in any weather
  *   fire    soe_maps3d_fire.c    flames and smoke: the crater, and the pits that say where one can land
- *   ground  soe_maps3d_ground.c  the colour of every dot: the map in today's palette, lit; water
- *   craft   soe_maps3d_craft.c   the flying machines: their drawing on a body, with a shadow
+ *   ground  soe_maps3d_ground.c  the colour of every dot of land and of what stands on it
+ *   sea     soe_maps3d_sea.c     the colour of every dot of water
+ *   gale    soe_maps3d_gale.c    what flies past: rain, snow, sand, clouds, the wind of one's own speed
+ *   craft   soe_maps3d_craft.c   the game's sprites: who flies, its shadow, the little map
  *   flight  soe_maps3d_flight.c  the camera (measured from the game's own registers and tables) and the mesh
  *
- * World units are dots of the map: x east, z south, both going round at 1024, and up. The game's camera flies 30 to 48 of them
- * high, so nothing on the ground is taller than that.
+ * World units are dots of the map: x east, z south, both going round at 1024, and up. The game's camera flies 23 to 33 of them
+ * high; over higher land it is lifted.
  */
 #ifndef SOE_MAPS3D_FLIGHT_H
 #define SOE_MAPS3D_FLIGHT_H
@@ -18,13 +23,32 @@
 #include <stddef.h>
 #include <stdint.h>
 
-enum { kLandSize = 1024, kLandMask = kLandSize - 1, kLandDots = kLandSize * kLandSize, kLandTiles = 128 };
+#include "soe_maps3d_weather.h"
+
+enum { kLandSize = 1024, kLandMask = kLandSize - 1, kLandDots = kLandSize * kLandSize, kLandTiles = 128, kSolidSize = 2 * kLandSize, kSolidDots = kSolidSize * kSolidSize };
 
 typedef enum { kLandGround, kLandWood, kLandSea, kLandLake, kLandCliff, kLandRock, kLandStone, kLandTar, kLandLava, kLandKinds } M3dLandKind;
+enum { kSoftWater, kSoftWood, kSoftRock, kSoftSand, kSoftCliff, kSoftPaved, kSoftTar, kSofts };      /* outlines: 0 outside, 128 on it, 255 inside */
 
-/* One flat face of something that stands on the land. */
-typedef enum { kFacePaint /* one colour */, kFaceTop /* what the map shows from above */, kFaceBrick, kFaceGlow } M3dFaceLook;
-typedef struct M3dFace { float n[3]; uint8_t colour, look, shade; } M3dFace;       /* colour: CGRAM; shade: 128 is the colour itself */
+/* ---- soe_maps3d_grain.c: patterns that repeat, for what is finer than the map ---- */
+
+typedef enum { kGrainEarth, kGrainSand, kGrainRock, kGrainBlocks, kGrainPaving, kGrainShingles, kGrainPlanks, kGrainThatch, kGrainLeaves, kGrainPlaster, kGrains } M3dGrain;
+/* Four bytes with room between them, so that one multiplication weighs all four: byte i lies at bit 16 * i. */
+typedef uint64_t M3dFour;
+#define kFour 0x00FF00FF00FF00FFull
+enum { kGrainSize = 256, kGrainSizes = 8 };
+int M3dGrainMake(void);                         /* once; 0 without memory */
+extern M3dFour *kM3dGrain[kGrains][kGrainSizes];        /* brightness (128 is none), slope along u, along v (128 is none), height; each half as wide as the one before */
+
+/* ---- what stands on the land ---- */
+
+/* One flat face, or a piece of a round one. */
+typedef enum { kFacePaint /* one colour */, kFaceTop /* what the map shows from above */, kFaceGrain /* a pattern in one colour */, kFaceStripes, kFaceBoard, kFaceGlow, kFacePane /* dark by day, lit at night */, kFaceWater } M3dFaceLook;
+typedef struct M3dFace {
+    float n[3];
+    uint8_t colour, other, look, grain, shade, round;    /* colour, other: CGRAM; shade: 128 is the colour itself; round: twice the radius of what bends round (cx, cz), 0: flat, that is its middle */
+    float cx, cz, low, size;                             /* low: the ground it is measured from; size: dots of the world a pattern is wide */
+} M3dFace;
 typedef struct M3dMarkDot { float x, up, z; } M3dMarkDot;
 typedef struct M3dMarkTriangle { uint16_t dot[3], face; } M3dMarkTriangle;
 /* A thing with a box round it, so that far and hidden ones cost nothing. */
@@ -32,36 +56,60 @@ typedef struct M3dMark { float x, z, reach, top, until; int first, count, dots, 
 
 typedef struct M3dFire { float x, up, z, size; int lava; } M3dFire;
 
-enum { kMaxMarks = 640, kMaxFires = 24 };
+typedef enum { kTreeBroad, kTreePine, kTreePalm, kTreeBush, kTreeRock, kTrees } M3dTreeKind;
+typedef struct M3dTree { float x, up, z, size, tall, turn, c, s; uint8_t kind, tint; } M3dTree;      /* c, s: of its turn */
+
+enum { kMaxMarks = 1400, kMaxFires = 24, kPlots = kLandSize / 16 };
 
 typedef struct M3dLand {
     uint32_t built;                 /* which map it is made of; 0: none yet */
     uint8_t tile[kLandTiles * kLandTiles];
     uint8_t *dot;                   /* CGRAM index */
     uint8_t *kind;
+    uint8_t *soft[kSofts];
     float *up;                      /* the ground's height */
-    float *solid;                   /* with everything that stands on it: for shadows */
-    uint8_t *sun, *open;            /* how much of the sun, and of the sky, gets there */
-    uint8_t *shore;                 /* on water: how far the land is, in quarter dots */
+    float *canopy;                  /* how far the roof of a wood lies above it */
+    float *run;                     /* on rivers: how far it is to the sea along the water */
+    float *solid;                   /* twice as fine, with everything that stands there: for shadows and for the camera */
     float *corner[4];               /* `up` between the dots, the mean of 1, 2, 4 and 8 of them each way: the mesh's corners */
+    float *roof[3];                 /* `canopy` for the corners of the levels 1 to 3 */
     uint8_t rises[(kLandSize / 32) * (kLandSize / 32)];     /* per 32x32 dots: there is land */
-    float top;                      /* the highest ground */
+    float top;                      /* the highest there is */
+    int crater; float crater_x, crater_z;
     M3dMark mark[kMaxMarks];
     int marks;
     M3dMarkDot *mark_dot; int mark_dots, mark_dot_room;
     M3dMarkTriangle *mark_triangle; int mark_triangles, mark_triangle_room;
     M3dFace *face; int faces, face_room;
     M3dFire fire[kMaxFires]; int fires;
+    M3dTree *tree; int trees, tree_room;
+    int plot[kPlots * kPlots + 1];                          /* the trees, plot by plot of 16x16 dots: the first of each */
 } M3dLand;
 
 /* Builds it anew when the map in VRAM is another one. 0 without memory. */
 int M3dLandOf(M3dLand *l, const uint16_t *vram);
-float M3dLandUp(const float *field, float x, float z);      /* between dots; the world goes round */
+float M3dLandUp(const float *field, float x, float z);      /* between the dots of an array of the land */
+static inline float M3dNearby(float d) { return d > kLandSize / 2 ? d - kLandSize : d < -kLandSize / 2 ? d + kLandSize : d; }      /* the world goes round */
+/* From here on a wood is no trees any more but a roof of leaves: 0 near, 1 far. */
+static inline float M3dRoof(float far) { const float t = (far - 128) / 44; return t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t); }
+enum { kTreesEnd = 178 };
 static inline int M3dLandAt(int x, int z) { return (z & kLandMask) * kLandSize + (x & kLandMask); }
-void M3dLandMarks(M3dLand *l);                              /* soe_maps3d_marks.c: adds what stands there; before the light */
+void M3dLandMarks(M3dLand *l);                              /* adds what stands there */
+void M3dGrovePlant(M3dLand *l);
+/* A tree 1 wide each way from its middle and 1 tall. part: which lump of leaves (of a boulder: stone), or its trunk. Three of each kind, for near,
+ * further and far; their lumps are the same. */
+enum { kLumps = 7, kTrunk = 7 };
+typedef struct M3dLump { float x, up, z, wide, tall; } M3dLump;
+typedef struct M3dTreeModel { M3dMarkDot dot[160]; struct { uint8_t dot[3], part; } triangle[260]; int dots, triangles; } M3dTreeModel;
+extern const M3dLump kM3dLump[kTrees][kLumps];
+const M3dTreeModel *M3dGroveModel(M3dTreeKind kind, int level);
 
-/* Towards the sun: north-west and well up, as the map is painted. */
-extern const float kM3dLandSun[3];
+/* ---- soe_maps3d_shade.c ---- */
+
+/* How high the shadow reaches over every place, for a sun in this direction. Costs a few milliseconds when the sun has moved. */
+int M3dShadeMake(const M3dLand *l, const float sun[3]);
+float M3dShadeAt(float x, float up, float z, float soft);   /* 0 in the shadow .. 1 in the sun; soft: how high its edge is */
+uint8_t *M3dShadeOpen(const M3dLand *l);                    /* per dot: how much of the sky it sees; made with the land */
 
 /* ---- the picture ---- */
 
@@ -82,6 +130,8 @@ typedef struct M3dFlightView {
     int matrix[8];                  /* the Mode 7 registers: A B C D, centre x y, scroll h v */
     unsigned number;                /* of the field: for what moves by itself */
     int depth;                      /* 0: the bare plane of the game, to check the camera with */
+    const M3dWish *wish;            /* weather and hour; NULL: as drawn */
+    float took;                     /* how long a picture takes of late, in ms: too long, and less of it is worked out dot by dot */
 } M3dFlightView;
 
 /* Draws wide*scale x 224*scale dots, wide >= 256 dots of the game. 0: no memory. */
@@ -107,26 +157,53 @@ typedef struct M3dShot {
     const M3dLand *land;
     uint32_t *out;
     float *near;                    /* per dot 1 / distance along `ahead`; 0: nothing but sea or sky */
-    uint16_t *face;                 /* per dot 0: land, else a face of the marks + 1 */
+    uint32_t *face;                 /* per dot 0: land, else a face of the marks + 1, or kTreeFace, part and tree */
     float time, fade;               /* seconds; the game's brightness, 0..1 */
     M3dColour mist[kMists + 1];     /* what the air adds, over 1 / distance: [kMists] is right here, [0] the horizon */
     float mist_from;                /* 1 / distance of [0] */
+    float fog[kMists + 1];          /* how much of the view rain, snow or sand takes */
+    M3dColour fog_rgb;
     M3dColour haze[kHaze], glow[kHaze];     /* the game's lines above and below the horizon */
+    const M3dSky *sky_now;          /* the weather */
+    float sun[3], sun_rgb[3], sky_rgb[3];   /* where the light comes from, and what it gives of each colour (b g r): alone and from the sky */
+    float night, lamps, clouds, wet, white, cover; /* clouds: how much of the sun they take where they drift by; white: snow on the ground */
+    float speed, drift, pace[2];    /* of the machine, map dots a second; how far it flew so far; along x and z */
+    int white_all;                  /* snow lies everywhere, not only in the cold north-west */
     struct { float x, z, along[2], size, reach, dark; int above, wide; } cast;     /* the machine's shadow on the ground */
+    float machine_sun;              /* how much of the sun the machine gets */
     const uint32_t *sky;            /* kSkyWide x kSkyLines; NULL from above */
 } M3dShot;
+#define kTreeFace 0x80000000u
+#define kOpenSea 0x7FFFFFFFu            /* no face, but what the ground's drawing notes in their place */
+#define kPlainSky 0x7FFFFFFEu
+enum { kTreePartShift = 28 };       /* 3 bits: trunk or leaves */
 
 void M3dGroundLight(const M3dShot *s);          /* soe_maps3d_ground.c: once a picture, on all threads: the map in today's colours */
 void M3dGroundBand(const M3dShot *s, int y0, int y1);       /* colours of land, water and marks; the sky where there is none */
+/* wide: map dots a dot of the picture is across; deep: the same along the view, more the flatter one looks. ax, az: along the view on the ground. */
+typedef struct M3dLook { float x, up, z, ray[3], wide, deep, far, ax, az; } M3dLook;
+typedef struct M3dWet { M3dColour bed; float shore, run_x, run_z, run, steep, sun, tar; } M3dWet;     /* shore: dots from it; run: along a river, 0 still */
+M3dColour M3dSeaDot(const M3dShot *s, const M3dLook *k, const M3dWet *w);           /* soe_maps3d_sea.c */
+void M3dSeaBegin(const M3dShot *s);
+float M3dGroundSun(const M3dShot *s, float x, float up, float z);      /* how much of the sun there is at a place in the air */
+float M3dGroundLift(const M3dLand *l, float x, float z);    /* how high the camera must be there */
+void M3dGaleBegin(M3dShot *s);                  /* soe_maps3d_gale.c: weather and speed of this picture */
+void M3dGaleFill(const M3dShot *s);             /* what flies in it: after light, sky and air are known */
+void M3dGale(const M3dShot *s, int y0, int y1, int before);     /* before: what passes between us and the machine */
 M3dColour M3dMisty(const M3dShot *s, M3dColour c, float far, float rise);   /* a colour through the air to `far` map dots; rise: how high above the level it is seen (tangent) */
 void M3dFires(const M3dShot *s, int y0, int y1);            /* soe_maps3d_fire.c: flames and smoke over the finished ground */
+/* A ball of smoke, dust, mist or cloud, part of it before what is there. shape: which one of many; light: how much brighter it is on the sun's side. */
+typedef struct M3dCloud { float x, up, z, size, thick, age, light; int shape; M3dColour colour; } M3dCloud;
+void M3dCloudAt(const M3dShot *s, const M3dCloud *c, int y0, int y1);
 float M3dSeenAt(const M3dEye *e, float x, float up, float z, float *sx, float *sy);     /* the nearest image of a place: where it is seen, and 1 / distance; 0 behind */
 void M3dSkyRead(M3dShot *s);                    /* soe_maps3d_sky.c */
 void M3dSkyRow(const M3dShot *s, int y, int x0, int x1);
 M3dColour M3dSkyTowards(const M3dShot *s, float rise);      /* roughly, for what mirrors it: rise 0 the horizon, 1 overhead */
+typedef struct M3dSpot { float x, y, near; } M3dSpot;       /* a corner on the picture; near 0: behind it */
+void M3dSide3(const M3dShot *s, const M3dSpot *a, const M3dSpot *b, const M3dSpot *c, uint32_t face, int y0, int y1);        /* clockwise, else it is not drawn */
 void M3dCraft(const M3dShot *s, int y0, int y1);            /* soe_maps3d_craft.c */
 void M3dCraftRead(M3dShot *s);
-float M3dCraftShade(const M3dShot *s, float x, float z);    /* 0..1: how much of the sun it takes there */
+float M3dCraftShade(const M3dShot *s, float x, float up, float z);      /* 0..1: how much of the sun it takes there */
 
 /* Four bytes in one word, each mixed by k 0..256. */
 static inline uint32_t M3dMix4(uint32_t a, uint32_t b, uint32_t k)

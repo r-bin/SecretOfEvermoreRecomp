@@ -1490,7 +1490,7 @@ static void EndFlight(uint32_t *px, unsigned number)
     const int w = s_drawn_w * s_scale, h = kLines * s_scale;
     const uint64_t start = s_since = SDL_GetPerformanceCounter();
     Shot("game", px, s_drawn_w, kLines, number);
-    v->number = number;
+    v->number = number, v->wish = v->depth && Light() != kLightOff ? Wish() : NULL;
     if (v->split) ReadMatrix();
     if (Left(number) || !Buffers(w, h) || !M3dFlightDraw(v, s_window, s_drawn_w, s_scale)) return;
     Took(kTimeDraw);
@@ -1499,7 +1499,9 @@ static void EndFlight(uint32_t *px, unsigned number)
     memcpy(s_after, px, (size_t)s_drawn_w * kLines * 4);
     Took(kTimeRest);
     s_drawn = 1, s_drawn_number = number;
-    LogTime(SDL_GetPerformanceCounter() - start);
+    const uint64_t ticks = SDL_GetPerformanceCounter() - start;
+    v->took += ((float)((double)ticks * 1000 / (double)SDL_GetPerformanceFrequency()) - v->took) * 0.05f;
+    LogTime(ticks);
     Shot("field", px, s_drawn_w, kLines, number);
     Shot("window", s_window, w, h, number);
 }

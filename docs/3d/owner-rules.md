@@ -14,6 +14,7 @@ ours. A new wish gets a line here in the same commit that carries it out.
 | What stands in front **in 3D** hides a character; what covers them in the flat picture does not count. Since 2026-12-25 the Boy and the Dog shimmer through it where the game shows them; the owner has not judged that yet | *Who hides whom* in [world.md](../renderer/world.md) |
 | Nobody is cut off at the side of a hut's inside, in every hut: black that lies on the floor is no mask | `FillBehind`, `Paint` |
 | Characters stay flat sprites | `src/soe_maps3d.c` |
+| Sprites come from the original game only. Nothing that the game draws as a sprite is modelled or drawn anew, unless the owner allows that one (2026-12-27) | all of it; the flights' machines: `src/soe_maps3d_craft.c` |
 | Imperfections are fine; a guess is better than a flat room | [decisions](../renderer/progress.md) |
 | 2D stays possible, with light and water | option *Depth*, [maps3d.md](../mods/maps3d.md) |
 | Fluent on the owner's Mac: widescreen, 3x, everything on | *Checks* in [maps3d.md](../mods/maps3d.md) |
@@ -132,7 +133,13 @@ ours. A new wish gets a line here in the same commit that carries it out.
 |---|---|
 | The flat Mode 7 ground is a landscape, with the same look, view and handling as in the game, only better (2026-12-27) | [flight.md](../renderer/flight.md) |
 | What matters on it: water, the big landmarks (volcano, the great bug, arena, mountain chains), and the fires that mark where one can land | *Landmarks*, *Fires*, the same |
-| The flying machines are 2.5D or 3D | *The machines*, the same |
+| The flying machines are 2.5D: the game's own sprites on a body with depth, no squares. Models of them were made and set aside on the rule about sprites (2026-12-27) | *The machines*, the same |
+| Never into the mesh: the camera stays clear of it (2026-12-27) | *The camera*, the same |
+| Light with drop shadows of what is big. The map is no sphere of which half lies in the dark | *Light*, the same |
+| The ground has no holes; what stands on it is no part of it: trees, booths, huts, arena, castles, chessboard | *Trees*, *Landmarks*, the same |
+| Not bound to the game's resolution, only to its rough form and idea | *Grain*, the same |
+| The rooms' fancy water: rivers flow the way they do in the game, the ocean has waves | *Water*, the same |
+| Weather and hours as in the rooms; speed is to be seen; now and then something happens below, as a sandstorm | *Weather and speed*, the same |
 | Every flight can be started by a key | the mod [Flights](../mods/flights.md) |
 
 ## Water
