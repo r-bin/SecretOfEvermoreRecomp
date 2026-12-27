@@ -203,7 +203,7 @@ Rating scale (strict): **5** nothing to do · **4** small stains · **3** visibl
 | W2.8 | `531576d` | R (`59/gen.mts`+`shapes.inc`) | `0x59` | Lower both 24 px `alone` pillars (`of[985*W+215]`, `of[1240*W+250]`) from `HIGH (96)` to `PATH + 24 (72)` to remove 24–30 px backward overhang; downgrade Bug 153 (`y=2` clip) | `survey.mts 59`: 0 tears, jumps **12368→12363** (`176,960` 213→208), P7/P8 diff 3.6%/1.7% (others 0.0%), `flat` `0.02%`, `rooms-3d.test.mts` 14/14 |
 | W2.9 | `4d2ba71` | R/S (`terrace.c`+`rough.inc`) | `0x4F` | Tighten `M3dRavine()` (`kRoughEdge` used by `0x4F` only) to stop 1 pure-black node (`none==16`) north of scalloped rim with partial-void fallback; remove 3 obsolete `kRoughBlock` lines (`723-725`) | `4f` P1–3 straight black bar & grey shelf gone (7.3/6.5/4.1% diff, P4–9 0.0%), 0 tears, `flat` `0.00%`, `3.4 ms/f`, `rooms-3d.test.mts` 14/14 |
 | W2.10 | `e568fed` | R (`25/gen.mts`+`shapes.inc`+`rough.inc`) | `0x25` | Replace 6 `kRoughPost` palms with upright glued BG1 `faces` (`takes: true`, `casts: 'bars'`) for real ray-traced frond shadows and intact BG2 behind them | `survey.mts 25`: 0 tears, worst **69→53 px**, tall **90→87**, `flat` **0.29%→0.17%**, 0 hut foliage shift, `5.3 ms/f`, `rooms-3d.test.mts` 14/14 |
-| W2.11 | pending | R (`rough.inc`) | `0x06` | Cover northern woods (`0,0,1280,192`, `1<<7`) leaving river water untouched; split east `kRoughTree` around `pit` (`1136..1232,896..1008`) | `survey.mts 06`: 0 tears, jumps **2746→2162 (−21%)**, tall **212→132 (−38%)**; N blue streaks, P2 sand ribbon & P1 red wedge gone; `flat` `0.18%`, `rooms-3d.test.mts` 14/14 |
+| W2.11 | `4aeb24b` | R (`rough.inc`) | `0x06` | Cover northern woods (`0,0,1280,192`, `1<<7`) leaving river water untouched; split east `kRoughTree` around `pit` (`1136..1232,896..1008`) | `survey.mts 06`: 0 tears, jumps **2746→2162 (−21%)**, tall **212→132 (−38%)**; N blue streaks, P2 sand ribbon & P1 red wedge gone; `flat` `0.18%`, `rooms-3d.test.mts` 14/14 |
 
 ## Wave-by-wave detailed findings
 
@@ -278,10 +278,11 @@ Committed & verified fixes (**13 / 127 rooms `fixed+verified`**, all `flat` < 1%
 - **Outer-wall/void lamp occlusion (W1.8):** `CarrierBlocked()` in `src/soe_maps3d_light.c` skips out-of-bounds/void/black-node carrier lamps and includes `w->crown` in `s_light[i].roof` — eliminates wall/void lamp leaks in `0x0F`, `0x78` (`38,402`), and `0x19` (default renders untouched, `flat` 0.00%).
 - **Earlier audit quick-fixes:** `0x5E` (`4a35ed1`, south border tear `y=828→832`) and `0x64` (`3a11d92`, cave `kRoughSide`).
 
-### Harvested root-cause findings for paused Wave 1/2 rooms (not yet patched)
-Five parallel worktree agents stopped cleanly during wrap-up (OAuth 401 expiry after investigation; no unverified edits merged):
-- **`0x7E` (Bug 109, acid machines pitch-black):** Disabling relief (`SOE_MAPS3D_RELIEF=0`) eliminates the severe pitch-black crushing on the 3 acid machines and metallic walls — root cause is the lighting/relief directional normal falloff for south-facing vertical planes (~33% darkening penalty) compounded by acid glow exposure scaling.
-- **`0x25` (6 palms):** Removing the 6 `kRoughPost` lines and adding `25/gen.mts` palm faces shifted overlapping eastern hut foliage downward (`w->cover[i]` / multi-level terrace overlap noted in `rough.inc:174–179`). Left unmerged until a targeted `under:true` / cover-isolation pass can be verified with `flat` < 1%.
-- **`0x2B` (NW autumn wood):** The black plank behind `pillar-slab-32-277` (`16..48, 160..176`, height 101) occurs because the slab's base footprint lacks a matching floor definition, leaving an orphaned high artifact under `kRoughTree` (`kRoughFlat` preserves flat tile blocks without substituting upright tree cards).
-- **`0x78` (4 leaning brown curtains):** All four brown curtains behind the armor suits sit on **BG2** (not BG1) — add BG2 card/block rules with measured column bounds.
-- **`0x06` (pyramid & north river mouth):** `kRoughTree` stops short of `y=0..192` at the northern boundary; check `kThingOn` interaction with `kRoughTree` near the north river mouth (`x=680..920, y<140`).
+## Wave 2 wrap-up & resume point (2026-12-27)
+
+All 5 rooms paused at Wave 1 wrap-up (`0x7E`, `0x25`, `0x2B`, `0x78`, `0x06`) plus `0x39`, `0x42`, `0x74`, `0x7C`, `0x59` (+ Bug 153 downgrade), and `0x4F` are now **fixed, verified, and pushed** on `develop` (`3191d2f`..`4aeb24b`). Key technical and workflow lessons are recorded in [lessons.md](lessons.md) (`127-room audit and Wave 1–2 fixes`).
+
+- **Current progress:** **24 / 127** rooms `fixed+verified` · **Look:** `5`: 5, `4`: 30, `3`: 88, `2`: 4, `1`: 0 · **Net:** `5`: 5, `4`: 41, `3`: 62, `2`: 19, `1`: 0.
+- **Note correcting earlier Wave 1 wrap-up:** `0x78`'s four leaning brown curtains sit on **BG1** (not BG2), resolved via `kRoughCard v=1` with clean BG2 stone columns behind them (`bac486f`).
+- **Remaining Wave 2 `Look=2` rooms (3):** `0x22` (Dark Forest), `0x2F` (Camp Woods), `0x4B` (Dark Cave).
+- **After those 3:** run governed 123-room `survey.mts --jobs 2`, governed `SOE_LAB_JOBS=2 node tools/renderer/lab.mts sync`, refresh `node tools/renderer/lab.mts play`, and push final Wave 2 rollup docs before starting Wave 3.

@@ -211,3 +211,34 @@ nothing to do with it. Found by a build with `-fsanitize=address`; then the line
 - **The owner sees the thing, we see the tiles.** A podium with a front below its rim became a block; it is a plate that floats. When a shape is a guess, ask what the thing *is* before asking how high.
 - **A description in general words loses to the tile table.** Said for BG1 alone (`"layers": "1"`) it wins: the gate's bars of `0x02`, and the ornament mirrored in its glass front, which hung there as a hole for days.
 - **The Mac goes to sleep in the middle of a long run,** and the run looks as if it hung: `caffeinate -i` before it.
+
+## 127-room audit and Wave 1–2 fixes (2026-12-26–27)
+
+### Renderer and geometry
+
+- **Weld sloped-wall corners by 4-neighbor adjacency.** Shifting `FaceSide()` X independently of the 4 px plateau cap caused all 162 remaining tears in the game (`0x3B`: 141, `0x3F`: 21); `CornerOf()` in `src/soe_maps3d_world.c` welding `edges` corners by `<= kEdge` adjacency brought tears to **0** across every room.
+- **Keep tall visible walls in front of the camera plane.** `ViewLevel(distance)` in `src/soe_maps3d.c` keeps visible `s_world.low` at `depth >= distance * 0.5f`; without it, tall storeys (`0x02`/`0x03` upper mansion, balcony, dome) clipped away in tours even though cutscenes passed.
+- **Check bulk below the anchor for hanging sprites.** `Hang()` in `src/soe_maps3d.c` must allow chains above `o->y` (`y1 - o->y > o->y - y0`) so hanging sprites like `0x58`'s winged scarab idol stay in front of the wall instead of sinking behind it.
+- **Keep intact BG2 behind lifted BG1 panels.** `Paint()` in `src/soe_maps3d_world.c` preserves `bg2_ground` behind lifted `layers: "1"` panels, curing `0x58`'s upper exit-torch black holes.
+- **Skip explicit `kRoughFace` ramps when carrying heights.** `Carry()` in `src/soe_maps3d_world.c` was overriding explicit `kRoughFace` ramps on `0x05`; skipping them cut jumps `2681 → 1366` (−49%) and tall cells `103 → 56`.
+- **Block out-of-bounds, void, and black-node carrier lamps.** `CarrierBlocked()` in `src/soe_maps3d_light.c` stops void/closed-wall leaks (`0x0F`, `0x78`, `0x19`), and `s_light[i].roof` must include `w->crown`.
+- **Do not crush indoor south faces with directional `turn` and heavy AO.** In `Form()` (`src/soe_maps3d_light.c`), cancelling the indoor south-face `turn` penalty (−22%) and softening vertical `rim` AO (`0.055 → 0.01925`) lifted `0x7E`'s acid machines and indoor halls without flattening relief.
+- **Skip transparent BG2 void (`0xa800`) when filling behind halls.** `Empty2()` in `M3dHallBehind()` (`src/soe_maps3d_hall.c`) removed all 1,096 pitch-black floor cutout pixels behind `0x42`'s heaters.
+- **Fold hidden lower shafts on stacked columns.** `ColumnLimit()` + `ColumnFold()` + guarded `kPastShaft` in `src/soe_maps3d_props.c` stopped orange flame curtains from stretching down `0x2A`'s columns.
+- **Do not return 0 from `M3dFacesTall()` when only `kFaceUnseen` faces exist.** Returning `0` dropped `gone` cuts in `src/soe_maps3d_faces.c` (`0x7C`).
+- **Stop ravines on pure-black void, never on mixed rim nodes.** In `M3dRavine()` (`src/soe_maps3d_terrace.c`), stopping at `dark && !none` pulls mixed grass+abyss rim nodes (`none` in `1..15`) down into sawtooth brown teeth, while covering the gap with `kRoughBlock` (`0x4F`) cuts a razor-straight black bar and pale grey shelf. Pre-scanning for pure-black void (`none == 16`) with a `dark && !none` fallback stops one pure-black node north of the scalloped rim.
+
+### Room modelling and `rough.inc`
+
+- **Detached glued BG1 `faces` beat `kRoughPost` for palms and upright props.** Replacing `0x25`'s six `kRoughPost` palms with upright BG1 `faces` (`takes: true`, `casts: "bars"`) kept opaque BG2 behind every frond, removed the 70 px bank-corner tangle (`worst 69 → 53 px`, `tall 90 → 87`), added real ray-traced frond shadows, improved `flat` (`0.29% → 0.17%`), and left eastern hut foliage untouched.
+- **Match standalone pillar heights to their painted cliff drop, not the surrounding plateau.** In `0x59/gen.mts`, both `alone` pillars have ~24 px painted cliffs; setting them to `HIGH` (`96`) forced a 24–30 px hovering overhang above their shadow. Lowering them to `PATH + 24` (`72`) seats them 90° vertical on `PATH`.
+- **Palette-filtered `kRoughTree` safely spans water that uses another palette, but must skip pits.** In `0x06`, adding `{ 0x06, kRoughTree, 0, 0, 1280, 192, 64, 1 << 7 }` left the river water untouched while eliminating both northern blue water streaks, the P2 sand ribbon, the P1 red wedge, and four `y = -96..16` jump clusters (`jumps 2746 → 2162`, `tall 212 → 132`); the east `kRoughTree` still had to split around `pit` (`1136..1232, 896..1008`).
+- **Verify against 2D before blaming 3D for border clipping or dark shapes.** Bug 153 at `y=2` (`0x59`, `0x1B`, `0x7B`) is caused by the 2D PPU clipping everything above the Boy's jeans/shoes (`sy = 0..5`) while `DrawSprites()` lays `row >= feet` shoe pixels flat; downgrade to `(C)` rather than changing `feet` globally. Likewise, `0x06`'s two vertical black obelisk shadows on the terrace match 2D identically.
+
+### Tooling and agent workflow
+
+- **`tour.mts` has no `--nolamp` flag.** Passing it treats it as a room name; use env vars (`SOE_MAPS3D_LAMPS=0`, `SOE_MAPS3D_LIGHT=off`, `SOE_MAPS3D_RELIEF=0`).
+- **Always unset display/lighting env vars for `lab.mts flat`:** `SOE_WIDESCREEN`, `SNESRECOMP_WS_EXTRA`, `SOE_HUD`, `SOE_MAPS3D_LIGHT`, and `SOE_MAPS3D_LAMPS`.
+- **Skip `tiles.mts` when only `shape.json` / `gen.mts` changed.** Run `tools/renderer/rooms/shapes.mts` alone so unrelated described rooms are not pulled into `soe_maps3d_tiles.inc`.
+- **Verify tile layers (BG1 vs BG2) from ROM/VRAM, not by eye.** An earlier visual read thought `0x78`'s four leaning brown curtains sat on BG2; VRAM showed them on BG1 (`kRoughCard v=1` with clean BG2 stone columns behind them).
+- **Split parallel audits from sequential fixes.** Parallel subagents work great for read-only room audits (127/127 rooms), whereas single-agent sequential execution is far more reliable for fixes sharing `src/soe_maps3d_rough.inc`, `src/soe_maps3d_shapes.inc`, `CHANGELOG.md`, and docs — avoiding worktree merge conflicts, permission timeouts, and stale errored subagents.
