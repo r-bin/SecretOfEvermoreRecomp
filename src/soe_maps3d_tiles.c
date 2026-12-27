@@ -332,6 +332,35 @@ int M3dShapePanel(int room, int *next, M3dPanel *p)
     return 0;
 }
 
+int M3dShapeSolid(int room, int next[2], M3dSolid *p)
+{
+    for (size_t k = (size_t)next[0]; k < sizeof kDescribed / sizeof *kDescribed; k++, next[0]++, next[1] = 0) {
+        const Described *d = &kDescribed[k];
+        const int16_t *a = kPoints + d->area * 2, *f = kPoints + d->foot * 2;
+        const float *v = d->v;
+        const int i = next[1];
+        if (d->room != room) continue;
+        if (d->kind == kWallOn && !d->areas && i + 1 < d->feet) {
+            for (int c = 0; c < 4; c++) { const int e = (i + (c == 1 || c == 2)) * 2; p->at[c][0] = f[e], p->at[c][1] = (float)f[e + 1] + v[0], p->at[c][2] = v[0] + (c < 2 ? v[1] : 0); }
+            p->corners = 4, next[1]++;
+            return 1;
+        }
+        if (d->kind == kConeOver && i < d->areas) {
+            for (int c = 0; c < 2; c++) { const int e = (i + c) % d->areas * 2; p->at[c][0] = a[e], p->at[c][1] = (float)a[e + 1] + v[2], p->at[c][2] = v[2]; }
+            p->at[2][0] = v[0], p->at[2][1] = v[1] + v[3], p->at[2][2] = v[3], p->corners = 3, next[1]++;
+            return 1;
+        }
+        if ((d->kind == kFloorAt || d->kind == kRampAlong) && d->areas && d->areas <= kM3dSolidCorners && !i) {
+            Described whole = *d;
+            whole.areas = 0;
+            for (int c = 0; c < d->areas; c++) { const float h = HeightAt(&whole, a[c * 2], a[c * 2 + 1]); p->at[c][0] = a[c * 2], p->at[c][1] = (float)a[c * 2 + 1] + h, p->at[c][2] = h; }
+            p->corners = d->areas, next[1]++;
+            return 1;
+        }
+    }
+    return 0;
+}
+
 int M3dShapeSunny(int room)
 {
     for (size_t i = 0; i < sizeof kSunny; i++) if (kSunny[i] == room) return 1;

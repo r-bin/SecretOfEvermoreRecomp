@@ -5,6 +5,8 @@
 #ifndef SOE_MAPS3D_READ_H
 #define SOE_MAPS3D_READ_H
 
+#include <math.h>
+
 #include "soe_maps3d_flight.h"
 #include "soe_maps3d_model.h"
 
@@ -46,8 +48,77 @@ static inline M3dFour M3dGrainAt(M3dGrain g, float u, float v, float size, float
 /* Slow noise, 0..1, a step every `size` / 5 dots. */
 static inline float M3dSlow(float x, float z, float size) { return M3dByteAt(M3dGrainAt(kGrainPlaster, x, z, size, size / 64), 3) * (1.0f / 255); }
 
+/* ---- the rooms' pictures ---- */
+
+static inline M3dFour M3dSpread(uint32_t c) { return (c & 0x00FF00FFu) | (M3dFour)(c & 0xFF00FF00u) << 24; }        /* b r g a */
+
+static inline M3dFour M3dSheetSize(const M3dSheet *s, int i, float u, float v, float sharp)
+{
+    const float k = 1 / (float)(1 << i);
+    u = u * k - 0.5f, v = v * k - 0.5f;
+    int x = M3dFloor(u), y = M3dFloor(v), x1 = x + 1, y1 = y + 1;
+    float tx = u - (float)x, ty = v - (float)y;
+    if (sharp > 1) tx = M3dClamp((tx - 0.5f) * sharp + 0.5f, 0, 1), ty = M3dClamp((ty - 0.5f) * sharp + 0.5f, 0, 1);       /* its dots stay dots, however near */
+    const int w = (s->w + (1 << i) - 1) >> i, h = (s->h + (1 << i) - 1) >> i;
+    if (s->wraps) x &= w - 1, x1 &= w - 1, y &= h - 1, y1 &= h - 1;
+    else x = x < 0 ? 0 : x >= w ? w - 1 : x, x1 = x1 < 0 ? 0 : x1 >= w ? w - 1 : x1, y = y < 0 ? 0 : y >= h ? h - 1 : y, y1 = y1 < 0 ? 0 : y1 >= h ? h - 1 : y1;
+    const uint32_t *a = s->dot[i] + (size_t)y * (size_t)w, *b = s->dot[i] + (size_t)y1 * (size_t)w;
+    const unsigned kx = (unsigned)(tx * 256), ky = (unsigned)(ty * 256), both = kx * ky >> 8;
+    return (M3dSpread(a[x]) * (256 - kx - ky + both) + M3dSpread(a[x1]) * (kx - both) + M3dSpread(b[x]) * (ky - both) + M3dSpread(b[x1]) * both) >> 8 & kFour;
+}
+/* A place of a sheet, in its own dots; wide: how many of them a dot of the picture is across. b r g and how much is there. */
+static inline M3dFour M3dSheetAt(const M3dSheet *s, float u, float v, float wide)
+{
+    const float size = wide > 1 ? M3dLog2(wide) : 0;
+    const int i = (int)size;
+    if (i >= s->sizes - 1) return M3dSheetSize(s, s->sizes - 1, u, v, 0);
+    const M3dFour part = (M3dFour)((size - (float)i) * 256), a = M3dSheetSize(s, i, u, v, wide < 1 ? 1 / wide : 0);
+    return part < 20 ? a : (a * (256 - part) + M3dSheetSize(s, i + 1, u, v, 0) * part) >> 8 & kFour;
+}
+static inline M3dColour M3dInk(M3dFour f) { return (M3dColour){ M3dByteAt(f, 0), M3dByteAt(f, 2), M3dByteAt(f, 1) }; }
+static inline M3dColour M3dTinted(M3dColour c, const float *t) { return (M3dColour){ c.b * t[0], c.g * t[1], c.r * t[2] }; }
+
+/* The colours a sheet has today at one place of a pattern. */
+static inline M3dColour M3dPainted(const M3dShot *s, M3dCut cut, float u, float v, float wide)
+{
+    const M3dSheet *sheet = &kM3dSheet[cut];
+    return M3dTinted(M3dInk(M3dSheetAt(sheet, u, v, wide)), s->tint[sheet->row]);
+}
+
 static inline M3dColour M3dScaled(M3dColour c, float k) { return (M3dColour){ c.b * k, c.g * k, c.r * k }; }
 static inline M3dColour M3dAdded(M3dColour a, M3dColour b, float k) { return (M3dColour){ a.b + b.b * k, a.g + b.g * k, a.r + b.r * k }; }
 static inline M3dColour M3dMixed(M3dColour a, M3dColour b, float k) { return (M3dColour){ a.b + (b.b - a.b) * k, a.g + (b.g - a.g) * k, a.r + (b.r - a.r) * k }; }
+
+/* ---- light ---- */
+
+/* The rooms are painted for eyes that stand in them. Under the bright sky of a flight they are that much lighter. */
+#define kM3dBright 1.18f
+
+/* The drawn colour is that of level ground in the sun: both parts of the light add up to 1 there. */
+static inline M3dColour M3dLit(const M3dShot *s, M3dColour c, const float *n, float open, float sun)
+{
+    const float on = M3dMost(0, M3dDot3(n, s->sun)) / M3dMost(s->sun[1], 0.42f), light = M3dLeast(on, 1.3f) * sun, sky = open * (0.72f + 0.28f * n[1]);
+    c = M3dScaled(c, kM3dBright);
+    return (M3dColour){ c.b * (s->sky_rgb[0] * sky + s->sun_rgb[0] * light), c.g * (s->sky_rgb[1] * sky + s->sun_rgb[1] * light), c.r * (s->sky_rgb[2] * sky + s->sun_rgb[2] * light) };
+}
+
+/* How much snow a place gets: only the cold north-west does, unless it snows everywhere. */
+static inline float M3dSnowed(const M3dShot *s, const M3dLook *k)
+{
+    if (s->white <= 0 || s->white_all) return s->white;
+    return s->white * M3dClamp((500 - k->x + kLandSize * floorf(k->x / kLandSize)) / 70, 0, 1) * M3dClamp((540 - k->z + kLandSize * floorf(k->z / kLandSize)) / 70, 0, 1);
+}
+
+/* Rain makes it dark, snow lies where it is level. */
+static inline M3dColour M3dWeathered(const M3dShot *s, const M3dLook *k, M3dColour c, float level, float noise)
+{
+    if (s->wet > 0) c = M3dScaled(c, 1 - 0.30f * s->wet);
+    const float white = M3dSnowed(s, k);
+    if (white > 0) {
+        const float much = M3dClamp(white * 4, 0, 1) * M3dClamp((white * 1.5f + (level - 0.86f) * 3.2f + (noise - 0.5f) * 0.9f - 0.25f) * 1.6f, 0, 1);
+        if (much > 0) c = M3dMixed(c, (M3dColour){ 250, 240, 232 }, much * 0.94f);
+    }
+    return c;
+}
 
 #endif

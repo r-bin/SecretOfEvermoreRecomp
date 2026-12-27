@@ -69,6 +69,11 @@ float M3dHallTop(const struct M3dWorld *w, int i);      /* the height of what on
 float M3dHallCorner(const struct M3dWorld *w, const float *height, const uint8_t *only, int i, int cx, int cy);      /* a height at a corner of node i; NULL: the same */
 float M3dCornerOf(const struct M3dWorld *w, const float *height, const uint8_t *only, int gx, int gy, float mine, int edges);      /* soe_maps3d_world.c */
 int M3dShapePanel(int room, int *next, M3dPanel *p);
+/* One flat piece of what a room's shapes say, for who sets it up elsewhere (soe_maps3d_borrow.c): its corners as x, row of the ground, height. A wall gives a
+ * piece for every stretch of its foot, a peak one for every side. */
+enum { kM3dSolidCorners = 32 };
+typedef struct M3dSolid { int corners; float at[kM3dSolidCorners][3]; } M3dSolid;
+int M3dShapeSolid(int room, int next[2], M3dSolid *p);
 /* What nobody painted. 1: a raised floor's side to the north: two columns, a row, the height, the foot's height. 2: a sloping plank's side: a column,
  * a row, the height, another row, the height, how far it reaches down. 0: no more. */
 int M3dShapeBack(int room, int *next, float v[6]);

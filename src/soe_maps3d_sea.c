@@ -116,7 +116,7 @@ M3dColour M3dSeaDot(const M3dShot *s, const M3dLook *k, const M3dWet *w)
     const float rain = s->sky_now ? s->sky_now->rain : 0;
     if (rain > 0.05f && k->wide < 1.2f && w->tar <= 0) { const M3dFour r = Wave(k->x * 1.3f + floorf(t * 9) * 7.7f, k->z * 1.3f + floorf(t * 9) * 3.1f, 9, wide); sx += SlopeX(r) * rain * 1.3f, sz += SlopeZ(r) * rain * 1.3f; }
 
-    const float calm = w->tar > 0 ? 0.55f : river ? 0.20f : 0.23f, nx = -sx * calm, nz = -sz * calm, one = 1 / sqrtf(1 + nx * nx + nz * nz), n[3] = { nx * one, one, nz * one };
+    const float calm = w->tar > 0 ? 0.55f : river ? 0.20f : 0.10f, nx = -sx * calm, nz = -sz * calm, one = 1 / sqrtf(1 + nx * nx + nz * nz), n[3] = { nx * one, one, nz * one };
     const float far = 1 / sqrtf(M3dDot3(k->ray, k->ray)), view[3] = { -k->ray[0] * far, -k->ray[1] * far, -k->ray[2] * far };
     float half[3] = { view[0] + s->sun[0], view[1] + s->sun[1], view[2] + s->sun[2] };
     const float hl = 1 / sqrtf(M3dMost(M3dDot3(half, half), 1e-6f)), glint = M3dMost(0, M3dDot3(n, half) * hl), slant = M3dMost(0, M3dDot3(n, s->sun)) / M3dMost(s->sun[1], 0.3f) - 1;
@@ -125,17 +125,23 @@ M3dColour M3dSeaDot(const M3dShot *s, const M3dLook *k, const M3dWet *w)
     const float sun = w->sun;
     M3dColour c = w->bed;
     if (w->tar <= 0) {
+        /* The ripples are those of the rooms' water, in the map's colour. */
+        const M3dSheet *ripples = &kM3dSheet[kCutWaves];
+        const float drift = river ? 0 : t * 0.5f, fine = 5;
+        const M3dColour ink = M3dInk(M3dSheetAt(ripples, (k->x + drift) * fine, (k->z + drift * 0.6f) * fine, wide * fine));
+        if (!river) c = M3dScaled(c, 0.3f + 0.7f * (ink.b + ink.g) / (ripples->mean[0] + ripples->mean[1]));
         /* Shallow by the land: the ground shines through, with the net of light on it. */
         const float shallow = M3dClamp(1 - shore * (river ? 0.55f : 0.16f), 0, 1);
         if (shallow > 0) {
-            c = M3dAdded(c, (M3dColour){ 52, 66, 34 }, shallow * shallow * (0.35f + 0.65f * sun));
+            c = M3dAdded(c, (M3dColour){ 52, 66, 34 }, shallow * shallow * (0.12f + 0.88f * sun));
             if (wide < 0.8f) c = M3dAdded(c, (M3dColour){ 90, 110, 70 }, shallow * net * net * net * sun * 0.45f * (1 - wide));
         }
     }
     const float k_sun = 0.86f * sun * (1 + slant * 1.1f);
+    c = M3dScaled(c, kM3dBright);
     c = (M3dColour){ c.b * (s->sky_rgb[0] + s->sun_rgb[0] * k_sun), c.g * (s->sky_rgb[1] + s->sun_rgb[1] * k_sun), c.r * (s->sky_rgb[2] + s->sun_rgb[2] * k_sun) };
-    c = M3dMixed(c, M3dSkyTowards(s, M3dClamp(2 * facing * n[1] - view[1], 0, 1)), M3dLeast(mirror * (w->tar > 0 ? 0.8f : 0.5f), 0.62f));
-    c = M3dAdded(c, (M3dColour){ 210 * s->sun_rgb[0], 240 * s->sun_rgb[1], 255 * s->sun_rgb[2] }, (w->tar > 0 ? 0.5f : 0.75f) * g * (0.35f + 0.65f * g) * sun);
+    c = M3dMixed(c, M3dSkyTowards(s, M3dClamp(2 * facing * n[1] - view[1], 0, 1)), M3dLeast(mirror * (w->tar > 0 ? 0.8f : river ? 0.5f : 0.3f), 0.62f));
+    c = M3dAdded(c, (M3dColour){ 210 * s->sun_rgb[0], 240 * s->sun_rgb[1], 255 * s->sun_rgb[2] }, (w->tar > 0 ? 0.5f : river ? 0.5f : 0.2f) * g * (0.35f + 0.65f * g) * sun);
     if (w->tar > 0 || foam <= 0.01f) return c;
     const float lit = 236 * (0.42f + 0.58f * sun);
     return M3dMixed(c, (M3dColour){ lit * (s->sky_rgb[0] + 0.55f * s->sun_rgb[0]), lit * (s->sky_rgb[1] + 0.55f * s->sun_rgb[1]), lit * (s->sky_rgb[2] + 0.55f * s->sun_rgb[2]) }, M3dClamp(foam, 0, 1) * 0.82f * M3dClamp(1.8f - k->wide * 0.7f, 0.25f, 1));

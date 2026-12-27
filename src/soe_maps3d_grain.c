@@ -1,7 +1,7 @@
 /*
- * 3D maps, the flights: patterns finer than the map (docs/renderer/flight.md, *Grain*). A dot of the game's map is as wide as a tree; seen from
- * a few dots away it needs something in it. These patterns are ours and grey: they only make a colour of the game lighter or darker and give
- * it a slope. All repeat, made once when the first flight begins.
+ * 3D maps, the flights: noise (docs/renderer/flight.md, *From the rooms*). What the ground looks like comes out of the rooms; where one kind of it
+ * frays into the next, where a dune is lighter, how the lava boils and foam tears is dice, and always the same. All patterns repeat, made once when the
+ * first flight begins.
  */
 #include "soe_maps3d_flight.h"
 
@@ -53,40 +53,12 @@ static float Cells(float u, float v, int across, int down, int salt, float *seco
     return best;
 }
 
-/* Leaves over leaves, each lying its own way: how high the topmost is there, and whose it is. */
-static float Leaves(float u, float v, int cells, int salt, uint32_t *whose)
-{
-    const float fx = u * (float)cells, fy = v * (float)cells;
-    const int ix = M3dFloor(fx), iy = M3dFloor(fy);
-    float best = 0;
-    for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
-        const uint32_t own = Mixed(((ix + i) % cells + cells) % cells, ((iy + j) % cells + cells) % cells, salt);
-        const float dx = (float)(ix + i) + 0.2f + 0.6f * (float)(own & 255) / 255 - fx, dy = (float)(iy + j) + 0.2f + 0.6f * (float)(own >> 8 & 255) / 255 - fy, a = (float)(own >> 16 & 255) * 0.0246f;
-        const float along = dx * cosf(a) + dy * sinf(a), across = dy * cosf(a) - dx * sinf(a), r = along * along * 1.5f + across * across * 6.5f;
-        if (r >= 1) continue;
-        const float high = 0.35f + 0.4f * (float)(own >> 24) / 255 + 0.25f * (1 - r) - 0.08f * M3dMost(0, 1 - fabsf(across) * 14);
-        if (high > best) best = high, *whose = own;
-    }
-    return best;
-}
-
 typedef struct Spot { float high, bright, mask; } Spot;     /* 0..1 each, bright: 0.5 is none */
-
-static float Edge(float t, float wide) { return M3dSmoothstep(M3dLeast(t, 1 - t) / wide); }
-
-/* Stones in courses: how far in from the joint, and which stone. */
-static float Course(float u, float v, int across, int down, float joint, uint32_t *whose)
-{
-    const float row = v * (float)down, col = u * (float)across + ((M3dFloor(row) & 1) ? 0.5f : 0) + 0.24f * (Hash(M3dFloor(row) % down, 0, 77) - 0.5f);
-    const int r = M3dFloor(row), c = M3dFloor(col);
-    *whose = Mixed((c % across + across) % across, r % down, 5);
-    return M3dLeast(Edge(col - (float)c, joint * (float)across / (float)down), Edge(row - (float)r, joint));
-}
 
 static Spot SpotOf(M3dGrain g, float u, float v)
 {
     float second;
-    uint32_t whose = 0, second_of = 0;
+    uint32_t whose = 0;
     switch (g) {
     case kGrainEarth: {
         const float n = Rough(u, v, 6, 5, 10), d = Cells(u, v, 22, 22, 20, &second, &whose), stone = (whose & 7) < 2 ? M3dMost(0, 1 - d / 0.32f) : 0;
@@ -105,31 +77,9 @@ static Spot SpotOf(M3dGrain g, float u, float v)
         const float crack = M3dSmoothstep(fabsf(Noise(wu, wv, 7, 5, 60) - 0.5f) / 0.022f) * M3dSmoothstep(fabsf(Noise(wu, wv, 4, 11, 61) - 0.5f) / 0.018f);
         return (Spot){ ridge * 0.95f + 0.07f * crack, 0.24f + 0.44f * ridge + 0.08f * crack, ridge };
     }
-    case kGrainBlocks: {
-        const float in = Course(u, v, 6, 10, 0.12f, &whose), n = Rough(u, v, 16, 4, 70), own = (float)(whose & 255) / 255;
-        return (Spot){ in * (0.75f + 0.25f * own) + 0.14f * n, 0.17f + in * (0.19f + 0.19f * own) + 0.13f * n, in };
-    }
-    case kGrainPaving: {
-        const float in = Course(u, v, 7, 7, 0.09f, &whose), n = Rough(u, v, 14, 4, 80), own = (float)(whose & 255) / 255;
-        return (Spot){ in * 0.8f + 0.2f * n, 0.22f + in * (0.16f + 0.14f * own) + 0.16f * n, in };
-    }
-    case kGrainShingles: {
-        const float row = v * 12, r = row - floorf(row), col = u * 14 + ((M3dFloor(row) & 1) ? 0.5f : 0), c = col - floorf(col), own = Hash(M3dFloor(col) % 14, M3dFloor(row), 90);
-        const float round = 0.30f * (2 * c - 1) * (2 * c - 1), low = r + round, gap = M3dSmoothstep(M3dLeast(c, 1 - c) / 0.10f);
-        const float part = low < 1 ? low : low - 1;
-        return (Spot){ part * 0.9f * (0.7f + 0.3f * gap), 0.24f + 0.26f * part * (0.5f + 0.5f * gap) + 0.18f * own + 0.05f * Noise(u, v, 90, 30, 91), part };
-    }
-    case kGrainPlanks: {
-        const float col = u * 9, c = col - floorf(col), own = Hash(M3dFloor(col), 1, 95), line = Noise(u, v, 90, 5, 96), in = Edge(c, 0.09f);
-        return (Spot){ in * 0.7f + 0.2f * line, 0.20f + in * (0.16f + 0.16f * own) + 0.20f * line, in };
-    }
     case kGrainThatch: {
         const float row = v * 5 + 0.25f * Noise(u, v, 20, 20, 100), r = row - floorf(row), straw = Noise(u, v, 128, 12, 101), thick = Noise(u, v, 30, 10, 102);
         return (Spot){ r * 0.7f + straw * 0.3f, 0.20f + 0.22f * r + 0.28f * straw + 0.10f * thick, r };
-    }
-    case kGrainLeaves: {
-        const float leaf = Leaves(u, v, 26, 110, &whose), under = Leaves(u, v, 19, 111, &second_of), own = (float)(whose & 255) / 255, clump = Rough(u, v, 5, 4, 113), top = M3dMost(leaf, under * 0.7f);
-        return (Spot){ top * 0.7f + clump * 0.5f, 0.17f + 0.30f * top + 0.10f * own * (leaf > 0) + 0.30f * clump, own };
     }
     default: {
         const float n = Rough(u, v, 5, 5, 120), run = Noise(u, v, 40, 3, 126);
@@ -152,7 +102,7 @@ static void HighBand(int band, int bands, void *data)
 }
 static void SlopeBand(int band, int bands, void *data)
 {
-    static const float kSteep[kGrains] = { 0.9f, 0.7f, 1.5f, 1.4f, 0.8f, 1.6f, 0.9f, 1.1f, 0.9f, 0.4f };
+    static const float kSteep[kGrains] = { 0.9f, 0.7f, 1.5f, 1.1f, 0.4f };
     Making *m = data;
     const float *h = m->high, k = 420 * kSteep[m->which];
     const int all = kGrainSize - 1;

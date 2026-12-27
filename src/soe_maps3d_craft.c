@@ -159,7 +159,7 @@ void M3dCraftRead(M3dShot *s)
     Refine();
     s_body.solid = s->view->depth ? MachineOf(s->view) : 0;
     s_body.cx = (float)(s_body.x0 + s_body.x1 + 1) * 0.5f, s_body.cy = (float)(s_body.y0 + s_body.y1 + 1) * 0.5f;
-    const float turn = s_body.solid ? e->tilt / 0.12f : 0, t = s->time;          /* -1..1: how hard it steers */
+    const float turn = s_body.solid ? e->tilt / 0.12f : 0, t = s->time;          /* -1..1: how hard it steers, left is more */
     if (s_body.solid) {
         if (e->split) Turn(s, turn * 0.3f + 0.02f * sinf(t * 0.9f), -turn * 0.16f + 0.012f * sinf(t * 1.3f), 0.03f * sinf(t * 0.7f)), s->machine_sun = 0.35f + 0.65f * M3dGroundSun(s, e->x + e->ahead[0] * 16, e->up - 8, e->z + e->ahead[2] * 16);
         else Turn(s, 0.05f * sinf(t * 0.8f), 0, 0.03f * sinf(t * 1.1f));

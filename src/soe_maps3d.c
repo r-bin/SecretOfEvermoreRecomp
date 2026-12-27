@@ -420,6 +420,7 @@ static int BeginFlight(void)
     const int split = g_ram[kHdma] == kGroundHdma, before = v->split && split;
     v->vram = s_now.vram, v->cgram = s_now.cgram, v->oam = s_now.oam, v->high = s_now.high;
     v->obsel = g_ppu->obsel, v->level = g_ppu->inidisp & 15, v->depth = Flights() == 2;
+    v->rom = g_rom, v->rom_size = 0x300000;
     v->dials[0] = before ? v->dials[1] : M3dReadDials(g_ram), v->dials[1] = M3dReadDials(g_ram), v->split = split;
     ReadMatrix();
     s_flight.ready = 1;

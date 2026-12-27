@@ -17,6 +17,9 @@ One section per release, newest first; the release page shows it. `VERSION` name
   throws its shadow. Weather and hours are those of the rooms, with whirls of sand in the desert and mist over the swamp; rain, snow and clouds go by as fast as one flies.
   The machines are the game's sprites without their squares, on a body that leans into curves. The camera climbs over what is in its way; steering and landing places are the game's.
   Also in widescreen. Option *Flights over a landscape*.
+  **It looks like the game now:** ground, walls, roofs and trees are the rooms' own pictures, read from your ROM. The pyramid, the ship of Crustacia with the homes in its cliff, Nobilia's stone dog, the
+  great bug, Gomi's towers and the tower the rocket starts from are built after their rooms. Trees no longer pop up in the distance, cliffs are closed, the river that has
+  dried up can be seen, and the picture leans into a curve the same way as in the game.
 - New mod *Flights* (off by default): M starts the next of the game's eleven flights, Shift+M the one before, from anywhere and also in the middle of one.
 - 3D maps, cutscenes: the camera no longer zooms in and out over every roof and wall. It climbs where the game's own picture climbs, and glides where the Boy goes up stairs.
   Both openings are measured frame by frame: the one that plays by itself, and a new game up to the laboratory. In the laboratory the platform floats and its stairs are even; doors that open no longer push their frame forward;

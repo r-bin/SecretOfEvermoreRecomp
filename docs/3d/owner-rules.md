@@ -140,6 +140,14 @@ ours. A new wish gets a line here in the same commit that carries it out.
 | Not bound to the game's resolution, only to its rough form and idea | *Grain*, the same |
 | The rooms' fancy water: rivers flow the way they do in the game, the ocean has waves | *Water*, the same |
 | Weather and hours as in the rooms; speed is to be seen; now and then something happens below, as a sandstorm | *Weather and speed*, the same |
+| It looks like the game's rooms seen from above, not like computer graphics of the nineties: every landmark is compared with its room, nothing is invented (2026-12-27) | *From the rooms*, *Landmarks*, the same |
+| Models the rooms already have are used (2026-12-27) | `src/soe_maps3d_borrow.c` |
+| The tower beside Ebon Keep's fire pit is a rocket launching station (2026-12-27) | `M3dLaunchTower` |
+| The dog of Nobilia is a whole body, the great bug looks as in the game (2026-12-27) | `src/soe_maps3d_beasts.c` |
+| Crustacia lives inside the wall, not on the ground, and its cliff is closed (2026-12-27) | `src/soe_maps3d_homes.c`, *The land*, the same |
+| The river that has dried up is carved into the land, just without water (2026-12-27) | `IsDry`, *The land*, the same |
+| Trees do not pop in; the picture leans the way the game does (2026-12-27) | *Trees*, *The camera*, the same |
+| Good as they were in the second version: flowing rivers, huts, volcano, mountain chains, resolution, weather, arena, chessboard; mostly also act 1's trees, fire pits, the bug, Crustacia (2026-12-27) | the same |
 | Every flight can be started by a key | the mod [Flights](../mods/flights.md) |
 
 ## Water

@@ -66,8 +66,9 @@ static M3dFace FaceOf(const M3dMason *m, const float n[3], const M3dStuff *of, f
     M3dFace f;
     memset(&f, 0, sizeof f);
     for (int i = 0; i < 3; i++) f.n[i] = n[i] * one;
-    f.colour = of->colour, f.other = of->other, f.look = of->look, f.grain = of->grain, f.shade = of->shade, f.size = of->size > 0 ? of->size : 8, f.low = m->up;
-    if (round > 0) f.round = (uint8_t)M3dClamp(round * 2 + 0.5f, 1, 255), f.cx = cx, f.cz = cz;
+    f.colour = of->colour, f.other = of->other, f.look = of->look, f.cut = of->cut, f.shade = of->shade, f.dense = of->dense > 0 ? of->dense : 8, f.hang = of->hang, f.low = m->up;
+    if (of->look == kFaceShow) f.cx = m->x, f.cz = m->z;
+    else if (round > 0) f.round = (uint8_t)M3dClamp(round * 2 + 0.5f, 1, 255), f.cx = cx, f.cz = cz;
     else if (of->look != kFacePaint) f.cx = cx, f.cz = cz;
     return f;
 }
@@ -85,6 +86,16 @@ static void Quad(M3dMason *m, const float a[3], const float b[3], const float c[
     Tri(m, i, j, k, f), Tri(m, i, k, o, f);
 }
 void M3dFourSided(M3dMason *m, const float a[3], const float b[3], const float c[3], const float d[3], const M3dStuff *of) { Quad(m, a, b, c, d, of, 0, 0, 0); }
+
+void M3dThreeSided(M3dMason *m, const float a[3], const float b[3], const float c[3], const M3dStuff *of)
+{
+    const M3dMarkDot p[3] = { Placed(m, a), Placed(m, b), Placed(m, c) };
+    const float u[3] = { p[1].x - p[0].x, p[1].up - p[0].up, p[1].z - p[0].z }, v[3] = { p[2].x - p[0].x, p[2].up - p[0].up, p[2].z - p[0].z };
+    const float n[3] = { v[1] * u[2] - v[2] * u[1], v[2] * u[0] - v[0] * u[2], v[0] * u[1] - v[1] * u[0] };
+    if (n[0] * n[0] + n[1] * n[1] + n[2] * n[2] < 1e-9f) return;
+    const int f = Face(m, FaceOf(m, n, of, (p[0].x + p[1].x + p[2].x) / 3, (p[0].z + p[1].z + p[2].z) / 3, 0)), i = Dot(m, p[0]), j = Dot(m, p[1]), k = Dot(m, p[2]);
+    Tri(m, i, j, k, f);
+}
 
 static void Ring(M3dMason *m, const M3dWay *low, float low_up, const M3dWay *high, float high_up, int n, const M3dStuff *of, float round, float rx, float rz)
 {
@@ -158,7 +169,7 @@ void M3dGable(M3dMason *m, float x0, float z0, float x1, float z1, float low, fl
     M3dBox(m, x0, z0, x1, z1, low, eaves, wall, NULL);
     for (int end = 0; end < 2; end++) {
         const float x = end ? x1 : x0, a[3] = { x, ridge, mid }, b[3] = { x, eaves, end ? z0 : z1 }, c[3] = { x, eaves, end ? z1 : z0 };
-        M3dFourSided(m, a, a, b, c, wall);
+        M3dThreeSided(m, a, b, c, wall);
     }
     for (int side = 0; side < 2; side++) {
         const float e = side ? z1 + over : z0 - over, y = eaves - fall;
@@ -186,6 +197,46 @@ void M3dBeam(M3dMason *m, const float from[3], const float to[3], float thick, f
     for (int i = 0; i < 4; i++) { const int j = (i + 1) & 3; M3dFourSided(m, a[i], b[i], b[j], a[j], of); }
     M3dFourSided(m, b[1], b[0], b[3], b[2], of);
     M3dFourSided(m, a[0], a[1], a[2], a[3], of);
+}
+
+void M3dHideSided(M3dMason *m, const float a[3], const float b[3], const float c[3], const float d[3], const float out[3], const M3dHide *of)
+{
+    const float u[3] = { c[0] - a[0], c[1] - a[1], c[2] - a[2] }, v[3] = { d[0] - b[0], d[1] - b[1], d[2] - b[2] };
+    float n[3] = { v[1] * u[2] - v[2] * u[1], v[2] * u[0] - v[0] * u[2], v[0] * u[1] - v[1] * u[0] };
+    const float is = M3dDot3(n, out), len = sqrtf(M3dDot3(n, n)), one = (is < 0 ? -1.0f : 1.0f) / M3dMost(len, 1e-6f);
+    const float *q[4] = { a, is < 0 ? d : b, c, is < 0 ? b : d };
+    if (len < 1e-5f) return;
+    int seen = of->per > 0 && (n[1] * 0.70f + n[2] * 0.71f) * one > 0.30f;
+    for (int k = 0; k < 4 && seen; k++) seen = !M3dCutPast(&kM3dSheet[of->cut], q[k][0] * of->per + of->x, (q[k][2] - q[k][1]) * of->per + of->y, of->dark);
+    if (seen) M3dHung(m, of->cut, q, (float[4]){ of->x, of->y, of->per, 1 }, of->light);
+    else M3dFourSided(m, q[0], q[1], q[2], q[3], &of->other);
+}
+
+void M3dSleeve(M3dMason *m, const M3dRib *rib, int ribs, int sides, const M3dHide *of)
+{
+    enum { kMost = 20 };
+    float was[kMost][3], is[kMost][3];
+    for (int i = 0; i < ribs; i++) {
+        const float *from = rib[i ? i - 1 : 0].at, *to = rib[i < ribs - 1 ? i + 1 : i].at, d[3] = { to[0] - from[0], to[1] - from[1], to[2] - from[2] };
+        const float flat = sqrtf(d[0] * d[0] + d[2] * d[2]), len = M3dMost(sqrtf(flat * flat + d[1] * d[1]), 1e-4f);
+        float side[3] = { 1, 0, 0 };
+        if (flat > len * 0.05f) side[0] = -d[2] / flat, side[2] = d[0] / flat;
+        const float up[3] = { (side[1] * d[2] - side[2] * d[1]) / len, (side[2] * d[0] - side[0] * d[2]) / len, (side[0] * d[1] - side[1] * d[0]) / len };
+        for (int j = 0; j < sides; j++) {
+            const float a = ((float)j + 0.5f) * 6.2831853f / (float)sides, c = cosf(a) * rib[i].wide, s = sinf(a) * rib[i].tall;
+            for (int k = 0; k < 3; k++) is[j][k] = rib[i].at[k] + side[k] * c + up[k] * s;
+        }
+        for (int j = 0; j < sides; j++) {
+            const int o = (j + 1) % sides;
+            if (i) {
+                float out[3];
+                for (int k = 0; k < 3; k++) out[k] = was[j][k] + was[o][k] + is[j][k] + is[o][k] - 2 * (rib[i].at[k] + rib[i - 1].at[k]);
+                M3dHideSided(m, was[j], is[j], is[o], was[o], out, of);
+            }
+            if (!i || i == ribs - 1) { const float out[3] = { i ? d[0] : -d[0], i ? d[1] : -d[1], i ? d[2] : -d[2] }; M3dHideSided(m, rib[i].at, is[j], is[o], rib[i].at, out, of); }
+        }
+        memcpy(was, is, sizeof was);
+    }
 }
 
 void M3dTeeth(M3dMason *m, float x0, float z0, float x1, float z1, float up, int four, const M3dStuff *of)

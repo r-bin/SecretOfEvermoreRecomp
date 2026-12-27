@@ -1,7 +1,7 @@
 /*
  * 3D maps, the flights: the sky (docs/renderer/flight.md, *The sky*). It is the game's own picture of clouds, 512 dots wide and
  * going round, with the band of haze its sprites lay over the horizon. The game shears both by columns to lean into a curve; here
- * the same picture leans as one, and what was strewn with dots for want of colours becomes the shade they meant.
+ * the same picture leans as one, and its dots stay dots.
  */
 #include "soe_maps3d_flight.h"
 
@@ -35,26 +35,18 @@ static int TileDot(const uint16_t *vram, uint32_t at, int x, int y)
 
 static void ReadPicture(const uint16_t *vram, const uint16_t *cgram)
 {
-    static M3dColour raw[kSkyLines][kSkyWide], soft[kSkyLines][kSkyWide];
-    static const float kWeight[5] = { 1 / 16.0f, 4 / 16.0f, 6 / 16.0f, 4 / 16.0f, 1 / 16.0f };
-    for (int y = 0; y < kSkyLines; y++) for (int x = 0; x < kSkyWide; x++) {
-        const int line = (kSkyFrom + y) & 511;
-        const uint16_t word = vram[kSkyMap + (line >> 4) * 32 + (x >> 4)];           /* tiles of 16x16 */
-        const int tx = word & 0x4000 ? 15 - (x & 15) : x & 15, ty = word & 0x8000 ? 15 - (line & 15) : line & 15;
-        const int dot = TileDot(vram, kSkyTiles + (uint32_t)((word + (tx >> 3) + (ty >> 3) * 16) & 0x3FF) * 16, tx & 7, ty & 7);
-        raw[y][x] = M3dCgram(cgram[dot ? (word >> 10 & 7) * 16 + dot : 0]);
-    }
-    for (int pass = 0; pass < 2; pass++) {
-        for (int y = 0; y < kSkyLines; y++) for (int x = 0; x < kSkyWide; x++) {
-            M3dColour c = { 0, 0, 0 };
-            for (int k = -2; k <= 2; k++) {
-                const int at = y + k < 0 ? 0 : y + k >= kSkyLines ? kSkyLines - 1 : y + k;
-                const M3dColour *p = pass ? &soft[at][x] : &raw[y][(x + k) & (kSkyWide - 1)];
-                c.b += p->b * kWeight[k + 2], c.g += p->g * kWeight[k + 2], c.r += p->r * kWeight[k + 2];
-            }
-            if (pass) s_sky.dot[y * kSkyWide + x] = M3dPack(c, 1); else soft[y][x] = c;
-            if (pass) s_sky.line[y].b += (c.b - (x ? s_sky.line[y].b : 0)) / (float)(x + 1), s_sky.line[y].g += (c.g - (x ? s_sky.line[y].g : 0)) / (float)(x + 1), s_sky.line[y].r += (c.r - (x ? s_sky.line[y].r : 0)) / (float)(x + 1);
+    for (int y = 0; y < kSkyLines; y++) {
+        float sum[3] = { 0, 0, 0 };
+        for (int x = 0; x < kSkyWide; x++) {
+            const int line = (kSkyFrom + y) & 511;
+            const uint16_t word = vram[kSkyMap + (line >> 4) * 32 + (x >> 4)];           /* tiles of 16x16 */
+            const int tx = word & 0x4000 ? 15 - (x & 15) : x & 15, ty = word & 0x8000 ? 15 - (line & 15) : line & 15;
+            const int dot = TileDot(vram, kSkyTiles + (uint32_t)((word + (tx >> 3) + (ty >> 3) * 16) & 0x3FF) * 16, tx & 7, ty & 7);
+            const M3dColour c = M3dCgram(cgram[dot ? (word >> 10 & 7) * 16 + dot : 0]);
+            s_sky.dot[y * kSkyWide + x] = M3dPack(c, 1);
+            sum[0] += c.b / kSkyWide, sum[1] += c.g / kSkyWide, sum[2] += c.r / kSkyWide;
         }
+        s_sky.line[y] = (M3dColour){ sum[0], sum[1], sum[2] };
     }
 }
 
@@ -170,8 +162,10 @@ static uint32_t SkyDot(const M3dShot *s, const Row *r, int x)
     else {
         const float sx = level * r->f + (float)kFlightWide / 2 - r->turn, sy = M3dClamp((float)(e->sky_line - 1 - kSkyFrom) - at, (float)s_sky.top, kSkyLines - 1);
         const int ix = M3dFloor(sx), iy = (int)sy, below1 = iy + 1 < kSkyLines ? iy + 1 : iy;
-        const uint32_t kx = (uint32_t)((sx - (float)ix) * 256), *a = s_sky.dot + iy * kSkyWide, *b = s_sky.dot + below1 * kSkyWide;
-        const uint32_t dot = M3dMix4(M3dMix4(a[ix & (kSkyWide - 1)], a[(ix + 1) & (kSkyWide - 1)], kx), M3dMix4(b[ix & (kSkyWide - 1)], b[(ix + 1) & (kSkyWide - 1)], kx), (uint32_t)((sy - (float)iy) * 256));
+        /* Its dots stay dots, only their edges are soft: the clouds are drawn, like all the land below them. */
+        const float sharp = r->f / 110;
+        const uint32_t kx = (uint32_t)(M3dClamp((sx - (float)ix - 0.5f) * sharp + 0.5f, 0, 1) * 256), ky = (uint32_t)(M3dClamp((sy - (float)iy - 0.5f) * sharp + 0.5f, 0, 1) * 256), *a = s_sky.dot + iy * kSkyWide, *b = s_sky.dot + below1 * kSkyWide;
+        const uint32_t dot = M3dMix4(M3dMix4(a[ix & (kSkyWide - 1)], a[(ix + 1) & (kSkyWide - 1)], kx), M3dMix4(b[ix & (kSkyWide - 1)], b[(ix + 1) & (kSkyWide - 1)], kx), ky);
         if (s_sky.plain) return s->fade >= 1 ? 0xFF000000u | dot : M3dPack(ColourOf(dot), s->fade);
         c = Tinted(ColourOf(dot));
     }
