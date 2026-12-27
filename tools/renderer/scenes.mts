@@ -9,6 +9,7 @@
 //   node tools/renderer/scenes.mts report <name> [--against name]      # the findings of a record again, beside another one's
 //   attract: power on, touch nothing. newgame: New Game, both names, until the player can walk in the laboratory.
 //
+//   SOE_MAPS3D_LOG=1: also run-<frame>.log, which says each time a room was measured why (cells painted, cells opened)
 //   <name>/<scene>/track.jsonl   a line a frame (src/soe_maps3d_camera.h)     report.txt   the findings      NN-<room>.png   heights, size, the game's camera
 //   NN-<room>-pictures-<k>.png   2D, 3D, skeleton: evenly spread, and where something was found
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -129,7 +130,7 @@ export function cameraFindings(v: Visit): Finding[] {
     return join1(out).filter(x => (x.kind !== 'large' && x.kind !== 'small') || x.to - x.n >= (v.frames.some(r => r.n >= x.n && r.n <= x.to && pans(r)) ? 3 * STEP : STEP));
 }
 
-/** hidden: the game shows somebody, the 3D picture does not, for a quarter of a second or more: from behind a wall one comes a little later. step: they rise or sink at once although they walk on. floats: they stand far off the floor of everybody near them. */
+/** hidden: the game shows somebody, the 3D picture does not, for a quarter of a second or more: from behind a wall one comes a little later. step: the floor below them rises or falls at once although they walk on (they are drawn gliding there). floats: they stand far off the floor of everybody near them. */
 export function actorFindings(v: Visit): Finding[] {
     const out: Finding[] = [], last = new Map<number, { a: Actor; n: number }>(), lost = new Map<number, number>();
     for (const f of v.frames) for (const a of f.who) {
@@ -140,7 +141,7 @@ export function actorFindings(v: Visit): Finding[] {
         if (lost.get(a.id)! >= STEP && a.here >= 0) out.push({ n: f.n - STEP + 1, to: f.n, kind: 'hidden', who, text: `${a.game} dots in the game, ${a.here} here, at ${a.x},${a.y} on ${a.floor.toFixed(0)}`, size: a.game - a.here });
         if (was && was.n === f.n - 1 && a.game > 20) {
             const step = a.floor - was.a.floor, way = Math.abs(a.x - was.a.x) + Math.abs(a.y - was.a.y);
-            if (Math.abs(step) > 5 && way <= 6) out.push({ n: f.n - 1, to: f.n, kind: 'step', who, text: `from ${was.a.floor.toFixed(0)} to ${a.floor.toFixed(0)} at ${a.x},${a.y} on plane ${a.plane}`, size: step });
+            if (Math.abs(step) > 5 && way <= 6 && !(a.z || was.a.z)) out.push({ n: f.n - 1, to: f.n, kind: 'step', who, text: `from ${was.a.floor.toFixed(0)} to ${a.floor.toFixed(0)} at ${a.x},${a.y} on plane ${a.plane}`, size: step });
         }
         last.set(a.id, { a, n: f.n });
     }
@@ -198,7 +199,7 @@ const pngOf = (p: Pic): Buffer => { const d = Buffer.from(p.data); for (let i = 
 
 /* ---- recording ---- */
 
-const SHOWN = { SOE_GOD_MODE: '0', SOE_MAPS3D_SEED: '7', SOE_MAPS3D_LOG: '0' }, LEAD = 1, ROWS = 3, DRAWN = 4;      // the state is there from the run's second frame on
+const SHOWN = { SOE_GOD_MODE: '0', SOE_MAPS3D_SEED: '7', SOE_MAPS3D_LOG: process.env.SOE_MAPS3D_LOG ?? '0' }, LEAD = 1, ROWS = 3, DRAWN = 4;      // the state is there from the run's second frame on
 const stateOf = (scene: string, cut: number): string => join(STATES, `${scene}-${cut}.sav`);
 
 async function makeStates(scene: string): Promise<void> {
@@ -284,6 +285,7 @@ async function record(names: string[], opt: Record<string, string>): Promise<voi
     // The longest first: four run at a time, and the last one should not be a long one.
     await each(names.flatMap(parts).filter(p => p.to > first && p.from < last).sort((a, b) => b.to - b.from - (a.to - a.from)), async p => {
         const dir = await play(p, 'track', { SOE_MAPS3D_BARE: String(DRAWN), SOE_MAPS3D_SCALE: '1', SOE_MAPS3D_FRAMES: `${p.from - p.state + LEAD}-${p.to - p.state + LEAD}` }), text = readFileSync(join(dir, 'track.jsonl'), 'utf8');
+        if (process.env.SOE_MAPS3D_LOG) copyFileSync(join(dir, 'run.log'), join(dirs.get(p.scene)!, `run-${p.from}.log`));
         rmSync(dir, { recursive: true, force: true });
         const got = parseTrack(text, p.state - LEAD).filter(f => f.n > p.from && f.n <= p.to), end = got.at(-1)?.n ?? p.from;
         if (end < p.to - 5 && SCENES[p.scene].replay) throw new Error(`${p.scene} ${p.from}-${p.to}: the run ended at ${end}, it took too long (did the computer sleep?). Again.`);

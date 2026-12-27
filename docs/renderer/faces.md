@@ -126,6 +126,9 @@ In a room described in part the general rules still judge the small things, tile
 `clusters` finds the dots of one palette that belong together, `card` sets one up as a cutout, `thicket` gives a large one a front and a sloping top that meet in one edge, `bare` puts the ground below it.
 Look at the ground first (`heights.mts`): what a cliff's rule says about mud (20) and what the plants, bones and tar beside it have (0) must be one level, or each of them lies in a square pit.
 
+**Doorways people come out of** (`0x62`, the porch of `0x01`): the floor behind a door in a front is painted on the front, so whoever comes out walked up the wall and dropped to the ground. A small `ramp` with `stand: true`
+in the doorway leads from the sill back into the house on the height of the floor before it. It moves only the people; the sheet and the faces stay.
+
 ## Traps
 
 - **`stand` comes first.** Said last, the people's height also lifted the lower sheet, and holes with sand in them lay on every top.

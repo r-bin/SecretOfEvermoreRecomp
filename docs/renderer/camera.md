@@ -25,6 +25,7 @@ it sank into the doorway behind the Boy. Code: `src/soe_maps3d_camera.c`.
 | What lies between moves it only where it is more than 24 off the curve | a flight over a roof is no zoom; along a street the camera waits for the tower at its end |
 | When the goal moves, the curve is planned anew from where it is, with the slope it has | no corner |
 | At most 2 pixels of height for each of the picture | a goal that changes at the last moment made it leap |
+| A cliff on the way is climbed softly: the rate changes over 16 frames, and slows within 20 pixels of the goal (`kLag`, `kSoften`) | the camera stood, then rose at full speed with the edge of the cliff |
 | Drawn scroll and camera (`$BF` `$C1`) more than 8 apart, less the quake at `$C5` | the arena from above scrolls at half speed: there it only follows |
 
 **At his heels** (less than 24 to go) and while the picture stands still:
@@ -35,7 +36,8 @@ it sank into the doorway behind the Boy. Code: `src/soe_maps3d_camera.c`.
 | In a hall only floors one can walk on count | the picture swayed whenever it passed a wall |
 | His floor follows through a spring without overshoot (`kSpring`) | he goes up stairs, the picture glides |
 | His floor is held while he is hidden and the game's camera stands still | behind a door lies a floor that means nothing |
-| Fewer than 32 dots of him are nobody (`GameShows`) | a foot beside the wall he is behind held the camera at his floor |
+| What is painted anew near him is no new place (`PaintedNear`) | a door that opened beside him counted as a cut to another room |
+| Fewer than 64 dots of him are nobody, 32 of anybody else (`GameShows`) | a foot beside the wall he is behind held the camera at his floor |
 | From him to nobody only after 12 frames (`kGone`), and then along the way the picture goes (`kTurn` 20 pixels), not by the clock | a door shut behind him made the camera jump; a still picture must not zoom at all |
 | A place left to make up is spread over the way: at most 0.4 pixels of height for each pixel the picture moves (`kMakeUp`) | the same |
 | Only when more than 40 pixels are missing to *his* height does it come by the clock too, softly, 2 pixels a frame at most (`kFar`, `kFast`) | a long way over an abyss that ended at him left the picture 216 pixels below him, inside a wall (`0x17`; `0x48` and `0x70` alike) |

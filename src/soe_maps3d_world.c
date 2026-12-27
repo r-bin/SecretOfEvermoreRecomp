@@ -25,6 +25,8 @@
 #include "soe_maps3d_panel.h"
 #include "soe_maps3d_water.h"
 
+/* The game's camera modes with two scrolls: a sheet of leaves ahead of the ground (0x4B), and a painted view before a sky of its own (the arena from afar). */
+enum { kCameraMode = 0x241F, kAhead = 1, kPanorama = 3 };
 enum { kBank7F = 0x10000, kCellsW = 0x08EE, kCellsH = 0x08F0, kPriority = 0x2000, kMaxSide = 255, kLiquid = 6, kBlock = 3, kLedge = 14 /* nodes */, kWindow = 32, kWindows = 2 };
 #define kWall 40.0f
 #define kFront 96.0f             /* a wall seen from the south, where no line of soe_maps3d_rough.inc says more */
@@ -1568,8 +1570,9 @@ static int Measure(M3dWorld *w, int room, const uint16_t *vram, uint32_t tiles1,
     for (int i = 0; i < gw * gh; i++) stand += w->walk[i];
     if (stand * 50 < gw * gh) memset(w->walk, 1, (size_t)(gw * gh));
     w->edges = painted;
+    w->storeys = 0;
     if (painted) M3dPaintLevels(w, room, paint);
-    else if (!M3dTerraces(w, room, vram, tiles1, tiles2, cgram, leaves)) M3dLevels(w);
+    else if (!M3dTerraces(w, room, vram, tiles1, tiles2, cgram, leaves)) M3dLevels(w, room);
     FindHuts(w, vram, tiles1, tiles2);
     /* A tower drawn from the front: climbing it is no way up into the room, or the sky would be stretched over all its storeys. */
     if (rough.any && rough.kind[0] == kRoughSky + 1) memset(w->level, 0, (size_t)(gw * gh) * sizeof *w->level);
@@ -1697,29 +1700,48 @@ static void ReadDots(const uint16_t *vram, uint32_t tiles1, uint32_t tiles2)
     g_m3d_dots.tiles[0] = tiles1, g_m3d_dots.tiles[1] = tiles2, g_m3d_dots.vram = vram;
 }
 
+/* Does a cell let somebody through now, in more places than before? */
+static int Opens(uint16_t was, uint16_t is)
+{
+    for (int y = 1; y < 16; y += 2)
+        for (int x = 1; x < 16; x += 2) if (SoeCollisionSolid(Blocks(was), x, y) && !SoeCollisionSolid(Blocks(is), x, y)) return 1;
+    return 0;
+}
+
 int M3dWorldUpdate(M3dWorld *w, int room, const uint8_t *wram, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2,
                    const uint16_t *cgram, int shift_x, int shift_y)
 {
     int next = 0;
     const M3dRough *line = M3dRoughOf(room, &next);
-    if (line && line->kind == kRoughPicture) return 0;
+    if ((line && line->kind == kRoughPicture) || wram[kCameraMode] == kPanorama) return 0;
     const int cw = wram[kCellsW], ch = W(wram, kCellsH);
     if (cw < 15 || ch < 13 || cw > kMaxSide || ch > kMaxSide || cw * ch > 0x8000 || !Resize(w, cw, ch)) return 0;       /* the grid lies in one bank */
-    uint32_t hash = 0x811C9DC5u;
     const uint32_t cut = (uint32_t)(cw * ch * 2 + 8 * M3dGrassKinds(room));      /* the kinds of cells follow the grid, 8 bytes each */
+    int other = 0;
     for (int i = 0; i < cw * ch; i++) {
         const uint16_t stamp = W(wram, kBank7F + 2u * (uint32_t)i);
         if (stamp > 0xFFFA) return 0;
+        other += w->bg1[i] != W(wram, kBank7F + stamp) || w->bg2[i] != W(wram, kBank7F + stamp + 2u);
+    }
+    /* A script that shuts a way behind somebody changes no picture, so it changes no shape either: rock does not grow out of a painted floor. One that
+     * opens a way does: somebody walks there now. With many other tiles it is another map, not a script. */
+    const int same = w->room == room && other * 8 < cw * ch;
+    w->why.painted = w->why.opened = 0;
+    uint32_t hash = 0x811C9DC5u;
+    for (int i = 0; i < cw * ch; i++) {
+        const uint16_t stamp = W(wram, kBank7F + 2u * (uint32_t)i), one = W(wram, kBank7F + stamp), two = W(wram, kBank7F + stamp + 2u), now = W(wram, kBank7F + stamp + 4u);
+        const int painted = w->bg1[i] != one || w->bg2[i] != two, opened = !painted && Opens(w->collision[i], now);
+        if (same && painted) w->why.painted++, w->why.at = i;
+        if (same && opened) w->why.opened++, w->why.at = i;
+        if (!same || painted || opened) w->collision[i] = now;
         w->grass[i] = stamp < cut;
-        w->bg1[i] = W(wram, kBank7F + stamp);
-        w->bg2[i] = W(wram, kBank7F + stamp + 2u);
-        w->collision[i] = W(wram, kBank7F + stamp + 4u);
-        hash = (hash ^ stamp) * 0x01000193u;
-        hash = (hash ^ w->collision[i]) * 0x01000193u;
+        w->bg1[i] = one, w->bg2[i] = two;
+        hash = (hash ^ (uint32_t)(one | two << 16)) * 0x01000193u;
+        hash = (hash ^ (uint32_t)(w->collision[i] | w->grass[i] << 16)) * 0x01000193u;
     }
     w->shift_x = shift_x, w->shift_y = shift_y;
-    if (w->room != room) w->apart = 0;
-    const int parted = !w->apart && (shift_x || shift_y || w->veil);
+    if (!same) w->apart = 0;
+    const int parted = !w->apart && (shift_x || shift_y || w->veil || wram[kCameraMode] == kAhead);      /* the game says so before they part */
     w->apart |= parted;
     /* A room's animations show up one by one while it fades in. Measuring takes the time of several frames, so they are gathered. */
     /* Frames. A graphic somebody named counts at once: water sleeps until it is known. One that merely moves matters less the longer it goes on, and each
@@ -1736,6 +1758,7 @@ int M3dWorldUpdate(M3dWorld *w, int room, const uint8_t *wram, const uint16_t *v
      * the rest of the room would come out a little different. */
     static uint16_t first_vram[0x8000], first_cgram[0x100];
     if (w->room != room || parted || w->news || w->had_water != w->water) memcpy(first_vram, vram, sizeof first_vram), memcpy(first_cgram, cgram, sizeof first_cgram);
+    w->again = same;
     w->room = room;      /* half of what is asked meanwhile looks its lines up by it */
     ReadDots(first_vram, tiles1, tiles2);
     const int measured = Measure(w, room, first_vram, tiles1, tiles2, first_cgram);

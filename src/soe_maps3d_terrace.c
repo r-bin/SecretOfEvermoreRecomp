@@ -369,7 +369,8 @@ float M3dDug(const M3dWorld *w, int gx, int gy, int x, int y)
 }
 
 /* A chasm painted nearly black, so that no colour tells where it ends: rectangles do, from north to south, each going on from what lies north of it.
- * The southern wall looks away from us. What stands on BG1 before it stays. */
+ * The southern wall looks away from us. What stands on BG1 before it stays. Between two storeys it is a shaft, and who falls down there sinks along the wall:
+ * one step from storey to storey threw the camera. */
 void M3dGaps(M3dWorld *w, int room, uint8_t *hangs)
 {
     int next = 0;
@@ -377,11 +378,12 @@ void M3dGaps(M3dWorld *w, int room, uint8_t *hangs)
         if (l->kind != kRoughGap || l->y0 < kM3dNode || l->y0 / kM3dNode > w->nodes_h) continue;
         for (int x = l->x0 / kM3dNode; x < l->x1 / kM3dNode && x < w->nodes_w; x++) {
             const int over = (l->y0 / kM3dNode - 1) * w->nodes_w + x;
-            const float from = w->walk[over] ? w->level[over] : fminf(w->low[over], w->level[over]);
+            const float from = w->walk[over] ? w->level[over] : fminf(w->low[over], w->storeys ? fmaxf(w->level[over], w->level[over + w->nodes_w]) : w->level[over]);
             for (int y = l->y0 / kM3dNode; y < l->y1 / kM3dNode && y < w->nodes_h; y++) {
                 const int i = y * w->nodes_w + x;
                 w->low[i] = from - fminf((float)(y * kM3dNode + 2 - l->y0), l->v), w->walk[i] = 0;
                 if (!w->cover[i]) w->high[i] = w->low[i];
+                if (w->storeys && l->v > 0) w->level[i] = w->low[i];
                 hangs[i] = 0;
             }
         }
@@ -549,7 +551,7 @@ float M3dWorldLevelOn(const M3dWorld *w, int x, int row, int plane)
 {
     int next = 0;
     const int inside = x >= 0 && row >= 0 && x < w->w && row < w->h, passage = inside && w->collision[(row >> 4) * w->cells_w + (x >> 4)] & 0x40;
-    if (plane > 0 && inside && (passage || !RampAt(w->room, x / kM3dNode, row / kM3dNode)))      /* a ramp, unless one passes beneath it */
+    if (plane >= 0 && inside && (passage || !RampAt(w->room, x / kM3dNode, row / kM3dNode)))      /* a ramp, unless one passes beneath it */
         for (const M3dRough *l; (l = M3dRoughOf(w->room, &next));) if (l->kind == kRoughPlane && l->colours == plane && Covers(w, l, x / kM3dNode, row / kM3dNode)) return l->v;
     return M3dWorldLevel(w, x, row);
 }

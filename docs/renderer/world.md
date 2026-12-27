@@ -100,11 +100,16 @@ layers (`FillBehind` in `src/soe_maps3d.c`). Each dot of the finished picture ca
 | Ground: everything else | more than 56 px behind it in a described room, never where the ground is a guess |
 | Another character | behind them |
 
+**Whom the game shows stands before what the game painted him over.** If the dot that covers him here is the very piece of picture the game drew him on, within 8 room pixels, our shape has that piece too near:
+the mouth of a cave, a hole in a wall, a doorway. He is drawn. In the middle of the window the camera looks along the game's own lines, so there that holds for every wall; toward the edges
+it holds only for a wall just before him, and what really stands before him hides him. Before, people stood as shadows in every cave mouth, and anybody but the Boy and the Dog was gone.
+
 A figure that hangs on a wall (the winged idol of `0x58`) has its place on top of it and its picture below: `Hang` in `src/soe_maps3d.c` stands it upright just before what it is drawn over.
+So does whom a scene throws into the middle of a wall (more than 48 px of it above his floor) while the game shows him whole: the Boy before the house front of `0x32`.
 Sprites of the highest priority treat roofs like ground (birds). Where nothing was built, the game's picture decides. A sprite of the two
 lowest priorities stays hidden where the game hides it.
 
-**The Boy and the Dog are never lost.** Where something hides a dot of theirs that the game shows, it shimmers through what stands before it, three parts of eight. A wall that
+**The Boy and the Dog are never lost.** Where something else hides a dot of theirs that the game shows, it shimmers through what stands before it, three parts of eight. A wall that
 rises in 3D swallowed them where the flat picture shows them whole, and one no longer knew where one was. Behind what hides them in the game too they stay hidden.
 
 Only the picture is concerned: where one can walk is the game's own collision, untouched.
@@ -162,6 +167,13 @@ Finding all heights takes several frames ([speed.md](speed.md), 6). It happens w
 for the first time, because then it may be a flame or water. Only graphics that the room's two maps show count (`WatchTiles`): the watch once took in the
 characters' graphics too, and Bugmuck was measured 53 times in its first 400 frames. Late finds are gathered: a graphic somebody named (water, a flame) for 12 frames, one that merely moves for 12, 24, 48 and then 96 (`kGather`, `kPatience`), for each
 measuring is a frame that comes late. `0x25` was measured 13 times in its first six seconds, now 9 times.
+
+**Measured again, the room keeps what nobody saw change.** The game opens and shuts tiles without painting anything: the way of someone a script moves, a gate behind him. Taken at its word, floors fell,
+walls became floor and halls changed their storey in the middle of a scene. So where the picture is the same, the collision word of the last measuring stays, unless the new one opens a way
+(`M3dWorldUpdate`), and a place keeps the height most of its floor had (`KeepPlaces`). Both end when an eighth of the room is painted anew. `SOE_MAPS3D_LOG=1` says why a room was measured.
+
+**People glide to a new floor**, 5 pixels a frame (`Stand` in `src/soe_maps3d.c`): over a sill the shape has and the picture has not, and when a room is measured under them. Whoever moved
+24 pixels in one frame was put there and does not glide.
 
 ## Known faults
 

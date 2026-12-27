@@ -23,6 +23,7 @@ One section per release, newest first; the release page shows it. `VERSION` name
 - New mod *Flights* (off by default): M starts the next of the game's eleven flights, Shift+M the one before, from anywhere and also in the middle of one.
 - 3D maps, cutscenes: the camera no longer zooms in and out over every roof and wall. It climbs where the game's own picture climbs, and glides where the Boy goes up stairs.
   **In every other cutscene, too:** when the game's camera leaves for another place, ours knows where it goes and glides there; it no longer starts late, hurries at the end or looks past a deck at the ground below.
+  People no longer vanish or turn to shadows in cave mouths, doorways and holes in walls, nobody leaps onto the house he comes out of, whoever falls down a shaft falls, and rooms keep their shape while a scene plays.
   Both openings are measured frame by frame: the one that plays by itself, and a new game up to the laboratory. In the laboratory the platform floats and its stairs are even; doors that open no longer push their frame forward;
   a white flash is white. Indoors, more rooms have a southern wall as high as the northern one.
 - 3D maps, light: hearths, fire pits and lit windows shine now. Light falls down over a ledge but not up. The Boy and the Dog throw

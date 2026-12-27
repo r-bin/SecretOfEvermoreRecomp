@@ -13,7 +13,7 @@ enum { kLines = 224 };
 static const float kHall = 16;      /* above the floors of a hall: its walls stand on them, and their upper ends would leave the picture */
 
 /* A way under way (Glide): the height it is at, its slope in heights per pixel, the room's height where it began, its whole length, the height it began at, what the room between the ends adds. */
-typedef struct M3dGlide { float level, slope, first, whole, from, over; } M3dGlide;
+typedef struct M3dGlide { float level, slope, first, whole, from, over, rate; } M3dGlide;
 
 static M3dCameraWhy s_why;
 const M3dCameraWhy *M3dCameraWhyOf(void) { return &s_why; }
@@ -25,7 +25,7 @@ static float Climb(const M3dWorld *w, float x, float y)
 {
     enum { kWide = 144, kHigh = 120, kStep = 2 * kM3dNode };
     const float turn = 3.14159265f;
-    float sum = 0, all = 0;
+    float sum = 0, all = 0, seen = 0, much_seen = 0;
     for (int py = ((int)y - kHigh) / kStep * kStep; py <= (int)y + kHigh; py += kStep) {
         const float v = ((float)py - y) / kHigh;
         if (py < 0 || py >= w->h || fabsf(v) >= 1) continue;
@@ -34,13 +34,15 @@ static float Climb(const M3dWorld *w, float x, float y)
             const float u = ((float)px - x) / kWide;
             if (px < 0 || px >= w->w || fabsf(u) >= 1) continue;
             const int i = py / kM3dNode * w->nodes_w + px / kM3dNode;
-            const float h = w->halls ? w->level[i] : w->low[i];
-            if (!isfinite(h) || (w->plain[i] & kM3dBlackNode) || (w->halls && !w->walk[i])) continue;
-            const float weight = much * (1 + cosf(turn * u));
+            const float h = w->halls ? w->level[i] : w->low[i], weight = much * (1 + cosf(turn * u));
+            if (!isfinite(h) || (w->plain[i] & kM3dBlackNode)) continue;
+            if (w->halls && isfinite(w->low[i])) seen += weight * w->low[i], much_seen += weight;
+            if (w->halls && !w->walk[i]) continue;
             sum += weight * h, all += weight;
         }
     }
-    return all > 0 ? sum / all : NAN;
+    /* A hall seen from its seats, nobody walks there: what is painted counts, less what a hall is raised by. */
+    return all > 0 ? sum / all : much_seen > 0 ? seen / much_seen - kHall : NAN;
 }
 
 /* Is the picture about him? The game's camera follows him, or a script turned it to where he stands; and the game shows him, or it did a moment ago (`gone` frames): he is behind an
@@ -112,7 +114,10 @@ static float Glide(M3dGlide *g, float to, float here, float there, float left, f
     g->level += M3dClamp(step, -kSteep * went, kSteep * went);
     g->whole = fmaxf(g->whole, left);
     const float along = g->whole > 0 ? 1 - left / g->whole : 1, off = isfinite(here) && isfinite(there) && isfinite(g->first) ? here + (g->from - g->first) * (1 - along) + (to - there) * along - g->level : 0, over = fmaxf(fabsf(off) - kFree, 0);
-    g->over += M3dClamp(copysignf(over * over / (over + kFlat), off) - g->over, -kSteep / 2 * went, kSteep / 2 * went);
+    /* A cliff in the middle of the way: up along it as fast as the picture moves, and softly into it and out of it. */
+    const float kLag = 16, kSoften = 20, rate = M3dClamp((copysignf(over * over / (over + kFlat), off) - g->over) / kLag, -kSteep / 2, kSteep / 2);
+    g->rate += (rate - g->rate) * (1 - expf(-went / kSoften));
+    g->over += g->rate * went;
     return g->level + g->over;
 }
 
@@ -134,7 +139,7 @@ static float ViewLevel(const M3dFilm *f)
     if (!w || f->distance <= 0) { was.room = -1; return w && f->boy ? f->floor : 0; }
     const int cut = was.room != f->room || abs(f->scroll_x - was.x) > kCut * f->frames || abs(f->scroll_y - was.y) > kCut * f->frames;
     const int still = f->scroll_x == was.x && f->scroll_y == was.y, waits = f->x == was.his_x && f->y == was.his_y;
-    was.gone = f->boy && f->seen ? 0 : cut ? kGone : was.gone + ((still || !waits) && !was.open ? 0 : f->frames);      /* a new picture still fades in and he is not there: it is not about him */
+    was.gone = f->boy && f->seen ? 0 : cut ? kGone : was.gone + (was.gone < kGone && (still || !waits) && !was.open ? 0 : f->frames);      /* a new picture still fades in and he is not there: it is not about him. Once gone he is so until he is seen: he may ride in a ship */
     const int about = About(f, was.gone, x, y);
     was.since = cut ? 0 : was.since + f->frames;
     was.open = cut || (was.open && (f->bright < 0.4f || was.since < kSettles));
@@ -160,7 +165,7 @@ static float ViewLevel(const M3dFilm *f)
     const float over = was.climb - was.floor, share = w->halls || over <= 0 || over >= 96 ? 0 : 0.5f;
     const float him = FitsHim(w, was.floor, was.climb), to = was.climb + (him - was.climb) * was.his, old = was.level;
     const float left = (float)(abs(f->way_x) > abs(f->way_y) ? abs(f->way_x) : abs(f->way_y)), moved = fresh ? 0 : fmaxf((float)abs(f->scroll_x - was.x), (float)abs(f->scroll_y - was.y));
-    if (!fresh && !was.pans && left + moved > kPan) was.pans = 1, was.glide = (M3dGlide){ was.level, moved > 0 ? was.glide.slope : 0, before, left + moved, was.level, 0 };
+    if (!fresh && !was.pans && left + moved > kPan) was.pans = 1, was.glide = (M3dGlide){ was.level, moved > 0 ? was.glide.slope : 0, before, left + moved, was.level, 0, 0 };
     /* It is there, or it was called off. */
     if (was.pans && (fresh || left + moved == 0 || (left == 0 && was.left > moved + 8))) was.pans = 0;
     was.left = left;
@@ -180,8 +185,8 @@ static float ViewLevel(const M3dFilm *f)
     } else {
         was.level = fresh ? to : was.level + (went * (over > 0 && share > 0 ? 1 - share : 1) + rise * share) * was.his + rise * (1 - was.his);
         if (!fresh) was.level += M3dClamp((to - was.level) * (1 - expf(-way / kWay)), -kMakeUp * way, kMakeUp * way);
-        /* So much is missing that the room is out of shape (a long way over an abyss that ended at him): the rest comes even when nothing moves, softly. */
-        const float missing = him - was.level, much = fabsf(missing) - kFar, creep = !fresh && about && much > 0 ? copysignf(fminf(kSoft * much, kFast), missing) : 0;
+        /* So much is missing that the room is out of shape (a long way over an abyss that ended at him): the rest comes even when nothing moves, softly, if one sees him. */
+        const float missing = him - was.level, much = fabsf(missing) - kFar, creep = !fresh && about && f->seen && much > 0 ? copysignf(fminf(kSoft * much, kFast), missing) : 0;
         was.creep = fresh ? 0 : was.creep + (creep - was.creep) * (1 - powf(0.92f, (float)f->frames));
         if (fabsf(was.creep) > 0.01f) was.level += was.creep * (float)f->frames, was.his += (1 - was.his) * fminf(1, kSoft * (float)f->frames);
         was.glide.slope = moved > 0 ? (was.level - old) / moved : 0;
@@ -251,6 +256,19 @@ void M3dTrackLeft(unsigned number, const M3dFilm *f)
 static int Upwards(const void *a, const void *b) { const float d = *(const float *)a - *(const float *)b; return d < 0 ? -1 : d > 0; }
 
 #define SEEN(i) (w->cover[i] ? w->high[i] : w->low[i])
+/* Has the game painted something new at this place, or below it, whose top is drawn here? */
+static int PaintedNear(const M3dWorld *w, const uint16_t *was, int cx, int cy)
+{
+    enum { kAside = 2, kAbove = 2, kTall = 10 };
+    const int cells = w->cells_w * w->cells_h;
+    for (int y = cy > kAbove ? cy - kAbove : 0; y <= cy + kTall && y < w->cells_h; y++)
+        for (int x = cx > kAside ? cx - kAside : 0; x <= cx + kAside && x < w->cells_w; x++) {
+            const int c = y * w->cells_w + x;
+            if (w->bg1[c] != was[c] || w->bg2[c] != was[cells + c]) return 1;
+        }
+    return 0;
+}
+
 /* How many nodes in the picture stand elsewhere than a frame ago although the game still paints the same there: a wall jumped. x, y: the first of them. */
 static int Jumped(const M3dFilm *f, int *x, int *y)
 {
@@ -267,8 +285,8 @@ static int Jumped(const M3dFilm *f, int *x, int *y)
     if (!was.seen || !was.words) { was.nodes = 0; return 0; }
     for (int gy = f->scroll_y / kM3dNode; same && gy < (f->scroll_y + kLines) / kM3dNode; gy++)
         for (int gx = f->scroll_x / kM3dNode; gx < (f->scroll_x + 256) / kM3dNode; gx++) {
-            const int i = gy * w->nodes_w + gx, c = gy / 4 * w->cells_w + gx / 4;
-            if (gx < 0 || gy < 0 || gx >= w->nodes_w || gy >= w->nodes_h || fabsf(SEEN(i) - was.seen[i]) < kFar || w->bg1[c] != was.words[c] || w->bg2[c] != was.words[cells + c]) continue;
+            const int i = gy * w->nodes_w + gx;
+            if (gx < 0 || gy < 0 || gx >= w->nodes_w || gy >= w->nodes_h || fabsf(SEEN(i) - was.seen[i]) < kFar || PaintedNear(w, was.words, gx / 4, gy / 4)) continue;
             if (!jumped++) *x = gx * kM3dNode, *y = gy * kM3dNode;
         }
     for (int i = 0; i < n; i++) was.seen[i] = SEEN(i);

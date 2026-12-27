@@ -582,7 +582,8 @@ static int UpdateModel(void)
                       M3dWorldUpdate(&s_world, s_now.room, g_ram, s_now.vram, s_now.tiles1, s_now.tiles2, s_now.cgram, s_now.shift_x, s_now.shift_y) &&
                       GridIsShown(s_world.bg1, s_world.bg2, s_world.cells_w, s_world.cells_h);
     if (Log() && s_world.measured != before)
-        fprintf(stderr, "[maps3d] room $%02X: measured in %.1f ms\n", s_now.room, 1000.0 * (double)(SDL_GetPerformanceCounter() - start) / (double)SDL_GetPerformanceFrequency());
+        fprintf(stderr, "[maps3d] room $%02X: measured in %.1f ms, %d cells painted, %d opened, the last at %d,%d\n", s_now.room, 1000.0 * (double)(SDL_GetPerformanceCounter() - start) / (double)SDL_GetPerformanceFrequency(),
+                s_world.why.painted, s_world.why.opened, s_world.why.at % s_world.cells_w * 16, s_world.why.at / s_world.cells_w * 16);
     s_lightable = world && light;
     s_world.nodes = View() == kM3dBones;
     s_world.view = View() == kM3dBones ? kM3dArt : View();      /* the bones are found in what is shown otherwise */
@@ -801,8 +802,34 @@ static void FindFigures(void)
 
 /* ---- light ------------------------------------------------------------------------------------- */
 
-/* The height of the floor someone stands on. The hand-made rooms have one floor. */
-static float LevelOf(const Owner *o) { return s_shown == &s_world_model ? M3dWorldLevelOn(&s_world, o->x, o->y, o->plane) : 0; }
+/* The height of the floor below someone. The hand-made rooms have one floor. */
+static float FloorBelow(const Owner *o) { return s_shown == &s_world_model ? M3dWorldLevelOn(&s_world, o->x, o->y, o->plane) : 0; }
+
+/* The height people are drawn at. Where the floor below them ends at once (a leap onto a rock, a sill the shape has and the picture has not) they come up or down in a few
+ * frames, not in one. Whoever is somewhere else altogether was put there. */
+typedef struct Stands { uint32_t id; int x, y, room, met; float level; } Stands;      /* met: the game has shown some of him since he came here */
+static Stands s_stands[kMaxOwners];
+static void Stand(unsigned number)
+{
+    enum { kPut = 24, kLate = 4 };      /* pixels; frames */
+    const float kGlide = 5;             /* pixels a frame, more than any stairs */
+    static unsigned last;
+    static int stood;
+    Stands was[kMaxOwners];
+    memcpy(was, s_stands, sizeof was);
+    const int before = number - last <= kLate ? stood : 0;
+    for (int i = 0; i < s_now.owners.count; i++) {
+        const Owner *o = &s_now.owners.o[i];
+        float level = FloorBelow(o);
+        int met = i < 2 || !o->id;
+        for (int k = 0; k < before; k++)
+            if (was[k].id == o->id && was[k].room == s_now.room && abs(was[k].x - o->x) + abs(was[k].y - o->y) < kPut) level = was[k].level + M3dClamp(level - was[k].level, -kGlide, kGlide), met |= was[k].met;
+        s_stands[i] = (Stands){ o->id, o->x, o->y, s_now.room, met, level };
+    }
+    stood = s_now.owners.count, last = number;
+}
+
+static float LevelOf(const Owner *o) { return s_stands[o - s_now.owners.o].level; }
 
 /* The lights of the frame as crosses in their colours, for the shape view. */
 static void MarkLights(const M3dCamera *camera, int w, int h)
@@ -1204,10 +1231,13 @@ static uint32_t SpriteColour(int sx, int sy)
 }
 
 /* The same with the room's depth: what is seen at each dot of the finished picture says whether it hides one at this depth (M3dAs). Not
- * the game's layers: they say it for the flat picture, where things are elsewhere. Whom one plays (`lost`: the game shows this dot of them) shimmers through
- * what stands before them: a wall that rises in 3D would swallow them where the flat picture shows them whole. `rise`: so much higher the slope they stand on is in this column. */
-static void FillBehind(int x0, int y0, int x1, int y1, uint32_t c, float depth, float rise, int above, int shown, int id, int lost, int w, int h)
+ * the game's layers: they say it for the flat picture, where things are elsewhere. But where the game shows a dot (`shown`) and what covers it here is the very piece of
+ * the picture the game painted it over, the shape has that piece too near: the mouth of a cave, a hole in a wall, a doorway, a step. He stands before it. In the middle of the
+ * window that is always so, the camera looks there along the game's own lines; toward the edges things really stand before one another, and there whom one plays (`mine`)
+ * shimmers through. `rise`: so much higher the slope they stand on is in this column. */
+static void FillBehind(const M3dCamera *camera, int x0, int y0, int x1, int y1, uint32_t c, float depth, float rise, int above, int shown, int id, int mine, int w, int h)
 {
+    const float kSamePiece = 8;         /* room pixels between what the game painted there and what is seen here */
     /* Where nobody described the ground its height is a guess, and the game never draws it over anybody. */
     const float kRoofReach = 12, kThingSlack = 6, kGroundSlack = s_world.described && s_shown == &s_world_model ? 56 : 1e6f;
     if (x0 < 0) x0 = 0;
@@ -1219,20 +1249,38 @@ static void FillBehind(int x0, int y0, int x1, int y1, uint32_t c, float depth, 
         if (s_depth[o] >= 1e8f && !shown && s_shown != &s_model) continue;
         float slack = s_id[o] ? 0 : is == kM3dIsThing ? kThingSlack : is == kM3dIsGround || above ? kGroundSlack : -kRoofReach;
         if (rise > 0 && !s_id[o]) slack = fmaxf(slack, 2 * rise + 4);
-        if (s_depth[o] < depth - slack) {
-            if (lost && !s_id[o]) s_window[o] = is << 24 | ((s_window[o] >> 1 & 0x7F7F7F) + (s_window[o] >> 3 & 0x1F1F1F)) + ((c >> 2 & 0x3F3F3F) + (c >> 3 & 0x1F1F1F));
+        const float beside = fmaxf(fabsf((float)x - camera->half_w), fabsf((float)y - camera->half_h)) * (depth - s_depth[o]) / (camera->scale * camera->distance);
+        if (s_depth[o] < depth - slack && (s_id[o] || !shown || beside > kSamePiece)) {
+            if (mine && shown && !s_id[o]) s_window[o] = is << 24 | ((s_window[o] >> 1 & 0x7F7F7F) + (s_window[o] >> 3 & 0x1F1F1F)) + ((c >> 2 & 0x3F3F3F) + (c >> 3 & 0x1F1F1F));
             continue;
         }
         s_window[o] = c, s_depth[o] = depth, s_id[o] = (uint8_t)id;
     }
 }
 
-/* What hangs on a wall (the winged idol of 0x58) has its place on top of it, where nobody walks, and its picture below that row (or its bulk below it,
- * with chains above): laid on the ground it would vanish behind the wall. It hangs upright, just before the foremost thing it is drawn over. */
-static float s_hangs[kMaxOwners];
-static void Hang(void)
+/* Does the game show him? Two dozen dots of a hundred are nobody: a foot beside the wall he is behind. */
+static int GameShows(int owner, int enough)
 {
-    enum { kRests = 8 };        /* pixels above the floor: less is a step */
+    int dots = 0;
+    for (int sy = s_sprites.box[owner].y0; sy <= s_sprites.box[owner].y1; sy++) for (int sx = s_sprites.box[owner].x0; sx <= s_sprites.box[owner].x1; sx++)
+        if (s_sprites.owner[sy][sx] == owner && s_sprites.dot[sy][sx] && SpriteColour(sx, sy) && ++dots >= enough) return 1;
+    return 0;
+}
+
+/* What hangs on a wall (the winged idol of 0x58) has its place on top of it, where nobody walks, and its picture below that row (or its bulk below it,
+ * with chains above): laid on the ground it would vanish behind the wall. It hangs upright, just before the foremost thing it is drawn over.
+ * So does whom a scene puts into the middle of a wall while the game shows him whole: thrown out of a flash of light before a house front. */
+static float s_hangs[kMaxOwners];
+static int ShownWhole(int owner)
+{
+    int all = 0, shown = 0;
+    for (int sy = s_sprites.box[owner].y0; sy <= s_sprites.box[owner].y1; sy++) for (int sx = s_sprites.box[owner].x0; sx <= s_sprites.box[owner].x1; sx++)
+        if (s_sprites.owner[sy][sx] == owner && s_sprites.dot[sy][sx]) all++, shown += SpriteColour(sx, sy) != 0;
+    return shown >= 32 && shown * 10 >= all * 9;
+}
+static void Hang(int deep)
+{
+    enum { kRests = 8, kWall = 48 };        /* pixels above the floor: less is a step; less and the wall is only just before him (FillBehind) */
     static struct { int x, y; } was[kMaxOwners];
     for (int i = 0; i < kMaxOwners; i++) {
         const Owner *o = &s_now.owners.o[i];
@@ -1240,9 +1288,10 @@ static void Hang(void)
         if (i >= s_now.owners.count) continue;
         const int still = was[i].x == o->x && was[i].y == o->y, gx = o->x / kM3dNode, gy = o->y / kM3dNode, at = gy * s_world.nodes_w + gx;
         was[i].x = o->x, was[i].y = o->y;
-        if (i < 2 || !still || o->shot || o->z || s_shown != &s_world_model || s_world.flat || gx < 0 || gy < 0 || gx >= s_world.nodes_w || gy >= s_world.nodes_h || s_world.walk[at]) continue;
+        if (o->shot || o->z || s_shown != &s_world_model || s_world.flat || gx < 0 || gy < 0 || gx >= s_world.nodes_w || gy >= s_world.nodes_h) continue;
         const int x0 = s_sprites.box[i + 1].x0 + s_now.scroll_x, x1 = s_sprites.box[i + 1].x1 + s_now.scroll_x, y0 = s_sprites.box[i + 1].y0 + s_now.scroll_y, y1 = s_sprites.box[i + 1].y1 + s_now.scroll_y;
-        if (s_sprites.box[i + 1].x1 < 0 || (y0 < o->y && (y1 <= o->y + kRests || y1 - o->y <= o->y - y0)) || fmaxf(s_world.low[at], s_world.cover[at] ? s_world.high[at] : 0) < LevelOf(o) + kRests) continue;
+        if (s_sprites.box[i + 1].x1 < 0 || fmaxf(s_world.low[at], s_world.cover[at] ? s_world.high[at] : 0) < LevelOf(o) + kRests) continue;
+        if ((i < 2 || !still || s_world.walk[at] || (y0 < o->y && (y1 <= o->y + kRests || y1 - o->y <= o->y - y0))) && (!deep || s_world.low[at] < LevelOf(o) + kWall || !ShownWhole(i + 1))) continue;
         for (int y = y0 < 0 ? 0 : y0 / kM3dNode; y <= y1 / kM3dNode && y < s_world.nodes_h; y++)
             for (int x = x0 < 0 ? 0 : x0 / kM3dNode; x <= x1 / kM3dNode && x < s_world.nodes_w; x++) {
                 const int n = y * s_world.nodes_w + x;
@@ -1263,7 +1312,9 @@ static float RiseAt(const Owner *o, int x, float level)
 
 static void DrawSprites(const M3dCamera *camera, int w, int h)
 {
-    Hang();
+    Hang(camera->distance > 0);
+    /* Who waits behind a curtain is not seen through the slit beside it: somebody new comes into view when the game shows a first dot of him. */
+    for (int i = 0; i < s_now.owners.count; i++) if (!s_stands[i].met) s_stands[i].met = GameShows(i + 1, 1);
     const int n = s_drawn_scale, extra = (s_drawn_w - 256) / 2, deep = camera->distance > 0;
     for (int sy = 0; sy < kLines; sy++)
         for (int sx = 0; sx < 256; sx++) {
@@ -1272,7 +1323,7 @@ static void DrawSprites(const M3dCamera *camera, int w, int h)
             /* The game's layers hide someone where the picture is flat. With depth, things stand elsewhere in the picture: there what is
              * seen decides (FillBehind). Only what the game puts under both layers altogether stays hidden. */
             const int shown = colour != 0;
-            if (!colour && s_sprites.dot[sy][sx] && owner >= 0 && deep && s_sprites.priority[sy][sx] >= 2) colour = Colour(s_now.cgram[s_sprites.dot[sy][sx]]);
+            if (!colour && s_sprites.dot[sy][sx] && owner >= 0 && s_stands[owner].met && deep && s_sprites.priority[sy][sx] >= 2) colour = Colour(s_now.cgram[s_sprites.dot[sy][sx]]);
             if (!colour) continue;
             /* Colour math leaves sprites of the first four palettes alone. */
             if (s_now.veil && !s_hole.on && (s_now.colours.cgadsub & 0x10) && s_sprites.dot[sy][sx] >= 192) colour = Veiled(sx, sy, colour);
@@ -1299,7 +1350,7 @@ static void DrawSprites(const M3dCamera *camera, int w, int h)
                 for (int k = 0; k < 24; k += 8) mixed |= (uint32_t)((float)(water >> k & 255) * (1 - left) + (float)(colour >> k & 255) * left) << k;
                 colour = mixed;
             }
-            if (deep) FillBehind(Round(x0), Round(y0), Round(x1), Round(y1), colour, d, RiseAt(&s_now.owners.o[owner], (int)x, level + wades), s_sprites.priority[sy][sx] == 3, shown, id, shown && owner < 2, w, h);
+            if (deep) FillBehind(camera, Round(x0), Round(y0), Round(x1), Round(y1), colour, d, RiseAt(&s_now.owners.o[owner], (int)x, level + wades), s_sprites.priority[sy][sx] == 3, shown, id, owner < 2, w, h);
             else Fill(Round(x0), Round(y0), Round(x1), Round(y1), colour, d, id, w, h);
         }
 }
@@ -1411,14 +1462,6 @@ static void Opaque(int band, int bands, void *data)
     for (size_t i = n * (size_t)band / (size_t)bands; i < n * (size_t)(band + 1) / (size_t)bands; i++) s_window[i] |= 0xFF000000u;
 }
 
-/* Does the game show him? Two dozen dots of a hundred are nobody: a foot beside the wall he is behind. */
-static int GameShows(int owner)
-{
-    int dots = 0;
-    for (int sy = s_sprites.box[owner].y0; sy <= s_sprites.box[owner].y1; sy++) for (int sx = s_sprites.box[owner].x0; sx <= s_sprites.box[owner].x1; sx++)
-        if (s_sprites.owner[sy][sx] == owner && s_sprites.dot[sy][sx] && SpriteColour(sx, sy) && ++dots >= 32) return 1;
-    return 0;
-}
 
 static uint32_t s_followed;      /* the one the game's camera follows: the Boy, if nobody else */
 /* Where the game's camera is going ($90:9E93): to the place a script names, or just so far that the one it follows is inside its dead zone, within the room's box. */
@@ -1448,11 +1491,11 @@ static void WhereTo(M3dFilm *f)
         const float off = fmaxf(fabsf((float)(p->x - to[0] - 128)) / 72, fabsf((float)(p->y - to[1] - kLines / 2)) / 80) * (p->id == s_followed ? 0.6f : 1);
         if (p->shot || off >= 1) continue;
         if (chosen == p->id && (f->way_x || f->way_y)) { who = k; break; }
-        if (!followed && sx > 0 && sx < 256 && sy > 0 && sy < kLines && !GameShows(k + 1)) continue;
+        if (!followed && sx > 0 && sx < 256 && sy > 0 && sy < kLines && !GameShows(k + 1, 32)) continue;
         if (off < best) best = off, who = k;
     }
     chosen = who < 0 ? 0 : o->o[who].id;
-    if (who >= 0) f->who = chosen, f->him = chosen == s_followed, f->who_floor = LevelOf(&o->o[who]);
+    if (who >= 0) f->who = chosen, f->him = chosen == s_followed, f->who_floor = FloorBelow(&o->o[who]);
 }
 
 /* What the camera has to know of this frame (soe_maps3d_camera.c). */
@@ -1464,7 +1507,7 @@ static M3dFilm Film(float distance)
     int k = o->count - 1;
     while (k > 0 && (o->o[k].shot || o->o[k].id != W(kFollowed))) k--;
     s_followed = f.boy ? o->o[k].id : 0;
-    if (f.boy) f.x = o->o[k].x, f.y = o->o[k].y, f.floor = LevelOf(&o->o[k]), f.seen = GameShows(k + 1);
+    if (f.boy) f.x = o->o[k].x, f.y = o->o[k].y, f.floor = FloorBelow(&o->o[k]), f.seen = GameShows(k + 1, 64);
     WhereTo(&f);
     return f;
 }
@@ -1483,10 +1526,10 @@ static void Track(unsigned number, const M3dFilm *film, const M3dCamera *camera,
     if (!w) for (int i = 0; i <= kMaxOwners; i++) here[i] = -s_drawn_scale * s_drawn_scale;      /* nothing was drawn: -1, nobody knows */
     for (int i = 0; i < s_now.owners.count; i++) {
         const Owner *o = &s_now.owners.o[i];
-        const float level = LevelOf(o) - s_wades[i], up = (float)o->z + level;
+        const float level = LevelOf(o) - s_wades[i], up = (float)o->z + level, floor = FloorBelow(o) - s_wades[i];
         M3dActor *a = &actor[n++];
         float d;
-        *a = (M3dActor){ .id = o->id, .x = o->x, .y = o->y, .z = o->z, .plane = o->plane, .floor = level, .row = (float)(o->y - o->z - s_now.scroll_y), .game = game[i + 1], .here = here[i + 1] / (s_drawn_scale * s_drawn_scale) };
+        *a = (M3dActor){ .id = o->id, .x = o->x, .y = o->y, .z = o->z, .plane = o->plane, .floor = floor, .row = (float)(o->y - o->z - s_now.scroll_y), .game = game[i + 1], .here = here[i + 1] / (s_drawn_scale * s_drawn_scale) };
         M3dProject(camera, o->x, up, (float)o->y + level, &a->sx, &a->sy, &d);
         a->sx = (a->sx - camera->half_w) / camera->scale + 128, a->sy /= camera->scale, a->size = camera->distance > 0 ? camera->distance / d : 1;
     }
@@ -1578,6 +1621,7 @@ void SoeMaps3dEndFrame(uint8_t *field, unsigned number)
     Wade();
     if (Water()) FindFigures();
     if (!UpdateModel() || !Buffers(w, h)) { M3dTrackFlat(number, s_now.room, "room"); return; }
+    Stand(number);
     NameRoom();                  /* before anyone asks for a sprite's colour: a new room has new arrays, and the old ones are gone */
     Took(kTimeModel);
 

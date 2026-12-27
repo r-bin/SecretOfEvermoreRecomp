@@ -135,6 +135,7 @@ enum { kM3dPlainColour = 1, kM3dPlainBlack = 2, kM3dPlain = 3, kM3dBlackNode = 4
 typedef struct M3dWorld {
     int room, cells_w, cells_h, w, h, nodes_w, nodes_h;
     uint32_t hash;
+    struct { int painted, opened, at; } why;      /* cells with another picture, and that let somebody through since the last frame; the last of them */
     uint16_t *bg1, *bg2, *collision;
     uint8_t *walk;               /* per node: one can stand here, or it is a liquid */
     uint8_t *cover;              /* per node: BG1 draws here */
@@ -194,6 +195,8 @@ typedef struct M3dWorld {
     struct { int y, shift[2]; } band[kM3dMaxBands];   /* from this row of the room on, BG1 and BG2 are this far ahead */
     uint8_t wet[128];            /* the colours of this room's water: what tells it from the shore in one tile (M3dWet) */
     const M3dTile **tile1, **tile2;   /* per cell: what is known of BG1's and BG2's graphic, or NULL */
+    int again;                   /* measured before in this visit */
+    int storeys;                 /* lines say how high its storeys lie: its gaps are the shafts between them (M3dLevels) */
     int apart;                   /* BG1 has a scroll of its own in this room: its cells do not lie over BG2's */
     int veil;                    /* BG1 is darkness over the picture, nothing of it is in the room */
     int outdoors, sunny;         /* no ceiling over it; and the picture is not one of the night */
@@ -250,7 +253,7 @@ int M3dWorldModel(M3dWorld *w, M3dModel *m, const uint16_t *vram, uint32_t tiles
 void M3dWorldPaint(M3dWorld *w, M3dModel *m, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, const M3dColours *c);
 void M3dWorldDump(const M3dWorld *w, const char *file);      /* all heights and classes, for tools/renderer */
 /* soe_maps3d_class.c: the floors' heights (after walk); what BG2 is; what BG1 is (after the heights); a class's colour. */
-void M3dLevels(M3dWorld *w);
+void M3dLevels(M3dWorld *w, int room);
 /* soe_maps3d_terrace.c: how tall this room's cliffs are, 0: it has no terraces; its kinds of grass; the floors' heights instead of M3dLevels;
  * the walls between them; the grass on them. */
 float M3dCliffs(int room);

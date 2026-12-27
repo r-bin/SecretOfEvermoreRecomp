@@ -33,13 +33,25 @@ In `src/soe_maps3d_rough.inc`, in room pixels:
    A room without such a front (`0x25`, all earth and leaves) keeps the darkened floor.
 7. **What nobody reaches is rock.** Tops of rocks are often painted like walked ground. A patch that is not joined to real floor (`OnlyReached`), and weeds
    in the middle of a slope, take the height of the rock round them; counted as floors they were pits.
-8. **A gap under a rim** without a line of its own lies one cliff above the next floor south of it. Is it really floor, it needs a `kRoughLevel`.
+8. **A gap under a rim** without a line of its own lies one cliff above the next floor south of it. Is it really floor, it needs a `kRoughLevel`. The mouth of a tunnel is one: the floor before it
+   goes on inside. Without its line everybody who stepped out of the five mouths of `0x69` dropped 48 pixels.
 9. **Far from every floor** a rock is as high as the nearest rock whose height is known, and one cliff above a floor that goes on behind its rim.
 
 **Give two floors with a painted cliff between them two heights**, even where one never walks from one to the other. `0x4F` had its terrace and its beach both on 0: seen from the beach that
 looked right, seen from the terrace the cliff was a ridge folded into boards. With the terrace a cliff's height up (96: measured from the rim to the foot in the drawing) the general rules above build it,
 and nothing had to be described. When a floor is raised, the room's other lines go with it: the number of a `kRoughFlat` is the floor's height, so an old 0 digs a pit into the terrace. The number of a
 `kRoughBlock` is the block's own height over its floor and stays; raised too, it stood before the ravine as a wall of 96 pixels.
+
+## Storeys and shafts: halls without cliffs
+
+A hall can have storeys the picture shows and no stairs join: the gallery of `0x24` over its chasm, `0x2D` over the hall below. Two lines say it (`Storeys`, `CutShafts`, `ShaftLevels` in `src/soe_maps3d_class.c`):
+
+| Line | Says |
+|---|---|
+| `kRoughLevel` in a room without `kRoughCliff` | the whole place this point belongs to (all one walks to from there) lies so high. The point must be walkable |
+| `kRoughGap` with a height | the shaft between two storeys. It parts them, though the game leaves the way down open for whoever falls. Its first row is floor still: a wall beside the shaft stands on that, not in the depth |
+
+Who falls down a shaft sinks along its wall, row by row, instead of dropping a storey in one frame.
 
 ## By colour: the volcano
 
@@ -55,7 +67,7 @@ own. A line whose last number `colours` is set (bit 0: palette 0) speaks only of
 | `kRoughPipe` | pipes one walks on: round, their middle so high over the ground, which goes on below them |
 | `kRoughFoot` | the part of a `Thing` in this rectangle has its foot in this row; what lies between two such parts bends from one to the other: Magmar's legs |
 | `kRoughRampNorthWest`, `kRoughRampNorthEast` | a path that climbs from the rectangle's opposite corner to the north-western or north-eastern one |
-| `kRoughPlane` | who is on this collision plane walks so high, whatever rock lies over them; on a ramp only where the tile is open to both planes |
+| `kRoughPlane` | who is on this collision plane walks so high, whatever rock lies over them; on a ramp only where the tile is open to both planes. Colours 0: who is on no plane (a script carries him) |
 | `kRoughShade` | what BG1 paints in this one colour is a shadow on the ground. It is left out while the light throws its own |
 | `kRoughRock` with a number | what is raised is only so thick: gutters, not walls. The ground goes on below (`Below`) |
 | `kRoughDip` | a pipe that crosses under another: it sinks by so much from both ends towards the middle, where the other one runs level |

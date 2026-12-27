@@ -53,12 +53,9 @@
 { 0x21, kRoughHeaven, 64, 64, 112, 108, 0 },   /* the cave's dark: no mist and no lamp in it */
 { 0x27, kRoughFlat, 96, 224, 672, 656, 0 },   /* the ground between them */
 { 0x27, kRoughFlat, 624, 640, 704, 688, 0, 1 << 2 | 1 << 3 },   /* ribs half in the leaves */
-{ 0x27, kRoughFlat, 368, 112, 432, 176, 0, 1 << 1 },   /* the dark under the great skull is ground, no pillar */
 { 0x27, kRoughPit, 96, 224, 672, 656, 56, 1 << 1 | 1 << 3 | 1 << 4 },   /* pits full of bones */
-{ 0x27, kRoughGap, 384, 112, 416, 128, 0 },   /* the dark under the great skull is level ground: it stood up as black sheets. (The old Flat line there, with 1 << 1, never met it: its colour is on BG2) */
-{ 0x27, kRoughGap, 368, 144, 384, 176, 0 },
-{ 0x27, kRoughGap, 416, 144, 432, 176, 0 },
-{ 0x27, kRoughTree, 352, 64, 448, 208, 0, 1 << 5 },   /* the great skull stands upright in one piece: long spikes ran out of its cheeks */
+{ 0x27, kRoughFlat, 368, 112, 432, 208, 0 },   /* below the great skull's tusks */
+{ 0x27, kRoughPlane, 376, 16, 424, 88, 76, 1 },   /* a friend of the story stands on top of the great skull (its shape: `partly`) */
 { 0x2E, kRoughTall, 0, 0, 0, 0, 128 },   /* cave under a cliff */
 { 0x37, kRoughSky, 0, 0, 0, 0, 32 },   /* the wooden towers */
 { 0x37, kRoughHeaven, 0, 0, 0, 0, 0, 1 << 5 },   /* the painted sky: no lamp, no shadow on it */
@@ -219,6 +216,11 @@
 { 0x69, kRoughLevel, 480, 176, 0, 0, 332 },
 { 0x69, kRoughLevel, 604, 88, 0, 0, 376 },
 { 0x69, kRoughLevel, 540, 20, 0, 0, 432 },
+{ 0x69, kRoughLevel, 576, 148, 0, 0, 304 },   /* the mouths of the tunnels: the floor before them goes on inside */
+{ 0x69, kRoughLevel, 656, 356, 0, 0, 192 },
+{ 0x69, kRoughLevel, 416, 404, 0, 0, 192 },
+{ 0x69, kRoughLevel, 592, 468, 0, 0, 144 },
+{ 0x69, kRoughLevel, 384, 500, 0, 0, 144 },
 /* How many of the room's kinds of cells are grass to be cut: they come first. */
 { 0x05, kRoughGrass, 0, 0, 0, 0, 9 },
 { 0x07, kRoughGrass, 0, 0, 0, 0, 7 },
@@ -448,6 +450,7 @@
 { 0x24, kRoughGap, 352, 736, 528, 776, 250 },
 { 0x24, kRoughGap, 544, 736, 624, 776, 250 },
 { 0x24, kRoughGap, 736, 736, 1008, 776, 250 },
+{ 0x24, kRoughLevel, 620, 600, 0, 0, 152 },   /* the halls above the chasm: a wall as tall as the way one falls */
 { 0x24, kRoughCard, 784, 1088, 800, 1164, 1, 1 << 7 },   /* a column at the wall's end in one piece: its foot stood beside the shaft */
 { 0x24, kRoughCard, 800, 576, 832, 600, 0, 1 << 7 },   /* a stone plate, as in 0x29: it was a box with a curled rim */
 { 0x24, kRoughFlat, 800, 608, 832, 624, 0 },   /* and the edge of the floor before it */
@@ -464,7 +467,11 @@
 { 0x29, kRoughGap, 288, 172, 384, 276, 250 },
 { 0x29, kRoughGap, 384, 144, 560, 276, 250 },
 { 0x2D, kRoughHall, 0, 0, 0, 0, 104 },
-{ 0x2D, kRoughGap, 256, 604, 304, 712, 250 },
+{ 0x2D, kRoughGap, 240, 604, 304, 712, 250 },   /* two shafts, down which one falls from the galleries into the halls below */
+{ 0x2D, kRoughGap, 952, 604, 1000, 718, 250 },
+{ 0x2D, kRoughLevel, 600, 560, 0, 0, 146 },   /* so the galleries and all that stairs join to them lie a storey higher, */
+{ 0x2D, kRoughLevel, 600, 900, 0, 0, 34 },   /* the two halls below them on the ground, */
+{ 0x2D, kRoughLevel, 140, 900, 0, 0, 52 },   /* and the western one a few steps up */
 { 0x2F, kRoughFlat, 288, 432, 352, 448, 0 },   /* a plank across a dug hole, */
 { 0x2F, kRoughFlat, 176, 560, 272, 576, 0 },
 { 0x2F, kRoughCut, 254, 369, 240, 448, 20 },   /* and the holes, where bones were dug up */
@@ -610,6 +617,8 @@
 { 0x1F, kRoughTube, 80, 240, 128, 320, 0, 1 << 4 },
 { 0x1F, kRoughTube, 144, 240, 192, 320, 0, 1 << 4 },
 { 0x1F, kRoughTube, 208, 240, 256, 320, 0, 1 << 4 },
+{ 0x1F, kRoughPlane, 72, 112, 264, 160, 76, 0 },   /* who leaps up there is on no plane, and stands on them */
+{ 0x1F, kRoughPlane, 72, 224, 264, 272, 76, 0 },
 { 0x0E, kRoughBlock, 192, 240, 352, 304, 16 },   /* the table, */
 { 0x19, kRoughBlock, 400, 480, 480, 528, 24 },   /* two statues, each on its plinth */
 { 0x19, kRoughCard, 408, 400, 468, 503, 24, 1 << 4 },
@@ -1562,7 +1571,7 @@
 { 0x2D, kRoughCard, 176, 1392, 208, 1424, 28, 1 << 3 | 1 << 7 },
 { 0x2D, kRoughCard, 256, 1392, 288, 1424, 28, 1 << 3 | 1 << 7 },
 { 0x2D, kRoughFlat, 336, 1392, 1040, 1536, 34 },   /* the black south of the hall is level with its floor: striped patches hung under the heads */
-{ 0x2D, kRoughFlat, 80, 1424, 304, 1536, 114 },
+{ 0x2D, kRoughFlat, 80, 1424, 304, 1536, 52 },
 { 0x2D, kRoughFlat, 1312, 1392, 1520, 1536, 0 },
 { 0x2D, kRoughFlat, 1520, 1392, 1600, 1536, 34 },
 { 0x2D, kRoughBlock, 384, 736, 512, 864, 104 },   /* the same niches further north */
@@ -1822,6 +1831,9 @@
 { 0x09, kRoughCard, 96, 368, 144, 400, 0, 1 << 2 },
 { 0x09, kRoughCard, 368, 352, 416, 368, 0, 1 << 2 },
 { 0x09, kRoughCard, 368, 368, 416, 400, 0, 1 << 2 },
+{ 0x09, kRoughSparks, 160, 184, 208, 272, 0 },   /* rubble beside the pit that opens in the story: it stood as two walls */
+{ 0x09, kRoughSparks, 304, 184, 352, 272, 0 },
+{ 0x09, kRoughPost, 208, 128, 304, 160, 204 },   /* the head of the sphinx stands upright on its base: it was drawn out into a pillar */
 { 0x32, kRoughCard, 256, 32, 320, 64, 64, 1 << 7 },   /* the two crates on top of the fence: they lay back as slanting streaks */
 { 0x32, kRoughHeaven, 64, 32, 224, 80, 1 },   /* the cinema sign keeps its painted light: the lamps beside it bleached it to white */
 { 0x23, kRoughHeaven, 480, 0, 496, 672, 0 },   /* the black outside in the east: lamps lit it, so it was a brown band */

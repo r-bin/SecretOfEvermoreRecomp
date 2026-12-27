@@ -110,14 +110,82 @@ static void Doors(const M3dWorld *w, const int *place, int places, const int *si
     free(done);
 }
 
-void M3dLevels(M3dWorld *w)
+/* Measured again while somebody is in the room, a place keeps the height it had: a gate that shuts behind him cuts the way to the ground, and
+ * his hall would leap from 36 to 72. What most of its floor says counts. */
+static void KeepPlaces(M3dWorld *w, const int *place, int places)
+{
+    enum { kMost = 2 * (int)kHighest };
+    static struct { float *level; int nodes; } was;
+    const int n = w->nodes_w * w->nodes_h;
+    int *votes = w->again && was.nodes == n ? malloc((2 * kMost + 1) * sizeof *votes) : NULL;
+    for (int p = 1; votes && p <= places; p++) {
+        int best = kMost, all = 0;
+        memset(votes, 0, (2 * kMost + 1) * sizeof *votes);
+        for (int i = 0; i < n; i++) {
+            if (place[i] != p || isnan(was.level[i])) continue;
+            const int k = kMost + (int)lrintf(was.level[i] - w->level[i]);
+            if (k >= 0 && k <= 2 * kMost && ++votes[k] > votes[best]) best = k;
+            all++;
+        }
+        for (int i = 0; best != kMost && votes[best] * 2 > all && i < n; i++) if (place[i] == p) w->level[i] = M3dClamp(w->level[i] + (float)(best - kMost), 0, kMost);
+    }
+    free(votes);
+    if (was.nodes != n) free(was.level), was.level = malloc((size_t)n * sizeof *was.level), was.nodes = was.level ? n : 0;
+    for (int i = 0; i < was.nodes; i++) was.level[i] = w->walk[i] ? w->level[i] : NAN;
+}
+
+/* Somebody falls down a shaft: the way is open to him, and as floor it put the hall below on the height of the gallery above. */
+static void CutShafts(M3dWorld *w, int room)
+{
+    int next = 0;
+    for (const M3dRough *l; (l = M3dRoughOf(room, &next));)
+        for (int y = l->y0 / kM3dNode; l->kind == kRoughGap && l->v > 0 && y < l->y1 / kM3dNode && y < w->nodes_h; y++)
+            for (int x = l->x0 / kM3dNode; x < l->x1 / kM3dNode && x < w->nodes_w; x++) w->walk[y * w->nodes_w + x] = 0;
+}
+
+/* The storey of a place no stairs and no door join to the others: a line names one point of it and its height (kRoughLevel). */
+static void Storeys(M3dWorld *w, int room, const int *place)
+{
+    const int n = w->nodes_w * w->nodes_h;
+    int next = 0;
+    for (const M3dRough *l; (l = M3dRoughOf(room, &next));) {
+        const int at = l->y0 / kM3dNode * w->nodes_w + l->x0 / kM3dNode;
+        if (l->kind != kRoughLevel || at >= n || !place[at]) continue;
+        const float up = (float)l->v - w->level[at];
+        const int own = place[at];
+        for (int i = 0; i < n; i++) if (place[i] == own) w->level[i] = M3dClamp(w->level[i] + up, 0, 2 * kHighest);
+    }
+}
+
+/* The edge of a shaft is floor until the shaft falls (M3dGaps), also where a wall ends there: as high as the floor beside that wall, which stands on it. */
+static void ShaftLevels(M3dWorld *w, int room)
+{
+    const int gw = w->nodes_w;
+    int next = 0;
+    for (const M3dRough *l; (l = M3dRoughOf(room, &next));) {
+        const int x0 = l->x0 / kM3dNode, x1 = l->x1 / kM3dNode < gw ? l->x1 / kM3dNode : gw, y0 = l->y0 / kM3dNode;
+        if (l->kind != kRoughGap || l->v <= 0 || y0 < 1 || y0 >= w->nodes_h) continue;
+        const float *edge = w->level + (y0 - 1) * gw;
+        const uint8_t *open = w->walk + (y0 - 1) * gw;
+        for (int x = x0; x < x1; x++) {
+            int near = -1;
+            for (int d = 0; near < 0 && d < x1 - x0; d++) near = x - d >= x0 && open[x - d] ? x - d : x + d < x1 && open[x + d] ? x + d : -1;
+            if (near >= 0) w->walk[y0 * gw + x] = 1, w->level[y0 * gw + x] = edge[near];
+        }
+    }
+}
+
+void M3dLevels(M3dWorld *w, int room)
 {
     const int n = w->nodes_w * w->nodes_h;
     uint8_t *seen = calloc((size_t)n, 1);
     int *floor = malloc((size_t)n * sizeof *floor), *stairs = malloc((size_t)n * sizeof *stairs), *place = calloc((size_t)n, sizeof *place), *shut = malloc((size_t)n * sizeof *shut), any = 0, places = 0;
     memset(w->level, 0, (size_t)n * sizeof *w->level);
     for (int i = 0; i < w->cells_w * w->cells_h && !any; i++) any = StairsOf(w->collision[i]);
+    int next = 0;
+    for (const M3dRough *l; (l = M3dRoughOf(room, &next));) any |= w->storeys |= l->kind == kRoughLevel;
     if (any && seen && floor && stairs && place && shut) {
+        if (w->storeys) CutShafts(w, room);
         for (int i = 0; i < n; i++) if (w->walk[i] && !seen[i] && !Stairs(w, i)) Walk(w, i, seen, place, ++places, floor, stairs, shut);
         float low = 0;
         for (int i = 0; i < n; i++) if (w->level[i] < low) low = w->level[i];
@@ -128,10 +196,13 @@ void M3dLevels(M3dWorld *w)
         if (move && size) Doors(w, place, places, size, move);
         for (int i = 0; move && i < n; i++) if (place[i]) w->level[i] = M3dClamp(w->level[i] + move[place[i]], 0, 2 * kHighest);
         free(move), free(size);
+        Storeys(w, room, place);
         /* A climb ends at kHighest, up or down. */
         int count[321] = { 0 }, usual = 0;
         for (int i = 0; i < n; i++) if (seen[i] == 1 && ++count[(int)w->level[i]] > count[usual]) usual = (int)w->level[i];
         for (int i = 0; i < n; i++) if (seen[i] == kLoose) w->level[i] = (float)usual;
+        KeepPlaces(w, place, places);
+        if (w->storeys) ShaftLevels(w, room);
     }
     free(seen);
     free(floor);
