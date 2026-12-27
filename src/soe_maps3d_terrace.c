@@ -396,17 +396,26 @@ void M3dRavine(M3dWorld *w, int room, const uint16_t *vram, uint32_t tiles1, uin
         if (l->kind != kRoughEdge) continue;
         for (int x = l->x0 / kM3dNode; x < l->x1 / kM3dNode && x < w->nodes_w; x++) {
             const float rim = (float)l->y0 + (float)(l->y1 - l->y0) * (float)(x * kM3dNode + 2 - l->x0) / (float)(l->x1 - l->x0);
-            int dark = 0, edge = (int)rim / kM3dNode * w->nodes_w + x;
+            int dark = 0, full = 0, edge = (int)rim / kM3dNode * w->nodes_w + x, y0 = (int)rim / kM3dNode, y_end = w->nodes_h;
             while (edge >= w->nodes_w && !w->walk[edge]) edge -= w->nodes_w;      /* it falls from the floor behind it, which goes on up to the rim */
             const float top = w->level[w->walk[edge] ? edge : (int)rim / kM3dNode * w->nodes_w + x];
-            for (int i = edge + w->nodes_w; i < (int)rim / kM3dNode * w->nodes_w; i += w->nodes_w) w->low[i] = w->high[i] = top, hangs[i] = 0;
-            for (int y = (int)rim / kM3dNode; y < w->nodes_h; y++) {
-                const int i = y * w->nodes_w + x, cell = (y >> 2) * w->cells_w + (x >> 2);
+            for (int i = edge + w->nodes_w; i < y0 * w->nodes_w; i += w->nodes_w) w->low[i] = w->high[i] = top, hangs[i] = 0;
+            for (int y = y0; y < w->nodes_h; y++) {
+                const int cell = (y >> 2) * w->cells_w + (x >> 2);
                 int none = 0;
                 for (int k = 0; k < 16; k++) { const int px = (x & 3) * 4 + (k & 3), py = (y & 3) * 4 + (k >> 2); none += !M3dWorldDot(vram, tiles1, w->bg1[cell], px, py) && !M3dWorldDot(vram, tiles2, w->bg2[cell], px, py); }
-                if (dark && !none) break;
-                dark |= none;
+                if (full && none < 16) { y_end = y - 1; break; }
+                if (dark && !none) { y_end = y; break; }
+                dark |= none > 0;
+                full |= none == 16;
+            }
+            for (int y = y0; y < y_end; y++) {
+                const int i = y * w->nodes_w + x;
                 w->low[i] = w->high[i] = top - M3dClamp((float)(y * kM3dNode + 2) - rim, 0, l->v), hangs[i] = 0;
+            }
+            if (full && y_end < w->nodes_h && y_end >= y0) {
+                const int i = y_end * w->nodes_w + x;
+                w->low[i] = w->high[i] = top, hangs[i] = 0;
             }
         }
     }

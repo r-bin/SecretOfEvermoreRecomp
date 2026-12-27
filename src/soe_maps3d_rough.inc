@@ -720,9 +720,6 @@
 { 0x4F, kRoughFlat, 272, 272, 312, 304, 96 },   /* under a flower */
 { 0x4F, kRoughFlat, 384, 256, 416, 288, 96 },   /* a dry bush at the foot of the ledge */
 { 0x4F, kRoughFlat, 408, 200, 432, 224, 96 },
-{ 0x4F, kRoughBlock, 192, 144, 448, 160, 0 },   /* the near rim of the ravine and a strip of the dark before it lie level: so the drop begins in the black and no longer pulls the ground into folds */
-{ 0x4F, kRoughBlock, 304, 160, 336, 168, 0 },
-{ 0x4F, kRoughBlock, 352, 160, 376, 168, 0 },
 { 0x6B, kRoughTree, 16, 0, 112, 58, 0, 1 << 2 },   /* crowns over the ravine */
 { 0x6B, kRoughTree, 160, 50, 232, 126, 0, 1 << 2 },
 { 0x6B, kRoughTree, 224, 80, 304, 170, 0, 1 << 2 },

@@ -18,9 +18,9 @@ Rating scale (strict): **5** nothing to do · **4** small stains · **3** visibl
 | Metric | Count |
 |---|---:|
 | Reviewed / Total | **127 / 127** |
-| Fixed & verified this audit | 21 |
-| Rating 5 / 4 / 3 / 2 / 1 (new strict, by Look) | 5 / 29 / 87 / 6 / 0 |
-| Rating 5 / 4 / 3 / 2 / 1 (new strict, by Net) | 5 / 38 / 65 / 19 / 0 |
+| Fixed & verified this audit | 22 |
+| Rating 5 / 4 / 3 / 2 / 1 (new strict, by Look) | 5 / 29 / 88 / 5 / 0 |
+| Rating 5 / 4 / 3 / 2 / 1 (new strict, by Net) | 5 / 39 / 64 / 19 / 0 |
 | Tiers: T1 (`After=3`) / T2 (`After=4`) / T3 (`Judge=4`) / T4 (flat/test) | 42 / 72 / 8 / 5 |
 
 ## Complete 127-room queue (worst → best)
@@ -41,7 +41,7 @@ Rating scale (strict): **5** nothing to do · **4** small stains · **3** visibl
 | 12 | `0x2F` | 2/3 | 0/1141/46 | reviewed | 3 | 2 | 0 mag / 0 red; N river cliff fans; jagged awning edges | kRoughTree h=64 turns woods into Lego brick cubes | Bone carts flat cards; awnings need slant roofs | Strong hearth/lamp; stepped bush shadows; still river | Boy clipped at N river edge; pits crisp | Razor-flat forest cube walls; cliff smear | S renderer-code (tree.c/water.c) + needs-model |
 | 13 | `0x2D` | 2/3 | 0/989/138 | reviewed | 2 | 3 | Dividing wall cuts Boy/Dog (838,874); 138 px wall jumps | Dividing wall/pillar heads/niches need cuboids | Torches/statues/urn/green orb detach | Unexplained dark square shadow (838,874, 5 humps) | Hidden passage blind; south void OK | Near-black streaked outer & dividing walls | M needs-model + quick-fix (flatten 5 humps) |
 | 14 | `0x01` | 2/3 | 0/697/38 | reviewed | 3 | 3 | Orange border jumps (x<0, max 38); balcony yellow hatching | Hut great; bridges & balcony need deck cuboids | Mossy boulders low; reeds crisp | Cyan/yellow lamp hotspots on water; plant planks | Clean water widescreen extension | Jagged balcony underside/stilts | M renderer-code (water lamp/plants) + quick-fix |
-| 15 | `0x4F` | 2/3 | 0/569/53 | reviewed | 3 | 2 | Black sawtooth ravine ribbon + grey rim; Dog floats (214,62) | Ravine needs sheer 90° cliff faces; east ledge box | Blue flowers flat (should stand up) | Milky white/cyan beach bloom; sharp box shadow | Ravine rim overhang reveals black sawtooth | Stretched W ravine wall joint (192,100..140) | M needs-model (cliffs.mts) + systemic |
+| 15 | `0x4F` | 2/3 | 0/569/53 | fixed+verified | 4 | 3 | Razor-straight ravine black bar & pale grey shelf gone (`M3dRavine()` stops 1 pure-black node north of scalloped rim; obsolete `kRoughBlock` removed); 0 holes/tears, 1111 jumps, 58 tall, worst 80 px | Clean vertical ravine drop; east ledge dark box (`384..400,300..352`) remains | Blue flowers flat (Bug 6) | Natural beach/cave light; Bug 64 shoreline rings remain | Beach widescreen clean; ravine chasm follows scalloped contour | Natural craggy ravine lip; no stretched brown teeth | S+R fixed (`terrace.c` + `rough.inc`, `flat` 0.00%, 3.4 ms/f) |
 | 16 | `0x00` | 2/3 | 0/443/98 | reviewed | 2 | 3 | 3 px magenta tear NE wall (cell 1); red jumps max 98 | Laser pipe bases boxy (need round cylinders) | Red vents/turbines & floor sphere pop OK | Lamp leaks thru solid E wall (590,754); laser great | Minor loose grate strip south of gate | 1-px ladder grate tops; black streaked sides | M renderer-code (wall occlusion/sides) + quick-fix |
 | 17 | `0x5E` | 2/3 | 0/394/96 | fixed+verified | 3 | 3 | 33 px south border tears fixed (L1700/1703 828→832, 0.00% flat) | Crate pyramid merged mound (needs 3D crates) | Stacked crates/barrel/banner/banisters detach | Lamp leaks thru solid W wall (2,702) | Stairwell pit needs dark shaft (bug 124) | Wide blank/streaked outer wall slabs | R quick-fix landed + M needs-model |
 | 18 | `0x72` | 2/3 | 0/393/32 | reviewed | 3 | 3 | Black slab swallows NW corridor (318,318); clipped torch; alcove posts | Pillars/alcove corner double-posts need cuboids | Twin torches/banner/chairs/tiny trees | Lamp blowout in stained glass & pillar; toothed rims | Lifted slab hides courtyard behind it | Shadowed pillar sides near void merge black | M quick-fix (alcove posts/torch) + renderer-code |
@@ -200,7 +200,8 @@ Rating scale (strict): **5** nothing to do · **4** small stains · **3** visibl
 | W2.5 | `fc2a7fc` | R (`2b/shape.json`+`rough.inc`) | `0x2B` | Add `kRoughTree` over NW wood `0..96,16..224` & widen `ground-west` `x=48→0` under `pillar-slab-32-277` | `survey.mts 2b`: jumps **1487→888 (−40%)**, tall **91→22 (−76%)**, 0 red px, 0 black plank, `flat` `0.00%` |
 | W2.6 | `a8089b6` | S+R (`faces.c`+`mk7c.mjs`+`rough.inc`) | `0x7C` | Fix `M3dFacesTall()` returning 0; add `north-wall`, battered `east-wall-hi/lo`, `south-tip-*` + `gone` & extend E crown `y=176→160` | `survey.mts 7c`: jumps **20357→14169 (−30%)**, tall **1117→567 (−49%)**, worst **200→119 px**, 6.5→3.6 ms/f, `flat` `0.00%` |
 | W2.7 | `bac486f` | R (`78/shape.json`+`rough.inc`) | `0x78` | 4 plumb BG1 curtain `kRoughCard v=1`; extend `gallery`/`north` to `0..496`; override 6 S flame cells to `lower-front` plane | `survey.mts 78`: jumps **3449→1241 (−64%)**, tall **148→97 (−34%)**, worst **171→97 px**, 0 tears, `flat` `0.00%` |
-| W2.8 | pending | R (`59/gen.mts`+`shapes.inc`) | `0x59` | Lower both 24 px `alone` pillars (`of[985*W+215]`, `of[1240*W+250]`) from `HIGH (96)` to `PATH + 24 (72)` to remove 24–30 px backward overhang; downgrade Bug 153 (`y=2` clip) | `survey.mts 59`: 0 tears, jumps **12368→12363** (`176,960` 213→208), P7/P8 diff 3.6%/1.7% (others 0.0%), `flat` `0.02%`, `rooms-3d.test.mts` 14/14 |
+| W2.8 | `531576d` | R (`59/gen.mts`+`shapes.inc`) | `0x59` | Lower both 24 px `alone` pillars (`of[985*W+215]`, `of[1240*W+250]`) from `HIGH (96)` to `PATH + 24 (72)` to remove 24–30 px backward overhang; downgrade Bug 153 (`y=2` clip) | `survey.mts 59`: 0 tears, jumps **12368→12363** (`176,960` 213→208), P7/P8 diff 3.6%/1.7% (others 0.0%), `flat` `0.02%`, `rooms-3d.test.mts` 14/14 |
+| W2.9 | pending | R/S (`terrace.c`+`rough.inc`) | `0x4F` | Tighten `M3dRavine()` (`kRoughEdge` used by `0x4F` only) to stop 1 pure-black node (`none==16`) north of scalloped rim with partial-void fallback; remove 3 obsolete `kRoughBlock` lines (`723-725`) | `4f` P1–3 straight black bar & grey shelf gone (7.3/6.5/4.1% diff, P4–9 0.0%), 0 tears, `flat` `0.00%`, `3.4 ms/f`, `rooms-3d.test.mts` 14/14 |
 
 ## Wave-by-wave detailed findings
 
