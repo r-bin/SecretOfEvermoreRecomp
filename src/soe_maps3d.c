@@ -19,7 +19,8 @@
  * SOE_MAPS3D_DEBUG=1 (the keys), SOE_MAPS3D_VIEW=game|grid|shape|bones, SOE_MAPS3D_LAMPS=on, SOE_MAPS3D_KEYS=<frame>:<key>,...,
  * SOE_MAPS3D_WEATHER, _SUN, _THUNDER and so on: one for each option of the weather and the air (Wish), SOE_MAPS3D_SEED=<n> the same weather each time,
  * SOE_MAPS3D_ROOMS=every|handmade, SOE_MAPS3D_SCALE=1..4 (dots per game pixel), SOE_MAPS3D_LOG=1|2,
- * SOE_MAPS3D_SHOT=<dir> with SOE_MAPS3D_SHOT_FRAMES=<n,n,...>: <n>-{game,field,window,present}-<width>.bgrx.
+ * SOE_MAPS3D_SHOT=<dir> with SOE_MAPS3D_SHOT_FRAMES=<n,n,...>: <n>-{game,field,window,present}-<width>.bgrx; SOE_MAPS3D_SHOT_KINDS=game,window only these,
+ * SOE_MAPS3D_TRACK=<file>: what the camera and everybody did, a line a frame (soe_maps3d_camera.h), SOE_MAPS3D_FRAMES=<from>-<to>,... only these frames.
  */
 #include "soe_maps3d.h"
 
@@ -39,6 +40,7 @@
 #include "soe_maps3d_light.h"
 #include "soe_maps3d_beam.h"
 #include "soe_maps3d_bones.h"
+#include "soe_maps3d_camera.h"
 #include "soe_maps3d_smoke.h"
 #include "soe_maps3d_model.h"
 #include "soe_maps3d_water.h"
@@ -271,7 +273,7 @@ static void DebugKeys(unsigned number)
 /* ---- what this frame is drawn with ------------------------------------------------------------ */
 
 /* Someone who has sprites: feet and height in room pixels, the sprite records of the body and the shadow. */
-typedef struct Owner { int16_t x, y, z; uint32_t body, shadow; int shot, plane, stand_in; } Owner;
+typedef struct Owner { int16_t x, y, z; uint32_t body, shadow; int shot, plane, stand_in; uint32_t id; } Owner;
 /* shot: projectile slot + 1; plane: the collision plane it is on, -1 none; stand_in: nobody, a script plays an effect on it */
 typedef struct Owners { int count; Owner o[kMaxOwners]; } Owners;
 
@@ -328,7 +330,7 @@ static void AddEntity(Owners *o, uint32_t e)
 {
     if (o->count >= kMaxOwners) return;
     o->o[o->count++] = (Owner){ (int16_t)W(e + 0x1A), (int16_t)W(e + 0x1C), (int16_t)((int16_t)W(e + 0x1E) >> 4), Long(e + 0x06), Long(e + 0x09), 0, W(e + 0x18) >> 4 & 3,
-                                W(e + 0x60) == kStandInRecord };
+                                W(e + 0x60) == kStandInRecord, e };
 }
 
 static void ReadOwners(Owners *o)
@@ -343,7 +345,7 @@ static void ReadOwners(Owners *o)
     for (uint32_t p = kProjectiles; p < kProjectiles + kProjectileCount * kProjectileStride; p += kProjectileStride, shot++)
         if (W(p + 0x10) && o->count < kMaxOwners)
             o->o[o->count++] = (Owner){ (int16_t)((int16_t)W(p + 0x14) >> 4), (int16_t)((int16_t)W(p + 0x16) >> 4),
-                                        (int16_t)((int16_t)W(p + 0x18) >> 4), Long(p + 0x06), 0, shot, -1, 0 };
+                                        (int16_t)((int16_t)W(p + 0x18) >> 4), Long(p + 0x06), 0, shot, -1, 0, p };
 }
 
 void SoeMaps3dPrepareFrame(int drawable_h, int frame_w, int frame_h)
@@ -456,7 +458,20 @@ static int Log(void) { const char *v = getenv("SOE_MAPS3D_LOG"); return v && ato
 static int Every(void) { const char *v = getenv("SOE_MAPS3D_EVERY"); return v && atoi(v) > 1 ? atoi(v) : 1; }
 /* SOE_MAPS3D_WHOLE=1 builds the whole room at once, far too much to play with: one picture says how the net is all over it. */
 static int Whole(void) { const char *v = getenv("SOE_MAPS3D_WHOLE"); return v && atoi(v); }
-static float Ease(float part) { return Every() == 1 ? part : 1 - powf(1 - part, (float)Every()); }
+/* SOE_MAPS3D_FRAMES=<from>-<to>,... draws only these, in rising order: a long recording is looked at in places. In the others the camera moves on, but the picture stays the game's. */
+static int Left(unsigned number)
+{
+    static const char *at;
+    static unsigned from, to;
+    static int asked;
+    if (!asked) asked = 1, at = getenv("SOE_MAPS3D_FRAMES"), from = 1, to = 0;
+    if (!at) return 0;
+    while (*at && number > to) {
+        if (sscanf(at, "%u-%u", &from, &to) != 2) { at = ""; break; }
+        at = strchr(at, ',') ? strchr(at, ',') + 1 : "";
+    }
+    return number < from || number > to;
+}
 
 /* The hand-made model of the room as it is now; 0: there is none, or the room does not look as its profile says. */
 static int UpdateHandmade(void)
@@ -1005,6 +1020,28 @@ static float Whitened(void)
     return M3dSmoothstep((float)(darkest - 3) / 12);
 }
 
+/* A flash that burns every colour of the room away: the game's picture is one white sheet, and behind it the game swaps the room (the laboratory of 1995 for that of the
+ * flashback). Shading would show the room as a chalk model, and the swap with it. */
+static float s_burnt;
+static void BurnOut(int w, int h)
+{
+    enum { kFrom = 20, kAll = 29 };
+    int least = 31;
+    for (int i = 16; i < 128; i++) {
+        const uint16_t c = s_now.cgram[i];
+        if (!(i & 15)) continue;
+        for (int k = 0; k < 15; k += 5) if ((c >> k & 31) < least) least = c >> k & 31;
+    }
+    s_burnt = M3dSmoothstep((float)(least - kFrom) / (kAll - kFrom));
+    const uint32_t much = (uint32_t)(256 * s_burnt), white = (uint32_t)s_now.brightness[31];
+    if (!much) return;
+    for (size_t k = 0; k < (size_t)w * (size_t)h; k++) {
+        uint32_t c = s_window[k], out = c & 0xFF000000u;
+        for (int b = 0; b < 24; b += 8) { const uint32_t v = c >> b & 255; out |= (v * (256 - much) + white * much) >> 8 << b; }
+        s_window[k] = out;
+    }
+}
+
 /* How bright grey smoke is: as the room, darker where fires are its only light. */
 static float s_grey = 0.6f;
 
@@ -1050,7 +1087,7 @@ static void LightUp(const M3dCamera *camera, int w, int h)
     if (!s_hole.on) l.ambient = fmaxf(l.ambient, (mood.lone * 0.95f - 0.5f * l.sun) / fmaxf(l.sky_rgb[0], fmaxf(l.sky_rgb[1], l.sky_rgb[2])));
     l.air = !s_world.flat && M3dAirFind(M3dSkyNow(), &s_world, camera, &l);
     /* What is white already gets no lamp on top: the flash burned everything round the Boy away. */
-    const float white = Whitened();
+    const float white = l.white = Whitened();
     if (white > 0) l.power *= 1 - 0.9f * white, l.sun *= 1 - white, l.ambient += (1 - l.ambient) * white;
     s_grey = 0.62f * (l.ambient + 0.5f * l.sun);
     l.sheen = 18.0f * (float)s_now.brightness[31] / 255;
@@ -1115,8 +1152,8 @@ static uint32_t SpriteColour(int sx, int sy)
 
 /* The same with the room's depth: what is seen at each dot of the finished picture says whether it hides one at this depth (M3dAs). Not
  * the game's layers: they say it for the flat picture, where things are elsewhere. Whom one plays (`lost`: the game shows this dot of them) shimmers through
- * what stands before them: a wall that rises in 3D would swallow them where the flat picture shows them whole. */
-static void FillBehind(int x0, int y0, int x1, int y1, uint32_t c, float depth, int above, int shown, int id, int lost, int w, int h)
+ * what stands before them: a wall that rises in 3D would swallow them where the flat picture shows them whole. `rise`: so much higher the slope they stand on is in this column. */
+static void FillBehind(int x0, int y0, int x1, int y1, uint32_t c, float depth, float rise, int above, int shown, int id, int lost, int w, int h)
 {
     /* Where nobody described the ground its height is a guess, and the game never draws it over anybody. */
     const float kRoofReach = 12, kThingSlack = 6, kGroundSlack = s_world.described && s_shown == &s_world_model ? 56 : 1e6f;
@@ -1127,7 +1164,8 @@ static void FillBehind(int x0, int y0, int x1, int y1, uint32_t c, float depth, 
         const uint32_t is = s_window[o] >> 24;
         /* Nothing was built here: the game's picture decides. In a hand-made hut the black round the floor is no mask: nobody hides in it. */
         if (s_depth[o] >= 1e8f && !shown && s_shown != &s_model) continue;
-        const float slack = s_id[o] ? 0 : is == kM3dIsThing ? kThingSlack : is == kM3dIsGround || above ? kGroundSlack : -kRoofReach;
+        float slack = s_id[o] ? 0 : is == kM3dIsThing ? kThingSlack : is == kM3dIsGround || above ? kGroundSlack : -kRoofReach;
+        if (rise > 0 && !s_id[o]) slack = fmaxf(slack, 2 * rise + 4);
         if (s_depth[o] < depth - slack) {
             if (lost && !s_id[o]) s_window[o] = is << 24 | ((s_window[o] >> 1 & 0x7F7F7F) + (s_window[o] >> 3 & 0x1F1F1F)) + ((c >> 2 & 0x3F3F3F) + (c >> 3 & 0x1F1F1F));
             continue;
@@ -1158,6 +1196,16 @@ static void Hang(void)
                 s_hangs[i] = fmaxf(s_hangs[i], (float)((y + 1) * kM3dNode) + (s_world.cover[n] ? fmaxf(s_world.high[n], s_world.low[n]) : s_world.low[n]));
             }
     }
+}
+
+/* On stairs that run sideways the steps beside someone's feet lie higher: they would cover half of whoever goes up or down there. How much higher the floor is in this column; 0: level,
+ * or a wall and no slope. */
+static float RiseAt(const Owner *o, int x, float level)
+{
+    const int far = abs(x - o->x);
+    if (s_shown != &s_world_model || s_world.flat || !far || far > 32) return 0;
+    const float rise = M3dWorldLevelOn(&s_world, x, o->y, o->plane) - level, near = M3dWorldLevelOn(&s_world, (x + o->x) / 2, o->y, o->plane) - level;
+    return rise > 0 && rise <= 1.25f * (float)far + 2 && near > 0 ? rise : 0;
 }
 
 static void DrawSprites(const M3dCamera *camera, int w, int h)
@@ -1198,7 +1246,7 @@ static void DrawSprites(const M3dCamera *camera, int w, int h)
                 for (int k = 0; k < 24; k += 8) mixed |= (uint32_t)((float)(water >> k & 255) * (1 - left) + (float)(colour >> k & 255) * left) << k;
                 colour = mixed;
             }
-            if (deep) FillBehind(Round(x0), Round(y0), Round(x1), Round(y1), colour, d, s_sprites.priority[sy][sx] == 3, shown, id, shown && owner < 2, w, h);
+            if (deep) FillBehind(Round(x0), Round(y0), Round(x1), Round(y1), colour, d, RiseAt(&s_now.owners.o[owner], (int)x, level + wades), s_sprites.priority[sy][sx] == 3, shown, id, shown && owner < 2, w, h);
             else Fill(Round(x0), Round(y0), Round(x1), Round(y1), colour, d, id, w, h);
         }
 }
@@ -1247,7 +1295,8 @@ static void KeepWindows(const uint32_t *field, int hud_line, int w, int h)
 
 static void Shot(const char *name, const uint32_t *px, int w, int h, unsigned number)
 {
-    const char *dir = getenv("SOE_MAPS3D_SHOT"), *frames = getenv("SOE_MAPS3D_SHOT_FRAMES");
+    const char *dir = getenv("SOE_MAPS3D_SHOT"), *frames = getenv("SOE_MAPS3D_SHOT_FRAMES"), *kinds = getenv("SOE_MAPS3D_SHOT_KINDS");
+    if (kinds && *kinds && !strstr(kinds, name)) return;
     for (const char *p = frames; dir && p && *p; p++) {
         if ((p != frames && p[-1] != ',') || strtoul(p, NULL, 10) != number) continue;
         char path[512];
@@ -1316,68 +1365,37 @@ static int GameShowsHim(void)
     return 0;
 }
 
-/* The Boy's floor, eased: on stairs the picture's size would jump. */
-static float ViewLevel(float distance)
+/* What the camera has to know of this frame (soe_maps3d_camera.c). */
+static M3dFilm Film(float distance)
 {
-    static float level;
-    static int room = -1;
     const Owners *o = &s_now.owners;
-    if (s_shown != &s_world_model || !o->count) return 0;
-    /* In a scene the camera goes its own way, and what it shows (a balcony, a roof) counts, not where the Boy waits. He is 40 tall; if the game hides
-     * him (in 0x03 he is inside the house) he counts less the further the camera climbs, or the view would jump when he is all out of it. */
-    const float bx = o->o[0].x - (float)s_now.scroll_x, by = o->o[0].y - (float)s_now.scroll_y;
-    const int cx = (s_now.scroll_x + 128) / kM3dNode, cy = (s_now.scroll_y + kLines / 2) / kM3dNode;
-    float away = bx < -40 || bx > 296 || by < -40 || by > kLines + 40 ? 1 : by > kLines / 2 + 40 && !GameShowsHim() ? M3dClamp((by - kLines / 2 - 40) / 64, 0, 1) : 0;
-    if (cx < 0 || cy < 0 || cx >= s_world.nodes_w || cy >= s_world.nodes_h) away = 0;
-    const float his = LevelOf(&o->o[0]);
-    float to = away > 0 ? his + (s_world.low[cy * s_world.nodes_w + cx] - his) * away : his;
-    /* Keep tall visible surfaces in front of the camera plane so nothing clips behind depth < 1 (e.g. upper mansion walls in 0x02/0x03). */
-    if (distance > 0 && s_world.low && s_world.nodes_w > 0 && s_world.nodes_h > 0) {
-        const float cz = (float)(s_now.scroll_y + kLines / 2), keep = distance * 0.5f;
-        const int extra = (s_drawn_w - 256) / 2;
-        const int x0 = s_now.scroll_x - extra > 0 ? (s_now.scroll_x - extra) / kM3dNode : 0;
-        const int x1 = (s_now.scroll_x + 256 + extra) / kM3dNode < s_world.nodes_w ? (s_now.scroll_x + 256 + extra) / kM3dNode : s_world.nodes_w - 1;
-        const int y0 = s_now.scroll_y > 0 ? s_now.scroll_y / kM3dNode : 0;
-        const int y1 = (s_now.scroll_y + kLines) / kM3dNode < s_world.nodes_h ? (s_now.scroll_y + kLines) / kM3dNode : s_world.nodes_h - 1;
-        float need = to;
-        for (int ny = y0; ny <= y1; ny += 2) {
-            const float row = (float)(ny * kM3dNode);
-            for (int nx = x0; nx <= x1; nx += 2) {
-                const float h = s_world.low[ny * s_world.nodes_w + nx];
-                if (!isfinite(h)) continue;
-                const float req = h + (row - cz - keep) * 0.5f;
-                if (req > need) need = req;
-            }
-        }
-        to = need;
-    }
-    level = room == s_now.room ? level + (to - level) * Ease(away > 0 ? 0.06f + 0.1f * M3dClamp(fabsf(to - level) / 200, 0, 1) : 0.15f) : to;      /* a pan up a house is fast */
-    room = s_now.room;
-    return level;
+    M3dFilm f = { .room = s_now.room, .scroll_x = s_now.scroll_x, .scroll_y = s_now.scroll_y, .wide = s_drawn_w, .scale = s_drawn_scale, .frames = Every(), .distance = distance,
+                  .world = s_shown == &s_world_model ? &s_world : NULL, .boy = o->count > 0, .bright = (float)s_now.brightness[31] / 255 };
+    if (f.boy) f.x = o->o[0].x, f.y = o->o[0].y, f.floor = LevelOf(&o->o[0]), f.seen = GameShowsHim();
+    return f;
 }
 
-/* At the room's border the game's camera stops, and what is near the picture's edge is drawn larger: the Boy left the picture before he reached the
- * exit. The view goes on with him, just so far that he is no nearer to the edge than the game shows him. Nothing new comes into view: there the
- * 3D picture ends sooner than the game's. */
-static void Follow(M3dCamera *c)
+/* Everybody in the picture, for the track: where the game shows them and where we do. */
+static void Track(unsigned number, const M3dFilm *film, const M3dCamera *camera, int w, int h)
 {
-    enum { kFoot = 98, kSide = 24, kGone = 24, kFade = 40 };      /* pixels: his foot below the middle; his body beside the edge; from the picture's edge on he counts less, and no more */
-    static float over_x, over_z;
-    static int room = -1;
-    const Owners *o = &s_now.owners;
-    float to_x = 0, to_z = 0;
-    if (c->distance > 0 && o->count) {
-        const float x = o->o[0].x - c->x, v = o->o[0].y - c->z, half = c->half_w / c->scale;
-        const float out = fmaxf(fmaxf(fabsf(x) - half, fabsf(v) - kLines / 2) - kGone, 0), counts = fmaxf(0, 1 - out / kFade);
-        const float seen = v * c->distance / (c->distance - fminf(v, c->distance / 2)), most = fmaxf(kFoot, v);
-        if (seen > most) to_z = (v - most * c->distance / (c->distance + most)) * counts;
-        const float s = c->distance / (c->distance - fminf(v - to_z, c->distance / 2)), edge = fmaxf(half - kSide, fabsf(x));
-        if (fabsf(x) * s > edge) to_x = (x - copysignf(edge / s, x)) * counts;
+    static int game[kMaxOwners + 1], here[256];
+    M3dActor actor[kMaxOwners];
+    int n = 0;
+    if (!M3dTracking()) return;
+    memset(game, 0, sizeof game), memset(here, 0, sizeof here);
+    for (int sy = 0; sy < kLines; sy++) for (int sx = 0; sx < 256; sx++)
+        if (s_sprites.owner[sy][sx] && s_sprites.dot[sy][sx] && SpriteColour(sx, sy)) game[s_sprites.owner[sy][sx]]++;
+    for (size_t k = 0; k < (size_t)w * (size_t)h; k++) here[s_id[k]]++;
+    for (int i = 0; i < s_now.owners.count; i++) {
+        const Owner *o = &s_now.owners.o[i];
+        const float level = LevelOf(o) - s_wades[i], up = (float)o->z + level;
+        M3dActor *a = &actor[n++];
+        float d;
+        *a = (M3dActor){ .id = o->id, .x = o->x, .y = o->y, .z = o->z, .plane = o->plane, .floor = level, .row = (float)(o->y - o->z - s_now.scroll_y), .game = game[i + 1], .here = here[i + 1] / (s_drawn_scale * s_drawn_scale) };
+        M3dProject(camera, o->x, up, (float)o->y + level, &a->sx, &a->sy, &d);
+        a->sx = (a->sx - camera->half_w) / camera->scale + 128, a->sy /= camera->scale, a->size = camera->distance > 0 ? camera->distance / d : 1;
     }
-    const float ease = room == s_now.room ? Ease(0.2f) : 1;
-    over_x += (to_x - over_x) * ease, over_z += (to_z - over_z) * ease;
-    room = s_now.room;
-    c->x += over_x, c->z += over_z;
+    M3dTrackFrame(number, film, camera, s_depth, w, h, (float)s_now.brightness[31] / 255 * (1 - s_burnt), actor, n);      /* a white sheet shows as little as a black one */
 }
 
 /* While measuring: the holes of a picture, those that lie in the room, and where most of them are. */
@@ -1427,6 +1445,7 @@ static void DrawBones(const M3dCamera *camera, int w, int h)
 void SoeMaps3dEndFrame(uint8_t *field, unsigned number)
 {
     DebugKeys(number);
+    if (field && !s_now.ready && Enabled()) M3dTrackFlat(number, W(kRoomId), "mode");
     if (!field || !s_now.ready || number % (unsigned)Every()) return;
     uint32_t *px = (uint32_t *)(void *)field;
     s_drawn_w = s_frame_w;
@@ -1438,14 +1457,14 @@ void SoeMaps3dEndFrame(uint8_t *field, unsigned number)
     ReadSprites(hud_line);
     Wade();
     if (Water()) FindFigures();
-    if (!UpdateModel() || !Buffers(w, h)) return;
+    if (!UpdateModel() || !Buffers(w, h)) { M3dTrackFlat(number, s_now.room, "room"); return; }
     NameRoom();                  /* before anyone asks for a sprite's colour: a new room has new arrays, and the old ones are gone */
     Took(kTimeModel);
 
     const float distance = Distance();
-    M3dCamera camera = { (float)(s_now.scroll_x + 128), (float)(s_now.scroll_y + kLines / 2), distance, (float)s_scale,
-                               (float)w / 2, (float)h / 2, ViewLevel(distance) };
-    Follow(&camera);
+    const M3dFilm film = Film(distance);
+    M3dCamera camera = M3dCameraOf(&film);
+    if (Left(number)) return;
     if (!M3dLookAt(s_shown, &camera, w, h)) return;
     if (s_shown == &s_world_model) {
         M3dWorldPaint(&s_world, &s_world_model, s_now.vram, s_now.tiles1, s_now.tiles2, &s_now.colours);
@@ -1460,6 +1479,7 @@ void SoeMaps3dEndFrame(uint8_t *field, unsigned number)
     if (s_lightable) FindLights(&camera);
     DrawSprites(&camera, w, h);
     LogSeen(number, w, h);
+    Track(number, &film, &camera, w, h);
     size_t dots = (size_t)w * (size_t)h;
     M3dParallel(Opaque, &dots);
     Took(kTimeSprites);
@@ -1468,6 +1488,7 @@ void SoeMaps3dEndFrame(uint8_t *field, unsigned number)
     if (s_lightable && !s_world.flat && painted && s_world.room == s_now.room) M3dBeamsDraw(s_window, s_depth, w, h, s_drawn_scale, &camera, (float)s_now.brightness[31] / 255);
     if (Airy()) DrawAir(&camera, w, h);
     if (s_now.veil && !s_hole.on && !bones) DrawVeil(w);
+    if (painted) BurnOut(w, h);
     Took(kTimeLight);
     if (s_lightable && View() != kM3dArt) MarkLights(&camera, w, h);
     if (s_lightable) LogLights(number);

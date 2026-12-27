@@ -1176,6 +1176,7 @@ static void LightRun(const Job *j, int x, int y, int n)
         j->kind[i] = id == kM3dRoom ? kLoneDot : kPersonDot;
         if (j->sample_depth[i] >= 1e8f || id >= kM3dGlowing) continue;
         Point p = { j->x[i], j->y[i], j->z[i] };
+        if (id == kM3dRoom && j->px[dot + (size_t)(k * scale)] == 0xFF000000u && M3dWorldOutside(l->world, p.x, p.z)) continue;      /* black, whatever shines */
         if (id == kM3dRoom) {
             /* Lava is lit by itself, whatever else shines on it; hotter is yellower. */
             const float glow = j->lava ? M3dLavaGlow(p.x, p.z - p.y, p.y) : 0;
@@ -1228,11 +1229,11 @@ static void LightRun(const Job *j, int x, int y, int n)
                 const uint32_t c = j->px[dot + (size_t)(k * scale)];
                 const int cr = c >> 16 & 255, cg = c >> 8 & 255, cb = c & 255, most = cr > cg ? (cr > cb ? cr : cb) : cg > cb ? cg : cb;
                 if (still[k]->what & kIsLit) {
-                    const float v = M3dClamp(((float)(cr + cg) / 2 - 70) / 60, 0, 1) * 1.45f;
+                    const float v = M3dClamp(((float)(cr + cg) / 2 - 70) / 60, 0, 1) * 1.45f * (1 - l->white);
                     own[0][k] = v, own[1][k] = v * 0.96f, own[2][k] = v * 0.85f;
                 }
                 if (still[k]->what & kIsLamp) {
-                    const float v = M3dClamp(((float)most - 90) / 70, 0, 1) * 1.4f;
+                    const float v = M3dClamp(((float)most - 90) / 70, 0, 1) * 1.4f * (1 - l->white);
                     for (int c = 0; c < 3; c++) own[c][k] = fmaxf(own[c][k], v);
                 }
             }

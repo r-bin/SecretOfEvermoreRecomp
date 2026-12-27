@@ -12,6 +12,9 @@ One section per release, newest first; the release page shows it. `VERSION` name
   guessed from where one can walk, so some are wrong. The light also works on the flat
   2D picture (Depth: None). New options: Light and Rooms. New feature
   *3D debugging*: keys 1 to 6 show the grid or the bare skeleton of the room, give the Boy and the Dog lamps, and switch light, depth, weather and the sun. Off by default, only the picture changes.
+- 3D maps, cutscenes: the camera no longer zooms in and out over every roof and wall. It climbs where the game's own picture climbs, and glides where the Boy goes up stairs.
+  Both openings are measured frame by frame: the one that plays by itself, and a new game up to the laboratory. In the laboratory the platform floats and its stairs are even; doors that open no longer push their frame forward;
+  a white flash is white. Indoors, more rooms have a southern wall as high as the northern one.
 - 3D maps, light: hearths, fire pits and lit windows shine now. Light falls down over a ledge but not up. The Boy and the Dog throw
   no shadow in their own glow, and the outline of a spell glows itself. In the places described so far, bushes, stones and furniture
   have their own height, so a bush no longer blocks light like a tree. Drawing takes less time.

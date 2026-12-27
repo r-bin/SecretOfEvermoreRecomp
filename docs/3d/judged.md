@@ -17,6 +17,8 @@ the left, 3D on the right) and did not know what had been repaired. After them f
 
 **One room is a 5:** `0x17`, by its repairer's eye; the owner has not seen it yet. Not judged: `0x15` (a test map) and the four flat pictures `0x50` `0x53` `0x61` `0x6A`.
 
+**2026-12-27: the owner judges a 5 by the skeleton** ([what it must show](../renderer/bones.md)). The ratings below come from painted pictures and were not given again.
+
 ## What to do next
 
 1. No room is at 2 any more, and none of the threes is without a repairer's look. What is left of each stands in its row.
@@ -44,8 +46,8 @@ Coordinates are room pixels. "(code)" and "(shape)" say where the cause was foun
 |---|---|---|---|
 | `0x00` | 2 | 3 | Looked at again: floor whole, brightness as in 2D. Grating walls hide the Boy half at 350,770; loose piece of grating at 410,745 |
 | `0x01` | 2 | 3 | Steps at both ends of the balcony, 155,140 and 275,140, and a thin slot along its rail; yellow and blue patch (bug 132) not touched |
-| `0x02` | 2 | 4 | The wall, its railing and the gate are models, the gate throws the shadow of its bars; the house's rails lie on it; its front 69 to 98 % as bright as 2D in the story's scene (it was 49 to 85). Left: scraps of leaves in the black beside the house's western corner, 130 to 150,480 to 530 |
-| `0x03` | 3 | 4 | In the scene the camera climbs to the balcony with the picture (it stayed below, and all was black); front, rails, garden and gate looked at |
+| `0x02` | 2 | 4 | The wall, its railing and the gate are models, the gate throws the shadow of its bars; the house's rails lie on it; its front 69 to 98 % as bright as 2D in the story's scene (it was 49 to 85). Left: scraps of leaves in the black beside the house's western corner, 130 to 150,480 to 530. The ornament on the roof and its reflection in the glass are whole, the pigeons sit on the pillars (2026-12-27) |
+| `0x03` | 3 | 4 | In the scene the camera climbs to the balcony with the picture (it stayed below, and all was black); front, rails, garden and gate looked at. The Boy walks up the steps and into the house on one floor, the camera does not follow him in (2026-12-27) |
 | `0x04` | 2 | 3 | Squares of sand between the rows at the eastern border, 350 to 410,150 to 300; the lamp draws a dark oblong on the crowns at 330,130 |
 | `0x05` | 2 | 4 | `Carry()` skips explicit `kRoughFace` ramps (`src/soe_maps3d_world.c`), west rim aligned `160→144`, east cliff extended `448..768` at `y=144,z=80` (2026-12-26): jumps 2681→1366, tall 103→56, worst 63→38 px, `flat` 0.00% |
 | `0x06` | 2 | 4 | The woods are whole from every side; northern woods (`y=0..192`, `1<<7`) covered leaving river water untouched (eliminating blue water streaks, P2 sand ribbon, P1 red wedge & `y=-96..16` jump clusters) and east `kRoughTree` split around `pit` (`1136..1232,896..1008`, 2026-12-27: jumps `2746→2162`, tall `212→132`, `flat` `0.18%`, 0 tears). Pyramid summit, porch & tiny pyramids verified crisp; 2 obelisk shadows match 2D. Left: water paler/greyer than 2D |
@@ -111,7 +113,7 @@ Coordinates are room pixels. "(code)" and "(shape)" say where the cause was foun
 | `0x43` | 3 | 4 | No line: pipe at 730,130 cured in the code, seen; dark bent bands in the paint of both side walls, 16 and 768,130 to 280 (code: side paint) |
 | `0x44` | 3 | 4 | Loose rim west of the way out, 480 to 544,224 to 232; other halls seen at 230,446 only |
 | `0x45` | 3 | 4 | A faint upright edge in the light at 160,300 to 440, seen from 104,404 |
-| `0x46` | 2 | 4 | The bushes end in a straight cut at 352,700 to 816 and have combed right edges; lift hall and corridor in the north not looked at |
+| `0x46` | 2 | 4 | The podium floats, with stairs of its own; the machine over it is one straight front, asleep, awake and in the flashback; the door's frame stays where it is when it opens (2026-12-27). Left: small marks beside the consoles in the skeleton. The bushes end in a straight cut at 352,700 to 816 and have combed right edges; lift hall and corridor in the north not looked at |
 | `0x47` | 4 | – | Pitch-black cut-outs and one blue-lit box in the southern consoles, 614,559 and 772,571; hardly seen in the dark |
 | `0x48` | 3 | 4 | The plates at 0 and 1760,384 (the program takes 24 blocks a room); thin dashed white lines beside some legs, 620,380 and 1130,1060; the same in the shape: the outline of a leg must not hold the plate of the leg behind it |
 | `0x49` | 3 | 4 | Black wedge east of the first machine, 336 to 345,350 to 390; two black slots between pipes at 730,460 |

@@ -17,6 +17,22 @@ It shows what the mod *thinks* the shape is, without the drawing that makes one 
 
 Characters, HUD and dialogue stay as they are, and the room still hides a character as it does in the painted view. No light, water waves, smoke or beams.
 
+## What a five looks like here
+
+**The owner's rule** (2026-12-27): whether a room is a 5 is decided in **this** view. Paint hides a broken shape, the skeleton does not. Forget the drawing and ask: *would somebody who never saw the game draw this very room from these lines?*
+
+| The skeleton of a 5 | A fault |
+|---|---|
+| Indoors: a box. A floor, walls on all four sides, **the southern one as high as the northern** ([halls.md](halls.md)) | a kerb in the south, a side wall that is a slope, a wall that ends nowhere |
+| Every body is closed: house, pillar, crate, stairs have a front, a top and sides that meet in corners | an open sheet, a fan of lines, saw teeth, waves on a wall that is painted straight |
+| Doors, arches and hidden ways are openings one looks into; the floor goes through them on one level | a floor that ends before the door, a step or a roof one stands on in the middle of a way |
+| Level ground is a plain grid | lines on it that belong to nothing: a hump, throwing a shadow nobody can explain |
+| What floats floats, what stands has a foot on a floor, stairs meet both their floors | sides under a floating plate, a gap below a body |
+| No magenta. Yellow, orange and red only where a cliff or a wall is meant | the rest |
+| It stays the same while a scene runs, doors open and machines start ([camera.md](camera.md), `jump`) | walls that move |
+
+The painted view can only take marks away from that, never give any.
+
 ## How the lines are found
 
 The model is 20,000 to 60,000 small triangles in sheets that know nothing of each other. Once per model:

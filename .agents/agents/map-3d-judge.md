@@ -1,6 +1,6 @@
 ---
 name: map-3d-judge
-description: Judges the separation of a room into classes and, if it has one, its 3D model against the 2D original; names each fault with place and repair. Give it built room ids; never the agent that built them.
+description: Judges the separation of a room into classes and, if it has one, its 3D model, by its skeleton first and then against the 2D original; names each fault with place and repair. Give it built room ids; never the agent that built them.
 tools: Read, Write, Bash
 model: opus
 ---
@@ -17,28 +17,32 @@ Per room, in this order, in `out/renderer/rooms/<room>/`:
    where a part is too small to tell.
    **The model,** if there is one: Read `model-<part>.png` and `player.png`. The view through the game's camera always matches, so judge
    by the side views, the height numbers, the plate and the things alone.
-3. **The machine's faults** in `check.json`: are they real? Each real one counts.
-4. **Only then** the `notes` in `things.json` and `shape.json`: an excuse does not raise a score.
+3. **The skeleton,** once the room runs in the game: `node tools/renderer/lab.mts look <room@x,y ...> --view bones`, four to six places, its northern, southern, western and eastern walls and every door among them.
+   Compare it with *What a five looks like here* in `docs/renderer/bones.md`, line by line, before you open the same places painted. **It decides:** the painted view can only lower a score.
+   Then the two tools that measure what an eye misses: `node tools/renderer/passages.mts <room>` (floors that jump where one walks: doors, arches, crossings, hidden ways)
+   and, indoors, `node tools/renderer/boxes.mts <room>` (a southern wall lower than the northern one). Look at each place they name; say for each: meant, or a fault.
+4. **The machine's faults** in `check.json`: are they real? Each real one counts.
+5. **Only then** the `notes` in `things.json` and `shape.json`: an excuse does not raise a score.
 
 | Score | Means |
 |---|---|
-| 5 | nothing to repair |
+| 5 | nothing to repair, and the skeleton alone, without its paint, would tell a stranger what the room is |
 | 4 | small faults a player would not notice from the fixed camera |
 | 3 | a visible fault, the place still reads correctly |
 | 2 | a part of the room reads wrongly |
 | 1 or 0 | mostly wrong, or missing |
 
 Rough is wanted: do not mark down missing detail, only a wrong place. Do mark down: a wall lying flat, a floor that slopes, levels in the wrong
-order, a thing left in the plate or cut in half, a character lying on the ground, stairs that lead nowhere.
+order, an indoor room whose southern wall is a kerb, a side wall that slopes, a way that leads over a roof, a thing left in the plate or cut in half, a character lying on the ground, stairs that lead nowhere.
 
 Write `verdict.json`:
 
 ```json
-{ "room": "00", "scores": { "classes": 4, "things": 4, "plate": 5, "structure": 4, "heights": 3 },
+{ "room": "00", "scores": { "classes": 4, "things": 4, "plate": 5, "structure": 4, "heights": 3, "skeleton": 3 },
   "faults": [ { "at": [48, 96, 64, 32], "what": "the ledge east of the stairs lies on the lower floor", "repair": "floor h 40, its face has 40 rows" } ],
   "pass": true }
 ```
 
-Without a shape leave out `structure` and `heights`. `pass` follows the rule in pipeline.md, never your mood. The worst fault first, at most eight. `at` in room pixels, read off the rulers.
+Without a shape leave out `structure`, `heights` and `skeleton`. With one, no room is better than its `skeleton`. `pass` follows the rule in pipeline.md, never your mood. The worst fault first, at most eight. `at` in room pixels, read off the rulers.
 
 **Report** one line per room: pass or fail, the scores, the worst fault. Nothing else.

@@ -1,6 +1,6 @@
 # 3D maps: progress
 
-The one page that says where the 3D work stands. What and why: [README.md](README.md). Updated with every batch; last on 2026-12-26.
+The one page that says where the 3D work stands. What and why: [README.md](README.md). Updated with every batch; last on 2026-12-27.
 
 **Goal:** Secret of Evermore looks as it always did, but its rooms have depth, light and water. The camera stays the game's own, characters
 stay flat sprites, and the game notices nothing of it. Imperfections are fine; a room that looks worse than in 2D is not.
@@ -22,6 +22,7 @@ stay flat sprites, and the game notices nothing of it. Imperfections are fine; a
 | Skeleton view for debugging: the edges of a room instead of its paint | works, key 1 | [bones](../renderer/bones.md) |
 | Modelled pieces with sides of their own: houses, awnings, a gate with the shadow of its bars, a whole ship, show wagons, a stage, a statue, a ruined court, a balcony, the buttresses of the city wall, whole cliffs | `0x02` `0x03` `0x31` `0x32` `0x68`; `0x5D`; every cliff of `0x59` `0x5A` `0x67` and of the temple in `0x69`; parts of `0x08` `0x0A` `0x0B` `0x19` `0x1C` `0x3A` `0x4C` `0x4E` `0x62` | [faces](../renderer/faces.md) |
 | Smoke over fire pits and hearths, simulated | works | [smoke](../renderer/smoke.md) |
+| Cutscenes: the camera climbs only where the game's does; recorded and measured frame by frame, camera and everybody in the picture | both scenes one sees without playing far: power on and wait (`0x18` `0x0A` `0x19` `0x1A` `0x10` `0x54`), New Game up to the laboratory (`0x31` `0x02` `0x32` `0x03` `0x46`): 44 findings before, none now. No other scene yet | [camera](../renderer/camera.md) |
 | Living water: waves, mirror images, shores | works where water is described | [water](../renderer/water.md) |
 | Painted shadows replaced by real ones | in `0x0A` `0x0C` `0x3E`; everywhere else both show | [tiles](tiles.md) |
 | Height maps of all rooms, and the spots that look wrong in them | 123 rooms, `tools/renderer/heights.mts` | [heights](heights/README.md) |
@@ -42,6 +43,17 @@ much of the room since the weather came; since 2026-12-25 it is a third thinner,
 paint (15 16 36 44 62 63 65 68). Where a room has cliffs, lines for terraces cure it, as in `0x07` and `0x69`. Second cause: a tall thing (pillar, statue, column) gets several heights
 on one sheet and buckles (33 42 44 45 49 54). In tall or wide rooms the camera still moves at frame 130: use `--frame 300` in `0x37`, 420 in the east of `0x2D`.
 
+## Next: rooms that are no boxes, and ways that lead over a roof
+
+New measures of 2026-12-27, both by the owner's wish. The rooms at the head of each list first; then look, since a counter, a balcony or a bridge may be named without being a fault.
+
+| Tool | Now | Worst |
+|---|---|---|
+| `tools/renderer/boxes.mts`: indoors the southern wall is as high as the northern | 11 of 67 rooms without a low side | `0x55` `0x48` `0x4B` `0x56` `0x51` `0x0F` `0x71` `0x2A` `0x78` `0x6E`; more in [halls](../renderer/halls.md), *A room is a box* |
+| `tools/renderer/passages.mts`: the floor does not jump under somebody who walks on | 81 of 123 rooms without such a place; 554 spots under something, 666 bare steps | `0x59` (312, most among its rocks and arches), `0x67` 152, `0x48` 148 (all under something), `0x16` 108, `0x3B` 82, `0x65` 64, `0x3D` 34, `0x2D` 32, `0x06` 23. `0x02` `0x03` name roofs nobody reaches |
+
+`0x51`, the round huts: a `Hall` line was tried. Its side walls stood up, but the floor's rim tore. It wants a description.
+
 ## Net of all rooms
 
 `node tools/renderer/survey.mts` measures the whole net of every room at once ([bones.md](../renderer/bones.md)). 2026-12-24, 123 rooms:
@@ -55,6 +67,7 @@ on one sheet and buckles (33 42 44 45 49 54). In tall or wide rooms the camera s
 | 2026-12-26, with modelled pieces in fourteen rooms ([faces.md](../renderer/faces.md)) | 265 | 242,596 | 14,588 |
 | the same day, with the cliffs of `0x59` and `0x67` from faces | 162 | 277,116 | 15,679 |
 | 2026-12-26, after Wave 1 room-by-room fixes (13 rooms) | **0** | 258,979 | 15,773 |
+| 2026-12-27, after the camera, doors and podium of the two scenes | **0** | 247,074 | 14,868 |
 
 **All 162 tears from 2026-12-26 (`0x3B`: 141, `0x3F`: 21) are closed** by `CornerOf()` 4-neighbor edge connectivity in `src/soe_maps3d_world.c`. A jump is no fault by itself: every wall and every cliff is one. Where faces show a cliff the net drops straight down behind them,
 unseen: that alone makes 12,368 jumps in `0x59` (down from 15,542) and 27,223 in `0x67`.

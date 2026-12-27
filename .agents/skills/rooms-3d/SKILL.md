@@ -26,6 +26,7 @@ They exist on **one machine only** and are not in git (they are traced from the 
    node tools/renderer/lab.mts build
    ```
 7. **In the game.** `lab.mts go`, `look` (three to five places per room: each floor, each house from behind, each shore) and `flat`: skill `maps3d` §3-4.
+   Then `node tools/renderer/passages.mts <room>` and, indoors, `boxes.mts <room>`; a room of a recorded scene also `scenes.mts record`.
    Repair the description by hand where it is a few numbers; do not send an agent for them.
 8. **Finish.** `rooms.mts archive <topic> <room ...>`, rows in [progress.md](../../../docs/3d/progress.md), commit the two `.inc` files with the docs,
    push, `lab.mts play`.
@@ -36,6 +37,9 @@ A batch costs about a quarter million tokens per room for all agents. Say so bef
 
 The owner drew these; the full list with places is [owner-rules.md](../../../docs/3d/owner-rules.md), the recipes with numbers are in the shape language.
 
+- **The skeleton decides whether a room is a 5,** not the paint: [bones.md](../../../docs/renderer/bones.md), *What a five looks like here*.
+- **Indoors a room is a hollow box:** the southern wall is as high as the northern one, though 2D shows only a strip of it. `boxes.mts` measures it ([halls.md](../../../docs/renderer/halls.md)).
+- **Doors, arches, crossings and hidden ways keep their floor** from one side to the other: `stand` floors first, then what is over them. `passages.mts` finds the ones that do not.
 - **A walled place is two outlines:** the inner one is the floor, the outer one the walls' top. Side walls are trapezoids between them.
 - **The southern wall and every house have `lift`,** so the floor goes on behind and whoever stands there is hidden.
 - **Statues stand on solid blocks** (`deep`, `lid`), pits and wells are cylinders from one ellipse, a tree is one thing.

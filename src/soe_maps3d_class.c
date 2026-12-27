@@ -3,10 +3,11 @@
  *
  * Levels. The collision word has two plane bits, but they only say who can meet whom: almost every room uses one plane, on
  * both ends of its stairs too. What does say "higher" are the stairs (bit 13, drift 0 to 2). So we walk through the room:
- * floors are level, stairs climb.
+ * floors are level, stairs climb. What one cannot walk to, a corridor behind a door, is a place of its own; the door says how high it lies (Doors).
  */
 #include "soe_maps3d_world.h"
 
+#include <math.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -34,20 +35,26 @@ static float Climb(int kind, int dx, int dy)
     return kind == 1 ? -kClimb * (float)(dy * kM3dNode) : kind == 2 ? (float)(dx * kM3dNode) : kind == 3 ? -(float)(dx * kM3dNode) : 0;
 }
 
+static int OpenNode(const M3dWorld *w, int i) { return M3dWorldStands(w, i % w->nodes_w * kM3dNode + 2, i / w->nodes_w * kM3dNode + 2); }
+
 enum { kPocket = 32, kLoose = 2 };       /* nodes: less floor than that, away from everything, says nothing about its height */
 
-/* From one node over all it can be walked to. A whole floor before the next stairs, so each floor is level. */
-static void Walk(M3dWorld *w, int start, uint8_t *seen, int *floor, int *stairs)
+/* From one node over all it can be walked to: one place, whose number each node gets. A whole floor before the next stairs, so each floor is level. What lies on the floor and
+ * blocks the way (a plant, a cable) has the floor's height, but nobody walks over it: a plant that hangs over the edge of a platform linked it with the floor below, and the stairs
+ * between them were climbed from both ends. So it leads on to open floor only when everything else is walked (`shut`). */
+static void Walk(M3dWorld *w, int start, uint8_t *seen, int *place, int number, int *floor, int *stairs, int *shut)
 {
     const int gw = w->nodes_w, gh = w->nodes_h;
-    int floors = 0, steps = 0, step = 0, first[kPocket], count = 0;
+    int floors = 0, steps = 0, step = 0, shuts = 0, wait = 0, first[kPocket], count = 0;
     if (Stairs(w, start)) stairs[steps++] = start; else floor[floors++] = start;
     seen[start] = 1;
     w->level[start] = 0;
-    while (floors || step < steps) {
-        const int i = floors ? floor[--floors] : stairs[step++], x = i % gw, y = i / gw, here = Stairs(w, i);
-        if (count < kPocket) first[count] = i;
-        count++;
+    while (floors || step < steps || wait < shuts) {
+        const int over = !floors && step == steps, i = floors ? floor[--floors] : !over ? stairs[step++] : shut[wait++], x = i % gw, y = i / gw, here = Stairs(w, i);
+        const int closed = !over && !OpenNode(w, i);
+        int waits = 0;
+        if (!over && count < kPocket) first[count] = i;
+        if (!over) count++, place[i] = number;
         static const int kWay[4][2] = { { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 } };
         for (int k = 0; k < 4; k++) {
             const int dx = kWay[k][0], dy = kWay[k][1], nx = x + dx, ny = y + dy, n = ny * gw + nx;
@@ -55,26 +62,72 @@ static void Walk(M3dWorld *w, int start, uint8_t *seen, int *floor, int *stairs)
             const int there = Stairs(w, n);
             /* Straight stairs are entered at their ends: beside them lies another level. */
             if ((here == 1 || there == 1) && here != there && dx) continue;
+            if (closed && OpenNode(w, n)) { waits = 1; continue; }
             seen[n] = 1;
             w->level[n] = M3dClamp(w->level[i] + (here ? Climb(here, dx, dy) : Climb(there, dx, dy)), -kHighest, kHighest);
             if (there) stairs[steps++] = n; else floor[floors++] = n;
         }
+        if (waits) shut[shuts++] = i;
     }
     for (int k = 0; count < kPocket && !steps && k < count; k++) seen[first[k]] = kLoose;
+}
+
+/* A door is walked through by a script: one steps on it on this side of the wall and comes out on the other. Both of its cells are marked for that (bit 14), one straight above the
+ * other, and nobody can walk between them. The floors on both sides lie at one height. Starts with the largest place and gives each its way up or down. */
+static void Doors(const M3dWorld *w, const int *place, int places, const int *size, float *move)
+{
+    enum { kStepOn = 0x4000, kThick = 40, kMost = 256 };       /* nodes of wall between them; doors */
+    struct { int a, b; float up; } door[kMost];
+    const int gw = w->nodes_w, gh = w->nodes_h;
+    int doors = 0;
+    for (int x = 1; x < gw; x += 4)
+        for (int y = 0, from = -1, left = 0; y < gh; y++) {
+            const int i = y * gw + x;
+            if (!w->walk[i]) continue;
+            const int step = w->collision[(y >> 2) * w->cells_w + (x >> 2)] & kStepOn;
+            if (from >= 0 && place[i] != place[from] && step && y - left <= kThick && doors < kMost)
+                door[doors].a = place[from], door[doors].b = place[i], door[doors++].up = w->level[i] - w->level[from];
+            /* On the northern side the floor may go on a little under the wall. */
+            if (step) from = i; else if (from >= 0 && place[i] != place[from]) from = -1;
+            left = y;
+        }
+    uint8_t *done = calloc((size_t)places + 1, 1);
+    for (;;) {
+        int from = 0;
+        for (int p = 1; done && p <= places; p++) if (!done[p] && (!from || size[p] > size[from])) from = p;
+        if (!from) break;
+        done[from] = 1;
+        for (int more = 1; more;) {
+            more = 0;
+            for (int d = 0; d < doors; d++) {
+                const int a = door[d].a, b = door[d].b;
+                if (done[a] == done[b]) continue;
+                if (done[a]) move[b] = move[a] - door[d].up; else move[a] = move[b] + door[d].up;
+                done[a] = done[b] = 1, more = 1;
+            }
+        }
+    }
+    free(done);
 }
 
 void M3dLevels(M3dWorld *w)
 {
     const int n = w->nodes_w * w->nodes_h;
     uint8_t *seen = calloc((size_t)n, 1);
-    int *floor = malloc((size_t)n * sizeof *floor), *stairs = malloc((size_t)n * sizeof *stairs), any = 0;
+    int *floor = malloc((size_t)n * sizeof *floor), *stairs = malloc((size_t)n * sizeof *stairs), *place = calloc((size_t)n, sizeof *place), *shut = malloc((size_t)n * sizeof *shut), any = 0, places = 0;
     memset(w->level, 0, (size_t)n * sizeof *w->level);
     for (int i = 0; i < w->cells_w * w->cells_h && !any; i++) any = StairsOf(w->collision[i]);
-    if (any && seen && floor && stairs) {
-        for (int i = 0; i < n; i++) if (w->walk[i] && !seen[i] && !Stairs(w, i)) Walk(w, i, seen, floor, stairs);
+    if (any && seen && floor && stairs && place && shut) {
+        for (int i = 0; i < n; i++) if (w->walk[i] && !seen[i] && !Stairs(w, i)) Walk(w, i, seen, place, ++places, floor, stairs, shut);
         float low = 0;
         for (int i = 0; i < n; i++) if (w->level[i] < low) low = w->level[i];
         for (int i = 0; i < n; i++) if (w->walk[i]) w->level[i] -= low;
+        float *move = calloc((size_t)places + 1, sizeof *move);
+        int *size = calloc((size_t)places + 1, sizeof *size);
+        for (int i = 0; size && i < n; i++) size[place[i]]++;
+        if (move && size) Doors(w, place, places, size, move);
+        for (int i = 0; move && i < n; i++) if (place[i]) w->level[i] = M3dClamp(w->level[i] + move[place[i]], 0, 2 * kHighest);
+        free(move), free(size);
         /* A climb ends at kHighest, up or down. */
         int count[321] = { 0 }, usual = 0;
         for (int i = 0; i < n; i++) if (seen[i] == 1 && ++count[(int)w->level[i]] > count[usual]) usual = (int)w->level[i];
@@ -83,6 +136,8 @@ void M3dLevels(M3dWorld *w)
     free(seen);
     free(floor);
     free(stairs);
+    free(place);
+    free(shut);
 }
 
 /* ---- classes ---------------------------------------------------------------------------------- */

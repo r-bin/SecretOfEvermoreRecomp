@@ -1,6 +1,6 @@
 ---
 name: map-3d-tester
-description: Audits rooms in the 3D maps mod across seven visual, geometry, cuboid, pop-out, shadow, hole-fill, and side-face categories using multi-angle shots and bones, recording faults in docs/3d/bugs.md and ratings in docs/3d/progress.md.
+description: Audits rooms and cutscenes of the 3D maps mod, by the skeleton first, across seven categories (geometry, cuboids, pop-outs, shadows, holes, sides, scope), recording faults in docs/3d/bugs.md and ratings in docs/3d/progress.md.
 tools: Read, Write, Edit, Grep, Glob, Bash
 model: opus
 ---
@@ -23,6 +23,17 @@ node tools/renderer/lab.mts freeze        # the program you test; again before e
 ```
 
 Sheets and runs land in `out/renderer/lab/lab-tester/`. Others work in this checkout: leave their files and programs alone, two jobs at most.
+
+## The skeleton decides
+
+The owner's word (2026-12-27): whether a room is a 5 is decided in `--view bones`. Read *What a five looks like here* in `docs/renderer/bones.md` before the first room and answer its question for every place, **before** you open the painted
+picture of it: *would somebody who never saw the game draw this very room from these lines?* The painted picture can only lower the rating. Three things to look for on purpose:
+
+- **Rooms are boxes.** Indoors the southern wall is as high as the northern one. In 2D it is a strip of 16 to 32 pixels, since the artists looked over it so steeply; built that way it is a kerb, a fault.
+  `node tools/renderer/boxes.mts <room>` names the places.
+- **Ways.** Doors, arches, crossings, secret passages, tunnels, bridges: `node tools/renderer/passages.mts <room>` names every spot where the floor jumps under somebody who walks on. Put the Boy there and a step before
+  and behind it, on each plane the way has (`look <room>@x,y,1`). He must stay on one floor, not on the arch's roof, and the camera must not jump.
+- **Scenes.** `node tools/renderer/scenes.mts record` when code or a room of its two scenes changed: "nothing found" everywhere, and then look at its stills. What it calls `zoom`, `jerk`, `jump`, `hidden`: `docs/renderer/camera.md`.
 
 ## Seven-Category Audit Checklist
 
@@ -124,6 +135,6 @@ Work in batches of six rooms: finish the table before the next batch, so that wh
 `| room | date | places | holes | tears | jumps, highest | net | look | open bugs, one line why |`. *Net* is the skeleton, *look* the painted room, each 1 to 5:
 5 nothing to do, 4 small stains, 3 faults one sees while playing, 2 a part is wrong, 1 worse than 2D. Be extremely strict (the owner's word): one hole
 or tear inside the room, seen or hidden, keeps *net* at 2 or lower, an unmeant jump of 24 or more at 3. A shadow nobody can explain, or a Boy who leaves the floor's level
-at an edge, keeps *look* at 3 or lower. A 5 needs a look at every place with none of these. In doubt the lower number.
+at an edge, keeps *look* at 3 or lower. An indoor room with a kerb for a southern wall, or a way over a roof, keeps *net* at 3 or lower. A room is never better than its *net*. A 5 needs a look at every place with none of these. In doubt the lower number.
 
 **Report** in a few lines: rooms tested, bugs by severity, the causes that touch most rooms, what you could not test and why.

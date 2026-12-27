@@ -7,6 +7,9 @@ import { doorScript, emptyRoomRom, place, standScript } from '../tools/renderer/
 import { faults, parse, picture, shade } from '../tools/renderer/heights.mts';
 import { png, unpng } from '../tools/renderer/shots.mts';
 import { apart } from '../tools/renderer/tour.mts';
+import { closed, parseWays, places } from '../tools/renderer/passages.mts';
+import { lowSides } from '../tools/renderer/boxes.mts';
+import { findings, visits, type Frame } from '../tools/renderer/scenes.mts';
 import { buildModel, lint } from '../tools/renderer/rooms/shape.mts';
 import type { Shape, ShapeFile, Thing, ThingsFile } from '../tools/renderer/rooms/shape.mts';
 
@@ -128,6 +131,50 @@ test('two tours: a picture is read back as it was written, and only the place th
     assert.deepEqual([back.data[(1 * 8 + 6) * 4], back.data[0]], [90, 40]);
     assert.deepEqual(apart(a, back.data, 8, 4, 4, 2, 2), [0, 100 / 16]);
     assert.deepEqual(apart(a, a, 8, 4, 4, 2, 2), [0, 0]);
+});
+
+/** A room of w x h nodes as M3dWorldDump writes it: BG2, BG1, the floors, where one walks, what BG1 covers, and a collision word a cell. */
+function dumped(w: number, h: number, at: (x: number, y: number) => { low: number; level: number; walk: number; cover?: number; high?: number; floor?: number }, word: (x: number, y: number) => number): Buffer {
+    const n = w * h, b = Buffer.alloc(8 + 36 * n + n / 8);
+    b.writeInt32LE(w, 0), b.writeInt32LE(h, 4);
+    for (let i = 0; i < n; i++) {
+        const v = at(i % w, i / w | 0);
+        [v.low, v.high ?? v.low, v.level, 0].forEach((q, k) => b.writeFloatLE(q, 8 + 4 * (n * k + i)));
+        b[8 + 16 * n + i] = v.walk, b[8 + 17 * n + i] = v.cover ?? 0;
+        for (let p = 0; p < 4; p++) b.writeFloatLE(v.floor ?? v.level, 8 + 20 * n + 4 * (n * p + i));
+    }
+    for (let c = 0; c < n / 16; c++) b.writeUInt16LE(word(c % (w / 4), c / (w / 4) | 0), 8 + 36 * n + 2 * c);
+    return b;
+}
+test('ways: the collision of a cell is read as the game reads it, and a floor that jumps under an arch is found', () => {
+    assert.deepEqual([closed(0x1F, 1, 8, 8), closed(0x10, 1, 8, 8), closed(0x10, 2, 8, 8), closed(0x17, 1, 2, 8), closed(0x17, 1, 12, 8)], [true, false, true, true, false]);
+    // a way 8 nodes wide from north to south; an arch over it, and the floor there is the arch's roof
+    const way = (roof: number): Buffer => dumped(32, 32, (x, y) => ({ low: 0, level: 0, walk: 1, cover: +(y >= 12 && y < 16), floor: y >= 12 && y < 16 ? roof : 0 }), x => x >= 2 && x < 4 ? 0x10 : 0x1F);
+    assert.deepEqual(places(parseWays(way(0))), []);
+    const found = places(parseWays(way(48)));
+    assert.deepEqual(found.map(p => [p.y, p.kind, p.from, p.to, p.long]), [[46, 'over', 48, 0, 32], [62, 'over', 0, 48, 32]]);
+});
+test('boxes: a southern wall lower than the northern one is found, one as high is not', () => {
+    // floor in rows 16 to 27; the northern wall climbs a row a row up to 48, the southern one stands there at once
+    const room = (south: number): Buffer => dumped(32, 40, (x, y) => y >= 16 && y < 28 && x >= 4 && x < 28 ? { low: 0, level: 0, walk: 1 } : { low: y < 16 ? Math.min(48, (16 - y) * 4) : south, level: 0, walk: 0 }, () => 0);
+    assert.deepEqual(lowSides(parseWays(room(48))).sides, []);
+    assert.deepEqual(lowSides(parseWays(room(4))).sides, [{ x: 16, y: 112, wide: 96, north: 48, south: 4 }]);
+});
+test('scenes: a camera that rises on its own, one that climbs with the picture, a wall that jumps, somebody who is lost', () => {
+    const boy = { id: 0x4E89, x: 128, y: 128, z: 0, plane: 1, floor: 0, row: 128, sx: 128, sy: 128, size: 1, game: 200, here: 200 };
+    const scene = (at: (n: number) => Partial<Frame>): string[] => {
+        const frames = Array.from({ length: 200 }, (_, n): Frame => ({ n, room: 1, scroll: [0, 400], cam: [128, 512], level: 0, want: 0, rule: 'boy', at: [0, 0, 0], size: [1, 1, 1, 1], bright: 1, who: [{ ...boy }], ...at(n) }));
+        return visits(frames).flatMap(findings).map(f => `${f.who} ${f.kind}`);
+    };
+    const slope = (n: number): number => Math.max(0, Math.min(80, n - 60));
+    assert.deepEqual(scene(() => ({})), []);
+    assert.ok(scene(n => ({ level: slope(n), rule: 'room' })).includes('camera zoom'));
+    assert.deepEqual(scene(n => ({ level: slope(n) / 2, scroll: [0, 400 - slope(n)], rule: 'room' })), []);
+    assert.deepEqual(scene(n => ({ jump: n === 100 ? [40, 16, 16] : [0, 0, 0] })), ['room jump']);
+    assert.deepEqual(scene(n => ({ jump: n === 100 ? [40, 16, 16] : [0, 0, 0], bright: n > 90 && n < 110 ? 0.1 : 1 })), []);      // a black or a white sheet hides it
+    assert.deepEqual(scene(n => ({ who: [{ ...boy, here: n > 100 && n < 140 ? 0 : 200 }] })), ['Boy hidden']);
+    assert.deepEqual(scene(n => ({ who: [{ ...boy, floor: n < 100 ? 0 : 48 }] })).filter(f => f === 'Boy step'), ['Boy step']);
+    assert.equal(visits(Array.from({ length: 60 }, (_, n): Frame => ({ n, room: n < 30 ? 1 : 2, scroll: [0, 0], cam: [0, 0], level: 0, want: 0, rule: '', at: [0, 0, 0], size: [1, 1, 1, 1], bright: 1, who: [] }))).length, 2);
 });
 
 test('no line of the rooms is lost in a comment', () => {

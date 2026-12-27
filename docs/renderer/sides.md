@@ -32,6 +32,10 @@ So the net is closed by construction, whatever heights the room was given.
   most of the walls round about have is taken, so a side does not change its paint every few tiles. Each front lies in a texture of its own, mirrored so that it goes on for ever.
 - **`Side` lines** name a front by hand where the guess is wrong: `0x2D` (the green of pillars), `0x45` (the planks of the throne), `0x51` (rock with a crystal in it).
 
+- **What looks away from everything is black** (`Unseen`): the outer side of a hall's block, beyond which there is only the black round the room. Painted, a grey wall stood in the void.
+- **A floor that breaks off low** (`Rim`: up to 32 pixels, no wall below it) shows its own painted rim there, drawn out at most 2.9 times. A side wall's paint made a foreign stripe of it.
+- **Straight stairs hang together with their own flight only** (`Steps`): corners shared with the wall or the floor beside them made dark splinters along both edges.
+
 ## 3. Limits
 
 - A side in the strip the mod adds past the map's edge is not joined there: the skeleton view still names tears at that border.

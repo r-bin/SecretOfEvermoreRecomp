@@ -50,6 +50,7 @@ typedef struct M3dLighting {
     int air;                     /* fog and the like are to be laid over it (soe_maps3d_air.c) */
     float power;                 /* of every light */
     float sheen;                 /* what even a black surface gives back; less in a fade */
+    float white;                 /* how far a flash has turned all colours to white: what shines by its bright dots alone shines no more */
     const M3dWorld *world;
     const M3dCamera *camera;
     int scroll_x, scroll_y;

@@ -82,9 +82,7 @@ projection every room must give the game's picture back, whatever the heights ar
 
 Ground under BG1 was often never painted. Behind a described thing the ground beside it goes on there (`Beside`). Where a lifted roof slides off such ground, a dark copy of the roof fills the hole.
 
-The picture is drawn at its own size on the Boy's level. In a scene whose camera leaves him, the level in the middle of the screen counts (`ViewLevel`), little by little while the game hides him
-(in `0x03` he is inside the house as the picture climbs to the balcony):
-the pan up the mansion's front `0x02` keeps its size.
+At which height the picture is drawn at its own size, and why it must not depend on the shape below it: [camera.md](camera.md).
 
 A room stays the game's flat picture when BG1 or BG2 is off, in Mode 7, and where §4 says so. The one exception is a dark cave (`0x4B`):
 there BG1 is no picture but the darkness, subtracted from BG2 around the Boy. The mod builds the room from BG2 and lays that darkness
@@ -124,13 +122,14 @@ cheaper than a real description. Such a line never changes a room that has a sha
 | `Low` | it lies that far below the floor: a swamp. With `colours`: only what has these palettes, a pit with upright edges ([terraces.md](terraces.md)) |
 | `Face` | the whole rectangle is one upright front, its foot at the lower edge: a street of houses, a sky |
 | `Hall` | rooms cut into one block of stone this deep: upright sides, hidden passages inside the wall ([halls.md](halls.md)) |
+| `Slab` | in a hall a floor that floats: no sides, and the floor below goes on under it from its southern edge, in its shadow. How high: a `Flat` line or its stairs say so ([halls.md](halls.md)) |
 | `Sky` | everything beyond the floors is far below, and floors have one level: towers drawn from the front |
 | `Sparks` | everything lies level, whatever blocks the way, and bright yellow marks shine: the makers' test map |
 | `Window` | panes with daylight behind them; `v`: how far its beam goes into the room on each pixel down, in hundredths, 1000 more for clear air ([light.md](light.md)) |
 | `Slit` | a castle's slit: the box of its niche, from the upper end of the opening to the front edge of the sill; the opening is in the middle, four dots wide; `colours`: how many rows the sill has; `v` as for a window ([light.md](light.md)) |
 | `Lit` | no place but a floor tile that is painted lit below windows: its BG2 word (graphic, palette << 10), the word of the plain tile, and between which rows of the room (0, 0: everywhere) ([light.md](light.md)) |
 | `Well` | a round opening in the ceiling: the place on the floor right below it |
-| `Shine` `Beam` `Acid` | a lamp, display or heater; a lifting beam; a lake that glows green ([light.md](light.md)). `Shine` with `colours` set says the opposite: nothing shines in this rectangle (the white claws and bubbles of `0x16` were taken for lamps) |
+| `Shine` `Beam` `Acid` | a lamp, display or heater; a lifting beam; a lake that glows green ([light.md](light.md)). `Shine` with `colours` set says the opposite: nothing shines in this rectangle (the white claws and bubbles of `0x16` were taken for lamps), and what moves in it is no pool (the fans of `0x46`) |
 | `Tree` | a tree in its palette, upright; with a number a wood in rows, below 0 a part of a crown's outline ([props.md](props.md)) |
 | `Block` `Card` `Tube` `Ball` | a cuboid, an upright cutout, a round pipe, a globe ([props.md](props.md)) |
 | `Rod` | only the shadow of something thin or round that is made of faces ([props.md](props.md)) |

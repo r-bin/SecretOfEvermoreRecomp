@@ -774,7 +774,7 @@
 { 0x12, kRoughFlat, 0, 0, 0x710, 0x5A0, 0, 1 << 3 },
 { 0x12, kRoughFlat, 976, 272, 1056, 304, 0 },    /* where a pipe has caved in */
 { 0x12, kRoughFlat, 1424, 272, 1504, 304, 0 },
-{ 0x12, kRoughFlat, 672, 608, 752, 640, 0 },
+{ 0x12, kRoughFlat, 672, 576, 752, 640, 0 },
 { 0x12, kRoughFlat, 1248, 608, 1376, 640, 0 },
 { 0x12, kRoughFlat, 544, 896, 624, 928, 0 },
 { 0x12, kRoughFlat, 1488, 896, 1568, 928, 0 },
@@ -891,6 +891,7 @@
 { 0x43, kRoughShine, 256, 192, 288, 224, 0 },
 { 0x46, kRoughShine, 352, 608, 432, 640, 0 },   /* displays */
 { 0x46, kRoughShine, 400, 640, 432, 672, 0 },
+{ 0x46, kRoughShine, 144, 528, 272, 688, 0, 1 },   /* the machine: once its fans turn and its lights blink they were a pool, and the wall sprang back */
 { 0x47, kRoughShine, 464, 208, 496, 240, 0 },
 { 0x47, kRoughShine, 656, 208, 688, 240, 0 },
 { 0x47, kRoughFlat, 288, 272, 672, 384, 0 },   /* gratings in the floor: they stood up like gravestones */
@@ -1028,8 +1029,8 @@
 { 0x71, kRoughFlat, 208, 392, 896, 416, 24 },
 { 0x71, kRoughFlat, 992, 392, 1680, 416, 24 },
 { 0x71, kRoughFlat, 912, 416, 976, 424, 24 },
-{ 0x71, kRoughFlat, 232, 576, 896, 608, 16 },
-{ 0x71, kRoughFlat, 232, 608, 896, 616, 14 },
+{ 0x71, kRoughFlat, 232, 576, 896, 608, 26 },
+{ 0x71, kRoughFlat, 232, 608, 896, 616, 24 },
 { 0x71, kRoughFlat, 992, 576, 1656, 608, 16 },
 { 0x71, kRoughFlat, 992, 608, 1656, 616, 14 },
 { 0x71, kRoughFlat, 208, 784, 1680, 792, 26 },
@@ -1037,8 +1038,8 @@
 { 0x71, kRoughFlat, 208, 792, 896, 816, 24 },
 { 0x71, kRoughFlat, 992, 792, 1680, 816, 24 },
 { 0x71, kRoughFlat, 912, 816, 976, 824, 24 },
-{ 0x71, kRoughFlat, 232, 976, 896, 1008, 16 },
-{ 0x71, kRoughFlat, 232, 1008, 896, 1016, 14 },
+{ 0x71, kRoughFlat, 232, 976, 896, 1008, 26 },
+{ 0x71, kRoughFlat, 232, 1008, 896, 1016, 24 },
 { 0x71, kRoughFlat, 992, 976, 1656, 1008, 16 },
 { 0x71, kRoughFlat, 992, 1008, 1656, 1016, 14 },
 { 0x71, kRoughFlat, 0, 1184, 1888, 1200, 26 },
@@ -1080,21 +1081,25 @@
 { 0x46, kRoughTube, 608, 16, 624, 112, 72, 1 << 1 },
 { 0x46, kRoughTube, 624, 32, 640, 208, 0, 1 << 1 },
 { 0x46, kRoughBlock, 464, 144, 528, 208, -16 },   /* the lift's platform */
-{ 0x46, kRoughFlat, 464, 320, 480, 368, 36 },   /* the corridor's sides, as low as the southern wall */
-{ 0x46, kRoughFlat, 512, 320, 528, 368, 36 },
-{ 0x46, kRoughFlat, 480, 336, 512, 368, 8 },
-{ 0x46, kRoughFlat, 256, 704, 296, 768, 8 },   /* a cable on the floor */
-{ 0x46, kRoughFlat, 96, 704, 144, 768, 8 },
-{ 0x46, kRoughFlat, 448, 384, 544, 544, 8 },   /* the front below it lies as in the flat picture: as a tower it was two planks 152 high */
-{ 0x46, kRoughFlat, 464, 368, 528, 384, 36 },
-{ 0x46, kRoughCard, 480, 560, 512, 640, 48 },   /* the vent over the way out, one front with its frame */
+{ 0x46, kRoughFlat, 464, 480, 528, 544, 0 },   /* the corridor is painted wider than one can walk */
+{ 0x46, kRoughCard, 448, 416, 464, 480, 0 },   /* the pipes beside its doors, on the black */
+{ 0x46, kRoughCard, 528, 416, 544, 480, 0 },
+{ 0x46, kRoughFlat, 272, 704, 296, 768, 0 },   /* a cable on the floor */
+{ 0x46, kRoughFlat, 240, 752, 272, 768, 0 },
+{ 0x46, kRoughFlat, 144, 752, 176, 768, 0 },
+{ 0x46, kRoughFlat, 240, 720, 272, 752, 18 },   /* the plates with the fans, left and right of the stairs, belong to the platform */
+{ 0x46, kRoughFlat, 96, 704, 144, 768, 0 },
+{ 0x46, kRoughFlat, 128, 672, 144, 704, 0 },   /* the shadow beside the platform, closed to everybody */
+{ 0x46, kRoughFlat, 272, 672, 288, 704, 0 },
 { 0x46, kRoughTree, 272, 608, 352, 704, 0, 1 << 7 },   /* the two heaps of crates, painted on both layers: a tree takes them from both */
 { 0x46, kRoughTree, 96, 656, 144, 720, 0, 1 << 7 },
 { 0x46, kRoughCard, 64, 688, 96, 768, 0, 1 << 3 },   /* the bushes on the floor: they rose as black bars. The cables between them stay on the floor */
 { 0x46, kRoughCard, 96, 736, 144, 768, 0, 1 << 3 },
 { 0x46, kRoughCard, 288, 700, 352, 768, 0, 1 << 3 },
 { 0x46, kRoughCard, 64, 768, 352, 816, 0, 1 << 3 },
-{ 0x46, kRoughFlat, 144, 720, 176, 752, 8 },   /* the plate with the fan west of the stairs lies level like the eastern one: it was broken in two */
+{ 0x46, kRoughFlat, 144, 720, 176, 752, 18 },
+{ 0x46, kRoughFlat, 144, 656, 272, 688, 18 },   /* so do the two at its back and the lamps between them: column by column they gave the machine a foot of its own each, and it stood in waves */
+{ 0x46, kRoughSlab, 144, 656, 272, 752, 0 },   /* the platform floats: a thin plate that the stairs lead up to, and the floor goes on in its shadow */
 { 0x45, kRoughCard, 48, 128, 96, 160, 0 },   /* green light before the wall */
 { 0x45, kRoughCard, 288, 128, 336, 160, 0 },
 { 0x45, kRoughCard, 144, 64, 176, 96, -1, 0xFF },   /* displays */
@@ -1330,18 +1335,7 @@
 { 0x7D, kRoughCard, 864, 720, 880, 752, 0, 0 },
 { 0x7D, kRoughBlock, 928, 848, 992, 888, 8 },
 { 0x54, kRoughHall, 0, 0, 0, 0, 72 },
-{ 0x54, kRoughFlat, 0, 0, 96, 528, 0 },   /* the black outside is as low as the halls: it lay at 26 and lifted the walls beside it */
-{ 0x54, kRoughFlat, 96, 288, 640, 464, 0 },
-{ 0x54, kRoughFlat, 96, 464, 256, 480, 0 },
-{ 0x54, kRoughFlat, 512, 464, 624, 480, 0 },
-{ 0x54, kRoughFlat, 704, 288, 960, 528, 0 },
-{ 0x54, kRoughFlat, 752, 528, 960, 752, 0 },
-{ 0x54, kRoughFlat, 864, 256, 960, 288, 0 },
-{ 0x54, kRoughFlat, 624, 336, 720, 528, 0 },   /* the front below the way out lies as in the flat picture */
-{ 0x54, kRoughFlat, 656, 256, 688, 320, 0 },   /* the way out in the south */
-{ 0x54, kRoughFlat, 640, 256, 656, 320, 28 },   /* between sides as low as the southern wall */
-{ 0x54, kRoughFlat, 688, 256, 704, 320, 28 },
-{ 0x54, kRoughFlat, 640, 320, 704, 336, 28 },
+{ 0x54, kRoughFlat, 640, 400, 704, 512, 0 },   /* the corridor is painted wider than one can walk */
 { 0x54, kRoughSide, 132, 496, 188, 556, 0 },   /* plain metal: pipes were painted on the sides */
 { 0x54, kRoughFlat, 32, 612, 48, 676, 12 },   /* the pipes beside the stairs come down the wall, bend and lie on the ground */
 { 0x54, kRoughFlat, 32, 676, 48, 680, 8 },

@@ -1,6 +1,6 @@
 ---
 name: maps3d
-description: Change or debug the 3D maps mod (src/soe_maps3d*) and see it in the game. Use for its geometry, light, shadows, water, weather, sand, animals or speed, or when a 3D room looks wrong.
+description: Change or debug the 3D maps mod (src/soe_maps3d*) and see it in the game. Use for its geometry, light, shadows, water, weather, sand, animals or speed, or when a 3D room or a cutscene looks wrong.
 ---
 
 # Skill: the 3D maps mod
@@ -26,7 +26,8 @@ Never write a room number into the C code to repair one room. The only two rooms
 
 | File | Does | Explained in |
 |---|---|---|
-| `src/soe_maps3d.c` | the mod: gate, options, switches, camera, characters, finding lights, putting the picture together | [the mod's page](../../../docs/mods/maps3d.md) |
+| `src/soe_maps3d.c` | the mod: gate, options, switches, characters, finding lights, putting the picture together | [the mod's page](../../../docs/mods/maps3d.md) |
+| `src/soe_maps3d_camera.c` | how high the camera stands, and the track of a scene | [camera.md](../../../docs/renderer/camera.md) |
 | `src/soe_maps3d_scene.c` | the room's cells from WRAM and VRAM | [renderer/README.md](../../../docs/renderer/README.md) |
 | `src/soe_maps3d_class.c` | levels from stairs, class of each surface | [world.md](../../../docs/renderer/world.md) |
 | `src/soe_maps3d_world.c` | heights, two sheets, water's extent, walls, painting | [world.md](../../../docs/renderer/world.md) |
@@ -70,9 +71,11 @@ node tools/renderer/lab.mts look 06@400,960 --view shape        # the heights as
 3. Change, `build`, `look` with another `--out`, compare by eye. Look at two or three other rooms as well: a shared rule changes them all.
 4. Something that moves (waves, a flash) needs several frames: `--frame`, or `--script` with commands from [debugging.md](../../../docs/debugging.md) §5.
 
+What one picture does not show, each under a minute: `tools/renderer/scenes.mts record` (does the camera zoom or jerk in a cutscene, does somebody vanish, does a wall jump: [camera.md](../../../docs/renderer/camera.md)),
+`tools/renderer/passages.mts` (does somebody walk over an arch), `tools/renderer/boxes.mts` (is an indoor room a box: [halls.md](../../../docs/renderer/halls.md)).
+**The skeleton decides whether a room is good:** *What a five looks like here* in [bones.md](../../../docs/renderer/bones.md).
 `node tools/renderer/rooms/facts.mts <room> --from <everscript>` says what a room is made of: palettes, floors, rims, currents, doors, where to look from.
 To test rooms: persona `map-3d-tester`; open faults: [bugs.md](../../../docs/3d/bugs.md).
-
 All switches are environment variables, listed in [the mod's page](../../../docs/mods/maps3d.md); the lab passes them on, e.g. `SOE_MAPS3D_LIGHT=off`.
 A run leaves its log, dumps and shots in `out/renderer/lab/runs/`.
 
@@ -84,6 +87,7 @@ A run leaves its log, dumps and shots in `out/renderer/lab/runs/`.
 | `node tools/renderer/heights.mts --compare`, then without it | only rooms you meant to change; look at their maps in [heights](../../../docs/3d/heights/README.md) and commit them. About two minutes |
 | the time `look` prints | below 16.6 ms a frame, on a quiet machine. What makes it cheap, and how to compare: [speed.md](../../../docs/renderer/speed.md) |
 | `node tools/renderer/lab.mts sync` | four times exit 0, about two minutes: the game does not notice the mod |
+| `node tools/renderer/scenes.mts record`, after a change of the camera, of a shared rule or of a room in its scenes | "nothing found" in every room, 40 seconds |
 | `node tests/rooms-3d.test.mts`, `node tests/ai-context.test.mts` | exit 0 |
 
 Then: the page of the changed part, a line in `CHANGELOG.md` when players see it, a dated row under *Checks*, the
@@ -98,6 +102,8 @@ wish; never in git). Commit by path, push, then `node tools/renderer/lab.mts pla
 - **Compare with a run without the mod** (`flat` does), never with the shot named `game`: it can hold our own picture.
 - **Fast-forward moves animations by a frame or two.** `flat` runs without it.
 - **Bridges, stairs or cabins over black** need a description, no rule: [panels.md](../../../docs/renderer/panels.md) has the recipe. At most 1024 raised pieces a room.
+- **Changing a rule about what moves:** a machine, a door, a flame changes its tiles in the middle of a scene. Look before and after, not at one frame.
+- **A Mac left alone sleeps in the middle of a run:** `caffeinate -i` before long ones.
 - **A clean net is no good room:** judge the paint too, from six places at least, and let somebody else rate it.
 - **A shape asked for every dot** froze the game for a second at a room change: ask only inside its box (`Reach`).
 - **What the game draws changes with its script.** A room entered by `go` can look other than in play (night, a missing gate).

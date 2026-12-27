@@ -106,12 +106,13 @@ int M3dShapeBack(int room, int *next, float v[6]);
  * A floor that is painted lit below a window: x0 is that BG2 word (graphic and palette), y0 the same floor without the light, between the rows x1 and y1.
  * A slit in a thick wall (soe_maps3d_slit.c): the box of its niche, from the upper end of the opening down to the front edge of the sill; the opening, four
  * dots wide, is in its middle and ends above the sill, which is `colours` rows high. v: as a window's.
+ * In a hall a floor that floats, a plate that stairs lead up to: nothing holds it up, and from its southern edge the floor below goes on under it, in its shadow.
  * `colours`: the line speaks only of cells painted with these palettes, bit 0 the first; 0: of all. */
 enum { kRoughTall, kRoughDrop, kRoughLow, kRoughFace, kRoughPicture, kRoughSky, kRoughSparks, kRoughFlat,
        kRoughCliff, kRoughLevel, kRoughRamp, kRoughRampEast, kRoughRampWest, kRoughGrass, kRoughRock, kRoughThing, kRoughRampNorthWest, kRoughRampNorthEast,
        kRoughPipe, kRoughFoot, kRoughTar, kRoughPost, kRoughPlane, kRoughShade, kRoughDip, kRoughPit, kRoughHall, kRoughSide, kRoughCut, kRoughEdge, kRoughGap, kRoughWindow, kRoughBlock, kRoughCard, kRoughBody, kRoughGrate, kRoughWell, kRoughTube,
        kRoughGiant, kRoughShell, kRoughLeg, kRoughLimb,
-       kRoughShine, kRoughBeam, kRoughAcid, kRoughTree, kRoughHeaven, kRoughLit, kRoughSlit, kRoughBall, kRoughRod };      /* soe_maps3d_body.c */
+       kRoughShine, kRoughBeam, kRoughAcid, kRoughTree, kRoughHeaven, kRoughLit, kRoughSlit, kRoughBall, kRoughRod, kRoughSlab };      /* soe_maps3d_body.c */
 typedef struct M3dRough { uint8_t room, kind; int16_t x0, y0, x1, y1, v; uint8_t colours; } M3dRough;
 const M3dRough *M3dRoughOf(int room, int *next);      /* the next line of this room after *next (start at 0), or NULL */
 
@@ -120,7 +121,7 @@ enum { kM3dArt, kM3dGrid, kM3dShape, kM3dBones, kM3dViews };      /* bones: the 
 #define kM3dCeiling 1000.0f          /* w->top of a wall inside: no light gets over it */
 
 /* A place in the room whose graphic keeps changing and has the colours of fire or magic. */
-enum { kM3dStone = 1, kM3dShining = 2, kM3dBeam = 4, kM3dHeaven = 8, kM3dMaybeHeaven = 16, kM3dHeavenOver = 32 /* BG1's dots there too */ };      /* stone of a hall's block (M3dHalls); a lamp or a display; the painted beam that is left out; painted sky, which no lamp lights and no shadow falls on; the same, but only its light blue and white dots */
+enum { kM3dStone = 1, kM3dShining = 2, kM3dBeam = 4, kM3dHeaven = 8, kM3dMaybeHeaven = 16, kM3dHeavenOver = 32 /* BG1's dots there too */, kM3dNowhere = 64 /* the black outside a hall */, kM3dWay = 128 /* a way through a hall's wall, below its upper part */ };      /* stone of a hall's block (M3dHalls); a lamp or a display; the painted beam that is left out; painted sky, which no lamp lights and no shadow falls on; the same, but only its light blue and white dots */
 enum { kM3dRaysOver = 1, kM3dRaysUnder = 2, kM3dRaysEither = 3 };
 enum { kEmitFlame, kEmitLiquid, kEmitStill, kEmitWindow, kEmitSpark, kEmitPane, kEmitWell, kEmitShine, kEmitBeam };   /* still: a fire that is painted once and never moves; pane, well: a window and an opening in the ceiling a room line names */
 typedef struct M3dEmitter { int id, x0, y0, x1, y1, kind, v, sill, half; } M3dEmitter;   /* room pixels, exclusive; v: of a shine or a window, its line's; sill, half: of a slit, the rows of its sill and half the width of its niche */
@@ -141,6 +142,7 @@ typedef struct M3dWorld {
                                   * 8: only for that is there a cover here; 16: a shadow is painted here; 32: black lies below */
     int *beside;                 /* per node with 4 or 16: how many nodes away the same ground lies bare */
     int halls;                   /* rooms stamped into one block of stone (soe_maps3d_hall.c) */
+    float outside;               /* so high lies the black outside them (kM3dNowhere) */
     int terraces;                /* its floors lie on different heights, with cliffs between them (soe_maps3d_terrace.c) */
     int described;               /* somebody did in this room */
     int partly;                  /* no, but some of its rock */
@@ -325,6 +327,11 @@ static inline int M3dWorldMark(const M3dWorld *w, float x, float row, int mark)
     /* Past the border the room goes on mirrored: what is sky here is sky there. */
     if (mark >= kM3dHeaven) gx = gx < 0 ? -1 - gx : gx >= w->nodes_w ? 2 * w->nodes_w - 1 - gx : gx, gy = gy < 0 ? -1 - gy : gy >= w->nodes_h ? 2 * w->nodes_h - 1 - gy : gy;
     return gx >= 0 && gy >= 0 && gx < w->nodes_w && gy < w->nodes_h && w->marks[gy * w->nodes_w + gx] & mark;
+}
+/* The black outside a hall, or the outer face of a wall beside it (soe_maps3d_hall.c, Nowhere). */
+static inline int M3dWorldOutside(const M3dWorld *w, float x, float z)
+{
+    return w->halls && (M3dWorldMark(w, x - 1, z - w->outside + 1, kM3dNowhere) || M3dWorldMark(w, x + 1, z - w->outside + 1, kM3dNowhere));
 }
 /* A dot of the shade the game paints (w->shade); its first and last two rows and columns have the two colours before it. */
 static inline int M3dWorldShade(const M3dWorld *w, int dot) { return w->shade && dot <= w->shade && dot >= w->shade - 2; }

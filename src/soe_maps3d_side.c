@@ -36,6 +36,8 @@ static struct {
     size_t nodes;
     Set *set;                    /* the sides of this model */
     int sets, held, room, blank; /* held: how many there is room for; blank: the texture is new, nothing is painted on it yet */
+    const M3dRough *slab[8];     /* floors that float */
+    int slabs;
     const uint16_t *vram;
     uint32_t tiles1, tiles2;
 } s;
@@ -211,7 +213,7 @@ static int FrontOf(const M3dWorld *w, int i)
 int M3dSideTexture(M3dModel *m)
 {
     s.blank = 1;
-    return M3dAddPainted(m, 0, 0, kPeriod + kMargin, kFronts * kRows);
+    return M3dAddPainted(m, 0, 0, kPeriod + kMargin, kFronts * kRows + 1);        /* the last row is black */
 }
 
 typedef struct Reading { const M3dWorld *w; int wide; } Reading;
@@ -236,6 +238,7 @@ void M3dSidePaint(const M3dWorld *w, M3dModel *m, int texture, const uint16_t *v
     const size_t n = (size_t)t->w * (size_t)t->h, nodes = (size_t)w->nodes_w * (size_t)w->nodes_h;
     const int fresh = s.read != w->measured || s.room != w->room;
     s.vram = vram, s.tiles1 = tiles1, s.tiles2 = tiles2;
+    for (int x = 0; x < t->w; x++) t->argb[(size_t)(kFronts * kRows) * (size_t)t->w + (size_t)x] = 0xFF000000u;
     if (fresh) {
         if (nodes > s.nodes) free(s.mine), free(s.wall), s.mine = malloc(nodes), s.wall = malloc(nodes), s.nodes = s.mine && s.wall ? nodes : 0;
         if (!s.dot) s.dot = calloc(n, 1);
@@ -276,7 +279,20 @@ static M3dVertex Between(const M3dVertex *a, const M3dVertex *b, float t)
     return (M3dVertex){ a->x + (b->x - a->x) * t, a->y + (b->y - a->y) * t, a->z + (b->z - a->z) * t, 0, 0, kDim };
 }
 
-/* The piece of the sheet between two heights, from its higher edge a0 a1 to its lower one b0 b1: cut where the paint is used up and comes back mirrored. */
+/* A wall seen from here is black: from the black outside, and from the way through a wall, below its upper part and in the hatch. */
+static int Unseen(const M3dWorld *w, int i)
+{
+    enum { kHatch = 8 };         /* nodes */
+    const int gw = w->nodes_w, n = gw * w->nodes_h;
+    if (w->marks[i] & (kM3dNowhere | kM3dWay) || (i >= gw && w->marks[i - gw] & kM3dWay)) return 1;       /* the edge of the front, too: a face of a dot or two */
+    int above = 0, below = 0;
+    for (int k = 1; k <= kHatch && w->walk[i]; k++) above |= i - k * gw >= 0 && w->marks[i - k * gw] & kM3dWay, below |= i + k * gw < n && w->marks[i + k * gw] & kM3dWay;
+    return above && below;
+}
+
+/* The piece of the sheet between two heights, from its higher edge a0 a1 to its lower one b0 b1: cut where the paint is used up and comes back mirrored.
+ * Front kBlack: see Unseen. */
+enum { kBlack = -1 };
 static int Drop(const M3dVertex *a0, const M3dVertex *a1, const M3dVertex *b0, const M3dVertex *b1, float ground, int east, int front)
 {
     enum { kPiece = 64 };
@@ -295,6 +311,7 @@ static int Drop(const M3dVertex *a0, const M3dVertex *a1, const M3dVertex *b0, c
         for (int i = 0; i < 4; i++) {
             const float up = M3dClamp(q->v[i].y - ground - turn * kRows, 0, kRows);
             q->v[i].u = fminf(at[i] - start, kPeriod + kMargin - 0.5f);
+            if (front == kBlack) { q->v[i].u = 0.5f, q->v[i].v = kFronts * kRows + 0.5f; continue; }
             q->v[i].v = (float)(front * kRows) + ((int)turn & 1 ? fminf(up + 0.5f, kRows - 0.5f) : fmaxf(kRows - 0.5f - up, 0.5f));
         }
     }
@@ -334,24 +351,27 @@ typedef struct Profile { float *h; int *of; int from, n; } Profile;
 float M3dHallTop(const M3dWorld *w, int i) { return w->cover[i] && IsStone(w, i) ? w->high[i] : w->low[i]; }
 
 /* A height at a corner of node i, `only` where that is set; height NULL: of what one sees of the block. Of the four nodes round the corner those count
- * that hang together with this one, side by side: a wall and the pillar a step before it are two surfaces, and every row says the same about it. */
+ * that hang together with this one, side by side: a wall and the pillar a step before it are two surfaces, and every row says the same about it. Beside straight stairs
+ * lies another level, however near a step of theirs comes to it: over the steps a platform would hang together with the floor below. */
+static int Steps(const M3dWorld *w, int i) { return (w->collision[(i / w->nodes_w >> 2) * w->cells_w + (i % w->nodes_w >> 2)] & 0x200F) == 0x2000; }
 float M3dHallCorner(const M3dWorld *w, const float *height, const uint8_t *only, int i, int cx, int cy)
 {
     static const float kCut = 10;
     static const int kBeside[4] = { 1, 0, 3, 2 }, kAlong[4] = { 2, 3, 0, 1 };
     const int gw = w->nodes_w, own = (i / gw == cy) * 2 + (i % gw == cx);
     float h[4], sum = 0;
-    int is[4], in = 1 << own, n = 0;
+    int is[4], step[4] = { 0 }, in = 1 << own, n = 0;
     for (int k = 0; k < 4; k++) {
         const int x = cx - 1 + (k & 1), y = cy - 1 + (k >> 1), o = y * gw + x;
         is[k] = x >= 0 && y >= 0 && x < gw && y < w->nodes_h && (!only || only[o]);
         h[k] = !is[k] ? 0 : height ? height[o] : M3dHallTop(w, o);
+        step[k] = is[k] && Steps(w, o);
     }
     is[own] = 1, h[own] = height ? height[i] : M3dHallTop(w, i);
     for (int turn = 0; turn < 3; turn++)
         for (int k = 0; k < 4; k++) {
             if (!(in >> k & 1)) continue;
-            if (is[kBeside[k]] && fabsf(h[k] - h[kBeside[k]]) <= kCut) in |= 1 << kBeside[k];
+            if (is[kBeside[k]] && fabsf(h[k] - h[kBeside[k]]) <= kCut && step[k] == step[kBeside[k]]) in |= 1 << kBeside[k];
             if (is[kAlong[k]] && fabsf(h[k] - h[kAlong[k]]) <= kCut) in |= 1 << kAlong[k];
         }
     for (int k = 0; k < 4; k++) if (in >> k & 1) sum += h[k], n++;
@@ -368,6 +388,41 @@ static void Raise(Profile *p, float z0, float z1, float h0, float h1, int node)
     }
 }
 
+/* A floor that floats has no side: seen from beside or below its edge there is the lower floor. That goes on under it from its southern edge, painted as the first rows south of it
+ * are: they lie in its shadow, too. Behind the stairs, where another drawing begins, as beside them. */
+static float Under(const M3dWorld *w, const M3dRough *l) { return w->low[l->y1 / kM3dNode * w->nodes_w + l->x0 / kM3dNode]; }
+static void Slabs(const M3dWorld *w)
+{
+    enum { kDeep8 = 8 };         /* rows */
+    int next = 0;
+    s.slabs = 0;
+    for (const M3dRough *l; (l = M3dRoughOf(w->room, &next));) {
+        if (l->kind != kRoughSlab || s.slabs == (int)(sizeof s.slab / sizeof *s.slab)) continue;
+        s.slab[s.slabs++] = l;
+        const float h = Under(w, l);
+        for (int x0 = l->x0, x1; x0 < l->x1; x0 = x1) {
+            const int first = l->y1 / kM3dNode * w->nodes_w, steps = w->ground[first + x0 / kM3dNode] == kM3dStairs;
+            for (x1 = x0 + kM3dNode; x1 < l->x1 && (w->ground[first + x1 / kM3dNode] == kM3dStairs) == steps && (!steps || x1 - x0 < 32);) x1 += kM3dNode;
+            const float u0 = (float)(steps ? l->x0 : x0), u1 = u0 + (float)(x1 - x0);
+            for (int k = 0; (k + 1) * kDeep8 <= l->y1 - l->y0 && Hold(1); k++) {
+                const float south = (float)(l->y1 - k * kDeep8) + h, v = (float)l->y1 + 0.1f, near = k & 1 ? v + kDeep8 : v, far = k & 1 ? v : v + kDeep8;
+                Set *q = &s.set[s.sets++];
+                q->layer = 1;
+                q->v[0] = (M3dVertex){ (float)x0, h, south - kDeep8, u0, far, 1 }, q->v[1] = (M3dVertex){ (float)x1, h, south - kDeep8, u1, far, 1 };
+                q->v[2] = (M3dVertex){ (float)x1, h, south, u1, near, 1 }, q->v[3] = (M3dVertex){ (float)x0, h, south, u0, near, 1 };
+            }
+        }
+    }
+}
+
+/* The slab a node is part of; NULL: none, or the stairs before it. */
+static const M3dRough *SlabAt(const M3dWorld *w, int i)
+{
+    const int x = i % w->nodes_w * kM3dNode, y = i / w->nodes_w * kM3dNode;
+    for (int k = 0; k < s.slabs; k++) if (x >= s.slab[k]->x0 && x < s.slab[k]->x1 && y >= s.slab[k]->y0 && y < s.slab[k]->y1) return w->ground[i] != kM3dStairs && fabsf(w->low[i] - w->level[i]) < 1 ? s.slab[k] : NULL;
+    return NULL;
+}
+
 /* The column gx along its western or eastern edge. Where the block begins south of a floor, the floor goes on until there (M3dHallGaps). */
 enum { kThick = 4, kLeans = 4 /* so far a front may stand north of the edge of its top: a face that meets it begins inside it */ };
 static void Read1(const M3dWorld *w, Profile *p, int gx, int cx)
@@ -378,7 +433,8 @@ static void Read1(const M3dWorld *w, Profile *p, int gx, int cx)
     for (int z = 0; z < p->n; z++) p->h[z] = kDeep, p->of[z] = -1;
     for (int gy = first; gy < end; gy++) {
         const int i = gy * w->nodes_w + gx;
-        const float h0 = M3dHallCorner(w, NULL, NULL, i, cx, gy), h1 = M3dHallCorner(w, NULL, NULL, i, cx, gy + 1), z0 = (float)(gy * kM3dNode) + h0, z1 = (float)((gy + 1) * kM3dNode) + h1;
+        const M3dRough *slab = s.slabs ? SlabAt(w, i) : NULL;
+        const float h0 = slab ? Under(w, slab) : M3dHallCorner(w, NULL, NULL, i, cx, gy), h1 = slab ? h0 : M3dHallCorner(w, NULL, NULL, i, cx, gy + 1), z0 = (float)(gy * kM3dNode) + h0, z1 = (float)((gy + 1) * kM3dNode) + h1;
         if (gy == first) at = (float)p->from, was = h0;          /* north of the picture the block goes on */
         if (z0 > at) {
             const int floor = gy == first || h0 < was || M3dHallFloor(w, i, first) >= 0;
@@ -443,6 +499,26 @@ static int Round(const M3dWorld *w, const Profile *up, const Profile *down, floa
     return 1;
 }
 
+/* Where a floor breaks off, a platform or a step, what is below has nothing of the hall's wall: the floor's painted rim, its last dots, goes down to the lower floor.
+ * a: the edge's two ends, b: the points below them; `x`, `y`: where the rim lies in the drawing, seen from the edge. */
+static int Rim(const M3dWorld *w, int node, const M3dVertex a[2], const M3dVertex b[2], float x, float y)
+{
+    static const float kLow = 32;
+    const float drop = fmaxf(a[0].y - b[0].y, a[1].y - b[1].y), dots = fmaxf(2, drop / 2.9f);      /* smeared to three times its length at most */
+    if (!w->walk[node] || fabsf(a[0].y - w->level[node]) > 1 || drop > kLow) return 0;
+    for (int layer = 1; layer <= 1 + (w->cover[node] != 0); layer++) {
+        if (!Hold(1)) return 0;
+        Set *q = &s.set[s.sets++];
+        q->layer = layer;
+        for (int k = 0; k < 4; k++) {
+            const M3dVertex *top = &a[k == 1 || k == 2], *v = k < 2 ? top : &b[k == 2];
+            const float in = k < 2 ? dots : 0.1f;
+            q->v[k] = (M3dVertex){ v->x + (layer == 2 ? 0.1f * -x : 0), v->y, v->z + (layer == 2 ? 0.1f * -y : 0), top->x + x * in, top->z - top->y + y * in, kDim };
+        }
+    }
+    return 1;
+}
+
 /* Upright between two columns, wherever the one is higher than the other. */
 static void Cut(const M3dWorld *w, const Profile *l, const Profile *r, float x)
 {
@@ -454,16 +530,16 @@ static void Cut(const M3dWorld *w, const Profile *l, const Profile *r, float x)
         int end = z + 1;
         while (end < l->n && end - z <= kShort && up->of[end] >= 0 && down->of[end] >= 0 && up->h[end] - down->h[end] >= kMeets) end++;
         const int begins = z == 0 || fabsf(l->h[z - 1] - r->h[z - 1]) < kMeets;
-        if (begins && end - z <= kShort && Round(w, up, down, x, d > 0, l->from + z, l->from + end, l->from + end)) { z = end; continue; }
-        const int front = FrontFor(w, up->of[z]);
+        if (!Unseen(w, down->of[z]) && begins && end - z <= kShort && Round(w, up, down, x, d > 0, l->from + z, l->from + end, l->from + end)) { z = end; continue; }
+        const int black = Unseen(w, down->of[z]), front = black ? kBlack : FrontFor(w, up->of[z]);
         const float rise = z + 1 < l->n ? up->h[z + 1] - up->h[z] : 0, fall = z + 1 < l->n ? down->h[z + 1] - down->h[z] : 0;
         int n = 1;
-        while (z + n < l->n && up->of[z + n] >= 0 && down->of[z + n] >= 0 && up->h[z + n] - down->h[z + n] >= kMeets && FrontFor(w, up->of[z + n]) == front
+        while (z + n < l->n && up->of[z + n] >= 0 && down->of[z + n] >= 0 && up->h[z + n] - down->h[z + n] >= kMeets && Unseen(w, down->of[z + n]) == black && (black || FrontFor(w, up->of[z + n]) == front)
                && fabsf(up->h[z + n] - up->h[z] - (float)n * rise) < 0.1f && fabsf(down->h[z + n] - down->h[z] - (float)n * fall) < 0.1f) n++;
         const float over = n > 1 ? rise : 0, under = n > 1 ? fall : 0, z0 = (float)(l->from + z), z1 = z0 + (float)n, in = z0 - (begins ? kLeans : 0);
         const M3dVertex a[2] = { { x, up->h[z] - over / 2, in, 0, 0, kDim }, { x, up->h[z] + ((float)n - 0.5f) * over, z1, 0, 0, kDim } };
         const M3dVertex b[2] = { { x, down->h[z] - under / 2, in, 0, 0, kDim }, { x, down->h[z] + ((float)n - 0.5f) * under, z1, 0, 0, kDim } };
-        Drop(&a[0], &a[1], &b[0], &b[1], fminf(w->level[up->of[z]], fminf(b[0].y, b[1].y)), d > 0, front);
+        if (black || !Rim(w, up->of[z], a, b, d > 0 ? -1 : 1, 0)) Drop(&a[0], &a[1], &b[0], &b[1], fminf(w->level[up->of[z]], fminf(b[0].y, b[1].y)), d > 0, front);
         z += n;
     }
 }
@@ -475,16 +551,19 @@ static void Ends(const M3dWorld *w, int gx, int gy)
     const int own = gy * w->nodes_w + gx, next = own + w->nodes_w;
     const float a0 = M3dHallCorner(w, NULL, NULL, own, gx, gy + 1), a1 = M3dHallCorner(w, NULL, NULL, own, gx + 1, gy + 1), b0 = M3dHallCorner(w, NULL, NULL, next, gx, gy + 1), b1 = M3dHallCorner(w, NULL, NULL, next, gx + 1, gy + 1);
     const int first = a0 + a1 > b0 + b1, high = first ? own : next;
+    if (first && s.slabs && SlabAt(w, own)) return;
     if (fmaxf(fabsf(a0 - b0), fabsf(a1 - b1)) < kMeets) return;
     const float h0 = first ? a0 : b0, h1 = first ? a1 : b1, l0 = first ? b0 : a0, l1 = first ? b1 : a1, x = (float)(gx * kM3dNode), z = (float)((gy + 1) * kM3dNode);
     const M3dVertex a[2] = { { x, h0, z + h0, 0, 0, kDim }, { x + kM3dNode, h1, z + h1, 0, 0, kDim } }, b[2] = { { x, l0, z + h0, 0, 0, kDim }, { x + kM3dNode, l1, z + h1, 0, 0, kDim } };
-    Drop(&a[0], &a[1], &b[0], &b[1], fminf(w->level[high], fminf(l0, l1)), first, FrontFor(w, high));
+    const int black = Unseen(w, first ? next : own);
+    if (black || !first || !Rim(w, high, a, b, 0, -1)) Drop(&a[0], &a[1], &b[0], &b[1], fminf(w->level[high], fminf(l0, l1)), first, black ? kBlack : FrontFor(w, high));
 }
 
 /* A room with upright walls is a solid body: where two neighbours do not meet, a face closes it. */
 void M3dSideJoins(const M3dWorld *w)
 {
     if (!w->halls || w->flat || !s.fronts) return;
+    Slabs(w);
     const int n = w->view_h + 2 * kBelow + kAbove, x0 = w->x / kM3dNode > w->west ? w->x / kM3dNode : w->west, x1 = (w->x + w->view_w) / kM3dNode < w->east ? (w->x + w->view_w) / kM3dNode : w->east;
     float *h = malloc(2 * (size_t)n * sizeof *h);
     int *of = malloc(2 * (size_t)n * sizeof *of);

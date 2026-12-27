@@ -203,3 +203,11 @@ nothing to do with it. Found by a build with `-fsanitize=address`; then the line
 - **A cliff that is right from below and folded from above has the same height on both ends.** Look at the room's `kRoughLevel` lines before describing anything: four numbers cured `0x4F`, where a model of the whole front had been planned.
 - **Never look at a room from one floor only.** `0x4F` was rated by views from its beach and its path; the fault showed from the terrace's rim.
 - **A cut in the picture where the measured heights are right comes from something that stands before it:** a block, a card or a face. `kRoughBlock` hid the ravine's rim, not the ravine's own rule.
+- **What the camera does is a number for every frame, not an impression.** Nobody could say why the first scene of a new game felt wrong; a track of its height beside the game's own camera said it at once: it followed every roof below it.
+- **A check that finds nothing has only looked for what it knows.** The scene recorder called both scenes clean while the wall over the laboratory's machine sprang back 128 pixels in the middle of the dialogue. The still pictures showed it, and only then did the recorder learn to ask (`jump`).
+- **Two scenes without a finding say nothing about the other rooms.** After the last check of the scenes a tour of all 119 rooms, before and after side by side (`tour.mts --against`), still showed two faults of the new rules:
+  the camera inside a wall of `0x17`, and a hole of `0x12` cut in two. When the camera changes every dot differs, so rank the rooms by their changed height maps and look.
+- **What starts to move changes its class.** Fans that turn, lamps that blink were taken for a pool, so for floor, and the wall lost its foot. Look at a room before and after every switch, door and machine.
+- **The owner sees the thing, we see the tiles.** A podium with a front below its rim became a block; it is a plate that floats. When a shape is a guess, ask what the thing *is* before asking how high.
+- **A description in general words loses to the tile table.** Said for BG1 alone (`"layers": "1"`) it wins: the gate's bars of `0x02`, and the ornament mirrored in its glass front, which hung there as a hole for days.
+- **The Mac goes to sleep in the middle of a long run,** and the run looks as if it hung: `caffeinate -i` before it.

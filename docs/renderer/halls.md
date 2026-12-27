@@ -17,8 +17,9 @@ One line made these rooms upright that were cloths before. **Not for** `0x07` `0
 | The block is a closed body, each column a profile over the depth ([sides.md](sides.md)) | sides compared row by row left slits and saw teeth |
 | A small thing before a wall (up to 16 nodes wide, 8 deep: a bed, a pot, a chest) stays on the floor and does not move the wall above it (`Proud`), in a corner of the room too, and with a bucket of up to 5 nodes before the bed | the painted column goes up from its foot, so a slab of wall with half a window stood forward over every bed |
 | A slim free thing on the upper layer (at most 5 nodes wide, at least 6 tall: a candlestick) keeps its own upright height, and the wall goes on behind it (`Slim`) | pressed onto the wall it bent where the floor ends, and its flame burned inside the wall (`0x60` `0x64` `0x6F`) |
+| An open doorway does not end that search (`Doorway`) | the frame of a door stood 16 pixels further forward the moment the door opened (`0x46` `0x54`) |
 | A machine with a display or heater in it (`Shine`) is one upright piece on one foot, whichever layer has its parts and however wide (`Machines`) | its screens were torn in two |
-| What moves in or beside such a machine is no pool (`Machine` in `src/soe_maps3d_world.c`) | fans and pictures move, and moving things of that size were taken for water one can walk on |
+| What moves in or beside such a machine is no pool (`Machine` in `src/soe_maps3d_world.c`) | fans and pictures move, and moving things of that size were taken for water one can walk on. A machine without a display gets a `Shine` line that shines nothing (`colours` 1): in `0x46` the wall sprang back 128 pixels once its fans turned |
 | A floor of fewer than 80 nodes is none | flames move, so their tile was taken for floor and cut holes into the stone |
 | A pillar is one piece on one foot | several heights on one sheet buckle |
 | A pillar's foot that BG1 covers, with floor one walks under on both sides, is floor (`HiddenFeet`) | nobody sees it; as stone it was a tooth between two gaps under the wall's top (`0x28`) |
@@ -31,6 +32,23 @@ One line made these rooms upright that were cloths before. **Not for** `0x07` `0
 | Its `colours` is a doorway: so many rows from its foot are open wherever BG1 has no arch, and the painted floor stays on the ground (`0x7D`, 48 rows; the northern door of `0x12`, 64). The block is exactly as wide as the way | solid, it hid whoever walked from one house into the next |
 | The wall's top beside a doorway in the south is drawn half over ground one can walk: a `Flat` as high as the hall holds that half up, too (`0x63`) | the rim fell to the floor there, and both side walls ran on as wooden spears |
 | With open floor on both sides, at most three cells away, a pillar stands free: there the floor goes on behind it, not the black | dark strips on the carpet of `0x71` |
+
+## A room is a box
+
+**The owner's rule** (2026-12-27): a room indoors is a cuboid, hollow. Its southern wall is **as high as its northern one**. The drawing shows it as a narrow strip, 16 to 32 pixels, because the artists looked down over it very steeply:
+that strip is the wall's *top*, not a low front. Built as it is drawn, the room has a kerb in the south.
+
+| Rule | Reason |
+|---|---|
+| The black round a room is often open to the collision though no way leads there. Black without a painted floor and without a cell that is stepped on is nowhere (`Nowhere`): it takes the room's usual level, and what borders on it is full height | taken for a floor it made the southern wall a front that rises 32 pixels out of the black |
+| A hidden passage is black too, but leads to a floor or a door: it stays a way | |
+| What BG1 paints over a way through a wall, a hatch, an arch, is one front with the wall on both its sides (`OverWays`) | measured from the way's own floor it stood back by as much as the hatch is deep |
+| Two floors that a stepped-on cell joins are one place for the levels (`Doors` in `src/soe_maps3d_class.c`), but a thing that stands across an edge joins nothing | a plant over the podium's edge drew the whole laboratory up to it, and its stairs went 18, 2, 16 |
+| A plate that floats is a `Slab` line: no sides, nothing holds it up, the floor below goes on in its shadow. Only its stairs touch the ground | the podium of `0x46`; the owner: "a free floating platform with stairs leading up to it" |
+
+`node tools/renderer/boxes.mts` measures it: every indoor room's southern side against its northern wall. 2026-12-27: 67 rooms, 11 without a low side. Halls are nearly right by the rules above. **The worst are no halls yet:** the pyramid's maze `0x55` `0x56` (strip 4 for a wall of 94),
+the wood of `0x48`, the huts `0x51`, then `0x0F` `0x2A` `0x78` `0x6E` `0x0C` `0x11` `0x75` `0x57` `0x3E` `0x1E` `0x39` `0x23` `0x58` `0x2C` `0x34` `0x17` `0x18`. Halls with places left: `0x4B` `0x71` `0x24` `0x12` `0x7D` `0x2D` `0x47` `0x30` `0x79` `0x0D` `0x29`. `0x3B` `0x3C` `0x35` `0x36` are caves or clearings: no boxes.
+A way out, a balcony, a counter or a pit in the south is no fault. A `Hall` line alone does not always do it: `0x51` got upright side walls and a torn rim of the floor, and stayed as it was.
 
 **A floor full of things that block the way** (`0x49`: girders, pipes, machines). Do not name what lies on the ground. One `Flat` line makes the whole floor level, whatever blocks the way, and
 only what really stands gets a line after it: three machines as `Block`, their pipes as `Tube` with the pipes' palettes, the lifting beam as `Beam`. 28 lines, and its jumps went from 19,661 to 523.

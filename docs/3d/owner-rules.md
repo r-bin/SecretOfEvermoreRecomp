@@ -8,6 +8,8 @@ ours. A new wish gets a line here in the same commit that carries it out.
 | Rule | Where |
 |---|---|
 | The camera is the game's own: same place, same framing, never turned | `src/soe_maps3d.c` |
+| It zooms only where the game's camera climbs or the Boy does, never because the room's shape changes below it; scenes run as smoothly as in 2D, camera and characters (2026-12-27) | [camera.md](../renderer/camera.md) |
+| Whether a room is a 5 is decided in the skeleton view (2026-12-27) | *What a five looks like here* in [bones.md](../renderer/bones.md) |
 | It must feel identical to the 2D game: form, size and look of a thing are the drawing's, only with depth. Collision alone is 1:1 | [huts.md](../renderer/huts.md) |
 | What stands in front **in 3D** hides a character; what covers them in the flat picture does not count. Since 2026-12-25 the Boy and the Dog shimmer through it where the game shows them; the owner has not judged that yet | *Who hides whom* in [world.md](../renderer/world.md) |
 | Nobody is cut off at the side of a hut's inside, in every hut: black that lies on the floor is no mask | `FillBehind`, `Paint` |
@@ -33,6 +35,9 @@ ours. A new wish gets a line here in the same commit that carries it out.
 | A walled place is two outlines: the inner one is the floor, the outer one the walls' top. Side walls are trapezoids between them, straight and whole up to their top | [shape-language.md](shape-language.md), *Rules of thumb* |
 | The floor ends **behind** the southern wall, not on top of it | `lift` |
 | Who stands behind a house is hidden by it, never drawn on its roof | `lift`, `deep`, `ridge` |
+| A room indoors is a hollow cuboid: its southern wall is as high as its northern one. The 2D map shows it as a strip only because its camera looks over it so steeply (2026-12-27) | *A room is a box* in [halls.md](../renderer/halls.md), `tools/renderer/boxes.mts` |
+| Doors, arches, crossings and secret passages are found: nobody walks over their roof, and the camera does not jump there (2026-12-27) | `tools/renderer/passages.mts`, [camera.md](../renderer/camera.md) |
+| The podium of the laboratory `0x46` is a free floating platform with stairs leading up to it; nothing stands beside the stairs (2026-12-27) | `Slab`, [halls.md](../renderer/halls.md) |
 | Statues stand on solid blocks | `deep`, `lid` |
 | A round hut is an uneven cylinder with an uneven cone on top, never a bent front; all huts of one drawing are identical | [huts.md](../renderer/huts.md) |
 | Pits and wells are perfect cylinders | one ellipse for both walls |

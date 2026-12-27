@@ -1,0 +1,74 @@
+# The camera, and scenes recorded frame by frame
+
+**Why.** The camera is the game's own: the same place, the same framing, never turned. Depth asks for one thing the game does not have, the height at which the picture is drawn at its own size.
+What lies higher looks larger, what lies lower smaller. A wrong height is a zoom nobody asked for: in the first scene of a new game the picture swung out over every roof of Podunk, and before the mansion
+it sank into the doorway behind the Boy. Code: `src/soe_maps3d_camera.c`.
+
+**The owner's rule** (2026-12-27): it zooms where the game's camera climbs or the Boy does, never because the room's shape changes below it.
+
+## 1. How high it stands
+
+`s = 600 / (600 - (y + z - 2 * level - cz))` is how large a dot is drawn (y height, z ground, `level` what this page is about, cz the middle of the picture; 600 is the depth *Normal*).
+
+| The picture is about | Height |
+|---|---|
+| the Boy: he is there and shown | his floor, plus a half of how much higher the room is round him than under him, at most 48. In a hall his floor plus 16 (`kHall`) |
+| nobody (a scene that shows a place) | `Climb`: the mean of what is painted there, the middle counting most, over more than a picture's height |
+
+| Detail | Reason |
+|---|---|
+| The mean reaches 120 pixels up and down and 144 to the sides, with soft ends | no single ledge, awning or door moves it; along a house it climbs as evenly as the picture does |
+| In a hall only floors one can walk on count | the picture swayed whenever it passed a wall |
+| His floor follows through a spring without overshoot (`kSpring`) | he goes up stairs, the picture glides |
+| His floor is held while he is hidden and the game's camera stands still | behind a door lies a floor that means nothing |
+| From him to nobody only after 12 frames (`kGone`), and then along the way the picture goes (`kTurn` 20 pixels), not by the clock | a door shut behind him made the camera jump; a still picture must not zoom at all |
+| A place left to make up is spread over the way: at most 0.4 pixels of height for each pixel the picture moves (`kMakeUp`) | the same |
+| Only when more than 40 pixels are missing to *his* height does it come by the clock too, softly, 2 pixels a frame at most (`kFar`, `kFast`) | a long way over an abyss that ended at him left the picture 216 pixels below him, inside a wall (`0x17`; `0x48` and `0x70` alike) |
+
+**A white flash is a white picture** (`BurnOut` in `src/soe_maps3d.c`). Where every colour of the room has turned to white, the game shows one white sheet and swaps the room behind it (the laboratory of 1995 for that of the flashback).
+With shading one saw the room as a chalk model, and the swap. On the way there nothing shines by its own bright dots any more (`white` in `M3dLighting`): the ornament on the mansion's roof stood in a glaring box.
+
+## 2. Recording a scene
+
+`node tools/renderer/scenes.mts record` plays both scenes headless in about 40 seconds and writes down, for **every frame**, the camera's height, how large the middle is drawn, the game's own camera, and for everybody in the picture:
+place, plane, the floor he stands on here, where he is drawn, how many of his dots the game shows and how many we do.
+
+| Scene | Rooms |
+|---|---|
+| `attract`: power on, touch nothing | `0x18` `0x0A` `0x19` `0x1A` `0x10` `0x54` |
+| `newgame`: New Game, both names, until the player can walk in the laboratory | `0x31` `0x02` `0x32` `0x03` `0x46` |
+
+It judges the camera against the game's:
+
+| Finding | Means |
+|---|---|
+| `zoom` | it rises or sinks 2 pixels and more in a quarter of a second though the game's camera does not climb, nor the Boy |
+| `against` | it sinks while the picture climbs, or the other way round |
+| `jerk` | it starts, stops or turns at once where the game's glides |
+| `large` `small` | whom the picture is about is drawn above 1.25 or below 0.86 of his size |
+| `hidden` | the game shows somebody, we do not, for a quarter of a second or more |
+| `step` | somebody rises or sinks at once although he walks on |
+| `jump` | walls or floors in the picture stand elsewhere from one frame to the next, though the game paints the same there: a rule read something that moves, or a door that opens |
+
+**A finding of none is no picture seen.** The first version knew neither `jump` nor the white flash, called both scenes clean, and the wall over the machine still sprang back 128 pixels in the middle of the dialogue. So look, too:
+`--pictures stills` puts the game, ours and the skeleton of evenly spread frames side by side (three minutes), `look <scene> <frame,frame>` any frames in ten seconds. `NN-<room>.png` charts the heights over time.
+
+**Another scene:** a row in `SCENES` of the tool: a replay (`tools/compare/replays/`), frames for saved states just before each new room, further cuts that only split long rooms among processes, the end. Then `record <scene> --states`.
+
+## 3. The two scenes, before and after (2026-12-27)
+
+| | Before | After |
+|---|---|---|
+| Findings in both scenes, by the checks of that day but `jump` | 44 | 0 |
+| Findings of `jump` when that check was new | 6 | 0 |
+| Camera over Podunk, `0x31` | swinging between 4 and 26 | 19 all along |
+| Mansion `0x03`, from the lawn to the roof | through the hole of the door | 0 to 356, one even climb |
+
+What it took besides the camera: the mansion's doorway and the pillars the pigeons sit on got floors; the laboratory's podium became a plate that floats, with its stairs ([halls.md](halls.md)); its machine, whose fans and lamps were taken
+for a pool once they moved; the frame of a door that stepped 16 pixels forward while it stood open; the reflection of the ornament in the mansion's glass, which stood on the lawn as a hole in the wall.
+
+## 4. Limits
+
+- After a saved state is loaded a frame's number can be up to twenty off the replay's: `look` may show the game and us a few frames apart.
+- Seen as numbers and still pictures, 4:3. Nobody has watched the scenes run in a window yet but the owner.
+- The other scenes of the game are not recorded.

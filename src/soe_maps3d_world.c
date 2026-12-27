@@ -1679,6 +1679,12 @@ void M3dWorldDump(const M3dWorld *w, const char *file)
     fwrite(size, sizeof size, 1, f);
     fwrite(w->low, sizeof(float), n, f), fwrite(w->high, sizeof(float), n, f), fwrite(w->level, sizeof(float), n, f), fwrite(w->top, sizeof(float), n, f);
     fwrite(w->walk, 1, n, f), fwrite(w->cover, 1, n, f), fwrite(w->ground, 1, n, f), fwrite(w->over, 1, n, f);
+    /* For passages.mts: how high somebody on each of the four planes stands, and what the game lets them do there. */
+    for (int plane = 0; plane < 4; plane++) for (size_t i = 0; i < n; i++) {
+        const float at = M3dWorldLevelOn(w, (int)(i % (size_t)w->nodes_w) * kM3dNode + 2, (int)(i / (size_t)w->nodes_w) * kM3dNode + 2, plane);
+        fwrite(&at, sizeof at, 1, f);
+    }
+    fwrite(w->collision, sizeof *w->collision, (size_t)(w->cells_w * w->cells_h), f);
     fclose(f);
 }
 
@@ -1797,6 +1803,8 @@ float M3dCornerOf(const M3dWorld *w, const float *height, const uint8_t *only, i
 static float Corner(const M3dWorld *w, const float *height, const uint8_t *only, int gx, int gy, int i)
 {
     if (!w->halls || w->flat) return CornerOf(w, height, only, gx, gy, i, height[i], w->edges);
+    /* What BG1 paints on the floor lies on it up to its edge: a pixel lower there, and what BG2 has below it came through. */
+    if (only && !(w->marks[i] & kM3dStone) && fabsf(height[i] - w->low[i]) < 1) height = w->low, only = NULL;
     return w->marks[i] & kM3dStone && fabsf(height[i] - M3dHallTop(w, i)) < 2 ? M3dHallCorner(w, NULL, NULL, i, gx, gy) : M3dHallCorner(w, height, only, i, gx, gy);
 }
 
@@ -2899,6 +2907,8 @@ static void Paint(int band, int bands, void *data)
                 ground = colour[M3dWorldDot(vram, tiles2, w->bg2[cell], fill & 15, fill >> 4)];
             }
             if (over && !two && w->halls && !w->flat && w->moving[cell]) ground = cover;      /* round a torch's flame BG2 is empty, the floor is on BG1 */
+            /* The last dots of a step or a rim, in a square too empty for the upper sheet to have it: they lie on the lower one, or its black shows. */
+            else if (over && w->halls && !w->flat && !prop && !w->cover[ry / kM3dNode * w->nodes_w + rx / kM3dNode] && !M3dHedgeAt(cell) && !M3dTreeAt(cell) && !M3dBlockNode(w, ry / kM3dNode * w->nodes_w + rx / kM3dNode)) ground = cover;
             if (over && w->smoke) { const int pit = M3dPitDot(w, cell, rx, ry, one); if (pit != one) cover = colour[pit]; }
             /* The artist hid things under the leaves that hang over the room: halves of bushes, bare edges. With depth one looks a little
              * under the leaves, and finds more leaves. */
