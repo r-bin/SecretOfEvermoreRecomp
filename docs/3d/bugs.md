@@ -323,7 +323,8 @@ rows at the height of the floor one stands on. The lamp hangs 20 above the floor
 - **Where:** `0x7E` all machines, 330,0 to 230, 590,0 to 230 (stand at 688,440, 400,440)
 - **2D shows / 3D shows:** bright blue-grey pipes with highlights round a round mask / black pipes against glowing acid; the column in the middle is torn, acid shows through the mask in squares
 - **Proof:** with light off the pipes have their colours again, the holes stay; grid: water lines run through the machine; sheets 7e, 7e2
-- **Likely cause:** light: the acid shines from below but nothing lights the front of the pipes. Holes: tiles of BG2 inside the machine count as acid
+- **2026-12-26 diagnostic:** disabling relief (`SOE_MAPS3D_RELIEF=0`) eliminates the severe pitch-black crushing on all 3 machines and metallic walls — south-facing vertical planes take an excessive normal-map darkening penalty compounded by acid glow exposure scaling.
+- **Likely cause:** light/relief normal falloff on south-facing vertical walls + acid glow exposure scaling. Holes: tiles of BG2 inside the machine count as acid
 
 ### 112. A black post cuts through the wall of a room  (B)
 - **Where:** `0x7D` every chamber: 1430 and 1465,960 to 1060 (stand at 1480,1004 in the state), 400 to 450,770 to 900 (stand at 300,850), 1420,70 to 200 (the state's first view); `0x71` 610,440 (stand at 756,568); `0x46` 545,680 (stand at 520,748): the vent above the door is torn from its frame
@@ -439,7 +440,8 @@ rows at the height of the floor one stands on. The lamp hangs 20 above the floor
 - **Where:** leaks through solid walls/bridges/plateaus/canopies in `0x00`, `0x0F`, `0x19`, `0x21`, `0x2B`, `0x5E`, `0x59`, `0x67`, `0x70`, `0x76` (upward onto `h=64` canopy!), `0x78`, `0x7B`; harsh color clash/blowout/water glare in `0x01`, `0x04`, `0x06`, `0x1A`, `0x1B`, `0x20`, `0x2A`, `0x3B`, `0x3F`, `0x40`, `0x4C`, `0x4F`, `0x55`, `0x58`, `0x65`, `0x68`, `0x6D`, `0x72`, `0x7A`; near-zero lamp delta in `0x18`, `0x3E`, `0x4B`, `0x51`
 - **2D shows / 3D shows:** natural ambient/warm lighting / electric-blue Dog tint, white stone blowout, cyan water glare, or light shining straight through closed walls and bridge decks
 - **Proof:** `audit-3d` vs `audit-nolamp` pairs across all 127 rooms ([room-audit-2026-12-26.md](room-audit-2026-12-26.md))
-- **Likely cause:** `src/soe_maps3d_light.c`: lamp occlusion misses solid hall walls/bridges/canopy roofs, and lamp tint/intensity is not attenuated for daylight, lava, or water
+- **Status (2026-12-26):** Outer-wall/void/black-node carrier lamp leaks fixed by `CarrierBlocked()` + `w->crown` roof check in `src/soe_maps3d_light.c` (clears `0x0F`, `0x78` `38,402`, and `0x19` void leaks). Remaining: elevated balcony/bridge `a->floor` (Bug 132, e.g. `0x01`) and daylight/lava/water color-temperature attenuation.
+- **Likely cause:** `src/soe_maps3d_light.c`: remaining bridge/balcony spill and unattenuated lamp tint/intensity for daylight, lava, or water
 
 ### 155. Widescreen border striped-magenta holes, wrapped foreign blocks, and mirror seams invisible to `survey.mts`  (B)
 - **Where:** striped-magenta border holes in `0x12`, `0x16` (N arches & `h=-110` void), `0x17`, `0x19`, `0x22`, `0x24`, `0x31`, `0x38`, `0x41`, `0x45`, `0x48`, `0x4B`, `0x59`, `0x5B`, `0x5C`, `0x70`, `0x75`, `0x78`, `0x7C`, `0x0D`; black border triangles slicing gutters in `0x79`; foreign beige blocks wrapping past `x<0` in `0x59`; narrow-room mirror seam in `0x4A`, `0x36`, `0x52`

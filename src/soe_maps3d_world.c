@@ -554,8 +554,11 @@ static void Rise(M3dWorld *w, float *out)
     for (int i = 0; i < gw * gh; i++) out[i] += w->level[i];
 }
 
+/* What the lines of soe_maps3d_rough.inc make of a room: per node its kind + 1, and the pixels that go with it. */
+typedef struct Rough { uint8_t *kind; float *v; int any; } Rough;
+
 /* Between a high floor and a low one south of it stands the wall that carries the high one. */
-static void Carry(M3dWorld *w, float *out)
+static void Carry(M3dWorld *w, float *out, const Rough *r)
 {
     const int gw = w->nodes_w, gh = w->nodes_h;
     for (int x = 0; x < gw; x++)
@@ -565,13 +568,12 @@ static void Carry(M3dWorld *w, float *out)
             int end = y;
             while (end < gh && !w->walk[end * gw + x]) end++;
             if (end < gh && up > w->level[end * gw + x] + 2)
-                for (int k = y; k < end; k++) out[k * gw + x] = fminf(up, w->level[end * gw + x] + (float)((end - k) * kM3dNode));
+                for (int k = y; k < end; k++)
+                    if (!r || r->kind[k * gw + x] != kRoughFace + 1)
+                        out[k * gw + x] = fminf(up, w->level[end * gw + x] + (float)((end - k) * kM3dNode));
             y = end;
         }
 }
-
-/* What the lines of soe_maps3d_rough.inc make of a room: per node its kind + 1, and the pixels that go with it. */
-typedef struct Rough { uint8_t *kind; float *v; int any; } Rough;
 
 /* The lines by rectangle; `drawn`: also those by the colours of BG1, once it is known where BG1 draws (`cover`). */
 static void ReadRough(const M3dWorld *w, int room, Rough *r, int drawn)
@@ -1585,7 +1587,7 @@ static int Measure(M3dWorld *w, int room, const uint16_t *vram, uint32_t tiles1,
     if (cliff && M3dTerraceWalls(w, cliff, leaves)) ;
     else {
         if (w->described || !RiseUpright(w, &rough, rim, front)) Rise(w, w->low);
-        Carry(w, w->low);
+        Carry(w, w->low, &rough);
     }
     for (int i = 0; i < gw * gh; i++) if (sunk[i]) w->low[i] = w->level[i] - rough.v[i];
     for (int i = 0; w->described && i < gw * gh; i++) if (!isnan(w->said[0][i])) w->low[i] = w->said[0][i];

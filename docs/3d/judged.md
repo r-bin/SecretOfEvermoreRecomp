@@ -47,7 +47,7 @@ Coordinates are room pixels. "(code)" and "(shape)" say where the cause was foun
 | `0x02` | 2 | 4 | The wall, its railing and the gate are models, the gate throws the shadow of its bars; the house's rails lie on it; its front 69 to 98 % as bright as 2D in the story's scene (it was 49 to 85). Left: scraps of leaves in the black beside the house's western corner, 130 to 150,480 to 530 |
 | `0x03` | 3 | 4 | In the scene the camera climbs to the balcony with the picture (it stayed below, and all was black); front, rails, garden and gate looked at |
 | `0x04` | 2 | 3 | Squares of sand between the rows at the eastern border, 350 to 410,150 to 300; the lamp draws a dark oblong on the crowns at 330,130 |
-| `0x05` | 2 | 3 | At 2,182 the crown hides the Boy (as before); front striped sideways; dark square 80 to 110,215; 272 to 304,270 and 386,8 not tried |
+| `0x05` | 2 | 4 | `Carry()` skips explicit `kRoughFace` ramps (`src/soe_maps3d_world.c`), west rim aligned `160→144`, east cliff extended `448..768` at `y=144,z=80` (2026-12-26): jumps 2681→1366, tall 103→56, worst 63→38 px, `flat` 0.00% |
 | `0x06` | 2 | 4 | The woods are whole from every side: no crown cut into strips, the tree in the glade stands by itself. Crown and pit whole, water paler and greyer than in 2D |
 | `0x07` | 3 | 4 | Nothing noted: both posts are round with their caps again, the rope is whole |
 | `0x08` | 2 | 4 | Gates, statue, steps and both bridges are models, looked at from both ends of the square. The far side of the buttresses has the paint of their twins |
@@ -57,7 +57,7 @@ Coordinates are room pixels. "(code)" and "(shape)" say where the cause was foun
 | `0x0C` | 4 | – | Side wall's rim kinks at its southern end (inn room only, the others never came into view). Its three windows throw rays and a patch of light in the shape of their arches; the painted shafts on the wall are gone (2026-12-26) |
 | `0x0D` | 3 | 4 | The heaps of rubble and the great pillars stand upright. One red square of carpet beside the armours' heads at the great pillars (one sheet cannot hold armour and pillar at the same dot) |
 | `0x0E` | 2 | 3 | Black dashes along the stairs' edge 480,150 to 200; chairs behind the table lean a little |
-| `0x0F` | 2 | 3 | Its slits lie in niches of their own depth and throw one slim streak, where the painted one was (2026-12-26). Pillars round 670,540, black wedges in the archways (bug 90), thin black lines in the dark round 600,120 |
+| `0x0F` | 2 | 4 | Void/closed-wall carrier lamp leaks cured by `CarrierBlocked()` (`src/soe_maps3d_light.c`, 2026-12-26, `flat` 0.00%); its slits lie in niches of their own depth and throw one slim streak (2026-12-26). Black pillar tops match 2D |
 | `0x10` | 3 | 4 | Middle window bleached. The windows throw their colours down the hall (2026-12-26) |
 | `0x11` | 3 | 4 | Nothing noted: the green flame and the hood are right again |
 | `0x12` | 3 | 4 | The northern door is an archway one walks through. A faint second line of its arch lies in the passage |

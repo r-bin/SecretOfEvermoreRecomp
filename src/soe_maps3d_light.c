@@ -432,6 +432,7 @@ typedef struct Job {
     const M3dLight *light;
     int lights;
     uint8_t fresh[kM3dMaxLights];                      /* its surroundings are to be looked at anew (LookRound) */
+    uint8_t blocked[kM3dMaxLights];                    /* carried outside the room or inside solid void/black */
     uint8_t near[kM3dMaxLights][kM3dMaxCasters + 1];   /* the characters in a light's reach, and their number first */
     int lava, odd;
     SDL_atomic_t glows;                                /* something shines by itself: it gets a halo */
@@ -482,7 +483,7 @@ static void LookRound(int band, int bands, void *data)
         x /= len, z /= len;
         for (int i = 0; i < j->lights; i++) {
             const M3dLight *a = &j->light[i];
-            if (!j->fresh[i]) continue;
+            if (!j->fresh[i] || j->blocked[i]) continue;
             /* A light shines down over a ledge south of it. */
             const float *tops = z > 0 && a->floor > -1e5f ? w->top_down : w->top;
             Horizon h = { -1e6f, 0 }, *out = s_horizon[i][way];
@@ -961,6 +962,7 @@ static void FindNear(const Job *j, Run *r)
     for (int k = 0, panes = 0; k < j->lights; k++) {
         const M3dLight *q = &j->light[k];
         const int window = q->kind == kLightWindow;
+        if (j->blocked[k]) { panes += window; continue; }
         if (!window && q->kind != kLightWell) {
             const float dx = M3dMost(M3dMost(a.x - q->x, q->x - b.x), 0), dy = M3dMost(M3dMost(a.y - q->y, q->y - b.y), 0), dz = M3dMost(M3dMost(a.z - q->z, q->z - b.z), 0);
             if (dx * dx + dy * dy + dz * dz >= q->radius * q->radius) continue;
@@ -1597,6 +1599,21 @@ static void Halo(uint32_t *px, const uint8_t *id, int w, int gw, int gh, int n)
         }
 }
 
+static int CarrierBlocked(const M3dLighting *l, const M3dLight *a)
+{
+    if (!a->carrier || a->id == kCaveLamp || a->floor <= -1e5f) return 0;
+    const M3dWorld *w = l->world;
+    for (int k = 0; k < l->casters; k++) {
+        const M3dCaster *c = &l->caster[k];
+        if (c->id != a->carrier) continue;
+        const float cx = c->x, cy = c->z - a->floor;
+        if (cx < 0 || cy < 0 || cx >= (float)w->w || cy >= (float)w->h) return 1;
+        const int n = ((int)cy / kM3dNode) * w->nodes_w + ((int)cx / kM3dNode);
+        return w->ground[n] == kM3dVoid || (w->plain[n] & (kM3dPlainBlack | kM3dBlackNode)) != 0;
+    }
+    return 0;
+}
+
 void M3dTrace(const M3dLighting *l, uint32_t *px, const float *depth, const uint8_t *id, int w, int h, int scale)
 {
     static Job j;
@@ -1614,7 +1631,7 @@ void M3dTrace(const M3dLighting *l, uint32_t *px, const float *depth, const uint
     j.l = l, j.px = px, j.depth = depth, j.id = id, j.w = w, j.h = h, j.scale = scale, j.gw = w / scale, j.gh = h / scale;
     j.lights = M3dLights(&j.light);
     for (int i = 0; i < s_lights; i++) {
-        const float top = s_light[i].carrier ? M3dWorldTop(l->world, s_light[i].x, s_light[i].z) : 0;
+        const float top = s_light[i].carrier ? fmaxf(M3dWorldTop(l->world, s_light[i].x, s_light[i].z), M3dWorldAt(l->world, l->world->crown, s_light[i].x, s_light[i].z)) : 0;
         s_light[i].roof = top > s_light[i].y ? top : 0;
     }
     FillClouds();
@@ -1625,8 +1642,9 @@ void M3dTrace(const M3dLighting *l, uint32_t *px, const float *depth, const uint
     int fresh = 0;
     for (int i = 0; i < j.lights; i++) {
         const M3dLight *a = &j.light[i];
+        j.blocked[i] = (uint8_t)CarrierBlocked(l, a);
         const int same = seen[i].epoch == s_keep.epoch && fabsf(seen[i].x - a->x) + fabsf(seen[i].z - a->z) < 0.5f && fabsf(seen[i].y - a->y) < 0.5f && seen[i].floor == a->floor && seen[i].radius == a->radius && seen[i].near == a->near;
-        j.fresh[i] = !same && a->kind != kLightWindow && a->kind != kLightWell;
+        j.fresh[i] = !same && !j.blocked[i] && a->kind != kLightWindow && a->kind != kLightWell;
         if (j.fresh[i]) fresh = 1, seen[i].x = a->x, seen[i].y = a->y, seen[i].z = a->z, seen[i].floor = a->floor, seen[i].radius = a->radius, seen[i].near = a->near, seen[i].epoch = s_keep.epoch;
         /* Who stands between a light and what it reaches is in its reach himself. A window's light has no such ball. */
         j.near[i][0] = 0;

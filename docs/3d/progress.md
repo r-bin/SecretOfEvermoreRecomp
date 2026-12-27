@@ -27,7 +27,7 @@ stay flat sprites, and the game notices nothing of it. Imperfections are fine; a
 | Height maps of all rooms, and the spots that look wrong in them | 123 rooms, `tools/renderer/heights.mts` | [heights](heights/README.md) |
 | Speed at 3x, the owner's settings | about half the time of 2026-12-24 (eight rooms, median 48 %) | [speed](../renderer/speed.md), [checks](../mods/maps3d.md) |
 | Every room judged beside the game's own picture | 122 rooms, by the repairers' own ratings of 2026-12-26: one is a 5, 83 a 4, 38 a 3, none a 2 | [judged](judged.md) |
-| Full 127-room 7-category audit (geometry, cuboids, pop-outs, shadows, holes, sides, scope; 2026-12-26) | 127 / 127 audited (`f2ab58d`); Wave 1 fixes underway: `0x3B`/`0x3F` (162→0 tears), `0x02`/`0x03`, `0x58`, `0x14`, `0x23`, `0x2A`, `0x5D`, `0x5E`, `0x64` | [room-audit-2026-12-26](room-audit-2026-12-26.md) |
+| Full 127-room 7-category audit (geometry, cuboids, pop-outs, shadows, holes, sides, scope; 2026-12-26) | 127 / 127 audited (`f2ab58d`); Wave 1 wrapped: **13 rooms fixed+verified** (`0x3B`/`0x3F` 0 tears, `0x02`/`0x03`, `0x05`, `0x0F`, `0x14`, `0x23`, `0x2A`, `0x58`, `0x5D`, `0x5E`, `0x64`) + root-cause notes for `0x06`/`0x25`/`0x2B`/`0x78`/`0x7E` | [room-audit-2026-12-26](room-audit-2026-12-26.md) |
 | Seen by us | still pictures from headless runs only; the owner plays it in a window | |
 
 ## Start here
@@ -54,6 +54,7 @@ on one sheet and buckles (33 42 44 45 49 54). In tall or wide rooms the camera s
 | 2026-12-25, after the seams ([bones.md](../renderer/bones.md)) and two rounds through the rooms | 265 | 247,705 | 15,094 |
 | 2026-12-26, with modelled pieces in fourteen rooms ([faces.md](../renderer/faces.md)) | 265 | 242,596 | 14,588 |
 | the same day, with the cliffs of `0x59` and `0x67` from faces | 162 | 277,116 | 15,679 |
+| 2026-12-26, after Wave 1 room-by-room fixes (13 rooms) | **0** | 258,979 | 15,773 |
 
 **All 162 tears from 2026-12-26 (`0x3B`: 141, `0x3F`: 21) are closed** by `CornerOf()` 4-neighbor edge connectivity in `src/soe_maps3d_world.c`. A jump is no fault by itself: every wall and every cliff is one. Where faces show a cliff the net drops straight down behind them,
 unseen: that alone makes 12,368 jumps in `0x59` (down from 15,542) and 27,223 in `0x67`.

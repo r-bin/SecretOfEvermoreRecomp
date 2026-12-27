@@ -1720,9 +1720,9 @@
 { 0x10, kRoughCard, 48, 208, 80, 256, 0, 1 << 3 },   /* and the hooded men between them who had no line yet */
 { 0x10, kRoughCard, 128, 208, 160, 256, 0, 1 << 3 },
 { 0x10, kRoughCard, 320, 208, 352, 256, 0, 1 << 3 },
-{ 0x05, kRoughFlat, 288, 0, 448, 160, 80 },   /* the way in lies on top of the cliff, */
-{ 0x05, kRoughFlat, 240, 0, 288, 160, 80 },
-{ 0x05, kRoughFace, 240, 160, 448, 224 },   /* and the cliff is one front */
+{ 0x05, kRoughFlat, 288, 0, 448, 144, 80 },   /* the way in lies on top of the cliff, */
+{ 0x05, kRoughFlat, 240, 0, 288, 144, 80 },
+{ 0x05, kRoughFace, 240, 144, 448, 224 },   /* and the cliff is one front (144..224 matches z=80 with zero rim step) */
 { 0x05, kRoughFlat, 272, 224, 304, 288, 0 },   /* the gap in the low wall and the pebbles before it */
 { 0x07, kRoughFlat, 448, 512, 480, 544, 0 },   /* stones of the bank beside the bridge */
 { 0x07, kRoughFlat, 352, 224, 384, 240, 0 },   /* the thin edge of the great rock over the sand */
@@ -1739,8 +1739,10 @@
 { 0x05, kRoughTree, 80, 208, 176, 312, 0, 1 << 4 },   /* the trees in the north-west over the undergrowth, */
 { 0x05, kRoughTree, 0, 176, 80, 312, 0, 1 << 4 },
 { 0x05, kRoughTube, 0, 144, 80, 208, 18, 1 << 4 },   /* the crown before the cliff: as a pipe it leaves the cliff behind it whole, a tree made it flat */
-{ 0x05, kRoughFlat, 0, 0, 240, 160, 80 },   /* the ledge west of the way in lies on top of the cliff like that, */
-{ 0x05, kRoughFace, 0, 160, 240, 224 },   /* and the cliff goes on below it */
+{ 0x05, kRoughFlat, 0, 0, 240, 144, 80 },   /* the ledge west of the way in lies on top of the cliff like that, */
+{ 0x05, kRoughFace, 0, 144, 240, 224 },   /* and the cliff goes on below it */
+{ 0x05, kRoughFlat, 448, 0, 768, 144, 80 },   /* the east cliff continues cleanly at the same height and rim */
+{ 0x05, kRoughFace, 448, 144, 768, 224 },
 /* ---- f ---- */
 { 0x60, kRoughFlat, 32, 240, 288, 272, 0 },   /* what lies south of the cellar's floor is level with it: the rim stood as a row of blocks */
 { 0x64, kRoughFlat, 0, 224, 336, 288, 0 },   /* the rim in the south: it stood as a stair with black holes and floor behind it */
