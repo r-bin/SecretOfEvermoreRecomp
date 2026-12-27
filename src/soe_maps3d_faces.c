@@ -170,7 +170,7 @@ void M3dFacesStand(M3dWorld *w)
     }
 }
 
-int M3dFacesTall(void) { return s.faces ? s.tall : 1; }
+int M3dFacesTall(void) { return s.tall > 0 ? s.tall : 1; }
 
 int M3dFacesTexture(M3dModel *m)
 {

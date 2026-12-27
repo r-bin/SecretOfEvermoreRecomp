@@ -1862,9 +1862,7 @@
 { 0x48, kRoughBlock, 1248, 1088, 1312, 1120, 0 },
 { 0x48, kRoughBlock, 1536, 1088, 1600, 1120, 0 },
 { 0x48, kRoughBlock, 1760, 1088, 1824, 1120, 0 },
-{ 0x7C, kRoughFlat, 1552, 592, 1584, 912, 24 },   /* the town wall in the east: its painted inner side lies before it, level with the street, */
-{ 0x7C, kRoughFlat, 1552, 256, 1584, 496, 90 },
-{ 0x7C, kRoughFlat, 1584, 176, 1616, 960, 156 },   /* its top is one level strip, */
+{ 0x7C, kRoughFlat, 1584, 160, 1616, 960, 156 },   /* the town wall in the east: its top is one level strip from the north wall down */
 { 0x7C, kRoughPost, 1520, 688, 1584, 800, 800 },   /* and its slanting buttresses stand upright on their southern edge: they were torn into fans */
 { 0x7C, kRoughPost, 1520, 800, 1584, 912, 908 },
 { 0x7C, kRoughPost, 1536, 496, 1584, 608, 608 },
@@ -1893,7 +1891,7 @@
 { 0x7C, kRoughGap, 128, 896, 224, 912, 0 },   /* the front below the lower street stands upright: it lay there in waves */
 { 0x7C, kRoughGap, 288, 896, 1536, 912, 0 },
 { 0x7C, kRoughGap, 128, 912, 224, 960, 48 },
-{ 0x7C, kRoughGap, 288, 912, 1584, 960, 48 },
+{ 0x7C, kRoughGap, 288, 912, 1552, 960, 48 },
 { 0x7C, kRoughPost, 128, 880, 184, 912, 912 },   /* the first battlement of the lower street */
 { 0x7B, kRoughFlat, 1552, 0, 1584, 368, 66 },   /* the town wall in the east: its painted inner side lies before it, level with the street, */
 { 0x7B, kRoughFlat, 1552, 368, 1584, 688, 0 },

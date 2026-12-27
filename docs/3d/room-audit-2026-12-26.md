@@ -18,9 +18,9 @@ Rating scale (strict): **5** nothing to do · **4** small stains · **3** visibl
 | Metric | Count |
 |---|---:|
 | Reviewed / Total | **127 / 127** |
-| Fixed & verified this audit | 18 |
-| Rating 5 / 4 / 3 / 2 / 1 (new strict, by Look) | 5 / 28 / 86 / 8 / 0 |
-| Rating 5 / 4 / 3 / 2 / 1 (new strict, by Net) | 5 / 36 / 64 / 22 / 0 |
+| Fixed & verified this audit | 19 |
+| Rating 5 / 4 / 3 / 2 / 1 (new strict, by Look) | 5 / 28 / 87 / 7 / 0 |
+| Rating 5 / 4 / 3 / 2 / 1 (new strict, by Net) | 5 / 36 / 65 / 21 / 0 |
 | Tiers: T1 (`After=3`) / T2 (`After=4`) / T3 (`Judge=4`) / T4 (flat/test) | 42 / 72 / 8 / 5 |
 
 ## Complete 127-room queue (worst → best)
@@ -70,7 +70,7 @@ Rating scale (strict): **5** nothing to do · **4** small stains · **3** visibl
 | 41 | `0x30` | 3/3 | 0/294/96 | reviewed | 3 | 3 | 0 holes/tears; hammock net/R-post vanished P5; 96px red | Tables/benches crisp; cabins N walls 2-4 depths | Hammock, crate/barrel pyramids, cauldrons/pots | Great cave torches; P6 void leak; cabins dark (75%) | 5/9 tour stops void; P6 clips torches | Striped rock pier P5 (272..336); dark cabin sides | M quick-fix (hammock/N walls/pier) + needs-model |
 | 42 | `0x1A` | 3/3 | 0/169/222 | reviewed | 2 | 3 | Magenta border holes P1/2/5; 222px red fans P1/2/8 | Stairs/landings crisp; giant pillars flat slabs | Giant fluted pillars -> round/octagonal 3D cols | P1-3 cyan/white blowout; P4 lights void; Dog desync | Widescreen magenta border holes P1/2/5; P4 void | Hard-edged back-wall panels; smeared P4 pillar | S renderer-code (Dog Z/fans/lamp) + needs-model |
 | 43 | `0x67` | 2/4 | 0/27223/58 | reviewed | 3 | 3 | 0 holes/tears; red notch E cliff (1342,62); bug-leg jumps | Good cliffs.mts walls; blocky E alcove notch | Bug leg hollow clearance; thorns noisy (Bug 15) | Lamp leaks down plateau onto tar (1342,62); blowout | Good widescreen tar/plateau; blotches under leg | Clean cliffs; flat E notch; dark bug underside | S renderer-code (leak) + R bug leg/E notch |
-| 44 | `0x7C` | 2/4 | 0/20357/200 | reviewed | 2 | 2 | Striped magenta hole NE (1610,146); massive parapet fans | Sheared buttresses (Bug 23); warped dormers; crates | Portcullis/gargoyles, 3D crates/barrels, dormers | Faint glow behind clipped wall; blue wash S wall | NE hole y<176; smeared void; lone roof tips y~945 | Smeared E wall, warped dormers, sheared ribbons | S parapets/roofs/props + R NE hole/S tips |
+| 44 | `0x7C` | 2/4 | 0/20357/200 | fixed+verified | 3 | 3 | NE hole, N gate fans, E 132 px cliff & 9 S roof tips fixed; jumps 20357→14169 (−30%), tall 1117→567 (−49%), worst 200→119 px | Battered E wall & N wall crisp; stair rail taper/dormers remain | Portcullis/gargoyles clean against flat N wall | Balanced light | NE hole & 9 S tips closed (`gone` + `south-tip-*`) | Clean E battered parapet; dormers remain | S+R fixed (`faces.c` + `mk7c.mjs` + `rough.inc`, `flat` 0.00%, 3.6 ms/f) |
 | 45 | `0x3C` | 2/4 | 0/16000/72 | reviewed | 3 | 4 | Scene-locked to NW chamber (8/9 repeat); 0 holes/tears | Good cave walls & pot; shallow lava rim (want 90°) | Curved 3D ribcages; varied stalagmites | Gorgeous warm lava glow; clean subtle lamp; 0 ghosts | Clean widescreen rock/void extend | Clean vertical striations; 16px stepped teeth | M needs-model (empty 3c for E channel) + pit rim |
 | 46 | `0x59` | 2/4 | 0/15542/96 | reviewed | 2 | 2 | Magenta hole SW (126,1230); Boy squashed at y=2; diag plank | Crisp 3-tier cliffs; floating slatted stairs/plank | Clean pebble piles, solid carved stairs, dry grass | Lamp leaks down cliff (2,126); glare on rubble | SW hole; wrapped beige blocks W margin (x<0) | Superb main cliffs; sheared tan shard/plank | S y=2 clip/W wrap/leak + R SW corner/plank |
 | 47 | `0x4E` | 2/4 | 0/9756/94 | reviewed | 4 | 4 | 0 holes/tears; razor-straight buttresses; minor Boy trench | Solid slanted buttresses, bridges & walls; hollow cart | Refine cart (2,446) & baskets (Bug 32); banners ok | Crisp atmospheric balanced light; 0 ghosts | Seamless widescreen W & E alley fills | Superb masonry on slanted flanks & soffits | Mostly clean · R cart/banner parallax |
@@ -197,7 +197,8 @@ Rating scale (strict): **5** nothing to do · **4** small stains · **3** visibl
 | W2.2 | pending | R (`shape.json`+`rough.inc`) | `0x39` | Fill `kRoughHeaven` gap above tower; add W/E/back/crown faces & lift `castle-a/b/c` in `39/shape.json` | `survey.mts 39`: jumps **1917→1240 (−35%)**, tall **198→122**, worst **96→56 px**, 0 tears, `flat` `0.00%` |
 | W2.3 | `3191d2f` | S (renderer-code) | `0x42` (halls) | `Empty2()` in `M3dHallBehind()` (`src/soe_maps3d_hall.c`) skips transparent BG2 void (`0xa800`) | **1,096→0** pitch-black floor hole px in `0x42`, `43`/`46`/`6f` 0 tears & `flat` `0.00–0.19%`, `42` `flat` `0.00%` |
 | W2.4 | pending | R (`74/shape.json`) | `0x74` | Restore 3 giant curved fluted S pillars, arc Bug 107 skull-pipe jets (`clean under:true`), close upper rail notch & trench | `74` P3/4/6 & jets crisp (12–36% diff), 0 tears, 49 jumps, `flat` `0.00%`, `rooms-3d.test.mts` 14/14 |
-| W2.5 | pending | R (`2b/shape.json`+`rough.inc`) | `0x2B` | Add `kRoughTree` over NW wood `0..96,16..224` & widen `ground-west` `x=48→0` under `pillar-slab-32-277` | `survey.mts 2b`: jumps **1487→888 (−40%)**, tall **91→22 (−76%)**, 0 red px, 0 black plank, `flat` `0.00%` |
+| W2.5 | `fc2a7fc` | R (`2b/shape.json`+`rough.inc`) | `0x2B` | Add `kRoughTree` over NW wood `0..96,16..224` & widen `ground-west` `x=48→0` under `pillar-slab-32-277` | `survey.mts 2b`: jumps **1487→888 (−40%)**, tall **91→22 (−76%)**, 0 red px, 0 black plank, `flat` `0.00%` |
+| W2.6 | pending | S+R (`faces.c`+`mk7c.mjs`+`rough.inc`) | `0x7C` | Fix `M3dFacesTall()` returning 0; add `north-wall`, battered `east-wall-hi/lo`, `south-tip-*` + `gone` & extend E crown `y=176→160` | `survey.mts 7c`: jumps **20357→14169 (−30%)**, tall **1117→567 (−49%)**, worst **200→119 px**, 6.5→3.6 ms/f, `flat` `0.00%` |
 
 ## Wave-by-wave detailed findings
 
