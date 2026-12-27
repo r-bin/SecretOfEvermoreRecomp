@@ -147,6 +147,11 @@ ours. A new wish gets a line here in the same commit that carries it out.
 | Crustacia lives inside the wall, not on the ground, and its cliff is closed (2026-12-27) | `src/soe_maps3d_homes.c`, *The land*, the same |
 | The river that has dried up is carved into the land, just without water (2026-12-27) | `IsDry`, *The land*, the same |
 | Trees do not pop in; the picture leans the way the game does (2026-12-27) | *Trees*, *The camera*, the same |
+| Nothing on the land turns with the player: decoration is 3D (2026-12-27) | *Bodies*, the same |
+| Act 1 shows only palms and the canopy; infer what carries the canopy and add some palms (2026-12-27) | *Bodies*, the same |
+| What is painted on a mountain stays the same while one flies at it and away (2026-12-27) | *From the rooms*, `Lie` |
+| Each landmark as distinct as its room: the volcano pointed, the waterfall out of act 1, the swamp, the launching tower a cylinder, the palace, the market with its houses on the outer sides and no grid, a sandy coast (2026-12-27) | *Landmarks*, the same |
+| Neither the palace nor its water blinks; torches and the fountain look real (2026-12-27) | *Colours, grain*, `M3dSteady`; *Fires*, *Water* |
 | Good as they were in the second version: flowing rivers, huts, volcano, mountain chains, resolution, weather, arena, chessboard; mostly also act 1's trees, fire pits, the bug, Crustacia (2026-12-27) | the same |
 | Every flight can be started by a key | the mod [Flights](../mods/flights.md) |
 

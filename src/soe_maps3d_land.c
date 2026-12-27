@@ -21,6 +21,7 @@
 
 enum { kStep = 2, kGrid = kLandSize / kStep };
 #define kCliff 9.0f               /* how high a cliff is */
+#define kFallen 1.6f              /* so many times as high is it where the river of the jungle comes down */
 #define kHomes 15.0f              /* and the one people live in, behind the ship */
 #define kDryBed 2.6f              /* how deep the river without water lies */
 #define kPeaks 25.0f              /* what the mountains tend to */
@@ -179,6 +180,14 @@ static void Relax(float *sheet, const float *held, int n, int rounds)
         }
 }
 
+/* The jungle lies on a high shelf, and its river falls down from it: the rim of the cliff rises towards that place. */
+static float Shelf(const M3dLand *l, int x, int z)
+{
+    if (!l->fall) return kCliff;
+    const float dx = M3dNearby((float)x - l->fall_x), dz = M3dNearby((float)z - l->fall_z), far = sqrtf(dx * dx + dz * dz * 4);
+    return kCliff * (1 + (kFallen - 1) * M3dSmoothstep((96 - far) / 80));
+}
+
 static int Levels(const M3dLand *l, float *sheet)
 {
     enum { kSizes = 4 };                       /* 64, 128, 256, 512 cells */
@@ -195,7 +204,7 @@ static int Levels(const M3dLand *l, float *sheet)
                 sea += l->kind[i] == kLandSea && TileIs(l->tile[((z & kLandMask) >> 3) * kLandTiles + ((x & kLandMask) >> 3)]) == kTileSea;
             }
             /* A lake up on a plateau is painted with the sea's tiles: only the open sea is held, found below. */
-            held[0][cz * kGrid + cx] = sea >= 12 ? -2 : rims < 6 ? -1 : high / (float)rims * (cx * kStep > 704 && cx * kStep < 832 && cz * kStep > 640 && cz * kStep < 700 ? kHomes : kCliff);
+            held[0][cz * kGrid + cx] = sea >= 12 ? -2 : rims < 6 ? -1 : high / (float)rims * (cx * kStep > 704 && cx * kStep < 832 && cz * kStep > 640 && cz * kStep < 700 ? kHomes : Shelf(l, cx * kStep, cz * kStep));
         }
         /* The open sea: from the north-west corner over water alone. */
         int *stack = malloc(kGrid * kGrid * sizeof *stack), n = 0;
@@ -209,6 +218,8 @@ static int Levels(const M3dLand *l, float *sheet)
             }
         }
         free(stack);
+        /* The swamp the river comes from lies a little higher than the place where it falls. */
+        if (l->fall) for (int cz = 312 / kStep; cz < 412 / kStep; cz++) for (int cx = 604 / kStep; cx < 684 / kStep; cx++) if (held[0][cz * kGrid + cx] == -2) held[0][cz * kGrid + cx] = kCliff * kFallen + 0.2f;
         for (int s = 1; s < kSizes; s++) for (int z = 0, m = kGrid >> s; z < m; z++) for (int x = 0; x < m; x++) {
             float sum = 0;
             int k = 0;
@@ -283,7 +294,7 @@ static void ShapeBand(int band, int bands, void *data)
         const int i = z * kLandSize + x;
         const M3dLandKind kind = (M3dLandKind)l->kind[i];
         float up = SheetAt(s->sheet, x, z);
-        if (kind == kLandSea) { l->up[i] = 0; continue; }
+        if (kind == kLandSea) { l->up[i] = up; continue; }             /* the open sea is 0, a lake as high as its shores: LevelLakes */
         up += 1.6f * (1 - 1 / (1 + s->sea[i] * 0.18f)) + 0.7f * M3dLeast(s->sea[i] / 12, 1) * (Noise((float)x, (float)z, 16, 4) - 0.3f);       /* out of the water, and never quite flat */
         float d = s->rock[i];
         /* Under the bridge to the tower one is launched from the rock has been taken away. */
@@ -296,11 +307,14 @@ static void ShapeBand(int band, int bands, void *data)
             float dx = (float)x + 0.5f - s->crater_x, dz = (float)z + 0.5f - s->crater_z;
             const float r = sqrtf(dx * dx + dz * dz);
             if (r < 40) {
-                const float gully = 1 - fabsf(2 * Noise(atan2f(dz, dx) * 20.4f + 64, r * 0.35f, 4, 14) - 1);
-                const float bent = r + 1.6f * (Noise((float)x, (float)z, 8, 9) - 0.5f) * M3dSmoothstep(r / 12), cone = 29 - 0.95f * M3dMost(bent - 7.6f, 0) + 0.012f * bent * bent - 1.5f * gully * M3dSmoothstep((bent - 8) / 8);
-                const float hole = 23.5f + 6.2f * M3dSmoothstep((bent - 5.6f) / 2.0f);          /* as wide as the drawn lava */
+                /* Its room shows it from the south: high and torn in the west, less so in the east, a saddle behind and low teeth before; its peaks stand on that
+                 * (soe_maps3d_peaks.c). The slopes are furrows with sharp ridges between them. */
+                const float way = atan2f(dz, dx), ridge = 1 - fabsf(2 * Noise(way * 20.4f + 64, r * 0.22f, 4, 14) - 1), fine = 1 - fabsf(2 * Noise(way * 40.8f + 128, r * 0.45f, 4, 15) - 1);
+                const float bent = r + 1.4f * (Noise((float)x, (float)z, 8, 9) - 0.5f) * M3dSmoothstep((r - 8) / 6), out = M3dMost(bent - 8.4f, 0), rim = 28.6f - 1.4f * sinf(way) - 0.8f * cosf(way);
+                const float cone = rim - 1.22f * out + 0.0115f * out * out + (4.6f * (ridge - 0.55f) + 1.8f * (fine - 0.5f)) * M3dSmoothstep(out / 7) * (1 - 0.6f * M3dSmoothstep((r - 24) / 12));
+                const float hole = 24 + 0.6f * M3dSmoothstep((bent - 6.8f) / 1.6f);           /* as wide as the drawn lava */
                 if (d > 0.2f) up = M3dMost(up * M3dSmoothstep((r - 9) / 6), cone);
-                if (bent < 7.6f) up = hole;
+                if (bent < 8.4f) up = hole;
             }
         }
         l->up[i] = up;
@@ -323,6 +337,26 @@ static int Dunes(M3dLand *l)
     }
     free(rough), free(a), free(b);
     return 1;
+}
+
+/* The river is wider where it falls, and has dug itself a pool below. */
+static void Widen(M3dLand *l)
+{
+    for (int j = -14; j < 18; j++) for (int i = -10; i <= 10; i++) {
+        const float x = (float)i + 0.5f, z = (float)j + 0.5f, pool = x * x / 56 + (z - 11) * (z - 11) / 22, half = 2.4f + 2.2f * M3dSmoothstep((z + 14) / 11);
+        if (pool < 1 || (j < 8 && fabsf(x) < half)) l->kind[M3dLandAt((int)l->fall_x + i, (int)l->fall_z + j)] = kLandLake;
+    }
+}
+
+/* Behind the falling water the cliff stands upright, and the pool is level from there on. */
+static void Dig(M3dLand *l)
+{
+    const float floor = l->up[M3dLandAt((int)l->fall_x, (int)l->fall_z + 17)] + 0.2f;
+    for (int j = -2; j < 17; j++) for (int i = -10; i <= 10; i++) {
+        const float x = (float)i + 0.5f, z = (float)j + 0.5f, wide = j < 5 ? 5.2f : 5.2f * sqrtf(M3dMost(0, 1 - (z - 5) * (z - 5) / 144)), in = M3dSmoothstep((z - 0.2f) / 1.8f) * M3dSmoothstep((wide + 1.5f - fabsf(x)) / 2.5f);
+        float *up = &l->up[M3dLandAt((int)l->fall_x + i, (int)l->fall_z + j)];
+        if (*up > floor) *up += (floor - *up) * in;
+    }
 }
 
 /* ---- soft outlines ---- */
@@ -458,6 +492,8 @@ int M3dLandOf(M3dLand *l, const uint16_t *vram)
         l->kind[z * kLandSize + x] = (uint8_t)KindOf(t, dot);
         if (l->kind[z * kLandSize + x] == kLandGround && IsDry(l, x, z)) l->kind[z * kLandSize + x] = kLandDry;
     }
+    l->fall = 0;
+    for (int i = 0; i < kLandTiles * kLandTiles; i++) if (l->tile[i] == 0x06 && i >= kLandTiles && l->tile[i - kLandTiles] == 0x5B) l->fall = 1, l->fall_x = (float)(i % kLandTiles * 8) + 4, l->fall_z = (float)(i / kLandTiles * 8);
     float *rock = malloc(kLandDots * sizeof *rock), *level = malloc(kLandDots * sizeof *level), *sea = malloc(kLandDots * sizeof *sea), *sheet = malloc(kGrid * kGrid * sizeof *sheet);
     int ok = rock && level && sea && sheet && Levels(l, sheet);
     if (ok) {
@@ -477,19 +513,21 @@ int M3dLandOf(M3dLand *l, const uint16_t *vram)
             l->crater = s.crater, l->crater_x = s.crater_x, l->crater_z = s.crater_z;
             M3dParallel(ShapeBand, &s);
             LevelLakes(l, l->up);
+            if (l->fall) Widen(l);
             Soft(l, bytes);
             /* Evened out; ridges keep half of their edge. Then the beds of rivers, with water and without, and of the bog are let in along their soft outlines. */
             Mean(l->up, even, spare, 1), Mean(even, level, spare, 1);
             for (int i = 0; i < kLandDots; i++) {
                 if (l->kind[i] == kLandSea) { l->up[i] = 0; continue; }
-                l->up[i] = l->soft[kSoftRock][i] > 128 ? l->up[i] * 0.6f + even[i] * 0.4f : level[i];
+                l->up[i] = l->soft[kSoftRock][i] > 128 ? l->up[i] * 0.7f + even[i] * 0.3f : level[i];
                 l->up[i] -= 1.1f * M3dSmoothstep((float)(l->soft[kSoftWater][i] - 40) / 170) * (l->kind[i] == kLandLake || l->soft[kSoftWater][i] < 128 ? 1.0f : 0) + 1.3f * M3dSmoothstep((float)(l->soft[kSoftTar][i] - 40) / 170) + kDryBed * M3dSmoothstep((float)(l->soft[kSoftDry][i] - 30) / 190);
             }
+            if (l->fall) Dig(l);
             ok = Dunes(l) && Runs(l, spare, even);
         }
         free(spare), free(even), free(bytes);
-        l->fires = 0;
-        if (l->crater) l->fire[l->fires++] = (M3dFire){ l->crater_x, 24, l->crater_z, 5, 1 };
+        l->fires = l->lamps = 0;
+        if (l->crater) l->fire[l->fires++] = (M3dFire){ l->crater_x, 24, l->crater_z, 5, kFireLava };
         for (int z = 0; z < kSolidSize; z++) for (int x = 0; x < kSolidSize; x++) l->solid[z * kSolidSize + x] = M3dLandUp(l->up, ((float)x + 0.5f) * 0.5f, ((float)z + 0.5f) * 0.5f);
         l->cards = 0;
         M3dLandMarks(l);

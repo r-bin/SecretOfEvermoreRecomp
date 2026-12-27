@@ -14,7 +14,8 @@
 /* Inks: a bit per palette, those of the second layer first. */
 #define kBoth(p) (0x0101 << (p))
 #define kFirst(p) (0x0100 << (p))
-enum { kPattern = 1, kLeavesOnly = 2 /* and of the ink only what is green */, kPicture = 4 /* all of it; where the ink is, a tree stands before it: there it shows what its other half does */ };
+enum { kPattern = 1, kLeavesOnly = 2 /* and of the ink only what is green */, kPicture = 4 /* all of it; where the ink is, a tree stands before it: there it shows what its other half does */,
+    kBlossom = 8 /* only what is red, yellow or white */, kNoSwamp = 16 /* not the swamp's water */, kVivid = 32 /* only the greens of water plants */, kPads = 64 /* nothing blue */ };
 enum { kGreys = 4, kBrowns, kGreens, kBlues, kPurples, kFlames, kReds, kSands };        /* rows of CGRAM */
 
 typedef struct Piece { uint8_t room; int16_t x, y, w, h; uint16_t ink; uint8_t how, row, light; } Piece;       /* light: 100 as drawn */
@@ -40,7 +41,7 @@ static const Piece kPiece[kCuts] = {
    
     [kCutLog] = { 0x68, 112, 64, 16, 64, 0, kPattern, kBrowns, 135 }, [kCutPillars] = { 0x39, 496, 256, 16, 64, 0, kPattern, kBlues, 165 }, [kCutBridge] = { 0x39, 384, 432, 64, 32, 0, kPattern, kBrowns, 160 },
 
-    [kCutDog] = { 0x08, 296, 232, 112, 160, 0, kPicture, kGreys, 145 }, [kCutPyramid] = { 0x06, 288, 240, 736, 624, kBoth(7), kPicture, kBrowns, 122 }, [kCutPalace] = { 0x0B, 384, 30, 608, 282, 0, kPicture, kGreys, 150 }, [kCutHalls] = { 0x2B, 80, 0, 896, 336, 0, kPicture, kGreys, 130 },
+    [kCutPyramid] = { 0x06, 288, 240, 736, 624, kBoth(7), kPicture, kBrowns, 122 }, [kCutPalace] = { 0x0B, 384, 30, 608, 282, 0, kPicture, kGreys, 150 }, [kCutHalls] = { 0x2B, 80, 0, 896, 336, 0, kPicture, kGreys, 130 },
     [kCutHouse] = { 0x7B, 1024, 416, 352, 188, 0, kPicture, kBrowns, 175 }, [kCutLaunch] = { 0x39, 440, 40, 152, 460, 0, kPicture, kBlues, 165 }, [kCutGate] = { 0x0B, 608, 560, 160, 112, 0, kPicture, kGreys, 150 }, [kCutGateEbon] = { 0x5D, 0, 0, 320, 304, 0, kPicture, kGreys, 165 }, [kCutIvorFront] = { 0x6E, 94, 8, 100, 158, 0, kPicture, kGreys, 120 },
     [kCutShipAll] = { 0x68, 120, 0, 528, 600, 0, kPicture, kBrowns, 135 }, [kCutBug] = { 0x67, 624, 80, 740, 900, 0, kPicture, kGreys, 130 }, [kCutGomi] = { 0x37, 440, 540, 96, 1280, 0, kPicture, kGreys, 130 }, [kCutDoorway] = { 0x68, 132, 74, 40, 32, 0, kPicture, kBrowns, 135 }, [kCutPane] = { 0x68, 52, 80, 24, 32, 0, kPicture, kBrowns, 140 }, [kCutWindow] = { 0x70, 64, 126, 32, 32, 0, kPicture, kGreys, 130 }, [kCutHutDoor] = { 0x25, 100, 182, 36, 50, 0, kPicture, kBrowns, 120 },
 
@@ -52,7 +53,15 @@ static const Piece kPiece[kCuts] = {
     [kCutStump] = { 0x1B, 90, 176, 50, 50, kFirst(6), 0, kGreys, 115 }, [kCutStump2] = { 0x1B, 80, 80, 66, 48, kFirst(6), 0, kGreys, 115 }, [kCutCone] = { 0x59, 222, 622, 54, 82, kBoth(2), 0, kPurples, 125 },
     [kCutTuft] = { 0x06, 1025, 720, 46, 48, kFirst(5), 0, kGreens, 110 }, [kCutTuftJ] = { 0x38, 236, 220, 40, 40, kBoth(1), kLeavesOnly, kGreens, 150 },
     [kCutThroneLight] = { 0x19, 396, 392, 88, 140, kFirst(4), 0, kSands, 110 }, [kCutThroneDark] = { 0x19, 712, 490, 92, 140, kFirst(5), 0, kGreys, 130 }, [kCutColumn] = { 0x2B, 12, 154, 40, 124, kFirst(4), 0, kGreys, 120 },
-    [kCutColumnGrey] = { 0x0B, 60, 0, 40, 108, kFirst(1), 0, kGreys, 130 }, [kCutCarrier] = { 0x2B, 380, 92, 42, 90, kFirst(4), 0, kGreys, 125 }, [kCutFountain] = { 0x0B, 134, 220, 66, 114, kFirst(5) | kBoth(5), 0, kPurples, 115 },
+    [kCutColumnGrey] = { 0x0B, 60, 0, 40, 108, kFirst(1), 0, kGreys, 130 }, [kCutCarrier] = { 0x2B, 380, 92, 42, 90, kFirst(4), 0, kGreys, 125 },
+
+    [kCutFernLeaf] = { 0x69, 316, 984, 60, 40, 0, kPicture, kGreens, 130 }, [kCutFlower] = { 0x25, 112, 288, 16, 16, 0, kBlossom, kFlames, 115 }, [kCutFlowerWhite] = { 0x25, 176, 336, 16, 16, 0, kBlossom, kFlames, 115 },
+    [kCutWeed] = { 0x65, 768, 704, 32, 32, 0, kPattern, kGreens, 125 }, [kCutIsle] = { 0x65, 104, 416, 64, 32, 0, kPattern, kGreens, 130 }, [kCutThorn] = { 0x65, 192, 240, 32, 32, 0, kPattern, kPurples, 150 },
+    [kCutLotus] = { 0x65, 63, 255, 33, 31, 0, kNoSwamp, kPurples, 125 }, [kCutPad] = { 0x65, 128, 180, 18, 20, 0, kVivid, kGreens, 150 }, [kCutReed] = { 0x65, 50, 176, 32, 46, 0, kNoSwamp, kPurples, 170 },
+    [kCutDeadTree] = { 0x65, 720, 592, 32, 84, 0, kPicture, kGreys, 190 }, [kCutNest] = { 0x65, 688, 640, 96, 64, 0, kNoSwamp, kGreys, 150 }, [kCutRungs] = { 0x65, 720, 704, 32, 64, 0, kPattern, kGreys, 150 },
+    [kCutFall] = { 0x6B, 640, 48, 64, 64, 0, kPattern, kBlues, 100 }, [kCutFallRock] = { 0x6B, 416, 300, 64, 64, 0, kPattern, kGreys, 190 }, [kCutDeep] = { 0x6B, 366, 60, 64, 64, 0, kPattern, kBlues, 100 },
+    [kCutPeak] = { 0x52, 37, 66, 32, 32, 0, kPattern, kPurples, 100 }, [kCutCrust] = { 0x52, 96, 105, 32, 16, 0, kPattern, kFlames, 130 },
+    [kCutPool] = { 0x0B, 192, 448, 64, 32, 0, kPattern, kGreys, 130 }, [kCutPoolPad] = { 0x0B, 190, 398, 34, 18, 0, kPads, kGreens, 135 }, [kCutSpring] = { 0x0B, 152, 294, 32, 16, 0, kPattern, kGreys, 125 }, [kCutCage] = { 0x0A, 624, 905, 32, 32, 0, kPattern, kBrowns, 140 }, [kCutShore] = { 0x68, 292, 592, 64, 64, 0, kPattern, kSands, 142 }, [kCutShoreRock] = { 0x68, 484, 380, 64, 64, 0, kPattern, kGreys, 150 }, [kCutDryBush] = { 0x68, 270, 655, 18, 18, kFirst(5), 0, kSands, 150 }, [kCutHouseDoor] = { 0x0A, 705, 928, 31, 46, 0, kPicture, kReds, 130 },
 };
 
 M3dSheet kM3dSheet[kCuts];
@@ -62,7 +71,7 @@ static uint32_t Packed(const float *c) { uint32_t v = 0; for (int i = 0; i < 4; 
 /* One of the four dots of a cell of the next size: outside the edge the last one goes on. */
 static uint32_t At(const uint32_t *d, int w, int h, int x, int y) { return d[(size_t)(y < h ? y : h - 1) * (size_t)w + (size_t)(x < w ? x : w - 1)]; }
 
-static int Halves(M3dSheet *s)
+int M3dSheetHalves(M3dSheet *s)
 {
     size_t all = 0;
     s->sizes = 0;
@@ -131,6 +140,10 @@ static int Clean(uint8_t *is, int w, int h)
 static int Is(const Piece *p, const uint8_t *d)
 {
     if (!d[3] || (p->ink && !(p->ink >> (d[3] >> 4) & 1))) return 0;
+    if (p->how & kBlossom) return d[2] * 10 > d[1] * 11 || d[2] > 200;
+    if (p->how & kNoSwamp) return !(d[2] >= 20 && d[2] <= 40 && abs(d[2] - d[0]) < 4 && d[1] * 2 > d[2] * 3 && d[1] < 64);
+    if (p->how & kPads) return d[1] > d[2] + 3 && d[1] + 3 > d[0];
+    if (p->how & kVivid) return d[1] > 48 && d[1] > d[2] * 2;
     return !(p->how & kLeavesOnly) || d[1] * 20 >= d[2] * 21 || d[2] + d[1] + d[0] > 330;
 }
 
@@ -196,7 +209,7 @@ static int CutOut(M3dSheet *s, const Piece *p, const M3dPage *page, double *sum)
         if (y > y1 - 5) foot += (float)(x - x0) + 0.5f, feet++;
     }
 #undef Page
-    s->foot = foot / feet;
+    s->foot = foot / feet, s->x = p->x + x0 - 1, s->y = p->y + y0 - 1;
     free(is);
     return 1;
 }
@@ -209,7 +222,7 @@ static int Cut(M3dSheet *s, const Piece *p, const M3dPage *page)
     s->row = p->row, s->room = p->room, s->x = p->x, s->y = p->y;
     if (!(p->how & kPattern ? CutPattern : p->how & kPicture ? CutPicture : CutOut)(s, p, page, sum)) return 0;
     for (int i = 0; i < 3; i++) s->mean[i] = (float)(sum[i] / sum[3]);
-    return Halves(s);
+    return M3dSheetHalves(s);
 }
 
 typedef struct Making { const uint8_t *rom; size_t size; uint8_t bad[kM3dBands]; } Making;
@@ -218,12 +231,12 @@ static void MakeBand(int band, int bands, void *data)
     Making *m = data;
     /* Every room once, by whoever has its first piece. */
     for (int first = 1, rooms = 0; first < kCuts; first++) {
-        int is = 1;
-        for (int i = 1; i < first; i++) if (kPiece[i].room == kPiece[first].room) { is = 0; break; }
+        int is = kPiece[first].w > 0;
+        for (int i = 1; i < first && is; i++) if (kPiece[i].w && kPiece[i].room == kPiece[first].room) { is = 0; break; }
         if (!is || rooms++ % bands != band) continue;
         M3dPage page;
         if (!M3dPageOf(&page, m->rom, m->size, kPiece[first].room)) { m->bad[band] = 1; continue; }
-        for (int i = first; i < kCuts; i++) if (kPiece[i].room == kPiece[first].room && !Cut(&kM3dSheet[i], &kPiece[i], &page)) m->bad[band] = 1;
+        for (int i = first; i < kCuts; i++) if (kPiece[i].w && kPiece[i].room == kPiece[first].room && !Cut(&kM3dSheet[i], &kPiece[i], &page)) m->bad[band] = 1;
         M3dPageFree(&page);
     }
 }

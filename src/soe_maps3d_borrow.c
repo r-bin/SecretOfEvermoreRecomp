@@ -144,8 +144,10 @@ void M3dHung(M3dMason *m, M3dCut cut, const float *p[4], const float at[4], int 
     M3dFourSided(m, p[0], p[1], p[2], p[3], &of);
 }
 
-void M3dPictureOn(M3dMason *m, M3dCut cut, float x0, float z0, float x1, float z1, float low, float top, int light, int lamp)
+void M3dPictureOnPart(M3dMason *m, M3dCut cut, float x0, float z0, float x1, float z1, float low, float top, const float part[4], int light, int lamp)
 {
     const float a[3] = { x0, top, z0 }, b[3] = { x1, top, z1 }, c[3] = { x1, low, z1 }, d[3] = { x0, low, z0 };
-    M3dPictured(m, cut, a, b, c, d, NULL, light, lamp);
+    M3dPictured(m, cut, a, b, c, d, part, light, lamp);
 }
+
+void M3dPictureOn(M3dMason *m, M3dCut cut, float x0, float z0, float x1, float z1, float low, float top, int light, int lamp) { M3dPictureOnPart(m, cut, x0, z0, x1, z1, low, top, NULL, light, lamp); }

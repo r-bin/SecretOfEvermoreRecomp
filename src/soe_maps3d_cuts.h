@@ -18,12 +18,22 @@ typedef enum M3dCut {
     kCutWallGreen, kCutWallTown, kCutWallIvor, kCutWallEbon, kCutWallNobilia, kCutPlaster, kCutWallPalace, kCutRoofOrange, kCutRoofBrown, kCutRoofGold, kCutBrickPyramid, kCutTopPyramid,
     kCutHedge, kCutPlanks, kCutShip, kCutStraw, kCutThatchRim, kCutHutWall, kCutKerb, kCutIvory, kCutEbony, kCutAwningPlum, kCutAwningWhite, kCutAwningLeaf, kCutBoards, kCutCrowd, kCutArena, kCutArenaWall, kCutTimber, kCutCrate, kCutScales, kCutLog, kCutPillars, kCutBridge,
     /* pictures of whole things, to hang over them */
-    kCutPyramid, kCutPalace, kCutHalls, kCutHouse, kCutLaunch, kCutDoorway, kCutPane, kCutGate, kCutGateEbon, kCutIvorFront, kCutShipAll, kCutDog, kCutBug, kCutGomi, kCutWindow, kCutHutDoor,
+    kCutPyramid, kCutPalace, kCutHalls, kCutHouse, kCutLaunch, kCutDoorway, kCutPane, kCutGate, kCutGateEbon, kCutIvorFront, kCutShipAll, kCutBug, kCutGomi, kCutWindow, kCutHutDoor,
     /* trees and what else always looks at us */
     kCutPalm, kCutPalm2, kCutFernBush, kCutFernTree, kCutFernFlower, kCutRound, kCutPlum, kCutPlum2, kCutPlum4, kCutOlive, kCutOlive2, kCutShrub, kCutShrub2, kCutAutumn, kCutAutumn2, kCutStump, kCutStump2,
     kCutCone, kCutTuft, kCutTuftJ,
     /* figures and columns, and they too */
-    kCutThroneLight, kCutThroneDark, kCutColumn, kCutColumnGrey, kCutCarrier, kCutFountain,
+    kCutThroneLight, kCutThroneDark, kCutColumn, kCutColumnGrey, kCutCarrier,
+    /* what bodies are painted with besides */
+    kCutFernLeaf, kCutFlower, kCutFlowerWhite, kCutFrondPalm, kCutFrondFern /* the last two are laid out by soe_maps3d_flora.c */,
+    /* the swamp */
+    kCutWeed, kCutIsle, kCutThorn, kCutLotus, kCutPad, kCutReed, kCutDeadTree, kCutNest, kCutRungs,
+    /* the fall below Prehistoria, and the volcano's top */
+    kCutFall, kCutFallRock, kCutDeep, kCutPeak, kCutCrust,
+    /* Nobilia's pools and its fountain */
+    kCutPool, kCutPoolPad, kCutSpring, kCutHouseDoor, kCutCage,
+    /* the shore of Crustacia */
+    kCutShore, kCutShoreRock, kCutDryBush,
     kCuts
 } M3dCut;
 
@@ -33,10 +43,11 @@ typedef struct M3dSheet {
     int w, h, sizes, wraps, row;            /* wraps: w and h are powers of two and it goes on at its edges; row: of CGRAM, whose colours of the day it follows */
     uint32_t *dot[kSheetSizes];
     float mean[3], foot;                    /* b g r; where along its lower edge a thing stands */
-    int room, x, y;                         /* where it comes from */
+    int room, x, y;                         /* where it comes from: its left upper dot */
 } M3dSheet;
 extern M3dSheet kM3dSheet[kCuts];
 
+int M3dSheetHalves(M3dSheet *s);        /* from dot[0], w and h; 0 without memory */
 /* Once for a ROM. 0: not this game's, or no memory. */
 int M3dCutsMake(const uint8_t *rom, size_t size);
 

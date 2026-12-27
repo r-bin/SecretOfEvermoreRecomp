@@ -81,6 +81,17 @@ M3dColour M3dSeaDot(const M3dShot *s, const M3dLook *k, const M3dWet *w)
             if (age < 0.8f && r < size) sx += bx / size * -1.6f, sz += bz / size * -1.6f;
             else if (age >= 0.8f) { const float ring = r - (0.75f + (age - 0.8f) * 6); if (fabsf(ring) < 0.35f) { const float push = Sine(ring * 1.4f) * (1 - age) * 3; sx += bx * push, sz += bz * push; } }
         }
+    } else if (w->still > 0) {
+        /* A basin: a breath of wind over it. */
+        const M3dFour a = Wave(k->x + 0.20f * t, k->z + 0.12f * t, 9, wide);
+        sx = SlopeX(a) * 0.45f * w->still, sz = SlopeZ(a) * 0.45f * w->still;
+        if (w->green > 0 && k->wide < 0.6f) {
+            /* Something comes up for air: rings that widen and fade. */
+            const float cx = floorf(k->x / 7), cz = floorf(k->z / 7);
+            const uint32_t h = ((uint32_t)(int)cx * 0x8DA6B343u ^ (uint32_t)(int)cz * 0xD8163841u) * 0x5BD1E995u;
+            const float life = t * (0.16f + 0.10f * (float)(h >> 24) / 255) + (float)(h & 1023) / 1023, age = life - floorf(life), bx = (cx + 0.5f) * 7 - k->x, bz = (cz + 0.5f) * 7 - k->z, r = sqrtf(bx * bx + bz * bz), size = 3.3f * age;
+            if ((h >> 10 & 3) != 3 && r < size + 0.4f && r > size - 1.5f && r > 0.05f) { const float push = Sine((r - size) * 1.3f) * (1 - age) * 1.5f * w->green / r; sx += bx * push, sz += bz * push; }
+        }
     } else if (river) {
         /* The patch goes along with the current, twice: while one fades out to begin anew, the other is there. */
         const float pace = 2.6f + 7 * M3dLeast(w->steep, 1.2f);
@@ -124,7 +135,7 @@ M3dColour M3dSeaDot(const M3dShot *s, const M3dLook *k, const M3dWet *w)
     float g = glint * glint; g *= g, g *= g, g *= g, g *= g;           /* ^32 */
     const float sun = w->sun;
     M3dColour c = w->bed;
-    if (w->tar <= 0) {
+    if (w->tar <= 0 && w->still <= 0) {
         /* The ripples are those of the rooms' water, in the map's colour. */
         const M3dSheet *ripples = &kM3dSheet[kCutWaves];
         const float drift = river ? 0 : t * 0.5f, fine = 5;

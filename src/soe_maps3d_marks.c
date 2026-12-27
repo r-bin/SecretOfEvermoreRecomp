@@ -19,7 +19,7 @@ static const Style kStyle[3] = {
     { kMadeOf(kCutWallGreen, 128, 12), kMadeOf(kCutWallTown, 158, 12), kMadeOf(kCutWallEbon, 120, 10), kMadeOf(kCutRoofBrown, 120, 11) },
 };
 static const Style *StyleAt(float x, float z) { return &kStyle[M3dInNobilia(x, z) ? 0 : x < 320 ? 1 : 2]; }
-static const M3dStuff kGlow = kGlowing(kYellow + 1), kIron = kPainted(kBlacks + 1, 128), kRope = kPainted(kSands + 1, 124), kBrick = kMadeOf(kCutBrickPyramid, 106, 14), kPurple = kMadeOf(kCutPlanks, 128, 16);
+static const M3dStuff kRope = kPainted(kSands + 1, 124), kBrick = kMadeOf(kCutBrickPyramid, 106, 14), kPurple = kMadeOf(kCutPlanks, 128, 16);
 
 /* ---- walls and towers ---- */
 
@@ -73,10 +73,8 @@ static void SquareTower(M3dLand *l, float x, float z)
     M3dTeeth(&m, -3.3f, -3.3f, 3.3f, 3.3f, top, 1, &of->coping);
     /* The orange dots at its corners are lamps. */
     for (int k = 0; k < 4; k++) {
-        const float sx = k & 1 ? 1.0f : -1.0f, sz = k & 2 ? 1.0f : -1.0f, a[3] = { sx * 2.8f, top - 2.6f, sz * 2.8f }, b[3] = { sx * 3.65f, top - 2.2f, sz * 3.65f };
-        M3dBeam(&m, a, b, 0.12f, 0.1f, &kIron);
-        const M3dStep lamp[] = { { 0.1f, top - 2.3f, NULL }, { 0.36f, top - 2.0f, &kIron }, { 0.30f, top - 1.7f, &kGlow }, { 0.02f, top - 1.0f, &kGlow } };
-        M3dTurned(&m, b[0], b[2], 1, 6, lamp, 4, NULL);
+        const float sx = k & 1 ? 1.0f : -1.0f, sz = k & 2 ? 1.0f : -1.0f;
+        M3dTorch(&m, sx * 2.85f, top - 2.1f, sz * 2.85f, sx * 0.8f, sz * 0.8f);
     }
     M3dMasonEnd(&m);
 }
@@ -178,7 +176,7 @@ static void Chessboard(M3dLand *l, float x, float z)
 /* The well in the wood: a ring of stones, and a beam over it with the rope. */
 static void Well(M3dLand *l, float x, float z)
 {
-    static const M3dStuff kStones = kMadeOf(kCutGravel, 140, 16), kLog = kMadeOf(kCutBoards, 128, 16), kWater = { .look = kFaceWater, .colour = 110, .shade = 128 };
+    static const M3dStuff kStones = kMadeOf(kCutGravel, 140, 16), kLog = kMadeOf(kCutBoards, 128, 16), kWater = { .look = kFaceWater, .cut = kCutPool, .dense = 16, .shade = 128 };
     M3dMason m;
     if (!M3dMasonBegin(&m, l, x + 4, z + 4, 0, kAlways)) return;
     const M3dStep ring[] = { { 2.3f, -1.5f, NULL }, { 2.1f, 1.5f, &kStones }, { 1.5f, 1.55f, &kStones }, { 1.45f, 0.6f, &kStones } };
@@ -186,39 +184,6 @@ static void Well(M3dLand *l, float x, float z)
     for (int side = -1; side <= 1; side += 2) { const float a[3] = { (float)side * 3.1f, -0.5f, -0.3f }, b[3] = { (float)side * 3.1f, 3.9f, -0.3f }; M3dBeam(&m, a, b, 0.24f, 0.24f, &kLog); }
     const float a[3] = { -3.7f, 3.7f, -0.3f }, b[3] = { 3.7f, 3.7f, -0.3f }, c[3] = { 0, 3.6f, -0.3f }, d[3] = { 0, 0.7f, -0.3f };
     M3dBeam(&m, a, b, 0.26f, 0.26f, &kLog), M3dBeam(&m, c, d, 0.06f, 0.06f, &kRope);
-    M3dMasonEnd(&m);
-}
-
-/* The long basins of the palace: a kerb round the tiles of water that lie together. */
-static void Basin(M3dLand *l, int tx, int tz)
-{
-    static const M3dStuff kWater = { .look = kFaceWater, .colour = 106, .shade = 128 }, kKerb = kMadeOf(kCutKerb, 128, 16);
-    if (!M3dInNobilia((float)(tx * 8), (float)(tz * 8)) || l->tile[tz * kLandTiles + tx - 1] == kBasin || l->tile[(tz - 1) * kLandTiles + tx] == kBasin) return;
-    int wide = 1, deep = 1;
-    while (wide < 6 && l->tile[tz * kLandTiles + tx + wide] == kBasin) wide++;
-    while (deep < 6 && l->tile[(tz + deep) * kLandTiles + tx] == kBasin) deep++;
-    if (wide > 5 || deep > 5) return;
-    const float w = (float)wide * 4, d = (float)deep * 4;
-    M3dMason m;
-    if (!M3dMasonBegin(&m, l, (float)(tx * 8) + w, (float)(tz * 8) + d, 0, kAlways)) return;
-    const M3dStep step[] = { { 0, -2, NULL }, { 0, 0.9f, &kKerb }, { 0.95f, 0.9f, &kKerb }, { 0.95f, 0.3f, &kKerb } };
-    M3dStepped(&m, -w, -d, w, d, step, 4, &kWater);
-    M3dMasonEnd(&m);
-    M3dCardAt(l, kCutFountain, m.x, m.up + 0.2f, m.z + 1.2f, 3.4f);
-}
-
-/* On the great square: the dog of stone on its throne (soe_maps3d_beasts.c). Round it the canal behind a kerb. */
-static void Beast(M3dLand *l, float x, float z)
-{
-    static const M3dStuff kKerb = kMadeOf(kCutKerb, 128, 16), kWater = { .look = kFaceWater, .colour = 110, .shade = 128 }, kFlags = kMadeOf(kCutPink, 128, 14);
-    enum { kSides = 4 };
-    static const float kRing[kSides][4] = { { -8.4f, -9.6f, 8.4f, -8.4f }, { -8.4f, 8.4f, 8.4f, 9.6f }, { -8.4f, -8.4f, -7.2f, 8.4f }, { 7.2f, -8.4f, 8.4f, 8.4f } };
-    M3dMason m;
-    if (!M3dMasonBegin(&m, l, x + 4, z + 4, 0, kAlways)) return;
-    for (int i = 0; i < kSides; i++) M3dBox(&m, kRing[i][0], kRing[i][1], kRing[i][2], kRing[i][3], -1, 0.5f, &kKerb, &kKerb);
-    M3dBox(&m, -7.2f, -8.4f, 7.2f, 8.4f, -1, 0.15f, &kKerb, &kWater), M3dBox(&m, -5.4f, -6.8f, 5.4f, 6.8f, -1, 0.5f, &kKerb, &kFlags);
-    M3dBox(&m, -1.1f, 6.8f, 1.1f, 8.4f, -1, 0.45f, &kKerb, &kFlags);
-    M3dStoneDog(&m, 0.5f);
     M3dMasonEnd(&m);
 }
 
@@ -281,7 +246,7 @@ static void FirePit(M3dLand *l, float x, float z)
     static const M3dStuff kLog = kPainted(kBrowns + 6, 128), kBoulder = kMadeOf(kCutGreyRock, 140, 30);
     M3dMason m;
     if (!M3dMasonBegin(&m, l, x + 4, z + 4, 0, kNearOnly)) return;
-    if (l->fires < kMaxFires) l->fire[l->fires++] = (M3dFire){ x + 4, m.up + 0.4f, z + 4, 2.6f, 0 };
+    if (l->fires < kMaxFires) l->fire[l->fires++] = (M3dFire){ x + 4, m.up + 0.4f, z + 4, 2.6f, kFireWood };
     for (int i = 0; i < 9; i++) {
         const float a = (float)i * 0.698f, r = 0.5f + 0.16f * sinf((float)i * 2.7f);
         const M3dStep stone[] = { { r, -0.5f, NULL }, { r * 1.15f, r * 0.7f, &kBoulder }, { r * 0.6f, r * 1.4f, &kBoulder }, { 0.02f, r * 1.6f, &kBoulder } };
@@ -294,6 +259,9 @@ void M3dLandMarks(M3dLand *l)
 {
     l->marks = l->faces = l->mark_dots = l->mark_triangles = l->hangs = 0;
     Walls(l);
+    if (l->crater) M3dPeaks(l);
+    M3dMarket(l);
+    if (l->fall) M3dFall(l), M3dSwampStand(l);
     for (int i = 0; i < kLandTiles * kLandTiles; i++) {
         const int tx = i % kLandTiles, tz = i / kLandTiles, t = l->tile[i];
         const float x = (float)(tx * 8), z = (float)(tz * 8);
@@ -308,8 +276,8 @@ void M3dLandMarks(M3dLand *l)
         case kWellTile: Well(l, x, z); break;
         case kFirePit: FirePit(l, x, z); break;
         case kShip: M3dShip(l, x, z); break;
-        case kStatue: if (M3dInNobilia(x, z)) Beast(l, x, z); else MadTowers(l, x, z); break;
-        case kBasin: Basin(l, tx, tz); break;
+        case kStatue: if (M3dInNobilia(x, z)) M3dSquare(l, x, z); else MadTowers(l, x, z); break;
+        case kBasin: M3dPool(l, tx, tz); break;
         case kChess: if (tx && tz && l->tile[i - 1] != kChess && l->tile[i - kLandTiles] != kChess) Chessboard(l, x, z); break;
         case 0x68: case 0x69: case 0x70: case 0x71: M3dTown(l, t, tx, tz); break;      /* 77 is the ship's foot */
         default: break;

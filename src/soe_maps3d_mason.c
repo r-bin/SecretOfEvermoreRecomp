@@ -181,6 +181,22 @@ void M3dGable(M3dMason *m, float x0, float z0, float x1, float z1, float low, fl
     }
 }
 
+void M3dLamp(M3dMason *m, float x, float up, float z, float size, M3dFireKind kind)
+{
+    const M3dMarkDot at = Placed(m, (const float[3]){ x, up, z });
+    if (m->l->lamps < kMaxLamps) m->l->lamp[m->l->lamps++] = (M3dFire){ at.x, at.up, at.z, size, kind };
+}
+
+void M3dTorch(M3dMason *m, float x, float up, float z, float out_x, float out_z)
+{
+    static const M3dStuff kIron = kPainted(kBlacks, 128), kEmber = kPainted(kFlames + 3, 128);
+    const float ax = x + out_x * 0.55f, az = z + out_z * 0.55f, a[3] = { x, up - 0.35f, z }, b[3] = { ax, up - 0.08f, az }, c[3] = { x, up - 0.95f, z };
+    M3dBeam(m, a, b, 0.055f, 0.05f, &kIron), M3dBeam(m, c, b, 0.045f, 0.045f, &kIron);
+    const M3dStep basket[] = { { 0.07f, up - 0.12f, NULL }, { 0.14f, up, &kIron }, { 0.21f, up + 0.24f, &kIron }, { 0.15f, up + 0.24f, &kIron } };
+    M3dTurned(m, ax, az, 1, 6, basket, 4, &kEmber);
+    M3dLamp(m, ax, up + 0.22f, az, 0.34f, kFireTorch);
+}
+
 /* Four sides, `thick` at its beginning and `thin` at its end. */
 void M3dBeam(M3dMason *m, const float from[3], const float to[3], float thick, float thin, const M3dStuff *of)
 {
@@ -282,4 +298,22 @@ void M3dMasonEnd(M3dMason *m)
             *s = M3dMost(*s, a.up + (b.up - a.up) * v + (c.up - a.up) * w);
         }
     }
+}
+
+void M3dLimb(M3dMason *m, const M3dRib *rib, int ribs, int sides, const M3dStuff *of)
+{
+    enum { kMost = 40, kParts = 3 };
+    M3dRib all[kMost];
+    int n = 0;
+    for (int i = 0; i + 1 < ribs; i++) for (int k = 0; k < kParts && n < kMost - 1; k++) {
+        /* Between two of them a curve that also knows the ones beyond. */
+        const M3dRib *p = &rib[i ? i - 1 : 0], *a = &rib[i], *b = &rib[i + 1], *q = &rib[i + 2 < ribs ? i + 2 : ribs - 1];
+        const float t = (float)k / kParts, t2 = t * t, t3 = t2 * t, w[4] = { -0.5f * t3 + t2 - 0.5f * t, 1.5f * t3 - 2.5f * t2 + 1, -1.5f * t3 + 2 * t2 + 0.5f * t, 0.5f * t3 - 0.5f * t2 };
+#define Mix(f) (p->f * w[0] + a->f * w[1] + b->f * w[2] + q->f * w[3])
+        all[n++] = (M3dRib){ { Mix(at[0]), Mix(at[1]), Mix(at[2]) }, M3dMost(Mix(wide), 0.01f), M3dMost(Mix(tall), 0.01f) };
+#undef Mix
+    }
+    all[n++] = rib[ribs - 1];
+    const M3dHide hide = { .other = *of };
+    M3dSleeve(m, all, n, sides, &hide);
 }

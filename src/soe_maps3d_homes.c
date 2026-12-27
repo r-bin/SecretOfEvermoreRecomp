@@ -119,7 +119,7 @@ void M3dShip(M3dLand *l, float x, float z)
 /* The room's dots: its yard ends at x 365, the bridge runs along row 455, the tower stands on 496..592 with its front on row 500. x, z: the gate in the yard's wall. */
 void M3dLaunchTower(M3dLand *l, float x, float z)
 {
-    static const M3dStuff kWall = kMadeOf(kCutWallEbon, 122, 12), kCope = kMadeOf(kCutWallTown, 118, 12), kFlags = kMadeOf(kCutPaving, 96, 12), kDark = kMadeOf(kCutWallEbon, 70, 12), kColumn = kMadeOf(kCutPillars, 128, 18), kBoards = kMadeOf(kCutBridge, 124, 16), kTimber = kPainted(kFlames + 5, 108), kCopper = kPainted(kFlames + 5, 122), kSoot = kPainted(kBlacks + 2, 90);
+    static const M3dStuff kWall = kMadeOf(kCutWallEbon, 122, 12), kCope = kMadeOf(kCutWallTown, 118, 12), kFlags = kMadeOf(kCutPaving, 96, 12), kDark = kMadeOf(kCutWallEbon, 70, 12), kColumn = kMadeOf(kCutPillars, 128, 18), kBoards = kMadeOf(kCutBridge, 124, 16), kTimber = kPainted(kFlames + 5, 108), kSoot = kPainted(kBlacks + 2, 90);
     const float per = 18;
     M3dMason m;
     if (!M3dMasonBegin(&m, l, x, z, 0, kAlways)) return;
@@ -143,46 +143,58 @@ void M3dLaunchTower(M3dLand *l, float x, float z)
         }
     }
     /* Its foot: a block of the castle's stone out of the rock, with a low wall round it and spikes at its corners. */
-    const float west = X(480), east = X(610), north = Z(390), south = Z(520);
+    const float west = X(480), east = X(608), north = Z(388), south = Z(520);
     M3dBox(&m, west, north, east, south, -11, yard, &kWall, &kFlags);
     M3dTeeth(&m, west, north, east, north + 0.7f, yard, 0, &kCope), M3dTeeth(&m, west, south - 0.7f, east, south, yard, 0, &kCope), M3dTeeth(&m, east - 0.7f, north, east, south, yard, 0, &kCope);
     for (int i = 0; i < 4; i++) { const M3dStep post[] = { { 0.55f, yard - 6, NULL }, { 0.55f, yard + 1.6f, &kWall }, { 0.75f, yard + 1.7f, &kCope }, { 0.04f, yard + 3.2f, &kCope } }; M3dTurned(&m, i & 1 ? west : east, i & 2 ? north : south, 1, 4, post, 4, NULL); }
-    /* The shaft: its front the room's picture, and the same stone columns on the other sides. */
-    const float x0 = X(496), x1 = X(592), in0 = X(512), in1 = X(576), z1 = Z(500), z0 = z1 - 80 / per, out = 0.35f;
-    const float outer[4] = { 496 - 440, 162 - 40, 96, 338 }, inner[4] = { 512 - 440, 206 - 40, 64, 294 }, plain[4] = { 496 - 440, 206 - 40, 96, 294 };
-    const float a[3] = { x0, U(338), z1 }, b[3] = { x1, U(338), z1 }, c[3] = { x1, U(0), z1 }, d[3] = { x0, U(0), z1 };
-    const float e[3] = { x0, U(338), z0 }, f[3] = { x1, U(338), z0 }, g[3] = { x1, U(0), z0 }, h[3] = { x0, U(0), z0 };
-    M3dPictured(&m, kCutLaunch, a, b, c, d, outer, 134, 0), M3dPictured(&m, kCutLaunch, f, e, h, g, plain, 134, 0), M3dPictured(&m, kCutLaunch, b, f, g, c, plain, 134, 0), M3dPictured(&m, kCutLaunch, e, a, d, h, plain, 134, 0);
-    const M3dWay roof[4] = { { x0, z0 }, { x1, z0 }, { x1, z1 }, { x0, z1 } };
-    M3dLid(&m, roof, U(338), 4, &kDark);
-    const float p[3] = { in0, U(294), z1 + out }, q[3] = { in1, U(294), z1 + out }, r[3] = { in1, U(0), z1 + out }, s[3] = { in0, U(0), z1 + out };
-    M3dPictured(&m, kCutLaunch, p, q, r, s, inner, 134, 0);
-    const float pb[3] = { in0, U(294), z1 - 0.1f }, qb[3] = { in1, U(294), z1 - 0.1f }, rb[3] = { in1, U(0), z1 - 0.1f }, sb[3] = { in0, U(0), z1 - 0.1f };
-    M3dFourSided(&m, q, qb, rb, r, &kColumn), M3dFourSided(&m, pb, p, s, sb, &kColumn);
-    M3dBox(&m, in0, z0 + 0.8f, in1, z1 + out, U(293), U(363), &kDark, &kDark), M3dBox(&m, X(528), z0 + 1.4f, X(560), z1 - 0.4f, U(363), U(372), &kDark, &kDark);
-    for (int i = 0; i < 4; i++) M3dBox(&m, i & 1 ? x1 - 0.8f : x0, i & 2 ? z1 - 0.8f : z0, i & 1 ? x1 : x0 + 0.8f, i & 2 ? z1 : z0 + 0.8f, U(338), U(346), &kDark, &kDark);
-    /* Columns that stand out: at its corners, and two on every side but the front. */
-    for (int i = 0; i < 10; i++) {
-        static const float kAt[10][2] = { { 0, 0 }, { 1, 0 }, { 0, 1 }, { 1, 1 }, { 0.33f, 0 }, { 0.67f, 0 }, { 0, 0.36f }, { 0, 0.68f }, { 1, 0.36f }, { 1, 0.68f } };
-        const M3dStep column[] = { { 0.70f, U(0), NULL }, { 0.70f, U(12), &kColumn }, { 0.50f, U(16), &kColumn }, { 0.50f, U(300), &kColumn }, { 0.10f, U(312), &kColumn } };
-        M3dTurned(&m, x0 + (x1 - x0) * kAt[i][0], z0 + (z1 - z0) * kAt[i][1], 1, 9, column, 5, NULL);
+    /* The shaft: round, of slender columns side by side all round it, dark towards the top. */
+    const float cx = X(544), cz = Z(452), wide_r = 48 / per;
+    const M3dStep core[] = { { wide_r - 0.35f, U(0), NULL }, { wide_r - 0.35f, U(300), &kDark } };
+    M3dTurned(&m, cx, cz, 1, 18, core, 2, &kDark);
+    enum { kFlutes = 18 };
+    for (int i = 0; i < kFlutes; i++) {
+        /* The front is left to the windows. */
+        const float a = ((float)i + 0.5f) * 6.2831853f / kFlutes, px = cx + cosf(a) * (wide_r - 0.36f), pz = cz + sinf(a) * (wide_r - 0.36f), r = 0.47f;
+        if (sinf(a) > 0.93f) continue;
+        const M3dStep column[] = { { r + 0.16f, U(0), NULL }, { r + 0.16f, U(9), &kColumn }, { r, U(13), &kColumn }, { r, U(286), &kColumn }, { r * 0.4f, U(300), &kDark } };
+        M3dTurned(&m, px, pz, 1, 8, column, 5, NULL);
     }
-    /* A lamp behind each of its windows at night. */
-    for (int i = 0; i < 3; i++) { const float top = 218 - (float)i * 64, part[4] = { 534 - 440, 500 - 40 - top, 20, 34 }, zz = z1 + out + 0.03f, wa[3] = { X(534), U(top), zz }, wb[3] = { X(554), U(top), zz }, wc[3] = { X(554), U(top - 34), zz }, wd[3] = { X(534), U(top - 34), zz }; M3dPictured(&m, kCutLaunch, wa, wb, wc, wd, part, 134, 1); }
-    /* The mouth of the launching tube: it stands out of the front, a ring of chain links round it, soot and glow within. */
-    const float cx = X(544), cu = U(328), mouth = z1 + out + 1.1f, wide_r = 32 / per;
-    const M3dHide hide = { kCutLaunch, 544 - 440 - (544 - 365), 172 - 40 + 328 - (mouth - 0) * per + yard * per, per, 150, kSoot };
-    const M3dRib tube[] = { { { cx, cu, z1 }, wide_r, wide_r }, { { cx, cu, mouth }, wide_r, wide_r } };
-    const M3dHide side = { .other = kSoot };
-    M3dSleeve(&m, tube, 2, 16, &side);
-    for (int i = 0; i < 16; i++) {
-        const float t0 = (float)i * 0.3926991f, t1 = t0 + 0.3926991f, at = mouth + 0.03f, mid[3] = { cx, cu, at }, south[3] = { 0, 0, 1 }, k0[3] = { cx + cosf(t0) * wide_r, cu + sinf(t0) * wide_r, at }, k1[3] = { cx + cosf(t1) * wide_r, cu + sinf(t1) * wide_r, at };
-        M3dHideSided(&m, mid, k0, k1, mid, south, &hide);
+    /* Three pointed windows one over the other, with their sills, stand out of it; a lamp behind each at night. */
+    const float half = 19 / per, face = cz + wide_r + 0.10f;
+    M3dBox(&m, cx - half, cz, cx + half, face, U(0), U(284), &kColumn, &kDark);
+    M3dPictureOnPart(&m, kCutLaunch, cx - half, face + 0.03f, cx + half, face + 0.03f, U(0), U(276), (const float[4]){ 525 - 440, 224 - 40, 38, 276 }, 134, 0);
+    for (int i = 0; i < 3; i++) { const float top = 218 - (float)i * 64; M3dPictureOnPart(&m, kCutLaunch, X(534), face + 0.06f, X(554), face + 0.06f, U(top - 34), U(top), (const float[4]){ 534 - 440, 500 - 40 - top, 20, 34 }, 134, 1); }
+    /* Its crown: a dark collar, a drum on it with two stumps and a low dome. */
+    const M3dStep crown[] = { { wide_r - 0.1f, U(280), NULL }, { wide_r + 0.05f, U(296), &kDark }, { wide_r + 0.05f, U(326), &kDark }, { wide_r - 0.35f, U(331), &kDark }, { 1.95f, U(331), &kDark }, { 1.95f, U(346), &kDark } };
+    M3dTurned(&m, cx, cz, 1, 18, crown, 6, &kDark);
+    const M3dStep dome[] = { { 1.15f, U(344), NULL }, { 1.15f, U(356), &kDark }, { 0.85f, U(362), &kDark } };
+    M3dTurned(&m, cx, cz - 0.5f, 1, 14, dome, 3, &kDark);
+    for (int side = -1; side <= 1; side += 2) M3dBox(&m, cx + (float)side * 1.5f - 0.35f, cz - 0.7f, cx + (float)side * 1.5f + 0.35f, cz + 0.4f, U(344), U(357), &kDark, &kDark);
+    /* The launching tube: a barrel that leans out of the crown to the south, halfway up to the sky; copper towards its mouth, a chain round that, and embers within. */
+    enum { kRound = 20 };
+    const float slant = 0.7071068f, from_up = U(296), mouth = 3.9f, out_r = 28 / per, in_r = 23.5f / per;
+#define Tube(p, along, a, r) const float p[3] = { cx + cosf(a) * (r), from_up + slant * (along) + slant * sinf(a) * (r), cz + slant * (along) - slant * sinf(a) * (r) }
+    static const M3dStuff kEmber = kPainted(kFlames + 4, 132), kDeep = kPainted(kFlames + 6, 84), kRust = kMadeOf(kCutRoofOrange, 66, 16), kLink = kMadeOf(kCutRoofOrange, 124, 20), kGap = kMadeOf(kCutRoofOrange, 74, 20);
+    for (int i = 0; i < kRound; i++) {
+        const float a0 = (float)i * 6.2831853f / kRound, a1 = a0 + 6.2831853f / kRound, mid = (a0 + a1) * 0.5f, out[3] = { cosf(mid), slant * sinf(mid), -slant * sinf(mid) }, in[3] = { -out[0], -out[1], -out[2] }, axis[3] = { 0, slant, slant };
+        static const struct { float from, to; int inside; } kPart[4] = { { -0.5f, 2.6f, 0 }, { 2.6f, 3.9f, 0 }, { 3.9f, 2.5f, 1 }, { 2.5f, 0.8f, 1 } };
+        const M3dHide paint[4] = { { .other = kSoot }, { .other = kRust }, { .other = kEmber }, { .other = kDeep } };
+        for (int k = 0; k < 4; k++) {
+            const float r = kPart[k].inside ? in_r : out_r;
+            Tube(a, kPart[k].from, a0, r); Tube(b, kPart[k].to, a0, r); Tube(c, kPart[k].to, a1, r); Tube(d, kPart[k].from, a1, r);
+            M3dHideSided(&m, a, b, c, d, kPart[k].inside ? in : out, &paint[k]);
+        }
+        Tube(e, mouth, a0, out_r); Tube(f, mouth, a1, out_r); Tube(g, mouth, a1, in_r); Tube(h, mouth, a0, in_r);
+        M3dHideSided(&m, e, f, g, h, axis, &paint[1]);
+        const float heart[3] = { cx, from_up + slant * 0.8f, cz + slant * 0.8f }; Tube(p, 0.8f, a0, in_r); Tube(q, 0.8f, a1, in_r);
+        const M3dHide black = { .other = kSoot };
+        M3dHideSided(&m, heart, p, q, heart, axis, &black);
+        /* Links of the chain, thick and thin by turns. */
+        const float ring = (out_r + in_r) * 0.5f + 0.05f;
+        Tube(u, mouth + 0.06f, a0 + 0.03f, ring); Tube(v, mouth + 0.06f, a1 - 0.03f, ring);
+        M3dBeam(&m, u, v, i & 1 ? 0.19f : 0.13f, i & 1 ? 0.19f : 0.13f, i & 1 ? &kLink : &kGap);
     }
-    for (int i = 0; i < 16; i++) {
-        const float t0 = (float)i * 0.3926991f, t1 = t0 + 0.3926991f, ra = wide_r * 0.97f, k0[3] = { cx + cosf(t0) * ra, cu + sinf(t0) * ra, mouth }, k1[3] = { cx + cosf(t1) * ra, cu + sinf(t1) * ra, mouth };
-        M3dBeam(&m, k0, k1, 0.19f, 0.19f, &kCopper);
-    }
+#undef Tube
 #undef X
 #undef Z
 #undef U

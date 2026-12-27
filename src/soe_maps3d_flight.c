@@ -7,7 +7,7 @@
  * ends but where its band of haze begins; the ground here sinks away so that it ends there. The game knows no mountains: over high land and
  * high walls our camera climbs, along a hill of its own that is smooth (M3dGroundLift), and never flies into anything.
  *
- * The land is a mesh of pieces of 32x32 dots, finer nearby; trees are cards that face us. What hides what is settled first, with nothing
+ * The land is a mesh of pieces of 32x32 dots, finer nearby; trees, stones and columns are bodies (soe_maps3d_stand.c). What hides what is settled first, with nothing
  * but a distance and a face per dot; soe_maps3d_ground.c then colours each dot once, and where one thing ends before another the picture is
  * smoothed along the edge.
  */
@@ -17,9 +17,10 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "soe_maps3d_bodies.h"
 #include "soe_maps3d_model.h"
 
-enum { kPiece = 32, kLevels = 4, kPieceDots = kPiece + 1, kMaxPieces = 1600, kNoFace = 0, kMaxStands = 14000 };
+enum { kPiece = 32, kLevels = 4, kPieceDots = kPiece + 1, kMaxPieces = 1600, kNoFace = 0 };
 #define kPerDot (9972.0f)             /* $7F:0000: how many map dots a screen dot is, x 256 x 256 */
 #define kNearest 4.0f
 #define kClear 13.0f                  /* how far the camera stays above all there is */
@@ -33,6 +34,9 @@ M3dDials M3dReadDials(const uint8_t *wram)
 /* ---- the camera ---- */
 
 static int Signed13(int v) { return ((v & 0x1FFF) ^ 0x1000) - 0x1000; }
+/* How many dots of the screen the centre is from its edge. The PPU keeps ten bits and the sign of that, and the game counts on it: where its world goes round,
+ * at 1024, the centre does so and the scroll does not until 96 dots later. */
+static int FromEdge(int centre, int scroll) { const int v = Signed13(scroll) - Signed13(centre); return -(v < 0 ? v | ~0x3FF : v & 0x3FF); }
 
 /* How far the matrix of the last line is from what these dials give. */
 static float Misses(const M3dDials *d, const int *matrix)
@@ -52,7 +56,7 @@ static float Lifted(const M3dLand *l, const M3dEye *e, float high)
 static int EyeOf(M3dEye *e, const M3dLand *l, const M3dFlightView *v, int wide, int scale)
 {
     const int *m = v->matrix, mx = Signed13(m[4]), my = Signed13(m[5]), side = (wide - kFlightWide) / 2;
-    const float cx = (float)(mx - Signed13(m[6])), lines = (float)(my - Signed13(m[7]) - 1);
+    const float cx = (float)FromEdge(m[4], m[6]), lines = (float)(FromEdge(m[5], m[7]) - 1);
     float cy, f;
     memset(e, 0, sizeof *e);
     e->split = v->split, e->w = wide * scale, e->h = kFlightLines * scale, e->scale = scale, e->side = side;
@@ -101,13 +105,11 @@ typedef struct Mesh {
     int mark[kMaxMarks];
     float mark_x[kMaxMarks], mark_z[kMaxMarks], mark_top[kMaxMarks], mark_bottom[kMaxMarks];
     int marks;
-    M3dStand stand[kMaxStands];
-    int stands;
 } Mesh;
 
 static float LevelEnds(const M3dEye *e, int level) { return 0.19f * e->f * (float)(1 << level) * 3 / (float)e->scale; }
 
-static Spot SpotOf(const M3dEye *e, float x, float up, float z)
+Spot M3dSpotOf(const M3dEye *e, float x, float up, float z)
 {
     const float dx = x - e->x, dz = z - e->z, far = dx * dx + dz * dz, dy = up * e->relief - e->bend * far * far - e->up;
     const float ahead = dx * e->ahead[0] + dy * e->ahead[1] + dz * e->ahead[2];
@@ -118,13 +120,13 @@ static Spot SpotOf(const M3dEye *e, float x, float up, float z)
 
 float M3dSeenAt(const M3dEye *e, float x, float up, float z, float *sx, float *sy)
 {
-    const Spot s = SpotOf(e, x - kLandSize * roundf((x - e->x) / kLandSize), up, z - kLandSize * roundf((z - e->z) / kLandSize));
+    const Spot s = M3dSpotOf(e, x - kLandSize * roundf((x - e->x) / kLandSize), up, z - kLandSize * roundf((z - e->z) / kLandSize));
     *sx = s.x, *sy = s.y;
     return s.near;
 }
 
 /* A ball at a place of the map: is any of it in the picture? */
-static int InSight(const M3dEye *e, float dx, float dz, float up, float reach)
+int M3dInSight(const M3dEye *e, float dx, float dz, float up, float reach)
 {
     const float d[3] = { dx, up - e->up, dz }, ahead = M3dDot3(d, e->ahead), wide = (float)e->w * 0.5f / e->f;
     if (ahead < -reach) return 0;
@@ -136,49 +138,6 @@ static int InSight(const M3dEye *e, float dx, float dz, float up, float reach)
 
 static int ByFar(const void *a, const void *b) { const float d = ((const Piece *)a)->far - ((const Piece *)b)->far; return (d > 0) - (d < 0); }
 
-/* Every card in sight, as far as the land goes: none of them grows or shrinks or comes out of nothing. */
-static void FindStands(Mesh *m, const M3dLand *l)
-{
-    const M3dEye *e = &m->shot->eye;
-    const float reach = e->split ? M3dLeast(e->brim, kLandSize / 2 - 20) : e->up * (float)e->w / e->f * 0.75f + 20;
-    const int plot = kLandSize / kPlots, x0 = M3dFloor((e->x - reach) / (float)plot), x1 = M3dFloor((e->x + reach) / (float)plot), z0 = M3dFloor((e->z - reach) / (float)plot), z1 = M3dFloor((e->z + reach) / (float)plot);
-    m->stands = 0;
-    for (int z = z0; z <= z1; z++) for (int x = x0; x <= x1; x++) {
-        const int at = (z & (kPlots - 1)) * kPlots + (x & (kPlots - 1)), first = l->plot[at], last = l->plot[at + 1];
-        const float dx = ((float)x + 0.5f) * (float)plot - e->x, dz = ((float)z + 0.5f) * (float)plot - e->z;
-        if (first == last || dx * dx + dz * dz > (reach + 12) * (reach + 12) || !InSight(e, dx, dz, 12, 26)) continue;
-        for (int i = first; i < last && m->stands < kMaxStands; i++) m->stand[m->stands++].card = i;
-    }
-}
-
-/* Where a card is seen. From above it lies on its back, its foot where it stands, just as in the rooms. */
-static void Stand(const M3dShot *s, M3dStand *to)
-{
-    const M3dEye *e = &s->eye;
-    const M3dCard *c = &s->land->card[to->card];
-    const M3dSheet *sheet = &kM3dSheet[c->cut];
-    const float x = e->x + M3dNearby(c->x - e->x), z = e->z + M3dNearby(c->z - e->z), tall = c->wide * (float)sheet->h / (float)sheet->w;
-    const Spot foot = SpotOf(e, x, c->up, z);
-    to->x1 = to->x0 = 0;
-    if (foot.near <= 0 || (e->split && foot.near < 1 / e->brim)) return;
-    const float dot = e->f * foot.near, wide = c->wide * dot, high = tall * dot, sway = c->wind ? (float)c->wind / 128 * (0.010f + (s->sky_now ? 0.03f * M3dLeast(s->sky_now->wind, 2) : 0)) * (0.5f + sinf(s->time * 1.9f + c->x * 0.19f + c->z * 0.13f)) : 0;
-    to->x = foot.x, to->y = foot.y, to->near = e->split ? foot.near : SpotOf(e, x, c->up + tall * 0.7f, z).near;
-    /* Upright is upright in the world: it leans with the horizon. */
-    const float ux = e->split ? e->right[1] : 0, uy = e->split ? e->down[1] : -1, lean = 1 / sqrtf(1 + sway * sway);
-    to->s = (ux - uy * sway) * lean, to->c = (-uy - ux * sway) * lean;
-    to->per = (float)sheet->w / wide;
-    const float left = -sheet->foot / to->per, right = wide + left, a = c->flip ? -right : left, b = c->flip ? -left : right;
-    float bx0 = 1e9f, by0 = 1e9f, bx1 = -1e9f, by1 = -1e9f;
-    for (int k = 0; k < 4; k++) {
-        const float along = k & 1 ? b : a, up = k & 2 ? high : 0, px = foot.x + along * to->c + up * to->s, py = foot.y + along * to->s - up * to->c;
-        bx0 = M3dLeast(bx0, px), bx1 = M3dMost(bx1, px), by0 = M3dLeast(by0, py), by1 = M3dMost(by1, py);
-    }
-    if (bx1 < 0 || by1 < 0 || bx0 > (float)e->w || by0 > (float)e->h) return;
-    to->x0 = M3dCeil(M3dMost(bx0, 0) - 0.5f), to->x1 = M3dCeil(M3dLeast(bx1, (float)e->w) - 0.5f), to->y0 = M3dCeil(M3dMost(by0, 0) - 0.5f), to->y1 = M3dCeil(M3dLeast(by1, (float)e->h) - 0.5f);
-    /* One light for all of it, as somebody would have drawn it. */
-    to->sun = c->wide > 0 ? M3dGroundSun(s, x + s->sun[0] * c->wide * 0.4f, c->up + tall * 0.9f, z + s->sun[2] * c->wide * 0.4f) : 1;
-}
-
 static int FindPieces(Mesh *m, const M3dLand *l)
 {
     const M3dEye *e = &m->shot->eye;
@@ -189,7 +148,7 @@ static int FindPieces(Mesh *m, const M3dLand *l)
         const int all = kLandSize / kPiece - 1;
         if (!l->rises[(z & all) * (all + 1) + (x & all)]) continue;       /* nothing but sea */
         const float dx = ((float)x + 0.5f) * kPiece - e->x, dz = ((float)z + 0.5f) * kPiece - e->z, far = M3dMost(0, sqrtf(dx * dx + dz * dz) - kPiece * 0.7072f), from = sqrtf(far * far + e->up * e->up);
-        if (far > e->brim || !InSight(e, dx, dz, 12, kPiece * 0.7072f + 16)) continue;
+        if (far > e->brim || !M3dInSight(e, dx, dz, 12, kPiece * 0.7072f + 16)) continue;
         if (m->pieces == kMaxPieces) break;
         Piece *p = &m->piece[m->pieces++];
         *p = (Piece){ .x = x * kPiece, .z = z * kPiece, .far = far };
@@ -204,7 +163,7 @@ static int FindPieces(Mesh *m, const M3dLand *l)
         const M3dMark *k = &l->mark[i];
         const float dx = k->x - e->x - kLandSize * roundf((k->x - e->x) / kLandSize), dz = k->z - e->z - kLandSize * roundf((k->z - e->z) / kLandSize);
         const float until = M3dLeast(k->until * e->f / (float)e->scale / 193, e->brim);
-        if (dx * dx + dz * dz + e->up * e->up > until * until || !InSight(e, dx, dz, k->top * 0.5f, k->reach + k->top)) continue;
+        if (dx * dx + dz * dz + e->up * e->up > until * until || !M3dInSight(e, dx, dz, k->top * 0.5f, k->reach + k->top)) continue;
         m->mark_x[m->marks] = e->x + dx - k->x, m->mark_z[m->marks] = e->z + dz - k->z, m->mark[m->marks++] = i;
     }
     if (m->spots > m->spot_room) {
@@ -253,7 +212,7 @@ static void PlaceBand(int band, int bands, void *data)
         Spot *s = m->spot + p->first;
         for (int z = 0; z < p->columns; z++) for (int x = 0; x < p->columns; x++) {
             const int wx = p->x + (x << p->level), wz = p->z + (z << p->level);
-            s[z * p->columns + x] = SpotOf(e, (float)wx, CornerUp(l, e, wx, wz, p->level), (float)wz);
+            s[z * p->columns + x] = M3dSpotOf(e, (float)wx, CornerUp(l, e, wx, wz, p->level), (float)wz);
         }
         Rows(s, p->columns * p->columns, &p->top, &p->bottom);
     }
@@ -261,12 +220,14 @@ static void PlaceBand(int band, int bands, void *data)
         const M3dMark *k = &l->mark[m->mark[i]];
         for (int d = k->dots; d < k->dots + k->dot_count; d++) {
             const M3dMarkDot *p = &l->mark_dot[d];
-            m->mark_spot[d] = SpotOf(e, p->x + m->mark_x[i], p->up, p->z + m->mark_z[i]);
+            m->mark_spot[d] = M3dSpotOf(e, p->x + m->mark_x[i], p->up, p->z + m->mark_z[i]);
         }
         Rows(m->mark_spot + k->dots, k->dot_count, &m->mark_top[i], &m->mark_bottom[i]);
     }
-    for (int i = band; i < m->stands; i += bands) Stand(m->shot, &m->stand[i]);
+    M3dStandsLook(m->shot, band, bands);
 }
+
+static void StandBand(int band, int bands, void *data) { M3dStandsPlace(((Mesh *)data)->shot, band, bands); }
 
 /* ---- drawing ---- */
 
@@ -295,33 +256,9 @@ void M3dSide3(const M3dShot *s, const Spot *a, const Spot *b, const Spot *c, uin
     }
 }
 
-/* Only where there is something on it. */
-static void DrawStand(const M3dShot *s, int which, int y0, int y1)
-{
-    const M3dStand *t = &s->stand[which];
-    const M3dCard *card = &s->land->card[t->card];
-    const M3dSheet *sheet = &kM3dSheet[card->cut];
-    int size = 0;
-    while (size < sheet->sizes - 1 && t->per > (float)(2 << size) * 0.8f) size++;
-    const float k = 1 / (float)(1 << size), per = t->per * k, foot = sheet->foot * k, side = card->flip ? -per : per;
-    const int w = (sheet->w + (1 << size) - 1) >> size, h = (sheet->h + (1 << size) - 1) >> size, from = t->y0 > y0 ? t->y0 : y0, to = t->y1 < y1 ? t->y1 : y1;
-    const uint32_t *dot = sheet->dot[size];
-    for (int y = from; y < to; y++) {
-        float *near = s->near + (size_t)y * (size_t)s->eye.w;
-        uint32_t *face = s->face + (size_t)y * (size_t)s->eye.w;
-        const float dy = (float)y + 0.5f - t->y;
-        float dx = (float)t->x0 + 0.5f - t->x, u = foot + (dx * t->c + dy * t->s) * side, v = (float)sheet->h * k - (dx * t->s - dy * t->c) * per;
-        const float du = t->c * side, dv = -t->s * per;
-        for (int x = t->x0; x < t->x1; x++, u += du, v += dv) {
-            if (near[x] >= t->near || u < 0 || v < 0) continue;
-            const int iu = (int)u, iv = (int)v;
-            if (iu < w && iv < h && dot[iv * w + iu] >> 31) near[x] = t->near, face[x] = kCardFace | (uint32_t)which;
-        }
-    }
-}
-
 static void DrawBand(int band, int bands, void *data)
 {
+    band = bands - 1 - band;                                    /* the near ground first: it takes longest, and nobody should have to wait for it */
     const Mesh *m = data;
     const M3dShot *s = m->shot;
     const M3dLand *l = s->land;
@@ -335,7 +272,7 @@ static void DrawBand(int band, int bands, void *data)
             M3dSide3(s, &m->mark_spot[q->dot[0] + k->dots], &m->mark_spot[q->dot[1] + k->dots], &m->mark_spot[q->dot[2] + k->dots], (uint32_t)q->face + 1, y0, y1);
         }
     }
-    for (int i = 0; i < m->stands; i++) if (m->stand[i].x1 > m->stand[i].x0 && m->stand[i].y0 < y1 && m->stand[i].y1 > y0) DrawStand(s, i, y0, y1);
+    M3dStandsDraw(s, y0, y1);
     for (int i = 0; i < m->pieces; i++) {
         const Piece *p = &m->piece[i];
         if (p->bottom < (float)y0 || p->top > (float)y1) continue;
@@ -382,6 +319,9 @@ static void SmoothBand(const M3dShot *s, int y0, int y1)
         const uint32_t *face = s->face + (size_t)y * (size_t)w, *c = s_rough + (size_t)y * (size_t)w;
         uint32_t *out = s->out + (size_t)y * (size_t)w;
         for (int x = 1; x < w - 1; x++) {
+            const uint32_t own_face = face[x], stand = kCardFace | kWhichStand;
+            /* Within one tree every dot is a drawn one: no edge to be made smooth, and there are a great many of them. */
+            if (own_face & kCardFace && !(((own_face ^ face[x + 1]) | (own_face ^ face[x - 1]) | (own_face ^ face[x + w]) | (own_face ^ face[x - w])) & stand)) continue;
             const float n = near[x], step = n * 0.045f;
             const int edge = fabsf(near[x + 1] - n) > step || fabsf(near[x - 1] - n) > step || fabsf(near[x + w] - n) > step || fabsf(near[x - w] - n) > step
                 || (n > 0 && (face[x] | face[x + 1] | face[x + w]) && (face[x] != face[x + 1] || face[x] != face[x + w] || face[x] != face[x - 1] || face[x] != face[x - w]));
@@ -402,6 +342,7 @@ static void SmoothBand(const M3dShot *s, int y0, int y1)
 static void FinishBand(int band, int bands, void *data)
 {
     const M3dShot *s = data;
+    band = bands - 1 - band;
     const int y0 = s->eye.h * band / bands, y1 = s->eye.h * (band + 1) / bands;
     if (s->view->depth) SmoothBand(s, y0, y1), M3dFires(s, y0, y1), M3dGale(s, y0, y1, 0);
     M3dCraft(s, y0, y1);
@@ -479,19 +420,19 @@ int M3dFlightDraw(const M3dFlightView *v, uint32_t *out, int wide, int scale)
     static M3dShot shot;
     static size_t room;
     static float *near;
-    static uint32_t *face;
-    if (!M3dCutsMake(v->rom, v->rom_size) || !M3dLandOf(&land, v->vram) || !M3dGrainMake()) return 0;
+    static uint32_t *face, *leaf;
+    if (!M3dCutsMake(v->rom, v->rom_size) || !M3dBodiesMake(v->rom) || !M3dLandOf(&land, v->vram) || !M3dGrainMake()) return 0;
     shot.view = v, shot.land = &land, shot.out = out, shot.time = (float)(v->number % 216000) / 60;
     M3dGroundLight(&shot);
     if (!EyeOf(&shot.eye, &land, v, wide, scale)) return 0;
     const size_t dots = (size_t)shot.eye.w * (size_t)shot.eye.h;
     if (dots > room) {
-        free(near), free(face), free(s_rough);
-        near = malloc(dots * sizeof *near), face = malloc(dots * sizeof *face), s_rough = malloc(dots * sizeof *s_rough);
-        room = near && face && s_rough ? dots : 0;
+        free(near), free(face), free(leaf), free(s_rough);
+        near = malloc(dots * sizeof *near), face = malloc(dots * sizeof *face), leaf = malloc(dots * sizeof *leaf), s_rough = malloc(dots * sizeof *s_rough);
+        room = near && face && leaf && s_rough ? dots : 0;
         if (!room) return 0;
     }
-    shot.near = near, shot.face = face;
+    shot.near = near, shot.face = face, shot.leaf = leaf;
     mesh.shot = &shot;
     Pace(&shot);
     M3dGaleBegin(&shot);
@@ -503,9 +444,11 @@ int M3dFlightDraw(const M3dFlightView *v, uint32_t *out, int wide, int scale)
     Mist(&shot);
     M3dGaleFill(&shot);
     if (!FindPieces(&mesh, &land)) return 0;
-    FindStands(&mesh, &land), shot.stand = mesh.stand;
-    if (!v->depth) mesh.pieces = mesh.marks = mesh.stands = 0;
+    M3dStandsFind(&shot);
+    if (!v->depth) mesh.pieces = mesh.marks = 0;
     M3dParallel(PlaceBand, &mesh);
+    if (!M3dStandsRoom()) return 0;
+    M3dParallel(StandBand, &mesh);
     M3dParallel(DrawBand, &mesh);
     if (v->depth) M3dParallel(KeepBand, &shot);
     M3dParallel(FinishBand, &shot);

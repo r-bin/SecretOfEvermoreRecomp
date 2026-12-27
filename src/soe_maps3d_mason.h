@@ -13,6 +13,7 @@ enum { kGreys = 32, kBrowns = 40, kGreens = 48, kBlues = 56, kPurples = 64, kFla
 /* What a face is made of: see M3dFace. */
 typedef struct M3dStuff { uint8_t look, cut, colour, other, shade; uint16_t hang; float dense; } M3dStuff;
 #define kMadeOf(piece, light, dots) { .look = kFaceCut, .cut = (piece), .shade = (light), .dense = (dots) }        /* so many of its dots to one of the world */
+#define kFlowing(piece, light, dots, tenths) { .look = kFaceFlow, .cut = (piece), .shade = (light), .dense = (dots), .other = (tenths) }        /* so many tenths of the world's dots a second */
 #define kPainted(c, light) { .look = kFacePaint, .colour = (c), .shade = (light) }
 #define kGlowing(c) { .look = kFaceGlow, .colour = (c), .shade = 128 }
 #define kOpening { .look = kFacePane, .colour = kBlacks + 1, .other = kYellow, .shade = 128 }                      /* dark by day */
@@ -41,9 +42,14 @@ void M3dTurned(M3dMason *m, float x, float z, float deep, int sides, const M3dSt
 void M3dStepped(M3dMason *m, float x0, float z0, float x1, float z1, const M3dStep *step, int steps, const M3dStuff *lid);     /* the same over a rectangle; wide: how far inside it */
 void M3dGable(M3dMason *m, float x0, float z0, float x1, float z1, float low, float eaves, float ridge, float over, const M3dStuff *wall, const M3dStuff *roof);
 void M3dBeam(M3dMason *m, const float from[3], const float to[3], float thick, float thin, const M3dStuff *of);
+void M3dPost(M3dMason *m, float x, float z, float low, float top, float thick, const M3dStuff *of);
+void M3dLamp(M3dMason *m, float x, float up, float z, float size, M3dFireKind kind);         /* a flame, or water that leaps */
+void M3dTorch(M3dMason *m, float x, float up, float z, float out_x, float out_z);             /* on a wall: an iron arm that way, a basket, a flame */
 void M3dTeeth(M3dMason *m, float x0, float z0, float x1, float z1, float up, int four, const M3dStuff *of);     /* battlements, along two edges or all four */
 void M3dGroundUnder(const M3dLand *l, float x0, float z0, float x1, float z1, float *low, float *high);
 
+/* A round thing along these ribs, evened out between them, of one stuff. */
+void M3dLimb(M3dMason *m, const M3dRib *rib, int ribs, int sides, const M3dStuff *of);
 void M3dThreeSided(M3dMason *m, const float a[3], const float b[3], const float c[3], const M3dStuff *of);
 
 /* ---- soe_maps3d_borrow.c: models of the rooms, and their pictures ---- */
@@ -62,18 +68,31 @@ void M3dPictured(M3dMason *m, M3dCut cut, const float a[3], const float b[3], co
 void M3dHung(M3dMason *m, M3dCut cut, const float *p[4], const float at[4], int light);
 /* The same upright: from (x0, z0) to (x1, z1), its front to the right hand of who walks that way. */
 void M3dPictureOn(M3dMason *m, M3dCut cut, float x0, float z0, float x1, float z1, float low, float top, int light, int lamp);
+void M3dPictureOnPart(M3dMason *m, M3dCut cut, float x0, float z0, float x1, float z1, float low, float top, const float part[4], int light, int lamp);
 
 void M3dTown(M3dLand *l, int tile, int tx, int tz);                /* soe_maps3d_town.c: houses, huts, tents, booths */
 void M3dKeep(M3dLand *l, int tx, int tz);
 void M3dArena(M3dLand *l, float x, float z);
+
+/* ---- soe_maps3d_nobilia.c ---- */
+
 int M3dInNobilia(float x, float z);
+void M3dMarket(M3dLand *l);
+void M3dPalace(M3dMason *m, float w, float high);
+void M3dColonnade(M3dMason *m, float w, float d, float high);
+void M3dPool(M3dLand *l, int tx, int tz);
+void M3dSquare(M3dLand *l, float x, float z);                /* where the stone dog sits */
 
 int M3dCutPast(const M3dSheet *s, float x, float y, float dark);        /* water, tar as dark as this, or sky of the room, seen past the outline of the thing, or nothing at all: no part of it */
 /* One face of a hide, whichever way round its corners come; out: from the inside to it. */
 void M3dHideSided(M3dMason *m, const float a[3], const float b[3], const float c[3], const float d[3], const float out[3], const M3dHide *of);
 void M3dSleeve(M3dMason *m, const M3dRib *rib, int ribs, int sides, const M3dHide *of);     /* closed at both ends */
 
-/* ---- soe_maps3d_beasts.c, soe_maps3d_homes.c ---- */
+/* ---- soe_maps3d_peaks.c, soe_maps3d_beasts.c, soe_maps3d_homes.c ---- */
+
+void M3dPeak(M3dMason *m, float x, float z, float low, float top, float wide, float lean_x, float lean_z, int salt, const M3dStuff *of);     /* a pointed rock of a few flat faces */
+void M3dFall(M3dLand *l);                                   /* the river of the jungle, coming down (soe_maps3d_fall.c) */
+void M3dPeaks(M3dLand *l);                                  /* the crown of the volcano */
 
 void M3dBug(M3dLand *l, float x, float z);
 void M3dStoneDog(M3dMason *m, float up);                    /* on its throne, looking south */

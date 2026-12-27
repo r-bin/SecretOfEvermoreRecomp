@@ -20,6 +20,9 @@ One section per release, newest first; the release page shows it. `VERSION` name
   **It looks like the game now:** ground, walls, roofs and trees are the rooms' own pictures, read from your ROM. The pyramid, the ship of Crustacia with the homes in its cliff, Nobilia's stone dog, the
   great bug, Gomi's towers and the tower the rocket starts from are built after their rooms. Trees no longer pop up in the distance, cliffs are closed, the river that has
   dried up can be seen, and the picture leans into a curve the same way as in the game.
+  **Trees, stones and columns have a body now** and no longer turn with you: act 1 has its roof of leaves on trunks, with palms between them. New after their rooms: the volcano's pointed crown, the waterfall out of
+  act 1, the swamp under its duckweed, Nobilia's market and palace with pools and fountains, the round launching tower, the sandy coast of Crustacia. The rock on a mountain stays the same however near one flies,
+  walls and water no longer blink, torches burn, and the view from above no longer jumps out to sea north of the arena.
 - New mod *Flights* (off by default): M starts the next of the game's eleven flights, Shift+M the one before, from anywhere and also in the middle of one.
 - 3D maps, cutscenes: the camera no longer zooms in and out over every roof and wall. It climbs where the game's own picture climbs, and glides where the Boy goes up stairs.
   **In every other cutscene, too:** when the game's camera leaves for another place, ours knows where it goes and glides there; it no longer starts late, hurries at the end or looks past a deck at the ground below.

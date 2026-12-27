@@ -72,7 +72,7 @@ static inline M3dFour M3dSheetAt(const M3dSheet *s, float u, float v, float wide
     const float size = wide > 1 ? M3dLog2(wide) : 0;
     const int i = (int)size;
     if (i >= s->sizes - 1) return M3dSheetSize(s, s->sizes - 1, u, v, 0);
-    const M3dFour part = (M3dFour)((size - (float)i) * 256), a = M3dSheetSize(s, i, u, v, wide < 1 ? 1 / wide : 0);
+    const M3dFour part = (M3dFour)((size - (float)i) * 256), a = M3dSheetSize(s, i, u, v, wide < 1 ? 1 / M3dMost(wide, 0.001f) : 0);
     return part < 20 ? a : (a * (256 - part) + M3dSheetSize(s, i + 1, u, v, 0) * part) >> 8 & kFour;
 }
 static inline M3dColour M3dInk(M3dFour f) { return (M3dColour){ M3dByteAt(f, 0), M3dByteAt(f, 2), M3dByteAt(f, 1) }; }
@@ -83,6 +83,19 @@ static inline M3dColour M3dPainted(const M3dShot *s, M3dCut cut, float u, float 
 {
     const M3dSheet *sheet = &kM3dSheet[cut];
     return M3dTinted(M3dInk(M3dSheetAt(sheet, u, v, wide)), s->tint[sheet->row]);
+}
+
+/* The game lets three yellows of its fires (101 to 103) and twice three blues (104 to 106, 109 to 111) take turns, which makes a dot of the map glitter. What is
+ * painted with one of them all over would blink: here a yellow is the lightest, the middle or the darkest of the three, whoever has it now, and a blue their mean. */
+static inline M3dColour M3dSteady(const uint16_t *cgram, int i)
+{
+    if (i < 101 || i > 111 || i == 107 || i == 108) return M3dCgram(cgram[i]);
+    const int first = i < 104 ? 101 : i < 107 ? 104 : 109;
+    const M3dColour c[3] = { M3dCgram(cgram[first]), M3dCgram(cgram[first + 1]), M3dCgram(cgram[first + 2]) };
+    if (first != 101) return (M3dColour){ (c[0].b + c[1].b + c[2].b) / 3, (c[0].g + c[1].g + c[2].g) / 3, (c[0].r + c[1].r + c[2].r) / 3 };
+    int light = 0, dark = 0;
+    for (int k = 1; k < 3; k++) { if (c[k].g > c[light].g) light = k; if (c[k].g <= c[dark].g) dark = k; }
+    return c[i == 101 ? light : i == 103 ? dark : 3 - light - dark];
 }
 
 static inline M3dColour M3dScaled(M3dColour c, float k) { return (M3dColour){ c.b * k, c.g * k, c.r * k }; }
