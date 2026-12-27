@@ -84,7 +84,7 @@ Coordinates are room pixels. "(code)" and "(shape)" say where the cause was foun
 | `0x28` | 2 | 3 | Of the upper flames at 1128 and 1240,1112 only the tips are seen; the hind columns' shafts end 32 px above the steps |
 | `0x29` | 2 | 3 | In the chasm on the east side a pale disc on a brown board 545,150 to 220; ledge 112 to 192,144 to 216 dim and ragged |
 | `0x2A` | 2 | 4 | Stacked columns no longer stretch orange flame curtains over hidden lower shafts (`ColumnLimit`/`ColumnFold` in `src/soe_maps3d_props.c`, 2026-12-26, `flat` 0.73%); 4 north-wall statues already detached `panels` |
-| `0x2B` | 2 | 3 | Crowns end straight at the room's border, 0 and 1104 (where the drawing ends); north-western wood 0 to 96,16 to 176 still sheared in rows (as trees it bared a black plank behind the column's slab 16 to 48,160); black strip 830,0 to 200 |
+| `0x2B` | 2 | 4 | NW autumn wood `0..96,16..224` now `kRoughTree` and `ground-west` widened to `x=0` under `pillar-slab-32-277` (no black plank, 2026-12-27): jumps 1487→888 (−40%), tall 91→22 (−76%), `flat` 0.00%. Left: P6 `1102,382` glare under `LAMPS=on`, border crowns `0`/`1104`, black strip `830,0..200` |
 | `0x2C` | 4 | – | Rubble beside the floor plate repeated three times in a row, 200 to 260,260; small black shreds at the great columns' feet |
 | `0x2D` | 2 | 3 | Striped brown patches below the rims further north, 384 to 416,1184 to 1210 and 830 to 870,1184; the walls between the halls are streaked; small black squares beside the heads at 160, 336 and 912 |
 | `0x2E` | 3 | 4 | Western side wall 48 to 64,0 to 100 smeared upright |
@@ -153,7 +153,7 @@ Coordinates are room pixels. "(code)" and "(shape)" say where the cause was foun
 | `0x71` | 2 | 3 | Free pillars are solid up to their black tops, the carpet goes on behind them. Not touched: boards at 560 to 610,440 to 540 with black slits, spikes beside the stairs 1850,720. In the northern chambers all windows are slits in niches of their own depth and level (one was folded in the middle, behind a chair), bookcases and a barrel stand before the wall, and the edge round a flight of stairs lies on the floor; in the chambers south of them it still stands up as a wall (2026-12-26) |
 | `0x72` | 2 | 3 | Tops of the corridor pillars stand at their height, no scraps of carpet under the torches. Left: a dark patch with a toothed edge on the floor at 430 to 458,560 to 640. The tall windows throw their panes' colours on the carpet (2026-12-26) |
 | `0x73` | 3 | 4 | Nothing changed: the bars, the torn pipe and the glow are the steam over the gratings, as in 2D. Left: the sides of the recesses beside the gratings are black |
-| `0x74` | 2 | 3 | Looked at again: as bright as 2D. A veil of mist over cages and skulls; barrels at 640,520 not seen from the two places looked at |
+| `0x74` | 2 | 3 | All 3 giant south fluted pillars restored as curved 3D fluted columns (`74/shape.json`, `partly: true`), Bug 107 skull-pipe jets arced with `clean under: true`, and upper stair rail notch/trench closed (2026-12-27, `flat` 0.00%); P7–9 void stops & `Jet UL` remain |
 | `0x75` | 3 | 4 | Its three slits lie in niches and throw a slim streak on each landing, where it was painted (2026-12-26). Looked at again beside 2D: the round ends and the halos of the pipes are in the game's own drawing |
 | `0x76` | 3 | 4 | All trees are whole, also the three before the castle; no squares of hedge under them. A tip of leaves hangs by itself at 330,330 when seen from the north |
 | `0x77` | 3 | 4 | Looked at again in an empty copy: the curtains hang whole |

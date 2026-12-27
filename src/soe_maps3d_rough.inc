@@ -627,7 +627,9 @@
 { 0x2B, kRoughCard, 384, 224, 416, 276, 18, 1 << 4 },
 { 0x2B, kRoughBlock, 640, 272, 672, 320, 18 },
 { 0x2B, kRoughCard, 640, 224, 672, 276, 18, 1 << 4 },
-{ 0x2B, kRoughTree, 0, 288, 64, 336, 0, 1 << 7 },   /* the autumn trees at both borders, one line for each crown: on the two sheets they were folded blocks with straight cuts */
+{ 0x2B, kRoughTree, 0, 16, 96, 160, 0, 1 << 7 },   /* the autumn trees at both borders, one line for each crown: on the two sheets they were folded blocks with straight cuts */
+{ 0x2B, kRoughTree, 0, 160, 96, 224, 0, 1 << 7 },
+{ 0x2B, kRoughTree, 0, 288, 64, 336, 0, 1 << 7 },
 { 0x2B, kRoughTree, 0, 336, 48, 416, 0, 1 << 7 },
 { 0x2B, kRoughTree, 16, 384, 112, 448, 0, 1 << 7 },
 { 0x2B, kRoughTree, 0, 448, 112, 528, 0, 1 << 7 },
