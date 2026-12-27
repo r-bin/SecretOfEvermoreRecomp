@@ -48,7 +48,7 @@ Coordinates are room pixels. "(code)" and "(shape)" say where the cause was foun
 | `0x03` | 3 | 4 | In the scene the camera climbs to the balcony with the picture (it stayed below, and all was black); front, rails, garden and gate looked at |
 | `0x04` | 2 | 3 | Squares of sand between the rows at the eastern border, 350 to 410,150 to 300; the lamp draws a dark oblong on the crowns at 330,130 |
 | `0x05` | 2 | 4 | `Carry()` skips explicit `kRoughFace` ramps (`src/soe_maps3d_world.c`), west rim aligned `160→144`, east cliff extended `448..768` at `y=144,z=80` (2026-12-26): jumps 2681→1366, tall 103→56, worst 63→38 px, `flat` 0.00% |
-| `0x06` | 2 | 4 | The woods are whole from every side: no crown cut into strips, the tree in the glade stands by itself. Crown and pit whole, water paler and greyer than in 2D |
+| `0x06` | 2 | 4 | The woods are whole from every side; northern woods (`y=0..192`, `1<<7`) covered leaving river water untouched (eliminating blue water streaks, P2 sand ribbon, P1 red wedge & `y=-96..16` jump clusters) and east `kRoughTree` split around `pit` (`1136..1232,896..1008`, 2026-12-27: jumps `2746→2162`, tall `212→132`, `flat` `0.18%`, 0 tears). Pyramid summit, porch & tiny pyramids verified crisp; 2 obelisk shadows match 2D. Left: water paler/greyer than 2D |
 | `0x07` | 3 | 4 | Nothing noted: both posts are round with their caps again, the rope is whole |
 | `0x08` | 2 | 4 | Gates, statue, steps and both bridges are models, looked at from both ends of the square. The far side of the buttresses has the paint of their twins |
 | `0x09` | 3 | 4 | Decks still dark |

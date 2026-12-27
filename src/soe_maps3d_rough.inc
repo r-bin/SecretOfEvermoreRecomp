@@ -1795,9 +1795,11 @@
 { 0x66, kRoughPost, 240, 544, 256, 560, 596 },
 { 0x66, kRoughPost, 256, 560, 272, 576, 600 },
 { 0x66, kRoughPost, 272, 576, 304, 592, 604 },
+{ 0x06, kRoughTree, 0, 0, 1280, 192, 64, 1 << 7 },   /* the woods along the northern border */
 { 0x06, kRoughTree, 0, 192, 192, 1280, 64, 1 << 7 },   /* the woods round the water: rows that leave no gap, their feet at the same height on all sides */
 { 0x06, kRoughTree, 1104, 192, 1280, 864, 64, 1 << 7 },
-{ 0x06, kRoughTree, 1152, 960, 1280, 1280, 64, 1 << 7 },
+{ 0x06, kRoughTree, 1232, 960, 1280, 1008, 64, 1 << 7 },   /* skip the east pit (1136..1232, 896..1008) */
+{ 0x06, kRoughTree, 1152, 1008, 1280, 1280, 64, 1 << 7 },
 { 0x06, kRoughTree, 192, 1184, 1152, 1280, 96, 1 << 7 },   /* one row for all crowns along the clearing, */
 { 0x06, kRoughTree, 0, 1280, 1280, 1312, 32, 1 << 7 },   /* one before it */
 { 0x06, kRoughTree, 1056, 1168, 1152, 1232, 0, 1 << 7 },   /* the tree in the glade, and what grows below it */
