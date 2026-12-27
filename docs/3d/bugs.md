@@ -430,11 +430,11 @@ rows at the height of the floor one stands on. The lamp hangs 20 above the floor
 - **Likely cause:** general rule: roof, window and rock each take their height tile by tile
 - **Repair:** a line `kRoughFace` for the wall 700 to 768,320 to 384
 
-### 153. Boy and Dog sprites squash horizontally at the northern room border `y=2`  (B)
+### 153. Boy and Dog sprites squash horizontally at the northern room border `y=2`  (C)
 - **Where:** `0x1B`, `0x1D`, `0x32`, `0x59`, `0x76`, `0x7B` (plus top-edge clipping in `0x12`, `0x54`, `0x5B`)
-- **2D shows / 3D shows:** normal character sprite at northern edge / flattened 3–4 px horizontal sliver
-- **Proof:** `audit-3d/{1b,1d,32,59,76,7b}.png` panels at `y=2` vs `audit-2d`
-- **Likely cause:** sprite perspective/depth clamping at the extreme northern row
+- **2D shows / 3D shows:** the SNES 2D screen itself clips everything above the Boy's jeans/shoes (`sy=0..5`) and Dog's lower legs at `y=2` / in 3D the remaining bottom rows (`row >= feet`) lie flat on the ground (`DrawSprites()`, `src/soe_maps3d.c:1184`), foreshortening the shoes into a 3–4 px horizontal sliver
+- **Proof:** `audit-2d/{59,1b,7b}.png` vs `audit-3d/{1b,1d,32,59,76,7b}.png` panels at `y=2` (and zoomed crops of `59` and `1b` panel 1); NOT a general mid-room sprite projection bug
+- **Likely cause:** tour places the Boy at the extreme northern border `y=2` where `sy<0` is clipped by the PPU, leaving only shoes below/at `o->y` which `fmaxf(row, feet)` treats as lying flat (leaving `DrawSprites()` untouched to avoid changing grounding/shadows across all 127 rooms)
 
 ### 154. Cool blue-white Boy/Dog lamp leaks through solid barriers and clashes with warm/daylight/water scenes  (B)
 - **Where:** leaks through solid walls/bridges/plateaus/canopies in `0x00`, `0x0F`, `0x19`, `0x21`, `0x2B`, `0x5E`, `0x59`, `0x67`, `0x70`, `0x76` (upward onto `h=64` canopy!), `0x78`, `0x7B`; harsh color clash/blowout/water glare in `0x01`, `0x04`, `0x06`, `0x1A`, `0x1B`, `0x20`, `0x2A`, `0x3B`, `0x3F`, `0x40`, `0x4C`, `0x4F`, `0x55`, `0x58`, `0x65`, `0x68`, `0x6D`, `0x72`, `0x7A`; near-zero lamp delta in `0x18`, `0x3E`, `0x4B`, `0x51`
