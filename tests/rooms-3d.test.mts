@@ -10,6 +10,7 @@ import { apart } from '../tools/renderer/tour.mts';
 import { closed, parseWays, places } from '../tools/renderer/passages.mts';
 import { lowSides } from '../tools/renderer/boxes.mts';
 import { findings, visits, type Frame } from '../tools/renderer/scenes.mts';
+import { asks, ended, known, parseCondition, reached, startScript, starts, wish, type Cutscene, type Wish } from '../tools/renderer/cutscenes.mts';
 import { buildModel, lint } from '../tools/renderer/rooms/shape.mts';
 import type { Shape, ShapeFile, Thing, ThingsFile } from '../tools/renderer/rooms/shape.mts';
 
@@ -175,6 +176,45 @@ test('scenes: a camera that rises on its own, one that climbs with the picture, 
     assert.deepEqual(scene(n => ({ who: [{ ...boy, here: n > 100 && n < 140 ? 0 : 200 }] })), ['Boy hidden']);
     assert.deepEqual(scene(n => ({ who: [{ ...boy, floor: n < 100 ? 0 : 48 }] })).filter(f => f === 'Boy step'), ['Boy step']);
     assert.equal(visits(Array.from({ length: 60 }, (_, n): Frame => ({ n, room: n < 30 ? 1 : 2, scroll: [0, 0], cam: [0, 0], level: 0, want: 0, rule: '', at: [0, 0, 0], size: [1, 1, 1, 1], bright: 1, who: [] }))).length, 2);
+});
+
+test('scenes: a glide is no zoom; one that swings, starts at once or outruns the picture is', () => {
+    const scene = (level: (n: number) => number, pan: (n: number) => number): string[] => visits(Array.from({ length: 200 }, (_, n): Frame => ({ n, room: 1, scroll: [pan(n), 0], cam: [0, 0], level: level(n), want: 0, rule: n >= 50 && n < 150 ? 'to a place' : 'scene', at: [0, 0, 0], size: [1, 1, 1, 1], bright: 1, who: [] }))).flatMap(findings).map(f => f.kind);
+    const t = (n: number): number => Math.max(0, Math.min(1, (n - 50) / 100)), pan = (n: number): number => Math.round(200 * t(n)), soft = (n: number): number => 3 * t(n) ** 2 - 2 * t(n) ** 3;
+    assert.deepEqual(scene(n => 80 * soft(n), pan), []);
+    assert.deepEqual(scene(n => 40 * Math.sin(Math.PI * soft(n)), pan), ['sway']);
+    assert.ok(scene(n => 80 * Math.max(0, Math.min(1, (n - 90) / 20)), pan).includes('jerk'));
+    assert.ok(scene(n => 300 * soft(n), pan).includes('whip'));
+});
+test('cutscenes: a condition is read, answered, and told in words', () => {
+    const want = (text: string, yes = true): [Wish, boolean] => { const w: Wish = { set: new Map(), other: [] }; return [w, wish(w, parseCondition(text), yes, false)]; }, set = (w: Wish): Cutscene['set'] => [...w.set].map(([a, b]) => [a, b.mask, b.value]);
+    const [a, ok] = want('<0x22eb, 0x20> && !<0x22f1, 0x40>');
+    assert.ok(ok);
+    assert.equal(asks(set(a)), '$22EB&$20, not $22F1&$40');
+    const [b] = want('(Byte)<0x2356> > 2');
+    assert.equal(asks(set(b)), '$2356 = 3');
+    assert.equal(known(b.set, parseCondition('(Byte)<0x2356> == 3')), true);
+    assert.equal(known(b.set, parseCondition('(Byte)<0x2356> < 3')), false);
+    assert.equal(known(b.set, parseCondition('<0x22eb, 0x20>')), undefined);
+    assert.equal(want('<0x22eb, 0x20> && !<0x22eb, 0x20>')[1], false);
+    assert.equal(starts({ kind: 'step', at: [8, 16] }), 'he steps on 8,16');
+    assert.equal(starts({ kind: 'event', mask: 0x300 }), 'somebody there dies');
+});
+test('cutscenes: a scene ends two seconds after its script lets the camera go, or when he leaves the room', () => {
+    const c = { room: 1, pans: [{ at: 9, x: 40, y: null }, { at: 12, x: 80, y: 8 }] } as Cutscene, row = (n: number, to: [number, number], room = 1) => ({ n, room, to });
+    const rows = Array.from({ length: 600 }, (_, n) => row(n, n >= 100 && n < 200 ? [40, 5] : [-1, -1]));
+    assert.equal(ended(c, rows).at(-1)!.n, 199 + 120);
+    assert.equal(ended(c, rows.map(r => r.n < 220 ? r : { ...r, room: 2 })).at(-1)!.n, 220);
+    assert.equal(ended(c, rows.map(r => ({ ...r, to: [-1, -1] as [number, number] }))).at(-1)!.n, 300);
+    assert.deepEqual(reached(c, rows), [9]);
+});
+test('cutscenes: a script is started in a free slot, at the end of those that run', () => {
+    const wram = new Uint8Array(0x20000);
+    wram[0x28FC + 79 * 19 + 3] = 2, wram[0x86] = 4;      // the last slot is taken, two scripts run
+    const said = startScript(wram, 0x92ABCD, 0x4E89, 0x200);
+    assert.equal(said.length, 3);
+    assert.ok(said[0].startsWith(`poke ${(0x28FC + 79 * 18).toString(16)} cdab9202`));
+    assert.deepEqual(said.slice(1), [`poke ${(0x2F28 + 4).toString(16)} 8a2e0000`, 'poke 86 0600']);
 });
 
 test('no line of the rooms is lost in a comment', () => {

@@ -175,8 +175,10 @@ function takePlace(): { dir: string; free: () => void } {
 
 /* ---- runs ---- */
 
+/** Where a run leaves its files. */
+export const runDir = (name: string): string => join(WORK, 'runs', name);
 export async function run(job: Run): Promise<string> {
-    const kept = join(WORK, 'runs', job.name), rom = job.rom ?? defaultRom();
+    const kept = runDir(job.name), rom = job.rom ?? defaultRom();
     rmSync(kept, { recursive: true, force: true });
     if (!rom) throw new Error('no ROM: rom.cfg or SNESRECOMP_ROM');
     if (job.state && !existsSync(job.state)) throw new Error(`no state ${basename(job.state)}: run \`lab.mts go ${basename(job.state, '.sav')}\` first`);

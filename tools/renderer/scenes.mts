@@ -15,25 +15,28 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync,
 import { join } from 'node:path';
 import { readReplay } from '../compare/replay.mts';
 import { REPO } from '../compare/paths.mts';
-import { each, run } from './lab.mts';
+import { each, run, runDir } from './lab.mts';
 import { png } from './shots.mts';
 import { box, canvas, dot, text, type Rgb } from './rooms/draw.mts';
 import type { Pic } from './rooms/room.mts';
+import { cutscenes } from './cutscenes.mts';
 
 const HOME = join(REPO, 'out/renderer/scenes'), STATES = join(HOME, 'states');
 /**
  * `states`: a saved state each, no buttons after it, before a room is drawn: the camera's way through a room depends on where it came from. `cuts`: where another run takes over the
  * drawing. It starts from the state before it as well, and until then only the camera moves, which is quick.
  */
-export const SCENES: Record<string, { replay: string; states: number[]; cuts: number[]; end: number }> = {
+export const SCENES: Record<string, { replay?: string; states: number[]; cuts: number[]; end: number }> = {
     attract: { replay: '01-no-inputs-1-loop', states: [2600, 3400, 4010, 4770, 5440], cuts: [], end: 6190 },
     newgame: { replay: '02-new-game-to-flowers', states: [890, 3250, 5860, 7530, 10820], cuts: [1640, 4500, 9200, 12000, 13200, 14400, 15500, 16600], end: 17600 },
+    // Every other scene of the game, started by itself (cutscenes.mts).
+    ...Object.fromEntries(cutscenes().filter(c => c.end).map(c => [c.id, { states: [0], cuts: [], end: c.end }])),
 };
 
 /* ---- the track, pure: tests/rooms-3d.test.mts ---- */
 
 export type Actor = { id: number; x: number; y: number; z: number; plane: number; floor: number; row: number; sx: number; sy: number; size: number; game: number; here: number };
-export type Frame = { n: number; room: number; flat?: string; scroll: [number, number]; cam: [number, number]; level: number; want: number; rule: string; at: [number, number, number]; size: [number, number, number, number]; bright: number; jump?: [number, number, number]; who: Actor[] };
+export type Frame = { n: number; room: number; flat?: string; scroll: [number, number]; cam: [number, number]; level: number; want: number; rule: string; at: [number, number, number]; size: [number, number, number, number]; bright: number; jump?: [number, number, number]; to?: [number, number]; who: Actor[] };
 export type Visit = { room: number; frames: Frame[] };
 export type Finding = { n: number; to: number; kind: string; who: string; text: string; size: number };
 
@@ -73,38 +76,57 @@ function join1(list: Finding[], gap = STEP): Finding[] {
     return out.sort((a, b) => a.n - b.n);
 }
 
-/**
- * The camera is the game's. Its height may change for two reasons only: the picture moves up or down (a house, a cliff), or the Boy it is about climbs.
- * zoom: neither, and yet it rises or sinks: the shape of the room did it. against: the picture climbs and the camera sinks, or the other way round.
- * jerk: it starts, stops or turns at once where the game's glides. large, small: the middle of the picture is not at its own size.
- */
 /** How large the picture shows what the scene is about: him, or its middle. */
 const middle = (f: Frame): number => { const b = f.rule === 'boy' ? f.who.find(a => a.id === 0x4E89) : undefined; return b && b.sx > 48 && b.sx < 208 && b.sy > 40 && b.sy < 200 ? b.size : f.size[3]; };
+/** The game's camera is on a way of its own, and ours glides along (Glide in src/soe_maps3d_camera.c). */
+const pans = (f: Frame): boolean => f.rule.startsWith('to ');
+const SHORT = 4;
 
+/**
+ * The camera is the game's. Its height may change for these reasons only: the game's camera goes somewhere and ours glides to what fits there; the picture moves up or down (a house, a
+ * cliff); or the Boy it is about climbs.
+ * zoom: none of them, and yet it rises or sinks: the shape of the room did it. against: at his heels the picture climbs and the camera sinks, or the other way round.
+ * sway: on one way it rises and sinks again. jerk: within four frames it takes up or loses more than half its speed, where the game's camera does not. whip: it rises or sinks faster than the picture moves.
+ * large, small: the middle of the picture is not at its own size.
+ */
 export function cameraFindings(v: Visit): Finding[] {
     const f = v.frames, out: Finding[] = [], add = (i: number, j: number, kind: string, text: string, size: number): void => { out.push({ n: f[i].n, to: f[j].n, kind, who: 'camera', text, size }); };
     const floorOf = (i: number): number | null => { const b = boy(f[i]); return b ? b.floor : null; };
     const lit = Math.max(0, f.findIndex(r => r.bright >= 0.4));      // a dark picture is still being set up
+    const speed = (i: number, j: number): number => Math.max(Math.abs(f[j].scroll[0] - f[i].scroll[0]), Math.abs(f[j].scroll[1] - f[i].scroll[1])) / (j - i);
+    let from = lit;
+    for (let i = lit + 1; i <= f.length; i++) if (i === f.length || f[i].rule !== f[i - 1].rule) {
+        if (pans(f[i - 1])) {
+            let top = f[from].level, low = top, back = 0, sank = 0;
+            for (let k = from; k < i; k++) top = Math.max(top, f[k].level), low = Math.min(low, f[k].level), back = Math.max(back, top - f[k].level), sank = Math.max(sank, f[k].level - low);
+            const sway = Math.min(back, sank);
+            if (sway >= 8) add(from, i - 1, 'sway', `rises and sinks again by ${sway.toFixed(0)} px on its way from ${f[from].level.toFixed(0)} to ${f[i - 1].level.toFixed(0)}`, sway);
+        }
+        from = i;
+    }
     for (let i = lit + STEP; i < f.length; i++) {
         const j = i - STEP, up = f[i].level - f[j].level, pan = f[j].scroll[1] - f[i].scroll[1], early = Math.max(lit, i - 75);
         // his climb of the last second or so may still be under way
-        let climb = 0;
-        for (let k = early; k < i; k += 5) { const a = floorOf(k), b = floorOf(i); if (a !== null && b !== null) climb = Math.max(climb, Math.abs(b - a)); else if (a !== b) climb = Math.max(climb, 0); }
-        let moved = 0;
+        let climb = 0, moved = 0, way = false;
+        for (let k = early; k < i; k += 5) { const a = floorOf(k), b = floorOf(i); if (a !== null && b !== null) climb = Math.max(climb, Math.abs(b - a)); }
         for (let k = early + 1; k <= i; k++) moved = Math.max(moved, Math.abs(f[k].scroll[1] - f[k - 1].scroll[1]));
-        if (Math.abs(up) >= 2 && !moved && climb < 2) add(j, i, 'zoom', `${up > 0 ? 'rises' : 'sinks'} ${Math.abs(up).toFixed(0)} px in ${STEP} frames, the 2D camera ${f[i].scroll[0] === f[j].scroll[0] ? 'stands still' : 'only moves sideways'} (${f[i].rule} at ${f[i].at})`, up);
-        else if (Math.abs(up) >= 3 && Math.abs(pan) >= 3 && up * pan < 0 && climb < 2) add(j, i, 'against', `${up > 0 ? 'rises' : 'sinks'} ${Math.abs(up).toFixed(0)} px while the picture moves ${pan > 0 ? 'up' : 'down'} ${Math.abs(pan)}`, up);
-        if (i + STEP < f.length) {
-            const next = f[i + STEP].level - f[i].level, pan2 = f[i].scroll[1] - f[i + STEP].scroll[1], turn = Math.abs(next - up) - Math.abs(pan2 - pan);
-            const soon = floorOf(i + STEP), now = floorOf(i);
-            if (soon !== null && now !== null) climb = Math.max(climb, Math.abs(soon - now));      // he begins to climb
-            if (turn >= (climb < 2 ? 5 : 15)) add(j, i + STEP, 'jerk', `its speed changes from ${(up / STEP).toFixed(1)} to ${(next / STEP).toFixed(1)} px a frame, the 2D camera's from ${(pan / STEP).toFixed(1)} to ${(pan2 / STEP).toFixed(1)}`, turn);
+        for (let k = j; k <= i; k++) way ||= pans(f[k]);
+        if (!way && Math.abs(up) >= 2 && !moved && climb < 2) add(j, i, 'zoom', `${up > 0 ? 'rises' : 'sinks'} ${Math.abs(up).toFixed(0)} px in ${STEP} frames, the 2D camera ${f[i].scroll[0] === f[j].scroll[0] ? 'stands still' : 'only moves sideways'} (${f[i].rule} at ${f[i].at})`, up);
+        else if (!way && Math.abs(up) >= 3 && Math.abs(pan) >= 3 && up * pan < 0 && climb < 2) add(j, i, 'against', `${up > 0 ? 'rises' : 'sinks'} ${Math.abs(up).toFixed(0)} px while the picture moves ${pan > 0 ? 'up' : 'down'} ${Math.abs(pan)}`, up);
+        if (i + SHORT < f.length) {
+            const a = (f[i].level - f[i - SHORT].level) / SHORT, b = (f[i + SHORT].level - f[i].level) / SHORT, s1 = speed(i - SHORT, i), s2 = speed(i, i + SHORT);
+            let top = 0;
+            const near = f.slice(Math.max(lit, i - 20), i + 21).map(r => r.level), seen = Math.max(...near) - Math.min(...near) >= 6;      // less is no two in a hundred
+            for (let k = Math.max(lit + SHORT, i - 20); k <= Math.min(f.length - 1, i + 20); k++) top = Math.max(top, Math.abs(f[k].level - f[k - SHORT].level) / SHORT);
+            if (seen && Math.abs(b - a) >= 0.6 && Math.abs(b - a) > top / 2 && Math.abs(b - a) > 1.5 * Math.abs(s2 - s1)) add(i - SHORT, i + SHORT, 'jerk', `its speed changes from ${a.toFixed(1)} to ${b.toFixed(1)} px a frame, the 2D camera's from ${s1.toFixed(1)} to ${s2.toFixed(1)}`, b - a);
+            if (climb < 2 && Math.abs(b) >= 2 && Math.abs(b) > 1.5 * s2) add(i, i + SHORT, 'whip', `${b > 0 ? 'rises' : 'sinks'} ${Math.abs(b).toFixed(1)} px a frame, the 2D camera moves ${s2.toFixed(1)}`, b);
         }
         const mid = middle(f[i]);
         if (mid > 1.25) add(i, i, 'large', `the middle of the picture is drawn ${mid.toFixed(2)} times its size`, mid - 1);
         if (mid && mid < 0.86) add(i, i, 'small', `the middle of the picture is drawn at ${mid.toFixed(2)} of its size`, mid - 1);
     }
-    return join1(out).filter(x => (x.kind !== 'large' && x.kind !== 'small') || x.to - x.n >= STEP);
+    // On the way something large may pass by.
+    return join1(out).filter(x => (x.kind !== 'large' && x.kind !== 'small') || x.to - x.n >= (v.frames.some(r => r.n >= x.n && r.n <= x.to && pans(r)) ? 3 * STEP : STEP));
 }
 
 /** hidden: the game shows somebody, the 3D picture does not, for a quarter of a second or more: from behind a wall one comes a little later. step: they rise or sink at once although they walk on. floats: they stand far off the floor of everybody near them. */
@@ -113,9 +135,9 @@ export function actorFindings(v: Visit): Finding[] {
     for (const f of v.frames) for (const a of f.who) {
         const who = nameOf(a.id), was = last.get(a.id);
         const onScreen = a.sx > 4 && a.sx < 252 && a.sy > 24 && a.sy < 232 && a.x - f.scroll[0] > 8 && a.x - f.scroll[0] < 248 && a.y - a.z - f.scroll[1] < 224;
-        const gone = a.game >= 60 && a.here < a.game * 0.35 && onScreen;
-        lost.set(a.id, gone ? (lost.get(a.id) ?? 0) + 1 : 0);
-        if (lost.get(a.id)! >= STEP) out.push({ n: f.n - STEP + 1, to: f.n, kind: 'hidden', who, text: `${a.game} dots in the game, ${a.here} here, at ${a.x},${a.y} on ${a.floor.toFixed(0)}`, size: a.game - a.here });
+        const gone = a.game >= 60 && a.here < a.game * 0.35 && onScreen, before = lost.get(a.id) ?? 0;
+        lost.set(a.id, a.here < 0 ? (before ? before + 1 : 0) : gone ? before + 1 : 0);       // -1: a frame that was not drawn
+        if (lost.get(a.id)! >= STEP && a.here >= 0) out.push({ n: f.n - STEP + 1, to: f.n, kind: 'hidden', who, text: `${a.game} dots in the game, ${a.here} here, at ${a.x},${a.y} on ${a.floor.toFixed(0)}`, size: a.game - a.here });
         if (was && was.n === f.n - 1 && a.game > 20) {
             const step = a.floor - was.a.floor, way = Math.abs(a.x - was.a.x) + Math.abs(a.y - was.a.y);
             if (Math.abs(step) > 5 && way <= 6) out.push({ n: f.n - 1, to: f.n, kind: 'step', who, text: `from ${was.a.floor.toFixed(0)} to ${a.floor.toFixed(0)} at ${a.x},${a.y} on plane ${a.plane}`, size: step });
@@ -176,11 +198,13 @@ const pngOf = (p: Pic): Buffer => { const d = Buffer.from(p.data); for (let i = 
 
 /* ---- recording ---- */
 
-const SHOWN = { SOE_GOD_MODE: '0', SOE_MAPS3D_SEED: '7', SOE_MAPS3D_LOG: '0' }, LEAD = 1, ROWS = 3;      // the state is there from the run's second frame on
+const SHOWN = { SOE_GOD_MODE: '0', SOE_MAPS3D_SEED: '7', SOE_MAPS3D_LOG: '0' }, LEAD = 1, ROWS = 3, DRAWN = 4;      // the state is there from the run's second frame on
 const stateOf = (scene: string, cut: number): string => join(STATES, `${scene}-${cut}.sav`);
 
 async function makeStates(scene: string): Promise<void> {
-    const s = SCENES[scene], r = readReplay(join(REPO, 'tools/compare/replays', `${s.replay}.mmo`)), pads = join(STATES, `${scene}.pads`);
+    const s = SCENES[scene];
+    if (!s.replay) throw new Error(`${scene}: no saved state, run \`cutscenes.mts states ${scene}\``);
+    const r = readReplay(join(REPO, 'tools/compare/replays', `${s.replay}.mmo`)), pads = join(STATES, `${scene}.pads`);
     mkdirSync(STATES, { recursive: true });
     writeFileSync(pads, Buffer.from(r.pads.buffer, r.pads.byteOffset, r.pads.byteLength));
     // The game has twelve slots: a run for every ten. Saving takes two frames.
@@ -198,9 +222,13 @@ const parts = (scene: string): Part[] => {
     return cuts.map((c, i) => ({ scene, state: s.states.findLast(q => q <= c)!, from: c, to: cuts[i + 1] ?? s.end }));
 };
 
+/** Somebody reads what the people say: B for four frames, every 40. A replay's stretches need no buttons. */
+const waiting = (p: Part): string => SCENES[p.scene].replay ? `wait ${p.to - p.state + 2}` : `${'wait 35\npress b 4\n'.repeat(Math.floor((p.to - p.state + 2) / 40))}wait ${(p.to - p.state + 2) % 40}`;
+
+/** A scene started by itself may have flags no player has together, and the game stops, mostly long after it: what came until then counts. */
 async function play(p: Part, tag: string, env: Record<string, string>): Promise<string> {
-    const track = join(HOME, `.track-${p.scene}-${p.from}-${tag}`);
-    const dir = await run({ name: `scene-${p.scene}-${p.from}-${tag}`, state: stateOf(p.scene, p.state), script: `loadstate 0\nturbo on\nwait ${p.to - p.state + 2}\nquit\n`, timeout: 120000, env: { ...SHOWN, SOE_MAPS3D_TRACK: track, ...env } });
+    const track = join(HOME, `.track-${p.scene}-${p.from}-${tag}`), name = `scene-${p.scene}-${p.from}-${tag}`;
+    const dir = await run({ name, state: stateOf(p.scene, p.state), script: `loadstate 0\nturbo on\n${waiting(p)}\nquit\n`, timeout: 200000, env: { ...SHOWN, SOE_MAPS3D_TRACK: track, ...env } }).catch(e => { if (SCENES[p.scene].replay || !existsSync(track)) throw e; console.log(`${p.scene}: ${(e as Error).message}`); return runDir(name); });
     if (existsSync(track)) copyFileSync(track, join(dir, 'track.jsonl')), rmSync(track);      // none where not a frame was drawn
     return dir;
 }
@@ -255,10 +283,10 @@ async function record(names: string[], opt: Record<string, string>): Promise<voi
     for (const d of dirs.values()) rmSync(d, { recursive: true, force: true }), mkdirSync(d, { recursive: true });
     // The longest first: four run at a time, and the last one should not be a long one.
     await each(names.flatMap(parts).filter(p => p.to > first && p.from < last).sort((a, b) => b.to - b.from - (a.to - a.from)), async p => {
-        const dir = await play(p, 'track', { SOE_MAPS3D_SCALE: '1', SOE_MAPS3D_FRAMES: `${p.from - p.state + LEAD}-${p.to - p.state + LEAD}` }), text = readFileSync(join(dir, 'track.jsonl'), 'utf8');
+        const dir = await play(p, 'track', { SOE_MAPS3D_BARE: String(DRAWN), SOE_MAPS3D_SCALE: '1', SOE_MAPS3D_FRAMES: `${p.from - p.state + LEAD}-${p.to - p.state + LEAD}` }), text = readFileSync(join(dir, 'track.jsonl'), 'utf8');
         rmSync(dir, { recursive: true, force: true });
         const got = parseTrack(text, p.state - LEAD).filter(f => f.n > p.from && f.n <= p.to), end = got.at(-1)?.n ?? p.from;
-        if (end < p.to - 5) throw new Error(`${p.scene} ${p.from}-${p.to}: the run ended at ${end}, it took too long (did the computer sleep?). Again.`);
+        if (end < p.to - 5 && SCENES[p.scene].replay) throw new Error(`${p.scene} ${p.from}-${p.to}: the run ended at ${end}, it took too long (did the computer sleep?). Again.`);
         rows.get(p.scene)!.push(...got);
     });
     for (const n of names) {
