@@ -15,7 +15,7 @@ rom_sha256 = "17c864a76d498feb6479eee8e7d6807b951c66225033228622bb66754baab1db"
 [[feature]]
 id = "maps3d"
 name = "3D maps"
-description = "Rooms get depth and light; characters, HUD and dialogue stay flat. The map screens and the flight (Mode 7) stay as they are. Presentation only (src/soe_maps3d.c)."
+description = "Rooms get depth and light; characters, HUD and dialogue stay flat. The flights go over a landscape. Presentation only (src/soe_maps3d.c)."
 group = "Display"
 default_enabled = false
 presentation_only = true
@@ -59,6 +59,14 @@ label = "Every room"
 [[option.choice]]
 value = "handmade"
 label = "Hand-made only"
+
+[[option]]
+feature = "maps3d"
+id = "flights"
+label = "Flights over a landscape"
+description = "The glider and the red ship fly over mountains, woods, castles and waves instead of a flat map, with the same view, steering and landing places. Off keeps the game's own picture."
+type = "boolean"
+default = true
 
 [[option]]
 feature = "maps3d"

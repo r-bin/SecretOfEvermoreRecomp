@@ -20,7 +20,7 @@ const opt = (n: string) => { const i = args.indexOf('--' + n); return i >= 0 ? a
 const toArg = opt('to'), stride = Math.max(1, +(opt('stride') ?? 1)), exe = resolve(opt('exe') ?? defaultExe());
 const [rom, replay, a, b] = args;
 if (!b) { console.error('usage: bindings-part.mts <rom> <replay.mmo> <a> <b> [--to <nmi>] [--stride <n>] [--exe <path>]'); process.exit(2); }
-for (const k of ['SOE_WS_ALIVE', 'SOE_CHEATS', 'SOE_GOD_MODE', 'SOE_ROOM_TOUR', 'SOE_CONVENIENCE']) process.env[k] = '0';
+for (const k of ['SOE_WS_ALIVE', 'SOE_CHEATS', 'SOE_GOD_MODE', 'SOE_ROOM_TOUR', 'SOE_FLIGHTS', 'SOE_CONVENIENCE']) process.env[k] = '0';
 
 const all = [...new Set(readFileSync(join(ROOT, 'recomp/bindings.txt'), 'utf8').split('\n').map(l => /^[A-Za-z0-9_]+/.exec(l)?.[0]).filter(n => !!n))] as string[];
 const setOf = (s: string) => {

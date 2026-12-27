@@ -76,6 +76,7 @@ add_executable(SecretOfEvermoreSNESRecomp
     src/soe_cheats.c
     src/soe_god_mode.c
     src/soe_room_tour.c
+    src/soe_flights.c
     src/soe_start_script.c
     src/soe_convenience.c
     src/soe_hud.c
@@ -111,6 +112,7 @@ add_executable(SecretOfEvermoreSNESRecomp
     src/soe_maps3d_terrace.c
     src/soe_maps3d_hidden.c
     src/soe_maps3d_weather.c src/soe_maps3d_air.c src/soe_maps3d_motes.c src/soe_maps3d_fauna.c src/soe_maps3d_sand.c src/soe_maps3d_snow.c src/soe_maps3d_relief.c
+    src/soe_maps3d_flight.c src/soe_maps3d_land.c src/soe_maps3d_marks.c src/soe_maps3d_ground.c src/soe_maps3d_sky.c src/soe_maps3d_fire.c src/soe_maps3d_craft.c
     src/soe_debug_overlay.c
     src/soe_anim_walk.c
     src/soe_combat_rng.c
@@ -123,7 +125,8 @@ if(NOT MSVC)
     set_source_files_properties(src/soe_maps3d.c src/soe_maps3d_scene.c src/soe_maps3d_raster.c src/soe_maps3d_world.c src/soe_maps3d_class.c
         src/soe_maps3d_light.c src/soe_maps3d_water.c src/soe_maps3d_lava.c src/soe_maps3d_body.c src/soe_maps3d_props.c src/soe_maps3d_hedge.c src/soe_maps3d_block.c src/soe_maps3d_wood.c src/soe_maps3d_boss.c src/soe_maps3d_panel.c src/soe_maps3d_faces.c src/soe_maps3d_smoke.c src/soe_maps3d_bones.c src/soe_maps3d_beam.c src/soe_maps3d_rays.c src/soe_maps3d_slit.c src/soe_maps3d_rod.c src/soe_maps3d_hall.c src/soe_maps3d_side.c src/soe_maps3d_terrace.c src/soe_maps3d_hidden.c
         src/soe_maps3d_tiles.c src/soe_maps3d_tree.c src/soe_maps3d_interior.c src/soe_maps3d_outdoor.c src/soe_maps3d_profiles.c
-        src/soe_maps3d_weather.c src/soe_maps3d_air.c src/soe_maps3d_motes.c src/soe_maps3d_fauna.c src/soe_maps3d_sand.c src/soe_maps3d_snow.c src/soe_maps3d_relief.c src/soe_maps3d_camera.c PROPERTIES COMPILE_OPTIONS "-O2;-fno-math-errno;-fno-trapping-math")
+        src/soe_maps3d_weather.c src/soe_maps3d_air.c src/soe_maps3d_motes.c src/soe_maps3d_fauna.c src/soe_maps3d_sand.c src/soe_maps3d_snow.c src/soe_maps3d_relief.c src/soe_maps3d_camera.c
+        src/soe_maps3d_flight.c src/soe_maps3d_land.c src/soe_maps3d_marks.c src/soe_maps3d_ground.c src/soe_maps3d_sky.c src/soe_maps3d_fire.c src/soe_maps3d_craft.c PROPERTIES COMPILE_OPTIONS "-O2;-fno-math-errno;-fno-trapping-math")
 endif()
 
 # Routines replaced with reconstructed C (src/soe_bindings.c, docs/game-rtl.md 4b). src/bound-c/ is an imported copy:
@@ -218,6 +221,7 @@ if(SOE_NODE)
     add_test(NAME rooms_3d_units COMMAND ${SOE_NODE} ${CMAKE_SOURCE_DIR}/tests/rooms-3d.test.mts)
     add_test(NAME maps3d_options COMMAND ${SOE_NODE} ${CMAKE_SOURCE_DIR}/tests/maps3d-options.test.mts)
     add_test(NAME room_tour_units COMMAND ${SOE_NODE} ${CMAKE_SOURCE_DIR}/tests/room-tour.test.mts)
+    add_test(NAME flights_units COMMAND ${SOE_NODE} ${CMAKE_SOURCE_DIR}/tests/flights.test.mts)
     add_test(NAME release_units COMMAND ${SOE_NODE} ${CMAKE_SOURCE_DIR}/tests/release.test.mts)
     # AGENTS.md and .agents/: loadable, small, and every path and switch they name exists
     add_test(NAME ai_context COMMAND ${SOE_NODE} ${CMAKE_SOURCE_DIR}/tests/ai-context.test.mts)

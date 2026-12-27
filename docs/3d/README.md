@@ -32,4 +32,4 @@ The game's own dots are the paint, read anew each frame; nothing of the art is s
 | [lessons.md](lessons.md) | What went wrong before, so that it does not again |
 
 What runs in the game: [the mod, its options and checks](../mods/maps3d.md), [the general rule](../renderer/world.md), [light](../renderer/light.md),
-[water](../renderer/water.md), [the camera and recorded scenes](../renderer/camera.md), [the prototype](../renderer/README.md).
+[water](../renderer/water.md), [the flights](../renderer/flight.md), [the camera and recorded scenes](../renderer/camera.md), [the prototype](../renderer/README.md).

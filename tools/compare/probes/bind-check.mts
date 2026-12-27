@@ -89,7 +89,7 @@ async function batch(list: Row[], job: number): Promise<void> {
     }
     writeFileSync(join(dir, 'list'), lines.join('\n') + '\n');
     const env = { ...process.env, SOE_BIND_CHECK: join(dir, 'list'), SOE_BIND_CHECK_FUZZ: fuzz, ...(sweep ? { SOE_BIND_CHECK_SWEEP: '1' } : {}), SDL_VIDEODRIVER: 'dummy', SDL_AUDIODRIVER: 'dummy',
-        SOE_WS_ALIVE: '0', SOE_CHEATS: '0', SOE_GOD_MODE: '0', SOE_ROOM_TOUR: '0', SOE_CONVENIENCE: '0' };
+        SOE_WS_ALIVE: '0', SOE_CHEATS: '0', SOE_GOD_MODE: '0', SOE_ROOM_TOUR: '0', SOE_FLIGHTS: '0', SOE_CONVENIENCE: '0' };
     // `ulimit -s`: a tail run as C nests on the host's stack here, where no scheduler takes it up (TAIL_NEST); 1 GB, for a variant may never end
     const child = spawn('/bin/sh', ['-c', 'ulimit -s 1048576 2>/dev/null || ulimit -s hard 2>/dev/null; exec "$0" "$1"', join(dir, 'game'), resolve(rom)], { cwd: dir, env });
     let said = '', err = '';

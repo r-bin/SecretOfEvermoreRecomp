@@ -126,6 +126,15 @@ ours. A new wish gets a line here in the same commit that carries it out.
 | The teleporter's animation glows | *Where the lights are* in [light.md](../renderer/light.md) |
 | The Oglin tunnel `0x4B` is lit by a real lamp, at least as far as the game's bright circle and a little more | the same |
 
+## Flights
+
+| Rule | Where |
+|---|---|
+| The flat Mode 7 ground is a landscape, with the same look, view and handling as in the game, only better (2026-12-27) | [flight.md](../renderer/flight.md) |
+| What matters on it: water, the big landmarks (volcano, the great bug, arena, mountain chains), and the fires that mark where one can land | *Landmarks*, *Fires*, the same |
+| The flying machines are 2.5D or 3D | *The machines*, the same |
+| Every flight can be started by a key | the mod [Flights](../mods/flights.md) |
+
 ## Water
 
 | Rule | Where |

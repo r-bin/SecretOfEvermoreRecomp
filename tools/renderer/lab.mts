@@ -83,12 +83,17 @@ export function doorScript(wram: Uint8Array, address: number, frames = 700): str
 const clone = (from: string, to: string): void => cpSync(from, to, { recursive: true, verbatimSymlinks: true, mode: constants.COPYFILE_FICLONE });
 
 function build(): void {
-    const fresh = !existsSync(BUILD);     // its objects are as new as the copy, and still made from older sources
+    const whole = join(REPO, 'build'), linked = (dir: string): string[] => existsSync(join(dir, OBJECTS, 'link.txt')) ? [...readFileSync(join(dir, OBJECTS, 'link.txt'), 'utf8').matchAll(/\/src\/(soe_(?!maps3d)\w+\.c)\.o/g)].map(m => m[1]) : [];
+    // The whole build gained a source file that is not the mod's (a new plugin): the copy could not link its caller, so it is made anew.
+    const lacks = existsSync(BUILD) && existsSync(join(whole, GAME)) && linked(whole).some(f => !linked(BUILD).includes(f));
+    const fresh = lacks || !existsSync(BUILD);     // its objects are as new as the copy, and still made from older sources
     if (fresh) {
-        const whole = join(REPO, 'build');
         if (!existsSync(join(whole, GAME))) throw new Error('no whole build yet in build/: docs/setup.md');
         mkdirSync(LAB, { recursive: true });
-        clone(whole, BUILD);
+        const next = `${BUILD}.${process.pid}`;
+        clone(whole, next);
+        rmSync(BUILD, { recursive: true, force: true });
+        renameSync(next, BUILD);
     }
     const flags = readFileSync(join(BUILD, OBJECTS, 'flags.make'), 'utf8'), flag = (k: string): string => flags.match(new RegExp(`^${k} = (.*)$`, 'm'))?.[1] ?? '';
     // What CMakeLists.txt adds for a single file stands apart: without it the lab once measured, and drew, with -O1.

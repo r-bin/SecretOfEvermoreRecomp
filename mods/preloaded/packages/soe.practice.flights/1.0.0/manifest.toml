@@ -1,0 +1,112 @@
+format_version = 1
+id = "soe.practice.flights"
+version = "1.0.0"
+name = "Flights"
+author = "r-bin"
+description = "All eleven flights over the world map on one key: M starts the next, Shift+M the one before, also in the middle of one. Two machines to fly yourself, and the story's own flights. Changes the game; use a save slot you can spare."
+license = "MIT"
+resolver = "declarative"
+save_compatibility = "shared"
+
+[[target]]
+game_id = "secretofevermore-usa"
+rom_sha256 = "17c864a76d498feb6479eee8e7d6807b951c66225033228622bb66754baab1db"
+
+[[feature]]
+id = "flights"
+name = "Flights"
+description = "M starts the next flight, Shift+M the previous one. A free flight lands where you land it, the others bring you back to where you were (src/soe_flights.c)."
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "flights"
+id = "soe.flights"
+
+[[option]]
+feature = "flights"
+id = "flight_glider"
+label = "Glider: free flight, lands at a fire pit"
+group = "You fly"
+type = "boolean"
+default = true
+
+[[option]]
+feature = "flights"
+id = "flight_ship"
+label = "Red ship: free flight, lands at a fire pit"
+group = "You fly"
+type = "boolean"
+default = true
+
+[[option]]
+feature = "flights"
+id = "flight_up"
+label = "Red ship: up to Omnitopia"
+group = "You fly"
+type = "boolean"
+default = true
+
+[[option]]
+feature = "flights"
+id = "flight_down"
+label = "Red ship: down from Omnitopia, then free flight"
+group = "You fly"
+type = "boolean"
+default = true
+
+[[option]]
+feature = "flights"
+id = "flight_opening"
+label = "Opening: the fall into Evermore"
+group = "The story flies"
+type = "boolean"
+default = true
+
+[[option]]
+feature = "flights"
+id = "flight_volcano"
+label = "Out of the volcano to Antiqua"
+group = "The story flies"
+type = "boolean"
+default = true
+
+[[option]]
+feature = "flights"
+id = "flight_home_1"
+label = "Ending: to Prehistoria"
+group = "The story flies"
+type = "boolean"
+default = true
+
+[[option]]
+feature = "flights"
+id = "flight_home_2"
+label = "Ending: to Nobilia"
+group = "The story flies"
+type = "boolean"
+default = true
+
+[[option]]
+feature = "flights"
+id = "flight_home_3"
+label = "Ending: to Ebon Keep"
+group = "The story flies"
+type = "boolean"
+default = true
+
+[[option]]
+feature = "flights"
+id = "flight_home_4"
+label = "Ending: back up to Omnitopia"
+group = "The story flies"
+type = "boolean"
+default = true
+
+[[option]]
+feature = "flights"
+id = "flight_credits"
+label = "Credits: over the land"
+group = "The story flies"
+type = "boolean"
+default = true

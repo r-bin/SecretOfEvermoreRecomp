@@ -12,6 +12,10 @@ One section per release, newest first; the release page shows it. `VERSION` name
   guessed from where one can walk, so some are wrong. The light also works on the flat
   2D picture (Depth: None). New options: Light and Rooms. New feature
   *3D debugging*: keys 1 to 6 show the grid or the bare skeleton of the room, give the Boy and the Dog lamps, and switch light, depth, weather and the sun. Off by default, only the picture changes.
+- **3D maps, the flights: the world below is a landscape now.** The glider and the red ship fly over mountains, cliffs, woods, dunes and waves, past the volcano, the arena, both castles and
+  the giant bug, and over the fires where one can land; their smoke shows the way from afar. The machines have a body, lean into curves and throw a shadow. View, steering and landing places are
+  the game's. Also in widescreen. Option *Flights over a landscape*.
+- New mod *Flights* (off by default): M starts the next of the game's eleven flights, Shift+M the one before, from anywhere and also in the middle of one.
 - 3D maps, cutscenes: the camera no longer zooms in and out over every roof and wall. It climbs where the game's own picture climbs, and glides where the Boy goes up stairs.
   Both openings are measured frame by frame: the one that plays by itself, and a new game up to the laboratory. In the laboratory the platform floats and its stairs are even; doors that open no longer push their frame forward;
   a white flash is white. Indoors, more rooms have a southern wall as high as the northern one.

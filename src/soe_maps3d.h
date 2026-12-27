@@ -13,6 +13,8 @@
 
 /* From prepare_frame, once the frame size is known: how many dots of the window a game pixel gets. */
 void SoeMaps3dPrepareFrame(int drawable_h, int frame_w, int frame_h);
+/* The Mode 7 flights are drawn by this mod, at any width (soe_widescreen.c asks). */
+int SoeMaps3dFlies(void);
 /* From begin_sim_frame: what the PPU is about to draw with. */
 void SoeMaps3dBeginFrame(void);
 /* From end_sim_frame, before the other mods draw: replaces the room in the field. */

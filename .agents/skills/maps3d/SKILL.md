@@ -42,9 +42,9 @@ Never write a room number into the C code to repair one room. The only two rooms
 | `src/soe_maps3d_hall.c` | rooms stamped into one block of stone | [halls.md](../../../docs/renderer/halls.md) |
 | `src/soe_maps3d_side.c` | the sides nobody painted: closes a block's net, paint round the corner, `Side` lines | [sides.md](../../../docs/renderer/sides.md) |
 | `src/soe_maps3d_bones.c` | the skeleton view, for debugging: the edges of the shape without its paint | [bones.md](../../../docs/renderer/bones.md) |
-| `src/soe_maps3d_smoke.c` | smoke over the fires | [smoke.md](../../../docs/renderer/smoke.md) |
-| `src/soe_maps3d_water.c` | waves, mirror, bed | [water.md](../../../docs/renderer/water.md) |
+| `src/soe_maps3d_smoke.c`, `src/soe_maps3d_water.c` | smoke over the fires; waves, mirror, bed | [smoke.md](../../../docs/renderer/smoke.md), [water.md](../../../docs/renderer/water.md) |
 | `src/soe_maps3d_weather.c` (sky, sun, kind of place per room), `src/soe_maps3d_air.c` (fog, beams, puddles), `src/soe_maps3d_snow.c` (where snow lies, prints), `src/soe_maps3d_motes.c` (rain, sparks, fireflies), `src/soe_maps3d_sand.c`, `src/soe_maps3d_fauna.c` | weather and air: off in the lab until a weather is named. `SOE_MAPS3D_WEATHER=storm`, `SOE_MAPS3D_SUN=night`, `SOE_MAPS3D_SEED=7` | [weather.md](../../../docs/renderer/weather.md) |
+| `src/soe_maps3d_flight.c` (camera, mesh), `src/soe_maps3d_land.c`, `src/soe_maps3d_marks.c`, `src/soe_maps3d_ground.c`, `src/soe_maps3d_sky.c`, `src/soe_maps3d_fire.c`, `src/soe_maps3d_craft.c` | the flights over the world map; `SOE_FLIGHTS=1` with `SOE_FLIGHTS_KEYS` starts one | [flight.md](../../../docs/renderer/flight.md) |
 | `src/soe_maps3d_raster.c`, `src/soe_maps3d_model.h` | triangles with a depth buffer, on up to eight threads | [speed.md](../../../docs/renderer/speed.md) |
 | `src/soe_maps3d_interior.c`, `src/soe_maps3d_outdoor.c` | the two huts of the prototype | [renderer/README.md](../../../docs/renderer/README.md) |
 | `src/soe_maps3d_tiles.inc`, `src/soe_maps3d_shapes.inc` | **generated** from the descriptions: never edit, never regenerate without all descriptions (skill `rooms-3d`) | [tiles.md](../../../docs/3d/tiles.md) |

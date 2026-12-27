@@ -15,6 +15,7 @@ exactly as without it. How a picture becomes a shape: [renderer/world.md](../ren
 | Relief (`relief`) | **on**, off | Stones, bark and thatch have the form they are drawn with, and corners are darker: [renderer/light.md](../renderer/light.md), *Relief*. Needs Light |
 | Rooms | **Every room**, Hand-made only | Hand-made only is the mod as it was in release 0.1.0: the two huts |
 | Depth | None (2D), Subtle, **Normal**, Strong | How near the camera is (1000, 600, 400 map pixels). Nearer means more depth and more distortion towards the edges. None: the game's flat picture, with the light on it |
+| Flights over a landscape (`flights`) | **on**, off | The glider and the red ship fly over mountains, woods, castles and waves: [renderer/flight.md](../renderer/flight.md). Off keeps the game's flat map |
 | Resolution | **Window**, Game | Window draws at up to three times the game's resolution. Game keeps the game's own pixels and costs least |
 
 **Weather** (all of it needs Light; how it works and which room gets what: [renderer/weather.md](../renderer/weather.md)):
@@ -64,8 +65,8 @@ Each frame, between `begin_sim_frame` and `end_sim_frame` (`src/main.c`), before
 the HUD mod draw:
 
 1. **Gate.** The field's PPU mode (`$2105` = `$39`, its two maps in place, display on), a room with a shape, and the
-   room grid in WRAM equal to at least 90 % of the tilemap words on screen. Otherwise the frame is the game's: menu pages,
-   Mode 7, a room still loading.
+   room grid in WRAM equal to at least 90 % of the tilemap words on screen. Otherwise the frame is the game's: menu pages, a room still loading.
+   Mode 7, the flights, goes a way of its own: [renderer/flight.md](../renderer/flight.md).
 2. **Room** (`src/soe_maps3d_scene.c`). The grid at `$7F:0000` and its stamps give BG1, BG2 and collision per cell. When
    a cell changes (a gourd opens), the model is built again.
 3. **Shape.** Any room: `src/soe_maps3d_world.c`. The huts (`src/soe_maps3d_interior.c`, `src/soe_maps3d_outdoor.c`, numbers in `src/soe_maps3d_profiles.c`). A port of
@@ -90,7 +91,7 @@ a frame, `present_frame` returns 0 and the host takes its normal path.
 
 Writes no guest state. Switches: `SOE_MAPS3D=0|1` (off, or on without the launcher),
 `SOE_MAPS3D_LIGHT=off|soft|dramatic`, `SOE_MAPS3D_WEATHER=off|changing|clear|cloudy|rain|storm|snow`, `SOE_MAPS3D_SUN=drawn|day|morning|noon|evening|night`, `SOE_MAPS3D_THUNDER=off|gentle|full`,
-`SOE_MAPS3D_SANDSTORM=off|sometimes|always`, `SOE_MAPS3D_SEED=<n>` (the same weather each time), `SOE_MAPS3D_<ID>=0|1` for each on/off option (`WATER`, `CLOUDS`, `FOG` ...), `SOE_MAPS3D_ROOMS=every|handmade`, `SOE_MAPS3D_DEPTH=2d|subtle|normal|strong`, `SOE_MAPS3D_DEBUG=1` (the keys), `SOE_MAPS3D_VIEW=game|grid|shape|bones`, `SOE_MAPS3D_LAMPS=on`, `SOE_MAPS3D_KEYS=<frame>:<key>,...` (presses
+`SOE_MAPS3D_SANDSTORM=off|sometimes|always`, `SOE_MAPS3D_SEED=<n>` (the same weather each time), `SOE_MAPS3D_<ID>=0|1` for each on/off option (`WATER`, `CLOUDS`, `FOG` ...), `SOE_MAPS3D_ROOMS=every|handmade`, `SOE_MAPS3D_FLIGHTS=3d|plane|off` (`plane`: the bare map through our camera, to check it), `SOE_MAPS3D_DEPTH=2d|subtle|normal|strong`, `SOE_MAPS3D_DEBUG=1` (the keys), `SOE_MAPS3D_VIEW=game|grid|shape|bones`, `SOE_MAPS3D_LAMPS=on`, `SOE_MAPS3D_KEYS=<frame>:<key>,...` (presses
 keys in a run without a keyboard), `SOE_MAPS3D_SCALE=1..4` (dots per game pixel), `SOE_MAPS3D_LOG=1` (builds,
 time per frame, lights; `2`: lights every frame), `SOE_MAPS3D_WHOLE=1` (the whole room as one model, slow: for `tools/renderer/survey.mts`), `SOE_MAPS3D_ROUGH=<file>` (the rooms' lines from a copy of `src/soe_maps3d_rough.inc`: try one without building), `SOE_MAPS3D_SHOT=<dir>` with `SOE_MAPS3D_SHOT_FRAMES=<n,...>` (the game's picture, ours, the window's; `SOE_MAPS3D_SHOT_KINDS=game,window` only these), `SOE_MAPS3D_TRACK=<file>` (a line for every frame: the camera, and everybody in the picture) with `SOE_MAPS3D_FRAMES=<a-b,...>` (draw only these; both for `tools/renderer/scenes.mts`, [camera](../renderer/camera.md)).
 `2d` (or `flat`) with `SOE_MAPS3D_LIGHT=off` is the game's own projection, unlit: the check that nothing is misplaced.

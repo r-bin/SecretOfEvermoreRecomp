@@ -13,12 +13,14 @@
  * The field gets the picture at the game's resolution (dumps, screenshots, the other mods draw on it); the window gets it
  * sharper, through the host's present_frame, with whatever the other mods drew since on top.
  *
- * Anything else (menus with other modes, Mode 7, a room being loaded, a room that does not look as its profile says) is left
+ *   flights    the Mode 7 world becomes a landscape of its own (soe_maps3d_flight.c); only its registers are read here
+ *
+ * Anything else (menus with other modes, a room being loaded, a room that does not look as its profile says) is left
  * as the game draws it. Test overrides: SOE_MAPS3D=0|1, SOE_MAPS3D_DEPTH=2d|subtle|normal|strong (2d, or flat: the game's own
  * projection: with SOE_MAPS3D_LIGHT=off it must equal the vanilla picture), SOE_MAPS3D_LIGHT=off|soft|dramatic,
  * SOE_MAPS3D_DEBUG=1 (the keys), SOE_MAPS3D_VIEW=game|grid|shape|bones, SOE_MAPS3D_LAMPS=on, SOE_MAPS3D_KEYS=<frame>:<key>,...,
  * SOE_MAPS3D_WEATHER, _SUN, _THUNDER and so on: one for each option of the weather and the air (Wish), SOE_MAPS3D_SEED=<n> the same weather each time,
- * SOE_MAPS3D_ROOMS=every|handmade, SOE_MAPS3D_SCALE=1..4 (dots per game pixel), SOE_MAPS3D_LOG=1|2,
+ * SOE_MAPS3D_ROOMS=every|handmade, SOE_MAPS3D_FLIGHTS=3d|plane|off (plane: the game's bare ground through our camera), SOE_MAPS3D_SCALE=1..4 (dots per game pixel), SOE_MAPS3D_LOG=1|2,
  * SOE_MAPS3D_SHOT=<dir> with SOE_MAPS3D_SHOT_FRAMES=<n,n,...>: <n>-{game,field,window,present}-<width>.bgrx; SOE_MAPS3D_SHOT_KINDS=game,window only these,
  * SOE_MAPS3D_TRACK=<file>: what the camera and everybody did, a line a frame (soe_maps3d_camera.h), SOE_MAPS3D_FRAMES=<from>-<to>,... only these frames.
  */
@@ -41,6 +43,7 @@
 #include "soe_maps3d_beam.h"
 #include "soe_maps3d_bones.h"
 #include "soe_maps3d_camera.h"
+#include "soe_maps3d_flight.h"
 #include "soe_maps3d_smoke.h"
 #include "soe_maps3d_model.h"
 #include "soe_maps3d_water.h"
@@ -122,6 +125,16 @@ static int EveryRoom(void)
     char b[16];
     return strcmp(Option("rooms", "SOE_MAPS3D_ROOMS", b, sizeof b), "handmade") != 0;
 }
+
+/* The Mode 7 flights (soe_maps3d_flight.c): 0 as the game draws them, 1 its bare plane, to check the camera with, 2 a landscape. */
+static int Flights(void)
+{
+    char b[16];
+    const char *v = Option("flights", "SOE_MAPS3D_FLIGHTS", b, sizeof b);
+    return !strcmp(v, "off") || !strcmp(v, "false") ? 0 : !strcmp(v, "plane") || s_debug.flat == 1 ? 1 : 2;
+}
+
+int SoeMaps3dFlies(void) { return Enabled() && Flights() == 2; }
 
 /* Known water gets waves (soe_maps3d_water.c); off keeps the game's still tiles. */
 static int Water(void)
@@ -386,11 +399,39 @@ static int IsVeil(void)
     return (g_ppu->screenEnabled[0] & 3) == 2 && (g_ppu->screenEnabled[1] & 1) && (g_ppu->cgadsub & 0x82) == 0x82;
 }
 
+/* A flight: the PPU is in Mode 7 from the last field's horizon to this one's first lines, and all the time where the world is seen from above.
+ * Above, the matrix is one for the whole field and lies in the registers now; below a horizon it is another one every line, and
+ * the scroll is set there too: what is left at the end of the field is the last line's. */
+static struct { int ready; M3dFlightView view; } s_flight;
+
+static void ReadMatrix(void) { for (int i = 0; i < 8; i++) s_flight.view.matrix[i] = g_ppu->m7matrix[i]; }
+
+static int BeginFlight(void)
+{
+    enum { kHdma = 0x72, kGroundHdma = 0xC0 };
+    s_flight.ready = 0;
+    if ((g_ppu->bgmode & 7) != 7 || !Flights()) return 0;
+    if (!s_frame_ok || (g_ppu->inidisp & 0x80)) return 1;
+    memcpy(s_now.vram, PpuRenderVram(g_ppu), sizeof s_now.vram);
+    memcpy(s_now.cgram, g_ppu->cgram, sizeof s_now.cgram);
+    memcpy(s_now.oam, g_ppu->oam, sizeof s_now.oam);
+    memcpy(s_now.high, g_ppu->highOam, sizeof s_now.high);
+    M3dFlightView *v = &s_flight.view;
+    const int split = g_ram[kHdma] == kGroundHdma, before = v->split && split;
+    v->vram = s_now.vram, v->cgram = s_now.cgram, v->oam = s_now.oam, v->high = s_now.high;
+    v->obsel = g_ppu->obsel, v->level = g_ppu->inidisp & 15, v->depth = Flights() == 2;
+    v->dials[0] = before ? v->dials[1] : M3dReadDials(g_ram), v->dials[1] = M3dReadDials(g_ram), v->split = split;
+    ReadMatrix();
+    s_flight.ready = 1;
+    return 1;
+}
+
 void SoeMaps3dBeginFrame(void)
 {
     s_now.ready = 0;
     s_drawn = 0;
     if (!g_ppu || !Enabled()) return;
+    if (BeginFlight()) return;
     s_now.owners = s_next_owners;
     ReadOwners(&s_next_owners);
     /* The field's own mode: BG1 and BG2 with 16x16 tiles, BG3 on top, the maps where the engine keeps them. */
@@ -1442,9 +1483,31 @@ static void DrawBones(const M3dCamera *camera, int w, int h)
     if (Every() > 1) LogHoles(camera, w, h, f->dots);
 }
 
+static void EndFlight(uint32_t *px, unsigned number)
+{
+    M3dFlightView *v = &s_flight.view;
+    s_drawn_w = s_frame_w, s_drawn_scale = s_scale;
+    const int w = s_drawn_w * s_scale, h = kLines * s_scale;
+    const uint64_t start = s_since = SDL_GetPerformanceCounter();
+    Shot("game", px, s_drawn_w, kLines, number);
+    v->number = number;
+    if (v->split) ReadMatrix();
+    if (Left(number) || !Buffers(w, h) || !M3dFlightDraw(v, s_window, s_drawn_w, s_scale)) return;
+    Took(kTimeDraw);
+    s_field = px;
+    M3dParallel(Shrink, NULL);
+    memcpy(s_after, px, (size_t)s_drawn_w * kLines * 4);
+    Took(kTimeRest);
+    s_drawn = 1, s_drawn_number = number;
+    LogTime(SDL_GetPerformanceCounter() - start);
+    Shot("field", px, s_drawn_w, kLines, number);
+    Shot("window", s_window, w, h, number);
+}
+
 void SoeMaps3dEndFrame(uint8_t *field, unsigned number)
 {
     DebugKeys(number);
+    if (field && s_flight.ready && Enabled()) { s_flight.ready = 0; EndFlight((uint32_t *)(void *)field, number); return; }
     if (field && !s_now.ready && Enabled()) M3dTrackFlat(number, W(kRoomId), "mode");
     if (!field || !s_now.ready || number % (unsigned)Every()) return;
     uint32_t *px = (uint32_t *)(void *)field;

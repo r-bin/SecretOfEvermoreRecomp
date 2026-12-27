@@ -38,6 +38,7 @@
 #include "soe_cheats.h"
 #include "soe_god_mode.h"
 #include "soe_room_tour.h"
+#include "soe_flights.h"
 #include "soe_combat_rng.h"
 #include "soe_convenience.h"
 
@@ -1442,6 +1443,7 @@ RecompReturn HleEntitySleepWake(CpuState *cpu) {
  */
 static void field_frame_mods(const CpuState *cpu) {
     SoeRoomTourFieldFrame(); /* the room tour (src/soe_room_tour.c): first, the next ones may hold no clip too */
+    SoeFlightsFieldFrame();  /* the flights on a key (src/soe_flights.c); nothing while that mod is off */
     SoeCheatsFieldFrame();   /* the practice hotkeys (src/soe_cheats.c); nothing while that mod is off */
     SoeRunFieldFrame();      /* run without mashing (src/soe_convenience.c); likewise */
     SoeGodModeFieldFrame();  /* God mode (src/soe_god_mode.c); likewise */
