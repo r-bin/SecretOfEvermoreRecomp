@@ -18,9 +18,9 @@ Rating scale (strict): **5** nothing to do · **4** small stains · **3** visibl
 | Metric | Count |
 |---|---:|
 | Reviewed / Total | **127 / 127** |
-| Fixed & verified this audit | 19 |
-| Rating 5 / 4 / 3 / 2 / 1 (new strict, by Look) | 5 / 28 / 87 / 7 / 0 |
-| Rating 5 / 4 / 3 / 2 / 1 (new strict, by Net) | 5 / 36 / 65 / 21 / 0 |
+| Fixed & verified this audit | 20 |
+| Rating 5 / 4 / 3 / 2 / 1 (new strict, by Look) | 5 / 29 / 86 / 7 / 0 |
+| Rating 5 / 4 / 3 / 2 / 1 (new strict, by Net) | 5 / 37 / 65 / 20 / 0 |
 | Tiers: T1 (`After=3`) / T2 (`After=4`) / T3 (`Judge=4`) / T4 (flat/test) | 42 / 72 / 8 / 5 |
 
 ## Complete 127-room queue (worst → best)
@@ -31,7 +31,7 @@ Rating scale (strict): **5** nothing to do · **4** small stains · **3** visibl
 | 2 | `0x3B` | 2/3 | 141/441/80 | fixed+verified | 4 | 3 | 141→0 tears (`CornerOf` 4-neighbor edge connectivity in `world.c:1747`); south spikes/L-bracket absent on HEAD | Plateaus 90° OK; smooth south lava lip on HEAD | Gourds in alcove/crust dark & flat | Cool cyan lamp clashes w/ warm lava; no bounce | Smooth south edge on HEAD; NE exit clean | Continuous sloped rock walls welded (0 tears) | S renderer-code fixed (`world.c:1747`, `flat` 0.00%) |
 | 3 | `0x0F` | 2/3 | 0/3406/78 | fixed+verified | 4 | 4 | 0 holes/tears; void/closed-wall lamp leaks cured (`CarrierBlocked()` in `light.c`); black pillar tops match 2D | Walls/arches crisp; workbench & jamb clean | Banner/armors/torches great; rubble flat | Wall leaks at `38/970,350` & `190,82` cured; `crown` added to roof check | Black band hides N alcove flames/stairs | Fluted pillars `round:14`; black caps authentic to 2D | S renderer-code fixed (`soe_maps3d_light.c`, `flat` 0.00%) |
 | 4 | `0x2A` | 2/3 | 0/3379/112 | fixed+verified | 4 | 4 | Stretched orange column curtains fixed (`ColumnLimit`/`ColumnFold` in `props.c`); 0 tears/holes | Exact blocks, fire bowl & 5×2 columns crisp 3D | 4 north-wall niche statues already detached `panels` (+31 px) | Clean dynamic light; cool lamp tint systemic; baked BG2 ovals authentic | Clean dark pit walls | Clean fluted shafts fading to stone plinths; authentic black lids | S renderer-code fixed (`soe_maps3d_props.c`, `flat` 0.73%) |
-| 5 | `0x78` | 2/3 | 0/3314/171 | reviewed | 2 | 3 | Border hole E gallery (442,194); 4 warped void window wedges | Stairs/hearth solid; central bay bowed | Banners/armors/gargoyles great; curtains lean | Cool lamp blows out hearth; leaks thru W wall | Void window wedges; abrupt E edge | Plumb curtains & E outer wall missing | M renderer-code + needs-model |
+| 5 | `0x78` | 2/3 | 0/3314/171 | fixed+verified | 4 | 4 | Jumps 3449→1241 (−64%), tall 148→97, worst 171→97 px; E hole & 6 S flame wedges gone | Grand stairs, hearth, `gallery`/`north` (`0..496`) & `lower-front` crisp | 4 brown curtains plumb (`kRoughCard v=1` BG1, clean BG2 cols) | West-wall leak (`38,402`) cured (`CarrierBlocked()`); hearth warm | E gallery hole closed; 6 S flame wedges flush on `lower-front` | Plumb curtains & closed E/W borders | S+R fixed (`78/shape.json` + `rough.inc`, `flat` 0.00%) |
 | 6 | `0x06` | 2/3 | 0/3022/123 | reviewed | 3 | 2 | Crack ~630,750; skewed diamond; 8/9 spots missed summit/pit | Pyramid crisp; woods are boxy hedge walls | Tree blocks need trunk+crown; verify tiny pyramids | 2 baked obelisk shadows; plank shadows; beach cone | Water paler/greyer than 2D | Flat boxy leaf-walls on forest borders | M renderer-code + needs-model |
 | 7 | `0x05` | 2/3 | 0/2789/63 | fixed+verified | 4 | 4 | Jumps 2681→1366 (−49.0%), tall 103→56, worst 63→38 px (`Carry()` skips `kRoughFace` + E cliff `y=144,z=80`) | Continuous W–E cliff wall `x=0..768`; outcrops clean | Crowns disconnected from dark trunks | Stepped tuft plank shadows (bug 13); clean sand lamp | Pitch-black cliff-foot band `y=160..224` gone | Seamless cliff rim at `x=448` (`0..768`) | S+R fixed (`world.c` `Carry()` + `rough.inc`, `flat` 0.00%) |
 | 8 | `0x2B` | 2/3 | 0/1487/64 | fixed+verified | 4 | 3 | NW wood fixed (`kRoughTree` + `ground-west` widened to `x=0`): jumps 1487→888 (−40%), tall 91→22 (−76%), 0 red px | Temple stairs/blocks & `pillar-slab-32-277` crisp (0 black plank) | NW autumn tree upright; border crowns square | P6 `1102,382` lamp bleed still open under `LAMPS=on`; P8 shadow bars | Clean ground under NW slab; faint slot `x=160` | Wood edges razor-cut at `x=0/1104` (systemic) | R fixed (`2b/shape.json` + `rough.inc`, `flat` 0.00%) |
@@ -198,7 +198,8 @@ Rating scale (strict): **5** nothing to do · **4** small stains · **3** visibl
 | W2.3 | `3191d2f` | S (renderer-code) | `0x42` (halls) | `Empty2()` in `M3dHallBehind()` (`src/soe_maps3d_hall.c`) skips transparent BG2 void (`0xa800`) | **1,096→0** pitch-black floor hole px in `0x42`, `43`/`46`/`6f` 0 tears & `flat` `0.00–0.19%`, `42` `flat` `0.00%` |
 | W2.4 | pending | R (`74/shape.json`) | `0x74` | Restore 3 giant curved fluted S pillars, arc Bug 107 skull-pipe jets (`clean under:true`), close upper rail notch & trench | `74` P3/4/6 & jets crisp (12–36% diff), 0 tears, 49 jumps, `flat` `0.00%`, `rooms-3d.test.mts` 14/14 |
 | W2.5 | `fc2a7fc` | R (`2b/shape.json`+`rough.inc`) | `0x2B` | Add `kRoughTree` over NW wood `0..96,16..224` & widen `ground-west` `x=48→0` under `pillar-slab-32-277` | `survey.mts 2b`: jumps **1487→888 (−40%)**, tall **91→22 (−76%)**, 0 red px, 0 black plank, `flat` `0.00%` |
-| W2.6 | pending | S+R (`faces.c`+`mk7c.mjs`+`rough.inc`) | `0x7C` | Fix `M3dFacesTall()` returning 0; add `north-wall`, battered `east-wall-hi/lo`, `south-tip-*` + `gone` & extend E crown `y=176→160` | `survey.mts 7c`: jumps **20357→14169 (−30%)**, tall **1117→567 (−49%)**, worst **200→119 px**, 6.5→3.6 ms/f, `flat` `0.00%` |
+| W2.6 | `a8089b6` | S+R (`faces.c`+`mk7c.mjs`+`rough.inc`) | `0x7C` | Fix `M3dFacesTall()` returning 0; add `north-wall`, battered `east-wall-hi/lo`, `south-tip-*` + `gone` & extend E crown `y=176→160` | `survey.mts 7c`: jumps **20357→14169 (−30%)**, tall **1117→567 (−49%)**, worst **200→119 px**, 6.5→3.6 ms/f, `flat` `0.00%` |
+| W2.7 | pending | R (`78/shape.json`+`rough.inc`) | `0x78` | 4 plumb BG1 curtain `kRoughCard v=1`; extend `gallery`/`north` to `0..496`; override 6 S flame cells to `lower-front` plane | `survey.mts 78`: jumps **3449→1241 (−64%)**, tall **148→97 (−34%)**, worst **171→97 px**, 0 tears, `flat` `0.00%` |
 
 ## Wave-by-wave detailed findings
 

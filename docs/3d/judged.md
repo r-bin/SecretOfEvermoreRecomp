@@ -157,7 +157,7 @@ Coordinates are room pixels. "(code)" and "(shape)" say where the cause was foun
 | `0x75` | 3 | 4 | Its three slits lie in niches and throw a slim streak on each landing, where it was painted (2026-12-26). Looked at again beside 2D: the round ends and the halos of the pipes are in the game's own drawing |
 | `0x76` | 3 | 4 | All trees are whole, also the three before the castle; no squares of hedge under them. A tip of leaves hangs by itself at 330,330 when seen from the north |
 | `0x77` | 3 | 4 | Looked at again in an empty copy: the curtains hang whole |
-| `0x78` | 2 | 3 | Fire upright, shelf and window flat. Curtains beside the bay lean outwards; window scraps in the dark at 130 and 360,480 not touched |
+| `0x78` | 2 | 4 | 4 brown curtains hung plumb (`kRoughCard v=1`), `gallery`/`north` extended `0..496`, 6 south-void flame cells placed on `lower-front` (2026-12-27): jumps 3449→1241 (−64%), tall 148→97, worst 171→97 px, `flat` 0.00%; west-wall leak cured by `CarrierBlocked()` |
 | `0x79` | 2 | 3 | Looked at again: slime is slime, paler than in 2D and without its scales; the room is 75 % as bright; the Boy stands in it to the waist |
 | `0x7A` | 2 | 3 | Looked at again: fall and slab right. Slime paler than in 2D; paint of the eastern rock streaked beside the stairs, 250,60 to 160 |
 | `0x7B` | 2 | 4 | Crate at 48 to 72,325 split along its edge; ivy in the east lies flat, 1560,500 |

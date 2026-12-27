@@ -1149,6 +1149,10 @@
 { 0x11, kRoughCard, 304, 496, 320, 512, -1, 1 << 4 },   /* the green flame on the wall below the stairs: it was missing */
 { 0x78, kRoughCard, 192, 464, 224, 512, 0 },
 { 0x78, kRoughCard, 272, 464, 304, 512, 0 },
+{ 0x78, kRoughCard, 80, 96, 112, 188, 1, 1 << 6 },   /* the four brown curtains before the north wall: upright, not bent by the tile table */
+{ 0x78, kRoughCard, 144, 96, 176, 188, 1, 1 << 6 },
+{ 0x78, kRoughCard, 320, 96, 352, 188, 1, 1 << 6 },
+{ 0x78, kRoughCard, 384, 96, 416, 188, 1, 1 << 6 },
 { 0x7D, kRoughWindow, 576, 64, 608, 96, 110 },
 { 0x7D, kRoughWindow, 672, 64, 704, 96, 110 },
 { 0x7D, kRoughWindow, 64, 96, 96, 128, 110 },
