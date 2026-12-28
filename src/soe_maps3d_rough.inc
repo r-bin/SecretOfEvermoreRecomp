@@ -43,6 +43,15 @@
 { 0x19, kRoughPost, 1104, 944, 1152, 1056, 864 },
 { 0x19, kRoughDrop, 1088, 480, 1184, 556, 72 },   /* where the eastern bridge is missing; */
 { 0x19, kRoughFlat, 1088, 480, 1184, 556, 0, 1 << 4 },   /* its railings, once it is there */
+{ 0x22, kRoughTall, 0, 0, 0, 0, 32 },   /* the dark wood: cap tree trunks and border grass so black clearing dividers do not shear into 100 px slits */
+{ 0x22, kRoughFlat, 0, 256, 1200, 288, 0 },   /* black divider corridors between the clearings */
+{ 0x22, kRoughFlat, 0, 688, 1200, 704, 0 },
+{ 0x22, kRoughFlat, 432, 0, 448, 256, 0 },
+{ 0x22, kRoughFlat, 288, 288, 304, 688, 0 },
+{ 0x22, kRoughFlat, 592, 288, 608, 688, 0 },
+{ 0x22, kRoughFlat, 896, 0, 928, 1264, 0 },
+{ 0x22, kRoughCard, 128, 64, 160, 128, 0, 1 << 1 | 1 << 3 },   /* two wooden signposts */
+{ 0x22, kRoughCard, 496, 128, 528, 192, 0, 1 << 1 | 1 << 3 },
 { 0x21, kRoughTall, 0, 0, 0, 0, 144 },   /* the cliff beside the waterfall, */
 { 0x21, kRoughFace, 176, 0, 272, 144, 0 },   /* the waterfall */
 { 0x21, kRoughFace, 160, 96, 176, 144, 0 },
@@ -1554,6 +1563,8 @@
 { 0x2F, kRoughCard, 536, 288, 544, 318, 0 },
 { 0x2F, kRoughFlat, 560, 64, 608, 128, 0 },   /* the path west of the river, north of the bridge: slabs of rock stood on it */
 { 0x2F, kRoughFlat, 576, 0, 640, 64, 0 },
+{ 0x2F, kRoughFlat, 288, 176, 304, 192, 0 },   /* smooth bank behind west awning corner (42 px jump) */
+{ 0x2F, kRoughFlat, 672, 80, 704, 176, 0 },   /* smooth east river bank below and above the bridge */
 { 0x2F, kRoughTree, 704, 432, 816, 512, 0, 1 << 3 },   /* the wood in the east, one line for each crown, down to where it ends: rows of 64 cut them straight across */
 { 0x2F, kRoughTree, 816, 432, 880, 512, 0, 1 << 3 },
 { 0x2F, kRoughTree, 816, 512, 896, 608, 0, 1 << 3 },
@@ -1827,7 +1838,9 @@
 { 0x4E, kRoughBlock, 52, 1020, 56, 1024, 0 },
 { 0x4E, kRoughCard, 124, 464, 188, 528, 0, 1 << 1 },
 { 0x4E, kRoughCard, 52, 972, 116, 1024, 0, 1 << 1 },
-{ 0x48, kRoughBlock, 224, 384, 288, 416, 0 },   /* the plates under the legs of the robots, each one flat piece: half of each stood up with the next leg. There are 26, the program takes 24: those at 0 and 1760,384 are left out */
+{ 0x48, kRoughBlock, 0, 384, 64, 416, 0 },   /* the plates under the legs of the robots, each one flat piece: half of each stood up with the next leg (kMaxBlocks = 64 fits all 26) */
+{ 0x48, kRoughBlock, 224, 384, 288, 416, 0 },
+{ 0x48, kRoughBlock, 1760, 384, 1824, 416, 0 },
 { 0x48, kRoughBlock, 512, 384, 576, 416, 0 },
 { 0x48, kRoughBlock, 736, 384, 800, 416, 0 },
 { 0x48, kRoughBlock, 1024, 384, 1088, 416, 0 },

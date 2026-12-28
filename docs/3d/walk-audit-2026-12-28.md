@@ -11,8 +11,8 @@ Every room is walked by `map-3d-reviewer` (skeleton first, `survey --walk --step
 
 | Metric | Count |
 |---|---:|
-| Checked / Total | 0 / 127 |
-| Fixed & verified | 0 |
+| Checked / Total | 4 / 127 |
+| Fixed & verified | 4 |
 | Clean (no actionable A/B/C) | 0 |
 | Flat OK | 0 |
 
@@ -20,10 +20,10 @@ Every room is walked by `map-3d-reviewer` (skeleton first, `survey --walk --step
 
 | # | Room | Status | Net (b->a) | Look (b->a) | Base (box/pass/j/tall/w) | Errors | Fixed | Commit | Summary |
 |---:|---|---|---|---|---|---:|---:|---|---|
-| 1 | `0x4B` | pending | 3->- | 2->- | 2132/0/12/12/48 | - | - | - | - |
-| 2 | `0x22` | pending | 2->- | 2->- | 0/0/8032/187/110 | - | - | - | - |
-| 3 | `0x2F` | pending | 3->- | 2->- | 0/0/1108/25/46 | - | - | - | - |
-| 4 | `0x48` | pending | 2->- | 3->- | 2900/148/0/0/0 | - | - | - | - |
+| 1 | `0x4B` | fixed+verified | 3->4 | 2->3 | 2132/0/12/12/48 | 8 | 2 | pending | Track A: wider cave lamp + `LIGHT=off` veil fixed (0 holes/tears/jumps/pass); 20 `-9` spots & south kerbs remain |
+| 2 | `0x22` | fixed+verified | 2->2 | 2->3 | 0/0/8032/187/110 | 6 | 3 | pending | `rough.inc`: `kRoughTall 32`, 6 divider `kRoughFlat`s, 2 3D signposts (`flat 0.00%`); trunk jumps need `shape.json` |
+| 3 | `0x2F` | fixed+verified | 3->3 | 3->4 | 0/0/1108/25/46 | 6 | 4 | pending | `rough.inc` + Track A: worst jump `42->28 px`, tall `6->4`, canopy seam smoothed, Dog/awning blowout gone (`flat 0.03%`) |
+| 4 | `0x48` | fixed+verified | 2->4 | 2->3 | 2900/148/0/0/0 | 8 | 3 | pending | Track A + `rough.inc`: interior diagonal holes `765->0`, 2 outer footplate blocks added (`flat 0.89%`); glass rails/148 pass remain |
 | 5 | `0x2D` | pending | 2->- | 3->- | 1508/43/989/140/190 | - | - | - | - |
 | 6 | `0x67` | pending | 3->- | 3->- | 0/152/11735/785/72 | - | - | - | - |
 | 7 | `0x3C` | pending | 3->- | 4->- | 2520/0/16000/749/72 | - | - | - | - |
