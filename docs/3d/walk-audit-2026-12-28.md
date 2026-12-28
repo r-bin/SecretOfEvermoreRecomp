@@ -11,9 +11,9 @@ Every room is walked by `map-3d-reviewer` (skeleton first, `survey --walk --step
 
 | Metric | Count |
 |---|---:|
-| Checked / Total | 81 / 127 |
+| Checked / Total | 93 / 127 |
 | Fixed & verified | 13 |
-| Clean (no actionable A/B/C) | 4 |
+| Clean (no actionable A/B/C) | 6 |
 | Flat OK | 0 |
 
 ## All 127 Rooms (prioritized worst -> best)
@@ -101,18 +101,18 @@ Every room is walked by `map-3d-reviewer` (skeleton first, `survey --walk --step
 | 79 | `0x37` | reviewed | 3->4 | 3->4 | 0/0/131/6/31 | 0 | 0 | - | Audited (`room-37.md`, `--wait 300`): **0 holes/tears/tall/passages/hidden/off-ground**; 12 tiny jumps (18 px) |
 | 80 | `0x26` | clean | 3->5 | 3->5 | 0/0/1514/5/32 | 0 | 0 | - | Audited (`room-26.md`): **0 holes/tears/jumps/tall/passages/hidden/off-ground** — spotless clearing |
 | 81 | `0x09` | clean | 3->5 | 3->5 | 0/0/264/4/33 | 0 | 0 | - | Audited (`room-09.md`, scene-locked): **0 holes/tears/jumps/tall/passages/hidden/off-ground** — spotless plaza |
-| 82 | `0x33` | pending | 3->- | 3->- | 0/0/943/4/32 | - | - | - | - |
-| 83 | `0x7A` | pending | 3->- | 3->- | 0/0/50/7/26 | - | - | - | - |
-| 84 | `0x10` | pending | 4->- | 3->- | 32/0/392/42/176 | - | - | - | - |
-| 85 | `0x3D` | pending | 4->- | 3->- | 0/34/5415/14/48 | - | - | - | - |
-| 86 | `0x5E` | pending | 3->- | 3->- | 300/1/395/56/96 | - | - | - | - |
-| 87 | `0x31` | pending | 2->- | 4->- | 0/13/356/28/72 | - | - | - | - |
-| 88 | `0x7D` | pending | 3->- | 4->- | 548/0/443/65/56 | - | - | - | - |
-| 89 | `0x2A` | pending | 4->- | 4->- | 804/2/3527/362/112 | - | - | - | - |
-| 90 | `0x66` | pending | 4->- | 3->- | 0/0/1019/72/44 | - | - | - | - |
-| 91 | `0x20` | pending | 4->- | 3->- | 0/0/2063/35/48 | - | - | - | - |
-| 92 | `0x6D` | pending | 4->- | 3->- | 36/4/40/1/56 | - | - | - | - |
-| 93 | `0x07` | pending | 4->- | 3->- | 0/3/1015/19/36 | - | - | - | - |
+| 82 | `0x33` | clean | 3->5 | 3->5 | 0/0/943/4/32 | 0 | 0 | - | Audited (`room-33.md`): **0 holes/tears/jumps/tall/passages/hidden/off-ground** — spotless Prehistoria hut |
+| 83 | `0x7A` | reviewed | 3->3 | 3->3 | 0/0/50/7/26 | 2 | 0 | - | Audited (`room-7a.md`): 600-dot hole (`181,16`), **4 tears** (`160,288-176,320` = Bug 163), 16 jumps (14 px max) |
+| 84 | `0x10` | clean | 4->5 | 3->5 | 32/0/392/42/176 | 0 | 0 | - | Audited (`room-10.md`, scene-locked): **0 holes/tears/jumps/tall/passages/hidden/off-ground** — spotless windows |
+| 85 | `0x3D` | reviewed | 4->4 | 3->4 | 0/34/5415/14/48 | 2 | 0 | - | Audited (`room-3d.md`): 0 holes/tears; 284 jumps (73 tall, 48 px) on curved pipes, 14 pipe `-48` & 8 steps (`12.7 ms`) |
+| 86 | `0x5E` | reviewed | 3->4 | 3->4 | 300/1/395/56/96 | 3 | 0 | - | Audited (`room-5e.md`): 0 holes/tears; 35 jumps (31 tall, 51 px), 3 hidden, 1 passage, 300/356 box |
+| 87 | `0x31` | reviewed | 2->3 | 4->4 | 0/13/356/28/72 | 3 | 0 | - | Audited (`room-31.md`): 5063 north canopy holes (`75,16`), 222 jumps (67 px), 13 steps, 7 off-ground (`14.3 ms`) |
+| 88 | `0x7D` | reviewed | 3->4 | 4->4 | 548/0/443/65/56 | 2 | 0 | - | Audited (`room-7d.md`): 0 holes/tears/passages; 6 jumps (56 px), 1 hidden, 548/2200 box (`16.2 ms`) |
+| 89 | `0x2A` | reviewed | 4->3 | 4->4 | 804/2/3527/362/112 | 3 | 0 | - | Audited (`room-2a.md`): 2247 jumps (108 px), 804/836 box; `kRoughHall` 110/168 rejected (`flat 18.74%`, buried railings) |
+| 90 | `0x66` | reviewed | 4->4 | 3->4 | 0/0/1019/72/44 | 1 | 0 | - | Audited (`room-66.md`): 0 holes/tears/passages/hidden/off-ground; 24 tall cliff/bank cells (38 px) |
+| 91 | `0x20` | reviewed | 4->4 | 3->4 | 0/0/2063/35/48 | 1 | 0 | - | Audited (`room-20.md`): 0 holes/tears/passages/hidden/off-ground; 10 tall NW rock cells (33 px) |
+| 92 | `0x6D` | reviewed | 4->4 | 3->4 | 36/4/40/1/56 | 2 | 0 | - | Audited (`room-6d.md`): 0 holes/tears/hidden/off-ground; 1 jump (56 px), 4 grate steps (`0<->12`), 36/92 box |
+| 93 | `0x07` | reviewed | 4->4 | 3->4 | 0/3/1015/19/36 | 2 | 0 | - | Audited (`room-07.md`): 0 holes/tears/hidden; 13 tall cells (36 px), 3 water `-9`, 3 arch/gondola passages |
 | 94 | `0x06` | pending | 4->- | 3->- | 0/23/2158/132/123 | - | - | - | - |
 | 95 | `0x17` | pending | 2->- | 4->- | 64/0/0/0/0 | - | - | - | - |
 | 96 | `0x04` | pending | 4->- | 3->- | 0/0/142/0/23 | - | - | - | - |
