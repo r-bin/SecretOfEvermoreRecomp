@@ -384,6 +384,19 @@ static void FindPlain(M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32
     }
 }
 
+/* What faces took off BG1 is not there: below a painted shade lies ground, and the light must not end at it as at the dark round a room (the arena's floor, 0x1D). */
+static void Uncovered(M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, const uint16_t *cgram)
+{
+    for (int i = 0; i < w->nodes_w * w->nodes_h; i++) {
+        if (!(w->plain[i] & (kM3dPlainBlack | kM3dBlackNode))) continue;
+        const int x = i % w->nodes_w * kM3dNode + 2, y = i / w->nodes_w * kM3dNode + 2, cell = (y >> 4) * w->cells_w + (x >> 4);
+        if (!M3dFaceTakes(w, x, y, 0) || !M3dWorldDot(vram, tiles1, w->bg1[cell], x & 15, y & 15)) continue;
+        const uint16_t v = cgram[M3dWorldDot(vram, tiles2, w->bg2[cell], x & 15, y & 15)];
+        const int c[3] = { v & 31, v >> 5 & 31, v >> 10 & 31 };
+        if (!Unlit(c)) w->plain[i] &= (uint8_t)~(kM3dPlain | kM3dBlackNode);
+    }
+}
+
 /* A line of soe_maps3d_rough.inc knows the palette the tar is painted with. The tar is that palette's colour that fills whole
  * tiles; a bubble in it and a bank beside it keep their own dots. */
 static void FindTar(M3dWorld *w, int room, const uint16_t *vram, uint32_t tiles2)
@@ -1536,7 +1549,7 @@ static int Measure(M3dWorld *w, int room, const uint16_t *vram, uint32_t tiles1,
         /* Lava shines all over by itself. */
         if (M3dLavaFind(w, vram, tiles1, tiles2, cgram)) {
             int kept = 0;
-            for (int k = 0; k < w->emitters; k++) if (!OverLava(w, &w->emitter[k])) w->emitter[kept++] = w->emitter[k];
+            for (int k = 0; k < w->emitters; k++) if (!OverLava(w, &w->emitter[k]) && !(M3dLavaBlaze() && w->emitter[k].kind == kEmitLiquid)) w->emitter[kept++] = w->emitter[k];
             w->emitters = kept;
         }
         free(mark);
@@ -1670,6 +1683,7 @@ static int Measure(M3dWorld *w, int room, const uint16_t *vram, uint32_t tiles1,
     M3dBlocksStand(w);
     M3dTreesStand(w);
     w->faced = M3dFacesFind(w, room) > 0;
+    if (w->faced && !w->apart) Uncovered(w, vram, tiles1, tiles2, cgram);
     if (w->faced) M3dTreesGround(w, vram, tiles1, tiles2, cgram);
     M3dFacesStand(w);
     Around(w, w->top, w->near_top);

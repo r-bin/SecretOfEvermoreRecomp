@@ -11,10 +11,11 @@ ours. A new wish gets a line here in the same commit that carries it out.
 | It zooms only where the game's camera climbs or the Boy does, never because the room's shape changes below it; scenes run as smoothly as in 2D, camera and characters (2026-12-27) | [camera.md](../renderer/camera.md) |
 | Whether a room is a 5 is decided in the skeleton view (2026-12-27) | *What a five looks like here* in [bones.md](../renderer/bones.md) |
 | It must feel identical to the 2D game: form, size and look of a thing are the drawing's, only with depth. Collision alone is 1:1 | [huts.md](../renderer/huts.md) |
-| What stands in front **in 3D** hides a character; what covers them in the flat picture does not count. Since 2026-12-25 the Boy and the Dog shimmer through it where the game shows them; the owner has not judged that yet | *Who hides whom* in [world.md](../renderer/world.md) |
+| What stands in front **in 3D** hides a character; what covers them in the flat picture does not count. The Boy and the Dog shimmer through it where the game shows them, but only while hardly anything of them is left to see: a statue covers them fully (2026-12-28) | *Who hides whom* in [world.md](../renderer/world.md) |
 | Nobody is cut off at the side of a hut's inside, in every hut: black that lies on the floor is no mask | `FillBehind`, `Paint` |
 | Characters stay flat sprites | `src/soe_maps3d.c` |
 | Sprites come from the original game only. Nothing that the game draws as a sprite is modelled or drawn anew, unless the owner allows that one (2026-12-27) | all of it; the flights' machines: `src/soe_maps3d_craft.c` |
+| Painted people and animals stand alone, each in one piece: no hair apart from its head, no stone above it, a hen on top of its tub (2026-12-28) | *Cutouts* in [faces.md](../renderer/faces.md) |
 | Imperfections are fine; a guess is better than a flat room | [decisions](../renderer/progress.md) |
 | 2D stays possible, with light and water | option *Depth*, [maps3d.md](../mods/maps3d.md) |
 | Fluent on the owner's Mac: widescreen, 3x, everything on | *Checks* in [maps3d.md](../mods/maps3d.md) |
@@ -27,6 +28,8 @@ ours. A new wish gets a line here in the same commit that carries it out.
 | Foreground and background layer are a hint, never proof: the game uses them for technical reasons too | [classes.md](classes.md) |
 | Taking a thing out leaves no hole: what is behind it is filled in | [shape-language.md](shape-language.md) |
 | Every tile has a height and, where we know it, a form. A bush does not block light like a tree | [tiles.md](tiles.md) |
+| Carts, tubs and pillars are whole, solid things; a wall is a wall and no triangles, with the hidden passage inside it; walls beside water go on below its surface (2026-12-28) | *Cutouts*, the same; [halls.md](../renderer/halls.md) |
+| Fire may have depth, though the game draws it flat, and it throws bright light (2026-12-28) | *A burning trench* in [light.md](../renderer/light.md), `burns` in [faces.md](../renderer/faces.md) |
 | A tree is one thing, trunk and crown together | `map-separator` |
 
 ## Walls and buildings

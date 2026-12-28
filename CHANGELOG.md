@@ -24,6 +24,8 @@ One section per release, newest first; the release page shows it. `VERSION` name
   act 1, the swamp under its duckweed, Nobilia's market and palace with pools and fountains, the round launching tower, the sandy coast of Crustacia. The rock on a mountain stays the same however near one flies,
   walls and water no longer blink, torches burn, and the view from above no longer jumps out to sea north of the arena.
 - New mod *Flights* (off by default): M starts the next of the game's eleven flights, Shift+M the one before, from anywhere and also in the middle of one.
+- 3D maps, rooms: in the market carts, tubs, cages and traders are whole things now, and nobody's hair or a stone hangs over a head. The arena's pillars are round and complete, and behind them burns a real fire: rows of flames that light
+  the whole ring. The holding room has proper brick walls with its hidden way inside them. In the fountain court the snake statues have a body and hide whoever stands behind them, the walls reach down into the water, and steps lead to it.
 - 3D maps, cutscenes: the camera no longer zooms in and out over every roof and wall. It climbs where the game's own picture climbs, and glides where the Boy goes up stairs.
   **In every other cutscene, too:** when the game's camera leaves for another place, ours knows where it goes and glides there; it no longer starts late, hurries at the end or looks past a deck at the ground below.
   People no longer vanish or turn to shadows in cave mouths, doorways and holes in walls, nobody leaps onto the house he comes out of, whoever falls down a shaft falls, and rooms keep their shape while a scene plays.

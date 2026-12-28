@@ -111,7 +111,8 @@ Sprites of the highest priority treat roofs like ground (birds). Where nothing w
 lowest priorities stays hidden where the game hides it.
 
 **The Boy and the Dog are never lost.** Where something else hides a dot of theirs that the game shows, it shimmers through what stands before it, three parts of eight. A wall that
-rises in 3D swallowed them where the flat picture shows them whole, and one no longer knew where one was. Behind what hides them in the game too they stay hidden.
+rises in 3D swallowed them where the flat picture shows them whole, and one no longer knew where one was. Only while less than about a sixth of them can be seen (`Shimmer`, 2026-12-28): behind a post or a
+statue's neck one knows where they are, and there they shone through the stone. Behind what hides them in the game too they stay hidden.
 
 Only the picture is concerned: where one can walk is the game's own collision, untouched.
 
@@ -135,7 +136,7 @@ cheaper than a real description. Such a line never changes a room that has a sha
 | `Slit` | a castle's slit: the box of its niche, from the upper end of the opening to the front edge of the sill; the opening is in the middle, four dots wide; `colours`: how many rows the sill has; `v` as for a window ([light.md](light.md)) |
 | `Lit` | no place but a floor tile that is painted lit below windows: its BG2 word (graphic, palette << 10), the word of the plain tile, and between which rows of the room (0, 0: everywhere) ([light.md](light.md)) |
 | `Well` | a round opening in the ceiling: the place on the floor right below it |
-| `Shine` `Beam` `Acid` | a lamp, display or heater; a lifting beam; a lake that glows green ([light.md](light.md)). `Shine` with `colours` set says the opposite: nothing shines in this rectangle (the white claws and bubbles of `0x16` were taken for lamps), and what moves in it is no pool (the fans of `0x46`) |
+| `Shine` `Beam` `Acid` `Blaze` | a lamp, display or heater; a lifting beam; a lake that glows green; ground that burns, with its strength ([light.md](light.md)). `Shine` with `colours` set says the opposite: nothing shines in this rectangle (the white claws and bubbles of `0x16` were taken for lamps), and what moves in it is no pool (the fans of `0x46`) |
 | `Tree` | a tree in its palette, upright; with a number a wood in rows, below 0 a part of a crown's outline ([props.md](props.md)) |
 | `Block` `Card` `Tube` `Ball` | a cuboid, an upright cutout, a round pipe, a globe ([props.md](props.md)) |
 | `Rod` | only the shadow of something thin or round that is made of faces ([props.md](props.md)) |

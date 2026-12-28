@@ -17,7 +17,11 @@ A **face** is one piece of a real model: four corners in space, and the place of
 | `0x08` `0x0A` `0x0B` `0x3A` `0x4C` `0x4E` `0x62` the city wall | every slanting buttress as a slab square to its wall; the openings of the side gates with a jamb, a lintel and a floor; in `0x0B` the front wall with battlements and iron spikes |
 | `0x5D` the ruined court | all of its walls with battlements, rims and dark inner sides, both ways out, the two stone beasts (`relief`) |
 | `0x1C` the arena | the balcony over the northern side: it steps out over every pair of columns, with a carved frieze and a dark underside |
-| `0x4C` before the temple | four jets of water, from their holes in the slanting walls down into the canal |
+| `0x4C` before the temple | four jets of water, from their holes in the slanting walls down into the canal; those walls down to below the surface; the six statues, round, on their plinths, and the base each stands on in the water |
+| `0x0A` the market | five handcarts, the wicker cages, tubs, urns and pots, and the painted traders: see [Cutouts](#cutouts) |
+| `0x1C` the arena | the cart at its southern edge, with its load |
+| `0x1D` the ring | four round pillars, and rows of living flames in the trench before the walls ([light.md](light.md)) |
+| `0x1E` the holding room | the brick sides of its wings with the passage inside, torches, the hidden half of the rear statue |
 | `0x19` the chess board | both railings of the western bridge |
 | `0x59` the canyon | every cliff, every rim, every side and the arch: see [Cliffs](#cliffs) |
 | `0x52` the volcano's top | the mountain round the pot as one `relief`: back wall, flanks, teeth, and the cells it hides painted with lava and rock |
@@ -38,6 +42,7 @@ In the room's `shape.json`, list `faces`; every number is a room pixel.
 | `layers` | where the paint is: `"1"`, `"2"` or `"12"`, BG1 before BG2 |
 | `takes` | the dots it is painted from leave the sheets, so the drawing is not there twice |
 | `casts` | its shadow, see below; without it none |
+| `burns` | of its paint only what is fire, all else is air. One row of flames behind another, each beginning elsewhere in the paint: they pass one another as one walks (`0x1D`). The paint is read again whenever its tiles change |
 
 Beside `faces`:
 
@@ -120,6 +125,21 @@ So a `shape.json` with `"partly": true` changes nothing but what it names. The r
 - **A palm on BG1 is a post** (`kRoughPost`): its box and the row of its foot. Without it the crown takes the height of the ground behind it and tears off its trunk.
   Where the rim of a bank leans out behind the trunk, take a foot a step further north.
 
+### Cutouts
+
+**Why.** A cart, a cage or a painted trader lies on both layers, tile by tile as it happened to fit. Each layer bends on its own net, so the thing is torn along its tiles: carts in shards, a cap of hair
+that hangs above its head, a paving stone that floats over it.
+`tools/renderer/rooms/cutouts.mts` cuts it out dot by dot and lays it on a few exact planes:
+
+1. **A mask** (`maskOf`): which dots of BG1 and of BG2 are the thing's own, told from the ground by colour. What stands before it counts as hidden, not as foreign, so the piece goes on under it.
+2. **Its planes** (`cartParts`, `cageParts`, `roundParts`, `cardParts`): how far south each dot lies. A cart is a box on its corner with a bed inside, a tub is round, a person is flat.
+3. **Strips** (`strips`): the mask on its plane as faces with straight sides. No own dot is lost.
+
+The ground below it is said level for both layers, and the cells it had on BG2 are drawn like the paving beside them (`clean`, `under`).
+
+**A figure drawn once, but with a body** (the statues of `0x4C`): its cutout in slices, 4 and 2 dots narrower before the widest one, 1 and 3 behind it. The slices in front keep the place of their dots, so no
+seam shows; those behind have the height of the widest, and round the edge off. A flat statue let the Boy show beside its neck in the wrong place, a statue on the sheet had him in the middle of it.
+
 ### What grows and lies about
 
 In a room described in part the general rules still judge the small things, tile by tile: a thicket of 5 by 4 tiles hung in 20 shreds, a weed stood in two halves (`0x67`). `tools/renderer/rooms/plants.mts` reads such a thing off its paint as one:
@@ -138,7 +158,8 @@ in the doorway leads from the sill back into the house on the height of the floo
 - **Gray places on BG1 are no paint.** The game adds BG1 as shade there; a face painted from it is gray. Paint it from `"2"`.
 - **`takes` needs clean ground.** Without an `under` cell the sheet fills the hole from the cells beside it: gravel showed through the deck. If the sheet's copy
   lies in the very same place, leave `takes` out.
-- **The tile table knows the drawing.** Where a thing became faces, its tiles still have an entry that lifts the sheet: say the ground there for each layer by itself.
+- **The tile table knows the drawing.** Where a thing became faces, its tiles still have an entry that lifts the sheet: say the ground, or the wall behind it, there for each layer by itself (`layers` `"1"` and `"2"`). In `0x1D` the fire's tiles folded the wall they are painted on.
+- **A leaning side wall beside something that moves** (water that falls down it) tears on the sheet. Make it a face with `gone` for its dots, and let it go on below the water's surface.
 - **BG2 has scraps behind BG1** where a wall begins or ends. The game never shows them, a face that took BG1's dots away does: name the ground with `clean`.
 - **A buttress on a terrace** is no slab from the ground (`0x7C`): the program for the city wall made it wrong, so that room keeps its old ones.
 - **An old description pulls the sheet.** A thing that became faces must leave `things.json` and `shapes` too. The jets still stood there as cards, and the wall behind them was torn: `nodes` that jump under a face are the sign.

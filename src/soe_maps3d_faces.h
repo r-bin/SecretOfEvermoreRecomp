@@ -8,8 +8,9 @@
 
 /* `how`: 1 BG1 and 2 BG2 are where its paint is; the paint fills it whatever its size; it goes on straight instead of mirrored; its shadow is that of its
  * dots, so light falls through between bars; it stops light down to the ground; it stops the sun and has air below; its dots leave the room's
- * sheets. And two that are no piece at all: only dots that go; a place where nothing is solid above the height given, what stands there hangs. */
-enum { kFaceStretch = 4, kFaceStraight = 8, kFaceBars = 16, kFaceSolid = 32, kFaceAir = 64, kFaceTakes = 128, kFaceGone = 256, kFaceHollow = 512, kFaceUnseen = 768 };
+ * sheets. And two that are no piece at all: only dots that go; a place where nothing is solid above the height given, what stands there hangs.
+ * kFaceFlame: of its paint only what burns, all else is air: rows of flames one behind the other. */
+enum { kFaceStretch = 4, kFaceStraight = 8, kFaceBars = 16, kFaceSolid = 32, kFaceAir = 64, kFaceTakes = 128, kFaceGone = 256, kFaceHollow = 512, kFaceUnseen = 768, kFaceFlame = 1024 };
 /* Corners: x, the row of the ground below it, the height; from the upper left one round to the lower left, seen from its outside. Paint: x, y, width, height
  * in the drawing; width 0: each corner has the paint the game shows there, moved by x and y. */
 typedef struct M3dFaceSaid { uint8_t room; uint16_t how; int16_t at[4][3], paint[4]; } M3dFaceSaid;

@@ -5,7 +5,7 @@ are missing, with upright sides and all nearly equally deep. The drawing shows o
 nothing about a height, so the general rule made slopes and lost the hidden passages.
 
 A line `Hall` in `src/soe_maps3d_rough.inc` names the area and the depth. Rooms: `0x24` (64 px), `0x29` and `0x2D` (104 px); the castle of act 3 `0x6E` `0x71` `0x72`, its cellars `0x73`, its houses `0x7D`, the hall with the pit of skulls `0x28` (112 px), the sewer `0x79` and the pipe maze `0x12` (gutters and pipes are floors by `Flat` with colours; nothing that hangs down from the wall lifts them); the station of act 4
-`0x00` `0x42` to `0x47` `0x49` (112 px) `0x54` `0x7E`. Since 2026-12-24 also the caves, castles, towers and huts `0x0E` `0x10` `0x14` `0x2E` `0x30` `0x4A` `0x4B` `0x51` `0x5D` `0x5E` `0x5F` `0x60` `0x63` `0x64` `0x6F` `0x74` `0x77` `0x7A`.
+`0x00` `0x42` to `0x47` `0x49` (112 px) `0x54` `0x7E`. Since 2026-12-24 also the caves, castles, towers and huts `0x0E` `0x10` `0x14` `0x1E` (112 px) `0x2E` `0x30` `0x4A` `0x4B` `0x51` `0x5D` `0x5E` `0x5F` `0x60` `0x63` `0x64` `0x6F` `0x74` `0x77` `0x7A`.
 One line made these rooms upright that were cloths before. **Not for** `0x07` `0x1A` (described instead: [panels.md](panels.md)) `0x25` `0x33` `0x35` `0x36` `0x59` `0x65` `0x68` `0x6B` `0x75`: there black is an abyss, or the wall is rock under open sky. Code: `src/soe_maps3d_hall.c`.
 
 | Rule | Reason |
@@ -61,6 +61,10 @@ A way out, a balcony, a counter or a pit in the south is no fault. `0x51` got a 
 **A floor full of things that block the way** (`0x49`: girders, pipes, machines). Do not name what lies on the ground. One `Flat` line makes the whole floor level, whatever blocks the way, and
 only what really stands gets a line after it: three machines as `Block`, their pipes as `Tube` with the pipes' palettes, the lifting beam as `Beam`. 28 lines, and its jumps went from 19,661 to 523.
 Later lines win, so the order is hall, floor, bodies.
+
+**A wing with a passage in its side wall** (`0x1E`). The drawing shows the way through as black between two slants, and the rule made triangles of it. There the side walls are faces: brick from the hall's top down to the floor, the end of the low
+wall between room and wing 48 high, and inside the wall a corridor with a floor and dim brick on both sides. The room is described in part (`partly`), all the rest stays with the hall. Statues and torches beside a wall need a `Card` line each, or the hall takes them
+for stone and pushes the wall forward.
 
 **Furniture before a wall.** A crate, a shelf or a barrel is drawn into the wall's column, so the wall came forward to its front, in a spike as high as the room. Two lines: a `Card` in the thing's palette over the thing, and a
 `Face` over the wall from its top down to *its own* foot row, behind the thing (`M3dBlockFace`). A table: a `Block`, and the `Face` above it. Never a `Block` in the middle of a wall: it flattens the wall and slants what stands beside it (`0x71`). `0x30` has eight of them.

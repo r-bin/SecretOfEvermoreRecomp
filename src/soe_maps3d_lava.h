@@ -12,6 +12,7 @@ int M3dLavaCell(int cell);                   /* this cell of the map is lava, or
 void M3dLavaStep(void);                      /* a frame further */
 int M3dLavaAny(void);
 int M3dLavaGreen(void);                      /* it is acid, not molten rock */
+int M3dLavaBlaze(void);                      /* it is the fire of `Blaze` lines: only its warmth */
 void M3dLavaLamps(int scroll_x, int scroll_y, int extra);     /* the light of the small pits near the screen, each a lamp of its own */
 /* How bright the lava at a map pixel glows, 1 as painted; 0: there is none. */
 float M3dLavaGlow(float x, float row, float y);      /* y: its height, for the lava that goes on behind a rock */

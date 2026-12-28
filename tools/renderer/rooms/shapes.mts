@@ -158,7 +158,7 @@ function describe(id: string, file: ShapeFile): void {
     for (const f of file.faces ?? []) {
         if (f.corners?.length !== 4 || f.corners.flat().some(v => !Number.isFinite(v))) throw new Error(`room ${id}, face ${f.id}: it needs four corners [x, row, height]`);
         if (f.moved && (f.paint || f.takes)) throw new Error(`room ${id}, face ${f.id}: moved is for a face without paint, and it takes nothing`);
-        const how = +({ 1: 1, 2: 2, 12: 3 })[f.layers ?? '12']! + (f.fit === 'stretch' ? 4 : f.fit === 'straight' ? 8 : 0) + (f.casts ? { bars: 16, solid: 32, air: 64 }[f.casts] : 0) + (f.takes ? 128 : 0);
+        const how = +({ 1: 1, 2: 2, 12: 3 })[f.layers ?? '12']! + (f.fit === 'stretch' ? 4 : f.fit === 'straight' ? 8 : 0) + (f.casts ? { bars: 16, solid: 32, air: 64 }[f.casts] : 0) + (f.takes ? 128 : 0) + (f.burns ? 1024 : 0);
         faces.push(`{ 0x${id.toUpperCase()}, ${how}, { ${f.corners.map(c => `{ ${c.map(Math.round).join(', ')} }`).join(', ')} }, { ${(f.paint ?? [...(f.moved ?? [0, 0]), 0, 0]).map(Math.round).join(', ')} } },`);
     }
     for (const { layers, poly } of file.gone ?? []) if (poly)
@@ -172,7 +172,7 @@ function describe(id: string, file: ShapeFile): void {
     shades(r, m, things.things);
     for (const p of m.placed) {
         const t = p.thing;
-        if (!p.mask.length || !['card', 'box', 'round', 'hang'].includes(t.form ?? '')) continue;
+        if (!p.mask.length || t.faces || !['card', 'box', 'round', 'hang'].includes(t.form ?? '')) continue;
         const top = p.mask.reduce((low, i) => Math.min(low, i / r.w | 0), r.h);
         /* Leaves on BG2 fill their outline whatever the tiles are (layers 6 in soe_maps3d_tiles.c): what `not` leaves out is cut away here. */
         const outlines = t.layers === '2' && t.class === 'canopy' && t.not && t.at ? without(t.at, t.not).map(corners) : [t.poly ?? corners(t.at!)];
@@ -187,7 +187,7 @@ function tallness(own: string[]): number {
     const all = own.flatMap(l => {
         const [, how, ...n] = l.match(/-?\w+/g)!.map(Number), at = [0, 3, 6, 9].map(k => [n[k], n[k + 1] - n[k + 2]]), [px, py, pw, ph] = n.slice(12), xs = at.map(p => p[0]), ys = at.map(p => p[1]);
         const box = pw ? [px, py, pw, ph] : [Math.min(...xs) + px, Math.min(...ys) + py, Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)];
-        return how & 768 || box[2] <= 0 || box[3] <= 0 || box[2] > 512 ? [] : [[...box, how & 3]];
+        return how & 768 || box[2] <= 0 || box[3] <= 0 || box[2] > 512 ? [] : [[...box, how & 1027]];
     }).sort((a, b) => b[3] - a[3]);
     let rows = 0, shelf = 0, across = 0;
     all.forEach(([x, y, w, h, on], i) => {

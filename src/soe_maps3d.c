@@ -1234,7 +1234,8 @@ static uint32_t SpriteColour(int sx, int sy)
  * the game's layers: they say it for the flat picture, where things are elsewhere. But where the game shows a dot (`shown`) and what covers it here is the very piece of
  * the picture the game painted it over, the shape has that piece too near: the mouth of a cave, a hole in a wall, a doorway, a step. He stands before it. In the middle of the
  * window that is always so, the camera looks there along the game's own lines; toward the edges things really stand before one another, and there whom one plays (`mine`)
- * shimmers through. `rise`: so much higher the slope they stand on is in this column. */
+ * shimmers through, while most of them is hidden (s_lost). `rise`: so much higher the slope they stand on is in this column. */
+static struct Lost { int seen, hidden; float veil; } s_lost[2];         /* the Boy and the Dog: dots of the last picture one sees, those only the game shows, and how far they shimmer, 0 to 1 */
 static void FillBehind(const M3dCamera *camera, int x0, int y0, int x1, int y1, uint32_t c, float depth, float rise, int above, int shown, int id, int mine, int w, int h)
 {
     const float kSamePiece = 8;         /* room pixels between what the game painted there and what is seen here */
@@ -1251,9 +1252,14 @@ static void FillBehind(const M3dCamera *camera, int x0, int y0, int x1, int y1, 
         if (rise > 0 && !s_id[o]) slack = fmaxf(slack, 2 * rise + 4);
         const float beside = fmaxf(fabsf((float)x - camera->half_w), fabsf((float)y - camera->half_h)) * (depth - s_depth[o]) / (camera->scale * camera->distance);
         if (s_depth[o] < depth - slack && (s_id[o] || !shown || beside > kSamePiece)) {
-            if (mine && shown && !s_id[o]) s_window[o] = is << 24 | ((s_window[o] >> 1 & 0x7F7F7F) + (s_window[o] >> 3 & 0x1F1F1F)) + ((c >> 2 & 0x3F3F3F) + (c >> 3 & 0x1F1F1F));
+            if (mine && shown && !s_id[o]) {
+                const uint32_t part = (uint32_t)(6 * s_lost[mine - 1].veil + 0.5f), was = s_window[o];      /* sixteenths */
+                s_window[o] = is << 24 | (((was & 0xFF00FF) * (16 - part) + (c & 0xFF00FF) * part) >> 4 & 0xFF00FF) | (((was & 0xFF00) * (16 - part) + (c & 0xFF00) * part) >> 4 & 0xFF00);
+                s_lost[mine - 1].hidden++;
+            }
             continue;
         }
+        if (mine) s_lost[mine - 1].seen++;
         s_window[o] = c, s_depth[o] = depth, s_id[o] = (uint8_t)id;
     }
 }
@@ -1310,9 +1316,20 @@ static float RiseAt(const Owner *o, int x, float level)
     return rise > 0 && rise <= 1.25f * (float)far + 2 && near > 0 ? rise : 0;
 }
 
+/* Behind a neck, a post, the edge of a wall one sees enough of them, a sixth is enough. It comes and goes within a fifth of a second, and does not flicker at the border. */
+static void Shimmer(void)
+{
+    for (int i = 0; i < 2; i++) {
+        struct Lost *l = &s_lost[i];
+        const int all = l->seen + l->hidden, lost = all && l->hidden * 12 > all * (l->veil > 0 ? 9 : 10);
+        l->veil = M3dClamp(l->veil + (lost ? 1 : -1) / 12.0f, 0, 1), l->seen = l->hidden = 0;
+    }
+}
+
 static void DrawSprites(const M3dCamera *camera, int w, int h)
 {
     Hang(camera->distance > 0);
+    Shimmer();
     /* Who waits behind a curtain is not seen through the slit beside it: somebody new comes into view when the game shows a first dot of him. */
     for (int i = 0; i < s_now.owners.count; i++) if (!s_stands[i].met) s_stands[i].met = GameShows(i + 1, 1);
     const int n = s_drawn_scale, extra = (s_drawn_w - 256) / 2, deep = camera->distance > 0;
@@ -1350,7 +1367,7 @@ static void DrawSprites(const M3dCamera *camera, int w, int h)
                 for (int k = 0; k < 24; k += 8) mixed |= (uint32_t)((float)(water >> k & 255) * (1 - left) + (float)(colour >> k & 255) * left) << k;
                 colour = mixed;
             }
-            if (deep) FillBehind(camera, Round(x0), Round(y0), Round(x1), Round(y1), colour, d, RiseAt(&s_now.owners.o[owner], (int)x, level + wades), s_sprites.priority[sy][sx] == 3, shown, id, owner < 2, w, h);
+            if (deep) FillBehind(camera, Round(x0), Round(y0), Round(x1), Round(y1), colour, d, RiseAt(&s_now.owners.o[owner], (int)x, level + wades), s_sprites.priority[sy][sx] == 3, shown, id, owner < 2 ? owner + 1 : 0, w, h);
             else Fill(Round(x0), Round(y0), Round(x1), Round(y1), colour, d, id, w, h);
         }
 }

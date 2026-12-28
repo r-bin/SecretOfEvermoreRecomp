@@ -344,12 +344,6 @@ rows at the height of the floor one stands on. The lamp hangs 20 above the floor
 - **Proof:** light off: still there; sheets 46, 45
 - **Likely cause:** the grating of the southern wall is lifted, the one along the corridor starts a row later; what lies between was never painted. In `0x45` the gap is grey, not black (compare bug 99)
 
-### 120. A dark square with a piece of masonry stands behind the jets of water  (C)
-- **Where:** `0x4C` eastern wall 290,200, 290,330, 290,440 (stand at 176,488, 130,340); the western one, 60,440, is only a dark square
-- **2D shows / 3D shows:** jets that come out of the bare wall / a black tile with a broken cross of light stones
-- **Proof:** light off: still there; sheet 4c
-- **Likely cause:** the jet is taken out and the cell behind it filled with a tile from elsewhere
-
 ### 122. The coloured tube of the lift is cut by a black bar  (C)
 - **Where:** `0x54` 384,590 (stand at 384,630)
 - **2D shows / 3D shows:** one tube of light from top to bottom / a black bar near its foot, below it the colours once more, brighter
@@ -461,12 +455,19 @@ rows at the height of the floor one stands on. The lamp hangs 20 above the floor
 - **Proof:** `audit-3d/1a.png` vs `audit-2d/1a.png`
 - **Likely cause:** companion height lookup falls off the landing edge into the abyss depth
 
+### 159. Thin lines in the southern bank when the depth is off  (C)
+- **Where:** `0x1D`, picture rows 176, 192 and 207 at the first place of its state, only with the option *Depth: 2D*
+- **2D shows / 3D shows:** stones / the same, with rows one dot high that are a neighbour's
+- **Proof:** `lab.mts flat 1d`: 0.98 %, the other rooms described on that day 0.00 to 0.17 %
+- **Likely cause:** the bank is said for each layer alone; its rows end on the seam of a cell
+
 ## Repaired
 
 | Bug | Commit |
 |---|---|
 | `0x5E` south border 33 px magenta tears (`y=828..832`) | `4a35ed1` (2026-12-26): extended `src/soe_maps3d_rough.inc` lines 1700 & 1703 from `828` to `832` |
 | 115. Pitch-black floor cutouts behind heaters in `0x42` (1,096 px) | 2026-12-27 Wave 2.3: `Empty2()` in `M3dHallBehind()` (`src/soe_maps3d_hall.c`) skips transparent BG2 void (`0xa800`), eliminating all 1,096 black cutout pixels (`flat` 0.00%; `43`/`46`/`6f` 0 tears, `flat` 0.00–0.19%) |
+| 120. A dark square with masonry behind the jets of water (`0x4C`) | 2026-12-28: the jets tore the leaning walls open; those are faces now, down to below the surface (`out/renderer/rooms/4c/court.mts`) |
 | 156. Missing golden winged scarab idol & chains and upper exit-torch black holes (`0x58`) | 2026-12-26 Wave 1.3: `Hang()` in `src/soe_maps3d.c` allows chains extending above anchor (`y0 < o->y`) when bulk hangs below; `Paint()` in `src/soe_maps3d_world.c` fills lifted `layers: "1"` panel cutouts with intact `bg2_ground` (`flat` 0.00%, `0x57`/`0x68` clean) |
 | 152. Upper mansion/balcony/dome erased in raw `0x02` and `0x03` tours (`depth < 1` clip) | 2026-12-26 Wave 1.2: `ViewLevel(distance)` in `src/soe_maps3d.c` keeps visible `s_world.low` at `depth >= distance * 0.5f` (`02-scene`/`03-scene` 0.0% diff, `flat` 0.00%) |
 | 151. All 162 remaining tears in `0x3B` (141) and `0x3F` (21) along sloped rock walls | 2026-12-26 Wave 1.1: `CornerOf()` in `src/soe_maps3d_world.c` welds `edges` corners by 4-neighbor `<= kEdge` connectivity (diagonal pairs > `kEdge` no longer tear walls; `0x59` jumps 15542→12368; `flat` 0.00% on `3b`/`3f`) |

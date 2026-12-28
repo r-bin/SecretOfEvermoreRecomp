@@ -111,6 +111,9 @@ their lamps. The first picture of the story (`0x02`) was hardly to be seen.
 
 **What shines is never darker than painted** (`M3dWorldShines`): embers, a sign. Only its bright dots, so letters stay readable.
 
+**A burning trench** (`Blaze` lines, `0x1D`): fire along a whole wall is no row of lamps either. The line names the strip of ground that burns and its strength in hundredths; the warmth spreads from there over
+160 pixels (`Blazes` in `src/soe_maps3d_lava.c`), it flickers more than lava, and the lamps the moving tiles would become are left out. A few `Shine` lines before the wall give the pillars a bright side and a shadow.
+
 **A great fire in a bowl** changes like a pool of lava, and would shine as weakly. White heat in more than a fifth of a small patch makes it a flame.
 
 **Bars throw a grid** (`M3dFacesClear`, [faces.md](faces.md)): a gate or railing described as `bars` is asked dot by dot, for the sun and for every lamp. That part of the

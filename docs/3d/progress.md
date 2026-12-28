@@ -28,7 +28,7 @@ stay flat sprites, and the game notices nothing of it. Imperfections are fine; a
 | Painted shadows replaced by real ones | in `0x0A` `0x0C` `0x3E`; everywhere else both show | [tiles](tiles.md) |
 | Height maps of all rooms, and the spots that look wrong in them | 123 rooms, `tools/renderer/heights.mts` | [heights](heights/README.md) |
 | Speed at 3x, the owner's settings | about half the time of 2026-12-24 (eight rooms, median 48 %) | [speed](../renderer/speed.md), [checks](../mods/maps3d.md) |
-| Every room judged beside the game's own picture | 122 rooms, by the repairers' own ratings of 2026-12-28: 1 a 5, 117 a 4, 4 a 3 (`0x1D` `0x1E` `0x4C` `0x4E`, named by the owner) | [judged](judged.md) |
+| Every room judged beside the game's own picture | 122 rooms, by the repairers' own ratings of 2026-12-28: 1 a 5, 121 a 4. The owner found seven faults in four of them (`0x0A` `0x1D` `0x1E` `0x4C`); repaired, not seen by the owner yet | [judged](judged.md) |
 | Full 127-room 7-category audit (geometry, cuboids, pop-outs, shadows, holes, sides, scope; 2026-12-26) | 127 / 127 audited (`f2ab58d`); Wave 2 paused cleanly (single agent): **24 rooms fixed+verified** (incl. `0x3B`/`0x3F`, `0x02`/`0x03`, `0x05`, `0x06`, `0x0F`, `0x14`, `0x23`, `0x25`, `0x2A`, `0x2B`, `0x39`, `0x42`, `0x4F`, `0x58`, `0x59`, `0x5D`, `0x5E`, `0x64`, `0x74`, `0x78`, `0x7C`, `0x7E`); 3 Wave 2 `Look=2` rooms left (`0x22`, `0x2F`, `0x4B`) | [room-audit-2026-12-26](room-audit-2026-12-26.md) |
 | Seen by us | still pictures from headless runs only; the owner plays it in a window | |
 

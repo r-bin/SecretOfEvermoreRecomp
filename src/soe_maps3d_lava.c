@@ -14,12 +14,13 @@
 
 enum { kPool = 28, kLeast = 12, kSpread = 3, kBehind = 2, kCovered = 9, kPitLamps = 32 };       /* pixels: the place of one bubble; cells: a smaller lake is a painted stone; how far its light reaches */
 #define kReach 64.0f             /* pixels above the lava where its light ends */
+#define kBlazeReach 160.0f       /* above a fire's foot */
 
 typedef struct Pit { float x, z, size; } Pit;       /* the middle of a small one, pixels, and half its width */
 typedef struct Bubble { float x, y, wide, ring, bright; } Bubble;       /* in its place; the bubble's radius, the radius of its burst ring, how bright that is */
 
 static struct {
-    int w, h, cells_w, cells_h, any, green, pits;      /* pits: small ones, painted with many colours already */
+    int w, h, cells_w, cells_h, any, green, blaze, pits;      /* pits: small ones, painted with many colours already */
     uint8_t *dot, *cell;         /* per map pixel, per cell: lava */
     float *heat, *next;          /* per cell: how much lava is near */
     int places_w, places_h;
@@ -119,6 +120,28 @@ void M3dLavaLamps(int scroll_x, int scroll_y, int extra)
     }
 }
 
+/* A fire in a trench or along a wall (`Blaze` lines) is as wide as a lake, too: one lamp every few steps threw a row of red patches with dark between them. It has no surface of
+ * its own to glow, only the warmth, and that reaches farther than a lake's. The lines name the ground it burns on, not its picture. */
+static int Blazes(const M3dWorld *w)
+{
+    enum { kPasses = 5 };
+    const int cells = w->cells_w * w->cells_h;
+    int next = 0;
+    for (const M3dRough *l; (l = M3dRoughOf(w->room, &next));) {
+        if (l->kind != kRoughBlaze) continue;
+        if (!s.heat) s.heat = calloc((size_t)cells, sizeof(float)), s.next = calloc((size_t)cells, sizeof(float));
+        if (!s.heat || !s.next) { Forget(); return 0; }
+        for (int y = l->y0 / 16; y < (l->y1 + 15) / 16 && y < s.cells_h; y++)
+            for (int x = l->x0 / 16; x < (l->x1 + 15) / 16 && x < s.cells_w; x++) s.heat[y * s.cells_w + x] = l->v ? (float)l->v / 100 : 1;
+        s.blaze = 1;
+    }
+    for (int pass = 0; s.blaze && pass < kPasses; pass++) {
+        Spread(s.heat, s.next, s.cells_h, s.cells_w, s.cells_w, 1);
+        Spread(s.next, s.heat, s.cells_w, s.cells_h, 1, s.cells_w);
+    }
+    return s.any = s.blaze;
+}
+
 int M3dLavaFind(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, const uint16_t *cgram)
 {
     const int cells = w->cells_w * w->cells_h;
@@ -130,6 +153,7 @@ int M3dLavaFind(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32
     s.places_w = s.w / kPool + 2, s.places_h = s.h / kPool + 1;
     s.cell = calloc((size_t)cells, 1);
     if (!s.cell) return 0;
+    if (Blazes(w)) return 1;
     /* Lava is a plain fill of one colour; glowing cracks and embers have many. */
     for (int c = 0; c < cells; c++) {
         int count[128] = { 0 }, most = 0;
@@ -190,7 +214,7 @@ void M3dLavaBehind(const M3dWorld *w)
         const int edged = w->edged[i / s.w / kM3dNode * w->nodes_w + i % s.w / kM3dNode];
         s.dot[i] = edged == 2 || edged & 4 ? kBehind : 0;
     }
-    for (int i = 0; s.any && w->edges && i < w->nodes_w * (w->nodes_h - 1); i++) {
+    for (int i = 0; s.any && s.dot && w->edges && i < w->nodes_w * (w->nodes_h - 1); i++) {
         const int south = i + w->nodes_w, y = i / w->nodes_w * kM3dNode + kM3dNode, far = (int)(w->high[south] - w->low[i]);
         if (w->edged[i] || !(w->edged[south] & 1) || far < kM3dNode) continue;
         for (int x = i % w->nodes_w * kM3dNode, k = 0; k < kM3dNode; k++, x++) {
@@ -203,6 +227,7 @@ void M3dLavaBehind(const M3dWorld *w)
 int M3dLavaCell(int cell) { return s.any && s.cell[cell]; }
 int M3dLavaAny(void) { return s.any; }
 int M3dLavaGreen(void) { return s.any && s.green; }
+int M3dLavaBlaze(void) { return s.any && s.blaze; }
 
 static float Chance(uint32_t h)
 {
@@ -214,7 +239,7 @@ void M3dLavaStep(void)
 {
     if (!s.any) return;
     s.time++;
-    for (int i = 0; i < s.places_w * s.places_h; i++) {
+    for (int i = 0; s.bubble && i < s.places_w * s.places_h; i++) {
         const uint32_t own = (uint32_t)i * 0x9E3779B1u;
         const float life = 80 + 150 * Chance(own), at = (float)(s.time % 1000000) / life + 7 * Chance(own + 1), t = at - floorf(at);
         const uint32_t turn = own + 31u * (uint32_t)at;         /* the next one rises elsewhere, or not at all */
@@ -230,7 +255,7 @@ void M3dLavaStep(void)
 float M3dLavaGlow(float x, float row, float y)
 {
     const int px = (int)x, py = (int)row;
-    if (!s.any || px < 0 || py < 0 || px >= s.w || py >= s.h || !s.dot[(size_t)py * (size_t)s.w + (size_t)px]) return 0;
+    if (!s.any || !s.dot || px < 0 || py < 0 || px >= s.w || py >= s.h || !s.dot[(size_t)py * (size_t)s.w + (size_t)px]) return 0;
     if (s.dot[(size_t)py * (size_t)s.w + (size_t)px] == kBehind && y > 2) return 0;
     const float t = (float)(s.time % 1000000) * 0.012f, a = (float)px, b = (float)py;
     float glow = 1.2f + 0.10f * sinf(a * 0.031f + 2.1f * sinf(b * 0.023f + t) + t * 0.7f) + 0.08f * sinf(b * 0.047f - 1.7f * sinf(a * 0.029f - t * 0.8f));
@@ -249,12 +274,13 @@ float M3dLavaGlow(float x, float row, float y)
 
 float M3dLavaHeat(float x, float y, float z)
 {
-    if (!s.any || y >= kReach) return 0;
+    const float reach = s.blaze ? kBlazeReach : kReach, t = (float)(s.time % 1000000);
+    if (!s.any || y >= reach) return 0;
     /* Smooth between the middles of the cells. */
     const float fx = M3dClamp(x / 16 - 0.5f, 0, (float)(s.cells_w - 1) - 0.01f), fy = M3dClamp(z / 16 - 0.5f, 0, (float)(s.cells_h - 1) - 0.01f);
     const int ix = (int)fx, iy = (int)fy;
     const float tx = fx - (float)ix, ty = fy - (float)iy, *h = &s.heat[iy * s.cells_w + ix];
     const float heat = (h[0] * (1 - tx) + h[1] * tx) * (1 - ty) + (h[s.cells_w] * (1 - tx) + h[s.cells_w + 1] * tx) * ty;
-    const float breath = 1 + 0.07f * sinf((float)(s.time % 1000000) * 0.045f + x * 0.013f + z * 0.009f);
-    return fminf(1, heat * 1.7f) * (1 - (y > 0 ? y : 0) / kReach) * breath;
+    const float breath = 1 + 0.07f * sinf(t * 0.045f + x * 0.013f + z * 0.009f) + (s.blaze ? 0.04f * sinf(t * 0.31f + x * 0.05f) + 0.03f * sinf(t * 0.53f - x * 0.03f) : 0);
+    return fminf(s.blaze ? 2.4f : 1, heat * 1.7f) * (1 - (y > 0 ? y : 0) / reach) * breath;
 }

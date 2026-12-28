@@ -6,6 +6,7 @@
  * dot for dot as large as the game draws it. All paint of a room lies in one texture.
  */
 #include "soe_maps3d_faces.h"
+#include "soe_maps3d_light.h"
 
 #include <math.h>
 #include <stdlib.h>
@@ -78,7 +79,7 @@ static void Pack(void)
         const Face *in = NULL;
         for (int k = 0; k < i && !in; k++) {
             const Face *o = &s.face[order[k]];
-            if (f->x >= o->x && f->y >= o->y && f->x + f->w <= o->x + o->w && f->y + f->h <= o->y + o->h && !((o->said->how ^ f->said->how) & 3)) in = o;
+            if (f->x >= o->x && f->y >= o->y && f->x + f->w <= o->x + o->w && f->y + f->h <= o->y + o->h && !((o->said->how ^ f->said->how) & (3 | kFaceFlame))) in = o;
         }
         if (in) { f->u = in->u + f->x - in->x, f->v = in->v + f->y - in->y; continue; }
         if (across + f->w > kM3dFacesWide) s.tall += shelf, shelf = across = 0;
@@ -202,7 +203,7 @@ static uint32_t Look(const M3dWorld *w, const Face *f, const uint16_t *vram, uin
     return is;
 }
 
-static void Read(const M3dWorld *w, const Face *f, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2)
+static void Read(const M3dWorld *w, const Face *f, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, const uint16_t *cgram)
 {
     const int how = f->said->how;
     for (int y = 0; y < f->h && !(how & kFaceUnseen); y++)
@@ -215,6 +216,14 @@ static void Read(const M3dWorld *w, const Face *f, const uint16_t *vram, uint32_
             }
             s.dot[(size_t)(f->v + y) * kM3dFacesWide + (size_t)(f->u + x)] = (uint8_t)(dot & 127);
         }
+    /* A flame hangs together down to its foot; the bright joint between two bricks does not. From the top down, so that what lies below is still as it was read. */
+    for (int y = 0; y < f->h && how & kFaceFlame; y++)
+        for (int x = 0; x < f->w; x++) {
+            uint8_t *dot = &s.dot[(size_t)(f->v + y) * kM3dFacesWide + (size_t)(f->u + x)];
+            int burns = 1;
+            for (int d = 0; d <= 9 && y + d < f->h; d += 3) burns &= M3dShine(cgram[dot[d * kM3dFacesWide]], 1) > 0;
+            if (!burns) *dot = 0;
+        }
 }
 
 void M3dFacesPaint(const M3dWorld *w, M3dTexture *t, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, const M3dColours *c)
@@ -225,13 +234,13 @@ void M3dFacesPaint(const M3dWorld *w, M3dTexture *t, const uint16_t *vram, uint3
     if (fresh) {
         if (n > s.dots) free(s.dot), s.dot = calloc(n, 1), s.dots = s.dot ? n : 0;         /* no face covers all of it */
         if (!s.dots) { s.faces = s.bars = 0; return; }
-        for (int i = 0; i < s.faces; i++) Read(w, &s.face[i], vram, tiles1, tiles2), s.look[i] = Look(w, &s.face[i], vram, tiles1, tiles2);
+        for (int i = 0; i < s.faces; i++) Read(w, &s.face[i], vram, tiles1, tiles2, c->cgram), s.look[i] = Look(w, &s.face[i], vram, tiles1, tiles2);
         s.read = w->measured;
     }
     int news = 0;
     for (int i = 0; i < s.faces && !fresh; i++) {
         const uint32_t is = s.look[i] ? Look(w, &s.face[i], vram, tiles1, tiles2) : 0;
-        if (is != s.look[i]) Read(w, &s.face[i], vram, tiles1, tiles2), s.look[i] = is, news = 1;
+        if (is != s.look[i]) Read(w, &s.face[i], vram, tiles1, tiles2, c->cgram), s.look[i] = is, news = 1;
     }
     if (!fresh && !news && s.painted == t->argb && !memcmp(s.brightness, c->brightness, sizeof s.brightness) && !memcmp(s.cgram, c->cgram, sizeof s.cgram)) return;
     memcpy(s.cgram, c->cgram, sizeof s.cgram), memcpy(s.brightness, c->brightness, sizeof s.brightness), s.painted = t->argb;

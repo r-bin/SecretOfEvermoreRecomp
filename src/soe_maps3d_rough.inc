@@ -1861,6 +1861,25 @@
 { 0x1A, kRoughCard, 704, 496, 720, 528, -1, 1 << 5 },
 { 0x1A, kRoughCard, 272, 592, 288, 624, -1, 1 << 5 },
 { 0x1A, kRoughCard, 1008, 736, 1024, 768, -1, 1 << 5 },
+/* The fire in the trench round the arena: a warmth along all of it, and a lamp in three places, for shadows. */
+{ 0x1D, kRoughBlaze, 96, 528, 416, 560, 640 },
+{ 0x1D, kRoughBlaze, 0, 560, 48, 608, 640 },
+{ 0x1D, kRoughBlaze, 48, 544, 96, 576, 640 },
+{ 0x1D, kRoughBlaze, 416, 544, 464, 576, 640 },
+{ 0x1D, kRoughBlaze, 464, 560, 512, 608, 640 },
+{ 0x1D, kRoughBlaze, 48, 784, 464, 816, 420 },
+{ 0x1D, kRoughBlaze, 0, 752, 48, 800, 420 },
+{ 0x1D, kRoughBlaze, 464, 752, 512, 800, 420 },
+{ 0x1D, kRoughShine, 112, 508, 144, 524, 136 },
+{ 0x1D, kRoughShine, 176, 508, 208, 524, 136 },
+{ 0x1D, kRoughShine, 304, 508, 336, 524, 136 },
+{ 0x1D, kRoughShine, 368, 508, 400, 524, 136 },
+{ 0x1E, kRoughHall, 0, 0, 0, 0, 112 },   /* two rooms and a hidden way between them, stamped into brick */
+{ 0x1E, kRoughCard, 208, 80, 240, 96, 28 },   /* statues: as stone of the block they pushed the wall and its torch forward */
+{ 0x1E, kRoughCard, 208, 96, 240, 140, 0 },
+{ 0x1E, kRoughCard, 64, 96, 80, 128, 12 },
+{ 0x1E, kRoughCard, 256, 144, 288, 188, 0 },
+{ 0x1E, kRoughCard, 480, 80, 512, 124, 0 },
 { 0x1E, kRoughCard, 80, 288, 96, 304, 0, 1 << 2 },   /* the flames in the southern niches of both rooms: they lay flat on the floor */
 { 0x1E, kRoughCard, 224, 288, 240, 304, 0, 1 << 2 },
 { 0x1E, kRoughCard, 496, 176, 512, 192, 0, 1 << 2 },
