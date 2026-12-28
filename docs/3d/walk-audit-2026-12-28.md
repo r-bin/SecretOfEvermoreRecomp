@@ -11,9 +11,9 @@ Every room is walked by `map-3d-reviewer` (skeleton first, `survey --walk --step
 
 | Metric | Count |
 |---|---:|
-| Checked / Total | 105 / 127 |
-| Fixed & verified | 13 |
-| Clean (no actionable A/B/C) | 8 |
+| Checked / Total | 117 / 127 |
+| Fixed & verified | 15 |
+| Clean (no actionable A/B/C) | 9 |
 | Flat OK | 0 |
 
 ## All 127 Rooms (prioritized worst -> best)
@@ -125,18 +125,18 @@ Every room is walked by `map-3d-reviewer` (skeleton first, `survey --walk --step
 | 103 | `0x4D` | reviewed | 4->3 | 4->4 | 0/19/2850/95/60 | 3 | 0 | - | Audited (`room-4d.md`): 4404 north arch jumps (192 px), 5-dot hole, 7 off-ground, 61 passage flags; strong sunlight paint |
 | 104 | `0x3F` | reviewed | 4->4 | 3->4 | 0/0/245/7/184 | 1 | 0 | - | Audited (`room-3f.md`): **0 holes/tears/passages/hidden/off-ground**; 1 tall cell (184 px Magmar stack); great lava |
 | 105 | `0x74` | reviewed | 4->4 | 3->4 | 136/0/49/7/96 | 2 | 0 | - | Audited (`room-74.md`): **0 tears/tall/passages/off-ground** (20 px max); 21-dot hole, 1 hidden, 136/592 box |
-| 106 | `0x2B` | pending | 4->- | 3->- | 0/11/871/29/62 | - | - | - | - |
-| 107 | `0x78` | pending | 4->- | 4->- | 772/0/1241/97/97 | - | - | - | - |
-| 108 | `0x4F` | pending | 4->- | 3->- | 0/0/880/31/80 | - | - | - | - |
-| 109 | `0x62` | pending | 4->- | 4->- | 0/0/5815/87/46 | - | - | - | - |
-| 110 | `0x4C` | pending | 4->- | 4->- | 0/6/650/21/96 | - | - | - | - |
-| 111 | `0x4E` | pending | 4->- | 4->- | 0/0/9756/7/94 | - | - | - | - |
-| 112 | `0x34` | pending | 4->- | 4->- | 140/0/0/0/0 | - | - | - | - |
-| 113 | `0x58` | pending | 4->- | 4->- | 228/0/1440/171/72 | - | - | - | - |
-| 114 | `0x39` | pending | 4->- | 4->- | 320/6/1240/122/56 | - | - | - | - |
-| 115 | `0x3A` | pending | 4->- | 4->- | 0/0/1091/0/18 | - | - | - | - |
-| 116 | `0x14` | pending | 4->- | 4->- | 160/0/557/42/178 | - | - | - | - |
-| 117 | `0x25` | pending | 4->- | 4->- | 0/20/2834/86/53 | - | - | - | - |
+| 106 | `0x2B` | reviewed | 4->4 | 3->4 | 0/11/871/29/62 | 2 | 0 | - | Audited (`room-2b.md`): 0 holes/tears/off-ground; 11 tall cells (41 px), 1 hidden, 11 stair/pillar passages |
+| 107 | `0x78` | fixed+verified | 4->4 | 4->4 | 772/0/1241/97/97 | 3 | 2 | pending | `rough.inc`: `kRoughHall 160` — boxes **`772->316/800`**, jumps **`1243->17`**, tall `97->15`, 0 holes/tears (`flat 0.31%`) |
+| 108 | `0x4F` | reviewed | 4->4 | 3->4 | 0/0/880/31/80 | 1 | 0 | - | Audited (`room-4f.md`): **0 holes/tears/hidden/passages**; 25 tall cliff cells (80 px), 6 surf `-9` |
+| 109 | `0x62` | reviewed | 4->4 | 4->4 | 0/0/5815/87/46 | 2 | 0 | - | Audited (`room-62.md`): 0 holes/tears/passages; 27 tall roofline cells (46 px), 5 hidden, 1 off-ground |
+| 110 | `0x4C` | reviewed | 4->4 | 4->4 | 0/6/650/21/96 | 2 | 0 | - | Audited (`room-4c.md`): 0 holes/tears; 1 tall cell (63 px), 1 hidden, 4 off-ground, 6 water steps |
+| 111 | `0x4E` | reviewed | 4->4 | 4->4 | 0/0/9756/7/94 | 1 | 0 | - | Audited (`room-4e.md`): **0 holes/tears/passages/off-ground**; 1 tall cell (94 px), 4 border hidden |
+| 112 | `0x34` | clean | 4->5 | 4->5 | 140/0/0/0/0 | 0 | 0 | - | Audited (`room-34.md`, prototype hut): **0 holes/tears/jumps/tall/passages/hidden/off-ground** — spotless hut interior |
+| 113 | `0x58` | fixed+verified | 4->4 | 4->4 | 228/0/1440/171/72 | 3 | 2 | pending | `rough.inc`: `kRoughHall 96` — boxes **`228->0`**, jumps **`810->3`**, tall `100->3`, 0 tears/hidden (`flat 0.80%`; void holes +117) |
+| 114 | `0x39` | reviewed | 4->3 | 4->4 | 320/6/1240/122/56 | 3 | 0 | - | Audited (`room-39.md`): 508-dot hole (`427,304`), 108 tall tower cells (56 px), 3 off-ground, 6 passages |
+| 115 | `0x3A` | reviewed | 4->4 | 4->4 | 0/0/1091/0/18 | 1 | 0 | - | Audited (`room-3a.md`): **0 holes/tears/tall/passages** (18 px max); 3 border hidden, 1 border off-ground |
+| 116 | `0x14` | reviewed | 4->4 | 4->4 | 160/0/557/42/178 | 1 | 0 | - | Audited (`room-14.md`): **0 holes/tears/passages/hidden/off-ground**; 4 tall edge cells (178 px), 160/400 box |
+| 117 | `0x25` | reviewed | 4->4 | 4->4 | 0/20/2834/86/53 | 2 | 0 | - | Audited (`room-25.md`): 0 holes/tears; 80 tall cliff/hut cells (53 px), 20 ramp steps, 2 off-ground, 1 hidden |
 | 118 | `0x42` | pending | 4->- | 4->- | 16/0/686/84/64 | - | - | - | - |
 | 119 | `0x23` | pending | 4->- | 4->- | 288/0/62/0/13 | - | - | - | - |
 | 120 | `0x05` | pending | 4->- | 4->- | 0/2/1319/51/38 | - | - | - | - |
