@@ -11,8 +11,8 @@ Every room is walked by `map-3d-reviewer` (skeleton first, `survey --walk --step
 
 | Metric | Count |
 |---|---:|
-| Checked / Total | 9 / 127 |
-| Fixed & verified | 8 |
+| Checked / Total | 18 / 127 |
+| Fixed & verified | 10 |
 | Clean (no actionable A/B/C) | 0 |
 | Flat OK | 0 |
 
@@ -29,15 +29,15 @@ Every room is walked by `map-3d-reviewer` (skeleton first, `survey --walk --step
 | 7 | `0x3C` | fixed+verified | 3->3 | 4->3 | 2520/0/16000/749/72 | 6 | 1 | 1175e42 | Track A cured `3c-4` cyan Dog clash (`flat 0.03%`); scene-locked NW state; south kerbs, wall ladders & flush lava pit logged |
 | 8 | `0x16` | fixed+verified | 2->3 | 3->3 | 0/108/2271/270/90 | 11 | 5 | pending | `gen.mts`+`16-words.mts`+Track A: jumps `832->0`, tall `104->0`, holes `6993->2845`, off-ground `5->1`, doorway Dog restored (`flat 2.57%`) |
 | 9 | `0x70` | fixed+verified | 2->2 | 3->3 | 0/5/7975/752/240 | 8 | 2 | 1175e42 | Track A cured `70-2` Bug 132 bridge lamp leaks & `70-7` white blowout (`flat 0.00%`); palace cuboid, posts & `y<0` holes logged |
-| 10 | `0x24` | pending | 2->- | 3->- | 1220/16/727/72/216 | - | - | - | - |
-| 11 | `0x59` | pending | 4->- | 3->- | 0/312/12363/842/96 | - | - | - | - |
-| 12 | `0x55` | pending | 4->- | 4->- | 2908/10/3230/650/36 | - | - | - | - |
-| 13 | `0x19` | pending | 2->- | 3->- | 0/0/5930/410/158 | - | - | - | - |
-| 14 | `0x75` | pending | 2->- | 3->- | 496/0/3728/259/128 | - | - | - | - |
-| 15 | `0x56` | pending | 3->- | 4->- | 1400/5/2279/539/36 | - | - | - | - |
-| 16 | `0x7B` | pending | 3->- | 3->- | 0/0/7530/418/135 | - | - | - | - |
-| 17 | `0x71` | pending | 3->- | 3->- | 872/14/590/86/112 | - | - | - | - |
-| 18 | `0x11` | pending | 3->- | 3->- | 600/0/3481/155/143 | - | - | - | - |
+| 10 | `0x24` | reviewed | 2->2 | 3->2 | 1220/16/727/72/216 | 7 | 0 | - | Audited (`room-24.md`): 2 interior dots (`420,624`), hidden chasm shaft `818,606..774`, Dog sliver `736,544`, no Boy lamp |
+| 11 | `0x59` | reviewed | 4->2 | 3->2 | 0/312/12363/842/96 | 6 | 0 | - | Audited (`room-59.md`): arch mouth `700,250` tear (70 px), 6601 cliff jumps, 312 pass flags (`354,1006,1` Dog buried) |
+| 12 | `0x55` | reviewed | 4->3 | 4->3 | 2908/10/3230/650/36 | 5 | 0 | - | Audited (`room-55.md`): 0 holes/tears; Bug 123 spiked gallery rim, 36 px inner walls, south kerbs, Bug 29 canal light cut |
+| 13 | `0x19` | reviewed | 2->3 | 3->3 | 0/0/5930/410/158 | 4 | 1 | 1175e42 | Audited (`room-19.md`): Track A cured bridge lamp leak; border magenta voids & outer cliff jumps (158 px) remain |
+| 14 | `0x75` | reviewed | 2->2 | 3->3 | 496/0/3728/259/128 | 4 | 0 | - | Audited (`room-75.md`): 57-dot hole (`190,430`), 128 px boiler/stair jumps, 496 px low south walls, `190,430` off ground |
+| 15 | `0x56` | reviewed | 3->3 | 4->4 | 1400/5/2279/539/36 | 3 | 0 | - | Audited (`room-56.md`): 0 holes/tears/off-ground; 1400 px south kerbs, 36 px gallery wall, 5 arch pass flags |
+| 16 | `0x7B` | fixed+verified | 3->3 | 3->3 | 0/0/7530/418/135 | 9 | 2 | pending | `rough.inc`: straight north market wall `272..560,416..480` & solid crate `48..80,320..352` (`flat 1.09%`, pre-existing); roofs/gargoyles remain |
+| 17 | `0x71` | fixed+verified | 3->3 | 3->3 | 872/14/590/86/112 | 9 | 2 | pending | `rough.inc`: east chamber doorway rims `16/14->26/24` — passages **`14->0`**, `0` jumps at doors (`flat 0.41%`); south kerbs/foyer pillar remain |
+| 18 | `0x11` | reviewed | 3->2 | 3->2 | 600/0/3481/155/143 | 6 | 0 | - | Audited (`room-11.md`, scene-locked, `flat 0.00%`); `kRoughHall` reverted (blocked hearth fire); 3 red fans & sheared lintel remain |
 | 19 | `0x3E` | pending | 3->- | 3->- | 400/7/5817/256/47 | - | - | - | - |
 | 20 | `0x6F` | pending | 3->- | 3->- | 772/3/392/56/160 | - | - | - | - |
 | 21 | `0x3B` | pending | 4->- | 3->- | 1432/82/634/28/80 | - | - | - | - |

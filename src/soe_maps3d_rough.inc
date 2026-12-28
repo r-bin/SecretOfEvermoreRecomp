@@ -926,8 +926,8 @@
 { 0x71, kRoughFlat, 912, 416, 976, 424, 24 },
 { 0x71, kRoughFlat, 232, 576, 896, 608, 26 },
 { 0x71, kRoughFlat, 232, 608, 896, 616, 24 },
-{ 0x71, kRoughFlat, 992, 576, 1656, 608, 16 },
-{ 0x71, kRoughFlat, 992, 608, 1656, 616, 14 },
+{ 0x71, kRoughFlat, 992, 576, 1656, 608, 26 },
+{ 0x71, kRoughFlat, 992, 608, 1656, 616, 24 },
 { 0x71, kRoughFlat, 208, 784, 1680, 792, 26 },
 { 0x71, kRoughFlat, 896, 792, 992, 816, 26 },
 { 0x71, kRoughFlat, 208, 792, 896, 816, 24 },
@@ -935,8 +935,8 @@
 { 0x71, kRoughFlat, 912, 816, 976, 824, 24 },
 { 0x71, kRoughFlat, 232, 976, 896, 1008, 26 },
 { 0x71, kRoughFlat, 232, 1008, 896, 1016, 24 },
-{ 0x71, kRoughFlat, 992, 976, 1656, 1008, 16 },
-{ 0x71, kRoughFlat, 992, 1008, 1656, 1016, 14 },
+{ 0x71, kRoughFlat, 992, 976, 1656, 1008, 26 },
+{ 0x71, kRoughFlat, 992, 1008, 1656, 1016, 24 },
 { 0x71, kRoughFlat, 0, 1184, 1888, 1200, 26 },
 { 0x71, kRoughFlat, 736, 1200, 832, 1216, 26 },
 { 0x71, kRoughFlat, 0, 1200, 620, 1568, 24 },
@@ -1854,6 +1854,8 @@
 { 0x7B, kRoughPost, 256, 640, 320, 760, 724 },
 { 0x7B, kRoughPost, 96, 528, 160, 640, 640 },   /* the slanting parapet behind them */
 { 0x7B, kRoughGap, 64, 240, 96, 304, 0 },   /* a hole in the street under the barrels in the west */
+{ 0x7B, kRoughFace, 272, 416, 560, 480, 0 },   /* straight north market wall behind the stalls: booth roofs rippled it */
+{ 0x7B, kRoughBlock, 48, 320, 80, 352, 16 },   /* freestanding crate beside the west parapet */
 { 0x4D, kRoughCard, 48, 48, 64, 80, -1, 1 << 2 },   /* the torches on the pillars: only the flame, the pillar stays whole behind it */
 { 0x4D, kRoughCard, 144, 48, 160, 80, -1, 1 << 2 },
 { 0x4D, kRoughCard, 240, 48, 256, 80, -1, 1 << 2 },
