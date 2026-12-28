@@ -750,7 +750,7 @@ static void Strip(const Piece *p, float xa, float za, float xb, float zb, int ou
         for (int k = 0; k < 4; k++) {
             const int east = k == 1 || k == 2, south = k > 1, out = along ? south == (outer == kSouth) : east == (outer == kEast);
             const float mid = (at + next) / 2, y = out ? Beyond(p, along ? mid : outer == kEast ? xb + 1 : xa - 1, along ? outer == kSouth ? zb + 1 : za - 1 : mid) : p->b->h - 0.05f;
-            q[k] = (M3dVertex){ p->x + x[east], y, p->row + z[south] + p->b->h, p->x + x[east], p->row + z[south], 1 };
+            q[k] = (M3dVertex){ p->x + x[east], y, p->row + z[south] + y, p->x + x[east], p->row + z[south], 1 };
         }
         M3dQuad(p->m, q[0], q[1], q[2], q[3]);
     }

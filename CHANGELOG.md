@@ -9,6 +9,7 @@ One section per release, newest first; the release page shows it. `VERSION` name
   compared so far it plays exactly as the native build does.
 - The pack that builds the native game on your machine is now called `selfbuild`. It is the faster of the two.
 - **3D maps: balanced lamps, occluded decks and cliffs, brighter dark cave, wider frustum.** The Dog's lamp is softened from neon cyan to cool silver-white and carried lamps dim in daylight so stone, awnings and water no longer blow out; lamps on bridges and cliff plateaus no longer shine through onto streets or tar below; the dark cave's lamp reaches further with cleaner `LIGHT=off` debugging; and perspective frustum margins close interior diagonal void holes in tall rooms (`0x48`).
+- **3D maps: closed pipe-flange margin tears (`0x3E`).** `Strip()` in `src/soe_maps3d_gutter.c` now sets each outer vertex's depth `z` from its own height `y` instead of `p->b->h`, keeping `row = z - y` aligned with the ground mesh and closing the `y=192` T-junction tears in `0x3E` (3 -> 0 tears, `flat` 0.02 %).
 - **3D maps now cover the whole world, with ray-traced light.** Torches, lava, shots and spells shine and throw shadows. Shapes are
   guessed from where one can walk, so some are wrong. The light also works on the flat
   2D picture (Depth: None). New options: Light and Rooms. New feature

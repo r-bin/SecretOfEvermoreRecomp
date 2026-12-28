@@ -485,6 +485,12 @@ Found by a fresh reviewer (2026-12-28, build `eb8671b`), not repaired and not se
 - **Outside (B, C):** beyond the side walls the ground carries the pool's frieze, the southern wall runs on without its crown past 1376; black ground behind the southern wall at 161,576 559,576 909,576;
   capitals painted three times on top of the colonnade's wall; specks at 640,217 and 735,217
 
+### 163. Hall side-wall tears at the sliding window's south edge next to floor pipes (`0x12`, `0x79`, `0x7A`)  (B)
+Found during Wave 3 of the 127-room walk audit (`2026-12-28`).
+- **Where:** `0x12` (555 tears along vertical pipe walls `x=32..48`, `80..96`, `368..384`, `416..432`, `480..496`, `528..544`), `0x79` (477 tears along `x=144..160`, `848..864`, `896..912`, `960..976`), `0x7A` (4 tears at `160,288-176,320`). (The 3 `y=192` T-junction tears in `0x3E` were a separate `Strip()` `z` bug and are repaired in `src/soe_maps3d_gutter.c:753`.)
+- **Root cause:** `Read1()` in `src/soe_maps3d_side.c:437-460` stops at `end = (w->y + w->view_h) / kM3dNode`, so where a `48`-high hall wall sits beside a `0`-high pipe floor, the wall's `z` extends 48 px past `end * kM3dNode` while the pipe column's profile stays `kDeep` (`dof = -1`), causing `Cut()` (`src/soe_maps3d_side.c:570`) to skip the side face.
+- **Experiments:** Extending `Read1()` blindly to `p->from + p->n` dropped tears to `0` across all 7 pipe rooms but added `503`/`1147` `see through` dots and `23-29 ms` frame times. Filling only `l.of[z] >= 0 && r.of[z] < 0` past `end * kM3dNode` in `M3dSideJoins()` cut tears **`1,036 -> 99`** with `0` hole/jump regressions, but still raised frame times to `14-23 ms` (`side.c` left unchanged pending a faster fix).
+
 ## Repaired
 
 | Bug | Commit |
