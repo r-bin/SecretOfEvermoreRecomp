@@ -134,6 +134,19 @@ static void Print(float x, float y, float ux, float uy, float half, float broad,
     Wake((int)x, (int)y), Wake((int)x + reach, (int)y + reach), Wake((int)x - reach, (int)y - reach), Wake((int)x + reach, (int)y - reach), Wake((int)x - reach, (int)y + reach);
 }
 
+/* Everybody was put elsewhere, and the picture stays: the prints in it come along. */
+void M3dSandMoved(int x, int y, int wide, int high, int dx, int dy)
+{
+    if (!s.high || !s.any) return;
+    for (int k = 0; k < kMaxWho; k++) s.who[k].x += (float)dx, s.who[k].row += (float)dy;
+    for (int j = 0; j < high; j++) for (int i = 0; i < wide; i++) {
+        const int a = x + i, b = y + j, c = a + dx, d = b + dy;
+        if (a < 0 || b < 0 || c < 0 || d < 0 || a >= s.w || b >= s.h || c >= s.w || d >= s.h) continue;
+        s.high[d * s.w + c] = s.high[b * s.w + a];
+        if (!(i % kBlock) && !(j % kBlock)) Wake(c, d);
+    }
+}
+
 void M3dSandTread(const M3dWorld *w, int who, float x, float row, int paws)
 {
     if (!s.any || who < 0 || who >= kMaxWho || w->w != s.w || w->h != s.h) return;

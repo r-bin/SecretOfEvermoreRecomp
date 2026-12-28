@@ -97,6 +97,7 @@ void M3dFaunaDraw(const M3dCanvas *v);
 
 void M3dSandStep(const M3dSky *sky, const M3dWorld *w, const M3dCamera *c, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, const uint16_t *cgram);
 /* Someone (`who`) stands at a map pixel; paws: four small feet instead of two. */
+void M3dSandMoved(int x, int y, int wide, int high, int dx, int dy);
 void M3dSandTread(const M3dWorld *w, int who, float x, float row, int paws);
 /* The slope of the sand at a map pixel and how deep it is pressed in; 0 where there is none. */
 int M3dSandSlope(float x, float row, float *across, float *down, float *deep);

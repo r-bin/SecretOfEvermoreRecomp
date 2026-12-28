@@ -66,7 +66,7 @@ static const uint32_t kRing = 0xA64DCE59, kCold[4] = { 0xB44644B9, 0xC33B815D, 0
 static const uint32_t kMushroom[4] = { 0xEDC89A26, 0xCC81EF98, 0x392CE08A, 0x3DA042DC };
 static const uint32_t kFace[2][3] = { { 0xE277C7D9, 0x10B0452B, 0x2D118FB4 }, { 0x0D51FDF0, 0xA9623D61, 0x4E6FD215 } };
 static const uint8_t kHole[2][16] = { { 16, 16, 16, 16, 16, 16, 12, 11, 10, 10, 10, 10, 10, 10, 10, 10 }, { 10, 12, 13, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16 } };
-enum { kPartMushroom = 20, kPartFace /* and below it */, kPartBush = 30, kPartFern = 40 /* and the eight cells after it */, kPartTuft = 50, kPartInGround, kMushroomFoot = 12 /* rows */ };
+enum { kPartMushroom = 20, kPartFace /* and below it */, kPartBush = 30, kPartFern = 40 /* and the eight cells after it */, kPartTuft = 50, kPartInGround, kPartStone = 60, kMushroomFoot = 12 /* rows */ };
 
 /* What of a cell is taken out: the dots of one word, the way the cell shows it. */
 typedef struct Mask { uint16_t word, body[16], shadow[16]; uint8_t fill[256]; int part; uint8_t rects, rect[4][4]; uint32_t seen; } Mask;
@@ -278,6 +278,7 @@ void M3dPropsFind(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint
     s_masks = s_ferns = s_gourds = s_bushes = s_crystals = s_flowers = s_blossoms = s_hearths = 0;
     if (!Room((size_t)cells)) return;
     memset(s_cell[0], 0, (size_t)cells), memset(s_cell[1], 0, (size_t)cells), memset(s_pit, 0, (size_t)cells), memset(s_bare, 0, (size_t)cells);
+    M3dStonesBegin(w);
     if (w->veil) return;
     for (int c = 0; c < cells; c++)
         for (int k = w->apart; k < 2; k++) {      /* a BG1 that scrolls by itself is no part of the ground */
@@ -304,6 +305,9 @@ void M3dPropsFind(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint
             }
             if (!k && is == kColumn && !(word & 0xC000) && c % cw + 3 < cw && s_columns < kMaxColumns)
                 s_column[s_columns].x = c % cw * 16, s_column[s_columns].y = c / cw * 16, s_column[s_columns++].ground = 0;
+            const int stone = k ? 0 : M3dStony(is), dune = k && (word & 0xC000) == 0x4000 ? M3dDuneTile(is) : 0;
+            if (stone) M3dStonesAt(c, stone);
+            if (dune) M3dDunesAt(c, dune);
             const int left = word & 0x4000 ? c - 2 : c;
             if (!k && is == kBushy && !(word & 0x8000) && left >= 0 && left % cw + 2 < cw && left / cw + 2 < w->cells_h && s_bushes < kMaxBushes) {
                 for (int q = 0; q < 9; q++) { const int at = left + q % 3 + q / 3 * cw; s_cell[0][at] = (uint8_t)BushMask(vram, tiles, w->bg1[at], 0); }
@@ -355,6 +359,8 @@ void M3dPropsFind(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint
             if (!k && is == kRing && s_hearths < kMaxHearths)
                 s_hearth[s_hearths++] = (M3dHearth){ 0x100000 + c, (float)(c % cw * 16 + 34), (float)(c / cw * 16 + 27), 0, 9, 1, 1 };
         }
+    M3dStonesFind(w, vram, tiles1);
+    for (int c = 0; c < cells; c++) if (M3dStonesHave(c)) s_cell[0][c] = (uint8_t)BushMask(vram, tiles1, w->bg1[c], kPartStone - kPartBush);
     for (int i = 0; i < s_hearths; i++) {
         const int c = (int)(s_hearth[i].row / 16 - 1) * cw + (int)s_hearth[i].x / 16;
         if (c >= 0 && c < cells && (s_pit[c] || (c && s_pit[c - 1]))) s_hearth[i].burns = 0;
@@ -434,7 +440,7 @@ int M3dPropsNode(const M3dWorld *w, int node)
     for (int i = 0; i < s_pyramids; i++) if (x >= s_pyramid[i].x && y >= s_pyramid[i].y && x < s_pyramid[i].x + kPyramid && y < s_pyramid[i].y + kPyramid) return 2;
     for (int i = 0; i < s_columns; i++)
         if (InColumn(i, x + 1, y + 1) || InColumn(i, x + 2, y + 2)) return w->walk[node + (s_column[i].x + 4 - x) / kM3dNode] ? 2 : 1;
-    return 0;
+    return M3dStonesNode(w, node);
 }
 
 /* ---- where they stand ---- */
@@ -463,6 +469,7 @@ void M3dPropsRings(M3dWorld *w)
 void M3dPropsStand(M3dWorld *w)
 {
     const int gw = w->nodes_w;
+    M3dStonesStand(w);
     for (int n = 0; n < s_gourds; n++) {
         const int x0 = s_gourd[n].x, y0 = s_gourd[n].y;
         const float ground = s_gourd[n].ground = M3dWorldLevel(w, x0 + kGourd / 2, y0 + kGourd + 2 < w->h ? y0 + kGourd + 2 : w->h - 1);
@@ -776,6 +783,7 @@ void M3dPropsModel(const M3dWorld *w, M3dModel *m, int texture)
         if (s_fern[n].x < x1 && s_fern[n].x + 48 > w->x && s_fern[n].y < y1 && s_fern[n].y + 48 > w->y) Fern(m, n);
     for (int n = 0; n < s_crystals; n++)
         if (s_crystal[n].x < x1 && s_crystal[n].x + 32 > w->x && s_crystal[n].y < y1 && s_crystal[n].y + s_crystal[n].tall > w->y) Crystal(m, n);
+    M3dStonesModel(w, m);
     for (int n = 0; n < s_flowers; n++) {
         const float u0 = s_flower[n].x0, u1 = s_flower[n].x1, v0 = s_flower[n].y0, v1 = s_flower[n].y1, h = s_flower[n].ground, z = v1 + h + 1, tall = v1 - v0 + 1;
         if (u0 >= (float)x1 || u1 <= (float)w->x || v0 >= (float)y1 || v1 <= (float)w->y) continue;

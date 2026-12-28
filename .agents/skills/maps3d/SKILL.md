@@ -38,6 +38,8 @@ Never write a room number into the C code to repair one room. The only two rooms
 | `src/soe_maps3d_terrace.c` | floors, ramps and cliffs without stairs, heights by colour, grass one can cut | [terraces.md](../../../docs/renderer/terraces.md) |
 | `src/soe_maps3d_body.c` | the giant bug of `0x67` and the rocks round it, by colour | [giants.md](../../../docs/renderer/giants.md) |
 | `src/soe_maps3d_props.c` | gourds, flowers, mushrooms, fire pits: drawings taken off the sheets | [props.md](../../../docs/renderer/props.md) |
+| `src/soe_maps3d_stones.c` | loose stones, skulls, rocks as bodies on their own row; dunes | [props.md](../../../docs/renderer/props.md), *Loose stones* |
+| `src/soe_maps3d_endless.c` | the desert that goes round | [world.md](../../../docs/renderer/world.md), *Endless ground* |
 | `src/soe_maps3d_panel.c` | flat pieces on a plane of their own: people, buttresses, statues, trees | [panels.md](../../../docs/renderer/panels.md) |
 | `src/soe_maps3d_hall.c` | rooms stamped into one block of stone | [halls.md](../../../docs/renderer/halls.md) |
 | `src/soe_maps3d_side.c` | the sides nobody painted: closes a block's net, paint round the corner, `Side` lines | [sides.md](../../../docs/renderer/sides.md) |

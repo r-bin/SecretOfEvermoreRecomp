@@ -179,6 +179,26 @@ walls became floor and halls changed their storey in the middle of a scene. So w
 **People glide to a new floor**, 5 pixels a frame (`Stand` in `src/soe_maps3d.c`): over a sill the shape has and the picture has not, and when a room is measured under them. Whoever moved
 24 pixels in one frame was put there and does not glide.
 
+**What nobody sees can wait.** A script may change cells far away while someone walks. The room is measured again only when a changed cell comes within 48 pixels of the picture
+(`later` in `M3dWorldUpdate`), and then once for all of them. Cells that are level floor already are not asked at all when a script opens them.
+
+**The room on the screen, or not yet?** While a room is loaded, WRAM has the new map and VRAM still the old picture. The mod draws a room only when at least 90 % of the cells on screen are those of
+its map (`GridIsShown`). Once shown, and until the screen goes dark, 40 % are enough: scripts repaint parts of a room in another order than the picture follows.
+
+## Endless ground
+
+**Why.** The desert `0x1B` has no end: whoever walks towards a border comes out at the other one. The game does it with a screen teleport of 1024 pixels in the middle of a step, a command only this
+room uses. In 3D the ground was gone after the first one, and the black beyond the map could be seen before it.
+
+**What the game does.** The step-on triggers lie at rows 33 and 103 and at columns 4 and 77. The map holds enough of the desert twice that the picture is the same after the jump: the copies lie 64 cells apart
+from west to east, but only **63 rows from north to south, while the jump is 64**, and the game does not paint the screen again. So for a while up to a fifth of the cells on screen are not those of the map, and
+the rule above took the room for one not loaded yet. `$22FC` counts the turns to the north: at 17 the borders let one through, and the real north with the pyramids follows; walking south at 0 leads out.
+`$22FD` counts east and west.
+
+**What the mod does** (`src/soe_maps3d_endless.c`, a line `Endless` in `soe_maps3d_rough.inc`). It builds a world 104 cells wide out of the map's own pieces, periodic in both directions, without the black
+round it (`M3dEndlessCell`). Until the 17th turn the pieces with the pyramids are plain desert like the rest. `GoRound` moves everything that has a place by the same 1024 pixels in the frame of the jump: the camera's
+glide, the lights, the footprints (`M3dSandMoved`). One walks for minutes and sees no seam.
+
 ## Known faults
 
 - Heights are a guess: a pit no line of §4 names rises like a wall, a table is a block, stairs are a ramp, curtains are wavy.

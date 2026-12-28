@@ -13,6 +13,9 @@ The mod [3D maps](../mods/maps3d.md) takes them out of the sheets and lets them 
 | Urns with two handles, wide pots with a lid, the metal bowls of act 4 | round like gourds, the same body wherever one stands. Each look of a kind (closed, open) is named in `kVessels`: a look nobody named is a piece of ground, and rock and floor beside it moved when it was opened | the floor goes on; behind an altar only the upper half shows |
 | Chests | a front, a flat lid as deep as it is drawn; the open lid stands on the back edge | the floor and the wall go on |
 | The small pyramids of `0x06` `0x55` `0x64` | four sides that meet in a point; the two backs get the dots of the fronts, darker | the ground of BG2 |
+| Loose stones: rubble, flat boulders, skulls, ribs (`0x05` `0x06` `0x1B` `0x2B` `0x2F` `0x4F` `0x64` `0x68`) | see [Loose stones](#loose-stones) | the ground of BG2 |
+| The upright rock of the desert | a level top, a round front and two sides, 28 pixels high | the same |
+| The dunes of `0x1B`, drawn on BG2 | the sand itself rises to their crest, 11 pixels at most: long and gentle on one side, short and steep on the other | – |
 | The great round column with two flames, in `0x29` `0x2A` `0x2C` `0x2D` | seven rings, each an ellipse as wide and deep as drawn, under a round black lid (`Column`). Its back gets the front's dots, darker; a foot no picture shows, behind the next column's top, gets those of the shaft. Its flames burn before it and it throws a shadow | what lies to its left goes on behind it |
 | A tuft of dry grass (`0x2F`) | an upright cutout | sand |
 | Flower | an upright cutout, as characters are: petals and the dark dots between them | leaves, filled in from the same tile |
@@ -71,6 +74,17 @@ colours are undergrowth, the others the grass one walks on. In `0x1F` all of the
 
 **Who lives in the well** (`0x6D`, `src/soe_maps3d_boss.c`). The boss is a drawing on BG1. It stands upright on its lowest row, and each of its parts (`Body`: shell, neck, claws, head) swells out by
 itself, bright paint a little more. The parts share one trunk that runs from the middle of one to the middle of the next, so no water shows between them. Behind its back the sheet is cut. The `Grate` lies level, 12 pixels above the water, and who walks there walks on it.
+
+## Loose stones
+
+**Why.** Pebbles are drawings on BG1 with air around them. A sheet is lifted by the tile, so a scatter of stones rose in a slope, hung in the air and threw a long shadow far from itself: the owner saw a desert whose
+whole decoration floated (2026-12-28).
+
+`src/soe_maps3d_stones.c` finds the tiles by their graphics and joins their dots to pieces that hang together. Each piece is a body of its own on **its own lowest row**, as deep as it is wide (8 pixels at most), its middle nearer
+than its edge. Pieces of 9 by 9 pixels and more stop the light; a pebble would only lie in its own shadow.
+
+**Only what lies on ground is loose.** The same drawings are painted into cliffs, where they are rock. A group of such tiles counts when there is at least as much open ground on and round it as it has neighbours; the upright rock must be
+whole (its tiles also build the round pillars of `0x1F`) and have open ground on half of its sides. Without this, a level hole opened in the cliffs of `0x07`, and the cliff of `0x2F` bent.
 
 ## Known faults
 

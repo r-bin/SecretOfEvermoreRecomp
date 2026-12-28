@@ -1736,11 +1736,26 @@ static void ReadDots(const uint16_t *vram, uint32_t tiles1, uint32_t tiles2)
 }
 
 /* Does a cell let somebody through now, in more places than before? */
-static int Opens(uint16_t was, uint16_t is)
+static int Opens(const M3dWorld *w, int cell, uint16_t is)
 {
+    const uint16_t was = w->collision[cell];
+    if (was == is) return 0;
+    /* What is level floor already becomes nothing else (the desert's hidden doors). */
+    int floor = 0;
+    for (int k = 0; k < 16; k++) { const int i = (cell / w->cells_w * 4 + (k >> 2)) * w->nodes_w + cell % w->cells_w * 4 + (k & 3); floor += w->ground[i] == kM3dFloor && w->low[i] == w->low[(cell / w->cells_w * w->nodes_w + cell % w->cells_w) * 4]; }
+    if (floor == 16) return 0;
     for (int y = 1; y < 16; y += 2)
         for (int x = 1; x < 16; x += 2) if (SoeCollisionSolid(Blocks(was), x, y) && !SoeCollisionSolid(Blocks(is), x, y)) return 1;
     return 0;
+}
+
+/* What WRAM says of a cell. */
+typedef struct M3dCell { uint16_t stamp, one, two, way; } M3dCell;
+static M3dCell CellNow(const M3dRough *endless, const uint8_t *wram, int cw, int ch, int x, int y)
+{
+    const int i = endless ? M3dEndlessCell(endless, wram, cw, ch, x, y) : y * cw + x;
+    const uint16_t stamp = W(wram, kBank7F + 2u * (uint32_t)(i < 0 ? 0 : i));
+    return stamp > 0xFFFA ? (M3dCell){ stamp, 0, 0, 0 } : i < 0 ? (M3dCell){ stamp, 0, 0, 0 } : (M3dCell){ stamp, W(wram, kBank7F + stamp), W(wram, kBank7F + stamp + 2u), W(wram, kBank7F + stamp + 4u) };
 }
 
 int M3dWorldUpdate(M3dWorld *w, int room, const uint8_t *wram, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2,
@@ -1749,29 +1764,37 @@ int M3dWorldUpdate(M3dWorld *w, int room, const uint8_t *wram, const uint16_t *v
     int next = 0;
     const M3dRough *line = M3dRoughOf(room, &next);
     if ((line && line->kind == kRoughPicture) || wram[kCameraMode] == kPanorama) return 0;
-    const int cw = wram[kCellsW], ch = W(wram, kCellsH);
-    if (cw < 15 || ch < 13 || cw > kMaxSide || ch > kMaxSide || cw * ch > 0x8000 || !Resize(w, cw, ch)) return 0;       /* the grid lies in one bank */
-    const uint32_t cut = (uint32_t)(cw * ch * 2 + 8 * M3dGrassKinds(room));      /* the kinds of cells follow the grid, 8 bytes each */
-    int other = 0;
+    const int map_w = wram[kCellsW], ch = W(wram, kCellsH);
+    const M3dRough *endless = M3dEndlessOf(room);
+    const int cw = endless ? endless->colours : map_w;
+    if (map_w < 15 || ch < 13 || map_w > kMaxSide || ch > kMaxSide || map_w * ch > 0x8000 || !Resize(w, cw, ch)) return 0;       /* the grid lies in one bank */
+    const uint32_t cut = (uint32_t)(map_w * ch * 2 + 8 * M3dGrassKinds(room));      /* the kinds of cells follow the grid, 8 bytes each */
+    int other = 0, near = 0;
     for (int i = 0; i < cw * ch; i++) {
-        const uint16_t stamp = W(wram, kBank7F + 2u * (uint32_t)i);
-        if (stamp > 0xFFFA) return 0;
-        other += w->bg1[i] != W(wram, kBank7F + stamp) || w->bg2[i] != W(wram, kBank7F + stamp + 2u);
+        const M3dCell c = CellNow(endless, wram, map_w, ch, i % cw, i / cw);
+        if (c.stamp > 0xFFFA) return 0;
+        const int painted = w->bg1[i] != c.one || w->bg2[i] != c.two, x = i % cw * 16, y = i / cw * 16;
+        other += painted;
+        near += (painted || Opens(w, i, c.way)) && x + 16 > w->soon[0] && y + 16 > w->soon[1] && x < w->soon[2] && y < w->soon[3];
     }
     /* A script that shuts a way behind somebody changes no picture, so it changes no shape either: rock does not grow out of a painted floor. One that
      * opens a way does: somebody walks there now. With many other tiles it is another map, not a script. */
     const int same = w->room == room && other * 8 < cw * ch;
+    /* Nobody sees it: it can wait. Measuring takes the time of several frames, and one time does for all that changes until somebody comes near. */
+    const int later = w->room == room && !near;
     w->why.painted = w->why.opened = 0;
     uint32_t hash = 0x811C9DC5u;
     for (int i = 0; i < cw * ch; i++) {
-        const uint16_t stamp = W(wram, kBank7F + 2u * (uint32_t)i), one = W(wram, kBank7F + stamp), two = W(wram, kBank7F + stamp + 2u), now = W(wram, kBank7F + stamp + 4u);
-        const int painted = w->bg1[i] != one || w->bg2[i] != two, opened = !painted && Opens(w->collision[i], now);
-        if (same && painted) w->why.painted++, w->why.at = i;
-        if (same && opened) w->why.opened++, w->why.at = i;
-        if (!same || painted || opened) w->collision[i] = now;
-        w->grass[i] = stamp < cut;
-        w->bg1[i] = one, w->bg2[i] = two;
-        hash = (hash ^ (uint32_t)(one | two << 16)) * 0x01000193u;
+        if (!later) {
+            const M3dCell c = CellNow(endless, wram, map_w, ch, i % cw, i / cw);
+            const int painted = w->bg1[i] != c.one || w->bg2[i] != c.two, opened = !painted && Opens(w, i, c.way);
+            if (same && painted) w->why.painted++, w->why.at = i;
+            if (same && opened) w->why.opened++, w->why.at = i;
+            if (!same || painted || opened) w->collision[i] = c.way;
+            w->grass[i] = c.stamp < cut;
+            w->bg1[i] = c.one, w->bg2[i] = c.two;
+        }
+        hash = (hash ^ (uint32_t)(w->bg1[i] | w->bg2[i] << 16)) * 0x01000193u;
         hash = (hash ^ (uint32_t)(w->collision[i] | w->grass[i] << 16)) * 0x01000193u;
     }
     w->shift_x = shift_x, w->shift_y = shift_y;

@@ -113,12 +113,13 @@ int M3dShapeBack(int room, int *next, float v[6]);
  * dots wide, is in its middle and ends above the sill, which is `colours` rows high. v: as a window's.
  * In a hall a floor that floats, a plate that stairs lead up to: nothing holds it up, and from its southern edge the floor below goes on under it, in its shadow.
  * Ground on which a fire burns all along: a wide soft warmth lies round it, v hundredths strong, 0 as 1 (soe_maps3d_lava.c).
+ * One turn of a ground that repeats (soe_maps3d_endless.c): from the v-th turn to the north on the map's own north lies behind it; `colours`: how many cells wide the world is made.
  * `colours`: the line speaks only of cells painted with these palettes, bit 0 the first; 0: of all. */
 enum { kRoughTall, kRoughDrop, kRoughLow, kRoughFace, kRoughPicture, kRoughSky, kRoughSparks, kRoughFlat,
        kRoughCliff, kRoughLevel, kRoughRamp, kRoughRampEast, kRoughRampWest, kRoughGrass, kRoughRock, kRoughThing, kRoughRampNorthWest, kRoughRampNorthEast,
        kRoughPipe, kRoughFoot, kRoughTar, kRoughPost, kRoughPlane, kRoughShade, kRoughDip, kRoughPit, kRoughHall, kRoughSide, kRoughCut, kRoughEdge, kRoughGap, kRoughWindow, kRoughBlock, kRoughCard, kRoughBody, kRoughGrate, kRoughWell, kRoughTube,
        kRoughGiant, kRoughShell, kRoughLeg, kRoughLimb,
-       kRoughShine, kRoughBeam, kRoughAcid, kRoughTree, kRoughHeaven, kRoughLit, kRoughSlit, kRoughBall, kRoughRod, kRoughSlab, kRoughBlaze };      /* soe_maps3d_body.c */
+       kRoughShine, kRoughBeam, kRoughAcid, kRoughTree, kRoughHeaven, kRoughLit, kRoughSlit, kRoughBall, kRoughRod, kRoughSlab, kRoughBlaze, kRoughEndless };      /* soe_maps3d_body.c */
 typedef struct M3dRough { uint8_t room, kind; int16_t x0, y0, x1, y1, v; uint8_t colours; } M3dRough;
 const M3dRough *M3dRoughOf(int room, int *next);      /* the next line of this room after *next (start at 0), or NULL */
 
@@ -192,6 +193,7 @@ typedef struct M3dWorld {
     int news, waited;            /* a graphic was seen to move since the last measuring; frames since then */
     uint8_t *moving;             /* per cell: kM3dStirs or more when its graphic changed since the room was entered */
     int shift_x, shift_y;        /* BG1 scrolls ahead of BG2 by this much now: a canopy nearer than the ground */
+    int soon[4];                 /* what may come into the picture soon, x0 y0 x1 y1: what a script changes beyond it waits */
     int bands;                   /* the room changes its scroll down the screen (drifting clouds, fixed peaks, drifting mist): */
     struct { int y, shift[2]; } band[kM3dMaxBands];   /* from this row of the room on, BG1 and BG2 are this far ahead */
     uint8_t wet[128];            /* the colours of this room's water: what tells it from the shore in one tile (M3dWet) */
@@ -245,6 +247,11 @@ float M3dRodsClear(const M3dRods *of, float px, float py, float pz, float dx, fl
 float M3dRodsHang(float px, float py, float pz, float nx, float ny, float nz);
 
 /* Reads the room; 0 when WRAM holds none. Shapes are measured again when the grid or the set of moving graphics changed. */
+const M3dRough *M3dEndlessOf(int room);      /* the ground without an end in this room, or NULL */
+int M3dEndlessCell(const M3dRough *l, const uint8_t *ram, int cw, int ch, int x, int y);
+int M3dEndlessShift(const M3dRough *l, const uint8_t *ram, int middle_x, int middle_y);
+int M3dEndlessNear(int at, int middle, int turn);
+
 int M3dWorldUpdate(M3dWorld *w, int room, const uint8_t *wram, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2,
                    const uint16_t *cgram, int shift_x, int shift_y);
 /* The model of the piece around the screen. */

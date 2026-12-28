@@ -8,6 +8,18 @@
 #include "soe_maps3d_world.h"
 
 /* Which props the room has, and where a fire smokes. After the room's tiles are read. */
+/* Loose stones and dunes (soe_maps3d_stones.c). M3dStony: 0, or which of its drawings this is; so M3dDuneTile. The props' own steps call the rest. */
+int M3dStony(uint32_t graphic);
+int M3dDuneTile(uint32_t graphic);
+void M3dStonesBegin(const M3dWorld *w);
+void M3dStonesAt(int cell, int part);
+void M3dDunesAt(int cell, int part);
+void M3dStonesFind(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1);
+int M3dStonesHave(int cell);
+void M3dStonesStand(M3dWorld *w);
+int M3dStonesNode(const M3dWorld *w, int node);
+void M3dStonesModel(const M3dWorld *w, M3dModel *m);
+
 void M3dPropsFind(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2);
 /* Once per frame, before painting: what the game redrew of the live ones, a mushroom that grows, a face in a hole. */
 void M3dPropsLook(const uint16_t *vram, uint32_t tiles2);

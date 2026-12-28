@@ -293,6 +293,7 @@ typedef struct Owners { int count; Owner o[kMaxOwners]; } Owners;
 
 static struct {
     int ready, room, scroll_x, scroll_y;
+    int loop_x;                       /* an endless ground: the world lies this far beside the game's map (soe_maps3d_endless.c) */
     int veil, veil_x, veil_y;    /* BG1 is darkness over the picture, scrolled by this much */
     int shift_x, shift_y;             /* BG1's scroll less BG2's */
     int bands;                        /* where the room changes both down the screen: from which line of the field on, how far ahead */
@@ -307,6 +308,7 @@ static struct {
 } s_now;
 
 static Owners s_next_owners;      /* read now, in the picture one frame later (soe_ws_sprites.c, Timing) */
+static int s_on = -1;             /* the room on screen since the last dark moment */
 static int s_lightable;           /* the heights that stop rays are this room's */
 static int s_scale = 1, s_frame_w = 256, s_frame_ok;
 
@@ -375,6 +377,24 @@ void SoeMaps3dPrepareFrame(int drawable_h, int frame_w, int frame_h)
     if (s_scale > kMaxScale) s_scale = kMaxScale;
 }
 
+/* On a ground without an end the picture and everybody in it move to where the world has room on both sides, and a step over a border takes along what lies there. */
+static void GoRound(void)
+{
+    static int room = -1, was_x, was_y;
+    const M3dRough *l = M3dEndlessOf(s_now.room);
+    if (!l) { room = -1; return; }
+    const int wide = l->x1 - l->x0, high = l->y1 - l->y0, x = s_now.scroll_x + 128, y = s_now.scroll_y + kLines / 2;
+    s_now.loop_x = M3dEndlessShift(l, g_ram, x, y), s_now.scroll_x += s_now.loop_x;
+    for (int k = 0; k < s_now.owners.count; k++) {
+        Owner *o = &s_now.owners.o[k];
+        o->x = (int16_t)M3dEndlessNear(o->x, x + s_now.loop_x, wide);
+        if (abs(o->y - y) > high * 3 / 4) o->y = (int16_t)M3dEndlessNear(o->y, y, high);
+    }
+    const int dx = M3dEndlessNear(was_x, s_now.scroll_x, wide) - was_x, dy = M3dEndlessNear(was_y, s_now.scroll_y, high) - was_y;
+    if (room == s_now.room && (dx || dy)) M3dSandMoved(was_x - 128, was_y - 64, 512, kLines + 128, dx, dy);
+    room = s_now.room, was_x = s_now.scroll_x, was_y = s_now.scroll_y;
+}
+
 /* A room may change its scroll at fixed lines, by an interrupt ($90:9C3B): the volcano's peaks stand still while the clouds
  * above and the mist below them drift. The registers then hold the last band's value until the first interrupt, so they say nothing
  * here: the list for the coming frame does (lines, then BG1's scroll for each, then BG2's; the first
@@ -433,6 +453,7 @@ void SoeMaps3dBeginFrame(void)
     s_now.ready = 0;
     s_drawn = 0;
     if (!g_ppu || !Enabled()) return;
+    if (g_ppu->inidisp & 0x80 || !(g_ppu->inidisp & 15)) s_on = -1;
     if (BeginFlight()) return;
     s_now.owners = s_next_owners;
     ReadOwners(&s_next_owners);
@@ -443,9 +464,10 @@ void SoeMaps3dBeginFrame(void)
     s_now.veil = IsVeil(), s_now.veil_x = g_ppu->hScroll[0], s_now.veil_y = g_ppu->vScroll[0] + 1;
     s_now.scroll_x = DrawnScroll(g_ppu->hScroll[1], W(kScrollBg2H));
     s_now.scroll_y = DrawnScroll(g_ppu->vScroll[1], W(kScrollBg2V)) + 1;      /* line 0 of the field is scanline 1 */
-    s_now.shift_x = DrawnScroll(g_ppu->hScroll[0], W(kScrollBg1H)) - s_now.scroll_x;
+    s_now.shift_x = DrawnScroll(g_ppu->hScroll[0], W(kScrollBg1H)) - s_now.scroll_x, s_now.loop_x = 0;
     s_now.shift_y = DrawnScroll(g_ppu->vScroll[0], W(kScrollBg1V)) + 1 - s_now.scroll_y;
     ReadBands();
+    GoRound();
     s_now.main = g_ppu->screenEnabled[0];
     s_now.obsel = g_ppu->obsel;
     s_now.bg3_map = PPU_bgTilemapAdr(g_ppu, 2);
@@ -478,21 +500,22 @@ static uint32_t GridHash(void)
     return h;
 }
 
-/* WRAM's grid is on screen: during a load it already holds the next room, or VRAM not yet. */
-static int GridIsShown(const uint16_t *bg1, const uint16_t *bg2, int cells_w, int cells_h)
+/* WRAM's grid is on screen: during a load it already holds the next room, or VRAM not yet. A room that was on screen a moment ago still is, for a load blanks the picture:
+ * where a script changes cells the game does not draw again (the desert's borders), WRAM is right and the picture is late. */
+static int GridIsShown(int cells_w, int cells_h, int before)
 {
     int cells = 0, same = 0;
     for (int y = 0; y < kLines; y += 16)
         for (int x = 0; x < 256; x += 16) {
-            const int cx = (s_now.scroll_x + x) >> 4, cy = (s_now.scroll_y + y) >> 4;
+            const int cx = (s_now.scroll_x - s_now.loop_x + x) >> 4, cy = (s_now.scroll_y + y) >> 4;
             if (cx < 0 || cy < 0 || cx >= cells_w || cy >= cells_h) continue;
-            const int at = (cy & 31) * 32 + (cx & 31), i = cy * cells_w + cx;
-            const int ax = (s_now.scroll_x + s_now.shift_x + x) >> 4, ay = (s_now.scroll_y + s_now.shift_y + y) >> 4;
-            const int one = s_now.veil || ax < 0 || ay < 0 || ax >= cells_w || ay >= cells_h || s_now.vram[(ay & 31) * 32 + (ax & 31)] == bg1[ay * cells_w + ax];
+            const uint32_t two = 0x10000u + W(0x10000u + 2u * (uint32_t)(cy * cells_w + cx)) + 2u;
+            const int ax = (s_now.scroll_x - s_now.loop_x + s_now.shift_x + x) >> 4, ay = (s_now.scroll_y + s_now.shift_y + y) >> 4;
+            const int one = s_now.veil || ax < 0 || ay < 0 || ax >= cells_w || ay >= cells_h || s_now.vram[(ay & 31) * 32 + (ax & 31)] == W(0x10000u + W(0x10000u + 2u * (uint32_t)(ay * cells_w + ax)));
             cells++;
-            same += one && s_now.vram[0x400 + at] == bg2[i];
+            same += one && s_now.vram[0x400 + (cy & 31) * 32 + (cx & 31)] == W(two);
         }
-    return cells >= 64 && same * 10 >= cells * 9;
+    return cells >= 64 && same * 10 >= cells * (before ? 4 : 9);
 }
 
 static int Log(void) { const char *v = getenv("SOE_MAPS3D_LOG"); return v && atoi(v); }
@@ -530,7 +553,7 @@ static unsigned Bare(void)
 static int UpdateHandmade(void)
 {
     if (!M3dProfileOf(s_now.room)) return 0;
-    if (!M3dReadRoom(&s_scene, g_ram) || !GridIsShown(s_scene.bg1, s_scene.bg2, s_scene.cells_w, s_scene.cells_h)) return 0;
+    if (!M3dReadRoom(&s_scene, g_ram) || !GridIsShown(s_scene.cells_w, s_scene.cells_h, 0)) return 0;
     M3dReadDots(&s_scene, s_now.vram, s_now.tiles1, s_now.tiles2);
     const uint32_t hash = GridHash();
     const int same = s_built.room == s_now.room && s_built.hash == hash;
@@ -565,6 +588,7 @@ static void FindFigures(void);
 /* The model this frame shows; 0 leaves the frame to the game. */
 static int UpdateModel(void)
 {
+    enum { kSoon = 48 };     /* pixels: this far beyond what is drawn a change of the map is taken over */
     const int every = EveryRoom(), light = Light() != kLightOff || Lamps();
     s_world.water = every && Water();
     s_world.smoke = every && Smoke();
@@ -578,9 +602,14 @@ static int UpdateModel(void)
     const int level = Distance() <= 0 && M3dProfileOf(s_now.room);
     const unsigned before = s_world.measured;
     const uint64_t start = SDL_GetPerformanceCounter();
+    /* The camera sees further than the game's screen where the ground tilts away. */
+    const int extra = (s_frame_w - 256) / 2, side = 80 + extra / 4, all = Whole();
+    const int part[4] = { all ? 0 : s_now.scroll_x - extra - side, all ? 0 : s_now.scroll_y - 112, all ? 0x7FFF : s_now.scroll_x + 256 + extra + side, all ? 0x7FFF : s_now.scroll_y + kLines + 72 };
+    for (int k = 0; k < 4; k++) s_world.soon[k] = part[k] + (k < 2 ? -kSoon : kSoon);
     const int world = (every || light || level || View() != kM3dArt) &&
                       M3dWorldUpdate(&s_world, s_now.room, g_ram, s_now.vram, s_now.tiles1, s_now.tiles2, s_now.cgram, s_now.shift_x, s_now.shift_y) &&
-                      GridIsShown(s_world.bg1, s_world.bg2, s_world.cells_w, s_world.cells_h);
+                      GridIsShown(g_ram[kCellsW], W(kCellsW + 2), s_on == s_now.room);
+    s_on = world ? s_now.room : -1;
     if (Log() && s_world.measured != before)
         fprintf(stderr, "[maps3d] room $%02X: measured in %.1f ms, %d cells painted, %d opened, the last at %d,%d\n", s_now.room, 1000.0 * (double)(SDL_GetPerformanceCounter() - start) / (double)SDL_GetPerformanceFrequency(),
                 s_world.why.painted, s_world.why.opened, s_world.why.at % s_world.cells_w * 16, s_world.why.at / s_world.cells_w * 16);
@@ -594,12 +623,9 @@ static int UpdateModel(void)
             fprintf(stderr, "[maps3d] room $%02X left flat: layers apart by %d,%d, %d x %d cells\n", told = s_now.room, s_now.shift_x, s_now.shift_y, g_ram[kCellsW], W(kCellsW + 2));
         return 0;
     }
-    /* The camera sees further than the game's screen where the ground tilts away. */
-    const int extra = (s_frame_w - 256) / 2, side = 80 + extra / 4;
     s_world.flat = Distance() <= 0, s_world.shadows = light && Light() != kLightOff;
-    const int all = Whole();
     if (!M3dWorldModel(&s_world, &s_world_model, s_now.vram, s_now.tiles1, s_now.tiles2, &s_now.colours,
-                       all ? 0 : s_now.scroll_x - extra - side, all ? 0 : s_now.scroll_y - 112, all ? s_world.w : s_now.scroll_x + 256 + extra + side, all ? s_world.h : s_now.scroll_y + kLines + 72)) return 0;
+                       part[0], part[1], all ? s_world.w : part[2], all ? s_world.h : part[3])) return 0;
     s_shown = &s_world_model;
     s_back = 0xFF000000u;
     return 1;
@@ -1484,18 +1510,18 @@ static uint32_t s_followed;      /* the one the game's camera follows: the Boy, 
 /* Where the game's camera is going ($90:9E93): to the place a script names, or just so far that the one it follows is inside its dead zone, within the room's box. */
 static void WhereTo(M3dFilm *f)
 {
-    const int at[2] = { (int16_t)W(kCameraX), (int16_t)W(kCameraY) }, him[2] = { (int)f->x, (int)f->y }, size[2] = { 256, kLines };
+    const int at[2] = { (int16_t)W(kCameraX) + s_now.loop_x, (int16_t)W(kCameraY) }, him[2] = { (int)f->x, (int)f->y }, size[2] = { 256, kLines }, aside[2] = { s_now.loop_x, 0 };
     int to[2] = { f->to_x, f->to_y };
     /* Another camera is at work, or the picture moves at another speed than the camera (the arena from above). A pan makes eight pixels a frame at most. */
     if (abs(f->scroll_x - at[0]) > 8 + abs((int16_t)W(kQuake)) || abs(f->scroll_y - at[1]) > 8 + abs((int16_t)W(kQuake + 2))) return;
     f->shake_x = f->scroll_x - at[0], f->shake_y = f->scroll_y - at[1], f->scroll_x = at[0], f->scroll_y = at[1];      /* what is left is a quake */
     if (f->to_x < 0) for (uint32_t k = 0; k < 2; k++) {
-        const int before = (int16_t)W(kDeadZone + 4 * k), behind = (int16_t)W(kDeadZone + 4 * k + 2), low = (int16_t)W(kCameraBox + 2 * k), high = (int16_t)W(kCameraBox + 4 + 2 * k) - size[k];
+        const int before = (int16_t)W(kDeadZone + 4 * k), behind = (int16_t)W(kDeadZone + 4 * k + 2), low = (int16_t)W(kCameraBox + 2 * k) + aside[k], high = (int16_t)W(kCameraBox + 4 + 2 * k) + aside[k] - size[k];
         to[k] = at[k];
         if (f->boy) { if (him[k] - before < to[k]) to[k] = him[k] - before; else if (him[k] + behind - size[k] > to[k]) to[k] = him[k] + behind - size[k]; }
         to[k] = to[k] < low ? low : to[k] > high ? high : to[k];
     }
-    for (uint32_t k = 0; k < 2; k++) { const int last = (int16_t)W(kLastScroll + 2 * k); to[k] = to[k] > last ? last : to[k] < 0 ? 0 : to[k]; }
+    for (uint32_t k = 0; k < 2; k++) { const int last = (int16_t)W(kLastScroll + 2 * k) + aside[k]; to[k] = to[k] > last ? last : to[k] < aside[k] ? aside[k] : to[k]; }
     f->way_x = to[0] - at[0], f->way_y = to[1] - at[1];
     /* Who stands in the middle there: the scene is about them. The one it chose at the start of the way stays; somebody in the picture whom the game does not show is not meant. */
     static uint32_t chosen;
@@ -1520,7 +1546,7 @@ static M3dFilm Film(float distance)
 {
     const Owners *o = &s_now.owners;
     M3dFilm f = { .room = s_now.room, .scroll_x = s_now.scroll_x, .scroll_y = s_now.scroll_y, .wide = s_drawn_w, .scale = s_drawn_scale, .frames = Every(), .distance = distance,
-                  .world = s_shown == &s_world_model ? &s_world : NULL, .boy = o->count > 0, .bright = (float)s_now.brightness[31] / 255, .to_x = (int16_t)W(kScriptedCamera), .to_y = (int16_t)W(kScriptedCamera + 2) };
+                  .world = s_shown == &s_world_model ? &s_world : NULL, .boy = o->count > 0, .bright = (float)s_now.brightness[31] / 255, .to_x = (int16_t)W(kScriptedCamera) < 0 ? (int16_t)W(kScriptedCamera) : (int16_t)W(kScriptedCamera) + s_now.loop_x, .to_y = (int16_t)W(kScriptedCamera + 2) };
     int k = o->count - 1;
     while (k > 0 && (o->o[k].shot || o->o[k].id != W(kFollowed))) k--;
     s_followed = f.boy ? o->o[k].id : 0;

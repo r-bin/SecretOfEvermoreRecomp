@@ -30,6 +30,8 @@ ours. A new wish gets a line here in the same commit that carries it out.
 | Every tile has a height and, where we know it, a form. A bush does not block light like a tree | [tiles.md](tiles.md) |
 | Carts, tubs and pillars are whole, solid things; a wall is a wall and no triangles, with the hidden passage inside it; walls beside water go on below its surface (2026-12-28) | *Cutouts*, the same; [halls.md](../renderer/halls.md) |
 | Fire may have depth, though the game draws it flat, and it throws bright light (2026-12-28) | *A burning trench* in [light.md](../renderer/light.md), `burns` in [faces.md](../renderer/faces.md) |
+| Stones, skulls and rocks lie on the ground, nothing of the decoration floats; stones are bodies, dunes rise a little (2026-12-28) | *Loose stones* in [props.md](../renderer/props.md) |
+| The desert has no end in 3D either: no black border, no jump, no flat picture where the game starts it over (2026-12-28) | *Endless ground* in [world.md](../renderer/world.md) |
 | A tree is one thing, trunk and crown together | `map-separator` |
 
 ## Walls and buildings

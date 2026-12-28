@@ -182,7 +182,7 @@ An entry:
 - **Proof:** sheets 1a-a-p, 1a-a-p-2
 - **Likely cause:** as bug 33: one pillar, many heights
 
-### 48. Sand beyond the room's border has a row of black holes  (B)
+### 48. Sand beyond the room's border has a row of black holes  (B, repaired 2026-12-28: *Endless ground* in [world.md](../renderer/world.md))
 - **Where:** `0x1B` at 0 to 25,540 to 680 (stand at 116,696, 156,428)
 - **2D shows / 3D shows:** plain black outside the room / sand goes on, with a ladder of black quads in it
 - **Proof:** sheet 1b-a-p
@@ -194,7 +194,7 @@ An entry:
 - **Proof:** sheet 1c-a-p
 - **Likely cause:** top and side of the block share one sheet
 
-### 52. Pebbles round a stump rise like wings, ghosts of shadows lie on the sand  (B)
+### 52. Pebbles round a stump rise like wings, ghosts of shadows lie on the sand  (B, repaired 2026-12-28: *Loose stones* in [props.md](../renderer/props.md))
 - **Where:** `0x1B` round 210,870 (stand at 144,968), 210,910 and 480,910 (stand at 380,964); `0x2F` stones round the fire at 330,365 (stand at 312,400) stand up as little blocks
 - **2D shows / 3D shows:** scattered pebbles flat on the sand / they climb the air to both sides; grey smudges without an owner south of the stump
 - **Proof:** sheet 1b-a-p-2
