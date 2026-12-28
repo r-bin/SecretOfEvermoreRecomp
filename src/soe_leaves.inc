@@ -902,7 +902,7 @@
     X(LEAF_SPELL_SCREEN_PROJECTION_WITH_ELEVATION, spell_screen_projection_with_elevation, 0xC824, 0xC827, true, false, false, false, false, 70, 1760) \
     X(LEAF_SPELL_MULTI_TARGET_AOE_DISPATCHER, spell_multi_target_aoe_dispatcher, 0xC86C, 0xC86F, true, false, false, false, false, 0, 5200) \
     X(LEAF_SPELL_SCRIPT_PAYLOAD_UNPACK, spell_script_payload_unpack, 0xC8DE, 0xC8E0, true, false, false, false, false, 0, 1760) \
-    X(LEAF_ENTITY_ANIMATION_SPRITE_DIRECTION_AND_OFFSET_INIT, entity_animation_sprite_direction_and_offset_init, 0xC905, 0xC908, true, false, false, false, false, 0, 9360) \
+    X(LEAF_ENTITY_ANIMATION_SPRITE_DIRECTION_AND_OFFSET_INIT, entity_animation_sprite_direction_and_offset_init, 0xC905, 0xC908, true, false, false, true, false, 0, 9360) \
     X(LEAF_ENTITY_ANIMATION_SCRIPT_UNPACK_FRAMES, entity_animation_script_unpack_frames, 0xCA02, 0xCA04, true, false, false, false, false, 0, 3200) \
     X(LEAF_AI_COMPANION_BOY, ai_companion_boy, 0xD05E, 0xD061, true, false, false, true, false, 0, 4000) \
     X(LEAF_AI_COMPANION_DOG, ai_companion_dog, 0xD0A8, 0xD0AB, true, false, false, true, false, 0, 4000) \

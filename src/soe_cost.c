@@ -624,9 +624,12 @@ void soe_cost_tail_returned(uint16_t s, bool m16, bool x16, uint8_t db, uint16_t
     s_t.pc = s_t.ret[--s_t.depth];
 }
 
-/* The operand address an absolute or long instruction names, or -1. */
+/* The operand address an absolute, long or direct page instruction names, or -1. A direct page one reaches I/O when the
+ * routine points D at the registers (LDA #$2100; TCD; STA $1B). */
 static int32_t operand_addr(uint32_t pc, uint8_t op) {
     const uint8_t mode = op & 0x1F;
+    if (((op & 0x03) == 0x01 && mode == 0x05) || op == 0x86 || op == 0x84 || op == 0xA6 || op == 0xA4 || op == 0x64
+        || op == 0x24) return (uint16_t)(s_t.d + rom8(pc + 1));
     if ((op & 0x03) == 0x01 && (mode == 0x0D || mode == 0x19 || mode == 0x1D)) return rom16(pc + 1);
     if ((op & 0x03) == 0x03 && (mode == 0x0F || mode == 0x1F)) return rom16(pc + 1);
     switch (op) {
@@ -645,7 +648,8 @@ void soe_cost_io(uint16_t addr, uint32_t *pc_out, unsigned *cycles, unsigned *le
             walk_core();
             *cycles = (unsigned)s_t.cycles; *len = (unsigned)s_t.fetches;
             const bool idx = op == 0xBC || op == 0xBE || (op & 0x1F) == 0x19 || (op & 0x1F) == 0x1D || (op & 0x1F) == 0x1F;
-            const bool xreg = op == 0x8E || op == 0x8C || op == 0xAE || op == 0xAC || op == 0xBC || op == 0xBE;
+            const bool xreg = op == 0x8E || op == 0x8C || op == 0xAE || op == 0xAC || op == 0xBC || op == 0xBE
+                || op == 0x86 || op == 0x84 || op == 0xA6 || op == 0xA4;
             *bytes = xreg ? (keep.x16 ? 2u : 1u) : (keep.m16 ? 2u : 1u);
             (void)idx;
             s_t = keep;
