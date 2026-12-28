@@ -11,8 +11,8 @@ Every room is walked by `map-3d-reviewer` (skeleton first, `survey --walk --step
 
 | Metric | Count |
 |---|---:|
-| Checked / Total | 4 / 127 |
-| Fixed & verified | 4 |
+| Checked / Total | 9 / 127 |
+| Fixed & verified | 8 |
 | Clean (no actionable A/B/C) | 0 |
 | Flat OK | 0 |
 
@@ -24,11 +24,11 @@ Every room is walked by `map-3d-reviewer` (skeleton first, `survey --walk --step
 | 2 | `0x22` | fixed+verified | 2->2 | 2->3 | 0/0/8032/187/110 | 6 | 3 | pending | `rough.inc`: `kRoughTall 32`, 6 divider `kRoughFlat`s, 2 3D signposts (`flat 0.00%`); trunk jumps need `shape.json` |
 | 3 | `0x2F` | fixed+verified | 3->3 | 3->4 | 0/0/1108/25/46 | 6 | 4 | pending | `rough.inc` + Track A: worst jump `42->28 px`, tall `6->4`, canopy seam smoothed, Dog/awning blowout gone (`flat 0.03%`) |
 | 4 | `0x48` | fixed+verified | 2->4 | 2->3 | 2900/148/0/0/0 | 8 | 3 | pending | Track A + `rough.inc`: interior diagonal holes `765->0`, 2 outer footplate blocks added (`flat 0.89%`); glass rails/148 pass remain |
-| 5 | `0x2D` | pending | 2->- | 3->- | 1508/43/989/140/190 | - | - | - | - |
-| 6 | `0x67` | pending | 3->- | 3->- | 0/152/11735/785/72 | - | - | - | - |
-| 7 | `0x3C` | pending | 3->- | 4->- | 2520/0/16000/749/72 | - | - | - | - |
-| 8 | `0x16` | pending | 2->- | 3->- | 0/108/2271/270/90 | - | - | - | - |
-| 9 | `0x70` | pending | 2->- | 3->- | 0/5/7975/752/240 | - | - | - | - |
+| 5 | `0x2D` | reviewed | 2->2 | 3->2 | 1508/43/989/140/190 | 9 | 0 | - | Full walk logged (`room-2d.md`, `flat 0.00%`): 26 interior holes, 63 px dividing wall jumps, south kerbs, drop shafts, torch niche/pillar cards |
+| 6 | `0x67` | fixed+verified | 3->2 | 3->3 | 0/152/11735/785/72 | 7 | 1 | 1175e42 | Track A cured `67-E1` cliff-to-tar lamp leak (`flat 0.00%`); bug-leg sawteeth, cliff wedges & `702,702` SW leg occlusion logged |
+| 7 | `0x3C` | fixed+verified | 3->3 | 4->3 | 2520/0/16000/749/72 | 6 | 1 | 1175e42 | Track A cured `3c-4` cyan Dog clash (`flat 0.03%`); scene-locked NW state; south kerbs, wall ladders & flush lava pit logged |
+| 8 | `0x16` | fixed+verified | 2->3 | 3->3 | 0/108/2271/270/90 | 11 | 5 | pending | `gen.mts`+`16-words.mts`+Track A: jumps `832->0`, tall `104->0`, holes `6993->2845`, off-ground `5->1`, doorway Dog restored (`flat 2.57%`) |
+| 9 | `0x70` | fixed+verified | 2->2 | 3->3 | 0/5/7975/752/240 | 8 | 2 | 1175e42 | Track A cured `70-2` Bug 132 bridge lamp leaks & `70-7` white blowout (`flat 0.00%`); palace cuboid, posts & `y<0` holes logged |
 | 10 | `0x24` | pending | 2->- | 3->- | 1220/16/727/72/216 | - | - | - | - |
 | 11 | `0x59` | pending | 4->- | 3->- | 0/312/12363/842/96 | - | - | - | - |
 | 12 | `0x55` | pending | 4->- | 4->- | 2908/10/3230/650/36 | - | - | - | - |
