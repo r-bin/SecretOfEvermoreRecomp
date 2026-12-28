@@ -11,7 +11,7 @@ Every room is walked by `map-3d-reviewer` (skeleton first, `survey --walk --step
 
 | Metric | Count |
 |---|---:|
-| Checked / Total | 36 / 127 |
+| Checked / Total | 45 / 127 |
 | Fixed & verified | 12 |
 | Clean (no actionable A/B/C) | 0 |
 | Flat OK | 0 |
@@ -56,15 +56,15 @@ Every room is walked by `map-3d-reviewer` (skeleton first, `survey --walk --step
 | 34 | `0x1C` | reviewed | 3->3 | 3->4 | 0/0/1645/156/121 | 4 | 0 | - | Audited (`room-1c.md`): 0 holes/tears/passages; 264 jumps (worst 48 px), 4 pillar hidden, 3 off-ground; crisp plaza |
 | 35 | `0x46` | reviewed | 3->4 | 3->4 | 48/1/834/105/162 | 2 | 0 | - | Audited (`room-46.md`, scene-locked): **0 holes/tears/jumps/tall/hidden**; 48/880 low south, 1 podium passage, 1 off-ground |
 | 36 | `0x18` | reviewed | 3->3 | 3->4 | 52/0/1052/122/134 | 3 | 0 | - | Audited (`room-18.md`): 0 holes/tears/passages/hidden/off-ground; 858 ribcage wall jumps (worst 134 px; `y=16` worsened to 890) |
-| 37 | `0x02` | pending | 3->- | 3->- | 0/48/2535/165/255 | - | - | - | - |
-| 38 | `0x68` | pending | 3->- | 3->- | 0/1/1201/61/235 | - | - | - | - |
-| 39 | `0x54` | pending | 3->- | 3->- | 32/0/1082/140/98 | - | - | - | - |
-| 40 | `0x1B` | pending | 3->- | 3->- | 0/13/1933/113/81 | - | - | - | - |
-| 41 | `0x38` | pending | 2->- | 3->- | 0/0/2317/19/34 | - | - | - | - |
-| 42 | `0x5C` | pending | 2->- | 3->- | 0/0/130/19/34 | - | - | - | - |
-| 43 | `0x5A` | pending | 3->- | 3->- | 0/8/1546/104/104 | - | - | - | - |
-| 44 | `0x03` | pending | 3->- | 3->- | 0/40/2624/161/255 | - | - | - | - |
-| 45 | `0x0E` | pending | 3->- | 3->- | 108/0/294/42/160 | - | - | - | - |
+| 37 | `0x02` | reviewed | 3->3 | 3->4 | 0/48/2535/165/255 | 5 | 0 | - | Audited (`room-02.md`): 0 holes/tears; 1517 jumps (792 west side, worst 138 px), 48 dome/gate passages, 5 hidden, 7 off-ground |
+| 38 | `0x68` | reviewed | 3->3 | 3->4 | 0/1/1201/61/235 | 4 | 0 | - | Audited (`room-68.md`): 0 holes/tears/hidden; 1051 cliff jumps (worst 235 px), 1 passage, 6 surf `-9`; crisp village/waves |
+| 39 | `0x54` | reviewed | 3->4 | 3->4 | 32/0/1082/140/98 | 3 | 0 | - | Audited (`room-54.md`): **0 holes/tears/passages/hidden/off-ground**, 32/2080 box, 11 `y=0` jumps (98 px) — near-5/5 hall |
+| 40 | `0x1B` | reviewed | 3->3 | 3->4 | 0/13/1933/113/81 | 4 | 0 | - | Audited (`room-1b.md`): 0 tears/hidden/off-ground; 1881 north border holes, 129 jumps (worst 34 px), 13 dune-ridge steps |
+| 41 | `0x38` | reviewed | 2->4 | 3->4 | 0/0/2317/19/34 | 2 | 0 | - | Audited (`room-38.md`): **0 holes/tears/passages/hidden/off-ground**; 1819 foliage jumps (10 tall, worst 34 px) |
+| 42 | `0x5C` | reviewed | 2->4 | 3->4 | 0/0/130/19/34 | 2 | 0 | - | Audited (`room-5c.md`): **0 holes/tears/passages/hidden/off-ground**; 16 jumps (1 tall, worst 28 px) — very clean |
+| 43 | `0x5A` | reviewed | 3->3 | 3->4 | 0/8/1546/104/104 | 4 | 0 | - | Audited (`room-5a.md`): 0 holes/tears/hidden; 876 cliff jumps (worst 104 px), 8 passages, 4 river `-9`; crisp reflections |
+| 44 | `0x03` | reviewed | 3->3 | 3->4 | 0/40/2624/161/255 | 4 | 0 | - | Audited (`room-03.md`): 0 holes/tears; 596 jumps (worst 87 px), 40 dome/gate passages, 2 hidden, 12 off-ground; great orrery |
+| 45 | `0x0E` | reviewed | 3->4 | 3->4 | 108/0/294/42/160 | 4 | 0 | - | Audited (`room-0e.md`): 0 tears/passages/hidden/off-ground; 6-dot hole `37,304`, 4 `y=0` jumps (48 px), 108/116 low south |
 | 46 | `0x41` | pending | 2->- | 3->- | 0/0/523/2/24 | - | - | - | - |
 | 47 | `0x2C` | pending | 3->- | 3->- | 216/0/1001/73/50 | - | - | - | - |
 | 48 | `0x47` | pending | 3->- | 3->- | 528/0/0/0/0 | - | - | - | - |
