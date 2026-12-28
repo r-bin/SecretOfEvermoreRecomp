@@ -11,9 +11,9 @@ Every room is walked by `map-3d-reviewer` (skeleton first, `survey --walk --step
 
 | Metric | Count |
 |---|---:|
-| Checked / Total | 45 / 127 |
-| Fixed & verified | 12 |
-| Clean (no actionable A/B/C) | 0 |
+| Checked / Total | 57 / 127 |
+| Fixed & verified | 13 |
+| Clean (no actionable A/B/C) | 1 |
 | Flat OK | 0 |
 
 ## All 127 Rooms (prioritized worst -> best)
@@ -65,18 +65,18 @@ Every room is walked by `map-3d-reviewer` (skeleton first, `survey --walk --step
 | 43 | `0x5A` | reviewed | 3->3 | 3->4 | 0/8/1546/104/104 | 4 | 0 | - | Audited (`room-5a.md`): 0 holes/tears/hidden; 876 cliff jumps (worst 104 px), 8 passages, 4 river `-9`; crisp reflections |
 | 44 | `0x03` | reviewed | 3->3 | 3->4 | 0/40/2624/161/255 | 4 | 0 | - | Audited (`room-03.md`): 0 holes/tears; 596 jumps (worst 87 px), 40 dome/gate passages, 2 hidden, 12 off-ground; great orrery |
 | 45 | `0x0E` | reviewed | 3->4 | 3->4 | 108/0/294/42/160 | 4 | 0 | - | Audited (`room-0e.md`): 0 tears/passages/hidden/off-ground; 6-dot hole `37,304`, 4 `y=0` jumps (48 px), 108/116 low south |
-| 46 | `0x41` | pending | 2->- | 3->- | 0/0/523/2/24 | - | - | - | - |
-| 47 | `0x2C` | pending | 3->- | 3->- | 216/0/1001/73/50 | - | - | - | - |
-| 48 | `0x47` | pending | 3->- | 3->- | 528/0/0/0/0 | - | - | - | - |
-| 49 | `0x1F` | pending | 3->- | 3->- | 0/2/4260/119/65 | - | - | - | - |
-| 50 | `0x35` | pending | 4->- | 3->- | 336/0/3245/190/46 | - | - | - | - |
-| 51 | `0x60` | pending | 3->- | 3->- | 72/0/245/28/164 | - | - | - | - |
-| 52 | `0x28` | pending | 3->- | 3->- | 128/0/294/42/112 | - | - | - | - |
-| 53 | `0x76` | pending | 3->- | 3->- | 0/0/1071/110/65 | - | - | - | - |
-| 54 | `0x32` | pending | 3->- | 3->- | 0/0/1004/88/81 | - | - | - | - |
-| 55 | `0x1E` | pending | 3->- | 3->- | 60/0/574/42/112 | - | - | - | - |
-| 56 | `0x77` | pending | 3->- | 3->- | 100/0/343/28/112 | - | - | - | - |
-| 57 | `0x2E` | pending | 3->- | 3->- | 0/0/392/49/128 | - | - | - | - |
+| 46 | `0x41` | reviewed | 2->4 | 3->4 | 0/0/523/2/24 | 2 | 0 | - | Audited (`room-41.md`): 0 tears/passages/hidden/off-ground; 22-dot west hole, 2 tall cells (24 px) |
+| 47 | `0x2C` | fixed+verified | 3->4 | 3->4 | 216/0/1001/73/50 | 3 | 2 | pending | `rough.inc`: `kRoughHall 168` — boxes **`216->0 px`**, jumps **`321->7`**, tall **`17->2`**, 0 holes/tears (`flat 0.56%`) |
+| 48 | `0x47` | reviewed | 3->4 | 3->4 | 528/0/0/0/0 | 2 | 0 | - | Audited (`room-47.md`): **0 holes/tears/jumps/tall/passages/hidden/off-ground**; 528/1344 low south, dark boss face in north alcove |
+| 49 | `0x1F` | reviewed | 3->4 | 3->4 | 0/2/4260/119/65 | 2 | 0 | - | Audited (`room-1f.md`, scene-locked): **0 holes/tears/jumps/tall/hidden**; 2 16-px steps, 4 water `-9` |
+| 50 | `0x35` | reviewed | 4->3 | 3->4 | 336/0/3245/190/46 | 2 | 0 | - | Audited (`room-35.md`): 0 holes/tears/passages/hidden/off-ground; 1691 cave-rim jumps (46 px), 336/520 open cave south |
+| 51 | `0x60` | reviewed | 3->4 | 3->4 | 72/0/245/28/164 | 1 | 0 | - | Audited (`room-60.md`): **0 holes/tears/jumps/tall/passages/hidden/off-ground**; 72/128 low south note only |
+| 52 | `0x28` | reviewed | 3->4 | 3->4 | 128/0/294/42/112 | 1 | 0 | - | Audited (`room-28.md`): **0 holes/tears/passages/hidden/off-ground**, 1 edge jump (112 px), 128/2356 box — near-5/5 |
+| 53 | `0x76` | reviewed | 3->3 | 3->4 | 0/0/1071/110/65 | 2 | 0 | - | Audited (`room-76.md`): 0 holes/tears/passages; 136 jumps (8 tall, 35 px), 10 canopy hidden, 3 off-ground |
+| 54 | `0x32` | reviewed | 3->3 | 3->4 | 0/0/1004/88/81 | 2 | 0 | - | Audited (`room-32.md`): 0 holes/tears/passages; 736 facade jumps (77 px), 4 hidden, 5 off-ground; crisp Podunk street |
+| 55 | `0x1E` | reviewed | 3->4 | 3->4 | 60/0/574/42/112 | 2 | 0 | - | Audited (`room-1e.md`, scene-locked): 0 tears/passages/hidden/off-ground; 13-dot hole `165,16`, 6 edge jumps, 60/424 box |
+| 56 | `0x77` | reviewed | 3->4 | 3->4 | 100/0/343/28/112 | 2 | 0 | - | Audited (`room-77.md`): 0 tears/passages; 8-dot hole `195,16`, 3 edge jumps, 1 hidden, 1 off-ground, 100/540 box |
+| 57 | `0x2E` | clean | 3->5 | 3->5 | 0/0/392/49/128 | 0 | 0 | - | Audited (`room-2e.md`): **0 holes/tears/jumps/tall/passages/hidden/off-ground** — spotless Fire Eyes hut |
 | 58 | `0x72` | pending | 3->- | 3->- | 232/0/394/29/38 | - | - | - | - |
 | 59 | `0x79` | pending | 3->- | 3->- | 200/0/197/29/48 | - | - | - | - |
 | 60 | `0x49` | pending | 3->- | 3->- | 0/1/322/46/112 | - | - | - | - |

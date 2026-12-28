@@ -402,6 +402,7 @@
 { 0x24, kRoughCard, 864, 832, 880, 910, 1, 1 << 7 },
 { 0x24, kRoughCard, 864, 1456, 880, 1550, 1, 1 << 7 },
 { 0x29, kRoughHall, 0, 288, 672, 1120, 104 },
+{ 0x2C, kRoughHall, 0, 0, 0, 0, 168 },   /* pyramid column hall: full-height box walls (216->0 px low south, jumps 321->7) */
 { 0x29, kRoughGap, 112, 144, 192, 196, 250 },   /* down to a ledge, */
 { 0x29, kRoughGap, 112, 196, 192, 216, 0 },
 { 0x29, kRoughGap, 112, 216, 192, 276, 250 },   /* and on */
