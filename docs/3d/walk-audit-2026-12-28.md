@@ -11,10 +11,10 @@ Every room is walked by `map-3d-reviewer` (skeleton first, `survey --walk --step
 
 | Metric | Count |
 |---|---:|
-| Checked / Total | 117 / 127 |
-| Fixed & verified | 15 |
-| Clean (no actionable A/B/C) | 9 |
-| Flat OK | 0 |
+| Checked / Total | 127 / 127 |
+| Fixed & verified | 16 |
+| Clean (no actionable A/B/C) | 11 |
+| Flat OK | 4 |
 
 ## All 127 Rooms (prioritized worst -> best)
 
@@ -137,13 +137,13 @@ Every room is walked by `map-3d-reviewer` (skeleton first, `survey --walk --step
 | 115 | `0x3A` | reviewed | 4->4 | 4->4 | 0/0/1091/0/18 | 1 | 0 | - | Audited (`room-3a.md`): **0 holes/tears/tall/passages** (18 px max); 3 border hidden, 1 border off-ground |
 | 116 | `0x14` | reviewed | 4->4 | 4->4 | 160/0/557/42/178 | 1 | 0 | - | Audited (`room-14.md`): **0 holes/tears/passages/hidden/off-ground**; 4 tall edge cells (178 px), 160/400 box |
 | 117 | `0x25` | reviewed | 4->4 | 4->4 | 0/20/2834/86/53 | 2 | 0 | - | Audited (`room-25.md`): 0 holes/tears; 80 tall cliff/hut cells (53 px), 20 ramp steps, 2 off-ground, 1 hidden |
-| 118 | `0x42` | pending | 4->- | 4->- | 16/0/686/84/64 | - | - | - | - |
-| 119 | `0x23` | pending | 4->- | 4->- | 288/0/62/0/13 | - | - | - | - |
-| 120 | `0x05` | pending | 4->- | 4->- | 0/2/1319/51/38 | - | - | - | - |
-| 121 | `0x64` | pending | 4->- | 4->- | 0/0/147/0/22 | - | - | - | - |
-| 122 | `0x5D` | pending | 5->- | 4->- | 0/0/0/0/0 | - | - | - | - |
-| 123 | `0x15` | pending | 5->- | 5->- | 0/0/0/0/0 | - | - | - | - |
-| 124 | `0x50` | pending | 5->- | 5->- | 0/0/0/0/0 | - | - | - | - |
-| 125 | `0x53` | pending | 5->- | 5->- | 0/0/0/0/0 | - | - | - | - |
-| 126 | `0x61` | pending | 5->- | 5->- | 0/0/0/0/0 | - | - | - | - |
-| 127 | `0x6A` | pending | 5->- | 5->- | 0/0/0/0/0 | - | - | - | - |
+| 118 | `0x42` | reviewed | 4->4 | 4->4 | 16/0/686/84/64 | 1 | 0 | - | Audited (`room-42.md`): **0 holes/tears/passages/hidden/off-ground**; 8 edge jumps (64 px), 16/1988 box |
+| 119 | `0x23` | fixed+verified | 4->5 | 4->5 | 288/0/62/0/13 | 1 | 1 | pending | `rough.inc`: `kRoughHall 94` — boxes **`288->96/472`**, jumps **`64->2`**, 0 tall, hidden `35->21%` (`flat 0.16%`) |
+| 120 | `0x05` | reviewed | 4->4 | 4->4 | 0/2/1319/51/38 | 2 | 0 | - | Audited (`room-05.md`): 0 holes/tears; 40 tall cliff cells (38 px), 2 steps, 5 surf `-9`, 3 hidden |
+| 121 | `0x64` | reviewed | 4->4 | 4->4 | 0/0/147/0/22 | 1 | 0 | - | Audited (`room-64.md`): **0 tears/jumps/tall/passages/hidden/off-ground**; 9-dot hole (`91,129`) |
+| 122 | `0x5D` | clean | 5->5 | 4->5 | 0/0/0/0/0 | 0 | 0 | - | Audited (`room-5d.md`): **0 holes/tears/jumps/tall/passages/off-ground**; 3 tree/wall hidden — spotless courtyard |
+| 123 | `0x15` | clean | 5->5 | 5->5 | 0/0/0/0/0 | 0 | 0 | - | Audited (`room-15.md`, test map): **0 tears/jumps/tall/passages/hidden/off-ground** (margin holes only) |
+| 124 | `0x50` | flat-ok | 5->5 | 5->5 | 0/0/0/0/0 | 0 | 0 | - | Verified (`room-50.md`): `kRoughPicture`, `draws nothing`, `flat 0.00%` |
+| 125 | `0x53` | flat-ok | 5->5 | 5->5 | 0/0/0/0/0 | 0 | 0 | - | Verified (`room-53.md`): `kRoughPicture`, `draws nothing`, `flat 0.00%` |
+| 126 | `0x61` | flat-ok | 5->5 | 5->5 | 0/0/0/0/0 | 0 | 0 | - | Verified (`room-61.md`): `kRoughPicture`, `draws nothing`, `flat 0.00%` |
+| 127 | `0x6A` | flat-ok | 5->5 | 5->5 | 0/0/0/0/0 | 0 | 0 | - | Verified (`room-6a.md`): `kRoughPicture`, `draws nothing`, `flat 0.00%` |
