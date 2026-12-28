@@ -495,11 +495,10 @@ int M3dHallFloor(const M3dWorld *w, int own, int first)
 /* South of a floor the block's top begins as far away as it is high: raised any nearer it would hide the floor. What lies between, no picture shows;
  * from beside it one looks in there. The floor goes on: its last rows mirrored, there and back again. Where the picture is black south of the floor it stays
  * black: carpets lay there a second time. */
-void M3dHallGaps(const M3dWorld *w, M3dModel *m, int texture)
+static void Gaps(const M3dWorld *w, M3dModel *m, int texture, int pipes)
 {
     enum { kMost = 16, kRim = 6 };         /* nodes of floor that are taken; so far north of the block its rim may reach over black */
     const int gw = w->nodes_w, first = w->y / kM3dNode > w->north ? w->y / kM3dNode : w->north;
-    if (!w->halls || w->flat) return;
     M3dBeginMesh(m, texture, 0);
     for (int gy = first + 1; gy < (w->y + w->view_h) / kM3dNode; gy++)
         for (int gx = w->x / kM3dNode; gx < (w->x + w->view_w) / kM3dNode; gx++) {
@@ -508,8 +507,14 @@ void M3dHallGaps(const M3dWorld *w, M3dModel *m, int texture)
             const float to_l = M3dHallCorner(w, NULL, NULL, own, gx, gy) - l, to_r = M3dHallCorner(w, NULL, NULL, own, gx + 1, gy) - r, all = fmaxf(to_l, to_r);
             if (gx < w->west || gx >= w->east || fminf(to_l, to_r) < -0.5f || all < 0.5f) continue;
             int near = M3dHallFloor(w, own, first), run = 1;
-            if (near < 0) continue;
+            if (near < 0 || pipes != (M3dGutterNode(near) != 0)) continue;
             const int floor = w->walk[near];
+            if (pipes) {
+                const float x0 = (float)(gx * kM3dNode), x1 = x0 + kM3dNode, row = (float)(gy * kM3dNode), a = M3dGutterIn(own) ? kM3dNode : 0;
+                if (a < all) M3dQuad(m, (M3dVertex){ x0, l, row + l + a, x0, row + a, 1 }, (M3dVertex){ x1, r, row + r + a, x1, row + a, 1 },
+                                     (M3dVertex){ x1, r, row + r + to_r, x1, row + to_r, 1 }, (M3dVertex){ x0, l, row + l + to_l, x0, row + to_l, 1 });
+                continue;
+            }
             int black = -1;
             for (int k = 0, i = own; k < kRim && i >= 0 && black < 0 && (i >= near || !w->walk[i]); k++, i -= gw) if (w->plain[i] & kM3dBlackNode) black = i;
             near = (black < 0 ? near : black) / gw;
@@ -521,6 +526,14 @@ void M3dHallGaps(const M3dWorld *w, M3dModel *m, int texture)
                         (M3dVertex){ x1, r, z + r + to_r * b / all, x1, vb, 1 }, (M3dVertex){ x0, l, z + l + to_l * b / all, x0, vb, 1 });
             }
         }
+}
+
+void M3dHallGaps(const M3dWorld *w, M3dModel *m, int texture)
+{
+    if (!w->halls || w->flat) return;
+    Gaps(w, m, texture, 0);
+    /* A pipe in the floor does not go on: the block's own paint lies beside it, as it does in the game, on whichever sheet it is. */
+    if (M3dGuttersAny()) Gaps(w, m, 1, 1), Gaps(w, m, texture, 1);
 }
 
 static int Hides(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, int cell)

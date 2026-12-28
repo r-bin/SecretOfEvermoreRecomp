@@ -20,7 +20,7 @@ Look at the place first (§3). Then:
 | a described thing is ignored or drawn wrongly | `src/soe_maps3d_tiles.c`, `src/soe_maps3d_world.c` |
 | light, shadow, water | their files below |
 
-Never write a room number into the C code to repair one room. The only two rooms with their own numbers are the huts in `src/soe_maps3d_profiles.c`.
+Never write a room number into the C code to repair one room. The only two rooms with their own numbers are the prototype's huts (`src/soe_maps3d_profiles.c`, `_interior.c`, `_outdoor.c`).
 
 ## 2. The files
 
@@ -40,6 +40,7 @@ Never write a room number into the C code to repair one room. The only two rooms
 | `src/soe_maps3d_props.c` | gourds, flowers, mushrooms, fire pits: drawings taken off the sheets | [props.md](../../../docs/renderer/props.md) |
 | `src/soe_maps3d_stones.c` | loose stones, skulls, rocks as bodies on their own row; dunes | [props.md](../../../docs/renderer/props.md), *Loose stones* |
 | `src/soe_maps3d_endless.c` | the desert that goes round | [world.md](../../../docs/renderer/world.md), *Endless ground* |
+| `src/soe_maps3d_gutter.c`, `src/soe_maps3d_basin.c` | half pipes, whole pipes, basins: known by tile (`src/soe_maps3d_forms.inc`, generated) | [pipes.md](../../../docs/renderer/pipes.md) |
 | `src/soe_maps3d_panel.c` | flat pieces on a plane of their own: people, buttresses, statues, trees | [panels.md](../../../docs/renderer/panels.md) |
 | `src/soe_maps3d_hall.c` | rooms stamped into one block of stone | [halls.md](../../../docs/renderer/halls.md) |
 | `src/soe_maps3d_side.c` | the sides nobody painted: closes a block's net, paint round the corner, `Side` lines | [sides.md](../../../docs/renderer/sides.md) |
@@ -48,7 +49,6 @@ Never write a room number into the C code to repair one room. The only two rooms
 | `src/soe_maps3d_weather.c` (sky, sun, kind of place per room), `src/soe_maps3d_air.c` (fog, beams, puddles), `src/soe_maps3d_snow.c` (where snow lies, prints), `src/soe_maps3d_motes.c` (rain, sparks, fireflies), `src/soe_maps3d_sand.c`, `src/soe_maps3d_fauna.c` | weather and air: off in the lab until a weather is named. `SOE_MAPS3D_WEATHER=storm`, `SOE_MAPS3D_SUN=night`, `SOE_MAPS3D_SEED=7` | [weather.md](../../../docs/renderer/weather.md) |
 | `src/soe_maps3d_flight.c` (camera, mesh), `_land`, `_grove`, `_town`, `_marks`, `_mason`, `_shade`, `_ground`, `_sea`, `_grain`, `_sky`, `_fire`, `_gale`, `_craft`, `_rooms`, `_cuts`, `_borrow`, `_skin`, `_homes`, `_beasts` | the flights over the world map, painted with the rooms' own pictures; `SOE_FLIGHTS=1` with `SOE_FLIGHTS_KEYS` starts one. **Compare every landmark with its room.** **Sprites stay the game's own**, no models of them | [flight.md](../../../docs/renderer/flight.md) |
 | `src/soe_maps3d_raster.c`, `src/soe_maps3d_model.h` | triangles with a depth buffer, on up to eight threads | [speed.md](../../../docs/renderer/speed.md) |
-| `src/soe_maps3d_interior.c`, `src/soe_maps3d_outdoor.c` | the two huts of the prototype | [renderer/README.md](../../../docs/renderer/README.md) |
 | `src/soe_maps3d_tiles.inc`, `src/soe_maps3d_shapes.inc` | **generated** from the descriptions: never edit, never regenerate without all descriptions (skill `rooms-3d`) | [tiles.md](../../../docs/3d/tiles.md) |
 
 One formula: a dot at (x, y north-south, z up) is drawn at picture row `y - z`. Raising it by h moves it h rows back; flat `2d` must give the game's own picture.
@@ -74,7 +74,7 @@ node tools/renderer/lab.mts look 06@400,960 --view shape        # the heights as
 
 What one picture does not show, each under a minute: `tools/renderer/scenes.mts record` (does the camera zoom or jerk in a cutscene, does somebody vanish, does a wall jump: [camera.md](../../../docs/renderer/camera.md)),
 `tools/renderer/passages.mts` (does somebody walk over an arch), `tools/renderer/boxes.mts` (is an indoor room a box: [halls.md](../../../docs/renderer/halls.md)).
-**The skeleton decides whether a room is good:** *What a five looks like here* in [bones.md](../../../docs/renderer/bones.md).
+**Before and after any change of shape:** `node tools/renderer/review.mts <room ...>`, then `--against <copy>` ([reviewing.md](../../../docs/3d/reviewing.md)). *What a five looks like*: [bones.md](../../../docs/renderer/bones.md).
 `node tools/renderer/rooms/facts.mts <room> --from <everscript>` says what a room is made of: palettes, floors, rims, currents, doors, where to look from.
 To test rooms: persona `map-3d-tester`; open faults: [bugs.md](../../../docs/3d/bugs.md).
 All switches are environment variables, listed in [the mod's page](../../../docs/mods/maps3d.md); the lab passes them on, e.g. `SOE_MAPS3D_LIGHT=off`.

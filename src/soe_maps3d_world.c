@@ -1661,6 +1661,7 @@ static int Measure(M3dWorld *w, int room, const uint16_t *vram, uint32_t tiles1,
     /* A floor said by its colours (a pipe, a gutter) lies level, whatever hangs down to it from the wall. */
     for (int i = 0; i < gw * gh; i++) if (OnPlate(w, i) || (w->halls && rough.kind[i] == kRoughFlat + 1)) w->low[i] = w->high[i] = w->level[i], hangs[i] = 0;
     M3dHiddenFind(w, vram, tiles1, tiles2, cgram);
+    M3dGutters(w, vram, tiles1, tiles2);
     M3dGaps(w, room, hangs);
     if (w->described || w->halls) FindTints(w, vram, tiles1, tiles2, cgram);
     if (w->halls) HungUp(w, room);
@@ -1680,6 +1681,7 @@ static int Measure(M3dWorld *w, int room, const uint16_t *vram, uint32_t tiles1,
     OccupyHuts(w);
     M3dPropsStand(w);
     M3dHedgesStand(w);
+    M3dGuttersStand(w);
     M3dBlocksStand(w);
     M3dTreesStand(w);
     w->faced = M3dFacesFind(w, room) > 0;
@@ -2447,6 +2449,9 @@ static void Sheet(const M3dWorld *w, M3dModel *m, int texture, const float *heig
                 const float px = (float)(cx * kM3dNode), py = (float)(cy * kM3dNode), h = w->halls ? Corner(w, height, only, cx, cy, gy * w->nodes_w + gx) : CornerOf(w, all ? w->high : height, all ? NULL : only, cx, cy, gy * w->nodes_w + gx, height[gy * w->nodes_w + gx], hide ? 0 : w->edges);
                 v[k] = (M3dVertex){ px, h, py + h, px, py, w->wood && !w->flat && cx < w->nodes_w && cy < w->nodes_h ? w->gloom[cy * w->nodes_w + cx] : 1 };
             }
+            /* A pipe has its own body; the side of a wall that stands on its flange stays. */
+            const int pipe = w->flat ? 0 : M3dGutterNode(gy * w->nodes_w + gx);
+            if ((pipe == kM3dPipe || (pipe == kM3dPipeUnder && !only)) && M3dMost(M3dMost(v[0].y, v[1].y), M3dMost(v[2].y, v[3].y)) < w->level[gy * w->nodes_w + gx] + 16) continue;
             if (w->slits && !w->flat) for (int k = 0; k < 4; k++) { const float deep = M3dSlitDepth(w, v[k].u, v[k].v - (k >= 2 ? 0.01f : 0)); v[k].y -= deep, v[k].z -= deep; }      /* its ceiling is a Seam */
             const int edged = w->edges && !hide && !w->flat && (all || fabsf(height[gy * w->nodes_w + gx] - w->high[gy * w->nodes_w + gx]) < 1) ? w->edged[gy * w->nodes_w + gx] : 0;
             if (edged == 2 || edged & 4) for (int k = 0; k < 4; k++) v[k].y = Rounded(w, gx + (k == 1 || k == 2), gy + (k >= 2), gy * w->nodes_w + gx), v[k].z = v[k].v + v[k].y;
@@ -3052,6 +3057,7 @@ static void PaintSeen(M3dWorld *w, M3dModel *m, const uint16_t *vram, uint32_t t
     Painting p = { w, m, vram, tiles1, tiles2, c };
     if (any) M3dParallel(Paint, &p);
     if (w->water && w->view != kM3dShape) M3dWaterPaint(w, m, vram, tiles1, tiles2, c, s_paint.seen);
+    M3dGuttersPaint(w, m, 8, vram, tiles1, tiles2, c, s_paint.need, s_paint.seen);
 }
 
 /* The one drawing all huts are painted with, put together from the room's tiles. They never move: only the colours are new each frame. */
@@ -3093,8 +3099,8 @@ int M3dWorldModel(M3dWorld *w, M3dModel *m, const uint16_t *vram, uint32_t tiles
     if (y1 > w->h) y1 = w->h;
     if (x1 <= x0 || y1 <= y0) return 0;
     w->x = x0, w->y = y0, w->view_w = x1 - x0, w->view_h = y1 - y0;
-    const int planes = M3dPanelsPlane() ? w->view_w : 1;
-    if (m->textures != 8 || m->texture[7].h != M3dFacesTall() || m->texture[5].w != planes || m->texture[4].w != w->h + kFaceTall || m->texture[0].w != w->view_w || m->texture[0].h != w->view_h) {
+    const int planes = M3dPanelsPlane() ? w->view_w : 1, pipes = M3dGuttersAny() ? w->view_w : 1;
+    if (m->textures != 9 || m->texture[8].w != pipes || m->texture[7].h != M3dFacesTall() || m->texture[5].w != planes || m->texture[4].w != w->h + kFaceTall || m->texture[0].w != w->view_w || m->texture[0].h != w->view_h) {
         M3dFreeModel(m);
         M3dAddPainted(m, x0, y0, w->view_w, w->view_h);
         M3dAddPainted(m, x0, y0, w->view_w, w->view_h);
@@ -3104,6 +3110,7 @@ int M3dWorldModel(M3dWorld *w, M3dModel *m, const uint16_t *vram, uint32_t tiles
         M3dAddPainted(m, x0, y0, planes, planes > 1 ? w->view_h : 1);
         M3dSideTexture(m);
         M3dFacesTexture(m);
+        M3dAddPainted(m, x0, y0, pipes, pipes > 1 ? w->view_h + kM3dPipeDark : 1);
         if (m->failed) { M3dFreeModel(m); return 0; }
         s_paint.cause.room = -1;
     }
@@ -3119,6 +3126,7 @@ int M3dWorldModel(M3dWorld *w, M3dModel *m, const uint16_t *vram, uint32_t tiles
     }
     m->texture[0].x = m->texture[1].x = m->texture[3].x = x0, m->texture[0].y = m->texture[1].y = m->texture[3].y = y0;
     if (planes > 1) m->texture[5].x = x0, m->texture[5].y = y0;
+    if (pipes > 1) m->texture[8].x = x0, m->texture[8].y = y0;
     s_paint.whole = 0;
     if (m->vertices && w->built == w->measured && w->built_x == x0 && w->built_y == y0 && w->built_flat == w->flat && w->built_nodes == w->nodes) return 1;
     w->built = w->measured, w->built_x = x0, w->built_y = y0, w->built_flat = w->flat, w->built_nodes = w->nodes;
@@ -3139,7 +3147,7 @@ int M3dWorldModel(M3dWorld *w, M3dModel *m, const uint16_t *vram, uint32_t tiles
     M3dHallGaps(w, m, 0);
     M3dHiddenFloor(w, m, 0);
     Below(w, m, 0);
-    M3dPropsModel(w, m, 3), M3dHedgesModel(w, m), M3dBlocksModel(w, m), M3dTreesModel(w, m);
+    M3dPropsModel(w, m, 3), M3dHedgesModel(w, m), M3dBlocksModel(w, m), M3dTreesModel(w, m), M3dGuttersModel(w, m, 8);
     if (planes > 1) M3dPanelsModel(w, m, 5, 1), M3dBacksModel(w, m, 4, kFaceTall);
     M3dPanelsModel(w, m, 3, 0);
     for (int n = 0; !w->flat && n < w->huts; n++)
@@ -3151,9 +3159,9 @@ int M3dWorldModel(M3dWorld *w, M3dModel *m, const uint16_t *vram, uint32_t tiles
 
 void M3dWorldPaint(M3dWorld *w, M3dModel *m, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, const M3dColours *c)
 {
-    static const int kSheets[] = { 0, 1, 3, 5 };             /* those whose dots lie where the room's do */
+    static const int kSheets[] = { 0, 1, 3, 5, 8 };             /* those whose dots lie where the room's do */
     if (s_paint.whole || !s_paint.cells) return;
     memset(s_paint.seen, 0, s_paint.cells);
-    for (int i = 0; i < 4; i++) M3dSeen(kSheets[i], s_paint.seen, w->cells_w, w->cells_h);
+    for (int i = 0; i < 5; i++) M3dSeen(kSheets[i], s_paint.seen, w->cells_w, w->cells_h);
     PaintSeen(w, m, vram, tiles1, tiles2, c);
 }

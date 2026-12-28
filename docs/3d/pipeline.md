@@ -13,6 +13,8 @@
 | `map-modeller` | structure and heights | needs the clean plate: a crate in front of a wall hides where the wall ends |
 | `map-3d-judge` | scores a room, names each fault with its place | whoever built a model sees what they meant, not what is there. It gets no reasons, only pictures |
 
+A finished room is reviewed and repaired by two others, `map-3d-reviewer` and `map-3d-fixer`, one map at a time: [reviewing.md](reviewing.md).
+
 What a machine can do is no agent's work: finding repeated drawings, cutting out dots, filling, heights, the checks.
 
 ## The tool

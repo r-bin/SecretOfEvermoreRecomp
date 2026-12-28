@@ -81,7 +81,10 @@ ours. A new wish gets a line here in the same commit that carries it out.
 | Cracked grey rock in the volcano is a ramp, the brown beside it a steep wall | [terraces.md](../renderer/terraces.md), *By colour* |
 | One walks through the volcano's tunnels, not over them: the game says who is on which level | `kRoughPlane`, the same page |
 | The bone room `0x17` has three layers of paths, top, middle and bottom (2026-12-26) | *Three storeys*, [panels.md](../renderer/panels.md) |
-| The gutters of `0x3D` run straight and level; where two cross, the lower one dips a little and passes below | `kRoughDip`, the same page |
+| Half pipes, green and rusty, are thin round shells with a flat riveted strip on each side, two of them could be screwed together. No cuboids. They look the same in every room (2026-12-28) | [pipes.md](../renderer/pipes.md) |
+| Pipes carry water: every end is joined to something, there are no gaps. Where two cross, the lower one is a closed pipe that bends down, passes below and comes up (ours; the owner had no good answer) | the same |
+| A drawing is the same thing in every room that uses it: its form belongs to the tile, not to the room | [reviewing.md](reviewing.md), *A drawing has one form* |
+| Indoors a room is a hollow box cut into stone: one height for the walls, mostly one level for the floor, nothing between without a reason | the same, *The owner's questions*; [halls.md](../renderer/halls.md) |
 | The bushes of the raptors (`0x5C`) are big round bushes; the big ferns pop out too, but make no huge bulge | [props.md](../renderer/props.md) |
 | The crystals of `0x27` are huge bodies; its pits have 90° walls, and the spikes in them are only decoration | `kRoughPit`, [terraces.md](../renderer/terraces.md) |
 | Most of the overworld is flat: whatever sticks out of a room's height map is a cliff or a fault | [heights/](heights/README.md) |

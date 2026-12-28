@@ -524,6 +524,13 @@ static int Log(void) { const char *v = getenv("SOE_MAPS3D_LOG"); return v && ato
 static int Every(void) { const char *v = getenv("SOE_MAPS3D_EVERY"); return v && atoi(v) > 1 ? atoi(v) : 1; }
 /* SOE_MAPS3D_WHOLE=1 builds the whole room at once, far too much to play with: one picture says how the net is all over it. */
 static int Whole(void) { const char *v = getenv("SOE_MAPS3D_WHOLE"); return v && atoi(v); }
+/* SOE_MAPS3D_MODEL=<file>: the body of the room and, in <file>.world, its map, once, at frame SOE_MAPS3D_MODEL_FRAME: for tools/renderer/review.mts, together with WHOLE. */
+static const char *Tells(unsigned number)
+{
+    static int told;
+    const char *file = getenv("SOE_MAPS3D_MODEL"), *frame = getenv("SOE_MAPS3D_MODEL_FRAME");
+    return told || !file || number < (unsigned)(frame ? atoi(frame) : 0) ? NULL : (told = 1, file);
+}
 /* SOE_MAPS3D_FRAMES=<from>-<to>,... draws only these, in rising order: a long recording is looked at in places. In the others the camera moves on, but the picture stays the game's. */
 static int s_no_more;        /* nothing is asked for from here on: not even the camera has to move */
 static int Left(unsigned number)
@@ -1671,7 +1678,15 @@ void SoeMaps3dEndFrame(uint8_t *field, unsigned number)
     ReadSprites(hud_line);
     Wade();
     if (Water()) FindFigures();
+    const char *tells = Tells(number);
+    if (tells) s_world.built--;         /* built again, all of it is painted */
     if (!UpdateModel() || !Buffers(w, h)) { M3dTrackFlat(number, s_now.room, "room"); return; }
+    if (tells && s_shown == &s_world_model) {
+        char world[512];
+        snprintf(world, sizeof world, "%s.world", tells);
+        const int32_t him[2] = { s_now.owners.count ? s_now.owners.o[0].x : -1, s_now.owners.count ? s_now.owners.o[0].y : -1 };
+        M3dModelTell(&s_world_model, &s_world, s_now.vram, s_now.tiles1, s_now.tiles2, him, tells), M3dWorldDump(&s_world, world);
+    }
     Stand(number);
     NameRoom();                  /* before anyone asks for a sprite's colour: a new room has new arrays, and the old ones are gone */
     Took(kTimeModel);

@@ -341,6 +341,7 @@ void M3dBlocksStand(M3dWorld *w)
             for (int x = c->x0; x < c->x1; x += kM3dNode) {
                 const int i = y / kM3dNode * w->nodes_w + x / kM3dNode;
                 if (!CardAt(x, y) || M3dBlockNode(w, i) != 2) continue;
+                if (M3dGutterNode(i)) { w->high[i] = w->low[i]; continue; }      /* a pipe goes on below it */
                 w->low[i] = w->high[i] = c->ground, w->level[i] = c->ground;
             }
         const float foot = (float)(c->y1 + c->h) + c->ground;

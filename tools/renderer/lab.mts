@@ -16,7 +16,7 @@
 //   Where two ways cross, x,y,1 or x,y,2 says on which collision plane; elsewhere the place itself does.
 //   No weather, nothing that flies or drifts, no smoke: pictures show the maps. SOE_MAPS3D_WEATHER=changing (or storm, …): all of it, as players see it.
 import { execFileSync, spawn } from 'node:child_process';
-import { constants, copyFileSync, cpSync, existsSync, linkSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
+import { constants, copyFileSync, cpSync, existsSync, linkSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, symlinkSync, utimesSync, writeFileSync } from 'node:fs';
 import { cpus } from 'node:os';
 import { basename, join, resolve } from 'node:path';
 import { REPO, defaultRom } from '../compare/paths.mts';
@@ -109,19 +109,21 @@ function build(): void {
     const others = readdirSync(src).filter(f => f.endsWith('.c') && !ours.includes(f) && made(f) && made(f) <= time(join(src, f)));
     const half = others.length ? execFileSync('git', ['diff', '--name-only', 'HEAD', '--', ...others.map(f => `src/${f}`)], { cwd: REPO, encoding: 'utf8' }).split('\n') : [];
     old.push(...others.filter(f => !half.includes(`src/${f}`)));
+    // After a failure the next build must not find nothing to do. Not deleted: of a file that is not the mod's only its old object says that the game links it at all.
+    const again = (): void => { for (const f of old) { const o = join(BUILD, OBJECTS, 'src', `${f}.o`); if (existsSync(o)) utimesSync(o, 1, 1); } };
     // One shell runs them side by side; `wait` hides their exit codes, so each leaves a mark when it fails.
     const failed = join(BUILD, 'failed');
     rmSync(failed, { force: true });
     const cc = old.map(f => `(/usr/bin/cc ${flag('C_DEFINES')} ${flag('C_INCLUDES')} ${flag('C_FLAGS')} ${own(f)} -c '${join(src, f)}' -o ${OBJECTS}/src/${f}.o || echo ${f} >> failed) &`).join('\n');
     execFileSync('/bin/sh', ['-c', `${cc}\nwait`], { cwd: BUILD, stdio: 'inherit' });
-    if (existsSync(failed)) { for (const f of old) rmSync(join(BUILD, OBJECTS, 'src', `${f}.o`), { force: true }); throw new Error(`does not compile: ${readFileSync(failed, 'utf8').trim()}`); }
+    if (existsSync(failed)) { again(); throw new Error(`does not compile: ${readFileSync(failed, 'utf8').trim()}`); }
     if (old.length) {
         // The copy's list of objects is as old as the copy: a source file added since then joins it here, one that is gone leaves it.
         const list = join(BUILD, OBJECTS, 'link.txt'), was = readFileSync(list, 'utf8'), left = was.replace(/ \S*\/src\/(soe_maps3d\w*\.c)\.o/g, (m, f) => ours.includes(f) ? m : '');
         const now = ours.filter(f => f.endsWith('.c') && !left.includes(`/src/${f}.o`)).reduce((s, f) => s.replace(/\S*\/src\/soe_maps3d\.c\.o/, m => `${m} ${m.replace('soe_maps3d.c', f)}`), left);
         if (now !== was) writeFileSync(list, now);
         try { execFileSync('/bin/sh', [join(OBJECTS, 'link.txt')], { cwd: BUILD, stdio: 'inherit' }); }
-        catch (e) { for (const f of old) rmSync(join(BUILD, OBJECTS, 'src', `${f}.o`), { force: true }); throw e; }       // or the next build would find nothing to do
+        catch (e) { again(); throw e; }
         // The runs of the program before this one: each holds on to its 180 MB. The sheets lie beside them and stay.
         rmSync(join(LAB, 'runs'), { recursive: true, force: true });
     }

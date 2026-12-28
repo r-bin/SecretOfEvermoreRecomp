@@ -350,6 +350,32 @@ static void Faults(const M3dModel *m, const M3dWorld *w)
 
 const M3dFaults *M3dBonesFaults(void) { return &s.faults; }
 
+/* What is drawn, corner by corner with its paint: a tool looks at it from every side. Little endian: "M3D1", room, outdoors, meshes, textures, vertices; a mesh:
+ * texture, first, count, one_sided; a texture: x, y, w, h; a vertex: x, y, z, u, v, light; then the textures' dots; then cells wide and
+ * high, and of BG1, then BG2, per cell the graphic's hash (docs/3d/tiles.md) and the map's word; then what is
+ * solid with air below it, a node each (M3dWorld.crown). */
+void M3dModelTell(const M3dModel *m, const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, const int32_t him[2], const char *file)
+{
+    FILE *f = fopen(file, "wb");
+    if (!f) return;
+    const int32_t head[6] = { 0x3144334D, w->room, w->outdoors, m->meshes, m->textures, m->vertices };
+    fwrite(head, sizeof head, 1, f);
+    for (int i = 0; i < m->meshes; i++) { const int32_t v[4] = { m->mesh[i].texture, m->mesh[i].first, m->mesh[i].count, m->mesh[i].one_sided }; fwrite(v, sizeof v, 1, f); }
+    for (int i = 0; i < m->textures; i++) { const int32_t v[4] = { m->texture[i].x, m->texture[i].y, m->texture[i].w, m->texture[i].h }; fwrite(v, sizeof v, 1, f); }
+    fwrite(m->vertex, sizeof *m->vertex, (size_t)m->vertices, f);
+    for (int i = 0; i < m->textures; i++) fwrite(m->texture[i].argb, sizeof(uint32_t), (size_t)m->texture[i].w * (size_t)m->texture[i].h, f);
+    const int32_t cells[2] = { w->cells_w, w->cells_h };
+    fwrite(cells, sizeof cells, 1, f);
+    for (int k = 0; k < 2; k++) for (int i = 0; i < w->cells_w * w->cells_h; i++) {
+        const uint16_t word = (k ? w->bg2 : w->bg1)[i];
+        const uint32_t v[2] = { M3dGraphicHash(vram, k ? tiles2 : tiles1, word), word };
+        fwrite(v, sizeof v, 1, f);
+    }
+    fwrite(w->crown, sizeof *w->crown, (size_t)(w->nodes_w * w->nodes_h), f);
+    fwrite(him, sizeof *him, 2, f);
+    fclose(f);
+}
+
 /* Every fault of the net by the cell it lies in, for tools/renderer/survey.mts: `<column>,<row>:<tears>/<jumps>/<highest>`. */
 void M3dBonesTell(FILE *to)
 {

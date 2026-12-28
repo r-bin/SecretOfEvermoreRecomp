@@ -11,7 +11,7 @@ import { STATES, each, run } from './lab.mts';
 
 const NODE = 4;      // room pixels
 export type Ways = { w: number; h: number; low: Float32Array; high: Float32Array; level: Float32Array; walk: Uint8Array; cover: Uint8Array; floor: Float32Array[]; words: Uint16Array };
-export type Place = { x: number; y: number; plane: number; from: number; to: number; long: number; kind: 'over' | 'step' };
+export type Place = { x: number; y: number; plane: number; from: number; to: number; long: number; kind: 'over' | 'step'; down?: boolean };
 
 /** The end of what M3dWorldDump writes: the four floors and the collision words. */
 export function parseWays(file: Buffer): Ways {
@@ -69,7 +69,7 @@ export function places(m: Ways): Place[] {
                 const end = (): void => {
                     if (run.length >= LEAST) {
                         const i = run[run.length >> 1], x = i % w, y = (i - x) / w;
-                        out.push({ x: x * NODE + 2, y: y * NODE + 2, plane, from: Math.round(floor[i + by]), to: Math.round(floor[i]), long: run.length * NODE, kind: run.some(k => behind(k) || behind(k + by)) ? 'over' : 'step' });
+                        out.push({ x: x * NODE + 2, y: y * NODE + 2, plane, from: Math.round(floor[i + by]), to: Math.round(floor[i]), long: run.length * NODE, down, kind: run.some(k => behind(k) || behind(k + by)) ? 'over' : 'step' });
                     }
                     run = [];
                 };

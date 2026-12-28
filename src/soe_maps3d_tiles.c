@@ -60,7 +60,7 @@ static int ReadLines(const char *file)
 {
     static const char *const kName[] = {
     "Tall", "Drop", "Low", "Face", "Picture", "Sky", "Sparks", "Flat", "Cliff", "Level", "Ramp", "RampEast", "RampWest", "Grass", "Rock", "Thing",
-    "RampNorthWest", "RampNorthEast", "Pipe", "Foot", "Tar", "Post", "Plane", "Shade", "Dip", "Pit", "Hall", "Side", "Cut", "Edge", "Gap", "Window",
+    "RampNorthWest", "RampNorthEast", "Pipe", "Foot", "Tar", "Post", "Plane", "Shade", "Pit", "Hall", "Side", "Cut", "Edge", "Gap", "Window",
     "Block", "Card", "Body", "Grate", "Well", "Tube", "Giant", "Shell", "Leg", "Limb", "Shine", "Beam", "Acid", "Tree", "Heaven", "Lit", "Slit", "Ball", "Rod", "Slab", "Blaze", "Endless"
     };
     _Static_assert(sizeof kName / sizeof *kName == kRoughEndless + 1, "kName has the kinds of the enum, in its order");

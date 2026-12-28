@@ -1,0 +1,7 @@
+[
+  {"room":"12","rule":"floor","at":[1184,140,48,56],"why":"the way climbs unseen from the floor to the bed of the great pipe; without it the Boy leaps 24 dots into it"},
+  {"room":"12","rule":"way","at":[1184,130,48,24],"why":"beside the great pipe's mouth one steps over its flange; the game lets one walk in from the side there"},
+  {"room":"74","rule":"floor","at":[224,780,48,56],"why":"the way climbs unseen from the floor to the bed of the great pipe; without it the Boy leaps 24 dots into it"},
+  {"room":"79","rule":"floor","at":[560,140,48,56],"why":"the way climbs unseen from the floor to the bed of the great pipe; without it the Boy leaps 24 dots into it"},
+  {"room":"79","rule":"way","at":[560,130,48,24],"why":"beside the great pipe's mouth one steps over its flange; the game lets one walk in from the side there"}
+]

@@ -525,15 +525,6 @@ static float FloorOf(int room, int is, int x, int y, float tall)
         return 0;
     }
     for (const M3dRough *l; (l = M3dRoughOf(room, &next));) if (l->kind == kRoughLevel && x * kM3dNode >= l->x0 && x * kM3dNode < l->x1 && y * kM3dNode >= l->y0 && y * kM3dNode < l->y1) return l->v;
-    next = 0;
-    for (const M3dRough *l; (l = M3dRoughOf(room, &next));) {
-        enum { kWide = 20 };      /* half of the pipe that runs over it */
-        const int px = x * kM3dNode + 2, py = y * kM3dNode + 2;
-        if (l->kind != kRoughDip || px < l->x0 || px >= l->x1 || py < l->y0 || py >= l->y1) continue;
-        const int down = l->y1 - l->y0 > l->x1 - l->x0;
-        const float half = (float)(down ? l->y1 - l->y0 : l->x1 - l->x0) / 2, off = fabsf(down ? (float)py - (float)(l->y0 + l->y1) / 2 : (float)px - (float)(l->x0 + l->x1) / 2);
-        return off < kWide ? tall : tall - (float)l->v * M3dClamp((half - off) / (half - kWide), 0, 1);
-    }
     return ramp ? Along(ramp, x, y) : tall;
 }
 

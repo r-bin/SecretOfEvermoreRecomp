@@ -73,7 +73,6 @@ own. A line whose last number `colours` is set (bit 0: palette 0) speaks only of
 | `kRoughPlane` | who is on this collision plane walks so high, whatever rock lies over them; on a ramp only where the tile is open to both planes. Colours 0: who is on no plane (a script carries him) |
 | `kRoughShade` | what BG1 paints in this one colour is a shadow on the ground. It is left out while the light throws its own |
 | `kRoughRock` with a number | what is raised is only so thick: gutters, not walls. The ground goes on below (`Below`) |
-| `kRoughDip` | a pipe that crosses under another: it sinks by so much from both ends towards the middle, where the other one runs level |
 | `kRoughLow` with more than 0, in a room without cliffs | a pit with upright edges, so deep: the lava pools of `0x3C`, full to 4 pixels below the rim |
 
 | `kRoughPit` | a pit so deep whose northern wall is painted, in any room: BG2 has the wall and the floor in these colours, BG1 the rim over them. The wall stands on the rim's line, column by column (`WallDepth`); its western and eastern sides get the same paint (`PitWalls`). Whether a side is needed is asked where the ground lies above that piece of floor, one pit's depth further north in the drawing: asked in the same row, diagonal rims grew spikes |
