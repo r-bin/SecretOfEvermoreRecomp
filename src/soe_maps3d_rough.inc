@@ -1617,6 +1617,7 @@
 { 0x00, kRoughFlat, 144, 752, 304, 848, -2 },
 { 0x00, kRoughFlat, 432, 752, 592, 848, -2 },
 { 0x00, kRoughFlat, 480, 848, 592, 1088, -2 },
+{ 0x0C, kRoughHall, 0, 0, 0, 0, 64 },   /* warehouse: full-height box walls, eliminates 1166 wall-top jumps */
 { 0x0D, kRoughHall, 0, 0, 0, 0, 96 },   /* a hall and its stair tower of stone */
 { 0x10, kRoughTree, 0, 0, 48, 240, 0, 1 << 1 },   /* the curtains hang straight, one piece each */
 { 0x10, kRoughTree, 336, 0, 384, 240, 0, 1 << 1 },
