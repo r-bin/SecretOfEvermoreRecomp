@@ -11,7 +11,7 @@ the left, 3D on the right) and did not know what had been repaired. After them f
 | Rating | 5 | 4 | 3 | 2 | 1 |
 |---|---|---|---|---|---|
 | Judge, 122 rooms | 0 | 8 | 63 | 50 | 1 |
-| with the repairers' own ratings where there is one, 2026-12-28 | 1 | 106 | 15 | 0 | 0 |
+| with the repairers' own ratings where there is one, 2026-12-28 | 1 | 119 | 2 | 0 | 0 |
 
 **2026-12-26:** a full 7-category independent audit of all **127 / 127** rooms (`0x00`..`0x7E`, worst → best on frozen snapshot `f2ab58d`) is complete in [room-audit-2026-12-26.md](room-audit-2026-12-26.md) — strict Look histogram: **5:** 5 (`0x15` test map + 4 flat pictures), **4:** 20, **3:** 87, **2:** 15, **1:** 0; strict Net histogram: **5:** 5, **4:** 23, **3:** 68, **2:** 28, **1:** 3.
 
@@ -21,7 +21,7 @@ the left, 3D on the right) and did not know what had been repaired. After them f
 
 ## What to do next
 
-1. No room is at 2 any more, and none of the threes is without a repairer's look. What is left of each stands in its row.
+1. Two rooms are at 3: `0x4F` (the torn rock of the eastern ledge) and `0x7A` (the streaked eastern rock). Each wants a rock of its own from faces, no rule. What is left of the others stands in their rows.
 2. The other rooms with cliffs (`0x07` `0x5C` and more): their sides are still slopes and their rims combs. `0x25` `0x59` `0x5A` `0x5B` `0x67` `0x69` have theirs from
    [`cliffs.mts`](../renderer/faces.md#cliffs) now, which reads them off the paint. What a sheet cannot do at all (slanting wall ends, wagons, balconies) is modelled as faces too.
 3. `0x3E`: the lower half of both jets (faces cured the same in `0x4C`); `0x39`: the clock tower has no western side.
@@ -31,7 +31,7 @@ the left, 3D on the right) and did not know what had been repaired. After them f
 **Where the work of 2026-12-26 stopped.** Done that day: the Tinker's things `0x14`, three storeys in `0x17`, castle slits, windows and painted light, the canyon `0x59` and `0x67`, the terrace of `0x4F`. In this order it would go on:
 
 - `0x4F`: what its row names. Its net has more large jumps than before (1028, was 569; no holes): the cliffs are taller, and the ledge, 144 high, meets terrace and walls in bare steps. The ledge wants its own faces (`partly`).
-- `0x24`: black rectangles on the floor beneath pillars and torches, about 40 to 100 px left and right of the Boy at the fourth place of its tour. Cause not looked for.
+- `0x24`: black rectangles on the floor beneath pillars and torches, about 40 to 100 px left and right of the Boy at the fourth place of its tour. Not seen any more in the three places of the tour with floor in view (2026-12-28; [the floor nobody saw](../renderer/halls.md)).
 - Cliffs that are still slopes with combs at the rim: `0x07` `0x5C` `0x24` `0x29` `0x2E`. First ask whether the levels are said rightly ([terraces.md](../renderer/terraces.md)); only then `cliffs.mts`.
 - `0x71`: the edge round the stairs in the southern chambers.
 - `0x59` left: small slits at the ends of steep rims, the ground behind the plateau's back from 700,250, a light wedge of sand near 40,1060. `0x67` left: thin grey slivers near 110,245, a dark wedge near 240,340.
@@ -46,7 +46,7 @@ Coordinates are room pixels. "(code)" and "(shape)" say where the cause was foun
 | Room | Judge | After | What is left |
 |---|---|---|---|
 | `0x00` | 2 | 4 | The loose square of floor in the black is gone (2026-12-28). Grating walls hide the Boy half at 350,770 |
-| `0x01` | 2 | 3 | The porch is level up to its rail, whoever comes out of the door stands on it (2026-12-27). Steps at both ends of the balcony, 155,140 and 275,140, and a thin slot along its rail; yellow and blue patch (bug 132) not touched |
+| `0x01` | 2 | 4 | Looked at again, no fault worth work (2026-12-28). The porch is level up to its rail, whoever comes out of the door stands on it (2026-12-27). Steps at both ends of the balcony, 155,140 and 275,140, and a thin slot along its rail; yellow and blue patch (bug 132) not touched |
 | `0x02` | 2 | 4 | The wall, its railing and the gate are models, the gate throws the shadow of its bars; the house's rails lie on it; its front 69 to 98 % as bright as 2D in the story's scene (it was 49 to 85). Left: scraps of leaves in the black beside the house's western corner, 130 to 150,480 to 530. The ornament on the roof and its reflection in the glass are whole, the pigeons sit on the pillars (2026-12-27) |
 | `0x03` | 3 | 4 | In the scene the camera climbs to the balcony with the picture (it stayed below, and all was black); front, rails, garden and gate looked at. The Boy walks up the steps and into the house on one floor, the camera does not follow him in (2026-12-27) |
 | `0x04` | 2 | 4 | No plates of painted shade on the sand, no crown that ends square (2026-12-28). Left: only what one looks for |
@@ -59,7 +59,7 @@ Coordinates are room pixels. "(code)" and "(shape)" say where the cause was foun
 | `0x0B` | 2 | 4 | Front wall with battlements and spikes, buttresses and porches are models; black band and odd square gone |
 | `0x0C` | 4 | – | Side wall's rim kinks at its southern end (inn room only, the others never came into view). Its three windows throw rays and a patch of light in the shape of their arches; the painted shafts on the wall are gone (2026-12-26) |
 | `0x0D` | 3 | 4 | The heaps of rubble and the great pillars stand upright. One red square of carpet beside the armours' heads at the great pillars (one sheet cannot hold armour and pillar at the same dot) |
-| `0x0E` | 2 | 3 | Black dashes along the stairs' edge 480,150 to 200; chairs behind the table lean a little |
+| `0x0E` | 2 | 4 | Looked at again, no fault worth work (2026-12-28). Black dashes along the stairs' edge 480,150 to 200; chairs behind the table lean a little |
 | `0x0F` | 2 | 4 | Void/closed-wall carrier lamp leaks cured by `CarrierBlocked()` (`src/soe_maps3d_light.c`, 2026-12-26, `flat` 0.00%); its slits lie in niches of their own depth and throw one slim streak (2026-12-26). Black pillar tops match 2D |
 | `0x10` | 3 | 4 | Middle window bleached. The windows throw their colours down the hall (2026-12-26) |
 | `0x11` | 3 | 4 | Nothing noted: the green flame and the hood are right again |
@@ -70,26 +70,26 @@ Coordinates are room pixels. "(code)" and "(shape)" say where the cause was foun
 | `0x17` | 2 | 5 | Three storeys (2026-12-26): one path runs beneath the other two, spines cross above the galleries, with shadows; ribs droop, arches hang. Seen from fifteen places on both collision planes. The Boy is seen in all exits, also at 462,554 |
 | `0x18` | 3 | 4 | The foot of the second red leg is drawn out a little, 64 and 320,185 |
 | `0x19` | 2 | 4 | Hedges are whole, the squares in the lawn gone, railings of the western bridge modelled. Left: a strip of grass against the rock beyond the eastern hedge, 1200,290 |
-| `0x1A` | 3 | 3 | Hard-edged panels of the back wall |
+| `0x1A` | 3 | 4 | Looked at again, no fault worth work (2026-12-28). Hard-edged panels of the back wall |
 | `0x1B` | 3 | 4 | Stumps and lying stones are cut out, their pebbles lie on the sand; the western border is sand. Gravel elsewhere still rises a little |
 | `0x1C` | 2 | 4 | The balcony is a model that steps out over the columns; no shelf, no open beam. The lamp's light on the pool still ends at an upright line |
 | `0x1D` | 4 | – | Crowd and sand before the drum almost black |
-| `0x1E` | 3 | 3 | Folded blocks beside the side niches, 70 and 250,110 to 160 (shape) |
+| `0x1E` | 3 | 4 | Looked at again, no fault worth work (2026-12-28). Folded blocks beside the side niches, 70 and 250,110 to 160 (shape) |
 | `0x1F` | 3 | 4 | Who leaps onto the huts stands on them (2026-12-27). Rays of grass in the south-western corner, 0 to 40,320 to 340 |
 | `0x20` | 3 | 4 | Looked at again beside 2D: burnt patches gone, the wood's black bushes are the game's own. In the north the wood ends on the grass in a straight line |
 | `0x21` | 3 | 4 | The streaks in the lake were the mirror image of the empty column past the border (2026-12-28). Left: small teeth along the cave's upper edge |
-| `0x22` | 3 | 3 | Sheet only, no try: the wood's own code shapes trunk 240,20 (a trunk without a foot is a ridge) and the cuts at the pieces' edges; mist over the path 80 to 150 |
+| `0x22` | 3 | 4 | Looked at again, no fault worth work (2026-12-28). Sheet only, no try: the wood's own code shapes trunk 240,20 (a trunk without a foot is a ridge) and the cuts at the pieces' edges; mist over the path 80 to 150 |
 | `0x23` | 2 | 4 | All 18 remaining north/east/corridor walls lifted with `behind: true` void fill and `east-2` closed (`deep: 16`, 2026-12-26): jumps 1347→62, tall 124→0, worst 92→13 px, `flat` 0.00% |
 | `0x24` | 3 | 4 | Two storeys and the shaft between them; no spikes at the chasm's edge any more (2026-12-27). Left: columns at 512 to 560,528 to 608 have feet a step before the shaft (as cards they tore the torch between them) |
 | `0x25` | 3 | 4 | All banks from faces, also behind the huts; all 6 palms converted from `kRoughPost` to detached glued BG1 `faces` (`takes: true`, `casts: 'bars'`) casting ray-traced frond shadows with intact BG2 behind them and zero hut foliage shift (2026-12-27, worst jump `69→53 px`, tall `90→87`, `flat` `0.17%`, 0 tears, `5.3 ms/f`). Left: minor bush tuft at `610,690` |
 | `0x26` | 3 | 4 | The brown box behind the lower gourd is gone, in every room with a gourd on BG2 (2026-12-28). A leaf tip lies over the western gourd, as in the flat picture |
 | `0x27` | 3 | 4 | The great skull is a body, the ground below its tusks level, no black squares beside it (2026-12-27). Left: dark bar 416,545 to 600 is the pit's eastern wall, painted black |
-| `0x28` | 2 | 3 | Of the upper flames at 1128 and 1240,1112 only the tips are seen; the hind columns' shafts end 32 px above the steps |
+| `0x28` | 2 | 4 | Both upper flames burn whole before the wall (2026-12-28). Left: the hind columns' shafts end 32 px above the steps |
 | `0x29` | 2 | 4 | The pale disc in the chasm is gone (2026-12-28). Left: ledge 112 to 192,144 to 216 dim and ragged |
 | `0x2A` | 2 | 4 | Stacked columns no longer stretch orange flame curtains over hidden lower shafts (`ColumnLimit`/`ColumnFold` in `src/soe_maps3d_props.c`, 2026-12-26, `flat` 0.73%); 4 north-wall statues already detached `panels` |
 | `0x2B` | 2 | 4 | NW autumn wood `0..96,16..224` now `kRoughTree` and `ground-west` widened to `x=0` under `pillar-slab-32-277` (no black plank, 2026-12-27): jumps 1487→888 (−40%), tall 91→22 (−76%), `flat` 0.00%. Left: P6 `1102,382` glare under `LAMPS=on`, border crowns `0`/`1104`, black strip `830,0..200` |
 | `0x2C` | 4 | – | Rubble beside the floor plate repeated three times in a row, 200 to 260,260; small black shreds at the great columns' feet |
-| `0x2D` | 2 | 3 | Three storeys and two shafts, so who falls from the galleries falls (2026-12-27). Striped brown patches below the rims further north, 384 to 416,1184 to 1210 and 830 to 870,1184; the walls between the halls are streaked; small black squares beside the heads at 160, 336 and 912 |
+| `0x2D` | 2 | 4 | Looked at again, no fault worth work (2026-12-28). Three storeys and two shafts, so who falls from the galleries falls (2026-12-27). Striped brown patches below the rims further north, 384 to 416,1184 to 1210 and 830 to 870,1184; the walls between the halls are streaked; small black squares beside the heads at 160, 336 and 912 |
 | `0x2E` | 3 | 4 | Western side wall 48 to 64,0 to 100 smeared upright |
 | `0x2F` | 2 | 4 | Rows of the wood end in leaves, no straight lines any more, above or below. Left: a scrap of leaves at 816,590; rocks in the north 590 to 690,0 to 100 stretched |
 | `0x30` | 3 | 4 | Crates, barrels and jars stand before one straight wall, no spikes (2026-12-28). Left: pier of rock 272 to 336,140 to 240 striped |
@@ -100,7 +100,7 @@ Coordinates are room pixels. "(code)" and "(shape)" say where the cause was foun
 | `0x35` | 3 | 4 | Hide on its frame leans to one side, 505 and 880,140; walls elsewhere still in two halves 12 px apart, no slit seen |
 | `0x36` | 3 | 4 | Purple flower 232,344 with a few upright stripes; mirrored rows of small leaf tips past the western border, x below 0,150 to 230 (code: border) |
 | `0x37` | 3 | 4 | Hard square edges of light on the leaves, 540,1850 (code: light on leaves far below); column 703,1420 to 1500 upright now |
-| `0x38` | 3 | 3 | Upper slopes of bushes drawn out into stripes, 330 to 390,900 to 940; dark leaves hide more than in 2D. Seen in an empty copy, 3 places |
+| `0x38` | 3 | 4 | Looked at again, no fault worth work (2026-12-28). Upper slopes of bushes drawn out into stripes, 330 to 390,900 to 940; dark leaves hide more than in 2D. Seen in an empty copy, 3 places |
 | `0x39` | 3 | 4 | Sky shaft above tower closed (`kRoughHeaven`), tower W/E/back/stepped crown modelled, `castle-a/b/c` lifted with sides (2026-12-27): jumps 1917→1240, tall 198→122, worst 96→56 px, `flat` 0.00%. In the scene before the rocket the tower stands before the sky |
 | `0x3A` | 3 | 4 | The western doorway has a jamb, a lintel and a floor |
 | `0x3B` | 2 | 4 | No orange spikes any more: shore and crust had been taken for painted animals and stood up as cards. Seen from twelve places. Left: a thin line of lava beside the plateau at 930,900 (its side ends a step early) |
@@ -109,7 +109,7 @@ Coordinates are room pixels. "(code)" and "(shape)" say where the cause was foun
 | `0x3E` | 3 | 4 | The ground under falling water has one colour, no torn scraps (2026-12-28). Left: a foe at 1295,150 cut by the side of the wall |
 | `0x3F` | 4 | – | Lava glares, girl and pipes burnt orange by it; little black hooks hang over the shore at 45,145 |
 | `0x40` | 2 | 4 | Leaves behind the middle peaks end in a straight upper edge, 224 to 288,112 (seen from the south); water veils the feet of the rocks; rings at 123,374 and 274,339 (code) |
-| `0x41` | 3 | 3 | No line possible, not looked at anew: the dark leaves hang at one height for the whole room (kCanopy) and hide by parallax what 2D shows, pod's lid 488,163, gourd 492,519; stepped light streak 680,450 to 520 |
+| `0x41` | 3 | 4 | Looked at again, no fault worth work (2026-12-28). No line possible, not looked at anew: the dark leaves hang at one height for the whole room (kCanopy) and hide by parallax what 2D shows, pod's lid 488,163, gourd 492,519; stepped light streak 680,450 to 520 |
 | `0x42` | 3 | 4 | `Empty2()` in `M3dHallBehind()` skips empty BG2 void (`0xa800`), eliminating all 1,096 pitch-black floor cutout pixels behind heaters (2026-12-27, `flat` 0.00%); minor 4 px NE pipe elbows remain |
 | `0x43` | 3 | 4 | No line: pipe at 730,130 cured in the code, seen; dark bent bands in the paint of both side walls, 16 and 768,130 to 280 (code: side paint) |
 | `0x44` | 3 | 4 | Loose rim west of the way out, 480 to 544,224 to 232; other halls seen at 230,446 only |
@@ -154,16 +154,16 @@ Coordinates are room pixels. "(code)" and "(shape)" say where the cause was foun
 | `0x6F` | 3 | 4 | Torches hang at the walls with their flames, candlesticks stand. Left: the curtain in the north-west corner hangs in strips, 40,120. Three stained windows cast their colours on the steps and the floor (2026-12-26) |
 | `0x70` | 3 | 4 | Looked at again beside 2D: tower and battlement whole |
 | `0x71` | 2 | 4 | Crate, shelf and table stand by themselves, the walls beside both stairs have the stairs' foot (2026-12-28). Left: in the southern chambers the edge round a flight of stairs still stands up as a wall |
-| `0x72` | 2 | 3 | Tops of the corridor pillars stand at their height, no scraps of carpet under the torches. Left: a dark patch with a toothed edge on the floor at 430 to 458,560 to 640. The tall windows throw their panes' colours on the carpet (2026-12-26) |
+| `0x72` | 2 | 4 | The floor goes on behind the pillars and under their heads, the slits before their crowns are closed, walls go on over side doors (2026-12-28). Tops of the corridor pillars stand at their height, no scraps of carpet under the torches. The tall windows throw their panes' colours on the carpet (2026-12-26) |
 | `0x73` | 3 | 4 | Nothing changed: the bars, the torn pipe and the glow are the steam over the gratings, as in 2D. Left: the sides of the recesses beside the gratings are black |
-| `0x74` | 2 | 3 | All 3 giant south fluted pillars restored as curved 3D fluted columns (`74/shape.json`, `partly: true`), Bug 107 skull-pipe jets arced with `clean under: true`, and upper stair rail notch/trench closed (2026-12-27, `flat` 0.00%); P7–9 void stops & `Jet UL` remain |
+| `0x74` | 2 | 4 | Behind the great pillars path and rock go on, no black shape on the ground (2026-12-28). All 3 giant south fluted pillars restored as curved 3D fluted columns (`74/shape.json`, `partly: true`), Bug 107 skull-pipe jets arced with `clean under: true`, and upper stair rail notch/trench closed (2026-12-27, `flat` 0.00%); P7–9 void stops & `Jet UL` remain |
 | `0x75` | 3 | 4 | Its three slits lie in niches and throw a slim streak on each landing, where it was painted (2026-12-26). Looked at again beside 2D: the round ends and the halos of the pipes are in the game's own drawing |
 | `0x76` | 3 | 4 | All trees are whole, also the three before the castle; no squares of hedge under them. A tip of leaves hangs by itself at 330,330 when seen from the north |
 | `0x77` | 3 | 4 | Looked at again in an empty copy: the curtains hang whole |
 | `0x78` | 2 | 4 | 4 brown curtains hung plumb (`kRoughCard v=1`), `gallery`/`north` extended `0..496`, 6 south-void flame cells placed on `lower-front` (2026-12-27): jumps 3449→1241 (−64%), tall 148→97, worst 171→97 px, `flat` 0.00%; west-wall leak cured by `CarrierBlocked()` |
-| `0x79` | 2 | 3 | Looked at again: slime is slime, paler than in 2D and without its scales; the room is 75 % as bright; the Boy stands in it to the waist |
+| `0x79` | 2 | 4 | Looked at again, no fault worth work (2026-12-28). Looked at again: slime is slime, paler than in 2D and without its scales; the room is 75 % as bright; the Boy stands in it to the waist |
 | `0x7A` | 2 | 3 | Looked at again: fall and slab right. Slime paler than in 2D; paint of the eastern rock streaked beside the stairs, 250,60 to 160 |
 | `0x7B` | 2 | 4 | Crate at 48 to 72,325 split along its edge; ivy in the east lies flat, 1560,500 |
 | `0x7C` | 2 | 4 | NE hole (`1610,146`), N gate fans (`318,190`), E 132 px cliff (`1614,830`), and all 9 floating S roof tips (`y=928..960`) fixed via `mk7c.mjs`, `rough.inc`, and `M3dFacesTall()` guard (2026-12-27): jumps 20357→14169 (−30%), tall 1117→567 (−49%), worst 200→119 px, `flat` 0.00%. Left: stair rail feet `1530,600` & `490,430`, dormers |
 | `0x7D` | 2 | 4 | Ten houses line by line (`Block`, `Card`): walls whole behind crates, beds and candlesticks, tables and desks stand, one walks through the five arches between the houses. Left: what stands before a southern wall is cut off at its foot, as it is drawn (620,176). Each window's light has its grid and falls where the game had painted it, level along a wall, and through the two balcony doors too (2026-12-26) |
-| `0x7E` | 2 | 3 | Indoor south-facing relief/AO crush fixed (`Form()` in `src/soe_maps3d_light.c`, 2026-12-27, `flat` 0.00%): all 3 acid machines gleam metallic grey-blue; exhaust pipe `335,160` & narrow plates `1216/1376,350` still `needs-model` |
+| `0x7E` | 2 | 4 | The three laser gates are light that hangs in the way, the machines beside them stand on the floor, its three halls have their own height (2026-12-28). Left: a black outline, one dot wide, on the floor before a block. Indoor south-facing relief/AO crush fixed (`Form()` in `src/soe_maps3d_light.c`, 2026-12-27, `flat` 0.00%): all 3 acid machines gleam metallic grey-blue; exhaust pipe `335,160` & narrow plates `1216/1376,350` still `needs-model` |

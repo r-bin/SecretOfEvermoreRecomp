@@ -2967,7 +2967,7 @@ static void Paint(int band, int bands, void *data)
             const uint32_t bg2_ground = ground;
             if (lifted && !over) cover = ground;
             if (lifted || Shaded(w, rx, ry)) ground = !lifted && w->meant[ry / kM3dNode * w->nodes_w + rx / kM3dNode] & 32 ? colour[w->black] : colour[Bare(w, vram, tiles2, rx, ry)];
-            else if (over && w->halls && !w->flat && w->plain[ry / kM3dNode * w->nodes_w + rx / kM3dNode] & kM3dBlackNode) ground = colour[one];      /* black that BG1 has is black below it too */
+            else if (over && w->halls && !w->flat && w->plain[ry / kM3dNode * w->nodes_w + rx / kM3dNode] & kM3dBlackNode && !M3dHiddenFree(w, cell, rx)) ground = colour[one];      /* black that BG1 has is black below it too */
             if (abyss && (over || lifted)) ground = 0xFF000000u;
             else if (planes && !w->flat && OverShaft(w, rx, ry, over || lifted)) ground = 0xFF0C0C0Cu;
             m->texture[0].argb[o] = M3dAs(w->view ? Tinted(w, w->ground, w->low, rx, ry, ground) : ground, lifted ? kM3dIsGround : roof2);

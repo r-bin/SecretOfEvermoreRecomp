@@ -150,6 +150,17 @@ static int Splinter(const M3dWorld *w, int x, int foot)
     return least;
 }
 
+/* Walkable, or a barrier across the way, a card one cell deep at most: the floor goes on behind it (the laser gates of 0x7E). Taken for a wall it made the wall beside it stand out,
+ * and that one's lowest piece lay on the ground. */
+static int Open(const M3dWorld *w, int i)
+{
+    enum { kBar = 4 };
+    const int gw = w->nodes_w;
+    if (w->walk[i]) return 1;
+    for (int k = 0; k <= kBar && i >= 0 && M3dBlockCard(i % gw * kM3dNode, i / gw * kM3dNode); k++, i -= gw) if (w->walk[i]) return 1;
+    return 0;
+}
+
 /* A pot, a chair, a heap of stones before a wall is painted into it: the column it stands in has its foot further south, and with it the whole wall above
  * would step forward. How many rows it stands out from the wall beside it, on both its sides or on the one that is not the corner of the room; 0: it does
  * not, or it is too large for that. */
@@ -165,7 +176,7 @@ static int Proud(const M3dWorld *w, const uint8_t *slim, int x, int foot)
             if (c < 0 || c >= gw) return 0;
             const uint8_t *stem = slim && foot > 0 && c > 0 && c + 1 < gw ? slim + (foot - 1) * gw + c : NULL;
             if (stem && (stem[-1] == 2 || stem[0] == 2 || stem[1] == 2)) continue;         /* a candlestick and its foot say nothing about the wall */
-            while (back[s] <= kDeep && foot - 1 - back[s] >= 0 && w->walk[(foot - 1 - back[s]) * gw + c]) back[s]++;
+            while (back[s] <= kDeep && foot - 1 - back[s] >= 0 && Open(w, (foot - 1 - back[s]) * gw + c)) back[s]++;
             if (back[s] > kDeep && Doorway(w, c, foot)) { back[s] = 0; continue; }      /* the door is open: shut, its frame stood no other way */
             if (back[s] > kDeep) return 0;
             if (back[s] || SameFoot(w, c, foot)) continue;
@@ -281,22 +292,26 @@ static void Crowns(M3dWorld *w, const uint8_t *stone, const int16_t *depth, int 
     s_blank = blank;
     for (int s = 0; s < n; s++) {
         if (seen[s] || !depth[s] || !Dark(w, s) || w->high[s] > w->level[s] + kStep) continue;
-        int end = 1, south = 0, raised = 0, foot = 0;
-        float top = 0;
+        int end = 1, south = 0, raised = 0;
+        float front = 0;         /* the row on the ground where the front south of it stands: a painted row and its height add up to it */
         todo[0] = s, seen[s] = 2;
         for (int k = 0; k < end; k++) {
             const int i = todo[k], x = i % gw, near[4] = { i + gw < n ? i + gw : -1, x + 1 < gw ? i + 1 : -1, x ? i - 1 : -1, i - gw };
             if (near[0] >= 0 && !w->walk[near[0]]) {
                 south++;
-                if (stone[near[0]] == 1 && w->high[near[0]] > w->level[i] + (float)depth[i] / 2) raised++, top = fmaxf(top, w->high[near[0]]), foot = i / gw + 1 > foot ? i / gw + 1 : foot;
+                if (stone[near[0]] == 1 && w->high[near[0]] > w->level[i] + (float)depth[i] / 2) raised++, front = fmaxf(front, (float)(near[0] / gw * kM3dNode) + w->high[near[0]]);
             }
             /* Its edge is not black all through: two nodes more. */
             for (int d = 0; d < 4 && (Dark(w, i) || seen[i] == 2); d++) if (near[d] >= 0 && !seen[near[d]] && w->walk[near[d]] && w->cover[near[d]] && depth[near[d]]) seen[near[d]] = (uint8_t)(Dark(w, i) ? 2 : 1), todo[end++] = near[d];
         }
         if (raised * 4 < south * 3 || !raised) continue;
         for (int k = 0; k < end; k++) {
-            const int i = todo[k], up = foot - i / gw;
-            w->high[i] = fminf(w->level[i] + depth[i], top + (float)((up > 0 ? up : 0) * kM3dNode)), hangs[i] = 0;
+            /* No further south than the front right below it: as high as the hall in every row it jutted out before a pillar, and one looked through the slit between them (0x72). */
+            const int i = todo[k];
+            int below = i + gw;
+            while (below < n && seen[below] && w->walk[below]) below += gw;
+            const int own = below < n && !w->walk[below] && stone[below] == 1 && w->high[below] > w->level[i] + (float)depth[i] / 2;
+            w->high[i] = fminf(w->level[i] + depth[i], (own ? (float)(below / gw * kM3dNode) + w->high[below] : front) - (float)(i / gw * kM3dNode)), hangs[i] = 0;
         }
     }
     /* And where nothing but black lies below the raised top, the block is solid: one looked in beneath it. */
@@ -357,6 +372,15 @@ static void Nowhere(M3dWorld *w, const int16_t *depth, uint8_t *none, int *todo)
 #undef OPEN
 }
 
+static int Black(const M3dWorld *w, int i) { return w->ground[i] == kM3dVoid || w->plain[i] & kM3dBlackNode; }
+/* A side door leads through a wall that runs north to south: the picture shows no front above it, only the wall's black top. So the way is not this column's foot. */
+static int TopGoesOn(const M3dWorld *w, const uint8_t *stone, int i, int deep)
+{
+    int black = 0, all = 0;
+    for (int at = i; all < deep / kM3dNode && at >= 0 && stone[at] == 1; at -= w->nodes_w) all++, black += Black(w, at);
+    return all * kM3dNode * 2 >= deep && black * 4 >= all * 3;           /* a short piece is a parapet of its own */
+}
+
 int M3dHalls(M3dWorld *w, int room, uint8_t *hangs, const uint16_t *vram, uint32_t tiles2)
 {
     const int gw = w->nodes_w, gh = w->nodes_h, n = gw * gh;
@@ -401,10 +425,16 @@ int M3dHalls(M3dWorld *w, int room, uint8_t *hangs, const uint16_t *vram, uint32
         if (black < kLeastBlack) for (int k = 0; k < end; k++) stone[todo[k]] = 2;
     }
     for (int x = 0; stone && depth && todo && x < gw; x++) {
-        int foot = -1;
+        int foot = -1, way = 0, dark = 0, south = -1, sill = -1;            /* a way below the wall's top: its rows, the black ones, the wall's foot south of it, and its own floor */
         for (int y = gh - 1; y >= 0; y--) {
             const int i = y * gw + x;
-            if (w->walk[i]) { foot = y; continue; }
+            if (w->walk[i]) {
+                if (!way && w->cover[i] && y + 1 < gh && stone[i + gw] == 1) south = foot, way = 1, dark = 0;
+                way = way && w->cover[i] ? way + 1 : 0, dark += Black(w, i), foot = y, sill = -1;
+                continue;
+            }
+            if (way && dark * 2 >= way && stone[i] == 1 && TopGoesOn(w, stone, i, depth[i])) sill = foot, foot = south;
+            way = 0;
             if (!depth[i]) { foot = y; continue; }                  /* the block ends here, and what stands on its edge stands upright */
             if (stone[i] != 1) continue;
             /* What stands before the wall at its foot stays on the ground, and what is painted of it above that on the wall. A bucket may stand before a bed. */
@@ -415,7 +445,7 @@ int M3dHalls(M3dWorld *w, int room, uint8_t *hangs, const uint16_t *vram, uint32
                 }
             if (foot >= 0 && y >= foot) continue;
             const float up = foot < 0 || (none && none[foot * gw + x] == kNone) ? depth[i] : (float)((foot - y) * kM3dNode), base = foot < 0 ? w->level[i] : w->level[foot * gw + x];      /* top and front stand on one floor, or the top juts out */
-            w->low[i] = base + fminf(up, depth[i]);
+            w->low[i] = fmaxf(base, sill < 0 ? base : w->level[sill * gw + x]) + fminf(up, depth[i]);
             if (slim && slim[i] == 2 && w->high[i] > w->low[i]) continue;
             w->high[i] = w->low[i], hangs[i] = 0;
         }
@@ -549,7 +579,7 @@ void M3dHallBehind(M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32_t 
         }
     }
     for (int i = 0; i < gw * w->nodes_h; i++) {
-        if (!w->cover[i] || w->high[i] < w->low[i] + kStep || free_of[i]) continue;
+        if (!w->cover[i] || w->high[i] < w->low[i] + kStep || free_of[i] || M3dHiddenFree(w, i / gw / 4 * cw + i % gw / 4, i % gw * kM3dNode + 2)) continue;
         for (int k = 1, at = i - gw; k <= kShade && at >= 0 && w->cover[at]; k++, at -= gw) if (w->plain[at] & kM3dBlackNode) { w->meant[i] |= 48; break; }
     }
     free(floor), free(free_of);

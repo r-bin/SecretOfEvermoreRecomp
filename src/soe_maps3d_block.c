@@ -15,7 +15,7 @@ static const uint32_t kSign[3] = { 0xDB1CD9C3, 0x83BF3A83, 0x906942B8 };
 static const uint32_t kPost = 0x906942B8;
 enum { kMaxBlocks = 64, kMaxCards = 96, kMaxFaces = 32, kLeafColours = 6, kThick = 2, kDoorDeep = 16 /* pixels of wall round a doorway */, kStep = 16 };
 enum { kMaxTubes = 24, kTubeNodes = 768, kLeastRadius = 8, kOnWall = -1, kHangsFree = 8, kNearFloor = 6 /* cells */ };      /* kOnWall: a cutout's v, it hangs just before the wall; a pipe higher than kHangsFree above the floor stands on none */
-typedef struct Rect { int x0, y0, x1, y1, h, sign; float ground; int tube, colours, wall, ball; float mid; } Rect;      /* tube: its number + 1; ball: it is round all over, as tall as its box, 2 its left half is behind a wall, 3 its right one; mid: the column of its middle; colours of a block: how many rows from its foot are a doorway */
+typedef struct Rect { int x0, y0, x1, y1, h, sign; float ground; int tube, colours, wall, ball; float mid; int light; } Rect;      /* light: a cutout with a `Shine` of the same size is light, a laser gate: no thickness, no shadow;  tube: its number + 1; ball: it is round all over, as tall as its box, 2 its left half is behind a wall, 3 its right one; mid: the column of its middle; colours of a block: how many rows from its foot are a doorway */
 /* A pipe is as thick as it is painted: a rectangle is as wide as its pipe, or a net of the usual thin ones. */
 static int Radius(const Rect *r) { return r->ball ? (r->y1 - r->y0) / 2 : r->x1 - r->x0 == 48 && r->y1 - r->y0 > 48 ? 24 : kLeastRadius; }
 static float s_swell[kMaxTubes][kTubeNodes];      /* per corner of a tube's net: how far it comes towards us */
@@ -107,7 +107,7 @@ void M3dBlocksFind(const M3dWorld *w, int room, const uint16_t *vram, uint32_t t
     M3dRodsForget();
     if (w->veil) return;
     for (const M3dRough *l; (l = M3dRoughOf(room, &next));) {
-        if (l->kind == kRoughHall) s_hall = l->v;
+        if (l->kind == kRoughHall) s_hall = l->v > s_hall ? l->v : s_hall;
         const int wall = l->kind == kRoughCard && l->v == kOnWall;
         /* While a room changes, its number is new and the map in memory may still be the smaller one before. */
         const int ball = l->kind == kRoughBall;
@@ -122,6 +122,9 @@ void M3dBlocksFind(const M3dWorld *w, int room, const uint16_t *vram, uint32_t t
             else Swell(w, &s_card[s_cards++], vram, tiles1, tiles2);
         }
     }
+    next = 0;
+    for (const M3dRough *l; (l = M3dRoughOf(room, &next));)
+        for (int n = 0; n < s_cards && l->kind == kRoughShine; n++) s_card[n].light |= !s_card[n].tube && l->x0 == s_card[n].x0 && l->y0 == s_card[n].y0 && l->x1 == s_card[n].x1 && l->y1 == s_card[n].y1;
     for (int c = 0; c < w->cells_w * w->cells_h && s_cards < kMaxCards; c++) {
         const uint16_t word = w->bg2[c];
         if ((word >> 10 & 7) != 5) continue;
@@ -233,6 +236,7 @@ int M3dBlockDot(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32
     /* Round the painted glow that carpet lies on the floor and nothing else, a pillar on the wall. */
     if (card && !card->sign && !card->tube && (card->wall || card->h > 0) && one && card->colours >> (w->bg2[row + (x >> 4)] >> 10 & 7) & 1 && !M3dWorldDot(vram, tiles2, w->bg2[row + (x >> 4)], x, y)) return 2;
     if (card && !card->sign && one && (!card->colours || card->colours >> (one >> 4) & 1)) {
+        if (card->light && two) { *under = two; return 1; }
         /* The artist left out of BG2 what a thing hides: the tile beside it has it, if it has something on BG1 at all. */
         for (int k = 0; k < 4; k++) {
             static const signed char way[4] = { -16, 16, -32, 32 };
@@ -350,7 +354,7 @@ void M3dBlocksStand(M3dWorld *w)
             }
         if (c->tube) Rods(c, c->ground + (float)c->h, foot);
         /* What hangs high and is wider than tall (a rope over a river) is no wall: it throws no shadow of one. */
-        else if (c->h < 32 || c->y1 - c->y0 > c->x1 - c->x0)
+        else if (!c->light && (c->h < 32 || c->y1 - c->y0 > c->x1 - c->x0))
             M3dBlockShade(w, c->x0 + 4, c->x1 - 4, foot - 4, foot, c->ground + (float)(c->h + c->y1 - c->y0) * 0.8f);
     }
 }
@@ -361,6 +365,13 @@ void M3dBlockFront(float x, float y, float *h)
     const Rect *c = CardAt((int)x, (int)y), *b = BlockAt((int)x, (int)y);
     if (c && !c->tube) *h = c->ground + (float)(c->h + c->y1) - y;
     else if (b) *h = b->ground + fminf((float)abs(b->h), (float)b->y1 - y);
+}
+
+/* The floor behind a cutout of light, painted in the same place, is no lamp itself. */
+int M3dBlockBehindLight(float x, float row, float y)
+{
+    const Rect *c = CardAt((int)x, (int)row);
+    return c && c->light && y < c->ground + (float)(c->h + c->y1) - row - 2;
 }
 
 static int Seen(const M3dWorld *w, const Rect *r) { return r->x0 < w->x + w->view_w && r->x1 > w->x && r->y0 < w->y + w->view_h && r->y1 > w->y; }
@@ -449,6 +460,6 @@ void M3dBlocksModel(const M3dWorld *w, M3dModel *m)
         const float base = c->ground + (float)c->h, z = (float)c->y1 + base;
         if (c->tube) { Tube(m, c, base, z); continue; }
         Face(m, c, c->y0, c->y1, 0, base, z, 1);
-        for (int d = 1; d <= kThick && c->h <= 8 && !c->wall && !w->flat; d++) Face(m, c, c->y0, c->y1, 0, base, z - (float)d, d == kThick ? 0.7f : 0.45f);
+        for (int d = 1; d <= kThick && c->h <= 8 && !c->wall && !c->light && !w->flat; d++) Face(m, c, c->y0, c->y1, 0, base, z - (float)d, d == kThick ? 0.7f : 0.45f);
     }
 }

@@ -44,7 +44,7 @@ Beside `faces`:
 | Field | Meaning |
 |---|---|
 | `gone` | `{ layers, at }`: dots that leave the sheets without a face, because faces show the thing elsewhere (both railings, the leaves over the wall). `poly` with four points instead of `at` where it is slanted |
-| `clean` with `"under": true` | the ground behind a face: this cell of BG2 is drawn like that one, but only where a face took a dot away |
+| `clean` with `"under": true` | the ground behind a face: this cell of BG2 is drawn like that one, but only where a face took a dot of BG2 away: a `gone` for BG1 alone does not count (`layers` `"12"`). Rock that is only on BG1 cannot come this way: lay a face on the ground, half a pixel high, with a `paint` from the rock beside it (behind the great pillars of `0x74`) |
 | `hollow` | `{ at, h }`: above `h` nothing in there is solid for the light; what stands higher hangs in the air. The ship stands on posts, and without it lay in its own shadow down to the beach |
 | `sun` | the room has a sun. The program takes a drawing with much black for a night scene and lets nothing throw a shadow; the street and the mansion are black at their edges only |
 

@@ -32,6 +32,7 @@ One section per release, newest first; the release page shows it. `VERSION` name
 - 3D maps, the rooms: crates, barrels and jars stand before a straight wall instead of pulling it into spikes; the village huts have upright walls; a great flight of stairs that was only painted
   now climbs; the lake in the cave has a level shore; gourds, pots and trees no longer carry a square of ground behind them, and painted shade no longer lies about as grey plates.
   Hedges, rocks and bridges in fourteen more places throw a shadow in the sun.
+  In castles, caves and the station the floor goes on behind pillars and great columns instead of ending in a black hole, walls no longer break off above side doors, and laser gates are light, not slabs.
 - 3D maps, light: hearths, fire pits and lit windows shine now. Light falls down over a ledge but not up. The Boy and the Dog throw
   no shadow in their own glow, and the outline of a spell glows itself. In the places described so far, bushes, stones and furniture
   have their own height, so a bush no longer blocks light like a tree. Drawing takes less time.

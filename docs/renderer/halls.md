@@ -18,6 +18,7 @@ One line made these rooms upright that were cloths before. **Not for** `0x07` `0
 | A small thing before a wall (up to 16 nodes wide, 8 deep: a bed, a pot, a chest) stays on the floor and does not move the wall above it (`Proud`), in a corner of the room too, and with a bucket of up to 5 nodes before the bed | the painted column goes up from its foot, so a slab of wall with half a window stood forward over every bed |
 | A slim free thing on the upper layer (at most 5 nodes wide, at least 6 tall: a candlestick) keeps its own upright height, and the wall goes on behind it (`Slim`) | pressed onto the wall it bent where the floor ends, and its flame burned inside the wall (`0x60` `0x64` `0x6F`) |
 | An open doorway does not end that search (`Doorway`) | the frame of a door stood 16 pixels further forward the moment the door opened (`0x46` `0x54`) |
+| Nor does a gate, a `Card` at most one cell deep with floor behind it (`Open`) | the machines beside the laser gates of `0x7E` lost their lowest 16 rows |
 | A machine with a display or heater in it (`Shine`) is one upright piece on one foot, whichever layer has its parts and however wide (`Machines`) | its screens were torn in two |
 | What moves in or beside such a machine is no pool (`Machine` in `src/soe_maps3d_world.c`) | fans and pictures move, and moving things of that size were taken for water one can walk on. A machine without a display gets a `Shine` line that shines nothing (`colours` 1): in `0x46` the wall sprang back 128 pixels once its fans turned |
 | A floor of fewer than 80 nodes is none | flames move, so their tile was taken for floor and cut holes into the stone |
@@ -27,7 +28,8 @@ One line made these rooms upright that were cloths before. **Not for** `0x07` `0
 | The chasms between the halls are pieces of `Gap` ([terraces.md](terraces.md)), laid after the stone | no colour says where they end |
 | South of a floor the ground goes on dark (`M3dHallGaps`) | otherwise one looks through a slit into nothing |
 | Where the picture is black between that floor and the wall, it stays black there, and behind the wall too (`kM3dBlackNode`) | carpets and flagstones lay in the dark a second time, before every door sill of `0x71` |
-| BG1 over a floor nobody sees, black itself or with one plain colour of BG2 below it, belongs to the block's top when raised stone lies south of it (`Crowns`) | the black above a pillar lay on the floor as a torn sheet (`0x71` `0x72`), a grating lay there a second time (`0x7E`) |
+| BG1 over a floor nobody sees, black itself or with one plain colour of BG2 below it, belongs to the block's top when raised stone lies south of it (`Crowns`) | the black above a pillar lay on the floor as a torn sheet (`0x71` `0x72`), a grating lay there a second time (`0x7E`). It is as high as the front right below it, not as the hall: a lower pillar had a slit before its head (`0x72`) |
+| A side door leads through a wall that runs north to south: it is not that column's foot, the black top goes on over it (`TopGoesOn`), and the wall stands on its own floor, not on the way's (`sill`) | the wall broke off above every such door (`0x14` `0x71` `0x72` `0x77`). A short piece, less than half as high as the hall, is a parapet and ends there |
 | A `Block` as high as the hall is a piece of its wall: no light gets over it, and south of a floor that floor goes on in front of it, too | the black of its top lay on the ground a second time, a grey plate in the light of the windows (`0x7D`) |
 | Its `colours` is a doorway: so many rows from its foot are open wherever BG1 has no arch, and the painted floor stays on the ground (`0x7D`, 48 rows; the northern door of `0x12`, 64). The block is exactly as wide as the way | solid, it hid whoever walked from one house into the next |
 | The wall's top beside a doorway in the south is drawn half over ground one can walk: a `Flat` as high as the hall holds that half up, too (`0x63`) | the rim fell to the floor there, and both side walls ran on as wooden spears |
@@ -67,7 +69,9 @@ paints what BG1 hides wholly, and no open floor of the room has, like the neares
 (`M3dShapeRoom`): once a hall read those of the room before it, and black squares showed in the floor, but only when one came from the right room.
 
 **The floor nobody saw** (`soe_maps3d_hidden.c`). A column hides the ground at its place, and the artists left it black there: in 3D a shaft beside every head. What is black, hidden by BG1
-and up to three cells from open floor gets that floor. A head on the ground's own layer hangs at the wall's top: a piece of floor is laid below it. A head whose foot row is
+and up to three cells from open floor gets that floor. The nearest one in its row counts, or that of the row north or south of it if it is nearer there: beside a torch the next open floor in the row was a carpet (`0x72`).
+**Free** (`M3dHiddenFree`) is such ground where the floor goes on north *and* south of the column within 14 cells, and the 8 pixels beside a wall's foot: there the rules that keep black black do not hold. Else a pillar stood on a black patch with a toothed edge.
+Is there a floor painted under a column's head after all, it stays, but only if the same tile is an open floor within three cells: BG2 also keeps scraps of battlements there (`0x71`). A head on the ground's own layer hangs at the wall's top: a piece of floor is laid below it. A head whose foot row is
 stone stands on the block's edge: it is a pillar seen from behind.
 
 **The paint of the sides:** [sides.md](sides.md).

@@ -850,7 +850,7 @@ static const Kept *KeptAt(const M3dLighting *l, Point p, Point from, Point looks
         static const float kAround[4][2] = { { 7, 0 }, { -7, 0 }, { 0, 7 }, { 0, -7 } };
         k->shut = 0;
         for (int i = 0; i < 4; i++) k->shut += M3dClamp((M3dWorldTop(w, from.x + kAround[i][0], from.z + kAround[i][1]) - p.y) / 24, 0, 1);
-        k->what = (uint8_t)((M3dWorldTop(w, from.x, from.z) > p.y + 2 ? kInWall : 0) | (M3dWorldShines(w, p.x, (float)row) ? kIsLit : 0) | (M3dWorldMark(w, p.x, (float)row, kM3dShining) ? kIsLamp : 0) |
+        k->what = (uint8_t)((M3dWorldTop(w, from.x, from.z) > p.y + 2 ? kInWall : 0) | (M3dWorldShines(w, p.x, (float)row) ? kIsLit : 0) | (M3dWorldMark(w, p.x, (float)row, kM3dShining) && !M3dBlockBehindLight(p.x, (float)row, p.y) ? kIsLamp : 0) |
                             (M3dWorldMark(w, p.x, (float)row, IsOver(w, x, row, p.y) ? kM3dHeavenOver : kM3dHeaven) ? kIsHeaven : 0) | (M3dWorldMark(w, p.x, (float)row, kM3dMaybeHeaven) ? kMaybeHeaven : 0));
         if (k->what & kIsHeaven && IsLevel(w, x, row) && !M3dWorldMark(w, p.x, (float)row, kM3dHeavenOver)) k->what ^= kIsHeaven | kMaybeHeaven, k->what |= kMaybeHeaven;
         static const float kFar[6][2] = { { 16, 0 }, { -16, 0 }, { 9, 14 }, { -9, 14 }, { 9, -14 }, { -9, -14 } };

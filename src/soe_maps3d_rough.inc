@@ -797,6 +797,9 @@
 { 0x12, kRoughCard, 896, 1104, 944, 1168, 0, 1 << 4 },
 { 0x12, kRoughBlock, 960, 0, 992, 144, 48, 64 },   /* the arch over the northern door stands on its pillars, not behind them */
 { 0x7E, kRoughHall, 0, 0, 0, 0, 80 },
+{ 0x7E, kRoughHall, 1216, 0, 1520, 480, 64 },   /* the rooms in the east: every front there is 64 high, and with 80 the gratings beside the machines rose out of them */
+{ 0x7E, kRoughHall, 1520, 128, 1648, 480, 64 },
+{ 0x7E, kRoughHall, 1008, 336, 1216, 480, 64 },
 { 0x7E, kRoughLow, 192, 240, 960, 416, 10 },   /* the lake: no block of stone, a little below its edge */
 { 0x79, kRoughHall, 0, 0, 0, 0, 48 },   /* sewer: blocks of stone, */
 { 0x79, kRoughFlat, 0, 256, 0x700, 0x590, 0, 1 << 3 },   /* and gutters as floors between them */
@@ -951,6 +954,12 @@
 { 0x7E, kRoughCard, 672, 208, 864, 272, 89, 1 << 1 },
 { 0x7E, kRoughCard, 672, 272, 896, 352, 9, 1 << 1 | 1 << 3 },
 { 0x7E, kRoughFlat, 672, 352, 896, 400, 0, 1 << 1 | 1 << 3 },
+{ 0x7E, kRoughCard, 1248, 336, 1296, 400, 0, 1 << 2 },   /* laser gates: they stand between the machines */
+{ 0x7E, kRoughFlat, 1248, 384, 1296, 400, 0 },
+{ 0x7E, kRoughCard, 1424, 336, 1472, 400, 0, 1 << 2 },
+{ 0x7E, kRoughFlat, 1424, 384, 1472, 400, 0 },
+{ 0x7E, kRoughCard, 1424, 224, 1472, 288, 0, 1 << 2 },
+{ 0x7E, kRoughFlat, 1424, 272, 1472, 288, 0 },
 { 0x7E, kRoughSide, 1216, 224, 1248, 288, 0 },   /* plain plates for all sides: the vents of the wall ran round the corners */
 { 0x6E, kRoughCard, 208, 544, 240, 592, -1, 1 << 4 },   /* flags, just before the wall */
 { 0x6E, kRoughCard, 320, 544, 352, 592, -1, 1 << 4 },
@@ -1517,6 +1526,8 @@
 { 0x28, kRoughBlock, 528, 400, 576, 592, 112 },   /* the wall between lamp niche and grating: one walks behind it, so its front lay on the floor and left a black block */
 { 0x28, kRoughFlat, 1120, 1104, 1136, 1200, 0 },   /* the stairs: a lamp niche beside each row of columns stands up as a thin front; as a block it left its picture on the steps */
 { 0x28, kRoughFlat, 1232, 1104, 1248, 1200, 0 },
+{ 0x28, kRoughCard, 1120, 1104, 1136, 1120, 80, 1 << 3 },   /* the upper flames burn on the niches: on the steps behind them only their tips were seen */
+{ 0x28, kRoughCard, 1232, 1104, 1248, 1120, 80, 1 << 3 },
 { 0x28, kRoughCard, 1120, 1104, 1136, 1200, -1, 1 << 0 | 1 << 6 },
 { 0x28, kRoughCard, 1232, 1104, 1248, 1200, -1, 1 << 0 | 1 << 6 },
 { 0x28, kRoughCard, 1136, 1136, 1152, 1216, 1, 1 << 6 },   /* three columns one behind the other, 48 rows apart */
