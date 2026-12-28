@@ -11,9 +11,9 @@ Every room is walked by `map-3d-reviewer` (skeleton first, `survey --walk --step
 
 | Metric | Count |
 |---|---:|
-| Checked / Total | 57 / 127 |
+| Checked / Total | 69 / 127 |
 | Fixed & verified | 13 |
-| Clean (no actionable A/B/C) | 1 |
+| Clean (no actionable A/B/C) | 2 |
 | Flat OK | 0 |
 
 ## All 127 Rooms (prioritized worst -> best)
@@ -66,7 +66,7 @@ Every room is walked by `map-3d-reviewer` (skeleton first, `survey --walk --step
 | 44 | `0x03` | reviewed | 3->3 | 3->4 | 0/40/2624/161/255 | 4 | 0 | - | Audited (`room-03.md`): 0 holes/tears; 596 jumps (worst 87 px), 40 dome/gate passages, 2 hidden, 12 off-ground; great orrery |
 | 45 | `0x0E` | reviewed | 3->4 | 3->4 | 108/0/294/42/160 | 4 | 0 | - | Audited (`room-0e.md`): 0 tears/passages/hidden/off-ground; 6-dot hole `37,304`, 4 `y=0` jumps (48 px), 108/116 low south |
 | 46 | `0x41` | reviewed | 2->4 | 3->4 | 0/0/523/2/24 | 2 | 0 | - | Audited (`room-41.md`): 0 tears/passages/hidden/off-ground; 22-dot west hole, 2 tall cells (24 px) |
-| 47 | `0x2C` | fixed+verified | 3->4 | 3->4 | 216/0/1001/73/50 | 3 | 2 | pending | `rough.inc`: `kRoughHall 168` — boxes **`216->0 px`**, jumps **`321->7`**, tall **`17->2`**, 0 holes/tears (`flat 0.56%`) |
+| 47 | `0x2C` | fixed+verified | 3->4 | 3->4 | 216/0/1001/73/50 | 3 | 2 | 001fab6 | `rough.inc`: `kRoughHall 168` — boxes **`216->0 px`**, jumps **`321->7`**, tall **`17->2`**, 0 holes/tears (`flat 0.56%`) |
 | 48 | `0x47` | reviewed | 3->4 | 3->4 | 528/0/0/0/0 | 2 | 0 | - | Audited (`room-47.md`): **0 holes/tears/jumps/tall/passages/hidden/off-ground**; 528/1344 low south, dark boss face in north alcove |
 | 49 | `0x1F` | reviewed | 3->4 | 3->4 | 0/2/4260/119/65 | 2 | 0 | - | Audited (`room-1f.md`, scene-locked): **0 holes/tears/jumps/tall/hidden**; 2 16-px steps, 4 water `-9` |
 | 50 | `0x35` | reviewed | 4->3 | 3->4 | 336/0/3245/190/46 | 2 | 0 | - | Audited (`room-35.md`): 0 holes/tears/passages/hidden/off-ground; 1691 cave-rim jumps (46 px), 336/520 open cave south |
@@ -77,18 +77,18 @@ Every room is walked by `map-3d-reviewer` (skeleton first, `survey --walk --step
 | 55 | `0x1E` | reviewed | 3->4 | 3->4 | 60/0/574/42/112 | 2 | 0 | - | Audited (`room-1e.md`, scene-locked): 0 tears/passages/hidden/off-ground; 13-dot hole `165,16`, 6 edge jumps, 60/424 box |
 | 56 | `0x77` | reviewed | 3->4 | 3->4 | 100/0/343/28/112 | 2 | 0 | - | Audited (`room-77.md`): 0 tears/passages; 8-dot hole `195,16`, 3 edge jumps, 1 hidden, 1 off-ground, 100/540 box |
 | 57 | `0x2E` | clean | 3->5 | 3->5 | 0/0/392/49/128 | 0 | 0 | - | Audited (`room-2e.md`): **0 holes/tears/jumps/tall/passages/hidden/off-ground** — spotless Fire Eyes hut |
-| 58 | `0x72` | pending | 3->- | 3->- | 232/0/394/29/38 | - | - | - | - |
-| 59 | `0x79` | pending | 3->- | 3->- | 200/0/197/29/48 | - | - | - | - |
-| 60 | `0x49` | pending | 3->- | 3->- | 0/1/322/46/112 | - | - | - | - |
-| 61 | `0x44` | pending | 3->- | 3->- | 128/0/98/14/96 | - | - | - | - |
-| 62 | `0x69` | pending | 3->- | 4->- | 0/3/7937/371/108 | - | - | - | - |
-| 63 | `0x40` | pending | 3->- | 3->- | 0/0/653/44/105 | - | - | - | - |
-| 64 | `0x6E` | pending | 4->- | 4->- | 772/3/5302/245/149 | - | - | - | - |
-| 65 | `0x57` | pending | 4->- | 4->- | 456/0/2127/435/36 | - | - | - | - |
-| 66 | `0x63` | pending | 3->- | 3->- | 32/4/245/35/64 | - | - | - | - |
-| 67 | `0x52` | pending | 3->- | 3->- | 0/0/614/52/56 | - | - | - | - |
-| 68 | `0x51` | pending | 3->- | 3->- | 28/0/392/28/76 | - | - | - | - |
-| 69 | `0x6B` | pending | 3->- | 3->- | 0/0/1218/47/51 | - | - | - | - |
+| 58 | `0x72` | reviewed | 3->4 | 3->4 | 232/0/394/29/38 | 2 | 0 | - | Audited (`room-72.md`): 0 tears/passages/hidden/off-ground; 12-dot hole `37,824`, 7 pillar jumps (53 px), 232/1200 box |
+| 59 | `0x79` | reviewed | 3->2 | 3->4 | 200/0/197/29/48 | 3 | 0 | - | Audited (`room-79.md`): **477 tears** = Bug 163 (`Read1()`), 1-dot hole, 1 jump (48 px), 13 pipe `-9`, 176/7924 box |
+| 60 | `0x49` | reviewed | 3->4 | 3->4 | 0/1/322/46/112 | 2 | 0 | - | Audited (`room-49.md`): **0 holes/tears/hidden/off-ground**; 10 edge jumps (112 px), 1 passage (`498,174`) |
+| 61 | `0x44` | reviewed | 3->4 | 3->4 | 128/0/98/14/96 | 1 | 0 | - | Audited (`room-44.md`): **0 holes/tears/jumps/tall/passages/off-ground**; 7 hidden in wall corridors, 128/604 box |
+| 62 | `0x69` | reviewed | 3->3 | 4->4 | 0/3/7937/371/108 | 2 | 0 | - | Audited (`room-69.md`): 0 holes/tears/hidden; 2387 cliff jumps (79 tall, 72 px), 3 passages, 1 off-ground |
+| 63 | `0x40` | reviewed | 3->3 | 3->4 | 0/0/653/44/105 | 2 | 0 | - | Audited (`room-40.md`): 0 holes/tears/passages; 475 cliff jumps (53 px), 1 hidden, 4 swamp `-9` |
+| 64 | `0x6E` | reviewed | 4->3 | 4->4 | 772/3/5302/245/149 | 3 | 0 | - | Audited (`room-6e.md`): 4205 north holes, 3922 jumps (149 px), 772/1004 box; `kRoughHall 144` rejected (holes `4205->5428`) |
+| 65 | `0x57` | reviewed | 4->3 | 4->4 | 456/0/2127/435/36 | 2 | 0 | - | Audited (`room-57.md`): 0 holes/tears/passages; 1063 jumps (36 px), 456/4496 box; `kRoughHall 48` rejected (`flat 24.66%`) |
+| 66 | `0x63` | reviewed | 3->4 | 3->4 | 32/4/245/35/64 | 2 | 0 | - | Audited (`room-63.md`): **0 holes/tears/jumps/tall/off-ground**; 4 steps `0<->64`, 1 hidden, 32/96 box |
+| 67 | `0x52` | clean | 3->5 | 3->5 | 0/0/614/52/56 | 0 | 0 | - | Audited (`room-52.md`, scene-locked): **0 holes/tears/jumps/tall/passages/hidden/off-ground** — spotless volcano peak |
+| 68 | `0x51` | reviewed | 3->4 | 3->4 | 28/0/392/28/76 | 1 | 0 | - | Audited (`room-51.md`): **0 tears/jumps/tall/passages/hidden/off-ground**; 2-dot hole `549,178`, 28/1552 box |
+| 69 | `0x6B` | reviewed | 3->3 | 3->3 | 0/0/1218/47/51 | 2 | 0 | - | Audited (`room-6b.md`): 0 holes/tears/passages; 903 jumps (51 px); east bank has pre-existing 2D tile corruption in state |
 | 70 | `0x01` | pending | 3->- | 3->- | 0/0/990/41/38 | - | - | - | - |
 | 71 | `0x13` | pending | 3->- | 3->- | 0/0/139/24/48 | - | - | - | - |
 | 72 | `0x6C` | pending | 3->- | 3->- | 0/3/74/12/44 | - | - | - | - |
