@@ -11,9 +11,9 @@ Every room is walked by `map-3d-reviewer` (skeleton first, `survey --walk --step
 
 | Metric | Count |
 |---|---:|
-| Checked / Total | 69 / 127 |
+| Checked / Total | 81 / 127 |
 | Fixed & verified | 13 |
-| Clean (no actionable A/B/C) | 2 |
+| Clean (no actionable A/B/C) | 4 |
 | Flat OK | 0 |
 
 ## All 127 Rooms (prioritized worst -> best)
@@ -89,18 +89,18 @@ Every room is walked by `map-3d-reviewer` (skeleton first, `survey --walk --step
 | 67 | `0x52` | clean | 3->5 | 3->5 | 0/0/614/52/56 | 0 | 0 | - | Audited (`room-52.md`, scene-locked): **0 holes/tears/jumps/tall/passages/hidden/off-ground** — spotless volcano peak |
 | 68 | `0x51` | reviewed | 3->4 | 3->4 | 28/0/392/28/76 | 1 | 0 | - | Audited (`room-51.md`): **0 tears/jumps/tall/passages/hidden/off-ground**; 2-dot hole `549,178`, 28/1552 box |
 | 69 | `0x6B` | reviewed | 3->3 | 3->3 | 0/0/1218/47/51 | 2 | 0 | - | Audited (`room-6b.md`): 0 holes/tears/passages; 903 jumps (51 px); east bank has pre-existing 2D tile corruption in state |
-| 70 | `0x01` | pending | 3->- | 3->- | 0/0/990/41/38 | - | - | - | - |
-| 71 | `0x13` | pending | 3->- | 3->- | 0/0/139/24/48 | - | - | - | - |
-| 72 | `0x6C` | pending | 3->- | 3->- | 0/3/74/12/44 | - | - | - | - |
-| 73 | `0x21` | pending | 3->- | 3->- | 0/0/390/23/41 | - | - | - | - |
-| 74 | `0x73` | pending | 4->- | 3->- | 64/0/1176/168/40 | - | - | - | - |
-| 75 | `0x36` | pending | 3->- | 3->- | 76/0/157/2/29 | - | - | - | - |
-| 76 | `0x65` | pending | 4->- | 3->- | 0/64/0/0/0 | - | - | - | - |
-| 77 | `0x27` | pending | 3->- | 3->- | 0/0/396/9/34 | - | - | - | - |
-| 78 | `0x45` | pending | 2->- | 4->- | 160/0/539/77/96 | - | - | - | - |
-| 79 | `0x37` | pending | 3->- | 3->- | 0/0/131/6/31 | - | - | - | - |
-| 80 | `0x26` | pending | 3->- | 3->- | 0/0/1514/5/32 | - | - | - | - |
-| 81 | `0x09` | pending | 3->- | 3->- | 0/0/264/4/33 | - | - | - | - |
+| 70 | `0x01` | reviewed | 3->4 | 3->4 | 0/0/990/41/38 | 1 | 0 | - | Audited (`room-01.md`): 0 holes/tears/passages/hidden; 15 tall cells (34 px), 5 swamp/hut off-ground |
+| 71 | `0x13` | reviewed | 3->4 | 3->4 | 0/0/139/24/48 | 0 | 0 | - | Audited (`room-13.md`): **0 holes/tears/tall/passages/hidden/off-ground**; 37 tiny jumps (16 px max) |
+| 72 | `0x6C` | reviewed | 3->4 | 3->4 | 0/3/74/12/44 | 2 | 0 | - | Audited (`room-6c.md`): **0 holes/tears/tall** (15 px max); 3 tiny under-hedge spots, 3 hidden, 5 off-ground |
+| 73 | `0x21` | reviewed | 3->4 | 3->4 | 0/0/390/23/41 | 1 | 0 | - | Audited (`room-21.md`): **0 holes/tears/jumps/tall/passages**; 2 hidden, 3 off-ground; crisp waterfall |
+| 74 | `0x73` | reviewed | 4->4 | 3->4 | 64/0/1176/168/40 | 1 | 0 | - | Audited (`room-73.md`, `--wait 300`): **0 tears/jumps/tall/passages/hidden/off-ground**; 20-dot hole, 64/1260 box |
+| 75 | `0x36` | reviewed | 3->4 | 3->4 | 76/0/157/2/29 | 1 | 0 | - | Audited (`room-36.md`): **0 holes/tears/passages/hidden/off-ground**; 2 tall cells (29 px), open clearing |
+| 76 | `0x65` | reviewed | 4->4 | 3->4 | 0/64/0/0/0 | 1 | 0 | - | Audited (`room-65.md`): **0 holes/tears/jumps/tall/hidden**; 67 swamp bank/bridge passages, 50 water `-9` |
+| 77 | `0x27` | reviewed | 3->4 | 3->4 | 0/0/396/9/34 | 1 | 0 | - | Audited (`room-27.md`): **0 holes/tears/passages/hidden/off-ground**; 3 tall cells (29 px); great mammoth skull |
+| 78 | `0x45` | reviewed | 2->4 | 4->4 | 160/0/539/77/96 | 1 | 0 | - | Audited (`room-45.md`): **0 holes/tears/passages/hidden/off-ground**; 13 edge jumps (96 px), 160/832 box |
+| 79 | `0x37` | reviewed | 3->4 | 3->4 | 0/0/131/6/31 | 0 | 0 | - | Audited (`room-37.md`, `--wait 300`): **0 holes/tears/tall/passages/hidden/off-ground**; 12 tiny jumps (18 px) |
+| 80 | `0x26` | clean | 3->5 | 3->5 | 0/0/1514/5/32 | 0 | 0 | - | Audited (`room-26.md`): **0 holes/tears/jumps/tall/passages/hidden/off-ground** — spotless clearing |
+| 81 | `0x09` | clean | 3->5 | 3->5 | 0/0/264/4/33 | 0 | 0 | - | Audited (`room-09.md`, scene-locked): **0 holes/tears/jumps/tall/passages/hidden/off-ground** — spotless plaza |
 | 82 | `0x33` | pending | 3->- | 3->- | 0/0/943/4/32 | - | - | - | - |
 | 83 | `0x7A` | pending | 3->- | 3->- | 0/0/50/7/26 | - | - | - | - |
 | 84 | `0x10` | pending | 4->- | 3->- | 32/0/392/42/176 | - | - | - | - |
