@@ -1387,6 +1387,20 @@ static int Empty(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint3
     return n == all || (n * 4 > all && Holes(w, vram, tiles1, tiles2, column, at + inwards) * 8 < n);
 }
 
+/* Per cell of the row at the northern border: a peak, a tip of a tree with nothing behind it. It ends there; mirrored past the border it stood on its head. */
+enum { kWidest = 256 /* cells */, kFewest = 16 /* dots */ };
+static uint8_t s_tip[kWidest];
+
+static int Tip(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, int cell)
+{
+    int drawn = 0;
+    for (int k = 0; k < 256; k++) {
+        if (M3dWorldDot(vram, tiles2, w->bg2[cell], k & 15, k >> 4)) return 0;
+        drawn += !!M3dWorldDot(vram, tiles1, w->bg1[cell], k & 15, k >> 4);
+    }
+    return drawn <= 256 - kFewest;
+}
+
 static void FindBorder(M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2)
 {
     enum { kEmpty = 3 };         /* cells: more than that is a hole and no edge */
@@ -1396,6 +1410,7 @@ static void FindBorder(M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint3
     while (east < kEmpty && Empty(w, vram, tiles1, tiles2, 1, cw - 1 - east, -1)) east++;
     while (north < kEmpty && Empty(w, vram, tiles1, tiles2, 0, north, 1)) north++;
     w->west = west < kEmpty ? west * 4 : 0, w->east = (east < kEmpty ? cw - east : cw) * 4, w->north = north < kEmpty ? north * 4 : 0;
+    for (int x = 0; x < kWidest; x++) s_tip[x] = x < cw && Tip(w, vram, tiles1, tiles2, w->north / 4 * cw + x);
 }
 
 /* Indoors: a drawing of BG1 that ends on the floor and reaches up over the wall behind it stands in front of that wall, upright from its
@@ -1833,7 +1848,7 @@ static float Corner(const M3dWorld *w, const float *height, const uint8_t *only,
 {
     if (!w->halls || w->flat) return CornerOf(w, height, only, gx, gy, i, height[i], w->edges);
     /* What BG1 paints on the floor lies on it up to its edge: a pixel lower there, and what BG2 has below it came through. */
-    if (only && !(w->marks[i] & kM3dStone) && fabsf(height[i] - w->low[i]) < 1) height = w->low, only = NULL;
+    if (only && (!(w->marks[i] & kM3dStone) || fabsf(height[i] - M3dHallTop(w, i)) >= 2) && fabsf(height[i] - w->low[i]) < 1) height = w->low, only = NULL;
     return w->marks[i] & kM3dStone && fabsf(height[i] - M3dHallTop(w, i)) < 2 ? M3dHallCorner(w, NULL, NULL, i, gx, gy) : M3dHallCorner(w, height, only, i, gx, gy);
 }
 
@@ -2466,6 +2481,7 @@ static void Border(const M3dWorld *w, M3dModel *m, int texture, const float *hei
             }
             const int ix = (int)fminf(u[0], u[1]) / kM3dNode, iy = (int)fminf(t[0], t[1]) / kM3dNode;
             if (only && !only[iy * gw + ix]) continue;
+            if (gy < top && s_tip[(ix >> 2) % kWidest]) continue;
             if (gy >= end && !only && Aproned(w, ix * kM3dNode)) continue;
             M3dVertex v[4];
             for (int k = 0; k < 4; k++) {

@@ -716,13 +716,21 @@
 { 0x4F, kRoughLevel, 320, 10, 0, 0, 96 },
 { 0x4F, kRoughLevel, 300, 230, 0, 0, 96 },
 { 0x4F, kRoughLevel, 300, 610, 0, 0, 0 },
-{ 0x4F, kRoughLevel, 460, 370, 0, 0, 144 },
+{ 0x4F, kRoughLevel, 460, 370, 0, 0, 112 },   /* the eastern ledge: its cliff down to the beach is drawn 110 rows tall. At 144 it hung over and broke down in steps */
 { 0x4F, kRoughFlat, 200, 144, 440, 192, 96 },
 { 0x4F, kRoughFlat, 144, 256, 288, 400, 96 },
 { 0x4F, kRoughSide, 8, 56, 72, 120, 0 },
 { 0x4F, kRoughFlat, 272, 272, 312, 304, 96 },   /* under a flower */
+{ 0x4F, kRoughFlat, 416, 272, 456, 280, 100 },   /* the ridge between ledge and terrace climbs from the terrace: as one step it had a back nobody painted */
+{ 0x4F, kRoughFlat, 416, 280, 456, 288, 104 },
+{ 0x4F, kRoughFlat, 400, 288, 456, 304, 108 },
+{ 0x4F, kRoughFlat, 400, 304, 456, 320, 112 },
 { 0x4F, kRoughFlat, 384, 256, 416, 288, 96 },   /* a dry bush at the foot of the ledge */
 { 0x4F, kRoughFlat, 408, 200, 432, 224, 96 },
+{ 0x4F, kRoughFlat, 416, 392, 528, 404, 108 },   /* its southern rim, rock and floor, sinks to the height the cliff has */
+{ 0x4F, kRoughFlat, 416, 404, 528, 416, 104 },
+{ 0x4F, kRoughFlat, 416, 416, 528, 428, 100 },
+{ 0x4F, kRoughFlat, 416, 428, 528, 440, 96 },
 { 0x6B, kRoughTree, 16, 0, 112, 58, 0, 1 << 2 },   /* crowns over the ravine */
 { 0x6B, kRoughTree, 160, 50, 232, 126, 0, 1 << 2 },
 { 0x6B, kRoughTree, 224, 80, 304, 170, 0, 1 << 2 },
@@ -1517,6 +1525,21 @@
 { 0x7A, kRoughFlat, 0, 240, 80, 352, 26 },
 { 0x7A, kRoughFlat, 80, 272, 160, 352, 26 },
 { 0x7A, kRoughFlat, 80, 240, 96, 272, 0 },   /* the end of the path: a flap of it lay on the rock */
+{ 0x7A, kRoughFace, 224, 0, 272, 56, 0 },   /* the rock in the east is the top of a cliff that falls into the dark, level with the paths: as a wall it dropped its rim on them */
+{ 0x7A, kRoughFlat, 224, 32, 272, 80, 26 },
+{ 0x7A, kRoughRamp, 224, 80, 272, 128, 26 },
+{ 0x7A, kRoughFlat, 192, 128, 272, 352, 0 },
+{ 0x7A, kRoughFlat, 160, 208, 192, 272, 0 },
+{ 0x7A, kRoughFlat, 112, 80, 160, 176, 26 },   /* the cliff between the two paths, 26 high: its top, then its front by columns, for its foot runs aslant */
+{ 0x7A, kRoughFlat, 160, 80, 176, 124, 26 },
+{ 0x7A, kRoughFlat, 160, 148, 192, 208, 0 },
+{ 0x7A, kRoughFace, 112, 176, 124, 208, 0 },   /* the slime falls down over it */
+{ 0x7A, kRoughFace, 128, 164, 144, 192, 0 },
+{ 0x7A, kRoughFace, 144, 156, 152, 184, 0 },
+{ 0x7A, kRoughFace, 152, 152, 160, 180, 0 },
+{ 0x7A, kRoughFace, 160, 124, 168, 152, 0 },
+{ 0x7A, kRoughFace, 168, 124, 176, 148, 0 },
+{ 0x7A, kRoughFace, 124, 164, 128, 192, 0 },
 { 0x28, kRoughHall, 0, 0, 0, 0, 112 },
 { 0x28, kRoughFlat, 320, 1008, 880, 1088, 0 },   /* the pit of skulls */
 { 0x28, kRoughBlock, 528, 640, 544, 700, 44 },   /* two shrines, each a torch before a low block: as pillars their flames were lost */

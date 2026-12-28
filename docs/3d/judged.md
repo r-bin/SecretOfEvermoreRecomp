@@ -11,7 +11,7 @@ the left, 3D on the right) and did not know what had been repaired. After them f
 | Rating | 5 | 4 | 3 | 2 | 1 |
 |---|---|---|---|---|---|
 | Judge, 122 rooms | 0 | 8 | 63 | 50 | 1 |
-| with the repairers' own ratings where there is one, 2026-12-28 | 1 | 119 | 2 | 0 | 0 |
+| with the repairers' own ratings where there is one, 2026-12-28 | 1 | 121 | 0 | 0 | 0 |
 
 **2026-12-26:** a full 7-category independent audit of all **127 / 127** rooms (`0x00`..`0x7E`, worst → best on frozen snapshot `f2ab58d`) is complete in [room-audit-2026-12-26.md](room-audit-2026-12-26.md) — strict Look histogram: **5:** 5 (`0x15` test map + 4 flat pictures), **4:** 20, **3:** 87, **2:** 15, **1:** 0; strict Net histogram: **5:** 5, **4:** 23, **3:** 68, **2:** 28, **1:** 3.
 
@@ -21,7 +21,7 @@ the left, 3D on the right) and did not know what had been repaired. After them f
 
 ## What to do next
 
-1. Two rooms are at 3: `0x4F` (the torn rock of the eastern ledge) and `0x7A` (the streaked eastern rock). Each wants a rock of its own from faces, no rule. What is left of the others stands in their rows.
+1. No room is at 3 any more, by the repairers' own eyes. What is left of each stands in its row; nobody else has looked at them since.
 2. The other rooms with cliffs (`0x07` `0x5C` and more): their sides are still slopes and their rims combs. `0x25` `0x59` `0x5A` `0x5B` `0x67` `0x69` have theirs from
    [`cliffs.mts`](../renderer/faces.md#cliffs) now, which reads them off the paint. What a sheet cannot do at all (slanting wall ends, wagons, balconies) is modelled as faces too.
 3. `0x3E`: the lower half of both jets (faces cured the same in `0x4C`); `0x39`: the clock tower has no western side.
@@ -30,7 +30,7 @@ the left, 3D on the right) and did not know what had been repaired. After them f
 
 **Where the work of 2026-12-26 stopped.** Done that day: the Tinker's things `0x14`, three storeys in `0x17`, castle slits, windows and painted light, the canyon `0x59` and `0x67`, the terrace of `0x4F`. In this order it would go on:
 
-- `0x4F`: what its row names. Its net has more large jumps than before (1028, was 569; no holes): the cliffs are taller, and the ledge, 144 high, meets terrace and walls in bare steps. The ledge wants its own faces (`partly`).
+- `0x4F`: what its row names. Its net has 880 jumps. The ledge's height is settled (2026-12-28).
 - `0x24`: black rectangles on the floor beneath pillars and torches, about 40 to 100 px left and right of the Boy at the fourth place of its tour. Not seen any more in the three places of the tour with floor in view (2026-12-28; [the floor nobody saw](../renderer/halls.md)).
 - Cliffs that are still slopes with combs at the rim: `0x07` `0x5C` `0x24` `0x29` `0x2E`. First ask whether the levels are said rightly ([terraces.md](../renderer/terraces.md)); only then `cliffs.mts`.
 - `0x71`: the edge round the stairs in the southern chambers.
@@ -123,7 +123,7 @@ Coordinates are room pixels. "(code)" and "(shape)" say where the cause was foun
 | `0x4C` | 2 | 4 | Buttresses, gate and the four jets are models, the wall behind the jets is whole |
 | `0x4D` | 3 | 4 | Torches, drapes and flags hang whole before the wall, no orange flood |
 | `0x4E` | 2 | 4 | All slanting wall ends are models, looked at from six places |
-| `0x4F` | 2 | 3 | Terrace 96 above the beach. Ravine near-rim straight black bar and pale grey band (`200..448,140`) fixed by tightening `M3dRavine()` to stop 1 pure-black node north of the scalloped rim and removing obsolete `kRoughBlock` lines (2026-12-27, `flat` 0.00%, 0 tears, `3.4 ms/f`). Left: dark patches in west wall (`100..130,210..260`) & east wall (`430,200`), dark east ledge box (`384..400,300..352`), minor slit at `420,420`, flat blue flowers (Bug 6), shoreline rings (Bug 64) |
+| `0x4F` | 2 | 4 | The eastern ledge is whole: its height is now what its cliff is drawn tall, its rim and the ridge beside it no longer lie in steps (2026-12-28, jumps 1111→880). Terrace 96 above the beach. Ravine near-rim straight black bar and pale grey band (`200..448,140`) fixed by tightening `M3dRavine()` to stop 1 pure-black node north of the scalloped rim and removing obsolete `kRoughBlock` lines (2026-12-27, `flat` 0.00%, 0 tears, `3.4 ms/f`). Left: flat blue flowers (Bug 6), shoreline rings (Bug 64) |
 | `0x51` | 3 | 4 | A hall now: upright walls of one height, no planks, no slashes, no scratch (2026-12-28). Left: a thin dark line in both northern corners |
 | `0x52` | 3 | 4 | The mountain round the pot is one piece from faces, back wall, flanks and teeth; no hovering blocks, no slabs in the sky. One view only, the scene holds the camera |
 | `0x54` | 3 | 4 | The six pipes beside the stairs come down the wall, bend and lie on the ground in one piece; the tube's foot is whole |
@@ -162,7 +162,7 @@ Coordinates are room pixels. "(code)" and "(shape)" say where the cause was foun
 | `0x77` | 3 | 4 | Looked at again in an empty copy: the curtains hang whole |
 | `0x78` | 2 | 4 | 4 brown curtains hung plumb (`kRoughCard v=1`), `gallery`/`north` extended `0..496`, 6 south-void flame cells placed on `lower-front` (2026-12-27): jumps 3449→1241 (−64%), tall 148→97, worst 171→97 px, `flat` 0.00%; west-wall leak cured by `CarrierBlocked()` |
 | `0x79` | 2 | 4 | Looked at again, no fault worth work (2026-12-28). Looked at again: slime is slime, paler than in 2D and without its scales; the room is 75 % as bright; the Boy stands in it to the waist |
-| `0x7A` | 2 | 3 | Looked at again: fall and slab right. Slime paler than in 2D; paint of the eastern rock streaked beside the stairs, 250,60 to 160 |
+| `0x7A` | 2 | 4 | The rock in the east is level with the paths, as the top of a cliff that falls into the dark; the cliff between the paths stands on its own foot, the slime falls over it in one piece, the peaks no longer stand on their heads past the border (2026-12-28, jumps 245→50). Looked at again: fall and slab right. Slime paler than in 2D |
 | `0x7B` | 2 | 4 | Crate at 48 to 72,325 split along its edge; ivy in the east lies flat, 1560,500 |
 | `0x7C` | 2 | 4 | NE hole (`1610,146`), N gate fans (`318,190`), E 132 px cliff (`1614,830`), and all 9 floating S roof tips (`y=928..960`) fixed via `mk7c.mjs`, `rough.inc`, and `M3dFacesTall()` guard (2026-12-27): jumps 20357→14169 (−30%), tall 1117→567 (−49%), worst 200→119 px, `flat` 0.00%. Left: stair rail feet `1530,600` & `490,430`, dormers |
 | `0x7D` | 2 | 4 | Ten houses line by line (`Block`, `Card`): walls whole behind crates, beds and candlesticks, tables and desks stand, one walks through the five arches between the houses. Left: what stands before a southern wall is cut off at its foot, as it is drawn (620,176). Each window's light has its grid and falls where the game had painted it, level along a wall, and through the two balcony doors too (2026-12-26) |

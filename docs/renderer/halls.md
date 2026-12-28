@@ -38,6 +38,7 @@ One line made these rooms upright that were cloths before. **Not for** `0x07` `0
 | Behind a slanted edge of the floor that BG1 covers, BG2's floor goes on (`FloorGoesOn`) | stone began in the middle of the floor there, with teeth along the edge |
 | Stairs the collision does not know are a `Ramp` line, in a hall too: the steps climb that many pixels to the north, whoever walks on them climbs, the rails beside them go along (`M3dFlightRail`) | the great stairs of `0x5E` were a painted floor between two leaning boards |
 | A `Gap` with a number above 0 is the wall below a balcony: it falls that far, then lies level; rubble on BG1 lies down there too | black, or thorns (`0x5E`) |
+| What BG1 draws on a wall that is not the block's top shares its corners with BG2 (`Corner` in `src/soe_maps3d_world.c`) | a slit as thin as a dot at the border of a cell, floor shining through the rock of `0x7A` |
 | With open floor on both sides, at most three cells away, a pillar stands free: there the floor goes on behind it, not the black | dark strips on the carpet of `0x71` |
 
 ## A room is a box
@@ -63,6 +64,9 @@ Later lines win, so the order is hall, floor, bodies.
 
 **Furniture before a wall.** A crate, a shelf or a barrel is drawn into the wall's column, so the wall came forward to its front, in a spike as high as the room. Two lines: a `Card` in the thing's palette over the thing, and a
 `Face` over the wall from its top down to *its own* foot row, behind the thing (`M3dBlockFace`). A table: a `Block`, and the `Face` above it. Never a `Block` in the middle of a wall: it flattens the wall and slants what stands beside it (`0x71`). `0x30` has eight of them.
+
+**Rock is not always a wall** (`0x7A`). Where the drawing ends in the dark south or east of a path, that rock is the top of a cliff that falls away: lay it `Flat` at the path's height. As a wall it stood 72 high beside the path and its rim fell onto it in pieces. A cliff *between* two paths
+is a `Flat` for its top and a `Face` for each piece of its front, 4 to 16 wide, each down to its own foot row. Row plus height must never shrink from north to south, or the sheet folds back and shows a line of what lies below. What falls over the edge, water or slime, belongs into the same `Face`.
 
 **Behind a free pillar** BG2 often holds the wall it was copied from. The game never shows it; in 3D the pillar's top leans away and it would lie on the floor. `M3dHallBehind`
 paints what BG1 hides wholly, and no open floor of the room has, like the nearest open floor (`beside`, as in described rooms). Its marks are cleared for every room

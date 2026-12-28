@@ -33,6 +33,7 @@ One section per release, newest first; the release page shows it. `VERSION` name
   now climbs; the lake in the cave has a level shore; gourds, pots and trees no longer carry a square of ground behind them, and painted shade no longer lies about as grey plates.
   Hedges, rocks and bridges in fourteen more places throw a shadow in the sun.
   In castles, caves and the station the floor goes on behind pillars and great columns instead of ending in a black hole, walls no longer break off above side doors, and laser gates are light, not slabs.
+  Two rocky places got their true shape: a ledge above a beach is whole, and the path beside a gutter of slime runs along a cliff that falls into the dark, not beside a wall.
 - 3D maps, light: hearths, fire pits and lit windows shine now. Light falls down over a ledge but not up. The Boy and the Dog throw
   no shadow in their own glow, and the outline of a spell glows itself. In the places described so far, bushes, stones and furniture
   have their own height, so a bush no longer blocks light like a tree. Drawing takes less time.

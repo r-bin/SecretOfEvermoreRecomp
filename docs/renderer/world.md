@@ -71,6 +71,7 @@ and pillars zigzagged.
 **Past the room's border** (`Border`) nobody painted anything, and with depth one looks there. The ground goes on at its height, mirrored, and
 fades out within 96 px. Only as much of it goes on as is of one kind with the border (`OneKind`): as high, as covered, and painted or plain (`FindPlain`: a cell of one
 colour but for a few dots). A short stretch goes there and back again. Before, a whole wall with its windows and torches stood outside once more (`0x75` `0x02`).
+In the north a cell drawn in part on BG1 with nothing on BG2 is a tip (`Tip`): it ends at the border. Mirrored, the peaks of `0x7A` stood on their own heads.
 
 **Painted black is nothing.** Artists drew the dark outside a cave as black tiles, and as ground it got fog, brighter than the rock beside it, and lamps lit it. A cell that is
 black throughout (`kM3dPlainBlack`) gets neither.

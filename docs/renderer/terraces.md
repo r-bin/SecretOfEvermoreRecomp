@@ -42,6 +42,9 @@ looked right, seen from the terrace the cliff was a ridge folded into boards. Wi
 and nothing had to be described. When a floor is raised, the room's other lines go with it: the number of a `kRoughFlat` is the floor's height, so an old 0 digs a pit into the terrace. The number of a
 `kRoughBlock` is the block's own height over its floor and stays; raised too, it stood before the ravine as a wall of 96 pixels.
 
+**No floor is higher than its cliff is drawn tall.** Rim row to foot row, that is the height; a floor above it would hang over its own foot, and the rules let it down in steps. The eastern ledge of `0x4F` stood at 144 over a cliff of 96 to 110 rows:
+its rim lay in pieces and the rock beside it was torn. At 112, with the rim sinking to 96 where the cliff is shortest (`Flat` strips, 4 lower every 12 rows), all of it closed. A ridge that rises in one step has a back nobody painted: let it climb in strips of 4, too.
+
 ## Storeys and shafts: halls without cliffs
 
 A hall can have storeys the picture shows and no stairs join: the gallery of `0x24` over its chasm, `0x2D` over the hall below. Two lines say it (`Storeys`, `CutShafts`, `ShaftLevels` in `src/soe_maps3d_class.c`):
