@@ -606,8 +606,13 @@ static int UpdateModel(void)
     const uint64_t start = SDL_GetPerformanceCounter();
     /* The camera sees further than the game's screen where the ground tilts away, and the more the higher it stands over it (on a pyramid). */
     enum { kStep = 32 };
-    const int extra = (s_frame_w - 256) / 2, high = s_level > kStep ? (int)s_level / kStep * kStep : 0, side = 80 + extra / 4 + high / 2, all = Whole();
-    const int part[4] = { all ? 0 : s_now.scroll_x - extra - side, all ? 0 : s_now.scroll_y - 112 - high / 2, all ? 0x7FFF : s_now.scroll_x + 256 + extra + side, all ? 0x7FFF : s_now.scroll_y + kLines + 72 };
+    const int extra = (s_frame_w - 256) / 2, all = Whole();
+    const float dist = Distance();
+    const int high = s_level > kStep ? ((int)ceilf(s_level) + kStep - 1) / kStep * kStep : 0;
+    const float far_scale = dist > 160 ? fminf(2.6f, (dist + 2.0f * (float)high) / (dist - 112.0f)) : 1.0f;
+    const int side = dist > 0 ? (int)fmaxf(80.0f, ceilf((float)(128 + extra) * (far_scale - 1.0f)) + 48.0f) : 80;
+    const int north = dist > 0 ? (int)fmaxf(112.0f, ceilf(112.0f * far_scale) + 32.0f) : 112;
+    const int part[4] = { all ? 0 : s_now.scroll_x - extra - side, all ? 0 : s_now.scroll_y - north, all ? 0x7FFF : s_now.scroll_x + 256 + extra + side, all ? 0x7FFF : s_now.scroll_y + kLines + 72 };
     for (int k = 0; k < 4; k++) s_world.soon[k] = part[k] + (k < 2 ? -kSoon : kSoon);
     const int world = (every || light || level || View() != kM3dArt) &&
                       M3dWorldUpdate(&s_world, s_now.room, g_ram, s_now.vram, s_now.tiles1, s_now.tiles2, s_now.cgram, s_now.shift_x, s_now.shift_y) &&
@@ -798,7 +803,7 @@ static void FindHole(void)
             black += bright < 0.3f * full, lit += bright > 0.4f * full && dx * dx + dy * dy < kNear * kNear;
         }
     if (4 * black < all) return;
-    s_hole.wide = M3dClamp(sqrtf((float)(lit * kStep * kStep) / 3.1416f), 34, 52);
+    s_hole.wide = M3dClamp(sqrtf((float)(lit * kStep * kStep) / 3.1416f), 46, 56);
     s_hole.on = 1;
 }
 
@@ -1017,7 +1022,7 @@ static void WeaponLight(void)
 /* Projectiles and spells: the game's own slots say which light is which from frame to frame, the picture how bright. */
 static void MovingLights(void)
 {
-    static const float kLamp[2][3] = { { 1.15f, 0.8f, 0.42f }, { 0.35f, 0.7f, 1.2f } };
+    static const float kLamp[2][3] = { { 0.92f, 0.68f, 0.38f }, { 0.50f, 0.58f, 0.72f } };
     for (int i = 0; Lamps() && i < 2 && i < s_now.owners.count; i++) {
         const Owner *o = &s_now.owners.o[i];
         const float level = LevelOf(o);
@@ -1031,7 +1036,7 @@ static void MovingLights(void)
         /* The Boy carries the lamp. It reaches a little further than the hole did, and fades. */
         const Owner *o = &s_now.owners.o[0];
         const float level = LevelOf(o);
-        M3dLightSeen(kCaveLamp, kLightAura, o->x, (float)o->z + level + 26, (float)o->y + level + 8, 1.25f, 1.0f, 0.68f, 2.9f * s_hole.wide);
+        M3dLightSeen(kCaveLamp, kLightAura, o->x, (float)o->z + level + 26, (float)o->y + level + 8, 1.40f, 1.12f, 0.76f, 3.6f * s_hole.wide);
         M3dLightOver(kCaveLamp, level, 1);
     }
     Auras();
@@ -1189,7 +1194,7 @@ static void LightUp(const M3dCamera *camera, int w, int h)
     l.ambient = sun ? 1.02f - l.sun : dramatic ? 0.98f - 0.10f * drawn - 0.38f * dark : 0.96f - 0.18f * dark;
     l.power = dramatic ? 1.25f : 0.8f;
     l.relief = Relief() ? 1 : 0;
-    if (s_hole.on) l.sun = 0, l.ambient = 0.035f, l.power = 1.25f;
+    if (s_hole.on) l.sun = 0, l.ambient = 0.085f, l.power = 1.25f;
     M3dSkyLight(&l);
     /* Evening and clouds count on the lamps the Boy, the Dog and the room have. A scene without the two (the mansion's front before the story begins, where
      * one small lamp burns on the roof) was drawn dark enough, and hardly anything was left of it. */
@@ -1372,7 +1377,7 @@ static void DrawSprites(const M3dCamera *camera, int w, int h)
             if (!colour && s_sprites.dot[sy][sx] && owner >= 0 && s_stands[owner].met && deep && s_sprites.priority[sy][sx] >= 2) colour = Colour(s_now.cgram[s_sprites.dot[sy][sx]]);
             if (!colour) continue;
             /* Colour math leaves sprites of the first four palettes alone. */
-            if (s_now.veil && !s_hole.on && (s_now.colours.cgadsub & 0x10) && s_sprites.dot[sy][sx] >= 192) colour = Veiled(sx, sy, colour);
+            if (s_now.veil && !s_hole.on && (!deep || s_lightable) && (s_now.colours.cgadsub & 0x10) && s_sprites.dot[sy][sx] >= 192) colour = Veiled(sx, sy, colour);
             if (owner < 0) {
                 Fill((sx + extra) * n, sy * n, (sx + extra + 1) * n, (sy + 1) * n, colour, 1, kM3dUnlit, w, h);
                 continue;
@@ -1700,7 +1705,7 @@ void SoeMaps3dEndFrame(uint8_t *field, unsigned number)
     if (s_world.smoke && painted && s_world.room == s_now.room) DrawSmoke(&camera, w, h);
     if (s_lightable && !s_world.flat && painted && s_world.room == s_now.room) M3dBeamsDraw(s_window, s_depth, w, h, s_drawn_scale, &camera, (float)s_now.brightness[31] / 255);
     if (Airy()) DrawAir(&camera, w, h);
-    if (s_now.veil && !s_hole.on && !bones) DrawVeil(w);
+    if (s_now.veil && !s_hole.on && !bones && (Distance() <= 0 || s_lightable)) DrawVeil(w);
     if (painted) BurnOut(w, h);
     Took(kTimeLight);
     if (s_lightable && View() != kM3dArt) MarkLights(&camera, w, h);

@@ -1016,6 +1016,34 @@ static float OwnWall(const Run *r, int k, const M3dLight *a, float flat)
     return ahead <= 0 ? r->skin[k] : M3dMost(r->skin[k], flat * kOwnRows / (ahead + 4));
 }
 
+/* A lamp standing on an elevated deck, bridge, or cliff plateau does not shine through the solid surface beneath it. */
+static int BlockedBelow(const M3dWorld *w, const M3dLight *a, float px, float py, float pz)
+{
+    if (a->floor <= -1e5f || py >= a->floor - 12.0f || a->y <= a->floor) return 0;
+    const float drop = a->y - py;
+    if (drop <= 1e-3f) return 0;
+    /* Where the downward ray crosses the plane of the lamp's own floor. */
+    const float t = (a->y - a->floor) / drop;
+    if (t > 0.0f && t < 1.0f) {
+        const float cx = a->x + (px - a->x) * t, cz = a->z + (pz - a->z) * t;
+        const float row = cz - a->floor;
+        if (cx >= 0 && row >= 0 && (int)cx < w->w && (int)row < w->h) {
+            const int n = ((int)row / kM3dNode) * w->nodes_w + ((int)cx / kM3dNode);
+            const float top = w->cover[n] ? fmaxf(w->low[n], w->high[n]) : w->low[n];
+            if (top >= a->floor - 4.0f || (w->walk[n] && w->level[n] >= a->floor - 4.0f)) return 1;
+        }
+    }
+    /* Also check w->top along the way, which keeps south-facing cliff rims that w->top_down drops. */
+    const float dx = px - a->x, dz = pz - a->z, flat = sqrtf(dx * dx + dz * dz);
+    if (flat < 4.0f) return 0;
+    const float start = fmaxf(a->near, kStep);
+    for (float r = start; r < flat - 4.0f; r += kStep) {
+        const float s = r / flat, rx = a->x + dx * s, rz = a->z + dz * s, ry = a->y + (py - a->y) * s;
+        if (M3dWorldAt(w, w->top, rx, rz) > ry + 2.0f) return 1;
+    }
+    return 0;
+}
+
 /* The light of a lamp, a fire, a spell on a run. */
 static void Shines(const Job *j, Run *r, int which)
 {
@@ -1025,8 +1053,9 @@ static void Shines(const Job *j, Run *r, int which)
     float dx[kRun], dy[kRun], dz[kRun], much[kRun], flat[kRun], away[kRun], way[kRun], rise[kRun];
     /* A little light creeps round: the pictures have no detail to show in full black. */
     const int lamp = a->floor > -1e5f;
+    const float dim = a->carrier && a->id != kCaveLamp && l->sun > 0 ? 0.45f : 1.0f;
     const float least = lamp ? 0.35f : 0.25f, more = lamp ? 0.65f / 1.35f : 0.75f, round = lamp ? 0.35f : 0;
-    const float reach = a->radius * a->radius, over = 1 / a->radius, power = l->power * 1.9f, ax = a->x, ay = a->y, az = a->z;
+    const float reach = a->radius * a->radius, over = 1 / a->radius, power = l->power * 1.9f * dim, ax = a->x, ay = a->y, az = a->z;
     float most = 0;
     for (int k = 0; k < kRun; k++) {
         const float x = ax - r->fx[k], y = ay - r->fy[k], z = az - r->fz[k], f2 = x * x + z * z, d2 = f2 + y * y, d = sqrtf(d2) + 1e-3f, by = 1 / d;
@@ -1049,7 +1078,12 @@ static void Shines(const Job *j, Run *r, int which)
     for (int k = 0; k < r->n; k++) {
         float s = much[k];
         if (s * colour < 0.01f) continue;
-        const Point p = { j->x[r->i + k], M3dMost(j->y[r->i + k], 0), j->z[r->i + k] };
+        const float true_y = j->y[r->i + k];
+        if (lamp && true_y < a->floor - 12.0f) {
+            const float rdy = ay - true_y;
+            if (flat[k] * flat[k] + rdy * rdy >= reach || BlockedBelow(l->world, a, j->x[r->i + k], true_y, j->z[r->i + k])) continue;
+        }
+        const Point p = { j->x[r->i + k], M3dMost(true_y, 0), j->z[r->i + k] };
         if (bars) s *= M3dFacesClear(p.x, p.y, p.z, dx[k], dy[k], dz[k], away[k] - 4);
         if (rods.n) s *= M3dRodsClear(&rods, p.x, p.y, p.z, dx[k], dy[k], dz[k], away[k] - 4);
         const int own = id[k * j->scale];
@@ -1060,7 +1094,7 @@ static void Shines(const Job *j, Run *r, int which)
         Arrives(r, k, r->water[k] ? s * kInWater : s, clear, a->r, a->g, a->b);
         if (clear > 0 && r->water[k] && a->id != kCaveLamp) {
             /* A mirror does not fade with the distance as a matt floor does, only where the light's reach ends. */
-            const float back = l->power * fminf(1, (1 - away[k] * over) * 1.6f) * clear * Glint(r->across[k], r->down[k], dx[k], dy[k], dz[k]) * (a->carrier ? 0.6f : 1);
+            const float back = l->power * fminf(1, (1 - away[k] * over) * 1.6f) * clear * Glint(r->across[k], r->down[k], dx[k], dy[k], dz[k]) * (a->carrier ? 0.22f * dim : 1);
             r->back[0][k] += back * a->r, r->back[1][k] += back * a->g, r->back[2][k] += back * a->b;
         }
     }
