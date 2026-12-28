@@ -1353,6 +1353,7 @@
 { 0x6F, kRoughFlat, 448, 112, 464, 352, 0 },
 { 0x6F, kRoughSide, 96, 80, 112, 176, 0 },   /* a pillar, not battlements, for the sides nobody painted */
 { 0x74, kRoughHall, 0, 0, 0, 0, 96 },
+{ 0x74, kRoughSide, 146, 212, 178, 268, 0 },   /* bare rock for the sides: a gate's grid hung on the wall above the western pipe */
 { 0x74, kRoughBlock, 160, 304, 192, 336, 16 },   /* a crate: it stood on a stone column */
 { 0x74, kRoughCard, 288, 560, 352, 624, 0, 0 },   /* crate and cart in the south */
 { 0x74, kRoughFlat, 0, 488, 144, 800, 0 },   /* the rock and the three great pillars in the south lie flat: torn into blades over pale haze they covered the path */

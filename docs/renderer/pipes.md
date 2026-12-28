@@ -38,7 +38,8 @@ In dots, from the corner of its three by three cells. One that runs east is draw
   counted over the whole pipe. (Counting any neighbour took the foot of the wall for the floor.)
 - **In the floor** a strip of the floor's own paint, from as high as the floor lies there, closes the seam at the flange and round an open end (`Strip`), and the outer edge goes down as deep as the pipe: no light comes through from below.
 - **Paint** is the game's own dots, read where the shape says they lie (row = ground row - height). The bed's far side is steep and gets few rows; that is the game's perspective, not a fault.
-- **Water** is on BG2 and the metal over it half transparent (colour math), so a wet bed has both. The same drawing on both sheets is not water.
+- **Water** is on BG2 and the metal over it half transparent (colour math), so a wet bed has both. Water is told by its priority: BG2 with it, over BG1 without (`WaterIn`).
+  Whatever else lies on BG2 behind a pipe is the floor: taken for water, it ran out of `0x12`'s great pipe as a sheet of paving.
 - **Ground below** a hanging pipe was never painted, or shows water: it is taken from the nearest cell of the same ground (`Leftover`).
 
 ## Every end is joined to something
@@ -83,4 +84,4 @@ A rim with round corners as wide as a flange, a wall down to the rock outside, a
 **The reviewer was right.** It said of eight places in `0x3D` that a whole pipe "lies level here"; I took that for a dive below a crossing and wrote an exception. It was the slab named above. A finding that
 needs an exception in the tool is looked at from the side first.
 
-Known and left: the ring at the lip of `0x12` lacks its middle; `0x7A`'s slime falls over the terrace in steps; one that runs east is 11 dots less high than painted.
+Known and left: `0x7A`'s slime falls over the terrace in steps; one that runs east is 11 dots less high than painted.

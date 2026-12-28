@@ -207,18 +207,31 @@ static int Leftover(const M3dWorld *w, const uint16_t *vram, uint32_t tiles2, in
     return -1;
 }
 
+static int Drawn(const uint16_t *vram, uint32_t tiles, uint16_t word)
+{
+    int n = 0;
+    for (int k = 0; k < 16; k++) n += M3dWorldDot(vram, tiles, word, (k & 3) * 4 + 1, (k >> 2) * 4 + 1) != 0;
+    return n > 8;
+}
+/* The palette of the water in this room's pipes, or -1. It is on BG2, and in front of the metal, which shines through it; what lies there behind a dry one is the floor. */
+static int WaterIn(const M3dWorld *w, const uint16_t *vram, uint32_t tiles2)
+{
+    enum { kFront = 0x2000 };
+    for (int c = 0; c < w->cells_w * w->cells_h; c++)
+        if (s.bed[c].is && s.layer[c] == 1 && !s.bed[c].twice && (w->bg2[c] & kFront) && !(w->bg1[c] & kFront) && Drawn(vram, tiles2, w->bg2[c])) return w->bg2[c] & 7 << 10;
+    return -1;
+}
+
 /* Is there a drop below it? Then its ground is that of the nearest flange's cell. */
 static void FindGround(const M3dWorld *w, const uint16_t *vram, uint32_t tiles2)
 {
-    const int cw = w->cells_w, ch = w->cells_h, gw = w->nodes_w;
+    const int cw = w->cells_w, ch = w->cells_h, gw = w->nodes_w, water = WaterIn(w, vram, tiles2);
     for (int c = 0; c < cw * ch; c++) {
         Bed *b = &s.bed[c];
         b->from = -1;
         if (!b->is) continue;
         const int cx = c % cw, cy = c / cw, mid = (cy * 4 + 2) * gw + cx * 4 + 2;
-        int drawn = 0;
-        for (int k = 0; k < 16; k++) drawn += M3dWorldDot(vram, tiles2, w->bg2[c], (k & 3) * 4 + 1, (k >> 2) * 4 + 1) != 0;
-        b->h = fabsf(w->level[mid] - w->low[mid]) < 2 || fabsf(w->level[mid] - w->high[mid]) < 2 ? w->level[mid] : w->low[mid] /* on something nobody walks on */, b->wet = s.layer[c] == 1 && drawn > 8 && !b->twice, b->high = 0;
+        b->h = fabsf(w->level[mid] - w->low[mid]) < 2 || fabsf(w->level[mid] - w->high[mid]) < 2 ? w->level[mid] : w->low[mid] /* on something nobody walks on */, b->wet = s.layer[c] == 1 && !b->twice && (w->bg2[c] & 7 << 10) == water && Drawn(vram, tiles2, w->bg2[c]), b->high = 0;
         for (int far = 1; far < 3 && b->from < 0; far++)
             for (int k = 0; k < (2 * far + 1) * (2 * far + 1) && b->from < 0; k++) {
                 static const signed char kNear[9] = { 3, 5, 1, 7, 0, 2, 6, 8, 4 };       /* west and east first: the ground's drawing goes on */
