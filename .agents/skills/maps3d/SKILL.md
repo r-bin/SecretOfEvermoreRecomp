@@ -7,7 +7,7 @@ description: Change or debug the 3D maps mod (src/soe_maps3d*) and see it in the
 
 The mod redraws the game's 2D rooms in 3D and writes no guest state. Before changing anything read what is wanted, [owner-rules](../../../docs/3d/owner-rules.md),
 and what already went wrong, [lessons](../../../docs/3d/lessons.md). State of the work: [progress](../../../docs/3d/progress.md).
-How to describe a room instead of changing code: skill `rooms-3d`.
+How to describe a room instead of changing code: skill `rooms-3d`. **Take the map first** (`tools/renderer/lock.mts`, [locks](../../../docs/3d/locks.md)).
 
 ## 1. Code or description?
 

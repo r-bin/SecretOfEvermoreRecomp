@@ -22,6 +22,7 @@ import { drawn, paint, see, side, type Look } from './review/see.mts';
 import { canvas, frame as rim, text, type Rgb } from './rooms/draw.mts';
 import { png } from './shots.mts';
 import { gotTo, standing } from './review/reach.mts';
+import { heed } from './lock.mts';
 
 const OUT = process.env.SOE_REVIEW_OUT ?? join(REPO, 'out/renderer/review'), NAMES = join(REPO, 'tools/renderer/review/forms.json'), TABLE = join(REPO, 'src/soe_maps3d_forms.inc'), MEANT = join(REPO, 'tools/renderer/review/meant.json'), USUAL = join(OUT, 'usual.json'), WORKERS = Math.min(4, Number(process.env.SOE_LAB_JOBS ?? 3));
 export type Meant = { room: string; rule: string; at: Rect; what?: string; why: string };
@@ -179,6 +180,7 @@ function right(room: string, rule: string, at: string, why: string): void {
 
 if (import.meta.url === `file://${process.argv[1]}`) {
     const [verb, ...rest] = process.argv.slice(2), id = (s: string): string => s.toLowerCase().replace(/^0x/, '');
+    if (verb !== 'worker') heed(['show', 'is', 'meant'].includes(verb) ? rest.slice(0, 1) : process.argv.slice(2));
     if (verb === 'worker') await worker();
     else if (verb === 'show') await show(id(rest[0]), rest.slice(1));
     else if (verb === 'is') await named(id(rest[0]), rest[1], rest[2], rest[3]);

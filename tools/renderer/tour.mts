@@ -16,6 +16,7 @@ import { measure } from './heights.mts';
 import { LAB, STATES, each, planeAt, putThere, run } from './lab.mts';
 import { png, unpng } from './shots.mts';
 import { places } from './survey.mts';
+import { heed } from './lock.mts';
 
 const WAIT = 150, EVERY = 5;       // frames: what the view needs to come to rest; pictures drawn in between
 type At = { x: number; y: number; plane?: number };
@@ -55,6 +56,7 @@ export function apart(a: Buffer, b: Buffer, wide: number, w: number, h: number, 
 async function main(argv: string[]): Promise<void> {
     const names: string[] = [], opt: Record<string, string> = {};
     for (let i = 0; i < argv.length; i++) if (argv[i].startsWith('--')) opt[argv[i].slice(2)] = argv[++i]; else names.push(argv[i].toLowerCase().replace(/^0x/, ''));
+    heed(names);
     if (opt.against) opt.like = opt.against;
     if (opt.against && (opt.out ?? 'tour') === opt.against) throw new Error('--against: give another --out, or the pictures to compare with are written over');
     const [part, parts] = (opt.part ?? '1/1').split('/').map(Number), half = +(opt.half ?? 2), dir = join(LAB, opt.out ?? 'tour');

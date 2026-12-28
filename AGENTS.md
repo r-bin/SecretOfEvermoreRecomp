@@ -25,6 +25,7 @@ A native build of Secret of Evermore, generated from the player's own ROM, that 
 8. **Commit and push every finished change** to `develop`, unasked (owner, 2026-12-22), then look at the GitHub run. Several agents
    share this checkout: stage your own files by path. A change a player notices gets a line in `CHANGELOG.md`. `main` moves only in a
    release, on the owner's word: a push there publishes.
+9. **One 3D map, one job.** Take it before you review, describe or repair it: `tools/renderer/lock.mts take`, [how](docs/3d/locks.md).
 
 **Governed:** run anything longer than a minute as `node <everscript>/tools/heat/govern.mts -- <cmd>`, `--jobs 4` at most; it keeps
 the owner's fanless Mac cool. Without that checkout, run the command as it is.
@@ -41,8 +42,8 @@ Skills are `.agents/skills/<name>/SKILL.md`, personas `.agents/agents/<name>.md`
 | run a routine as reconstructed C | `c-bindings` (also a persona, for a batch) |
 | a mod or its MesenCE twin | `mods` |
 | the 3D maps mod: geometry, light, water, speed | `maps3d` |
-| describe a room for it | `rooms-3d`, with the personas `map-separator`, `map-3d-judge`, `map-modeller`; background in [docs/3d/](docs/3d/README.md) |
-| find what looks wrong in 3D rooms, repair it | [docs/3d/reviewing.md](docs/3d/reviewing.md): personas `map-3d-reviewer`, `map-3d-fixer`, then a fresh reviewer; `map-3d-tester` plays, its list: [docs/3d/bugs.md](docs/3d/bugs.md) |
+| describe a room for it | `rooms-3d`, with the personas `map-separator`, `map-3d-judge`, `map-modeller`; background in `docs/3d/` |
+| find what looks wrong in 3D rooms, repair it | [docs/3d/reviewing.md](docs/3d/reviewing.md): personas `map-3d-reviewer`, `map-3d-fixer`, then a fresh one; `map-3d-tester` plays, its list: `docs/3d/bugs.md` |
 | a version | `release`; the persona `release-manager` judges it |
 
 ## Where things are
@@ -58,9 +59,9 @@ Skills are `.agents/skills/<name>/SKILL.md`, personas `.agents/agents/<name>.md`
 | other `src/soe_*.c` | one mod each; `src/soe_ws_*.c` and `src/soe_widescreen.c` are widescreen |
 | `recomp/` | seeds, `generate.toml` (all generation switches), `bindings.txt`, `seed-exclusions.txt`, `symbols.toml` |
 | `mods/` | `preloaded/packages/` (shipped mods), `mesen/` (their Lua twins) |
-| `tools/compare/` | MesenCE against the recomp, replays, `probes/` (its README lists every option) |
+| `tools/compare/` | MesenCE against the recomp, replays, `probes/` (options: its README) |
 | `tests/` | ctest scripts; `recorded/` holds MesenCE's hashes |
 | `docs/` | [docs/README.md](docs/README.md) maps it; open work in [docs/roadmap.md](docs/roadmap.md) and `docs/todo/` |
 
-`docs/bugs-and-todos.md` and `docs/progress-internal.md` are about 40-65 KB each: grep first, read the hit.
-What native, generated and bound C mean, and which goals are not worth it: `docs/native-and-c.md`.
+`docs/bugs-and-todos.md` and `docs/progress-internal.md` are 40-65 KB: grep first.
+Native, generated and bound C, and goals not worth it: `docs/native-and-c.md`.

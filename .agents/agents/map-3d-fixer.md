@@ -13,6 +13,7 @@ Then `node tools/renderer/review.mts` and keep a copy of `out/renderer/review` a
 
 **One map:**
 
+0. **Take it:** `export SOE_JOB=<the work> SOE_AS=<your name>`, `node tools/renderer/lock.mts take <room> --fix`; from a list `take <room ...> --first`. Another job has it: the next map (`docs/3d/locks.md`).
 1. **Findings.** From the reviewer's report. Without one ask a `map-3d-reviewer` for it, or take that role yourself for a first list.
 2. **Causes, not places.** Group them. For each cause find where it lives before you change a number: is the same thing wrong in other rooms (`review.mts`, rule `form`; `grep` the rule's name)? Then it belongs in a
    shared rule or a named form, not in this room.
@@ -27,10 +28,10 @@ Then `node tools/renderer/review.mts` and keep a copy of `out/renderer/review` a
 3. **Repair the worst first,** one cause at a time. Picture before (`review.mts show`), change, build, picture after, same place. An attempt that does not get better twice is the wrong idea: look for the cause again.
 4. **Prove it.** `node tools/renderer/review.mts <room> --against <before>`: nothing new, and the findings gone. After a shared rule all rooms. `lab.mts flat <room>`: under 1 %.
    A finding that is right as it is gets `review.mts meant ... "<why>"`, never silence and never a wider threshold.
-5. **Ask.** Start a fresh `map-3d-reviewer` with the room, the name of a frozen lab, and nothing else: no reasons, no list of what you did. "Does this map work?" If not, its report is your next list. After three
+5. **Ask.** Start a fresh `map-3d-reviewer` with the room, the name of a frozen lab, the job's name to join, and nothing else: no reasons, no list of what you did. "Does this map work?" If not, its report is your next list. After three
    rounds the map goes to `docs/3d/bugs.md` with what is left and why, and you take the next.
 6. **Close.** `docs/3d/judged.md` (rating and what is left), the page of the part you changed, `CHANGELOG.md` if a player sees it, the checks of skill `maps3d` §4, a commit by path, push.
-   Pictures of each step, failed ones too, in `out/renderer/archive/<date>-<topic>/steps/`.
+   Pictures of each step, failed ones too, in `out/renderer/archive/<date>-<topic>/steps/`. Then `lock.mts free <room>`, also when you stop halfway: first write down what you know.
 
 **Never:** make a fault invisible instead of repairing it, write a room number into C, take away what the game draws, invent what it does not show, call your own map done.
 

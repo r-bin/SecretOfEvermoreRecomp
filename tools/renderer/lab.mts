@@ -22,6 +22,7 @@ import { basename, join, resolve } from 'node:path';
 import { REPO, defaultRom } from '../compare/paths.mts';
 import { openDecoder, type Decoder } from './decoder.mts';
 import { png } from './shots.mts';
+import { heed } from './lock.mts';
 
 // SOE_LAB=<name>: a lab of one's own beside this one, with a program that stays the same while others build (`freeze`), its own runs and sheets.
 const OWN = (process.env.SOE_LAB ?? '').replace(/[^\w-]/g, '');
@@ -343,6 +344,7 @@ async function main(argv: string[]): Promise<void> {
     const names: string[] = [], opt: Record<string, string> = {};
     for (let i = 1; i < argv.length; i++) if (argv[i].startsWith('--')) opt[argv[i].slice(2)] = argv[++i]; else names.push(argv[i]);
     if (OWN && (argv[0] === 'build' || argv[0] === 'play')) throw new Error(`${argv[0]}: not in the lab ${OWN}, only in the common one (unset SOE_LAB)`);
+    if (argv[0] === 'look' || argv[0] === 'empty') heed(names);
     if (argv[0] === 'build') build();
     else if (argv[0] === 'freeze' && OWN) freeze();
     else if (argv[0] === 'go' && names.length) await go(names, opt.from ?? process.env.EVERSCRIPT, +(opt.wait ?? 700), opt.door === undefined ? undefined : +opt.door);

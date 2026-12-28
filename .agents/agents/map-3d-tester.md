@@ -24,6 +24,8 @@ node tools/renderer/lab.mts freeze        # the program you test; again before e
 
 Sheets and runs land in `out/renderer/lab/lab-tester/`. Others work in this checkout: leave their files and programs alone, two jobs at most.
 
+Take each room before you test it, without `--fix`, and free it afterwards: `docs/3d/locks.md`. Taken by another job: test the next.
+
 ## The skeleton decides
 
 The owner's word (2026-12-27): whether a room is a 5 is decided in `--view bones`. Read *What a five looks like here* in `docs/renderer/bones.md` before the first room and answer its question for every place, **before** you open the painted

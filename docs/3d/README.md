@@ -25,6 +25,7 @@ The game's own dots are the paint, read anew each frame; nothing of the art is s
 | [pipeline.md](pipeline.md) | The three agents, the tool, the files, when a room is done, how to go on after a break |
 | [tiles.md](tiles.md) | How the descriptions reach the running game: a table by tile graphic |
 | [reviewing.md](reviewing.md) | **Finding and repairing faults:** the tool that measures the drawn body, the reviewer, the fixer, and when a map works |
+| [locks.md](locks.md) | **Before you work on a map:** take it, so that nobody else does the same one; how several share one |
 | [owner-rules.md](owner-rules.md) | What the owner wants to see, and where each rule lives |
 | [bugs.md](bugs.md) | What a tester found wrong, room by room, and which rooms were tested |
 | [cutscenes.md](cutscenes.md) | Every scene in which the game moves its camera: room, what it needs, what the 3D camera did in it |

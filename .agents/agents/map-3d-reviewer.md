@@ -11,6 +11,8 @@ they do. Read once: `docs/3d/reviewing.md` (the questions, the tool, severities)
 ```sh
 export SOE_LAB=<name you were given> EVERSCRIPT=<everscript-vscode> SNESRECOMP_ROM=<rom>     # your own frozen program: others build in this checkout
 node tools/renderer/lab.mts freeze
+export SOE_JOB=<job you were given, or a new name> SOE_AS=<your own name>                    # several may review one map, in one job
+node tools/renderer/lock.mts take <room>                                                       # another job has it: say so and stop (docs/3d/locks.md)
 ```
 
 One map, in this order. Write your answer to each question down before you go on.
@@ -38,4 +40,4 @@ One map, in this order. Write your answer to each question down before you go on
 Right as it is: way 506,114,56,16 (the upper end of the stairs). Not looked at: ...
 ```
 
-*Whole room: yes* marks what a shared rule does wrong everywhere. Say what you did not look at.
+*Whole room: yes* marks what a shared rule does wrong everywhere. Say what you did not look at. Then `node tools/renderer/lock.mts free <room>`: your part only, the fixer keeps theirs.

@@ -81,6 +81,10 @@ they were counted while an experiment hid the smears.)
 
 ## Next, in this order
 
+**Stopped on 2026-12-28 (the owner's usage limit), nothing half done.** The loop of reviewer and fixer ([reviewing.md](reviewing.md)) has begun: `0x1D` and `0x0B` are reviewed and wait for a fixer ([bugs 161 and 162](bugs.md)).
+After them, by the tool's count: `0x0A` `0x1E` `0x3D` `0x74` `0x7D` `0x4D` `0x71`. Another agent goes through `walk-audit-2026-12-28.md` from its top. Take each map first ([locks.md](locks.md)).
+The owner has not judged the round pipes yet, nor the crossings, where the lower pipe dives below the other ([pipes.md](../renderer/pipes.md)).
+
 The owner's thirteen notes of the second evening list of 2026-12-24 are done: boss, wood, slab, signs, hedges, pennants, windows, green torches, the castle's walls, stained glass, pipes, openings, table and
 chairs. **Left of them:** the wood of purple trees in `0x76` tears; in `0x6D` the hole in the ceiling itself is never in view, only its light is. `Tube` lines should cure bug 39 (`0x12`) the same way.
 

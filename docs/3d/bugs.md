@@ -466,6 +466,25 @@ rows at the height of the floor one stands on. The lamp hangs 20 above the floor
 - **2D shows / 3D shows:** 32 dots wide / 30 dots; the outline shows the ground
 - **Likely cause:** a rule that leaves out a rim of BG1 also runs without depth
 
+### 161. The trench round the ring is open and frayed, its gate is cut off  (A)
+Found by a fresh reviewer (2026-12-28, build `eb8671b`), measured by them, not repaired and not seen by a second eye. Not looked at: the first 640 frames of the scene, the fight.
+- **Where:** `0x1D`, a strip of the ring's ground 4 to 5 high between the rows of heads at 0,830,512,6 and a brown band at 48,814,416,4 (stand at 256,770); the open gate lacks its upper 14 dots at 257,785,30,31
+  (scene `1d-enter-1`, frames 2400 to 2420); the black stakes are missing on every stepped piece of the fire (64,784 416,784 464,768 496,752 in the south, 8,576 456,576 in the north);
+  the tall stake at 160,497,18,38 and the red shapes at 290,512,28,14 are torn; a black window at 496,592,16,18
+- **2D shows / 3D shows:** crowd and fire without a gap, a gate that covers his legs / the strips, holes and crumbs above
+- **Shape:** the steps of the trench at 12,780,84,42 and 432,752,84,69 are one bent sheet from -25 to 3; should be upright pieces with right angles
+- **Light (B):** the game's pool of light at 110,620,400,170 is gone, now the floor is brightest at the walls; the northern pillars throw no shadow away from the fire (240,521)
+- **From the side only (B):** statues on the wall are thin with their pedestals (416,452 464,468 496,484 and in the west); the flanks and the back of the stands are skirts of drawn-out paint
+
+### 162. The palace has gaps under its cornices, columns like sheets, no back  (A)
+Found by a fresh reviewer (2026-12-28, build `eb8671b`), not repaired and not seen by a second eye. Not looked at: the scene `0b-enter-1`, anything that moves.
+- **Where:** `0x0B`, pale dashes three quarters up both side walls, 1328,0,32,540 and 16,0,32,540 (stand at 1318,300): the face takes paint from the wall's top, it must stay off columns below 16 and from 1360 on (A);
+  a gap 16 high under both cornices, 384,192,608,16 and 384,64,608,16, for the walls end at 96 and 224 and the cornices begin at 112 and 240 (stand at 1040,280) (A)
+- **Shape (B):** the golden comb along the roof 384,32,608,12 is a grey ledge; 16 columns of the palace and 12 of the colonnades (64,0,268,112 and 1044,0,262,112) are bent sheets, should be round shafts on square plinths;
+  the basins 138,284,60,50 and 1178,284,60,50 are a plate and a slope with a gap between, should be closed boxes; the palace has no northern wall
+- **Outside (B, C):** beyond the side walls the ground carries the pool's frieze, the southern wall runs on without its crown past 1376; black ground behind the southern wall at 161,576 559,576 909,576;
+  capitals painted three times on top of the colonnade's wall; specks at 640,217 and 735,217
+
 ## Repaired
 
 | Bug | Commit |
