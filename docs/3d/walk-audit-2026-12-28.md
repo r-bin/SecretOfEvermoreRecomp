@@ -11,7 +11,7 @@ Every room is walked by `map-3d-reviewer` (skeleton first, `survey --walk --step
 
 | Metric | Count |
 |---|---:|
-| Checked / Total | 27 / 127 |
+| Checked / Total | 36 / 127 |
 | Fixed & verified | 12 |
 | Clean (no actionable A/B/C) | 0 |
 | Flat OK | 0 |
@@ -43,19 +43,19 @@ Every room is walked by `map-3d-reviewer` (skeleton first, `survey --walk --step
 | 21 | `0x3B` | reviewed | 4->4 | 3->4 | 1432/82/634/28/80 | 5 | 0 | - | Audited (`room-3b.md`): 0 holes/tears, 0 tall cells (worst 16 px); 82 lava-rim passages, 14 off-ground, 1432 px low south; strong lava paint |
 | 22 | `0x0D` | reviewed | 2->3 | 3->4 | 288/0/348/44/128 | 6 | 0 | - | Audited (`room-0d.md`): 0 tears; 3-dot hole `491,360`, 14 jumps (worst 128 px), 1 hidden, 288 px low south; strong hall paint |
 | 23 | `0x5B` | reviewed | 2->3 | 3->4 | 0/10/3055/137/72 | 5 | 0 | - | Audited (`room-5b.md`): 0 tears; 29-dot border hole `5,408`, 2334 north cliff jumps (worst 72 px), 10 passages, 1 hidden |
-| 24 | `0x0C` | fixed+verified | 3->4 | 3->4 | 620/0/1207/128/44 | 5 | 2 | pending | `rough.inc`: `kRoughHall 64` — jumps **`1166->5`**, tall **`128->1`**, boxes **`620->136 px`**, off-ground **`2->0`** (`flat 0.47%`) |
+| 24 | `0x0C` | fixed+verified | 3->4 | 3->4 | 620/0/1207/128/44 | 5 | 2 | b11ba54 | `rough.inc`: `kRoughHall 64` — jumps **`1166->5`**, tall **`128->1`**, boxes **`620->136 px`**, off-ground **`2->0`** (`flat 0.47%`) |
 | 25 | `0x1A` | reviewed | 2->2 | 3->3 | 0/0/171/28/222 | 5 | 0 | - | Audited (`room-1a.md`): 0 tears; 1401-dot hole from `854,702` (`1a@309,528` clean in `look`), 2 `y=-96` border spikes (194/222 px), 1 off-ground |
 | 26 | `0x7C` | reviewed | 3->3 | 3->4 | 0/0/14169/567/119 | 5 | 0 | - | Audited (`room-7c.md`): 0 holes/tears/passages; 8833 town rampart/roof jumps (410 tall, worst 119 px), 1 hidden, 9 off-ground |
 | 27 | `0x00` | reviewed | 2->3 | 3->4 | 0/0/443/65/96 | 4 | 0 | - | Audited (`room-00.md`): 0 holes/tears/passages/off-ground; 15 localized jumps (worst 96 px), 2 hidden, north border strip |
-| 28 | `0x1D` | pending | 3->- | 3->- | 0/4/2837/171/149 | - | - | - | - |
-| 29 | `0x12` | pending | 2->- | 3->- | 160/0/100/16/48 | - | - | - | - |
-| 30 | `0x30` | pending | 3->- | 3->- | 460/0/343/49/96 | - | - | - | - |
-| 31 | `0x0A` | pending | 3->- | 3->- | 0/0/4135/216/75 | - | - | - | - |
-| 32 | `0x29` | pending | 3->- | 3->- | 240/0/1155/99/104 | - | - | - | - |
-| 33 | `0x0B` | pending | 3->- | 3->- | 0/5/5153/156/100 | - | - | - | - |
-| 34 | `0x1C` | pending | 3->- | 3->- | 0/0/1645/156/121 | - | - | - | - |
-| 35 | `0x46` | pending | 3->- | 3->- | 48/1/834/105/162 | - | - | - | - |
-| 36 | `0x18` | pending | 3->- | 3->- | 52/0/1052/122/134 | - | - | - | - |
+| 28 | `0x1D` | reviewed | 3->3 | 3->3 | 0/4/2837/171/149 | 5 | 0 | - | Audited (`room-1d.md`): 0 holes/tears; 2303 stand-wall jumps (worst 116 px), 4 Bug 161 trench/gate passages, 6 void off-ground |
+| 29 | `0x12` | reviewed | 2->2 | 3->4 | 160/0/100/16/48 | 5 | 0 | - | Audited (`room-12.md`): **0 jumps/tall**, 32/7756 box; **555 tears** = Bug 163 (`Read1()` south window), 2-dot hole, 18 pipe `-12` |
+| 30 | `0x30` | reviewed | 3->3 | 3->4 | 460/0/343/49/96 | 4 | 0 | - | Audited (`room-30.md`): 0 tears/passages/off-ground; 1693 north border holes (`437,26`), 4 jumps (96 px), 460/1776 low south |
+| 31 | `0x0A` | reviewed | 3->3 | 3->4 | 0/0/4135/216/75 | 4 | 0 | - | Audited (`room-0a.md`): 0 holes/tears/passages; 2373 jumps (1465 west wall, worst 48 px), 2 hidden, 5 off-ground; strong market paint |
+| 32 | `0x29` | reviewed | 3->4 | 3->4 | 240/0/1155/99/104 | 3 | 0 | - | Audited (`room-29.md`): **0 holes/tears/jumps/tall/passages/hidden/off-ground**; 240/512 low south balcony rim |
+| 33 | `0x0B` | reviewed | 3->3 | 3->4 | 0/5/5153/156/100 | 5 | 0 | - | Audited (`room-0b.md`): 0 holes/tears; 1182 colonnade jumps (worst 56 px, Bug 162), 5 pool-step passages, 4 pool off-ground |
+| 34 | `0x1C` | reviewed | 3->3 | 3->4 | 0/0/1645/156/121 | 4 | 0 | - | Audited (`room-1c.md`): 0 holes/tears/passages; 264 jumps (worst 48 px), 4 pillar hidden, 3 off-ground; crisp plaza |
+| 35 | `0x46` | reviewed | 3->4 | 3->4 | 48/1/834/105/162 | 2 | 0 | - | Audited (`room-46.md`, scene-locked): **0 holes/tears/jumps/tall/hidden**; 48/880 low south, 1 podium passage, 1 off-ground |
+| 36 | `0x18` | reviewed | 3->3 | 3->4 | 52/0/1052/122/134 | 3 | 0 | - | Audited (`room-18.md`): 0 holes/tears/passages/hidden/off-ground; 858 ribcage wall jumps (worst 134 px; `y=16` worsened to 890) |
 | 37 | `0x02` | pending | 3->- | 3->- | 0/48/2535/165/255 | - | - | - | - |
 | 38 | `0x68` | pending | 3->- | 3->- | 0/1/1201/61/235 | - | - | - | - |
 | 39 | `0x54` | pending | 3->- | 3->- | 32/0/1082/140/98 | - | - | - | - |
