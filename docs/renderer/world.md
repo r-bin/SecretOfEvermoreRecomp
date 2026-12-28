@@ -199,6 +199,11 @@ the rule above took the room for one not loaded yet. `$22FC` counts the turns to
 round it (`M3dEndlessCell`). Until the 17th turn the pieces with the pyramids are plain desert like the rest. `GoRound` moves everything that has a place by the same 1024 pixels in the frame of the jump: the camera's
 glide, the lights, the footprints (`M3dSandMoved`). One walks for minutes and sees no seam.
 
+## How much is drawn
+
+Only the part of the net round the picture is drawn. Who stands high sees further, so this part grows with the camera's height, north and to both sides (`s_level` in `src/soe_maps3d.c`); from the pyramid's top the corners
+were black before.
+
 ## Known faults
 
 - Heights are a guess: a pit no line of §4 names rises like a wall, a table is a block, stairs are a ramp, curtains are wavy.

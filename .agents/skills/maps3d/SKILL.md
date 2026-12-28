@@ -51,8 +51,7 @@ Never write a room number into the C code to repair one room. The only two rooms
 | `src/soe_maps3d_interior.c`, `src/soe_maps3d_outdoor.c` | the two huts of the prototype | [renderer/README.md](../../../docs/renderer/README.md) |
 | `src/soe_maps3d_tiles.inc`, `src/soe_maps3d_shapes.inc` | **generated** from the descriptions: never edit, never regenerate without all descriptions (skill `rooms-3d`) | [tiles.md](../../../docs/3d/tiles.md) |
 
-One formula holds it together: a dot at (x, y north-south, z up) is drawn at picture row `y - z`. Raising a dot by h therefore moves it h rows back,
-and flat `2d` must give the game's own picture.
+One formula: a dot at (x, y north-south, z up) is drawn at picture row `y - z`. Raising it by h moves it h rows back; flat `2d` must give the game's own picture.
 
 ## 3. Look, change, look
 
@@ -105,7 +104,6 @@ wish; never in git). Commit by path, push, then `node tools/renderer/lab.mts pla
 - **Fast-forward moves animations by a frame or two.** `flat` runs without it.
 - **Bridges, stairs or cabins over black** need a description, no rule: [panels.md](../../../docs/renderer/panels.md) has the recipe. At most 1024 raised pieces a room.
 - **Changing a rule about what moves:** a machine, a door, a flame changes its tiles in the middle of a scene. Look before and after, not at one frame.
-- **A Mac left alone sleeps in the middle of a run:** `caffeinate -i` before long ones.
 - **A clean net is no good room:** judge the paint too, from six places at least, and let somebody else rate it.
 - **A shape asked for every dot** froze the game for a second at a room change: ask only inside its box (`Reach`).
 - **What the game draws changes with its script.** A room entered by `go` can look other than in play (night, a missing gate).

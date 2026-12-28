@@ -585,6 +585,8 @@ static int UpdateHandmade(void)
 static void ReadSprites(int hud_line);
 static void FindFigures(void);
 
+static float s_level;            /* the floor the camera of the frame before stood on */
+
 /* The model this frame shows; 0 leaves the frame to the game. */
 static int UpdateModel(void)
 {
@@ -602,9 +604,10 @@ static int UpdateModel(void)
     const int level = Distance() <= 0 && M3dProfileOf(s_now.room);
     const unsigned before = s_world.measured;
     const uint64_t start = SDL_GetPerformanceCounter();
-    /* The camera sees further than the game's screen where the ground tilts away. */
-    const int extra = (s_frame_w - 256) / 2, side = 80 + extra / 4, all = Whole();
-    const int part[4] = { all ? 0 : s_now.scroll_x - extra - side, all ? 0 : s_now.scroll_y - 112, all ? 0x7FFF : s_now.scroll_x + 256 + extra + side, all ? 0x7FFF : s_now.scroll_y + kLines + 72 };
+    /* The camera sees further than the game's screen where the ground tilts away, and the more the higher it stands over it (on a pyramid). */
+    enum { kStep = 32 };
+    const int extra = (s_frame_w - 256) / 2, high = s_level > kStep ? (int)s_level / kStep * kStep : 0, side = 80 + extra / 4 + high / 2, all = Whole();
+    const int part[4] = { all ? 0 : s_now.scroll_x - extra - side, all ? 0 : s_now.scroll_y - 112 - high / 2, all ? 0x7FFF : s_now.scroll_x + 256 + extra + side, all ? 0x7FFF : s_now.scroll_y + kLines + 72 };
     for (int k = 0; k < 4; k++) s_world.soon[k] = part[k] + (k < 2 ? -kSoon : kSoon);
     const int world = (every || light || level || View() != kM3dArt) &&
                       M3dWorldUpdate(&s_world, s_now.room, g_ram, s_now.vram, s_now.tiles1, s_now.tiles2, s_now.cgram, s_now.shift_x, s_now.shift_y) &&
@@ -1274,7 +1277,7 @@ static void FillBehind(const M3dCamera *camera, int x0, int y0, int x1, int y1, 
         const uint32_t is = s_window[o] >> 24;
         /* Nothing was built here: the game's picture decides. In a hand-made hut the black round the floor is no mask: nobody hides in it. */
         if (s_depth[o] >= 1e8f && !shown && s_shown != &s_model) continue;
-        float slack = s_id[o] ? 0 : is == kM3dIsThing ? kThingSlack : is == kM3dIsGround || above ? kGroundSlack : -kRoofReach;
+        float slack = s_id[o] ? 0 : M3dIsBody(s_window[o]) ? kThingSlack : is == kM3dIsGround || above ? kGroundSlack : -kRoofReach;
         if (rise > 0 && !s_id[o]) slack = fmaxf(slack, 2 * rise + 4);
         const float beside = fmaxf(fabsf((float)x - camera->half_w), fabsf((float)y - camera->half_h)) * (depth - s_depth[o]) / (camera->scale * camera->distance);
         if (s_depth[o] < depth - slack && (s_id[o] || !shown || beside > kSamePiece)) {
@@ -1498,7 +1501,7 @@ static void Shrink(int band, int bands, void *unused)
         }
 }
 
-/* From here on it is a picture: the dots no longer say what they hide (M3dAs). */
+/* From here on it is a picture: the dots no longer say what they are (M3dAs). The light still has to know. */
 static void Opaque(int band, int bands, void *data)
 {
     const size_t n = *(const size_t *)data;
@@ -1671,6 +1674,7 @@ void SoeMaps3dEndFrame(uint8_t *field, unsigned number)
     const float distance = Distance();
     const M3dFilm film = Film(distance);
     M3dCamera camera = M3dCameraOf(&film);
+    s_level = camera.level;
     if (Left(number)) { M3dTrackLeft(number, &film); return; }
     if (!M3dLookAt(s_shown, &camera, w, h)) return;
     if (Bare() > 1 && number % Bare()) { Track(number, &film, &camera, 0, 0); return; }
@@ -1689,10 +1693,10 @@ void SoeMaps3dEndFrame(uint8_t *field, unsigned number)
     LogSeen(number, w, h);
     Track(number, &film, &camera, w, h);
     if (Bare()) { if (painted) BurnOut(w, h); return; }
-    size_t dots = (size_t)w * (size_t)h;
-    M3dParallel(Opaque, &dots);
     Took(kTimeSprites);
     if (s_lightable && painted) LightUp(&camera, w, h);
+    size_t dots = (size_t)w * (size_t)h;
+    M3dParallel(Opaque, &dots);
     if (s_world.smoke && painted && s_world.room == s_now.room) DrawSmoke(&camera, w, h);
     if (s_lightable && !s_world.flat && painted && s_world.room == s_now.room) M3dBeamsDraw(s_window, s_depth, w, h, s_drawn_scale, &camera, (float)s_now.brightness[31] / 255);
     if (Airy()) DrawAir(&camera, w, h);

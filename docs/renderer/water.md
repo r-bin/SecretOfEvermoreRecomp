@@ -97,6 +97,8 @@ softened, mirrors hardly anything and is dull (`M3dWaterShine`). The palette cha
 - Out of sight the waves stand still: only the part with water one sees is reckoned.
 - A mirror image starts at the first thing north of the water, whatever its height.
 
+**Who stands on a body before water does not wade.** A terrace of the pyramid is painted over the river's rows; somebody more than 8 above the water, in a room with faces, is dry (`OnBody`).
+
 **A lone tile of water** on BG1, still and with no water beside it, is none (`LoneWater`): the corner of a pipe in `0x12` has the graphic of a water tile of another room, and mirrored the Dog.
 
 **A lily brings a square of water with it.** On BG1 its tile is full: round the leaf lies the water's colour once more, in the lily's own palette. Without waves, light and mist it was a dull square. The dot

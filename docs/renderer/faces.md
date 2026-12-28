@@ -43,6 +43,7 @@ In the room's `shape.json`, list `faces`; every number is a room pixel.
 | `takes` | the dots it is painted from leave the sheets, so the drawing is not there twice |
 | `casts` | its shadow, see below; without it none |
 | `burns` | of its paint only what is fire, all else is air. One row of flames behind another, each beginning elsewhere in the paint: they pass one another as one walks (`0x1D`). The paint is read again whenever its tiles change |
+| `day` | it lies out of doors and is seen from a hall (the town below the throne room's balcony, `0x4D`): it keeps its own light, whatever the hall's lamps do |
 
 Beside `faces`:
 
@@ -125,6 +126,17 @@ So a `shape.json` with `"partly": true` changes nothing but what it names. The r
 - **A palm on BG1 is a post** (`kRoughPost`): its box and the row of its foot. Without it the crown takes the height of the ground behind it and tears off its trunk.
   Where the rim of a bank leans out behind the trunk, take a foot a step further north.
 
+### A regular building
+
+A pyramid, a palace, a wall with a batter: **calculate it, never follow its dots.** Take the few measures the drawing fixes (foot row, edge of each step, height), and make every corner from
+them. `0x06` is three frusta: from the foot row and the crown's row of a front follow height and depth of its slope, the flanks get the same, and the drawing's own flanks are only their paint. What a tree, a gate
+or a crack hides of a wall gets clean stone from beside it (`paint`). What repeats is one model called with a place (22 small pyramids).
+
+- Who walks on it needs its height without the sheet: the same tops as `shapes` with `"stand": true`, and after them the ground, floor 0, for each layer by itself.
+- Whatever is painted higher than the ground it covers leaves something else behind it: `clean` with water or sand for the rows above.
+- Stairs are cut in: the slope beside them ends at their cheeks, and the treads lie deeper by half a step.
+- An opening shows a dark back wall, not nothing: between balusters, bars and in cracks the game is dark, and what shines through from behind shows as bright dashes.
+
 ### Cutouts
 
 **Why.** A cart, a cage or a painted trader lies on both layers, tile by tile as it happened to fit. Each layer bends on its own net, so the thing is torn along its tiles: carts in shards, a cap of hair
@@ -165,6 +177,10 @@ in the doorway leads from the sill back into the house on the height of the floo
 - **An old description pulls the sheet.** A thing that became faces must leave `things.json` and `shapes` too. The jets still stood there as cards, and the wall behind them was torn: `nodes` that jump under a face are the sign.
 - **What a face took is gone for the other modules as well:** water and trees leave such dots alone. A new module that reads the tiles asks `M3dFaceTakes` first.
 - **A face thinner than a node throws no shadow by itself.** Give the body one `solid` piece just below its top.
+- **A sheet in the plane of a face** wins here and there: a black line across the balcony. Lower the sheet below it (`shapes`, some 10 dots).
+- **A flame's lamp stands where the sheet has its tile,** not where the face is: `0x4D` had light wedges on the floor until ramps lifted the sheet behind the pillars to the torches.
+- **`void` hides a sheet only when it is deep** (`h` -250).
+- **Strips whose rows do not meet:** where a coping ends on a crown both need a corner there, or a black triangle stays open.
 - **Flat mode shows none of it:** with Depth *None* no face is drawn and no dot is taken, the picture is the game's.
 
 ## Limits

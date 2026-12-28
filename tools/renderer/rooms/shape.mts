@@ -43,8 +43,9 @@ export interface Panel { id: string; layers?: '1' | '2' | '12'; at?: Rect; poly?
 /** One piece of a 3D model (docs/renderer/faces.md): four corners `[x, ground row, height]` from the upper left one round to the lower left, seen from outside.
  *  `paint`: a rectangle of the drawing, repeated at its own size and mirrored each time; left out: what the game shows there. `fit`: "stretch" it over the face, or
  *  repeat it "straight". `casts`: a shadow through its own dots ("bars"), as a solid down to the ground, or with "air" below. `takes`: its dots leave the sheets.
- *  `burns`: only what is fire in its paint, all else is air: rows of flames one behind the other. */
-export interface Face { id: string; corners: [Corner, Corner, Corner, Corner]; layers?: '1' | '2' | '12'; paint?: Rect; moved?: Point; fit?: 'stretch' | 'straight'; casts?: 'bars' | 'solid' | 'air'; takes?: boolean; burns?: boolean }
+ *  `burns`: only what is fire in its paint, all else is air: rows of flames one behind the other.
+ *  `day`: it lies out of doors and is seen from a hall: it keeps its own light, whatever the lamps of the hall do. */
+export interface Face { id: string; corners: [Corner, Corner, Corner, Corner]; layers?: '1' | '2' | '12'; paint?: Rect; moved?: Point; fit?: 'stretch' | 'straight'; casts?: 'bars' | 'solid' | 'air'; takes?: boolean; burns?: boolean; day?: boolean }
 /** Dots that leave the sheets without a face: rails, bars and leaves that faces show elsewhere. */
 export interface Gone { layers: '1' | '2' | '12'; at?: Rect; poly?: [Point, Point, Point, Point] }
 export type Corner = [number, number, number];

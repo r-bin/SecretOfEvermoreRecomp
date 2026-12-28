@@ -892,7 +892,7 @@ static const Pane *PaneAt(const M3dLighting *l, int n, const M3dLight *a, Point 
     return k;
 }
 
-/* How much of a place in the picture is room: 1 on anything drawn, less and less out in the black round it. Nothing is there to be lit; the light fades
+/* How much of a place on the sheets is room (a body has light wherever it stands): 1 on anything drawn, less and less out in the black round it. Nothing is there to be lit; the light fades
  * instead of stopping, so that the last tiles of a floor show no edge. Per node, reckoned once for a room (FindRoom). */
 
 static float Room(const M3dWorld *w, float x, float y)
@@ -1176,7 +1176,7 @@ static void LightRun(const Job *j, int x, int y, int n)
         j->kind[i] = id == kM3dRoom ? kLoneDot : kPersonDot;
         if (j->sample_depth[i] >= 1e8f || id >= kM3dGlowing) continue;
         Point p = { j->x[i], j->y[i], j->z[i] };
-        if (id == kM3dRoom && j->px[dot + (size_t)(k * scale)] == 0xFF000000u && M3dWorldOutside(l->world, p.x, p.z)) continue;      /* black, whatever shines */
+        if (id == kM3dRoom && (j->px[dot + (size_t)(k * scale)] | 0xFF000000u) == 0xFF000000u && M3dWorldOutside(l->world, p.x, p.z)) continue;      /* black, whatever shines */
         if (id == kM3dRoom) {
             /* Lava is lit by itself, whatever else shines on it; hotter is yellower. */
             const float glow = j->lava ? M3dLavaGlow(p.x, p.z - p.y, p.y) : 0;
@@ -1185,7 +1185,8 @@ static void LightRun(const Job *j, int x, int y, int n)
         } else r.nx[k] = 0, r.ny[k] = 0.6f, r.nz[k] = 0.8f;      /* a character faces us */
         r.live[k] = 1, any = 1;
         col[k] = id == kM3dRoom ? M3dFloor(p.x) : -1, row[k] = M3dFloor(p.z - p.y);      /* the map pixel */
-        r.water[k] = (uint8_t)(id == kM3dRoom && M3dWaterSlope(p.x, p.z - p.y, &r.across[k], &r.down[k]));
+        /* A body before water is painted where the water would be, and is none. */
+        r.water[k] = (uint8_t)(id == kM3dRoom && !M3dIsBody(j->px[dot + (size_t)(k * scale)]) && M3dWaterSlope(p.x, p.z - p.y, &r.across[k], &r.down[k]));
         /* Sand: footprints, ripples (soe_maps3d_sand.c). `sand` is how much of the light from everywhere its hollows keep; below 0: it is none. */
         sand[k] = -1;
         if (r.water[k]) {
@@ -1397,6 +1398,7 @@ static void AirOfRow(const Job *j, int y, M3dAir *air)
 /* Tall fronts turn away from the sky, stand under what rises behind them and take the sun at a slant: each a little, but where a house fills the picture
  * hardly half of the drawing's light was left. So what lies dark is lifted, the darker the more, as far as the room's part of the picture is darker than
  * level ground in this light. That ground stays what it is, and so do evening, clouds and a room darkened for its fires: they dim the ground too. */
+#define kDaylight 1.3f          /* what lies out of doors, seen from a hall whose fires make it brighter than it is drawn */
 #define kWhole 0.90f             /* of level ground's light, this much is left at least on the whole picture */
 static struct { float by, drawn[kM3dBands], lit[kM3dBands], more[kM3dBands]; int room; } s_lift = { .room = -1 };
 
@@ -1428,10 +1430,11 @@ static void Gather(int band, int bands, void *data)
             /* A face has bright colours already: too much light would wash it out.
              * The room takes more, but never without end: where many lights meet it nears kMost and keeps its drawing. */
             const float k = most <= kEasy ? 1 : id != kM3dRoom ? (most > 1.45f ? 1.45f / most : 1) : (kEasy + (kMost - kEasy) * (1 - expf((kEasy - most) / (kMost - kEasy)))) / most;
-            const float room = id == kM3dRoom && k * most > l->ambient ? Room(l->world, j->x[i], j->z[i] - j->y[i]) : 1;
+            const float room = id == kM3dRoom && k * most > l->ambient && !M3dIsBody(j->px[(size_t)(y * n + n / 2) * (size_t)j->w + (size_t)(x * n + n / 2)]) ? Room(l->world, j->x[i], j->z[i] - j->y[i]) : 1;
             for (int c = 0; c < 3; c++) { const float base = l->ambient * l->sky_rgb[c]; lit[c] = base + (v[c] * k - base) * room; }
             if (id == kM3dRoom) {
                 const uint32_t dot = j->px[(size_t)(y * n + n / 2) * (size_t)j->w + (size_t)(x * n + n / 2)];
+                if (dot >> 24 == kM3dIsDay) { for (int c = 0; c < kParts; c++) lit[c] = c < 3 ? kDaylight : 0; continue; }
                 const float is = (0.30f * (float)(dot >> 16 & 255) + 0.59f * (float)(dot >> 8 & 255) + 0.11f * (float)(dot & 255)) * (1 / 255.0f), much = 0.30f * lit[0] + 0.59f * lit[1] + 0.11f * lit[2], less = 1 - much;
                 drawn += is, all += is * much;
                 if (less > 0) { more += is * much * less; for (int c = 0; c < 3; c++) lit[c] *= 1 + by * less; }

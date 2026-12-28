@@ -28,6 +28,8 @@ One section per release, newest first; the release page shows it. `VERSION` name
   the whole ring. The holding room has proper brick walls with its hidden way inside them. In the fountain court the snake statues have a body and hide whoever stands behind them, the walls reach down into the water, and steps lead to it.
 - 3D maps, the desert south of Nobilia: it keeps its depth however far one walks, without a black border or a jump where the game starts it over. Stones, skulls and rocks lie on the sand as bodies instead of hanging in the air,
   there and in seven other places, and the dunes rise.
+- 3D maps, great buildings: the pyramid has the shape of a pyramid, with stairs cut into its slopes, porches, barred gates and cracks. The palace is upright on every side. In the throne room the throne is a body, and behind the arches
+  lie balconies with the town below them in daylight. The walls of the pyramids north of the desert are whole.
 - 3D maps, cutscenes: the camera no longer zooms in and out over every roof and wall. It climbs where the game's own picture climbs, and glides where the Boy goes up stairs.
   **In every other cutscene, too:** when the game's camera leaves for another place, ours knows where it goes and glides there; it no longer starts late, hurries at the end or looks past a deck at the ground below.
   People no longer vanish or turn to shadows in cave mouths, doorways and holes in walls, nobody leaps onto the house he comes out of, whoever falls down a shaft falls, and rooms keep their shape while a scene plays.

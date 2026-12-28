@@ -461,6 +461,11 @@ rows at the height of the floor one stands on. The lamp hangs 20 above the floor
 - **Proof:** `lab.mts flat 1d`: 0.98 %, the other rooms described on that day 0.00 to 0.17 %
 - **Likely cause:** the bank is said for each layer alone; its rows end on the seam of a cell
 
+### 160. With Depth *None* a small pyramid loses its outline, one dot wide  (C)
+- **Where:** `0x06` every small pyramid, also before they were models; `lab.mts flat 06@600,400`: 0.7 %
+- **2D shows / 3D shows:** 32 dots wide / 30 dots; the outline shows the ground
+- **Likely cause:** a rule that leaves out a rim of BG1 also runs without depth
+
 ## Repaired
 
 | Bug | Commit |

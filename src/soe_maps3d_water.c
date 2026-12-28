@@ -262,11 +262,14 @@ int M3dWaterDrop(float x, float row, float hard)
     return 1;
 }
 
+/* He stands on a body before the water (a pyramid's step): it is only painted where he is. */
+static int OnBody(const M3dWorld *w, int node) { return w->faced && w->level[node] > w->low[node] + 8; }
+
 void M3dWaterTouch(const M3dWorld *w, int who, float x, float row)
 {
     if (!s.any || who < 0 || who >= kM3dMaxWaders) return;
     const int px = (int)x, py = (int)row, in = px >= 0 && py >= 0 && px < s.w && py < s.h && s.w == w->w && s.h == w->h && s.pool[py * s.w + px] &&
-        !s.sunk[py * s.w + px] && !w->cover[(py / kM3dNode) * w->nodes_w + px / kM3dNode] && M3dWorldStands(w, px, py);
+        !s.sunk[py * s.w + px] && !w->cover[(py / kM3dNode) * w->nodes_w + px / kM3dNode] && M3dWorldStands(w, px, py) && !OnBody(w, (py / kM3dNode) * w->nodes_w + px / kM3dNode);
     const float dx = x - s.wader[who].x, dy = row - s.wader[who].y, far = dx * dx + dy * dy;
     if (in && s.wader[who].known && far > 0 && far < 32 * 32) {
         /* The water piles up before them and falls in behind: at their speed that is a bow wave. And a splash now and then. */
@@ -296,7 +299,7 @@ float M3dWaterWade(const M3dWorld *w, float x, float row, int sure)
     const int px = (int)x, py = (int)row;
     if (!s.any || px < 0 || py < 0 || px >= s.w || py >= s.h || s.w != w->w || s.h != w->h || !s.pool[py * s.w + px]) return 0;
     const int node = (py / kM3dNode) * w->nodes_w + px / kM3dNode;
-    return (w->cover[node] && w->high[node] > w->low[node] + 2) || OnDeck(w, px / kM3dNode, py / kM3dNode) || !(sure || M3dWorldStands(w, px, py)) ? 0 : kWade;
+    return OnBody(w, node) || (w->cover[node] && w->high[node] > w->low[node] + 2) || OnDeck(w, px / kM3dNode, py / kM3dNode) || !(sure || M3dWorldStands(w, px, py)) ? 0 : kWade;
 }
 
 /* The slope of a fall's dots says nothing about where they hit: anywhere in the cell's middle does. */

@@ -187,6 +187,12 @@ The host can take over drawing (`render_hd_surface`, `present_hd` in snesrecomp'
 without changing snesrecomp. The shader needs what already exists: the picture, its depth, the owner of each dot, the height map as a
 texture, and the light list. Worth it for light per window pixel, bounced light, and slow processors. Not started.
 
+## Bodies ask for themselves (2026-12-28)
+
+The height map knows one height a dot, and the ground's mark (water, nothing, night) belongs to that. A body before or above it is something else. So each painted dot carries what it is (`src/soe_maps3d_model.h`):
+ground, roof, thing or day. The fade towards places nobody painted and the waves' light are for ground only; before, the whole pyramid of `0x06` was too dark with a hard edge, and rocks at a chasm were black.
+`day` dots get even daylight and no lamp. The marks go away after the light, so nothing that draws later sees them.
+
 ## Known faults
 
 - Lamps that never change (stained glass, machines) give light only where someone described them; described so far: 8 rooms by tiles, others by `Shine` lines. The small screens of the shops in `0x54` have none.

@@ -45,6 +45,10 @@ ours. A new wish gets a line here in the same commit that carries it out.
 | Doors, arches, crossings and secret passages are found: nobody walks over their roof, and the camera does not jump there (2026-12-27) | `tools/renderer/passages.mts`, [camera.md](../renderer/camera.md) |
 | The podium of the laboratory `0x46` is a free floating platform with stairs leading up to it; nothing stands beside the stairs (2026-12-27) | `Slab`, [halls.md](../renderer/halls.md) |
 | Statues stand on solid blocks | `deep`, `lid` |
+| A palace is a cuboid, never a wedge: its sides are as upright and as high as its front (2026-12-28) | `0x0B` in [faces.md](../renderer/faces.md) |
+| What lies out of doors behind an arch is really there: a balcony has depth, a railing, and the town below it in daylight (2026-12-28) | `day` in [faces.md](../renderer/faces.md) |
+| A throne is a body (2026-12-28) | the same |
+| A regular building has its exact shape: a pyramid is even slopes, straight edges, equal steps, whatever the drawing's dots suggest (2026-12-28) | *A regular building* in [faces.md](../renderer/faces.md) |
 | A round hut is an uneven cylinder with an uneven cone on top, never a bent front; all huts of one drawing are identical | [huts.md](../renderer/huts.md) |
 | Pits and wells are perfect cylinders | one ellipse for both walls |
 | The street of the first scene (`0x31`, no collision): one front after the other, every house a cuboid with straight sides, both ends of the street alike. Awnings lean at 45° and hang apart from the wall as decoration; the pavement is a body with a curb. The cinema has its sign, booth and doors. The cinema and the last house are the same in both years. The collision in the middle of `0x31` only traps the Boy and says nothing about shape | `0x31` `0x32` |

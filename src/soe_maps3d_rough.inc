@@ -531,8 +531,6 @@
 { 0x14, kRoughTube, 136, 448, 176, 480, 0, 1 << 1 },   /* and below them */
 { 0x14, kRoughTube, 336, 448, 376, 480, 0, 1 << 1 },
 { 0x1B, kRoughEndless, 208, 480, 1232, 1504, 16, 104 },   /* the desert goes round: seventeen times to the north, for ever to the sides */
-{ 0x1B, kRoughFace, 480, 144, 528, 240, 0 },   /* the great pyramid's western wall, whole round its door */
-{ 0x1B, kRoughFace, 320, 16, 448, 112, 0 },   /* the smaller pyramid's front */
 { 0x1F, kRoughFlat, 624, 0, 736, 64, 0 },   /* the rocky banks: painted cliffs down to the river, */
 { 0x1F, kRoughFlat, 640, 64, 720, 224, 0 },
 { 0x1F, kRoughFlat, 352, 32, 464, 208, 0 },

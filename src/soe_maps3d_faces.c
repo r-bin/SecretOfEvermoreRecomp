@@ -203,6 +203,7 @@ static uint32_t Look(const M3dWorld *w, const Face *f, const uint16_t *vram, uin
     return is;
 }
 
+enum { kDay = 128 };             /* in `s.dot`: beside the number of the colour */
 static void Read(const M3dWorld *w, const Face *f, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, const uint16_t *cgram)
 {
     const int how = f->said->how;
@@ -214,7 +215,7 @@ static void Read(const M3dWorld *w, const Face *f, const uint16_t *vram, uint32_
                 if (how & 1) dot = M3dWorldDot(vram, tiles1, w->bg1[cell], px & 15, py & 15);
                 if (!dot && how & 2) dot = M3dWorldDot(vram, tiles2, w->bg2[cell], px & 15, py & 15);
             }
-            s.dot[(size_t)(f->v + y) * kM3dFacesWide + (size_t)(f->u + x)] = (uint8_t)(dot & 127);
+            s.dot[(size_t)(f->v + y) * kM3dFacesWide + (size_t)(f->u + x)] = (uint8_t)(dot & 127 ? (dot & 127) | (how & kFaceDay ? kDay : 0) : 0);
         }
     /* A flame hangs together down to its foot; the bright joint between two bricks does not. From the top down, so that what lies below is still as it was read. */
     for (int y = 0; y < f->h && how & kFaceFlame; y++)
@@ -244,11 +245,11 @@ void M3dFacesPaint(const M3dWorld *w, M3dTexture *t, const uint16_t *vram, uint3
     }
     if (!fresh && !news && s.painted == t->argb && !memcmp(s.brightness, c->brightness, sizeof s.brightness) && !memcmp(s.cgram, c->cgram, sizeof s.cgram)) return;
     memcpy(s.cgram, c->cgram, sizeof s.cgram), memcpy(s.brightness, c->brightness, sizeof s.brightness), s.painted = t->argb;
-    uint32_t colour[128] = { 0 };
+    uint32_t colour[2 * kDay] = { 0 };
     for (int i = 1; i < 128; i++) {
         const uint16_t v = c->cgram[i];
         const uint8_t *b = c->brightness;
-        colour[i] = M3dAs(0xFF000000u | (uint32_t)b[v & 31] << 16 | (uint32_t)b[v >> 5 & 31] << 8 | b[v >> 10 & 31], kM3dIsThing);
+        colour[i] = M3dAs(0xFF000000u | (uint32_t)b[v & 31] << 16 | (uint32_t)b[v >> 5 & 31] << 8 | b[v >> 10 & 31], kM3dIsThing), colour[kDay + i] = M3dAs(colour[i], kM3dIsDay);
     }
     for (size_t i = 0; i < n; i++) t->argb[i] = colour[s.dot[i]];
 }
@@ -268,7 +269,7 @@ static int Cuts(float length, float paint, float at[], int most)
 void M3dFacesModel(const M3dWorld *w, M3dModel *m, int texture)
 {
     enum { kMostCuts = 256 };
-    static const float kMargin = 48;
+    static const float kMargin = 48, kEdge = 0.04f;
     if (w->flat || !s.faces) return;
     M3dBeginMesh(m, texture, 0);
     for (int i = 0; i < s.faces; i++) {
@@ -298,6 +299,8 @@ void M3dFacesModel(const M3dWorld *w, M3dModel *m, int texture)
                         if (mirror && turn & 1) u = (float)f->w - u;
                         if (mirror && down & 1) r = (float)f->h - r;
                     }
+                    /* At its very edge a face would show a line of its neighbour in the sheet. */
+                    u = M3dClamp(u, kEdge, (float)f->w - kEdge), r = M3dClamp(r, kEdge, (float)f->h - kEdge);
                     v[k] = (M3dVertex){ at[0], at[2], at[1], u + (float)f->u, r + (float)f->v, 1 };
                 }
                 M3dQuad(m, v[0], v[1], v[2], v[3]);
