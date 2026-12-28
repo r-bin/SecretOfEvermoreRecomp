@@ -11,7 +11,7 @@ the left, 3D on the right) and did not know what had been repaired. After them f
 | Rating | 5 | 4 | 3 | 2 | 1 |
 |---|---|---|---|---|---|
 | Judge, 122 rooms | 0 | 8 | 63 | 50 | 1 |
-| with the repairers' own ratings where there is one, 2026-12-28 | 1 | 121 | 0 | 0 | 0 |
+| with the repairers' own ratings where there is one, 2026-12-28 | 1 | 117 | 4 | 0 | 0 |
 
 **2026-12-26:** a full 7-category independent audit of all **127 / 127** rooms (`0x00`..`0x7E`, worst → best on frozen snapshot `f2ab58d`) is complete in [room-audit-2026-12-26.md](room-audit-2026-12-26.md) — strict Look histogram: **5:** 5 (`0x15` test map + 4 flat pictures), **4:** 20, **3:** 87, **2:** 15, **1:** 0; strict Net histogram: **5:** 5, **4:** 23, **3:** 68, **2:** 28, **1:** 3.
 
@@ -21,7 +21,7 @@ the left, 3D on the right) and did not know what had been repaired. After them f
 
 ## What to do next
 
-1. No room is at 3 any more, by the repairers' own eyes. What is left of each stands in its row; nobody else has looked at them since.
+1. The four rooms the owner named on 2026-12-28 while playing: `0x4E` `0x1E` `0x1D` `0x4C`. The repairers had called all four a 4: their own eyes are too kind. What is left of the others stands in their rows.
 2. The other rooms with cliffs (`0x07` `0x5C` and more): their sides are still slopes and their rims combs. `0x25` `0x59` `0x5A` `0x5B` `0x67` `0x69` have theirs from
    [`cliffs.mts`](../renderer/faces.md#cliffs) now, which reads them off the paint. What a sheet cannot do at all (slanting wall ends, wagons, balconies) is modelled as faces too.
 3. `0x3E`: the lower half of both jets (faces cured the same in `0x4C`); `0x39`: the clock tower has no western side.
@@ -73,8 +73,8 @@ Coordinates are room pixels. "(code)" and "(shape)" say where the cause was foun
 | `0x1A` | 3 | 4 | Looked at again, no fault worth work (2026-12-28). Hard-edged panels of the back wall |
 | `0x1B` | 3 | 4 | Stumps and lying stones are cut out, their pebbles lie on the sand; the western border is sand. Gravel elsewhere still rises a little |
 | `0x1C` | 2 | 4 | The balcony is a model that steps out over the columns; no shelf, no open beam. The lamp's light on the pool still ends at an upright line |
-| `0x1D` | 4 | – | Crowd and sand before the drum almost black |
-| `0x1E` | 3 | 4 | Looked at again, no fault worth work (2026-12-28). Folded blocks beside the side niches, 70 and 250,110 to 160 (shape) |
+| `0x1D` | 4 | 3 | **The owner (2026-12-28): some of the pillars round the arena are still broken; their fire could have a body and shine brightly.** Crowd and sand before the drum almost black |
+| `0x1E` | 3 | 3 | **The owner (2026-12-28): triangles instead of proper walls, and a secret passage inside the wall.** Folded blocks beside the side niches, 70 and 250,110 to 160 (shape) |
 | `0x1F` | 3 | 4 | Who leaps onto the huts stands on them (2026-12-27). Rays of grass in the south-western corner, 0 to 40,320 to 340 |
 | `0x20` | 3 | 4 | Looked at again beside 2D: burnt patches gone, the wood's black bushes are the game's own. In the north the wood ends on the grass in a straight line |
 | `0x21` | 3 | 4 | The streaks in the lake were the mirror image of the empty column past the border (2026-12-28). Left: small teeth along the cave's upper edge |
@@ -120,9 +120,9 @@ Coordinates are room pixels. "(code)" and "(shape)" say where the cause was foun
 | `0x49` | 3 | 4 | Black wedge east of the first machine, 336 to 345,350 to 390; two black slots between pipes at 730,460 |
 | `0x4A` | 2 | 4 | A thin black seam where the room is mirrored past its border, x 0 and x 320; walls lie level there, no depth |
 | `0x4B` | 2 | 4 | The lake's shore is level: some 200 low walls stood along it. The slot beside the block is closed; shade as painted (2026-12-28). Left: seen from the way one side is still flat |
-| `0x4C` | 2 | 4 | Buttresses, gate and the four jets are models, the wall behind the jets is whole |
+| `0x4C` | 2 | 3 | **The owner (2026-12-28): the walls below the water have holes, the snake statues do not hide the whole Boy.** Buttresses, gate and the four jets are models, the wall behind the jets is whole |
 | `0x4D` | 3 | 4 | Torches, drapes and flags hang whole before the wall, no orange flood |
-| `0x4E` | 2 | 4 | All slanting wall ends are models, looked at from six places |
+| `0x4E` | 2 | 3 | **The owner (2026-12-28): the carts are very broken, the traders' hats hang above their heads, a stone floats over a head, the chicken belongs on top of its tub.** All slanting wall ends are models, looked at from six places |
 | `0x4F` | 2 | 4 | The eastern ledge is whole: its height is now what its cliff is drawn tall, its rim and the ridge beside it no longer lie in steps (2026-12-28, jumps 1111→880). Terrace 96 above the beach. Ravine near-rim straight black bar and pale grey band (`200..448,140`) fixed by tightening `M3dRavine()` to stop 1 pure-black node north of the scalloped rim and removing obsolete `kRoughBlock` lines (2026-12-27, `flat` 0.00%, 0 tears, `3.4 ms/f`). Left: flat blue flowers (Bug 6), shoreline rings (Bug 64) |
 | `0x51` | 3 | 4 | A hall now: upright walls of one height, no planks, no slashes, no scratch (2026-12-28). Left: a thin dark line in both northern corners |
 | `0x52` | 3 | 4 | The mountain round the pot is one piece from faces, back wall, flanks and teeth; no hovering blocks, no slabs in the sky. One view only, the scene holds the camera |
