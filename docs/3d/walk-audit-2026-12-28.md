@@ -11,9 +11,9 @@ Every room is walked by `map-3d-reviewer` (skeleton first, `survey --walk --step
 
 | Metric | Count |
 |---|---:|
-| Checked / Total | 93 / 127 |
+| Checked / Total | 105 / 127 |
 | Fixed & verified | 13 |
-| Clean (no actionable A/B/C) | 6 |
+| Clean (no actionable A/B/C) | 8 |
 | Flat OK | 0 |
 
 ## All 127 Rooms (prioritized worst -> best)
@@ -113,18 +113,18 @@ Every room is walked by `map-3d-reviewer` (skeleton first, `survey --walk --step
 | 91 | `0x20` | reviewed | 4->4 | 3->4 | 0/0/2063/35/48 | 1 | 0 | - | Audited (`room-20.md`): 0 holes/tears/passages/hidden/off-ground; 10 tall NW rock cells (33 px) |
 | 92 | `0x6D` | reviewed | 4->4 | 3->4 | 36/4/40/1/56 | 2 | 0 | - | Audited (`room-6d.md`): 0 holes/tears/hidden/off-ground; 1 jump (56 px), 4 grate steps (`0<->12`), 36/92 box |
 | 93 | `0x07` | reviewed | 4->4 | 3->4 | 0/3/1015/19/36 | 2 | 0 | - | Audited (`room-07.md`): 0 holes/tears/hidden; 13 tall cells (36 px), 3 water `-9`, 3 arch/gondola passages |
-| 94 | `0x06` | pending | 4->- | 3->- | 0/23/2158/132/123 | - | - | - | - |
-| 95 | `0x17` | pending | 2->- | 4->- | 64/0/0/0/0 | - | - | - | - |
-| 96 | `0x04` | pending | 4->- | 3->- | 0/0/142/0/23 | - | - | - | - |
-| 97 | `0x7E` | pending | 3->- | 3->- | 0/0/442/56/80 | - | - | - | - |
-| 98 | `0x0F` | pending | 4->- | 4->- | 992/0/3406/221/78 | - | - | - | - |
-| 99 | `0x4A` | pending | 4->- | 3->- | 0/0/0/0/0 | - | - | - | - |
-| 100 | `0x5F` | pending | 4->- | 3->- | 0/0/0/0/0 | - | - | - | - |
-| 101 | `0x08` | pending | 3->- | 4->- | 0/4/4072/58/79 | - | - | - | - |
-| 102 | `0x43` | pending | 3->- | 4->- | 0/0/294/28/96 | - | - | - | - |
-| 103 | `0x4D` | pending | 4->- | 4->- | 0/19/2850/95/60 | - | - | - | - |
-| 104 | `0x3F` | pending | 4->- | 3->- | 0/0/245/7/184 | - | - | - | - |
-| 105 | `0x74` | pending | 4->- | 3->- | 136/0/49/7/96 | - | - | - | - |
+| 94 | `0x06` | reviewed | 4->4 | 3->4 | 0/23/2158/132/123 | 3 | 0 | - | Audited (`room-06.md`): 0 holes/tears; panel 5 dark seam strip by pyramid stair, 7 tall cells (28 px), 18 pass & 18 off-ground |
+| 95 | `0x17` | reviewed | 2->3 | 4->4 | 64/0/0/0/0 | 1 | 0 | - | Audited (`room-17.md`): **0 jumps/tears/passages/hidden/off-ground**; 1541-dot hole (`35,216` north bone border), 64/64 box |
+| 96 | `0x04` | reviewed | 4->4 | 3->4 | 0/0/142/0/23 | 1 | 0 | - | Audited (`room-04.md`): **0 holes/tears/tall/passages** (23 px max); 1 hidden (20%), 2 surf `-9` |
+| 97 | `0x7E` | reviewed | 3->4 | 3->4 | 0/0/442/56/80 | 1 | 0 | - | Audited (`room-7e.md`): **0 holes/tears/passages/off-ground**; 2 edge jumps (80 px), 2 hidden |
+| 98 | `0x0F` | reviewed | 4->3 | 4->4 | 992/0/3406/221/78 | 2 | 0 | - | Audited (`room-0f.md`): 3307 jumps (78 px), 992/1460 box; `kRoughHall` 64-96 cut jumps->46 but `flat 3.10%` (`y=0..23`) |
+| 99 | `0x4A` | clean | 4->5 | 3->5 | 0/0/0/0/0 | 0 | 0 | - | Audited (`room-4a.md`): **0 holes/tears/jumps/tall/passages/hidden/off-ground** — spotless Omnitopia corridor |
+| 100 | `0x5F` | clean | 4->5 | 3->5 | 0/0/0/0/0 | 0 | 0 | - | Audited (`room-5f.md`): **0 holes/tears/jumps/tall/passages/hidden/off-ground** — clean dark chasm (void edge in p5) |
+| 101 | `0x08` | reviewed | 3->4 | 4->4 | 0/4/4072/58/79 | 2 | 0 | - | Audited (`room-08.md`): 0 holes/tears; 8 tall border cells (79 px), 4 canal steps, 3 `-16` off-ground, 272/636 box |
+| 102 | `0x43` | reviewed | 3->4 | 4->4 | 0/0/294/28/96 | 1 | 0 | - | Audited (`room-43.md`): **0 tears/tall/passages/off-ground** (16 px max); 10-dot hole (`603,127`), 1 hidden (6%) |
+| 103 | `0x4D` | reviewed | 4->3 | 4->4 | 0/19/2850/95/60 | 3 | 0 | - | Audited (`room-4d.md`): 4404 north arch jumps (192 px), 5-dot hole, 7 off-ground, 61 passage flags; strong sunlight paint |
+| 104 | `0x3F` | reviewed | 4->4 | 3->4 | 0/0/245/7/184 | 1 | 0 | - | Audited (`room-3f.md`): **0 holes/tears/passages/hidden/off-ground**; 1 tall cell (184 px Magmar stack); great lava |
+| 105 | `0x74` | reviewed | 4->4 | 3->4 | 136/0/49/7/96 | 2 | 0 | - | Audited (`room-74.md`): **0 tears/tall/passages/off-ground** (20 px max); 21-dot hole, 1 hidden, 136/592 box |
 | 106 | `0x2B` | pending | 4->- | 3->- | 0/11/871/29/62 | - | - | - | - |
 | 107 | `0x78` | pending | 4->- | 4->- | 772/0/1241/97/97 | - | - | - | - |
 | 108 | `0x4F` | pending | 4->- | 3->- | 0/0/880/31/80 | - | - | - | - |
