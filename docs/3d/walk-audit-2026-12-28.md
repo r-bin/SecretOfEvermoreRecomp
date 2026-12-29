@@ -126,19 +126,19 @@ Every room is walked by `map-3d-reviewer` (skeleton first, `survey --walk --step
 | 104 | `0x3F` | reviewed | 4->4 | 3->4 | 0/0/245/7/184 | 1 | 0 | - | Audited (`room-3f.md`): **0 holes/tears/passages/hidden/off-ground**; 1 tall cell (184 px Magmar stack); great lava |
 | 105 | `0x74` | reviewed | 4->4 | 3->4 | 136/0/49/7/96 | 2 | 0 | - | Audited (`room-74.md`): **0 tears/tall/passages/off-ground** (20 px max); 21-dot hole, 1 hidden, 136/592 box |
 | 106 | `0x2B` | reviewed | 4->4 | 3->4 | 0/11/871/29/62 | 2 | 0 | - | Audited (`room-2b.md`): 0 holes/tears/off-ground; 11 tall cells (41 px), 1 hidden, 11 stair/pillar passages |
-| 107 | `0x78` | fixed+verified | 4->4 | 4->4 | 772/0/1241/97/97 | 3 | 2 | pending | `rough.inc`: `kRoughHall 160` — boxes **`772->316/800`**, jumps **`1243->17`**, tall `97->15`, 0 holes/tears (`flat 0.31%`) |
+| 107 | `0x78` | fixed+verified | 4->4 | 4->4 | 772/0/1241/97/97 | 3 | 2 | 48c52d6 | `rough.inc`: `kRoughHall 160` — boxes **`772->316/800`**, jumps **`1243->17`**, tall `97->15`, 0 holes/tears (`flat 0.31%`) |
 | 108 | `0x4F` | reviewed | 4->4 | 3->4 | 0/0/880/31/80 | 1 | 0 | - | Audited (`room-4f.md`): **0 holes/tears/hidden/passages**; 25 tall cliff cells (80 px), 6 surf `-9` |
 | 109 | `0x62` | reviewed | 4->4 | 4->4 | 0/0/5815/87/46 | 2 | 0 | - | Audited (`room-62.md`): 0 holes/tears/passages; 27 tall roofline cells (46 px), 5 hidden, 1 off-ground |
 | 110 | `0x4C` | reviewed | 4->4 | 4->4 | 0/6/650/21/96 | 2 | 0 | - | Audited (`room-4c.md`): 0 holes/tears; 1 tall cell (63 px), 1 hidden, 4 off-ground, 6 water steps |
 | 111 | `0x4E` | reviewed | 4->4 | 4->4 | 0/0/9756/7/94 | 1 | 0 | - | Audited (`room-4e.md`): **0 holes/tears/passages/off-ground**; 1 tall cell (94 px), 4 border hidden |
 | 112 | `0x34` | clean | 4->5 | 4->5 | 140/0/0/0/0 | 0 | 0 | - | Audited (`room-34.md`, prototype hut): **0 holes/tears/jumps/tall/passages/hidden/off-ground** — spotless hut interior |
-| 113 | `0x58` | fixed+verified | 4->4 | 4->4 | 228/0/1440/171/72 | 3 | 2 | pending | `rough.inc`: `kRoughHall 96` — boxes **`228->0`**, jumps **`810->3`**, tall `100->3`, 0 tears/hidden (`flat 0.80%`; void holes +117) |
+| 113 | `0x58` | fixed+verified | 4->4 | 4->4 | 228/0/1440/171/72 | 3 | 2 | 48c52d6 | `rough.inc`: `kRoughHall 96` — boxes **`228->0`**, jumps **`810->3`**, tall `100->3`, 0 tears/hidden (`flat 0.80%`; void holes +117) |
 | 114 | `0x39` | reviewed | 4->3 | 4->4 | 320/6/1240/122/56 | 3 | 0 | - | Audited (`room-39.md`): 508-dot hole (`427,304`), 108 tall tower cells (56 px), 3 off-ground, 6 passages |
 | 115 | `0x3A` | reviewed | 4->4 | 4->4 | 0/0/1091/0/18 | 1 | 0 | - | Audited (`room-3a.md`): **0 holes/tears/tall/passages** (18 px max); 3 border hidden, 1 border off-ground |
 | 116 | `0x14` | reviewed | 4->4 | 4->4 | 160/0/557/42/178 | 1 | 0 | - | Audited (`room-14.md`): **0 holes/tears/passages/hidden/off-ground**; 4 tall edge cells (178 px), 160/400 box |
 | 117 | `0x25` | reviewed | 4->4 | 4->4 | 0/20/2834/86/53 | 2 | 0 | - | Audited (`room-25.md`): 0 holes/tears; 80 tall cliff/hut cells (53 px), 20 ramp steps, 2 off-ground, 1 hidden |
 | 118 | `0x42` | reviewed | 4->4 | 4->4 | 16/0/686/84/64 | 1 | 0 | - | Audited (`room-42.md`): **0 holes/tears/passages/hidden/off-ground**; 8 edge jumps (64 px), 16/1988 box |
-| 119 | `0x23` | fixed+verified | 4->5 | 4->5 | 288/0/62/0/13 | 1 | 1 | pending | `rough.inc`: `kRoughHall 94` — boxes **`288->96/472`**, jumps **`64->2`**, 0 tall, hidden `35->21%` (`flat 0.16%`) |
+| 119 | `0x23` | fixed+verified | 4->5 | 4->5 | 288/0/62/0/13 | 1 | 1 | 0d06b06 | `rough.inc`: `kRoughHall 94` — boxes **`288->96/472`**, jumps **`64->2`**, 0 tall, hidden `35->21%` (`flat 0.16%`) |
 | 120 | `0x05` | reviewed | 4->4 | 4->4 | 0/2/1319/51/38 | 2 | 0 | - | Audited (`room-05.md`): 0 holes/tears; 40 tall cliff cells (38 px), 2 steps, 5 surf `-9`, 3 hidden |
 | 121 | `0x64` | reviewed | 4->4 | 4->4 | 0/0/147/0/22 | 1 | 0 | - | Audited (`room-64.md`): **0 tears/jumps/tall/passages/hidden/off-ground**; 9-dot hole (`91,129`) |
 | 122 | `0x5D` | clean | 5->5 | 4->5 | 0/0/0/0/0 | 0 | 0 | - | Audited (`room-5d.md`): **0 holes/tears/jumps/tall/passages/off-ground**; 3 tree/wall hidden — spotless courtyard |
@@ -147,3 +147,23 @@ Every room is walked by `map-3d-reviewer` (skeleton first, `survey --walk --step
 | 125 | `0x53` | flat-ok | 5->5 | 5->5 | 0/0/0/0/0 | 0 | 0 | - | Verified (`room-53.md`): `kRoughPicture`, `draws nothing`, `flat 0.00%` |
 | 126 | `0x61` | flat-ok | 5->5 | 5->5 | 0/0/0/0/0 | 0 | 0 | - | Verified (`room-61.md`): `kRoughPicture`, `draws nothing`, `flat 0.00%` |
 | 127 | `0x6A` | flat-ok | 5->5 | 5->5 | 0/0/0/0/0 | 0 | 0 | - | Verified (`room-6a.md`): `kRoughPicture`, `draws nothing`, `flat 0.00%` |
+
+## Final Whole-Game Sign-Off (2026-12-28)
+
+All **127 / 127** rooms checked across Waves 1–12: **16 fixed+verified**, **11 clean**, **4 flat-ok** (`0x50` `0x53` `0x61` `0x6A`), **96 reviewed**.
+
+| Check | Baseline (`07c7369`) | Final (`0d06b06`) |
+|---|---|---|
+| `survey.mts` jumps / tall (≥ 24 px) | 241,258 / 14,228 | **230,115 / 13,766** (-11,143 / -462) |
+| `survey.mts` raw tears (non-walkable) | 0 | 5 (`0x3E`: 1 at `1200,144`; `0x74`: 4 at `96,224`; both `0` under `--walk`, from upstream pipe changes) |
+| `boxes.mts` full boxes (no low south) | 13 / 67 | **15 / 67** (added `0x2C`, `0x58`; lowered `0x0C`, `0x78`, `0x23`) |
+| `passages.mts` under something / rooms | 552 / 43 | **505 / 42** (-47 / -1) |
+| `heights.mts` | baseline | 30 rooms refreshed (`docs/3d/heights/`); 123 active, 95 flagged, 4 flat |
+| `scenes.mts record attract newgame` | — | `attract` **6/6 clean**; `newgame` **6/7** (`0x46` 0.83 pre-existing) |
+| `lab.mts sync` (`SOE_LAB_JOBS=2`) | — | **4/4 exit 0** |
+| `cmake --build -j4` & `ctest` | — | **20/20 (100%) passed** (517.41 s) |
+| `rooms-3d`, `ai-context`, `review` tests | — | **all passed** |
+
+**Rejected `kRoughHall` experiments (archived in `out/renderer/archive/2026-12-28-walk-audit/steps/`):** `0x11` (blocked hearth fire), `0x3E` (buried curved pipes/lizard), `0x57` (`flat 24.66%`), `0x6E` (holes `4205→5428`), `0x2A` (`flat 18.74%`/`18.80%`, buried railings/openings), `0x0F` (`flat 3.10%` on `y=0..23`, likely `kRoughHall` + `kRoughSlit` interaction).
+
+**Open systemic follow-ups:** Bug 163 (`Read1()` south-window tears in `0x12`, `0x79`, `0x7A`), Bugs 161 (`0x1D`) and 162 (`0x0B`), Bugs 123/29 (`0x55`/`0x56`), widescreen border magenta strips (`Border()`), and the 5 non-walkable pipe tears (`0x3E`, `0x74`).
