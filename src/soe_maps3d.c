@@ -921,16 +921,26 @@ static void LightOfDots(int id, M3dLightKind kind, int x0, int y0, int x1, int y
 
 enum { kBlockDots = 16, kBlocksW = 256 / kBlockDots, kBlocksH = kLines / kBlockDots, kMaxLoose = 8, kSameLight = 40 };
 
-/* Effects without a slot that says where they are (a burst over its target, drops of rain): touching blocks of bright dots
+static int IsElectric(uint16_t colour)
+{
+    const int r = colour & 31, g = colour >> 5 & 31, b = colour >> 10 & 31;
+    return b >= 24 && g >= 14 && b >= r + 12;
+}
+
+/* Effects without a slot that says where they are (a burst over its target, drops of rain, electric arcs): touching blocks of bright dots
  * are one light, and it is the light that was nearest a frame ago, so it keeps its name while it travels. */
-static void LooseLights(void)
+static void LooseLights(int electric_only, int hud_line)
 {
     static int names;
     uint8_t bright[kBlocksH][kBlocksW] = { { 0 } };
     int taken[kMaxLoose], n = 0;
-    for (int y = 0; y < kLines; y += 2)
-        for (int x = 0; x < 256; x += 2)
-            if (s_sprites.loose[y][x] && !s_sprites.shines[y][x] && M3dShine(s_now.cgram[s_sprites.dot[y][x]], 0) > 0) bright[y / kBlockDots][x / kBlockDots] = 1;
+    const int limit = hud_line < kLines ? hud_line : kLines;
+    for (int y = 0; y < limit; y += 2)
+        for (int x = 0; x < 256; x += 2) {
+            if (!s_sprites.loose[y][x] || s_sprites.shines[y][x]) continue;
+            const uint16_t c = s_now.cgram[s_sprites.dot[y][x]];
+            if (electric_only ? IsElectric(c) : M3dShine(c, 0) > 0) bright[y / kBlockDots][x / kBlockDots] = 1;
+        }
     for (int start = 0; start < kBlocksH * kBlocksW && n < kMaxLoose; start++) {
         int todo[kBlocksH * kBlocksW], open = 0, x0 = kBlocksW, y0 = kBlocksH, x1 = -1, y1 = -1;
         if (!bright[start / kBlocksW][start % kBlocksW]) continue;
@@ -945,6 +955,14 @@ static void LooseLights(void)
             for (int j = y - 1; j <= y + 1; j++) for (int i = x - 1; i <= x + 1; i++)
                 if (i >= 0 && j >= 0 && i < kBlocksW && j < kBlocksH && bright[j][i]) bright[j][i] = 0, todo[open++] = j * kBlocksW + i;
         }
+        const int bx0 = x0 * kBlockDots, by0 = y0 * kBlockDots, bx1 = (x1 + 1) * kBlockDots - 1, by1 = (y1 + 1) * kBlockDots - 1;
+        if (electric_only) {
+            int dots = 0;
+            for (int y = by0; y <= by1 && y < limit && dots < 6; y++)
+                for (int x = bx0; x <= bx1 && x < 256 && dots < 6; x++)
+                    if (s_sprites.loose[y][x] && s_sprites.dot[y][x] && IsElectric(s_now.cgram[s_sprites.dot[y][x]])) dots++;
+            if (dots < 6) continue;
+        }
         /* Its middle, to find last frame's light there. */
         const float mx = (float)((x0 + x1 + 1) * kBlockDots / 2 + s_now.scroll_x), my = (float)((y0 + y1 + 1) * kBlockDots / 2 + s_now.scroll_y);
         const M3dLight *l;
@@ -958,7 +976,7 @@ static void LooseLights(void)
         }
         if (!id) id = 0x50000 + (names++ & 0xFFFF);
         taken[n++] = id;
-        LightOfDots(id, kLightEffect, x0 * kBlockDots, y0 * kBlockDots, (x1 + 1) * kBlockDots - 1, (y1 + 1) * kBlockDots - 1, 0, -1, 112);
+        LightOfDots(id, kLightEffect, bx0, by0, bx1, by1 < limit ? by1 : limit - 1, 0, -1, 112);
     }
 }
 
@@ -1027,7 +1045,7 @@ static void WeaponLight(void)
 }
 
 /* Projectiles and spells: the game's own slots say which light is which from frame to frame, the picture how bright. */
-static void MovingLights(void)
+static void MovingLights(int hud_line)
 {
     static const float kLamp[2][3] = { { 0.92f, 0.68f, 0.38f }, { 0.50f, 0.58f, 0.72f } };
     for (int i = 0; Lamps() && i < 2 && i < s_now.owners.count; i++) {
@@ -1052,7 +1070,7 @@ static void MovingLights(void)
     for (int i = 0; i < s_now.owners.count; i++) {
         const Owner *o = &s_now.owners.o[i];
         if (o->shot) LightOfDots(0x30000 + o->shot, kLightShot, 0, 0, 255, kLines - 1, i + 1, (float)o->y + LevelOf(o), 112);
-        if (o->stand_in && s_sprites.box[i + 1].x1 >= 0) LightOfDots(0x48000 + i, kLightEffect, 0, 0, 255, kLines - 1, i + 1, (float)o->y + LevelOf(o) + 6, 128);
+        if (o->stand_in && !s_world.outdoors && !o->shadow && s_sprites.box[i + 1].x1 >= 0) LightOfDots(0x48000 + i, kLightEffect, 0, 0, 255, kLines - 1, i + 1, (float)o->y + LevelOf(o) + 6, 128);
     }
     int playing = 0;
     for (int i = 0; i < kSpellSlots; i++) {
@@ -1063,7 +1081,7 @@ static void MovingLights(void)
         const int x = (int16_t)W(shot + 0x48) - s_now.scroll_x, y = (int16_t)W(shot + 0x4A) - s_now.scroll_y;
         LightOfDots(0x40000 + i, kLightSpell, x - 20, y - 28, x + 20, y + 20, 0, -1, 128);
     }
-    if (playing) LooseLights();
+    if (playing || !s_world.outdoors) LooseLights(!playing, hud_line);
 }
 
 static void LogLights(unsigned number)
@@ -1110,7 +1128,7 @@ static void DrawAir(const M3dCamera *camera, int w, int h)
 }
 
 /* The lights as this frame's sprites and tiles show them. Before the sprites are drawn: it says which of them shine. */
-static void FindLights(const M3dCamera *camera)
+static void FindLights(const M3dCamera *camera, int hud_line)
 {
     static const float kDay[3] = { 1, 1, 1 };
     const M3dSky *sky = M3dWeatherStep(Wish(), Airy() ? s_now.room : -1, s_now.veil, (float)s_now.brightness[31] / 255);
@@ -1119,7 +1137,7 @@ static void FindLights(const M3dCamera *camera)
     M3dLightsOfRoom(&s_world, s_now.vram, s_now.tiles1, s_now.tiles2, s_now.cgram, s_now.scroll_x, s_now.scroll_y, (s_drawn_w - 256) / 2, M3dGlows(&s_now.colours, 1));
     M3dBeamsFind(&s_world, s_now.vram, s_now.tiles2, s_now.cgram);
     M3dLavaLamps(s_now.scroll_x, s_now.scroll_y, (s_drawn_w - 256) / 2);
-    MovingLights();
+    MovingLights(hud_line);
     StepAir(camera);
     M3dLightsEnd();
 }
@@ -1173,20 +1191,21 @@ static void LightUp(const M3dCamera *camera, int w, int h)
     /* A room is darkened once a light of its own was seen in it, and slowly. */
     static struct { int room, lit; float dark, lone; } mood = { .room = -1 };
     const M3dLight *light;
-    int near = 0;
+    int near = 0, sunlit = 0;
     if (mood.room != s_now.room) mood.room = s_now.room, mood.lit = 0, mood.dark = 0, mood.lone = -1;
     for (int i = 0, n = M3dLights(&light); i < n; i++) {
         /* A torch far outside the picture lights nothing in it. */
         const float far = light[i].radius + 40;
         if (fabsf(light[i].x - (float)(s_now.scroll_x + 128)) > (float)(s_drawn_w / 2) + far || fabsf(light[i].z - light[i].y - (float)(s_now.scroll_y + kLines / 2)) > (float)(kLines / 2) + far) continue;
         near++;
+        sunlit |= light[i].kind == kLightWindow || light[i].kind == kLightWell;
         mood.lit |= light[i].kind == kLightFlame || light[i].kind == kLightSpark || light[i].kind == kLightLiquid || (light[i].kind == kLightGlow && light[i].radius >= 140);
     }
     const float lone = s_sprites.box[1].x1 < 0 && s_sprites.box[2].x1 < 0 && near <= 2;
     mood.lone = mood.lone < 0 ? lone : mood.lone + (lone - mood.lone) * 0.1f;
     mood.lit |= M3dLavaAny();
     M3dLavaStep();
-    mood.dark += ((float)mood.lit - mood.dark) * 0.1f;
+    mood.dark += ((float)(mood.lit && !sunlit ? 1 : mood.lit ? 0.35f : 0) - mood.dark) * 0.1f;
     l = (M3dLighting){ .world = &s_world, .camera = camera, .scroll_x = s_now.scroll_x, .scroll_y = s_now.scroll_y, .owner = &s_sprites.owner[0][0] };
     /* Flat ground in the sun keeps the picture's own brightness; a room without a flame is not made dark for nothing. */
     l.sun = sun ? (dramatic ? 0.62f : 0.45f) : 0;
@@ -1281,7 +1300,8 @@ static void FillBehind(const M3dCamera *camera, int x0, int y0, int x1, int y1, 
 {
     const float kSamePiece = 8;         /* room pixels between what the game painted there and what is seen here */
     /* Where nobody described the ground its height is a guess, and the game never draws it over anybody. */
-    const float kRoofReach = 12, kThingSlack = 6, kGroundSlack = s_world.described && s_shown == &s_world_model ? 56 : 1e6f;
+    const int indoor_model = s_shown == &s_model && M3dProfileOf(s_now.room) && !M3dProfileOf(s_now.room)->outdoor;
+    const float kRoofReach = 12, kThingSlack = 6, kGroundSlack = indoor_model ? 2.0f : s_world.described && s_shown == &s_world_model ? 56 : 1e6f;
     if (x0 < 0) x0 = 0;
     if (y0 < 0) y0 = 0;
     for (int y = y0; y < y1 && y < h; y++) for (int x = x0; x < x1 && x < w; x++) {
@@ -1292,7 +1312,7 @@ static void FillBehind(const M3dCamera *camera, int x0, int y0, int x1, int y1, 
         float slack = s_id[o] ? 0 : M3dIsBody(s_window[o]) ? kThingSlack : is == kM3dIsGround || above ? kGroundSlack : -kRoofReach;
         if (rise > 0 && !s_id[o]) slack = fmaxf(slack, 2 * rise + 4);
         const float beside = fmaxf(fabsf((float)x - camera->half_w), fabsf((float)y - camera->half_h)) * (depth - s_depth[o]) / (camera->scale * camera->distance);
-        if (s_depth[o] < depth - slack && (s_id[o] || !shown || beside > kSamePiece)) {
+        if (s_depth[o] < depth - slack && (s_id[o] || !shown || beside > kSamePiece || indoor_model)) {
             if (mine && shown && !s_id[o]) {
                 const uint32_t part = (uint32_t)(6 * s_lost[mine - 1].veil + 0.5f), was = s_window[o];      /* sixteenths */
                 s_window[o] = is << 24 | (((was & 0xFF00FF) * (16 - part) + (c & 0xFF00FF) * part) >> 4 & 0xFF00FF) | (((was & 0xFF00) * (16 - part) + (c & 0xFF00) * part) >> 4 & 0xFF00);
@@ -1381,7 +1401,11 @@ static void DrawSprites(const M3dCamera *camera, int w, int h)
             /* The game's layers hide someone where the picture is flat. With depth, things stand elsewhere in the picture: there what is
              * seen decides (FillBehind). Only what the game puts under both layers altogether stays hidden. */
             const int shown = colour != 0;
-            if (!colour && s_sprites.dot[sy][sx] && owner >= 0 && s_stands[owner].met && deep && s_sprites.priority[sy][sx] >= 2) colour = Colour(s_now.cgram[s_sprites.dot[sy][sx]]);
+            if (!colour && s_sprites.dot[sy][sx] && owner >= 0 && s_stands[owner].met && deep && s_sprites.priority[sy][sx] >= 2) {
+                const float x = (float)(sx + s_now.scroll_x), row = (float)(sy + s_now.scroll_y), level = LevelOf(&s_now.owners.o[owner]);
+                if (s_shown != &s_world_model || M3dWorldTop(&s_world, x, row) > level + 6)
+                    colour = Colour(s_now.cgram[s_sprites.dot[sy][sx]]);
+            }
             if (!colour) continue;
             /* Colour math leaves sprites of the first four palettes alone. */
             if (s_now.veil && !s_hole.on && (!deep || s_lightable) && (s_now.colours.cgadsub & 0x10) && s_sprites.dot[sy][sx] >= 192) colour = Veiled(sx, sy, colour);
@@ -1708,7 +1732,7 @@ void SoeMaps3dEndFrame(uint8_t *field, unsigned number)
     if (bones) DrawBones(&camera, w, h);
     Took(kTimeDraw);
     FindHole();
-    if (s_lightable) FindLights(&camera);
+    if (s_lightable) FindLights(&camera, hud_line);
     DrawSprites(&camera, w, h);
     LogSeen(number, w, h);
     Track(number, &film, &camera, w, h);

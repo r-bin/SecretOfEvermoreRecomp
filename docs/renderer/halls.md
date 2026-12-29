@@ -73,7 +73,7 @@ for stone and pushes the wall forward.
 is a `Flat` for its top and a `Face` for each piece of its front, 4 to 16 wide, each down to its own foot row. Row plus height must never shrink from north to south, or the sheet folds back and shows a line of what lies below. What falls over the edge, water or slime, belongs into the same `Face`.
 
 **Behind a free pillar** BG2 often holds the wall it was copied from. The game never shows it; in 3D the pillar's top leans away and it would lie on the floor. `M3dHallBehind`
-paints what BG1 hides wholly, and no open floor of the room has, like the nearest open floor (`beside`, as in described rooms). Its marks are cleared for every room
+paints what BG1 hides wholly, and no open floor of the room has, like the nearest open floor (`beside`, as in described rooms), and also fills walkable non-black raised BG1 cover over empty BG2 void (`Empty2`) so south-wall gaps extend real floor instead of a black strip (`0x46`). Its marks are cleared for every room
 (`M3dShapeRoom`): once a hall read those of the room before it, and black squares showed in the floor, but only when one came from the right room.
 
 **The floor nobody saw** (`soe_maps3d_hidden.c`). A column hides the ground at its place, and the artists left it black there: in 3D a shaft beside every head. What is black, hidden by BG1

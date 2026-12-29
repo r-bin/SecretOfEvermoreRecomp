@@ -41,7 +41,8 @@ ours. A new wish gets a line here in the same commit that carries it out.
 | A walled place is two outlines: the inner one is the floor, the outer one the walls' top. Side walls are trapezoids between them, straight and whole up to their top | [shape-language.md](shape-language.md), *Rules of thumb* |
 | The floor ends **behind** the southern wall, not on top of it | `lift` |
 | Who stands behind a house is hidden by it, never drawn on its roof | `lift`, `deep`, `ridge` |
-| A room indoors is a hollow cuboid: its southern wall is as high as its northern one. The 2D map shows it as a strip only because its camera looks over it so steeply (2026-12-27) | *A room is a box* in [halls.md](../renderer/halls.md), `tools/renderer/boxes.mts` |
+| A room indoors is a hollow cuboid: its southern wall is as high as its northern one. The 2D map shows it as a strip only because its camera looks over it so steeply; keep full-height south walls without vertical camera follow drift near south edges, and fill the gap below them with floor (2026-12-27, 2026-12-29) | *A room is a box* in [halls.md](../renderer/halls.md), `tools/renderer/boxes.mts`, [camera.md](../renderer/camera.md) |
+| Floor hatches lie flat when open and hide characters sliding into or emerging from them behind the flat high-priority rim (2026-12-29) | `src/soe_maps3d_rough.inc`, `src/soe_maps3d.c` |
 | Doors, arches, crossings and secret passages are found: nobody walks over their roof, and the camera does not jump there (2026-12-27) | `tools/renderer/passages.mts`, [camera.md](../renderer/camera.md) |
 | The podium of the laboratory `0x46` is a free floating platform with stairs leading up to it; nothing stands beside the stairs (2026-12-27) | `Slab`, [halls.md](../renderer/halls.md) |
 | Statues stand on solid blocks | `deep`, `lid` |
@@ -109,6 +110,8 @@ ours. A new wish gets a line here in the same commit that carries it out.
 | Light falls down stairs and ledges, not up them | [light.md](../renderer/light.md) |
 | A glowing Boy throws no shadow in his own light, and his outline shines | [light.md](../renderer/light.md) |
 | The green act 4 weapons shine; the flash at 100 % stamina does not | [light.md](../renderer/light.md) |
+| The cat and the baby buggy lady in Podunk are not light sources (2026-12-29) | [light.md](../renderer/light.md) |
+| The Evermore machine, both Tesla coils, and the electric lightning arc radiate light (2026-12-29) | [light.md](../renderer/light.md) |
 | Painted shadows go, real ones take their place | `shade` in [tiles.md](tiles.md) |
 | A window is the brightest light in its room, with visible rays, and not white-hot itself | `Beam` in [light.md](../renderer/light.md) |
 | Stained glass and openings to the outside are lights with rays; green torches are lights; pennants are none | [light.md](../renderer/light.md) |

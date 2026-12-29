@@ -577,7 +577,13 @@ void M3dHallBehind(M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32_t 
             const int i = n + (k >> 2) * gw + (k & 3);
             if (w->cover[i] && w->walk[i] && w->high[i] >= w->low[i] + kStep) w->meant[i] |= 16, w->beside[i] = 0, free_of[i] = 1;
         }
-        if (!w->cover[n + gw + 1] || w->moving[c] || seen[word] >= kOften || !Hides(w, vram, tiles1, c)) continue;
+        const int empty2 = Empty2(w, vram, tiles2, c);
+        int has_raised_cover = 0;
+        for (int k = 0; empty2 && k < 16 && !has_raised_cover; k++) {
+            const int i = n + (k >> 2) * gw + (k & 3);
+            has_raised_cover = w->walk[i] && w->cover[i] && w->high[i] >= w->low[i] + kStep && !(w->plain[i] & kM3dBlackNode);
+        }
+        if (w->moving[c] || seen[word] >= kOften || (!has_raised_cover && (!w->cover[n + gw + 1] || !Hides(w, vram, tiles1, c)))) continue;
         int to = -1;
         for (int d = 1; d <= kFar && to < 0; d++)
             for (int k = 0; k < 4 && to < 0; k++) {
@@ -586,9 +592,10 @@ void M3dHallBehind(M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32_t 
             }
         for (int k = 0; k < 16; k++) {
             const int i = n + (k >> 2) * gw + (k & 3);
+            if (has_raised_cover && !(w->walk[i] && w->cover[i] && w->high[i] >= w->low[i] + kStep && !(w->plain[i] & kM3dBlackNode))) continue;
             if (w->high[i] < w->low[i] + kStep && w->walk[i]) continue;
             if (!w->walk[i]) w->low[i] = fminf(w->low[i], w->high[i] - 1);
-            else if (to >= 0) w->meant[i] |= 16, w->beside[i] = ((to / cw - c / cw) * gw + to % cw - c % cw) * 4, free_of[i] = (west && east) || to / cw == c / cw;
+            else if (to >= 0) w->meant[i] |= 16, w->beside[i] = ((to / cw - c / cw) * gw + to % cw - c % cw) * 4, free_of[i] = (west && east) || to / cw == c / cw || (has_raised_cover && !(w->plain[i] & kM3dBlackNode));
         }
     }
     for (int i = 0; i < gw * w->nodes_h; i++) {

@@ -785,6 +785,11 @@
 { 0x46, kRoughShine, 352, 608, 432, 640, 0 },   /* displays */
 { 0x46, kRoughShine, 400, 640, 432, 672, 0 },
 { 0x46, kRoughShine, 144, 528, 272, 688, 0, 1 },   /* the machine: once its fans turn and its lights blink they were a pool, and the wall sprang back */
+{ 0x46, kRoughShine, 176, 592, 192, 640, 144 },   /* left tesla coil */
+{ 0x46, kRoughShine, 224, 592, 240, 640, 144 },   /* right tesla coil */
+{ 0x46, kRoughShine, 192, 576, 224, 656, 160 },   /* the evermore machine */
+{ 0x46, kRoughFlat, 384, 240, 432, 320, 0 },   /* left floor hatch and its enemy-mask floor tiles */
+{ 0x46, kRoughFlat, 544, 240, 592, 320, 0 },   /* right floor hatch and its enemy-mask floor tiles */
 { 0x47, kRoughShine, 464, 208, 496, 240, 0 },
 { 0x47, kRoughShine, 656, 208, 688, 240, 0 },
 { 0x47, kRoughFlat, 288, 272, 672, 384, 0 },   /* gratings in the floor: they stood up like gravestones */
@@ -1621,6 +1626,8 @@
 { 0x00, kRoughFlat, 144, 752, 304, 848, -2 },
 { 0x00, kRoughFlat, 432, 752, 592, 848, -2 },
 { 0x00, kRoughFlat, 480, 848, 592, 1088, -2 },
+{ 0x00, kRoughFlat, 256, 464, 288, 688, 0 },   /* left red floor hatches */
+{ 0x00, kRoughFlat, 448, 464, 480, 688, 0 },   /* right red floor hatches */
 { 0x0C, kRoughHall, 0, 0, 0, 0, 64 },   /* warehouse: full-height box walls, eliminates 1166 wall-top jumps */
 { 0x0D, kRoughHall, 0, 0, 0, 0, 96 },   /* a hall and its stair tower of stone */
 { 0x10, kRoughTree, 0, 0, 48, 240, 0, 1 << 1 },   /* the curtains hang straight, one piece each */
