@@ -126,5 +126,6 @@ room's list of cell kinds, where those of the grass come first. Rooms: `0x05` `0
 
 ## Known faults
 
+- `0x25` (2026-12-29): four-tier layout (`0` / `32` / `48` / `80`) with horizontal ramp H1 (`kRoughRampWest 628,512,680,600,32`), pure-BG2 dirt swatch `[596,462,24,28]`, smoothed V1 ramp nodes (`0` V1 steps), per-side non-inversion quad check, second upper-plateau BFS clamped to `<= 80` (`0` tears), and `w->meant` bit `64` darkening hidden non-walkable BG2 beneath lifted canopy. Minor follow-ups: bright vanilla BG2 rim leaves at the south-east border (tour panel 7) and sharp `0 <-> 32` cliff lip at `570,542`.
 - `0x07`: a thin dark hook on the sand at 390,390 and short ones at the bank; the rope sags a little beside the tuft at 345,48.
 - `0x59` and `0x67` are in [judged.md](../3d/judged.md).

@@ -178,11 +178,16 @@
 { 0x75, kRoughDrop, 320, 272, 336, 450, 96 },
 { 0x75, kRoughDrop, 336, 288, 352, 450, 96 },
 /* Terraces (docs/renderer/terraces.md). A level is a point of the floor; a ramp climbs from its low end to its high end. */
-{ 0x25, kRoughCliff, 0, 0, 0, 0, 64 },   /* the village on its hill: the lowest ground, the middle, the right-hand fire, the upper huts */
+{ 0x25, kRoughCliff, 0, 0, 0, 0, 48 },   /* village on its hill: ground 0 (3 huts), mid 32 (1 hut), split-right 48 (2 huts), split-left/north 80 (2 huts) */
 { 0x25, kRoughLevel, 560, 700, 0, 0, 0 },
-{ 0x25, kRoughLevel, 400, 545, 0, 0, 24 },
-{ 0x25, kRoughRamp, 340, 392, 456, 440, 40 },
-{ 0x25, kRoughRamp, 456, 432, 560, 484, 28 },
+{ 0x25, kRoughLevel, 400, 545, 0, 0, 32 },
+{ 0x25, kRoughLevel, 704, 472, 0, 0, 48 },
+{ 0x25, kRoughLevel, 416, 380, 0, 0, 80 },
+{ 0x25, kRoughLevel, 192, 224, 0, 0, 80 },
+{ 0x25, kRoughLevel, 544, 224, 0, 0, 80 },
+{ 0x25, kRoughRamp, 340, 384, 456, 440, 48 },
+{ 0x25, kRoughRamp, 456, 432, 560, 484, 16 },
+{ 0x25, kRoughRampWest, 628, 512, 680, 600, 32 },
 { 0x5B, kRoughFlat, 264, 200, 356, 256, 0 },   /* a bank of roots: painted low, nothing lies on top of it */
 { 0x5B, kRoughFlat, 600, 496, 900, 768, 0 },   /* rock as even as the path beside it, also where nobody walks */
 { 0x07, kRoughCliff, 0, 0, 0, 0, 48 },   /* sand on both banks of the river, rock and jungle above it */
@@ -709,6 +714,8 @@
 { 0x00, kRoughBeam, 96, 848, 128, 992, 0 },
 { 0x54, kRoughBeam, 864, 0, 896, 160, 0 },
 { 0x54, kRoughBeam, 64, 432, 96, 656, 0 },
+{ 0x02, kRoughShine, 256, 176, 320, 240, 0 },   /* mansion orb glows warmly without smoke */
+{ 0x03, kRoughShine, 128, 176, 192, 240, 0 },   /* mansion orb glows warmly without smoke */
 { 0x42, kRoughShine, 32, 144, 64, 176, 144 },
 { 0x42, kRoughShine, 96, 144, 128, 176, 144 },
 { 0x42, kRoughShine, 160, 144, 192, 176, 144 },
@@ -1313,11 +1320,7 @@
 { 0x4A, kRoughFlat, 32, 380, 288, 448, 0 },   /* the coils, bends and tanks beside the stairs in the south lie as in the flat picture */
 { 0x4B, kRoughHall, 0, 0, 0, 0, 96 },
 { 0x4B, kRoughSide, 336, 1184, 392, 1228, 0 },   /* what the rock is made of at its sides: its finest front. They were flat striped boards */
-{ 0x51, kRoughHall, 0, 0, 0, 0, 76 },    /* as cloths their walls stepped down with a pale plank at every step */
-{ 0x51, kRoughFlat, 0, 184, 800, 304, 0 },
-{ 0x51, kRoughFlat, 32, 160, 96, 184, 0 },
-{ 0x51, kRoughFlat, 0, 488, 800, 608, 0 },
-{ 0x51, kRoughFlat, 0, 792, 800, 896, 0 },
+{ 0x51, kRoughHall, 0, 0, 0, 0, 76 },    /* as cloths their walls stepped down with a pale plank at every step; southern walls stay full height */
 { 0x5E, kRoughHall, 0, 0, 0, 0, 96 },
 { 0x5F, kRoughFlat, 0, 0, 848, 16, 0 },
 { 0x5F, kRoughSparks, 0, 16, 848, 896, 0 },   /* the dark maze: all that is painted is floor, and its walls are found by touch. As a hall they shone in the lamp, and they hid people */

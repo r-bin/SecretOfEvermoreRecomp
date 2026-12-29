@@ -195,6 +195,7 @@ ground, roof, thing or day. The fade towards places nobody painted and the waves
 
 ## Known faults
 
+- Window glow and indoor fire light (2026-12-29): `M3dLightOver` keeps `floor = w->level[node]` for low indoor still emitters (eliminating square shadows around fire bowls and letting stump tables cast shadows); indoor `kEmitStill` reach is `230`; `PastCasters` dims window rays more softly (`0.05f`) and `Dust` fades horizontally over `kEdge` so shafts never end in hard vertical slices; sunlit rooms (`kLightWindow`/`kLightWell`) brighten `mood.dark` to `0.35f`.
 - Lamps that never change (stained glass, machines) give light only where someone described them; described so far: 8 rooms by tiles, others by `Shine` lines. The small screens of the shops in `0x54` have none.
 - The glow above the vents of `0x73` is still painted on the wall as well. Later it should come from the light and a bump map (the owner's wish).
 - A lightning strike lights as an effect, not the whole sky.

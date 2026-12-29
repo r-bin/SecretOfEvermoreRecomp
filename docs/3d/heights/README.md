@@ -12,8 +12,8 @@ post, a grey spot in the middle of a path a bulge. The table lists what a progra
 |---|---|---|---|---|
 | `0x00` | 592×1088 | one | a bump in the ground of 16 at 408,140; a bump in the ground of 16 at 488,140; a bump in the ground of 16 at 72,988; a bump in the ground of 16 at 152,988 | ![00](00.png) |
 | `0x01` | 528×784 | several | a bump in the ground of 16 at 280,148; a bump in the ground of 16 at 408,596; a bump in the ground of 16 at 80,624; a step of 30 at 208,64; a bump in the ground of 16 at 132,380; 11 more | ![01](01.png) |
-| `0x02` | 448×896 | several | a tower of 516 at 288,168; a bump in the ground of 516 at 284,76; a bump in the ground of 334 at 356,280; a bump in the ground of 334 at 216,280; a bump in the ground of 286 at 188,332; 31 more | ![02](02.png) |
-| `0x03` | 320×896 | several | a tower of 516 at 156,172; a bump in the ground of 516 at 160,92; a bump in the ground of 334 at 80,296; a bump in the ground of 334 at 244,292; a bump in the ground of 286 at 252,336; 17 more | ![03](03.png) |
+| `0x02` | 448×896 | several | a tower of 516 at 288,168; a bump in the ground of 516 at 284,76; a bump in the ground of 334 at 356,280; a bump in the ground of 334 at 216,280; a bump in the ground of 286 at 188,332; 28 more | ![02](02.png) |
+| `0x03` | 320×896 | several | a tower of 516 at 160,168; a bump in the ground of 516 at 160,92; a bump in the ground of 334 at 80,296; a bump in the ground of 334 at 244,292; a bump in the ground of 286 at 252,336; 17 more | ![03](03.png) |
 | `0x04` | 368×400 | one | – | ![04](04.png) |
 | `0x05` | 768×1008 | several | a bump in the ground of 80 at 468,196; a bump in the ground of 64 at 200,196; a bump in the ground of 80 at 368,164; a bump in the ground of 58 at 48,168; a bump in the ground of 80 at 356,148; 9 more | ![05](05.png) |
 | `0x06` | 1280×1312 | several | a bump in the ground of 201 at 644,496; a bump in the ground of 125 at 868,548; a bump in the ground of 125 at 428,536; a step of 100 at 640,256; a bump in the ground of 261 at 656,328; 31 more | ![06](06.png) |
@@ -47,7 +47,7 @@ post, a grey spot in the middle of a path a bulge. The table lists what a progra
 | `0x22` | 1200×1264 | one | a post of 44 at 628,936; a post of 44 at 324,1208; a post of 44 at 292,1224; a post of 44 at 256,904; a post of 44 at 368,920; 13 more | ![22](22.png) |
 | `0x23` | 496×672 | several | a post of 94 at 56,572 | ![23](23.png) |
 | `0x24` | 1136×1600 | several | a tower of 248 at 692,204; a tower of 248 at 696,300; a tower of 216 at 264,272; a tower of 248 at 708,500; a tower of 216 at 1052,368; 21 more | ![24](24.png) |
-| `0x25` | 1008×928 | several | a post of 36 at 176,204; a post of 64 at 636,608; a post of 42 at 204,228; a post of 24 at 252,324; a post of 39 at 436,408; 9 more | ![25](25.png) |
+| `0x25` | 1008×928 | several | a post of 32 at 228,556; a post of 32 at 244,556; a post of 55 at 636,612; a post of 23 at 60,184 | ![25](25.png) |
 | `0x26` | 304×288 | one | – | ![26](26.png) |
 | `0x27` | 800×768 | one | a bump in the ground of 14 at 680,468; a post of 54 at 580,716; a post of 31 at 64,392; a post of 30 at 116,688 | ![27](27.png) |
 | `0x28` | 1328×1312 | one | a post of 48 at 1084,696; a post of 92 at 872,1000; a post of 96 at 908,312 | ![28](28.png) |
@@ -90,7 +90,7 @@ post, a grey spot in the middle of a path a bulge. The table lists what a progra
 | `0x4D` | 608×272 | several | a step of 107 at 20,132; a step of 76 at 564,132; a bump in the ground of 274 at 104,76; a bump in the ground of 274 at 200,76; a bump in the ground of 86 at 8,116; 11 more | ![4d](4d.png) |
 | `0x4E` | 496×1632 | one | a post of 46 at 88,464; a post of 46 at 88,592; a post of 46 at 88,928; a post of 46 at 88,248 | ![4e](4e.png) |
 | `0x4F` | 528×720 | several | a tower of 204 at 520,280; a post of 32 at 444,168 | ![4f](4f.png) |
-| `0x51` | 800×896 | one | a post of 56 at 396,768 | ![51](51.png) |
+| `0x51` | 800×896 | one | a post of 44 at 212,88; a post of 36 at 484,700; a post of 32 at 588,92; a post of 32 at 484,96; a post of 32 at 756,96; 5 more | ![51](51.png) |
 | `0x52` | 512×240 | one | – | ![52](52.png) |
 | `0x54` | 960×752 | several | a bump in the ground of 110 at 880,24; a post of 32 at 444,556; a post of 26 at 412,540; a step of 14 at 844,144; a step of 14 at 908,144; 3 more | ![54](54.png) |
 | `0x55` | 1920×1168 | several | a step of 48 at 496,444; a step of 48 at 1696,780; a step of 48 at 472,544; a step of 48 at 516,544; a step of 48 at 1672,880; 1 more | ![55](55.png) |

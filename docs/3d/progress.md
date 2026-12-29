@@ -297,6 +297,7 @@ Faults of one room are in the table. These show in many:
 | | "Castle, wood and well" | `0x0F` from exact walls with doors cut in; hedges, trees, pipes, slab, table and the boss of `0x6D` as bodies; windows named by the room, green fire, daylight down a well ([props](../renderer/props.md)) |
 | | "Sideways stairs" | Stairs that run sideways are even flights in all rooms; `0x11` `0x39` `0x78` from their measurements; the shape table is made in 0.4 s instead of 19 s when one room changes |
 | | `f969ffa` `4ae90fb` `0ae1c5f` `9a1c94f` | The worst nets first: one level floor in `0x49`, sixteen equal cabins in `0x48`, stairs and landings of `0x1A`, `0x28` as a hall, the bone bridges of `0x16` `0x17`, the bank of leaves round a wood. 451,191 jumps became 288,281 |
+| 2026-12-29 | mansion/huts/village | Shared mansion mesh (`0x02`/`0x03`, extended fence, 3D balcony railing, overhead canopy, non-smoking orb), hut lighting/shadows and strict southern cutaway wall occlusion (`0x34`, `0x51` full-height `kRoughHall`), Fire Eyes' Village (`0x25`) four-tier layout with H1 ramp, clean dirt-bank swatch, zero tears, canopy bit `64` darkening hidden non-walkable BG2 |
 
 Pictures of each step, faults included, are on the owner's machine in `out/renderer/archive/<date>-<topic>/` (the game's art, never in git).
 

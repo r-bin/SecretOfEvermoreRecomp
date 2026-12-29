@@ -923,8 +923,8 @@ enum { kBlockDots = 16, kBlocksW = 256 / kBlockDots, kBlocksH = kLines / kBlockD
 
 static int IsElectric(uint16_t colour)
 {
-    const int r = colour & 31, g = colour >> 5 & 31, b = colour >> 10 & 31;
-    return b >= 24 && g >= 14 && b >= r + 12;
+    const int r = colour & 31, b = colour >> 10 & 31;
+    return b >= 24 && b - r >= 8;
 }
 
 /* Effects without a slot that says where they are (a burst over its target, drops of rain, electric arcs): touching blocks of bright dots
@@ -1081,7 +1081,7 @@ static void MovingLights(int hud_line)
         const int x = (int16_t)W(shot + 0x48) - s_now.scroll_x, y = (int16_t)W(shot + 0x4A) - s_now.scroll_y;
         LightOfDots(0x40000 + i, kLightSpell, x - 20, y - 28, x + 20, y + 20, 0, -1, 128);
     }
-    if (playing || !s_world.outdoors) LooseLights(!playing, hud_line);
+    LooseLights(!playing, hud_line);
 }
 
 static void LogLights(unsigned number)

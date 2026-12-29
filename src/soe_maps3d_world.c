@@ -2942,12 +2942,14 @@ static void Paint(int band, int bands, void *data)
                 else { const uint16_t v = M3dThrough(c, 2, c->cgram[two], c->cgram[one], 1); ground = ARGB(v); }
             }
             /* What the cover hides was often never painted: where the lifted cover slides off it, a dark copy of the cover
-             * instead of a black hole. */
+             * instead of a black hole — except under lifted canopy (kHangs), which must be removed from the ground level. */
             if (over && !w->flat) { const int floor = M3dHiddenDot(w, vram, tiles2, rx, ry); if (floor) two = floor, ground = colour[two]; }
             if (over && !two && !w->flat && !w->terraces) two = Beside(w, vram, tiles2, rx, ry), ground = colour[two];
             if (over && !two && !w->flat && w->halls && rx >= 0 && ry >= 0 && rx < w->w && ry < w->h) two = FloorBelow(w, vram, tiles2, rx, ry), ground = colour[two];
+            const int knode1 = (ry / kM3dNode) * w->nodes_w + rx / kM3dNode, cell1 = (ry >> 4) * w->cells_w + (rx >> 4);
+            const int hangs1 = (w->tile1[cell1] && w->tile1[cell1]->stands == kHangs) || (w->meant[knode1] & 64);
             if (over && !two && M3dSunken(w, (ry >> 4) * w->cells_w + (rx >> 4))) ground = colour[one];      /* under falling water BG1 has no sheet of its own: through the holes of the water's tile one sees it, not the dark copy (the jets of 0x3E) */
-            else if (over && !(ground & 0xF0F0F0)) ground = 0xFF000000u | (colour[one] >> 2 & 0x3F3F3F);
+            else if (over && !hangs1 && !(ground & 0xF0F0F0)) ground = 0xFF000000u | (colour[one] >> 2 & 0x3F3F3F);
             if (!w->flat && w->huts && w->hutted[(ry >> 4) * w->cells_w + (rx >> 4)]) {
                 /* Paint of a hut: the body has it. */
                 const int cell = (ry >> 4) * w->cells_w + (rx >> 4), mine = w->hutted[cell], from = w->hut_bare[cell];
@@ -3011,9 +3013,18 @@ static void Paint(int band, int bands, void *data)
             else if (over && w->halls && !w->flat && !prop && !w->cover[ry / kM3dNode * w->nodes_w + rx / kM3dNode] && !M3dHedgeAt(cell) && !M3dTreeAt(cell) && !M3dBlockNode(w, ry / kM3dNode * w->nodes_w + rx / kM3dNode)) ground = cover;
             if (over && w->smoke) { const int pit = M3dPitDot(w, cell, rx, ry, one); if (pit != one) cover = colour[pit]; }
             /* The artist hid things under the leaves that hang over the room: halves of bushes, bare edges. With depth one looks a little
-             * under the leaves, and finds more leaves. */
-            if (over && !w->flat && !w->apart && w->tile1[cell] && w->tile1[cell]->stands == kHangs && w->roofed[cell]) { if (!two && (two = BelowRoof(w, vram, tiles2, rx, ry))) ground = colour[two]; }
-            else if (over && !w->flat && !w->apart && w->tile1[cell] && w->tile1[cell]->stands == kHangs) ground = 0xFF000000u | (cover >> 1 & 0x7F7F7F) + (cover >> 2 & 0x3F3F3F);
+             * under the leaves, and finds more leaves — never duplicate lifted canopy onto the ground sheet. */
+            const int knode = (ry / kM3dNode) * w->nodes_w + rx / kM3dNode;
+            const int hangs = (w->tile1[cell] && w->tile1[cell]->stands == kHangs) || (w->meant[knode] & 64);
+            if (over && !w->flat && !w->apart && hangs && w->roofed[cell]) { if (!two && (two = BelowRoof(w, vram, tiles2, rx, ry))) ground = colour[two]; }
+            else if (over && !w->flat && !w->apart && hangs) {
+                if (!two) {
+                    const int b = Bare(w, vram, tiles2, rx, ry);
+                    ground = b ? colour[b] : 0xFF000000u;
+                } else if (!w->walk[knode]) {
+                    ground = w->beside[knode] ? colour[Bare(w, vram, tiles2, rx, ry)] : (0xFF000000u | (ground >> 2 & 0x3F3F3F));
+                }
+            }
             /* Under the rim of a pit the picture has bones nobody was meant to see. */
             if (over && w->pits == 2 && !w->flat && w->pit[ry / kM3dNode * w->nodes_w + rx / kM3dNode]) ground = 0xFF000000u | (ground >> 3 & 0x1F1F1F);
             /* A wall that is a plane: all its paint goes there, also what a statue before it hides. */
