@@ -70,7 +70,7 @@ surprises you. Wishes of the owner are in [owner-rules.md](owner-rules.md).
 
 - **A rule for all rooms is cheaper than all rooms.** Better wall heights and 40 lines by eye did for 90 rooms what descriptions
   would have cost millions of tokens. Describe a room when it deserves more than rough.
-- **A higher wall comes through whatever hung above it.** `0x38`'s sheet of leaves hangs at 44; walls of 96 pushed plants through it. No eye
+- **A higher wall comes through whatever hung above it.** `0x38`'s sheet of leaves hung at 44; walls of 96 pushed plants through it. No eye
   saw it, `flat` did: run it over **every** room after a change of the general rule.
 - **Ask the colour before the shape.** A thin rim and a thin pillar have the same outline; only the rim is painted with the colour of the black
   beside it. That one question replaced several rules about widths.

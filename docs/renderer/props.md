@@ -20,6 +20,7 @@ The mod [3D maps](../mods/maps3d.md) takes them out of the sheets and lets them 
 | The great round column with two flames, in `0x29` `0x2A` `0x2C` `0x2D` | seven rings, each an ellipse as wide and deep as drawn, under a round black lid (`Column`). Its back gets the front's dots, darker; a foot no picture shows, behind the next column's top, gets those of the shaft. Its flames burn before it and it throws a shadow | what lies to its left goes on behind it |
 | A tuft of dry grass (`0x2F`) | an upright cutout | sand |
 | Flower | an upright cutout, as characters are: petals and the dark dots between them. It stands on the highest leaves it is painted on | in a thicket a whole tile of leaves, the one there is most of near it; else leaves filled in from the same tile |
+| Tiny flowers in moss and grass | see [Tiny flowers](#tiny-flowers) | the grass beside them |
 | Mushroom | an upright cutout. In the jungle it comes out of the grass, grows and goes back: the game redraws the tile, so each frame asks again which dots stand | grass |
 | The face that peeks out of a hole in a cliff, in `0x25` and `0x5B` | an upright cutout, only while it is there | the hole's dark |
 | Clipped hedge (`0x19` `0x76`) | a solid block with rounded shoulders, 1.7 times as high as drawn, or one would look over it (the owner's wish; seen flat it is as drawn). Its sides nobody drew are its own leaves, dark (`src/soe_maps3d_hedge.c`) | lawn; a tree's crown stays above it |
@@ -42,7 +43,8 @@ bulges three tiles high on one tile of ground, and sails between them. What it l
 - **Which tiles are a thicket is no guess**: [docs/3d/tiles/](../3d/tiles/README.md) says it (`use` undergrowth, `material` leaves; the ripples: `use` edge, `form` bank), and `saysOf` in `tools/renderer/tiles/book.mts` hands it to the program as `kSaysLeaves` and
   `kSaysRoots`. So a new drawing is a line there. Leaves nobody described are the soft mound of 10 pixels they were.
 - Among terraces (`0x25`, `0x69`) a thicket is that much higher than the slope between two floors it grows on, measured from its own edge only.
-- Below a sheet of leaves that scrolls by itself (`0x38`) it ends at 24, so there is room for flowers.
+- Below a sheet of leaves that scrolls by itself (`0x38`) it ends at 24. The sheet hangs at 28 over the ways (`kLeaves`), as low as people allow: at 44, where it was until 2026-12-30, the clearing one stands in was pushed off by the parallax
+  and the leaves hid what 2D shows (the way out of `0x41` in the southwest). Over a thicket it rises to 18 above it, so there is room for flowers, over rock to 8 (`Lifts`, `RoofOver`).
 - Leaves of BG1 on it, and the tips of its far edge, lie at its height. A `Sparks` line forgets what other rooms know of a tile, but not that it is a thicket (`0x36`).
 - A tile of floor in the middle of it, wholly under a rock of BG1, is a slip of the artist nobody could see. The rock stands up, so the leaves beside it go on there (`Lost`, `0x40`).
 
@@ -102,6 +104,16 @@ a fan of light leaves 15.
   with it: the earth it is on stays level (after the raptors in `0x5C` one weed at the exit had become a wedge 70 pixels high).
 - They stand on the highest ground below them, keep light off like a body, and stay below a sheet of leaves over the room.
 - They are decoration, or a widget where they block the way: hidden (keys 3 and 4) they leave whole leaves or plain earth.
+
+## Tiny flowers
+
+`src/soe_maps3d_petals.c`. In the moss of the jungle, the grass of the swamp and the dark wood stand flowers of three to nine dots. The game paints them into the ground. Here each is a thing of its own (owner, 2026-12-30): its dots are cut out
+of the tile, by the few of the sixteen colours that are flowers (`kKinds`), and stand as a small head four pixels over the grass, turned to the sky; below it the nearest dot of grass goes on. A new kind is a hash and its colours.
+
+- **They answer.** Whoever walks past within 13 pixels pushes them aside; whoever treads on one (7 pixels) presses it flat, darker, and it rises again two seconds later. A light gust runs over the meadow from the west. Only corners in the model move, nothing is built anew.
+- **They take the light of the ground.** A normal is measured between dots two apart, and of a thing four dots wide that is nothing but its edges: lit like that they were half as bright as painted. So such dots have a class of their own (`kM3dIsSmall`).
+- They are decoration: key 3 marks them or takes them away, and plain grass stays. In flat 2D they stand still where they are painted.
+- Not taken: the white flowers of Podunk's lawn, which the game moves itself.
 
 ## Loose stones
 

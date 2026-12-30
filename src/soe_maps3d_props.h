@@ -32,6 +32,16 @@ int M3dLeavesNear(const M3dWorld *w, const uint16_t *vram, uint32_t tiles2, int 
 void M3dPlantsStand(M3dWorld *w);
 void M3dPlantsModel(const M3dWorld *w, M3dModel *m);
 
+/* Tiny flowers in the grass (soe_maps3d_petals.c). M3dPetalDot: 0, or the layer the dot is taken from, 2 the ground's; fill: the dot of the same tile that goes on below it, -1 none.
+ * Each frame: Touch for every person whose feet are on the ground, then Move. */
+void M3dPetalsFind(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2);
+int M3dPetalDot(int cell, int x, int y, int *fill);
+int M3dPetalAt(int cell, int x, int y);
+void M3dPetalsStand(const M3dWorld *w);
+void M3dPetalsModel(const M3dWorld *w, M3dModel *m);
+void M3dPetalsTouch(int who, float x, float row, int here);
+void M3dPetalsMove(const M3dWorld *w, M3dModel *m);
+
 /* What a body of its own over this piece of the picture is to whoever judges the room (soe_maps3d_parts.c): kM3dWidget where the game's collision is in the way, else kM3dAdorns. */
 int M3dLoose(const M3dWorld *w, int x0, int y0, int x1, int y1);
 

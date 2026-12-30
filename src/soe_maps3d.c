@@ -665,6 +665,7 @@ static int UpdateModel(void)
     for (int i = 0; i < s_now.bands; i++) s_world.band[i].y = s_now.band[i].line + s_now.scroll_y, memcpy(s_world.band[i].shift, s_now.band[i].shift, sizeof s_world.band[i].shift);
     for (int i = 0; s_world.water && i < s_now.owners.count && i < kM3dMaxWaders; i++)
         if (!s_now.owners.o[i].z) M3dWaterTouch(&s_world, i, s_now.owners.o[i].x, s_now.owners.o[i].y);
+    for (int i = 0; i < kM3dMaxWaders; i++) M3dPetalsTouch(i, i < s_now.owners.count ? s_now.owners.o[i].x : 0, i < s_now.owners.count ? s_now.owners.o[i].y : 0, i < s_now.owners.count && !s_now.owners.o[i].z);
     /* The light needs the heights of a hand-made room too: they are what stops its rays. */
     /* Without depth the picture's own sheets are exact and a body is not. */
     const int level = Distance() <= 0 && M3dProfileOf(s_now.room);
@@ -700,6 +701,7 @@ static int UpdateModel(void)
     s_world.flat = Distance() <= 0, s_world.shadows = light && Light() != kLightOff;
     if (!M3dWorldModel(&s_world, &s_world_model, s_now.vram, s_now.tiles1, s_now.tiles2, &s_now.colours,
                        part[0], part[1], all ? s_world.w : part[2], all ? s_world.h : part[3])) return 0;
+    M3dPetalsMove(&s_world, &s_world_model);
     s_shown = &s_world_model;
     s_back = 0xFF000000u;
     return 1;

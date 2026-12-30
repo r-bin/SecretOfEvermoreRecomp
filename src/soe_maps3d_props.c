@@ -267,6 +267,7 @@ void M3dPropsFind(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint
     if (!Room((size_t)cells)) return;
     memset(s_cell[0], 0, (size_t)cells), memset(s_cell[1], 0, (size_t)cells), memset(s_pit, 0, (size_t)cells), memset(s_bare, 0, (size_t)cells);
     M3dStonesBegin(w);
+    M3dPetalsFind(w, vram, tiles1, tiles2);
     if (w->veil) { M3dPlantsFind(w, vram, tiles1, tiles2, s_cell[0]); return; }
     for (int c = 0; c < cells; c++)
         for (int k = w->apart; k < 2; k++) {      /* a BG1 that scrolls by itself is no part of the ground */
@@ -529,13 +530,14 @@ void M3dPropsStand(M3dWorld *w)
             }
         w->tallest = fmaxf(w->tallest, top);
     }
-    M3dPlantsStand(w);
+    M3dPlantsStand(w), M3dPetalsStand(w);
     for (int n = 0; n < s_flowers; n++) {
         /* Where its bed is steep it stands before all of what it is painted on, or that would hide it. */
         const int x = (s_flower[n].x0 + s_flower[n].x1) / 2, y1 = s_flower[n].y1;
         float ground = GroundAt(w, x, y1);
         for (int y = s_flower[n].y0; y < y1; y += kM3dNode) ground = fmaxf(ground, GroundAt(w, x, y) - (float)(y1 - y));
-        s_flower[n].ground = w->apart ? fminf(ground, w->high[0] - 3 - (float)(s_flower[n].y1 - s_flower[n].y0)) : ground;       /* below the sheet of leaves over such a room */
+        const int bed = (y1 - 1) / kM3dNode * w->nodes_w + x / kM3dNode;
+        s_flower[n].ground = w->apart && bed >= 0 && bed < w->nodes_w * w->nodes_h ? fminf(ground, w->high[bed] - 3 - (float)(s_flower[n].y1 - s_flower[n].y0)) : ground;       /* below the sheet of leaves over such a room */
     }
     for (int n = 0; n < s_hearths; n++) s_hearth[n].ground = M3dWorldLevel(w, (int)s_hearth[n].x, (int)s_hearth[n].row);
 }
@@ -549,6 +551,8 @@ int M3dPropsDot(int cell, int x, int y, int *fill, int *word)
     const int plant = M3dPlantDot(cell, x, y);
     *word = M3dPlantBelow(cell);
     if (plant) return *fill = plant == 1 && *word < 0 ? -1 : (y & 15) * 16 + (x & 15), plant;       /* where one grows no other thing stands */
+    const int petal = M3dPetalDot(cell, x, y, fill);
+    if (petal) return *word = -1, petal;
     for (int k = 0; k < 2; k++) {
         if (!s_cell[k] || !s_cell[k][cell]) continue;
         const Mask *m = &s_mask[s_cell[k][cell] - 1];
@@ -755,7 +759,7 @@ void M3dPropsModel(const M3dWorld *w, M3dModel *m, int texture)
         if (s_pyramid[n].x < x1 && s_pyramid[n].x + kPyramid > w->x && s_pyramid[n].y < y1 && s_pyramid[n].y + kPyramid > w->y) m->now = kM3dWidget, Pyramid(m, n);
     for (int n = 0; n < s_columns; n++)
         if (s_column[n].x < x1 && s_column[n].x + 64 > w->x && s_column[n].y < y1 && s_column[n].y + kColumnTall > w->y) m->now = kM3dWidget, Column(m, n);
-    M3dPlantsModel(w, m);
+    M3dPlantsModel(w, m), M3dPetalsModel(w, m);
     for (int n = 0; n < s_crystals; n++)
         if (s_crystal[n].x < x1 && s_crystal[n].x + 32 > w->x && s_crystal[n].y < y1 && s_crystal[n].y + s_crystal[n].tall > w->y) m->now = kM3dWidget, Crystal(m, n);
     m->now = kM3dWidget, M3dStonesModel(w, m);

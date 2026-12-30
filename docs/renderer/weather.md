@@ -29,7 +29,7 @@ A capital letter means open sky: rain can fall there. The letters come from look
 | Dry caves, volcano inside | `16` `17` `18` `1E` `23` `24` `28` `29` `2A` `2C` `2D` `2E` `35` `4B` `55` to `58` `64`; `3B` to `3F` | none | nothing |
 | Pictures, test maps | `15` `50` `53` `61` `6A` | none | nothing |
 
-Corrected against `kOpenSky` of the shape code: `36` and `39` have a sky, `1A` and the pictures `50` `53` `6A` have none. `kOpenSky`
+Corrected against `kOpenSky` of the shape code, which has `36` since 2026-12-30: `39` has a sky, `1A` and the pictures `50` `53` `6A` have none. `kOpenSky`
 itself stays as it is, for it also steers the shapes.
 
 **Where it could still go:** embers and falling ash over the volcano (`52` `69`, `3B` to `3F`); drops from the roof of damp caves; rain on the

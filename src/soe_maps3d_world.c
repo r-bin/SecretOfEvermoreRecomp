@@ -45,12 +45,13 @@ enum { kBank7F = 0x10000, kCellsW = 0x08EE, kCellsH = 0x08F0, kPriority = 0x2000
 #define kTallThing 48.0f         /* a known tile of a pillar, a wall, a tree */
 #define kCrown 72.0f
 #define kCanopy 44.0f
+#define kLeaves 28.0f            /* the sheet of leaves over a whole jungle: as low as it can be above people, or the hole one looks through is pushed away from whoever stands below it */
 #define kTear 24.0f
 #define kDay 14                  /* red, green and blue together: the ground's mean by day. By night it is 13 at most, in the darkest day room 17 */
 #define kSide 0.62f              /* the light on a side nobody painted */
 
 /* The rooms under the open sky, a bit each. The picture does not tell: a jungle at night has more black in it than a cellar. */
-static const uint32_t kOpenSky[4] = { 0xBE080FFEu, 0x058E88E7u, 0x3E0DD003u, 0x1C411FE4u };
+static const uint32_t kOpenSky[4] = { 0xBE080FFEu, 0x05CE88E7u, 0x3E0DD003u, 0x1C411FE4u };
 
 static uint16_t W(const uint8_t *ram, uint32_t a) { return (uint16_t)(ram[a] | ram[a + 1] << 8); }
 
@@ -985,6 +986,9 @@ static void Roots(M3dWorld *w, const uint8_t *thick, float *up, float *leaf)
 #undef ROOT
 }
 
+/* What stands under a roof of leaves, or 0: rock lifts it a little, a thicket by the height of its flowers. */
+static float Lifts(float low) { return low <= 14 ? 0 : low + (low < kLeaves ? 18 : 8); }
+
 /* A bed of leaves and flowers is one soft mound. Tile by tile it was not: one of its drawings was known as a plant 30 pixels high, its neighbour as
  * ground, and what lay between them was pulled apart into sails. From the ground around it it rises a little, and it has no steps. A thicket, which docs/3d/tiles/ knows
  * by its words, rises much more: at once behind its edge, then slowly, so a patch of one tile stays low and a broad one is a cushion.
@@ -1036,7 +1040,7 @@ static void Beds(M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32_t ti
             const int c = (i / gw >> 2) * cw + (i % gw >> 2);
             const M3dTile *one = w->cover[i] ? w->tile1[c] : NULL;
             if (bed[i] && h[i] < 1e5f) w->low[i] = h[i]; else bed[i] = 0;
-            if (w->apart) { if (bed[i]) w->low[i] = fminf(w->low[i], kCanopy - 20); continue; }      /* flowers have to fit under the leaves above */
+            if (w->apart) { if (bed[i]) w->low[i] = fminf(w->low[i], kLeaves - 4), w->high[i] = fmaxf(kLeaves, Lifts(w->low[i])); continue; }      /* the leaves above rise over it (RoofOver) */
             if (!w->cover[i]) { w->high[i] = w->low[i]; continue; }
             if (one && (one->is == kM3dCanopy || one->is == kM3dFixture)) continue;
             /* Leaves of BG1 over the bed are its own. */
@@ -1717,8 +1721,8 @@ static int Measure(M3dWorld *w, int room, const uint16_t *vram, uint32_t tiles1,
     for (int i = 0; w->described && i < gw * gh; i++) if (!isnan(w->said[0][i])) w->low[i] = w->said[0][i];
     /* The sheet of leaves over a whole room hangs at one height: nothing comes through it. */
     if (w->apart) for (int i = 0; i < gw * gh; i++) {
-        w->high[i] = kCanopy, hangs[i] = 1;
         if (!w->veil && !w->described && !w->walk[i]) w->low[i] = fminf(w->low[i], fmaxf(w->level[i], kWall));
+        w->high[i] = fmaxf(kLeaves, Lifts(w->low[i])), hangs[i] = 1;
     }
     else {
         Cover(w, front, rim, hangs, cliff);
@@ -2003,15 +2007,16 @@ static float Corner(const M3dWorld *w, const float *height, const uint8_t *only,
     return w->marks[i] & kM3dStone && fabsf(height[i] - M3dHallTop(w, i)) < 2 ? M3dHallCorner(w, NULL, NULL, i, gx, gy) : M3dHallCorner(w, height, only, i, gx, gy);
 }
 
-/* How high a roof of leaves hangs over a corner of a cell: over a described plateau it lies on the rock, or the rock would swallow it, and comes down again beside it. */
+/* How high a roof of leaves hangs over a corner of a cell: over rock and thickets it lies on them, or they would come through it, and it comes down again beside them. */
 static float RoofOver(const M3dWorld *w, int x, int y)
 {
-    enum { kFar = 6, kDrop = 10, kOver = 8 };        /* cells; pixels per cell, from the second one on: the rim ends between two corners; pixels over the rock */
-    float h = kCanopy;
-    for (int dy = -kFar; w->described && dy <= kFar; dy++)
+    enum { kFar = 6, kDrop = 10 };        /* cells; pixels per cell, from the second one on: the rim ends between two corners */
+    float h = kLeaves;
+    for (int dy = -kFar; dy <= kFar; dy++)
         for (int dx = -kFar; dx <= kFar; dx++) {
             const int gx = (x + 16 * dx) / kM3dNode, gy = (y + 16 * dy) / kM3dNode, far = abs(dx) > abs(dy) ? abs(dx) : abs(dy);
-            if (x + 16 * dx >= 0 && y + 16 * dy >= 0 && gx < w->nodes_w && gy < w->nodes_h) h = fmaxf(h, w->low[gy * w->nodes_w + gx] + kOver - (float)(kDrop * (far > 1 ? far - 1 : 0)));
+            if (x + 16 * dx < 0 || y + 16 * dy < 0 || gx >= w->nodes_w || gy >= w->nodes_h) continue;
+            h = fmaxf(h, Lifts(w->low[gy * w->nodes_w + gx]) - (float)(kDrop * (far > 1 ? far - 1 : 0)));
         }
     return h;
 }
@@ -3123,13 +3128,13 @@ static void Paint(int band, int bands, void *data)
                 continue;
             }
             if (prop == 1 && over) {
-                m->texture[3].argb[o] = M3dAs(cover, kM3dIsThing);
+                m->texture[3].argb[o] = M3dAs(cover, M3dPetalAt(cell, rx, ry) ? kM3dIsSmall : kM3dIsThing);
                 m->texture[0].argb[o] = M3dAs(two ? ground : 0xFF000000u, roof2);
                 m->texture[1].argb[o] = fill < 0 ? 0 : M3dAs(colour[below < 0 ? M3dWorldDot(vram, tiles1, w->bg1[cell], fill & 15, fill >> 4) : M3dWorldDot(vram, tiles2, (uint16_t)below, rx, ry)], roof1);
                 continue;
             }
             if (prop == 2 && (!over || w->apart)) {
-                m->texture[3].argb[o] = M3dAs(ground, kM3dIsThing);
+                m->texture[3].argb[o] = M3dAs(ground, M3dPetalAt(cell, rx, ry) ? kM3dIsSmall : kM3dIsThing);
                 ground = colour[M3dWorldDot(vram, tiles2, below < 0 ? w->bg2[cell] : (uint16_t)below, fill & 15, fill >> 4)];
                 if (M3dPlantShades(cell)) ground = 0xFF000000u | ((ground >> 1 & 0x7F7F7F) + (ground >> 2 & 0x3F3F3F));
             }

@@ -19,6 +19,7 @@ wished by the owner on 2026-12-30. Who adds something that 2D does not show writ
 | `0x3D` `0x3E` | Whole pipes are hollow, and whoever is inside is seen at their ends | Replaced | owner; 2D paints the opening black |
 | `0x17` | The ways out at the sides lie on legs of the giant insect, a gate stands before its lair | Replaced | owner; the drawing hints at both |
 | `0x31` `0x32` | The houses at both ends of the street go on | Added | the picture ends in the middle of a house |
+| Jungle, swamp, dark wood | The tiny flowers in the grass stir in the wind, make way and lie flat for a while when trodden on | Added | owner: decoration that answers |
 | Halls, huts, caves | Side walls and southern walls, with the paint of the wall one sees; black above the walls, up to the ceiling | Added | 2D never shows them; [halls.md](../renderer/halls.md) |
 | All rooms | Light, shadows, haze, mirror images in water | Added | each can be turned off in the menu of the mod |
 | All rooms | Beyond the border of the map the last cells are repeated, mirrored | Added | the picture is wider than the game's |

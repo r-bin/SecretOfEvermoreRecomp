@@ -1236,6 +1236,7 @@ static void LightRun(const Job *j, int x, int y, int n)
             const float glow = j->lava ? M3dLavaGlow(p.x, p.z - p.y, p.y) : 0;
             if (glow > 0 && green) { lit[0] = 0.05f + glow * glow * 0.80f, lit[1] = 0.22f + glow, lit[2] = glow * 0.8f; continue; }
             if (glow > 0) { lit[0] = 0.30f + glow, lit[1] = 0.05f + glow * glow * 0.86f, lit[2] = glow; continue; }
+            if (j->px[dot + (size_t)(k * scale)] >> 24 == kM3dIsSmall) r.nx[k] = 0, r.ny[k] = 1, r.nz[k] = 0;
         } else r.nx[k] = 0, r.ny[k] = 0.6f, r.nz[k] = 0.8f;      /* a character faces us */
         r.live[k] = 1, any = 1;
         col[k] = id == kM3dRoom ? M3dFloor(p.x) : -1, row[k] = M3dFloor(p.z - p.y);      /* the map pixel */
@@ -1271,7 +1272,7 @@ static void LightRun(const Job *j, int x, int y, int n)
         /* The face of a wall lies a little inside what blocks the way: that much of the wall does not darken itself. */
         r.skin[k] = id == kM3dRoom && ((r.ny[k] < 0.6f && still[k]->shut > 0) || still[k]->what & kInWall) ? 40 : kRing;
         /* Only now: how far a place lies off its surface goes by the mesh, or nothing could be kept of it. */
-        const float form = dry && (l->relief > 0 || snow.much > 0) ? Form(j, &r, k, x + k, y, &snow, (float)still[k]->round * (1 / 42.0f)) : 1;
+        const float form = dry && (l->relief > 0 || snow.much > 0) && j->px[dot + (size_t)(k * scale)] >> 24 != kM3dIsSmall ? Form(j, &r, k, x + k, y, &snow, (float)still[k]->round * (1 / 42.0f)) : 1;
         const float ambient = l->ambient * (1 - 0.07f * still[k]->shut) * (1 - (float)still[k]->hang * (1 / 255.0f)) * (sand[k] >= 0 ? sand[k] : 1) * form * (j->lava && id == kM3dRoom ? 1 - M3dLavaDark(p.x, p.z) : 1), heat = j->lava ? M3dLavaHeat(p.x, p.y, p.z) * l->power * 0.75f : 0;
         base[0][k] = ambient * l->sky_rgb[0] + heat * (green ? 0.40f : 1), base[1][k] = ambient * l->sky_rgb[1] + heat * (green ? 0.9f : 0.42f), base[2][k] = ambient * l->sky_rgb[2] + heat * 0.10f;
         own[0][k] = own[1][k] = own[2][k] = 0;

@@ -38,7 +38,7 @@ Never write a room number into the C code to repair one room. The only two rooms
 | `src/soe_maps3d_tunnel.c`, `src/soe_maps3d_objects.c` | a floor for each level where people walk over each other; what a gate, a bridge, a wall that breaks turns the room into | [tunnels.md](../../../docs/3d/tunnels.md), [objects.md](../../../docs/3d/objects.md) |
 | `src/soe_maps3d_terrace.c` | floors, ramps and cliffs without stairs, heights by colour, grass one can cut | [terraces.md](../../../docs/renderer/terraces.md) |
 | `src/soe_maps3d_body.c` | the giant bug of `0x67` and the rocks round it, by colour | [giants.md](../../../docs/renderer/giants.md) |
-| `src/soe_maps3d_props.c`, `src/soe_maps3d_plants.c` | gourds, flowers, mushrooms, fire pits; ferns, fans of leaves, weeds: drawings taken off the sheets | [props.md](../../../docs/renderer/props.md) |
+| `src/soe_maps3d_props.c`, `_plants.c`, `_petals.c` | gourds, flowers, mushrooms, fire pits; ferns, fans of leaves, weeds; tiny flowers that bend: drawings taken off the sheets | [props.md](../../../docs/renderer/props.md) |
 | `src/soe_maps3d_stones.c` | loose stones, skulls, rocks as bodies on their own row; dunes | [props.md](../../../docs/renderer/props.md), *Loose stones* |
 | `src/soe_maps3d_endless.c` | the desert that goes round | [world.md](../../../docs/renderer/world.md), *Endless ground* |
 | `src/soe_maps3d_gutter.c`, `src/soe_maps3d_basin.c` | half pipes, whole pipes, basins: known by tile (`src/soe_maps3d_forms.inc`, generated) | [pipes.md](../../../docs/renderer/pipes.md) |
