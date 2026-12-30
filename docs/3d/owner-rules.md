@@ -86,6 +86,7 @@ What the owner asked of every room when the polish round began ([polish.md](poli
 | Pipes, tables and chairs are bodies, a slab is a cuboid | [props.md](../renderer/props.md) |
 | Gourds look like the drawing, in every room | [props.md](../renderer/props.md) |
 | Flowers stand up as flat cutouts over a green floor. **A thicket pops out clearly** (2026-12-30, `0x38`: *barely feels 3D*): the rippled brown tiles at its foot are its raised edge, and the big leaves stand up like sprites. What was disliked before was a bulge one tile wide and three tall: the height goes with the width, and nothing stands up that is not drawn so | [props.md](../renderer/props.md) |
+| Thickets are *way better* since 2026-12-30. The tiny pale flowers in the dark grass (`0x38`, `0x5B`) are decoration too, each a small thing of its own; they answer whoever walks through them: trodden down for a while, or moved by a little wind (2026-12-30) | [props.md](../renderer/props.md) |
 | Mushrooms, and the face in the hole, stand up as flat cutouts too | [props.md](../renderer/props.md) |
 | The village lies on a hill: levels where the huts are, ramps where steps are painted, cliffs and no hills between them | [terraces.md](../renderer/terraces.md) |
 | Grass one can cut is flat ground with small bumps, one per tuft; on a ramp it follows the ramp | [terraces.md](../renderer/terraces.md) |
@@ -134,6 +135,13 @@ What the owner asked of every room when the polish round began ([polish.md](poli
 | **A hidden passage hides whoever walks in it, as in 2D.** Its entrance may be hinted at in the wall, as an opening (2026-12-30, `0x1E`) | `0x1E`, [tunnels.md](tunnels.md) |
 | **The throne room** (2026-12-30, `0x4D`): the banners hang inside, before the windows, not outside. The white houses go on behind the windows, so that one never looks past them (above all in the west). No painted reflection on the floor: the floor itself reflects | `0x4D`, [water.md](../renderer/water.md) |
 | `0x4D`: the red cloth at the left and right border is a curtain in the foreground, not the side of the room (2026-12-30) | `0x4D` |
+| **Walls have their authentic size, always**, unless the owner changes the rule: where a wall as high as the others hides something 2D shows (the strip of lava in the south of `0x3F`), the wall wins (2026-12-30) | `0x3F`, the caves of the volcano |
+| The market `0x0A` is *perfect* since 2026-12-30; what we add there (counters on the open sides) is on the list of changes: [departures.md](departures.md). Its southern houses must be seen, not only the edge of their roofs | `0x0A` |
+| `0x3F`: the floor of pipes shows that it is made of pipes: the round of each pops out a little, though one walks on it (2026-12-30) | `0x3F` |
+| **Nothing invisible hides people.** Where a face replaced a drawing, the dots of the old drawing hide nobody any more: `0x1E`, below the torch in the south and in the hidden passage (2026-12-30) | `0x1E`, all rooms with faces |
+| `0x1E` looks very good (2026-12-30). Left: its southern wall looks weird, and the room lies in painted shadows while the light seems not to work there | `0x1E`, [light.md](../renderer/light.md) |
+| The mesh of `0x17` is a 10 of 10 (2026-12-30) | `0x17` |
+| The desert goes round (`0x1B`), and its shadows must go round with it: no dark squares on open sand (2026-12-30) | `0x1B` |
 | Pillars are bodies, what decorates them is a flat plane before them | `0x1C`, `0x2B`, panels |
 | Walls look alike from all sides | `0x0C` |
 | The ravine `0x4F` is deep and steep; the holes in `0x2F` are cuts of 90°; its dry grass stands up flat | [terraces.md](../renderer/terraces.md), [props.md](../renderer/props.md) |
@@ -219,6 +227,7 @@ What the owner asked of every room when the polish round began ([polish.md](poli
 | Light plays on it. It must not look lame: no dots in rows, each water its own character (2026-12-24) | [water.md](../renderer/water.md) |
 | Who stands in water stands a little below its surface, and the mirror image shows nothing of what is under water | [water.md](../renderer/water.md) |
 | In the pipes it rushes as fast as it carries the Boy | [water.md](../renderer/water.md), *A current streams* |
+| Water knows storeys: whoever walks through a tunnel or a whole pipe makes no ripples on the water that lies above or below that way, and the mirror image in a whole pipe follows its round (2026-12-30, `0x3D` `0x3E`) | [water.md](../renderer/water.md), [pipes.md](../renderer/pipes.md) |
 
 ## How we work
 

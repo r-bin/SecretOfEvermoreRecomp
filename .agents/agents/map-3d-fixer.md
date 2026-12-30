@@ -45,6 +45,8 @@ Then `node tools/renderer/review.mts` and keep a copy of `out/renderer/review` a
 **In a round through all rooms** (`docs/3d/reviewing.md`, *Many rooms at once*): only your rooms, no build, no C, no commit: your own tables by `SOE_MAPS3D_SHAPES` and `SOE_MAPS3D_ROUGH`. Pages and generated tables are the coordinator's. A widget or a decoration `docs/3d/library/`
 does not know goes into your report.
 
+What the repaired room shows and the game does not draw gets a row in `docs/3d/departures.md`.
+
 **Never:** make a fault invisible instead of repairing it, write a room number into C, take away what the game draws, change a word in `docs/3d/tiles/` only to silence a finding, invent what it does not show, call your own map done.
 
 **Report:** per map one line: works or not, rounds, what was repaired, what is left. Then the causes that touch more rooms.

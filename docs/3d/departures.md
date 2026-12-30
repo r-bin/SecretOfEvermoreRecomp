@@ -1,0 +1,24 @@
+# What the 3D maps show that the game does not draw
+
+The mod changes no memory, no rule and no collision of the game: that is measured (`lab.mts sync`). But a room in 3D has sides nobody ever painted, and here and there we had to add something or leave something out. This is the list,
+wished by the owner on 2026-12-30. Who adds something that 2D does not show writes a row here in the same commit; what is missing in it is a fault.
+
+*Added*: the drawing has nothing there. *Replaced*: the drawing shows it, but in another way. *Left out*: the drawing has it, we do not show it.
+
+| Room | What | Kind | Why |
+|---|---|---|---|
+| `0x0A` | Counters with their cloth on the open sides of the stalls (north, east, west), where the drawing has only one or two | Added | without them a stall looks like a hole (owner) |
+| `0x0A` | The stalls' poles go on, straight, from the ground to the awning; the cages have bars on all sides and on top; the southern houses have a roof with a slope | Added | the hidden part of a thing that is drawn |
+| `0x1E` | The bench of bricks in the southwest and the southeast corner | Added | the owner's wish; the drawing shows it in the north only |
+| `0x1E` | The armour in the south stands on the ground, where the wall mostly hides it | Replaced | drawn, it would hang in the wall |
+| `0x4D` | The arches painted into the floor are gone, the floor mirrors what stands in the hall | Replaced | owner |
+| `0x4D` | The town goes on behind every arch and beyond the last one | Added | from the side one looked past its end |
+| `0x1D` | Two fences, one near and one far, and several rows of flames, where one picture shows all in one place | Replaced | the depth of the trench |
+| `0x1D` | The bricks of the trench behind fire and fence | Added | the hidden part of a wall that is drawn |
+| `0x3D` `0x3E` | Where a whole pipe and a half pipe cross without room for both, the whole one goes straight on through the other, and nothing of it shows inside | Replaced | owner: the cheat looks better than the bend |
+| `0x3D` `0x3E` | Whole pipes are hollow, and whoever is inside is seen at their ends | Replaced | owner; 2D paints the opening black |
+| `0x17` | The ways out at the sides lie on legs of the giant insect, a gate stands before its lair | Replaced | owner; the drawing hints at both |
+| `0x31` `0x32` | The houses at both ends of the street go on | Added | the picture ends in the middle of a house |
+| Halls, huts, caves | Side walls and southern walls, with the paint of the wall one sees; black above the walls, up to the ceiling | Added | 2D never shows them; [halls.md](../renderer/halls.md) |
+| All rooms | Light, shadows, haze, mirror images in water | Added | each can be turned off in the menu of the mod |
+| All rooms | Beyond the border of the map the last cells are repeated, mirrored | Added | the picture is wider than the game's |
