@@ -1699,17 +1699,36 @@
 { 0x1A, kRoughCard, 704, 496, 720, 528, -1, 1 << 5 },
 { 0x1A, kRoughCard, 272, 592, 288, 624, -1, 1 << 5 },
 { 0x1A, kRoughCard, 1008, 736, 1024, 768, -1, 1 << 5 },
-/* The fire in the trench round the arena: how dark it makes the ground beside it, and how many lamps stand along each piece, for shadows (docs/renderer/light.md, A burning trench) */
-{ 0x1D, kRoughBlaze, 96, 528, 416, 560, 250, 3 },
+/* The fire in the trench round the arena (docs/renderer/light.md, A burning trench). First the strips that burn: how dark they make the ground beside them. Then the lamps in the middle of the
+ * trench, one for each 32 to 48 pixels of fire that is drawn and none where it is only brick; v: how bright, in hundredths. High tongues shine most, and what stands before them throws the shadow. */
+{ 0x1D, kRoughBlaze, 96, 528, 416, 560, 250 },
 { 0x1D, kRoughBlaze, 0, 560, 48, 608, 250 },
 { 0x1D, kRoughBlaze, 48, 544, 96, 576, 250 },
-{ 0x1D, kRoughBlaze, 0, 560, 96, 592, 0, 1 },
 { 0x1D, kRoughBlaze, 416, 544, 464, 576, 250 },
 { 0x1D, kRoughBlaze, 464, 560, 512, 608, 250 },
-{ 0x1D, kRoughBlaze, 416, 560, 512, 592, 0, 1 },
-{ 0x1D, kRoughBlaze, 96, 800, 416, 832, 250, 2 },
-{ 0x1D, kRoughBlaze, 0, 768, 96, 816, 250, 1 },
-{ 0x1D, kRoughBlaze, 416, 768, 512, 816, 250, 1 },
+{ 0x1D, kRoughBlaze, 96, 800, 416, 832, 250 },
+{ 0x1D, kRoughBlaze, 0, 768, 96, 816, 250 },
+{ 0x1D, kRoughBlaze, 416, 768, 512, 816, 250 },
+{ 0x1D, kRoughBlaze, 0, 565, 48, 597, 180, 1 },      /* the north, from west to east */
+{ 0x1D, kRoughBlaze, 48, 544, 96, 576, 70, 1 },
+{ 0x1D, kRoughBlaze, 96, 528, 176, 560, 60, 2 },
+{ 0x1D, kRoughBlaze, 176, 528, 216, 560, 270, 1 },
+{ 0x1D, kRoughBlaze, 216, 528, 296, 560, 40, 2 },
+{ 0x1D, kRoughBlaze, 296, 528, 336, 560, 290, 1 },
+{ 0x1D, kRoughBlaze, 336, 528, 416, 560, 60, 2 },
+{ 0x1D, kRoughBlaze, 416, 544, 464, 576, 130, 1 },
+{ 0x1D, kRoughBlaze, 464, 565, 512, 597, 200, 1 },
+{ 0x1D, kRoughBlaze, 0, 760, 48, 792, 90, 1 },       /* the south, where tongues rise over the stand's edge */
+{ 0x1D, kRoughBlaze, 64, 792, 96, 808, 130, 1 },
+{ 0x1D, kRoughBlaze, 104, 800, 136, 816, 50, 1 },
+{ 0x1D, kRoughBlaze, 160, 800, 192, 816, 240, 1 },
+{ 0x1D, kRoughBlaze, 192, 800, 224, 816, 50, 1 },
+{ 0x1D, kRoughBlaze, 224, 800, 264, 816, 60, 1 },
+{ 0x1D, kRoughBlaze, 272, 800, 304, 816, 250, 1 },
+{ 0x1D, kRoughBlaze, 304, 800, 336, 816, 50, 1 },
+{ 0x1D, kRoughBlaze, 336, 800, 384, 816, 70, 1 },
+{ 0x1D, kRoughBlaze, 416, 792, 448, 808, 240, 1 },
+{ 0x1D, kRoughBlaze, 464, 760, 512, 792, 100, 1 },
 { 0x1E, kRoughHall, 96, 0, 224, 128, 80 },   /* only the northern door, which has two states; the rest of both rooms and the hidden way between them is described (shape.json) */
 { 0x09, kRoughCard, 96, 352, 144, 368, 0, 1 << 2 },   /* the rails of the two canal bridges, two each: their posts were bent like knees */
 { 0x09, kRoughCard, 96, 368, 144, 400, 0, 1 << 2 },

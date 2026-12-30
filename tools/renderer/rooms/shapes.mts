@@ -166,8 +166,8 @@ function describe(id: string, file: ShapeFile): void {
     }
     for (const { layers, poly, when } of file.gone ?? []) if (poly)
         faces.push(`{ 0x${id.toUpperCase()}, ${256 + { 1: 1, 2: 2, 12: 3 }[layers]}, { ${poly.map(([x, y]) => `{ ${x}, ${y}, 0 }`).join(', ')} }, { 0, 0, 0, 0 }${when ? NO_AIR + held(when) : ''} },`);
-    for (const { layers, at, hole, when } of file.gone ?? []) if (at) for (const [x, y, w, h] of [at])
-        faces.push(`{ 0x${id.toUpperCase()}, ${256 + (hole ? 4096 : 0) + { 1: 1, 2: 2, 12: 3 }[layers]}, { { ${x}, ${y}, 0 }, { ${x + w}, ${y}, 0 }, { ${x + w}, ${y + h}, 0 }, { ${x}, ${y + h}, 0 } }, { ${x}, ${y}, ${w}, ${h} }${when ? NO_AIR + held(when) : ''} },`);
+    for (const { layers, at, hole, part, when } of file.gone ?? []) if (at) for (const [x, y, w, h] of [at])
+        faces.push(`{ 0x${id.toUpperCase()}, ${256 + (hole ? 4096 : 0) + (part === 'bone' ? 16384 : 0) + { 1: 1, 2: 2, 12: 3 }[layers]}, { { ${x}, ${y}, 0 }, { ${x + w}, ${y}, 0 }, { ${x + w}, ${y + h}, 0 }, { ${x}, ${y + h}, 0 } }, { ${x}, ${y}, ${w}, ${h} }${when ? NO_AIR + held(when) : ''} },`);
     for (const { at: [x, y, w, h], h: z } of file.hollow ?? [])
         faces.push(`{ 0x${id.toUpperCase()}, 512, { { ${x}, ${y}, ${z} }, { ${x + w}, ${y}, ${z} }, { ${x + w}, ${y + h}, ${z} }, { ${x}, ${y + h}, ${z} } }, { 0, 0, 1, 1 } },`);
     if (!existsSync(join(OUT, id, 'things.json'))) return;

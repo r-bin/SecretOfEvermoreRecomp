@@ -897,7 +897,7 @@ static const Kept *KeptAt(const M3dLighting *l, Point p, Point from, Point looks
     if (l->sun > 0) {
         const float *sun = s_keep.sun[late];
         k->clear = (uint8_t)(Clear(w, from, sun[0], sun[1], sun[2], 130) * M3dRodsClear(NULL, p.x, p.y, p.z, sun[0], sun[1], sun[2], 130) * 255 + 0.5f), k->turn = turn;
-        if (w->faced && M3dFacesBar()) k->what = (uint8_t)((k->what & (kBars - 1)) | (int)((1 - M3dFacesClear(p.x, p.y, p.z, sun[0], sun[1], sun[2], 130)) * 7 + 0.5f) * kBars);
+        if (w->faced && M3dFacesBar()) k->what = (uint8_t)((k->what & (kBars - 1)) | (int)((1 - M3dFacesClear(~0u, p.x, p.y, p.z, sun[0], sun[1], sun[2], 130)) * 7 + 0.5f) * kBars);
     }
     return k;
 }
@@ -1103,8 +1103,13 @@ static void Shines(const Job *j, Run *r, int which)
         most = M3dMost(most, much[k]);
     }
     const float colour = a->r + a->g + a->b;
-    const int bars = l->world->faced && M3dFacesBar();
     if (most * colour < 0.01f) return;
+    unsigned bars = 0;
+    if (l->world->faced && M3dFacesBar()) {
+        /* The box lies just off the surface; the rays start on it. */
+        const float lo[3] = { r->a.x - 4, r->a.y - 4, r->a.z - 6 }, hi[3] = { r->b.x + 4, r->b.y + 4, r->b.z + 6 }, to[3] = { ax, ay, az };
+        bars = M3dFacesBetween(lo, hi, to);
+    }
     M3dRods rods = { 0 };
     if (M3dRodsAny()) M3dRodsBetween((r->a.x + r->b.x) / 2, (r->a.y + r->b.y) / 2, (r->a.z + r->b.z) / 2, a->x, a->y, a->z, 2 + (fabsf(r->b.x - r->a.x) + fabsf(r->b.y - r->a.y) + fabsf(r->b.z - r->a.z)) / 2, &rods);
     uint8_t between[kM3dMaxCasters + 1];
@@ -1118,7 +1123,7 @@ static void Shines(const Job *j, Run *r, int which)
             if (flat[k] * flat[k] + rdy * rdy >= reach || BlockedBelow(l->world, a, j->x[r->i + k], true_y, j->z[r->i + k])) continue;
         }
         const Point p = { j->x[r->i + k], M3dMost(true_y, 0), j->z[r->i + k] };
-        if (bars) s *= M3dFacesClear(p.x, p.y, p.z, dx[k], dy[k], dz[k], away[k] - 4);
+        if (bars) s *= M3dFacesClear(bars, p.x, p.y, p.z, dx[k], dy[k], dz[k], away[k] - 4);
         if (rods.n) s *= M3dRodsClear(&rods, p.x, p.y, p.z, dx[k], dy[k], dz[k], away[k] - 4);
         const int own = id[k * j->scale];
         if (own == kM3dRoom && a->roof > 0 && p.y > a->roof - 8) continue;       /* carried through a tunnel: nothing of it reaches the rock above */

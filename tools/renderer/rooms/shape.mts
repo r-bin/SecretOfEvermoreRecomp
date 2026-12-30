@@ -53,7 +53,7 @@ export interface Panel { id: string; layers?: '1' | '2' | '12'; at?: Rect; poly?
  *  `part`: the room itself, an ornament or a thing (docs/renderer/bones.md), where its place in the picture says something else: a wall one sees only behind flames. */
 export interface Face { id: string; corners: [Corner, Corner, Corner, Corner]; layers?: '1' | '2' | '12'; paint?: Rect; moved?: Point; fit?: 'stretch' | 'straight'; casts?: 'bars' | 'solid' | 'air'; takes?: boolean; air?: Point[]; day?: boolean; black?: boolean; dim?: boolean; part?: 'bone' | 'decoration' | 'widget'; when?: When }
 /** Dots that leave the sheets without a face: rails, bars and leaves that faces show elsewhere. `hole` (with `at`, a multiple of 4): there are no sheets there at all, faces build the place. */
-export interface Gone { layers: '1' | '2' | '12'; hole?: boolean; at?: Rect; poly?: [Point, Point, Point, Point]; when?: When }
+export interface Gone { layers: '1' | '2' | '12'; hole?: boolean; part?: 'bone'; at?: Rect; poly?: [Point, Point, Point, Point]; when?: When }
 export type Corner = [number, number, number];
 /** planes: every lifted wall, ramp and floor is drawn as a flat piece of its own, and what stands before them as a card. */
 /** `hollow`: above `h` nothing is solid there for the light, what stands there hangs in the air: a ship on posts, a bridge. */

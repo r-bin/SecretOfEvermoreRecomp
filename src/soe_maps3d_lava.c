@@ -17,9 +17,10 @@ enum { kPool = 28, kLeast = 12, kSpread = 3, kBehind = 2, kCovered = 9, kPitLamp
 #define kDark 0.6f               /* beside a fire in a trench at most this much of the light from everywhere is missing */
 #define kDeep 32.0f              /* how deep a trench is, or more */
 #define kTongues 20.0f           /* how high over the ground beside its trench a fire is brightest */
-#define kLampReach 200.0f        /* of each lamp in it */
+#define kLampReach 156.0f        /* of each lamp in it: many stand close together, and with a longer one each of them lit the whole ring */
+#define kGlow 0.022f             /* how bright a lamp is for each pixel of fire it stands for */
 
-typedef struct Pit { float x, z, size; } Pit;       /* the middle of a small one, pixels, and half its width; of a lamp in a trench its reach */
+typedef struct Pit { float x, z, size, bright; } Pit;       /* the middle of a small one, pixels, and half its width; of a lamp in a trench its reach and how bright it is */
 typedef struct Bubble { float x, y, wide, ring, bright; } Bubble;       /* in its place; the bubble's radius, the radius of its burst ring, how bright that is */
 
 static struct {
@@ -105,7 +106,7 @@ static void PitsAsLamps(void)
                 seen[at] = 1, queue[n++] = at;
             }
         }
-        s.lamp[s.lamps++] = (Pit){ x / (float)n, z / (float)n, 8 * sqrtf((float)n) };
+        s.lamp[s.lamps++] = (Pit){ x / (float)n, z / (float)n, 8 * sqrtf((float)n), 1 };
     }
     free(queue), free(seen);
 }
@@ -117,9 +118,9 @@ void M3dLavaLamps(int scroll_x, int scroll_y, int extra)
      * never stands somewhere else: a shadow that jumps would be all one sees. */
     for (int i = 0; s.blaze && i < s.lamps; i++) {
         const Pit *p = &s.lamp[i];
-        const float n = (float)i, k = 1 + 0.05f * sinf(t * 0.11f + n * 2.3f) + 0.04f * sinf(t * 0.27f + n * 1.1f) + 0.03f * sinf(t * 0.61f + n * 4.7f);
+        const float n = (float)i, k = p->bright * (1 + 0.09f * sinf(t * 0.11f + n * 2.3f) + 0.07f * sinf(t * 0.27f + n * 1.1f) + 0.05f * sinf(t * 0.61f + n * 4.7f));
         if (p->x < (float)(scroll_x - extra) - p->size || p->x > (float)(scroll_x + 256 + extra) + p->size || p->z < (float)scroll_y - p->size || p->z > (float)scroll_y + 224 + p->size) continue;
-        M3dLightSeen(0x90000 + i, kLightLiquid, p->x, kTongues, p->z, 1.70f * k, 1.25f * k, 0.80f * k, p->size);
+        M3dLightSeen(0x90000 + i, kLightLiquid, p->x, kTongues, p->z, k, 0.735f * k, 0.47f * k, p->size);
         M3dLightOver(0x90000 + i, -kDeep, 0);
         M3dLightSize(0x90000 + i, 8, 0, 0);
     }
@@ -134,7 +135,7 @@ void M3dLavaLamps(int scroll_x, int scroll_y, int extra)
 }
 
 /* A fire in a trench or along a wall (`Blaze` lines): it is so bright that what stands before it throws shadows, so it has no warmth but lamps, `colours` of them in a line's
- * strip of ground. The game paints it like that, too: along such a fire the ground is drawn darkest. So round the strip the light from everywhere gives way (`v`), and the lamps
+ * strip of ground, each as bright as its share of the strip is long. The game paints it like that, too: along such a fire the ground is drawn darkest. So round the strip the light from everywhere gives way (`v`), and the lamps
  * give it back wherever nothing stands between. */
 static int Blazes(const M3dWorld *w)
 {
@@ -146,8 +147,9 @@ static int Blazes(const M3dWorld *w)
         if (!s.heat) s.heat = calloc((size_t)cells, sizeof(float)), s.next = calloc((size_t)cells, sizeof(float));
         if (!s.heat || !s.next) { Forget(); return 0; }
         for (int y = l->y0 / 16; y < (l->y1 + 15) / 16 && y < s.cells_h; y++)
-            for (int x = l->x0 / 16; x < (l->x1 + 15) / 16 && x < s.cells_w; x++) if (l->v) s.heat[y * s.cells_w + x] = (float)l->v / 100;
-        for (int k = 0; k < l->colours && s.lamps < kPitLamps; k++) s.lamp[s.lamps++] = (Pit){ (float)l->x0 + (float)(l->x1 - l->x0) * ((float)k + 0.5f) / (float)l->colours, (float)(l->y0 + l->y1) / 2, kLampReach };
+            for (int x = l->x0 / 16; x < (l->x1 + 15) / 16 && x < s.cells_w; x++) if (l->v && !l->colours) s.heat[y * s.cells_w + x] = (float)l->v / 100;
+        const float each = (float)(l->x1 - l->x0) / fmaxf(1, (float)l->colours), strong = l->v ? (float)l->v / 100 : 1;
+        for (int k = 0; k < l->colours && s.lamps < kPitLamps; k++) s.lamp[s.lamps++] = (Pit){ (float)l->x0 + each * ((float)k + 0.5f), (float)(l->y0 + l->y1) / 2, kLampReach, each * kGlow * strong };
         s.blaze = 1;
     }
     for (int pass = 0; s.blaze && pass < kPasses; pass++) {

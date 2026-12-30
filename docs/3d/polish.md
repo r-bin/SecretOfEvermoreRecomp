@@ -91,7 +91,7 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 | `0x08` | City square: a statue in a moat | 2 / 20; upright | – | – | – | |
 | `0x09` | The same square in a scene | 0 / 5 | – | – | – | |
 | `0x1E` | A brick holding room and a hidden chamber | 0 / 3; round | no (owner) | 12-30, all eight points | – | second round 12-30: only depth hides the Boy, torches throw shadows, the southern wall stands as high as the northern one; the owner’s verdict; review measures that wall as 0 high (it stands 64 further south than the collision) |
-| `0x1D` | The arena | 5 / 22; apart | pillars good (owner) | 12-30, all points of the owner | – | **Third look (owner, 12-30):** the fire has corners and hangs on the back wall, it belongs into the middle of the trench; as many lights as fire; the covered boxes in the audience stand out too little. A pillar broken by a script differs by some 370 dots |
+| `0x1D` | The arena | 5 / 22; apart | pillars good (owner) | 12-30, all points of the owner | – | **Third look (owner, 12-30):** the fire had corners and hung on the back wall; as many lights as fire; the covered boxes in the audience stood out too little. **Repaired 12-31:** one curtain of living flames in the middle of the trench, 24 lamps, booths with roof, posts and people behind; waits for the owner. A pillar broken by a script differs by some 370 dots |
 | `0x4C` | The gate court with six stone beasts | 2 / 11; upright carried | – | – | – | |
 | `0x0B` | The palace’s front with two pools | 5 / 27; upright carried | – | – | – | |
 | `0x4D` | The throne room | 17 / 20; upright square height carried | no (owner) | 12-30 | – | **Third look (owner, 12-30):** the mirror image is poor (streaks), and a column’s is longer than the wall’s. **Repaired 12-30**: the hall is drawn once more upside down; waits for the owner. The lower floor does not mirror |
@@ -225,10 +225,11 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 - 2026-12-30: `floating` in the review counts from 0; a change of it lies in `out/renderer/polish/r8-float.patch`.
 - 2026-12-31, 00:40: `0x3D` clipping at the whole pipe repaired; `0x69` and `0x25` in. `0x34` `0x26` `0x5C` are as far as descriptions reach: the rest is C (gourds under leaves lie flat with them; the pictured dark on the floor of `0x34`; hidden bushes that still throw shadows).
 - 2026-12-31, 01:20: oasis and great skull in; described things of the desert stand in every turn of it, and `when` ties one to a map object. The six palms of `0x25` could use the same `rooms/palms.mts`.
+- 2026-12-31, 01:50: the arena's fire, lights and booths in. Open there: hidden fences still throw shadows; two spikes are missing once the right pillar is gone (a face with `when: [1, 2]`); is the middle pillar's broad shadow missed?
 
 ## Next
 
-1. Under way (each hands over `out/renderer/polish/f<n>-hand.md`): arena fire `0x1D`; swamp `0x65` `0x66` `0x01`; rocks `0x59` `0x5B` `0x67`; pyramid, palace, gate court `0x06` `0x0B` `0x4C`; side and
+1. Under way (each hands over `out/renderer/polish/f<n>-hand.md`): swamp `0x65` `0x66` `0x01`; rocks `0x59` `0x5B` `0x67`; pyramid, palace, gate court `0x06` `0x0B` `0x4C`; side and
    southern walls like the northern one, `0x3E` `0x3B` `0x3C` `0x3F` `0x1E` `0x3A` `0x08` `0x0C`, then the same for every room whose side walls lean.
 2. Repairs in C, one after the other where they share a file: gourds under leaves (`0x26` `0x38` `0x41`), `0x34`’s baked dark, hidden bushes that throw shadows (`0x5C`); then `0x1C` `0x07` `0x05` and what is left of `0x18` `0x41` `0x5A` `0x16`.
 3. Fresh reviewers for what was repaired, then act 2 on, by the reports in `out/renderer/polish/<room>.md`.

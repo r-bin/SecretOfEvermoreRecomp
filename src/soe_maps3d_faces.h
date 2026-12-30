@@ -10,7 +10,7 @@
  * dots, so light falls through between bars; it stops light down to the ground; it stops the sun and has air below; its dots leave the room's
  * sheets. And two that are no piece at all: only dots that go; a place where nothing is solid above the height given, what stands there hangs.
  * kFaceOutline: cut out along its outline: up to three dots of the drawing (`air`) name the colours behind it, and those are air: flames before a wall, a head before its
- * seat. kFaceHole, with kFaceGone: the sheets are not drawn there at all, faces build the place. kFaceDay: it lies out of doors, seen from a hall: the
+ * seat. On both layers at once BG1's dots count only where BG2's burn: iron one sees dark through the fire. kFaceHole, with kFaceGone: the sheets are not drawn there at all, faces build the place. kFaceDay: it lies out of doors, seen from a hall: the
  * hall's lamps and darkness are not its own, it keeps the light it is drawn with. A flame does, too. kFaceDim: the fire before it is in its drawing
  * already, so it takes less of the lamps'. Both, kFaceBlack: black, in any light. kFaceBone, kFaceAdorns, both (a widget): which part of the room it is; else soe_maps3d_parts.c tells it by its place. */
 enum { kFaceStretch = 4, kFaceStraight = 8, kFaceBars = 16, kFaceSolid = 32, kFaceAir = 64, kFaceTakes = 128, kFaceGone = 256, kFaceHollow = 512, kFaceUnseen = 768, kFaceOutline = 1024, kFaceDay = 2048, kFaceHole = 4096, kFaceDim = 8192, kFaceBlack = kFaceDay | kFaceDim, kFaceBone = 16384, kFaceAdorns = 32768 };
@@ -43,6 +43,7 @@ int M3dFacesFlame(float x, float row, float *h);
 int M3dFacesHole(int node);
 /* How much light comes past the bars: from the place p along the unit vector d (y up, z south), `far` pixels long. */
 int M3dFacesBar(void);
-float M3dFacesClear(float px, float py, float pz, float dx, float dy, float dz, float far);
+unsigned M3dFacesBetween(const float lo[3], const float hi[3], const float to[3]);       /* which bars can stand between a box of places and a light, as bits */
+float M3dFacesClear(unsigned which, float px, float py, float pz, float dx, float dy, float dz, float far);
 
 #endif

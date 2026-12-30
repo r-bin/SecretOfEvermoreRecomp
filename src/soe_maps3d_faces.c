@@ -17,8 +17,9 @@ enum { kMaxFaces = 4096, kMaxTall = 2048, kMaxBars = 24 };
 #define kSpan 16.0f              /* no edge is longer: the camera's depth bends a long one */
 
 typedef struct Face { const M3dFaceSaid *said; int x, y, w, h, u, v, end, dx, dy; } Face;      /* the paint's place in the drawing, and in the texture; how many triangles the model has up to its last; a copy (M3dEndlessPlaces): how far it is moved */
-/* What throws a shadow through its dots: a corner and its two edges in space (x, y up, z south), with what the ray needs of them. */
-typedef struct Bar { const Face *f; float a[3], e[3], g[3], n[3], ee, gg, eg, det; } Bar;
+/* What throws a shadow through its dots: a corner and its two edges in space (x, y up, z south), with what the ray needs of them,
+ * and the box it and its soft edge lie in. */
+typedef struct Bar { const Face *f; float a[3], e[3], g[3], n[3], ee, gg, eg, det, lo[3], hi[3]; } Bar;
 
 static struct {
     Face face[kMaxFaces];
@@ -186,6 +187,8 @@ int M3dFacesFind(M3dWorld *w, int room)
         for (int k = 0; k < 3; k++) { static const int kAxis[3] = { 0, 2, 1 }; const int c = kAxis[k]; b.a[k] = p[0][c], b.e[k] = (float)(p[1][c] - p[0][c]), b.g[k] = (float)(p[3][c] - p[0][c]); }
         for (int k = 0; k < 3; k++) { const int m = (k + 1) % 3, n = (k + 2) % 3; b.n[k] = b.e[m] * b.g[n] - b.e[n] * b.g[m], b.ee += b.e[k] * b.e[k], b.gg += b.g[k] * b.g[k], b.eg += b.e[k] * b.g[k]; }
         b.det = b.ee * b.gg - b.eg * b.eg;
+        const float soft = 1 + 1.6f * sqrtf(fmaxf(b.ee / (float)(f->w * f->w), b.gg / (float)(f->h * f->h)));       /* M3dFacesClear looks that far beside a dot */
+        for (int k = 0; k < 3; k++) b.lo[k] = b.a[k] + fminf(b.e[k], 0) + fminf(b.g[k], 0) - soft, b.hi[k] = b.a[k] + fmaxf(b.e[k], 0) + fmaxf(b.g[k], 0) + soft;
         if (b.det > 0) s.bar[s.bars++] = b;
     }
     return s.faces;
@@ -296,7 +299,8 @@ static uint32_t Look(const M3dWorld *w, const Face *f, const uint16_t *vram, uin
 enum { kDay = 128, kFront = 256 };      /* in `s.dot`: beside the number of the colour. kFront: the game draws it over people */
 static void Read(const M3dWorld *w, const Face *f, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2)
 {
-    const int how = f->said->how;
+    /* Of both layers, cut out: a fire on BG2 with iron on BG1 before it. What stands behind the flames shines through them dark, and only through them. */
+    const int how = f->said->how, through = how & kFaceOutline && (how & 3) == 3;
     int air[3] = { -1, -1, -1 };     /* the numbers of the colours, not the colours: in a fade all are alike */
     for (int k = 0; k < 3 && how & kFaceOutline; k++) {
         const int x = f->said->air[2 * k], y = f->said->air[2 * k + 1], cell = (y >> 4) * w->cells_w + (x >> 4);
@@ -309,7 +313,11 @@ static void Read(const M3dWorld *w, const Face *f, const uint16_t *vram, uint32_
             int dot = 0, front = 0;
             if (px >= 0 && py >= 0 && px < w->w && py < w->h) {
                 if (how & 1) dot = M3dWorldDot(vram, tiles1, w->bg1[line + (x1 >> 4)], x1 & 15, py & 15), front = w->bg1[line + (x1 >> 4)] & 0x2000;
-                if (!dot && how & 2) dot = M3dWorldDot(vram, tiles2, w->bg2[line + (x2 >> 4)], x2 & 15, py & 15), front = w->bg2[line + (x2 >> 4)] & 0x2000;
+                if ((!dot || through) && how & 2) {
+                    const int two = M3dWorldDot(vram, tiles2, w->bg2[line + (x2 >> 4)], x2 & 15, py & 15);
+                    if (through && ((two & 127) == air[0] || (two & 127) == air[1] || (two & 127) == air[2])) dot = 0;
+                    else if (!dot) dot = two, front = w->bg2[line + (x2 >> 4)] & 0x2000;
+                }
                 if ((dot & 127) == air[0] || (dot & 127) == air[1] || (dot & 127) == air[2]) dot = 0;
             }
             s.dot[(size_t)(f->v + y) * kM3dFacesWide + (size_t)(f->u + x)] = (uint16_t)(dot & 127 ? (dot & 127) | (how & kFaceDay ? kDay : front ? kFront : 0) : 0);
@@ -413,12 +421,28 @@ int M3dFacesHow(int triangle)
 
 int M3dFacesBar(void) { return s.bars; }
 
-float M3dFacesClear(float px, float py, float pz, float dx, float dy, float dz, float far)
+unsigned M3dFacesBetween(const float lo[3], const float hi[3], const float to[3])
+{
+    unsigned which = 0;
+    for (int i = 0; i < s.bars; i++) {
+        const Bar *b = &s.bar[i];
+        float at = 0, half = 0, there = 0;
+        int past = 0;       /* it stands beside every way from the box to the light */
+        for (int k = 0; k < 3; k++) past |= b->hi[k] < fminf(lo[k], to[k]) || b->lo[k] > fmaxf(hi[k], to[k]);
+        if (past) continue;
+        for (int k = 0; k < 3; k++) at += b->n[k] * ((lo[k] + hi[k]) / 2 - b->a[k]), half += fabsf(b->n[k]) * (hi[k] - lo[k]) / 2, there += b->n[k] * (to[k] - b->a[k]);
+        if (there > 0 ? at - half < 0 : at + half > 0) which |= 1u << i;
+    }
+    return which;
+}
+
+float M3dFacesClear(unsigned which, float px, float py, float pz, float dx, float dy, float dz, float far)
 {
     static const float kBeside[5][2] = { { 0, 0 }, { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 } }, kNear = 3, kShade = 0.88f;
     float clear = 1;
     for (int i = 0; s.dot && i < s.bars; i++) {
         const Bar *b = &s.bar[i];
+        if (!(which >> i & 1)) continue;
         const float towards = b->n[0] * dx + b->n[1] * dy + b->n[2] * dz, qx = b->a[0] - px, qy = b->a[1] - py, qz = b->a[2] - pz;
         if (fabsf(towards) < 1e-4f) continue;
         const float t = (b->n[0] * qx + b->n[1] * qy + b->n[2] * qz) / towards;

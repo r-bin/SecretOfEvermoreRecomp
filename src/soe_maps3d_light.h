@@ -7,7 +7,7 @@
 
 #include "soe_maps3d_world.h"
 
-enum { kM3dMaxLights = 24, kM3dMaxCasters = 48 };
+enum { kM3dMaxLights = 40, kM3dMaxCasters = 48 };
 
 /* What a window lets through (soe_maps3d_light.c, Look): its panes, bars and colours dot by dot. x, y: its upper left corner from the light, in pixels;
  * `look` changes with what is drawn there. `down`, `in`: which way its beam goes, a unit vector: so much lower, and so far into the room. `own`: how bright its panes

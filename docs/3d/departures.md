@@ -18,7 +18,9 @@ wished by the owner on 2026-12-30. Who adds something that 2D does not show writ
 | `0x4D` | Left and right of the red curtain plain black goes on as far as one sees, and over the hall | Added | owner: one looks in from under a canopy |
 | `0x4D` | The railings of the balconies are rows of cubes with openings, their top seen from above | Replaced | owner; the drawing shows top and front in one tile |
 | `0x4D` | The town goes on behind every arch and beyond the last one | Added | from the side one looked past its end |
-| `0x1D` | Two fences, one near and one far, and several rows of flames, where one picture shows all in one place | Replaced | the depth of the trench |
+| `0x1D` | Two fences, one near and one far, and between them one curtain of flames along the middle of the trench with a lower row behind it; the far fence shines dark through the flames | Replaced | owner: the fire had corners and lay on the wall |
+| `0x1D` | The covered booths are bodies: roofs with hips and a back, a floor cut into the stand; the heads of the northern crowd rise from a ramp as the southern ones do | Added | owner: they should stand out more |
+| `0x1D` | Wall, trench, fire and crowd go on past the map's edge as in a mirror | Added | the 3D camera sees past that edge |
 | `0x1D` | The bricks of the trench behind fire and fence | Added | the hidden part of a wall that is drawn |
 | `0x3D` `0x3E` | Where a whole pipe and a half pipe cross without room for both, the whole one goes straight on through the other, and nothing of it shows inside | Replaced | owner: the cheat looks better than the bend |
 | `0x3D` `0x3E` | Whole pipes are hollow, and whoever is inside is seen at their ends | Replaced | owner; 2D paints the opening black |

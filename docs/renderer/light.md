@@ -111,11 +111,14 @@ their lamps. The first picture of the story (`0x02`) was hardly to be seen.
 
 **What shines is never darker than painted** (`M3dWorldShines`): embers, a sign. Only its bright dots, so letters stay readable.
 
-**A burning trench** (`Blaze` lines, `0x1D`): fire along a whole wall is one light, the brightest in the room. The line names the strip of ground that burns, how many lamps stand along it (`colours`) and how much
-it darkens the ground beside it (`v`, hundredths). `src/soe_maps3d_lava.c` does the rest:
+**A burning trench** (`Blaze` lines, `0x1D`): fire along a whole wall is one light, the brightest in the room. A line without `colours` names a strip of ground that
+burns and how much it darkens what lies beside it (`v`, hundredths); a line with `colours` sets that many lamps along its strip, `v` hundredths as bright as usual (0: 100). `src/soe_maps3d_lava.c` does the rest:
 
-- *The lamps* stand in the flames at the height of the tongues (`Blazes`). They flicker gently, and since they are lamps, whatever stands at the trench throws a shadow away from it: fence, pillars, Boy, Dog. One lamp gives one sharp shadow, three
-  close together a soft one, so few are enough; 24 is the most a room can have.
+- *The lamps* stand in the flames at the height of the tongues (`Blazes`). One lamp for every 24 to 48 pixels of fire, all along where fire is drawn and nowhere else: with nine for
+  1024 pixels one saw fire that gave no light (owner, 2026-12-30). A lamp is as bright as its share of the strip is long (`kGlow`), so more of them do not make the room brighter. They flicker, each in its own time.
+  Whatever stands at the trench throws a shadow away from it: fence, pillars, Boy, Dog. One lamp gives one sharp shadow, many of the same strength none, so high tongues are strong (`v` 240 to 290) and the low fire between them weak (40 to 100).
+- *What it costs*: each reaches 156 pixels (`kLampReach`), so a place in the ring asks a few of them. A room holds 40 lights (`kM3dMaxLights`). A run of dots asks only those bars that can stand between it and the lamp
+  (`M3dFacesBetween`): with its look at the boxes, and two bars fewer, the 15 new lamps cost 5 % of a frame instead of 31 %. Compare the instructions of a frame (`/usr/bin/time -l`), not its milliseconds: those say how busy the machine is.
 - *The dark* (`M3dLavaDark`): beside a great fire the eye sees the rest darker. The light from everywhere loses up to 60 % near the strip and nothing farther away, only then the lamps can be bright without washing out the picture. The game paints
   the same shade along the trench; the room takes it off (`clean`), else it would be there twice.
 - *Left out*: the warmth lava gives, and the lamps the moving tiles would become. Both together painted the whole ring red.
