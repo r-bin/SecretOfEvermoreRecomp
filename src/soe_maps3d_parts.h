@@ -21,7 +21,21 @@ float M3dAngleOf(const M3dVertex *v, float normal[3]);
 void M3dPartsFind(const M3dWorld *w, M3dModel *m, M3dShow show);
 /* The colour each triangle gets over its paint. bones: all of them, by how they lie; else only what is marked. */
 void M3dPartsTone(const M3dWorld *w, M3dModel *m, int bones, M3dShow show, uint64_t stamp);
+/* Which cells such parts are drawn in, all of the room's: 1 BG1, 2 BG2, kM3dGoneFace: one is a face somebody made; stands: a widget is among them; drawn1: where BG1 draws anything. After M3dPartsFind with a model of the whole room; `off`: 1 << kM3dWidget and so on. */
+enum { kM3dGoneFace = 16 };
+void M3dPartsGone(const M3dWorld *w, const M3dModel *m, unsigned off, const uint8_t *drawn1, uint8_t *gone, uint8_t *stands);
 uint32_t M3dSlantColour(M3dSlant slant);
 enum { kM3dAdornsColour = 0xA868E8, kM3dWidgetColour = 0xF08A24, kM3dRoofsColour = 0x24D3C0 };
+
+/* ---- soe_maps3d_bare.c: the room without them. Found once; then M3dWorldUpdate reads the copy of the game's memory, where plain ground lies in their place. */
+
+void M3dBareFind(const M3dWorld *w, const M3dModel *m, unsigned off, const uint8_t *ram, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, const uint16_t *cgram);
+int M3dBareKnows(int room, unsigned off);
+void M3dBareForget(void);
+const uint8_t *M3dBareRam(const M3dWorld *w, const uint8_t *ram);
+void M3dBareWays(M3dWorld *w);
+/* What one might do in such a cell (M3dBareCell); what its graphic was, for the faces of it that are still built. */
+int M3dBareWay(const M3dWorld *w, int cell);
+int M3dBareSays(const M3dWorld *w, int layer, int cell);
 
 #endif

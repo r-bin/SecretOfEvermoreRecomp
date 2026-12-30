@@ -665,6 +665,31 @@ static void ReadSprites(int hud_line);
 
 static float s_level;            /* the floor the camera of the frame before stood on */
 
+static int Measured(const uint8_t *ram)
+{
+    return M3dWorldUpdate(&s_world, s_now.room, ram, s_now.vram, s_now.tiles1, s_now.tiles2, s_now.cgram, s_now.shift_x, s_now.shift_y);
+}
+
+/* The room's shape; with decoration or widgets hidden, that of the room without them (soe_maps3d_bare.c). */
+static int UpdateWorld(int every)
+{
+    static unsigned was;
+    const unsigned off = !every ? 0 : (Adorns() == kM3dPartHidden ? 1u << kM3dAdorns : 0) | (Widgets() == kM3dPartHidden ? 1u << kM3dWidget : 0);
+    if (off != was) M3dBareForget(), s_world.room = -1, was = off;
+    if (!off) return Measured(g_ram);
+    const uint8_t *bare = M3dBareKnows(s_now.room, off) ? M3dBareRam(&s_world, g_ram) : NULL;
+    if (!bare) {      /* measured once with all that is in it, to see what is part of what */
+        M3dBareForget(), s_world.room = -1, s_world.nodes = 1, s_world.flat = 0, s_world.view = kM3dArt;
+        if (!Measured(g_ram) || !M3dWorldModel(&s_world, &s_world_model, s_now.vram, s_now.tiles1, s_now.tiles2, &s_now.colours, 0, 0, s_world.w, s_world.h)) return 0;
+        M3dPartsFind(&s_world, &s_world_model, (M3dShow){ kM3dPartNormal, kM3dPartNormal, kM3dPartNormal });
+        M3dBareFind(&s_world, &s_world_model, off, g_ram, s_now.vram, s_now.tiles1, s_now.tiles2, s_now.cgram);
+        s_world.room = -1, bare = M3dBareRam(&s_world, g_ram);
+    }
+    const int known = Measured(bare ? bare : g_ram);
+    if (known && bare) M3dBareWays(&s_world);
+    return known;
+}
+
 /* The model this frame shows; 0 leaves the frame to the game. */
 static int UpdateModel(void)
 {
@@ -693,8 +718,7 @@ static int UpdateModel(void)
     const int north = dist > 0 ? (int)fmaxf(112.0f, ceilf(112.0f * far_scale) + 32.0f) : 112;
     const int part[4] = { all ? 0 : s_now.scroll_x - extra - side, all ? 0 : s_now.scroll_y - north, all ? 0x7FFF : s_now.scroll_x + 256 + extra + side, all ? 0x7FFF : s_now.scroll_y + kLines + 72 };
     for (int k = 0; k < 4; k++) s_world.soon[k] = part[k] + (k < 2 ? -kSoon : kSoon);
-    const int world = (every || light || level || View() != kM3dArt || Collision()) &&
-                      M3dWorldUpdate(&s_world, s_now.room, g_ram, s_now.vram, s_now.tiles1, s_now.tiles2, s_now.cgram, s_now.shift_x, s_now.shift_y) &&
+    const int world = (every || light || level || View() != kM3dArt || Collision()) && UpdateWorld(every) &&
                       GridIsShown(g_ram[kCellsW], W(kCellsW + 2), s_on == s_now.room);
     s_on = world ? s_now.room : -1;
     if (Log() && s_world.measured != before)

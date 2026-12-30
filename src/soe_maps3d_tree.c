@@ -114,7 +114,7 @@ void M3dTreesGround(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, ui
     for (int c = 0; c < cells && s_trees; c++) if (s_of[c]) s_ground[c] = GroundOf(w, c, often, vram, tiles1, tiles2, cgram);
 }
 
-int M3dTreeAt(int cell) { return s_trees && s_of[cell]; }
+int M3dTreeAt(int cell) { return s_trees ? s_of[cell] : 0; }
 
 /* 1: a tree's dot, *under the ground behind it. 0: none. */
 int M3dTreeDot(const M3dWorld *w, const uint16_t *vram, uint32_t tiles2, int x, int y, int one, int two, int *under)

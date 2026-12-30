@@ -20,6 +20,9 @@ const M3dRough *M3dEndlessOf(int room)
 /* The last turn to the north does not go round any more: there the map's own country begins. */
 static int NorthIsReal(const M3dRough *l, const uint8_t *ram) { return ram[kTurns] >= l->v || W(ram, kBoyRow) < l->y0; }
 
+/* North of the turns there is desert again and not what the map holds there: the temples' faces stood in the sand unseen and threw their shadows on it. */
+int M3dEndlessTurned(const M3dRough *l, const uint8_t *ram) { return l && !NorthIsReal(l, ram); }
+
 /* Whose cell of the map this one is, and -1 where there is none. `cw`, `ch`: the map; `x` may lie beyond it. */
 int M3dEndlessCell(const M3dRough *l, const uint8_t *ram, int cw, int ch, int x, int y)
 {

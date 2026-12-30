@@ -98,9 +98,15 @@ export function marked(b: Body, book: Book): Finding[] {
         return { rule: 'canopy', at: r, ground: r, size: at.size * CELL * CELL, from: 0, to: 0, severity: 'B', says: `${n} pieces of ${says}, ${all} are canopy by their drawing: hidden or see-through it shows the wrong thing${list.length > 1 ? `; in ${list.length - 1} more places` : ''}` } as Finding;
     });
 }
+/** The cells of one flat colour that go on to the map's edge, or are as many as a cave: the nothing round the room, no shadow (src/soe_maps3d_tiles.c, Nothing). */
+function nothing(b: Body, says: (layer: number, cell: number) => unknown): Set<number> {
+    const w = b.cells.w, dark = (i: number): boolean => says(0, i) === 'kSaysShade' || says(1, i) === 'kSaysShade';
+    return new Set(patches(w, b.cells.h, dark).filter(p => p.length > 64 || p.some(i => i < w || i >= w * (b.cells.h - 1) || i % w === 0 || i % w === w - 1)).flat());
+}
 /** Is each piece tagged as what it is (docs/renderer/bones.md, The parts of a room)? A wall or stairs taken for decoration vanish with it, a gourd taken for the room stays when things are hidden. */
 export function mistagged(b: Body, book: Book): Finding[] {
     const w = b.cells.w, v = b.at, name = (h: number): string => h.toString(16).padStart(8, '0'), wrong = new Map<string, Map<number, number>>(), all = new Map<string, number>();
+    const said = (layer: number, i: number): ReturnType<typeof saysOf> | undefined => { const e = book.get(name(b.cells.hash[layer][i])); return e && saysOf(e); }, outside = nothing(b, said);
     for (let t = 0; t < b.triangles; t++) {
         const sheet = b.meshOf[t], c = t * 18, part = b.part[t];
         if (![0, 1, 2, 7].includes(sheet) || part < PART.bone || part > PART.widget || (b.drifts && sheet === 1)) continue;
@@ -111,6 +117,7 @@ export function mistagged(b: Body, book: Book): Finding[] {
         const cell = Math.floor(row / CELL) * w + Math.floor(x / CELL), front = b.cells.hash[0][cell], over = sheet === 1 || (sheet > 1 && front !== EMPTY && b.map.cover[Math.floor(row / NODE) * b.map.w + Math.floor(x / NODE)] > 0);
         const e = book.get(name(over && front !== EMPTY ? front : b.cells.hash[1][cell])), says = e && saysOf(e);
         if (!e || !says) continue;
+        if (says === 'kSaysShade' && !outside.has(cell)) continue;      // a shadow is part of what throws it
         const thing = says === 'kSaysAdorns' || says === 'kSaysStands', key = `${e.thing}|${thing ? 'a thing' : 'the room'}|${part === PART.bone ? 'the room' : part === PART.widget ? 'a widget' : 'decoration'}`;
         all.set(e.thing, (all.get(e.thing) ?? 0) + size);
         if (thing === (part !== PART.bone)) continue;
@@ -122,15 +129,6 @@ export function mistagged(b: Body, book: Book): Finding[] {
         if (size < CELL * CELL * 2 || size < all.get(thing)! * 0.1) return [];
         const list = patches(w, b.cells.h, i => at.has(i)).sort((p, q) => q.length - p.length), r = around(list[0], w);
         return [{ rule: 'part', at: r, ground: r, size: Math.round(size), from: 0, to: 0, severity: size >= CELL * CELL * 6 ? 'B' : 'C', says: `${thing} is ${is}, and ${Math.round(size * 100 / all.get(thing)!)} % of it is told as ${told}: hidden, the wrong things go or stay${list.length > 1 ? `; in ${list.length - 1} more places: ${list.slice(1, 6).map(p => around(p, w).slice(0, 2).join(',')).join(' ')}` : ''}` } as Finding];
-    });
-}
-/** The room with its decoration and its widgets hidden: plain paint where each stood. `b`: that room. A grey plug is what the program lays where it finds no plain ground near. */
-export function plugs(b: Body): Finding[] {
-    const { s } = asDrawn(b), grey = (i: number): boolean => s.tri[i] >= 0 && b.part[s.tri[i]] === PART.plug, W = Math.ceil(b.w / 8), H = Math.ceil(b.h / 8), n = new Uint8Array(W * H);
-    for (let i = 0; i < s.tri.length; i++) if (grey(i)) n[Math.floor(Math.floor(i / b.w) / 8) * W + Math.floor(i % b.w / 8)]++;
-    return patches(W, H, i => n[i] >= 16).filter(p => p.length >= 4).map(p => {
-        const xs = p.map(i => i % W * 8), ys = p.map(i => Math.floor(i / W) * 8), x = Math.min(...xs), y = Math.min(...ys), r: Rect = [x, y, Math.max(...xs) - x + 8, Math.max(...ys) - y + 8], size = p.reduce((sum, i) => sum + n[i], 0);
-        return { rule: 'bare', at: r, ground: r, size, from: 0, to: 0, severity: size >= 1024 ? 'B' : 'C', says: 'with decoration and widgets hidden a grey patch is left here: no plain ground is painted near' } as Finding;
     });
 }
 const around = (patch: number[], w: number): Rect => {

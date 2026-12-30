@@ -54,6 +54,7 @@
 { 0x61, kRoughHeaven, 0, 0, 768, 176, 0 },   /* the sky over the towers and the logo on it: no lamp on them */
 { 0x21, kRoughHeaven, 64, 64, 112, 108, 0 },   /* the cave's dark: no mist and no lamp in it */
 { 0x27, kRoughFlat, 96, 224, 672, 656, 0 },   /* the ground between them */
+{ 0x27, kRoughFlat, 160, 144, 240, 176, 0 },   /* a rib cage: a wedge of cracked floor 12 high stood behind it */
 { 0x27, kRoughFlat, 624, 640, 704, 688, 0, 1 << 2 | 1 << 3 },   /* ribs half in the leaves */
 { 0x27, kRoughPit, 96, 224, 672, 656, 56, 1 << 1 | 1 << 3 | 1 << 4 },   /* pits full of bones */
 { 0x27, kRoughFlat, 368, 112, 432, 208, 0 },   /* below the great skull's tusks */

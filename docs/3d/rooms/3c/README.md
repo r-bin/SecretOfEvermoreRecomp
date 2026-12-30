@@ -13,5 +13,4 @@ Some fourteen small caves with pools of lava, joined by narrow tunnels, and one 
 | Walls end at | 78, 94, 62 |
 | Floors at | 0 |
 | Decoration | cracks<br>bones<br>glow of the lava |
-| Parts said by hand | bone except what is named: the edges of the ridges and of the crust are rock |
 <!-- end of facts -->

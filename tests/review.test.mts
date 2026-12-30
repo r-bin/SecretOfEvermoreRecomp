@@ -12,7 +12,8 @@ import { batches, broken, changesOf, statesOf, toggle, type Change, type Decoded
 import { STEP, behind, closed as shutFor, crossings, enter, everywhere, flood as onPlanes, form, passes, type Crossing } from '../tools/renderer/review/planes.mts';
 import { borders } from '../tools/renderer/review/border.mts';
 import { ravines } from '../tools/renderer/review/ravine.mts';
-import { asked, canopies, marked, mistagged, otherwise, plugs, thickets, type Book } from '../tools/renderer/review/tiles.mts';
+import { asked, canopies, marked, mistagged, otherwise, thickets, type Book } from '../tools/renderer/review/tiles.mts';
+import { plugs, remains } from '../tools/renderer/review/bare.mts';
 import { plumb, tunnels, type Measured } from '../tools/renderer/review/tunnels.mts';
 import type { Entry } from '../tools/renderer/tiles/book.mts';
 
@@ -290,5 +291,27 @@ test('a piece of the room told as decoration, and a thing told as the room', () 
 test('hidden things leave plain ground: a grey plug is told, paint is not', () => {
     const room = (part: number): number => { const b = Room.sound().level4(0, 120, 130, 160, 170, 0.5).body(); b.part.fill(part, b.triangles - 2); return plugs(b).length; };
     assert.equal(room(5), 1); assert.equal(room(6), 0); assert.equal(room(1), 0);
+});
+test('hidden things leave the ground of the place: a dark spot, an edge, a stump and a floor that moved are told', () => {
+    const with_ = Room.sound().front(3, 120, 168, 152, 0, 24).level4(3, 120, 120, 168, 152, 24).body(), first = Room.sound().body().triangles;
+    with_.part.fill(3, first);
+    // Without the thing: `paint` where it stood, on even ground.
+    const without = (paint: number, r = Room.sound(), at = [120, 96, 48, 56], tile = 7): Body => {
+        const b = r.body(), t = b.textures[0];
+        for (const x of [with_.textures[0], t]) x.dots.fill(0xFF606060);
+        for (let y = at[1]; y < at[1] + at[3]; y++) for (let x = at[0]; x < at[0] + at[2]; x++) t.dots[(y - t.y) * t.w + x] = paint, b.cells.hash[1][(y >> 4) * b.cells.w + (x >> 4)] = tile;
+        return b;
+    }, says = (b: Body): string => remains(with_, b).map(f => f.says).join('; ');
+    assert.equal(says(without(0xFF606060)), '');
+    assert.match(says(without(0xFF101010, undefined, [136, 112, 16, 32])), /^with decoration and widgets hidden the ground here has another colour than all of it around: 512 dots/);
+    assert.match(says(without(0xFF6A6A6A, undefined, [128, 112, 32, 32])), /^with decoration and widgets hidden the ground ends in a straight edge here/);
+    assert.equal(says(without(0xFF6A6A6A, undefined, [128, 112, 32, 32], 0)), '', 'where the artist put the same two side by side');
+    assert.match(says(without(0xFF606060, Room.sound().front(0, 136, 144, 144, 0, 8).level4(0, 136, 136, 144, 144, 8))), /^with decoration and widgets hidden a stump is left standing here/);
+    const sunk = without(0xFF606060);
+    sunk.map.level = sunk.map.level.map(() => -32);
+    assert.match(says(sunk), /the floor lies at -32 here, and at 0 with them/);
+    const hidden = without(0xFF606060, Room.sound().level4(3, 120, 120, 168, 152, 24));
+    hidden.part[hidden.triangles - 1] = hidden.part[hidden.triangles - 2] = 2;
+    assert.equal(says(hidden), '', 'what is still in the body and hidden is not drawn');
 });
 if (failed) { console.error(`${failed} failed`); process.exit(1); }

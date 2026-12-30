@@ -12,5 +12,8 @@
   "decoration": [
     {"what":"bones on the ground"},
     {"what":"cracks"}
+  ],
+  "except": [
+    {"rule":"inclines","why":"what climbs here are the walls of the pits, and they must be upright; the banks round the yard are slopes"}
   ]
 }

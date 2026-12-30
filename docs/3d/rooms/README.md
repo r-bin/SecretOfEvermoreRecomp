@@ -77,7 +77,7 @@ What a biome and a tag ask for: [biomes.md](../biomes.md). The room as one pictu
 | [`3E`](3e/README.md) | Four caves with pipes | volcano | cave several pipes | 60 | 0 -8 |
 | [`3F`](3f/README.md) | The pipe creature’s cave | volcano | cave boss pipes lava | 72 | 24 |
 | [`40`](40/README.md) | A crossing between cliffs | swamp | water bridge cliffs night | 46 62 94 | 0 |
-| [`41`](41/README.md) | The jungle at the foot of a rock | jungle | canopy cliffs night | 38 | 0 |
+| [`41`](41/README.md) | The jungle at the foot of a rock | jungle | canopy cliffs night | 48 96 | 0 |
 | [`42`](42/README.md) | Station: the furnace hall | indoor | hall machines pipes beam | 68 | 4 |
 | [`43`](43/README.md) | Station: the console room | indoor | hall machines beam | 96 | 0 |
 | [`44`](44/README.md) | Station: the dark greenhouse | indoor | maze machines pipes beam dark | 96 144 | 0 |

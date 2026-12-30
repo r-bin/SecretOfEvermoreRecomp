@@ -90,8 +90,21 @@ How it is told, in this order:
 
 A piece told wrong has wrong words: `tiles.mts <room>@<x>,<y>` names the graphic, `tiles.mts say` corrects it, then `index` and a build. `review.mts` measures it (rule `part`).
 
-**Hidden, a part leaves plain ground.** What was only paint there, a rug or a stain, goes, and the surface below it gets the paint of the nearest plain floor cell; paint on a wall gets that of the same row. What stood leaves the
-floor it stood on. Only without plain ground within 14 cells there is a grey plug (rule `bare`): no magenta, that is for faults. In a tuft's tile the sand round the blades goes too, so the whole cell is laid anew.
+A thing takes what is one with it along: its painted shadow (`shade`), the crown on its trunk, the threshold and the dark inside of a hut. So one hut is one part, from the tip to the feet of its tusks. Three things are never part of a
+thing: the bottom of a pit and the dark below its wall, a level top that BG2 paints below an empty front tile, and the black round a room (dark cells that reach the map's edge, or more than 64 of them).
+
+A face (faces.md) that says its `part` keeps it, so a stall goes with its awning. Any other is a thing when a thing is drawn where it stands, on the layer it takes its paint from: a wall behind a palm is painted from BG2 and stays. A side
+shows no paint of the game; it goes with the thing within whose bounds it lies. What a face of the room itself (`"part": "bone"`) is painted from stays, also below a hidden fence: the arena's bricks (`0x1D`).
+
+**Hidden, a part leaves plain ground**, as if it had never stood there (owner, 2026-12-30). A hidden thing is no hole to be patched but a map object in one more state (`src/soe_maps3d_bare.c`): in a copy of the game's memory its cells get
+the tiles this room has in such a place, and the room is measured again. So height, paint, light, waves, shadows and mirror images follow by themselves, and with everything shown none of it runs.
+
+1. **Which cells:** those the named parts cover, on each layer for itself, and what is one with them. What BG2 has below them was often never made to be seen (a black square under a doorway): it counts only where it goes on from the ground beside.
+2. **Which ground:** that of the nearest cell beside the thing, floor, liquid, wall, or a piece of something larger. Sideways is nearer than up and down, for what stands before a wall is wall in its rows and floor at its feet.
+3. **Which tile:** of that kind the one that lies beside such neighbours elsewhere in the room, nearest first, from the border inwards. A herb or a skull painted together with its ground gets the floor its own dots agree with.
+4. **The floors keep their heights.** A line that names a floor, a slope or a cliff holds although a thing stands on its point; a line that names the thing itself (how high its porch is) does not.
+
+A place that comes out wrong has, nearly always, a graphic with wrong words beside it. Only where nothing of the room fits is there a grey plug. `review.mts` measures all of it (rule `bare`, [reviewing.md](../3d/reviewing.md)).
 
 ## What a five looks like here
 

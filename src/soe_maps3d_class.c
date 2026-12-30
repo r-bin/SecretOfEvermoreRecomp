@@ -281,7 +281,7 @@ static int OpenBy(M3dWorld *w, uint16_t *ways, int node)
 
 /* How high the floors lie, as the room is in its first state (soe_maps3d_objects.c). An open gate joins two places, and one of them rose or sank for whoever came back, away from the lines
  * and shapes that were written for the room as it is at first. */
-void M3dLevels(M3dWorld *w, int room)
+static void FirstLevels(M3dWorld *w, int room)
 {
     const int gw = w->nodes_w, n = gw * w->nodes_h;
     int other = 0;
@@ -305,6 +305,13 @@ void M3dLevels(M3dWorld *w, int room)
         OpenedLevels(w, then);
     } else Levels(w, room);
     free(now), free(then);
+}
+
+void M3dLevels(M3dWorld *w, int room)
+{
+    M3dBareShut(w);
+    FirstLevels(w, room);
+    M3dBareOpen(w);
 }
 
 /* ---- classes ---------------------------------------------------------------------------------- */

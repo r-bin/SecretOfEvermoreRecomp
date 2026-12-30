@@ -38,9 +38,10 @@ typedef struct M3dTile {
 extern const M3dTile kM3dShoreTile;      /* water and shore in one tile, found and not described */
 extern const M3dTile kM3dTarTile;        /* the same for tar: a liquid only where it has the tar's colour */
 const M3dTile *M3dTileOf(uint32_t graphic);   /* NULL: nobody did */
-/* What docs/3d/tiles/ says a graphic is: level floor, an upright wall, else a piece of the room; what adorns it; what stands in it. Nothing: canopy, or nobody said. */
-enum { kSaysNothing, kSaysFloor, kSaysWall, kSaysRoom, kSaysLeaves /* of a thicket */, kSaysRoots /* the bank at its foot */, kSaysAdorns, kSaysStands };
+/* What docs/3d/tiles/ says a graphic is: level floor, an upright wall, else a piece of the room; what adorns it; what stands in it; a painted shadow. Nothing: canopy, or nobody said. */
+enum { kSaysNothing, kSaysFloor, kSaysWall, kSaysRoom, kSaysLeaves /* of a thicket */, kSaysRoots /* the bank at its foot */, kSaysAdorns, kSaysStands, kSaysShade, kSaysCrown };
 int M3dSays(uint32_t graphic);
+int M3dHangsOn(uint32_t graphic);                /* it hangs, and is one with what stands below it: a palm's leaves on their trunk */
 int M3dHangs(uint32_t graphic);                /* one walks beneath it and is hidden: leaves, a crown, an awning */
 
 struct M3dWorld;
@@ -213,6 +214,7 @@ typedef struct M3dWorld {
     uint8_t *hung;               /* per cell: 1, BG1's graphic is canopy; 2, BG2's (M3dHangs). For naming parts; the shape goes by tile1 and tile2 */
     int again;                   /* measured before in this visit */
     int storeys;                 /* lines say how high its storeys lie: its gaps are the shafts between them (M3dLevels) */
+    int turned;                  /* an endless ground whose north is its south again: what is described there is not there (M3dEndlessTurned) */
     int apart;                   /* BG1 has a scroll of its own in this room: its cells do not lie over BG2's */
     int veil;                    /* BG1 is darkness over the picture, nothing of it is in the room */
     int outdoors, sunny;         /* no ceiling over it; and the picture is not one of the night */
@@ -261,6 +263,7 @@ float M3dRodsHang(float px, float py, float pz, float nx, float ny, float nz);
 
 /* Reads the room; 0 when WRAM holds none. Shapes are measured again when the grid or the set of moving graphics changed. */
 const M3dRough *M3dEndlessOf(int room);      /* the ground without an end in this room, or NULL */
+int M3dEndlessTurned(const M3dRough *l, const uint8_t *ram);      /* 1: the shapes the map has north of the turns are not there now */
 int M3dEndlessCell(const M3dRough *l, const uint8_t *ram, int cw, int ch, int x, int y);
 int M3dEndlessShift(const M3dRough *l, const uint8_t *ram, int middle_x, int middle_y);
 int M3dEndlessNear(int at, int middle, int turn);
@@ -288,6 +291,13 @@ void M3dTunnels(M3dWorld *w);
 enum { kM3dOther = 1, kM3dLooks = 2 };
 void M3dChanged(const uint8_t *wram, int cells_w, int cells_h, uint8_t *changed, uint16_t *first);
 void M3dShutToo(const M3dWorld *w, uint8_t *news);
+int M3dBareCell(const struct M3dWorld *w, int cell);      /* soe_maps3d_bare.c: something is hidden here, and the cell has other tiles for that */
+int M3dBareFace(const struct M3dWorld *w, float x, float row);      /* a hidden thing's face is seen there */
+void M3dBareShut(M3dWorld *w);       /* round what finds the floors' heights: they stay as they are with the thing, and where it stood it is as high as beside it */
+void M3dBareOpen(M3dWorld *w);
+int M3dBareLine(const M3dRough *line);      /* a room's line that speaks of a hidden thing */
+void M3dBareShape(M3dWorld *w);      /* what a shape says of the thing (a porch above the water) gives way to what it says of the ground beside it */
+void M3dBareChanged(const uint8_t *wram, int cells, uint8_t *changed, uint16_t *first);      /* soe_maps3d_bare.c: a thing that is hidden counts as such an object */
 int M3dCleared(const M3dWorld *w, int node);
 void M3dClearShape(M3dWorld *w);
 void M3dClearCover(M3dWorld *w, uint8_t *hangs);      /* soe_maps3d_tunnel.c: each plane's own floor where people pass over and under each other; the last thing measured */

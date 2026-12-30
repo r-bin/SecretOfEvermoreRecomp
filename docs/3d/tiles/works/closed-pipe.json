@@ -13,7 +13,7 @@
     "1ad2bafe": {"says":"middle of the shell with a seam and two clamps, at the pipe's end","no":[4489],"game":"front layer, over people, shut","beside":["b4c4d890","f3201b73","615cf5ae","e725302a"]},
     "38dd211c": {"says":"far edge of the shell, a thin rim, rust below","no":[4481],"game":"front layer, over people, shut","beside":["e725302a","07108432","e812d6c1","b4c4d890"]},
     "3bccf3db": {"says":"shell of a pipe going south, lit left side with a clamped seam","no":[4484],"game":"both layers, shut","beside":["5786ee5c","e9daea5e"]},
-    "40fa1679": {"says":"foot of the pipe on the ground, dark brown with a row of rivets, open below","is":"fixture","no":[4496],"game":"both layers, over people, shut","beside":["5de318c1","f3201b73"]},
+    "40fa1679": {"says":"foot of the pipe on the ground, dark brown with a row of rivets, open below","is":"ground","no":[4496],"game":"both layers, over people, shut","beside":["5de318c1","f3201b73"]},
     "476724c6": {"says":"side of the lit part, the shell fading into brown dark","no":[4488],"game":"both layers, over people, shut","beside":["07108432","5de318c1","e725302a"]},
     "5786ee5c": {"says":"shell of a pipe going south, brightly lit left side","no":[4478],"game":"both layers, shut","beside":["884fa142","3bccf3db","57fd7e38"]},
     "57fd7e38": {"says":"round head of a closed pipe going south, left curve, the flange of the half pipe that ends in it behind","no":[2096],"game":"both layers, over people, shut","beside":["a422aa3a","5786ee5c"]},

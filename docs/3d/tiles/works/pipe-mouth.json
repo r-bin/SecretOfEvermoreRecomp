@@ -15,7 +15,7 @@
     "7e052bd1": {"says":"shell above the mouth where it comes out of the rock, middle, lit below","is":"canopy","form":"pipe","no":[4491],"game":"both layers, hides people, open and shut","beside":["65ff76ea","3e315ef5","105cdbcc"]},
     "833abc13": {"says":"shell above the mouth, right, dark, the rim beginning in the lower corner","is":"canopy","form":"pipe","no":[2104],"game":"front layer, over people, shut","beside":["105cdbcc","8def47fc","3e315ef5"]},
     "8def47fc": {"says":"rim of the mouth, upper right curve, open below","is":"canopy","form":"hang","no":[2110],"game":"front layer, over people, shut","beside":["833abc13","e86e04f5","941e7075"]},
-    "941e7075": {"says":"the even near-black dark inside the mouth; also laid under pipes where nothing is","material":"shadow","no":[2078],"game":"both layers, open and shut","beside":["b1cefc18","105cdbcc","b3bd8593","8def47fc"]},
+    "941e7075": {"says":"the even near-black dark inside the mouth; also laid under pipes where nothing is","material":"shadow","no":[2078],"game":"both layers, open and shut","beside":["b1cefc18","105cdbcc","b3bd8593","8def47fc"],"is":"ground"},
     "b3bd8593": {"says":"rim of the mouth, upper left curve, open below","is":"canopy","form":"hang","no":[2108],"game":"front layer, over people, shut","beside":["f753496f","a49fd501","941e7075"]},
     "bdd8f12a": {"says":"the way into the mouth: only a dot of the rim overhead, the rest open","is":"canopy","form":"hang","no":[2109],"game":"front layer, hides people, open"},
     "f753496f": {"says":"shell above the mouth, left, brightly lit, the rim beginning in the lower corner","is":"canopy","form":"pipe","no":[2102],"game":"front layer, over people, shut","beside":["105cdbcc","b3bd8593","65ff76ea"]}

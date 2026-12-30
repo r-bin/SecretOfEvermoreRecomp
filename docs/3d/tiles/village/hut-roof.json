@@ -1,6 +1,6 @@
 {
   "says": "Roof of a round hut from outside: a tall bell of yellow straw running down from its tip on all sides, below it a wide dark red-brown brim with a ragged hem; it hides who walks behind the hut",
-  "is": "ground",
+  "is": "fixture",
   "material": "straw",
   "use": "roof",
   "form": "dome",

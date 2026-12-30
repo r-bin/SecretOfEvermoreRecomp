@@ -29,7 +29,7 @@ Handed to the owner on 2026-12-30; an answer goes into [owner-rules.md](owner-ru
 | O2 | `0x17` | Is this a 10? | **Answered 2026-12-30:** 8 to 9; four things to the 10 (owner-rules). **Repaired 2026-12-30; second look the same day: the mesh is a 10.** Struck off |
 | O3 | `0x3E`, `0x3D` | Pipes and their crossings | **Answered 2026-12-30:** crossings look awful: straight through instead of below; whole pipes hollow; the double pipe looks weird. **Repaired the same day** ([pipes.md](../renderer/pipes.md)): **second look the same day:** one object looks weird (a whole pipe between railings with square holes), ripples lie on top while one walks through a tunnel, the mirror image in a whole pipe is odd towards the south |
 | O4 | `0x0A` `0x1D` `0x1E` `0x4C` `0x06` `0x0B` `0x1B` `0x4D` | Are the faults named on 2026-12-28 gone? | Too vague for the owner: asked again with pictures and one question each. **`0x0A` answered 2026-12-30:** no: stalls open like holes, poles broken, a scrap floats beside a wagon, cages and southern roofs flat, a door broken ([owner-rules.md](owner-rules.md)). Repaired; **second look the same day: perfect**, but the southern houses cannot be seen. **`0x1E`, `0x1D`, `0x4D` answered 2026-12-30:** points in owner-rules; all three repaired the same day. **`0x1E` second look: very good;** left: unseen old tiles hide the Boy under the torch and in the passage, the southern wall, light. `0x1D` and `0x4D` wait for a second look. `0x1B`: the game froze there; repaired the same day, it was the script evaluator and not the 3D maps ([bugs-and-todos.md](../bugs-and-todos.md) §2): **looked at 2026-12-30:** many false shadows, probably because the room goes round. `0x4C` `0x0B` `0x06` wait for an answer |
-| O5 | `0x33`, `0x25` | Widgets hidden: does the hut go too? | **Answered 2026-12-30:** yes, all of it, with its doorway’s dark and its shadow; what stays today belongs to the hut. Repair open |
+| O5 | `0x33`, `0x25` | Widgets hidden: does the hut go too? | **Answered 2026-12-30:** yes, all of it, with its doorway’s dark and its shadow; what stays today belongs to the hut. **Repaired the same day** ([bones.md](../renderer/bones.md)), waits for the owner |
 | O6 | `0x3F` | A southern wall as high as the northern would hide a strip of lava that 2D shows. The wall, or the lava? | **Answered 2026-12-30:** the wall; walls have their authentic size always. And the floor of pipes in `0x3F` should show its rounds a little. Repair open |
 
 ## Rooms
@@ -53,10 +53,10 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 | Room | What it is | Before | Reviewed | Repaired | Works | What is left |
 |---|---|---|---|---|---|---|
 | `0x38` | The jungle’s maze of thickets | 2 / 14 | no, 2 / 4 | – | – | thickets and rooty banks nearly flat; weeds flat; crowns of palms |
-| `0x33` | A hut in the jungle | 1 / 1 | no, 3 / 4 | – | – | hidden widgets leave the hut’s door; stripes under the flowers; thickets flat |
+| `0x33` | A hut in the jungle | 1 / 1 | no, 3 / 4 | 12-30 | – | a few level edges at the clearing’s northern rim when the hut is hidden |
 | `0x34` | Inside the hut | – | no, 3 / 4 | – | – | the northern wall 76 high, the others 32 |
 | `0x5C` | The raptors’ clearing | 0 / 5 | no, 3 / 4 | – | – | a weed becomes a wedge when the fight shuts the way out; thickets flat |
-| `0x25` | The village | 13 / 32; cliffs even canopy | no, 2 / 3 | – | – | the ledge of rock at 540..700,430..535 looks like plain ground |
+| `0x25` | The village | 13 / 32; cliffs even canopy | no, 2 / 3 | 12-30 | – | the ledge of rock at 540..700,430..535 looks like plain ground; behind the western hut (280,380) the bank stands a tile too far south when huts are hidden |
 | `0x51` | Inside nine huts | 12 / 39; there | no, 2 / 2 | – | – | nine huts: straight northern front, black gap, slabs instead of a round wall |
 | `0x26` | A small clearing with three gourds | 0 / 1; canopy | no, 3 / 3 | – | – | leaves missing round the southern gourd, 96,208 |
 | `0x5B` | Where the jungle ends in sand | 3 / 6; cliffs carried | no, 3 / 4 | 12-30 | – | from 656,632 a corner of rock pokes through the leaves; two dark slivers in the pool, 785,426; words (C) |
@@ -66,8 +66,8 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 | `0x17` | Bone galleries in three storeys | 3 / 8; apart | 8 to 9 of 10 (owner) | 12-30, all four points | – | the owner’s verdict; a dotted triangle of light in a spine’s shadow, 128..150,240..272 (C); 4060 of 4096 faces used |
 | `0x18` | The lair of the great insect | 0 / 2; round apart | no, 2 / 4 | 12-30 | – | hidden, grey scraps stay where the insect was (C); the light of the two holes is yellow-green, white in 2D (C) |
 | `0x5A` | A ledge above a river | 0 / 0; there | no, 3 / 4 | 12-30 | – | the thickets still lie flat (as in `0x36`); the launch ring is told as one body with the cliff (C) |
-| `0x41` | The jungle at the foot of a rock | 0 / 4; cliffs | no, 3 / 3 | – | – | leaves drift over the way out in the southwest and hide the gourd at 480,496; rock lies flat |
-| `0x27` | The bone yard | 0 / 14; inclines even | no, 4 / 4 | – | – | the pits’ bottoms are told as widgets |
+| `0x41` | The jungle at the foot of a rock | 0 / 4; cliffs | no, 3 / 3 | 12-30 | – | the program leaves 29 findings, most of them usual forms measured while this rock lay flat; leaves drift over the way out in the southwest |
+| `0x27` | The bone yard | 0 / 14; inclines even | no, 4 / 4 | 12-30 | – | a second block behind each crystal; with widgets hidden the crown of the great skull stays (C) |
 | `0x69` | The stepped rock temple in the jungle | 5 / 26; height cliffs even carried there | no, 4 / 5 | – | – | floors of terraces are told as decoration; hidden, slits stay |
 | `0x52` | Snow mountains with a crater | 0 / 6; height | yes, 4 / 5 | – | – | in the wide picture the neighbour mountain is cut into blocks |
 | `0x50` | A still picture | – | – | 12-30, 4 / 5 by its builder | – | heads up to 5 dots off |
@@ -79,7 +79,7 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 | `0x3D` | Green pipes above the lava | 26 / 57 | no, 4 / 5 | 12-30 | – | crossings, hollow pipes (O3); left: the grates that open in the half pipes lie up the far wall |
 | `0x3E` | Four caves with pipes | 5 / 25; cliffs apart | no, 3 / 5 | 12-30 in part | – | double pipes are two tubes (O3); left: the black outside is told as a widget; no southern wall |
 | `0x3F` | The pipe creature’s cave | 0 / 1; apart | no, 4 / 5 | – | – | bursts on the creature tear its head open; no southern wall (O6) |
-| `0x36` | The first clearing, with a launch ring | 1 / 2 | no, 3 / 5 | – | – | thickets in the south and east flat |
+| `0x36` | The first clearing, with a launch ring | 1 / 2 | no, 3 / 5 | 12-30 | – | thickets and herbs stand by themselves now; the ring has no wall in the east; five lines of sparks to try without |
 
 ### Act 2: the sea, the city, the pyramid
 
@@ -98,7 +98,7 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 | `0x3A` | A court with a launch ring | 0 / 2; upright | – | – | – | |
 | `0x0C` | An inn and a store, two houses on one map | 12 / 23; apart | – | – | – | |
 | `0x1C` | A court with a colonnade and a fountain | 4 / 21 | – | – | – | |
-| `0x1B` | The endless desert | 0 / 28; carried apart | – | – | – | the freeze is repaired; the room is not judged yet |
+| `0x1B` | The endless desert | 0 / 28; carried apart | – | 12-30 | – | the shadows of the temples that stood unseen in the sand are gone; a hard edge at column 84 in the far north-east |
 | `0x6B` | Autumn rocks and a waterfall, pieces of a scene | 1 / 23; cliffs | – | – | – | |
 | `0x05` | Autumn undergrowth between a cliff and the sea | 3 / 21; carried | – | – | – | |
 | `0x07` | A river between a wood and grey rock | 1 / 8; cliffs apart there | – | – | – | |
@@ -208,6 +208,9 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 - 2026-12-30: mod *Whole sprites* (off by default): the rest of whoever the 4:3 border cuts, and in grey who is inactive; checked dot by dot against the game’s own over both openings. Without any mod: a figure is shown whole or hidden by something that really stands before it.
 - 2026-12-30: rocks and swamp in: `0x59` `0x5B` `0x67` stand (rims, hollows, cracks, feelers, thickets in one piece); `0x65` `0x66` `0x01` have banks between water and grass, paths that climb to the bridges, hollow stumps, humps as closed half barrels. `flat` at most 0.02 %. All six wait for a fresh reviewer.
 - 2026-12-30: `0x1B`: the map's first column is empty in every other row (the game's camera never shows it), and a wide view made black strips of it. The ground goes on from the second column now. The oasis with its well stands in every turn, as in the game.
+- 2026-12-30: what is hidden leaves plain ground (`soe_maps3d_bare.c`): the room is measured once more without the thing, in a copy of the game's memory. Merged with two repairs: the endless desert was measured anew in every frame (the picture stood still), and water goes on over a hole that was cut out below a hut (`0x01`). With everything shown twelve rooms are the same dot by dot. Left: `0x22` `0x24` black blocks where dark trees stood, `0x0A` caps of the painted traders, `0x67` two pieces of thicket, `0x05` square patches, `0x1D` some flames, words of a dozen things.
+- 2026-12-30: `0x27` has pits with upright walls, `0x41` a cliff of 48 with a step to 96 and two caves. `0x41` is identical in the flat picture, `0x27` differs by 0.60 % at one place (ribs beside a crystal).
+- 2026-12-30: `0x1B`: the faint dark rectangle of the owner's picture was the shadow of the temple in the north: while the desert goes round, sand lies there, and the temple's faces stood in it unseen. They are left out until the last turn (`M3dEndlessTurned`).
 - 2026-12-30: to correct in the review: `floating` counts from 0, so reeds in water at -16 are told as hanging (12 in `0x66`).
 
 ## Next

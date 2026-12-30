@@ -44,12 +44,15 @@ static const struct { uint32_t graphic; uint8_t says; } kSays[] = {
     { 0xFFFFFFFF, kSaysNothing }
 };
 
-int M3dSays(uint32_t graphic)
+static int Says(uint32_t graphic)
 {
     size_t low = 0, high = sizeof kSays / sizeof *kSays;
     while (low < high) { const size_t mid = (low + high) / 2; if (kSays[mid].graphic < graphic) low = mid + 1; else high = mid; }
     return low < sizeof kSays / sizeof *kSays && kSays[low].graphic == graphic ? kSays[low].says : kSaysNothing;
 }
+
+int M3dSays(uint32_t graphic) { const int says = Says(graphic); return says == kSaysCrown ? kSaysNothing : says; }
+int M3dHangsOn(uint32_t graphic) { return Says(graphic) == kSaysCrown; }
 
 static const M3dRough kRough[] = {
 #include "soe_maps3d_rough.inc"
@@ -131,7 +134,8 @@ const M3dRough *M3dRoughOf(int room, int *next)
 {
     LinkLines();
     if (room < 0 || room > 255) return NULL;
-    const int k = *next ? s_after[*next - 1] : s_line[room];
+    int k = *next ? s_after[*next - 1] : s_line[room];
+    while (k && M3dBareLine(&s_rough[k - 1])) k = s_after[k - 1];
     if (!k) return NULL;
     *next = k;
     return &s_rough[k - 1];
@@ -325,8 +329,31 @@ int M3dShapeKnown(int room)
     return 0;
 }
 
+/* One flat colour is the shadow of what stands beside it. Where it goes on to the map's edge, or is as large as a cave, it is the nothing round the room, and part of the room. */
+static void Nothing(M3dWorld *w)
+{
+    enum { kLarge = 64 /* cells */ };
+    const int cw = w->cells_w, n = cw * w->cells_h;
+    int *todo = malloc((size_t)n * sizeof *todo);
+    uint8_t *seen = calloc((size_t)n, 1);
+#define DARK(C) (w->says[0][C] == kSaysShade || w->says[1][C] == kSaysShade)
+    for (int first = 0; todo && seen && first < n; first++) {
+        if (seen[first] || !DARK(first)) continue;
+        int end = 0, edge = 0;
+        todo[end++] = first, seen[first] = 1;
+        for (int k = 0; k < end; k++) {
+            const int c = todo[k], x = c % cw, beside[4] = { x ? c - 1 : -1, x + 1 < cw ? c + 1 : -1, c - cw, c + cw < n ? c + cw : -1 };
+            for (int d = 0; d < 4; d++) if (beside[d] < 0) edge = 1; else if (!seen[beside[d]] && DARK(beside[d])) seen[beside[d]] = 1, todo[end++] = beside[d];
+        }
+        for (int k = 0; (edge || end > kLarge) && k < end; k++) for (int l = 0; l < 2; l++) if (w->says[l][todo[k]] == kSaysShade) w->says[l][todo[k]] = kSaysRoom;
+    }
+#undef DARK
+    free(todo), free(seen);
+}
+
 int M3dShapeRoom(M3dWorld *w, int room)
 {
+    Nothing(w);
     LinkLines();
     const int n = w->nodes_w * w->nodes_h;
     int any = 0;
@@ -383,6 +410,7 @@ int M3dShapeRoom(M3dWorld *w, int room)
             else if (hidden && w->meant[node] & 4) w->beside[node] = (to / w->cells_w * 4 - y) * w->nodes_w + to % w->cells_w * 4 - x;      /* behind a wall */
         }
     }
+    if (any) M3dBareShape(w);
     if (!any || !M3dShapePartly(room)) return any;
     memset(w->meant, 0, (size_t)n);          /* the general rules ask it, too, and mean their own marks */
     w->partly = 1;
@@ -407,11 +435,15 @@ void M3dShapeStands(M3dWorld *w, int room)
         int box[4];
         if (d->room != room || !(d->layers & 32)) continue;
         Reach(w, d, box);
-        for (int y = box[1]; y < box[3]; y++)
-            for (int x = box[0]; x < box[2]; x++) {
-                const float h = HeightAt(d, (float)(x * kM3dNode + kM3dNode / 2), (float)(y * kM3dNode + kM3dNode / 2));
-                if (!isnan(h)) w->level[y * w->nodes_w + x] = h;
-            }
+        int in = 0, bare = 0;      /* one that is nearly all hidden is that of the thing, a plateau with something on it goes on */
+        for (int turn = 0; turn < 2; turn++)
+            for (int y = box[1]; y < box[3]; y++)
+                for (int x = box[0]; x < box[2]; x++) {
+                    const float h = HeightAt(d, (float)(x * kM3dNode + kM3dNode / 2), (float)(y * kM3dNode + kM3dNode / 2));
+                    if (isnan(h)) continue;
+                    const int gone = M3dBareCell(w, (y >> 2) * w->cells_w + (x >> 2));
+                    if (!turn) in++, bare += gone; else if (!gone || bare * 4 <= in * 3) w->level[y * w->nodes_w + x] = h;
+                }
     }
 }
 

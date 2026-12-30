@@ -26,9 +26,6 @@
 { 0x32, kM3dWidget, 398, 117, 416, 145 },
 { 0x3A, kM3dBone, 368, -2, 432, 112 },   /* the side walls’ upper ends */
 { 0x3A, kM3dBone, 0, 0, 32, 352 },
-{ 0x3B, kM3dBone, 0, -512, 8192, 8192 },   /* the edges of the ridges and of the crust are rock */
-{ 0x3B, kM3dWidget, 652, 464, 692, 496 },   /* gourd */
-{ 0x3C, kM3dBone, 0, -512, 8192, 8192 },   /* the edges of the ridges and of the crust are rock */
 { 0x46, kM3dBone, 64, 768, 752, 816 },   /* the rim of the southern wall */
 { 0x48, kM3dBone, 0, -512, 8192, 8192 },   /* platforms, walkways and their rims are the room itself */
 { 0x48, kM3dWidget, 240, 96, 560, 208 },   /* walkway */

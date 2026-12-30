@@ -127,7 +127,7 @@ static int Green(const M3dWorld *w, const uint8_t *leaves, int node, int far)
 static int Within(const int *list, int n, int what) { for (int k = 0; k < n; k++) if (list[k] == what) return 1; return 0; }
 
 /* `leaves` gets the cells of plants. */
-int M3dTerraces(M3dWorld *w, int room, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, const uint16_t *cgram, uint8_t *leaves)
+static int Terraces(M3dWorld *w, int room, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, const uint16_t *cgram, uint8_t *leaves)
 {
     const int gw = w->nodes_w, n = gw * w->nodes_h;
     if (!M3dCliffs(room)) return 0;
@@ -182,6 +182,14 @@ int M3dTerraces(M3dWorld *w, int room, const uint16_t *vram, uint32_t tiles1, ui
     free(todo);
     free(ramp);
     return good;
+}
+
+int M3dTerraces(M3dWorld *w, int room, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, const uint16_t *cgram, uint8_t *leaves)
+{
+    M3dBareShut(w);
+    if (!Terraces(w, room, vram, tiles1, tiles2, cgram, leaves)) return 0;      /* M3dLevels does it */
+    M3dBareOpen(w);
+    return 1;
 }
 
 /* The heights of BG2 between the floors. A cliff rises upright from the floor south of it, and steeply from one beside it, as tall as cliffs are here;

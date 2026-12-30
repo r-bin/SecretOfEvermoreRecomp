@@ -41,7 +41,7 @@ static int Step(uint32_t data, uint32_t line, uint16_t *turned, int cw, int ch)
 
 /* Marks the cells of the map that are not what they were in the first state of every object: kM3dOther, and kM3dLooks where the picture is another one too. first: what one might do on
  * those then; the others are left alone. */
-void M3dChanged(const uint8_t *wram, int cw, int ch, uint8_t *changed, uint16_t *first)
+static void Objects(const uint8_t *wram, int cw, int ch, uint8_t *changed, uint16_t *first)
 {
     const int count = Word(wram, kObjects);
     const uint32_t list = Far(wram, kRoomData) + Word(wram, kObjectList), data = Far(wram, kObjectData);
@@ -63,6 +63,12 @@ void M3dChanged(const uint8_t *wram, int cw, int ch, uint8_t *changed, uint16_t 
         if (known) first[i] = Word(then, 4);
     }
     free(turned);
+}
+
+void M3dChanged(const uint8_t *wram, int cw, int ch, uint8_t *changed, uint16_t *first)
+{
+    Objects(wram, cw, ch, changed, first);
+    M3dBareChanged(wram, cw * ch, changed, first);
 }
 
 /* A script that shuts a way behind somebody and changes no picture changes no shape either (M3dWorldUpdate). A portcullis does both, on cells side by side: held back in some of them, it

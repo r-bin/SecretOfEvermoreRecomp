@@ -16,6 +16,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "soe_maps3d_faces.h"
 #include "soe_maps3d_props.h"
 
 /* What a rectangle of the picture shows, room by room: written by tools/renderer/rooms/pages.mts from the rooms' folders. */
@@ -27,6 +28,7 @@ static const Kind kKinds[] = {
 
 static struct {
     uint8_t *node[2];            /* per node of BG2 and of BG1: what the thing there is; 0: nothing of that sort */
+    uint8_t *body;               /* per node: what the body is that has the paint there (sheet 3); 0: none */
     uint8_t *lies[2];            /* the same, 1: it is only paint there, on a floor or a wall that stays when it is hidden */
     int32_t *under[2];           /* per cell: the cell with plain floor, and with plain wall, that is shown for a hidden thing; -1 none, -2 nobody asked */
     int *todo, nodes;
@@ -59,18 +61,24 @@ uint32_t M3dSlantColour(M3dSlant slant)
 
 /* ---- things that are bumps in the sheets ------------------------------------------------------- */
 
-static int Solid(const M3dWorld *w, int cell) { return !(w->collision[cell] & 0x2000) && (w->collision[cell] & 15); }
+static int Solid(const M3dWorld *w, int cell) { const int way = M3dBareWay(w, cell); return !(way & 0x2000) && (way & 15); }
 
+/* A body off the walls. What docs/3d/tiles/ calls wall, bank or thicket stays that, also where it became a body of its own; of the rest one walks into a widget. */
 int M3dLoose(const M3dWorld *w, int x0, int y0, int x1, int y1)
 {
+    int solid = 0, room = 0, thing = 0;
     for (int y = y0 < 0 ? 0 : y0; y < y1 && y < w->h; y += 8)
-        for (int x = x0 < 0 ? 0 : x0; x < x1 && x < w->w; x += 8) if (Solid(w, (y >> 4) * w->cells_w + (x >> 4))) return kM3dWidget;
-    return kM3dAdorns;
+        for (int x = x0 < 0 ? 0 : x0; x < x1 && x < w->w; x += 8) {
+            const int cell = (y >> 4) * w->cells_w + (x >> 4), one = w->apart ? kSaysNothing : M3dBareSays(w, 1, cell), says = one ? one : M3dBareSays(w, 0, cell);
+            solid += Solid(w, cell), thing += says >= kSaysAdorns, room += says >= kSaysWall && says < kSaysAdorns;
+        }
+    return room > 0 && !thing ? kM3dBone : solid ? kM3dWidget : kM3dAdorns;
 }
 
 static int IsThing(int surface) { return surface == kM3dThing || surface == kM3dDecor || surface == kM3dCreature || surface == kM3dGlow || surface == kM3dFixture; }
 
 static int CellOf(const M3dWorld *w, int node) { return (node / w->nodes_w >> 2) * w->cells_w + (node % w->nodes_w >> 2); }
+static int Pit(const M3dWorld *w, int i) { return w->pits && w->pit[i]; }
 /* Is what one sees at a node of this layer canopy? docs/3d/tiles/ says so of every graphic there is; w->over and w->ground only guess by what hangs in the air, and a house's roof does too. */
 static int Hangs(const M3dWorld *w, int layer, int i)
 {
@@ -78,7 +86,7 @@ static int Hangs(const M3dWorld *w, int layer, int i)
 }
 
 /* Nodes of one layer that hang together and are things, as one body each: widget where it is in somebody's way, a floor being beside it; else it only adorns. What lies
- * flat is paint: a hide, a stain. Water, a pit, the stone a hall is stamped into and a plateau are the room's own shape, whatever tiles they are painted with. */
+ * flat is paint: a hide, a stain. Water, a pit and the rubble at its bottom, the stone a hall is stamped into and a plateau are the room's own shape, whatever tiles they are painted with. */
 static void Bodies(const M3dWorld *w, int layer)
 {
     enum { kNone, kFlat, kStands, kTold = 4, kWhole = 8 };
@@ -87,20 +95,21 @@ static void Bodies(const M3dWorld *w, int layer)
     const uint8_t *is = layer ? w->over : w->ground;
     const float *top = layer ? w->high : w->low;
     uint8_t *out = s.node[layer], *lies = s.lies[layer];
-#define SAYS(i) (w->apart && layer ? kSaysNothing : w->says[layer][CellOf(w, i)])
+    /* A cover without a word: nothing is painted in front there, a plateau's top goes on over it with BG2's paint. */
+#define SAYS(i) (w->apart && layer ? kSaysNothing : w->says[layer][CellOf(w, i)] ? w->says[layer][CellOf(w, i)] : layer ? w->says[0][CellOf(w, i)] : kSaysNothing)
 #define GUESS(i) (!IsThing(is[i]) || (w->halls && w->marks[i] & (kM3dStone | kM3dNowhere)) || top[i] - w->level[i] < -3 ? kNone : top[i] - w->level[i] > 3 ? kStands : is[i] == kM3dFixture ? kNone : kFlat)
-#define KIND(i) (layer && !w->cover[i] ? kNone : SAYS(i) == kSaysNothing ? GUESS(i) : SAYS(i) < kSaysAdorns ? kNone : (SAYS(i) == kSaysStands ? kWhole : kTold) | (top[i] - w->level[i] > 3 ? kStands : kFlat))
+#define KIND(i) (layer && !w->cover[i] ? kNone : SAYS(i) == kSaysNothing ? GUESS(i) : SAYS(i) < kSaysAdorns || SAYS(i) == kSaysShade || (Pit(w, i) && (!layer || SAYS(i) == kSaysStands)) ? kNone : SAYS(i) == kSaysStands ? kWhole : kTold)
     memset(out, 0, (size_t)n), memset(lies, 0, (size_t)n);
     if (layer && w->apart) return;      /* a sheet that drifts over the room: Name says what it is */
     for (int i = 0; i < n; i++) if (Hangs(w, layer, i)) out[i] = kM3dRoofs;
     for (int first = 0; first < n; first++) {
         const int kind = KIND(first);
         if (out[first] || kind == kNone) continue;
-        int end = 0, solid = 0, free = 0, wall = 0, level = 0, off = 0;
+        int end = 0, solid = 0, free = 0, wall = 0, level = 0, off = 0, up = 0;
         s.todo[end++] = first, out[first] = kM3dPlug;
         for (int k = 0; k < end; k++) {
             const int i = s.todo[k], x = i % gw, beside[4] = { x ? i - 1 : -1, x + 1 < gw ? i + 1 : -1, i - gw, i + gw < n ? i + gw : -1 };
-            solid += Solid(w, (i / gw >> 2) * w->cells_w + (x >> 2));
+            solid += Solid(w, (i / gw >> 2) * w->cells_w + (x >> 2)), up += top[i] - w->level[i] > 3;
             for (int b = 0; b < 4; b++) {
                 const int o = beside[b];
                 if (o < 0) continue;
@@ -112,14 +121,42 @@ static void Bodies(const M3dWorld *w, int layer)
                 if (b < 2) { if (fabsf(top[o] - top[i]) < 4) level++; else off++; }      /* the wall goes on beside it as high as here: painted on it, or hung there */
             }
         }
-        const int says = kind & (kTold | kWhole), stands = (kind & 3) == kStands;
+        const int says = kind & (kTold | kWhole), stands = says ? up > 0 : kind == kStands;      /* half of a fern lies and half stands: it is one all the same */
         const uint8_t part = says == kWhole ? kM3dWidget : says ? free && solid * 4 > end ? kM3dWidget : kM3dAdorns
             : !stands ? end > kRug || solid * 2 > end ? kM3dBone : kM3dAdorns : end > 2 * kRug || wall > 3 ? kM3dBone : free && solid * 4 > end ? kM3dWidget : kM3dAdorns;
-        for (int k = 0; k < end; k++) out[s.todo[k]] = part, lies[s.todo[k]] = !stands || level > off;
+        for (int k = 0; k < end; k++) out[s.todo[k]] = part, lies[s.todo[k]] = !stands || level > off || top[s.todo[k]] - w->level[s.todo[k]] <= 3;
     }
 #undef KIND
 #undef GUESS
 #undef SAYS
+}
+
+/* Painted shadow that hangs together with these nodes is part of what they are. */
+static void Spread(const M3dWorld *w, int end)
+{
+    const int gw = w->nodes_w, n = gw * w->nodes_h;
+    for (int k = 0; k < end; k++) {
+        const int i = s.todo[k], x = i % gw, beside[5] = { i, x ? i - 1 : -1, x + 1 < gw ? i + 1 : -1, i - gw, i + gw < n ? i + gw : -1 };
+        const uint8_t part = Pit(w, i) ? kM3dBone : s.node[1][i] == kM3dAdorns || s.node[1][i] == kM3dWidget ? s.node[1][i] : s.node[0][i];
+        for (int b = 0; b < 5; b++) for (int l = 0; l < 2; l++) {
+            const int o = beside[b];
+            if (o < 0 || w->says[l][CellOf(w, o)] != kSaysShade || (l && (w->apart || !w->cover[o])) || s.node[l][o] || (!l && Pit(w, o))) continue;
+            const int first = !s.node[!l][o];
+            s.node[l][o] = part, s.lies[l][o] = 1;
+            if (first) s.todo[end++] = o;
+        }
+    }
+}
+
+/* A painted shadow is part of what throws it, and of the room where a wall or a pipe does. The dark at a pit's rim is the pit's. */
+static void Shadows(const M3dWorld *w)
+{
+    const int n = w->nodes_w * w->nodes_h;
+    int end = 0;
+    for (int i = 0; i < n; i++) if (Pit(w, i)) s.todo[end++] = i;
+    Spread(w, end), end = 0;
+    for (int i = 0; i < n; i++) if (s.node[0][i] == kM3dAdorns || s.node[0][i] == kM3dWidget || s.node[1][i] == kM3dAdorns || s.node[1][i] == kM3dWidget) s.todo[end++] = i;
+    Spread(w, end);
 }
 
 /* What a room's folder says of a place in the picture; 0: nothing. */
@@ -137,36 +174,65 @@ static int NodeAt(const M3dWorld *w, float x, float row)
     return gx < 0 || gy < 0 || gx >= w->nodes_w || gy >= w->nodes_h ? -1 : gy * w->nodes_w + gx;
 }
 
+/* The dots of a body lie where it is painted. A node of 4 x 4 that one covers in part is its as well. */
+static void Covers(const M3dWorld *w, const M3dVertex *v, int by_place, uint8_t part, uint8_t *body)
+{
+    float x[3], y[3];
+    for (int c = 0; c < 3; c++) x[c] = by_place ? v[c].x : v[c].u, y[c] = by_place ? v[c].z - v[c].y : v[c].v;
+    const int middle = NodeAt(w, (x[0] + x[1] + x[2]) / 3, (y[0] + y[1] + y[2]) / 3);
+    if (middle >= 0) body[middle] = part;
+    const float x0 = fminf(x[0], fminf(x[1], x[2])), x1 = fmaxf(x[0], fmaxf(x[1], x[2])), y0 = fminf(y[0], fminf(y[1], y[2])), y1 = fmaxf(y[0], fmaxf(y[1], y[2]));
+    for (float py = floorf(y0 / kM3dNode) * kM3dNode + 2; py < y1; py += kM3dNode)
+        for (float px = floorf(x0 / kM3dNode) * kM3dNode + 2; px < x1; px += kM3dNode) {
+            int left = 0, right = 0;
+            for (int c = 0; c < 3; c++) {
+                const int d = (c + 1) % 3;
+                const float side = (x[d] - x[c]) * (py - y[c]) - (y[d] - y[c]) * (px - x[c]);
+                left += side > 0, right += side < 0;
+            }
+            const int at = left && right ? -1 : NodeAt(w, px, py);
+            if (at >= 0) body[at] = part;
+        }
+}
+
 /* The faces of a described room (soe_maps3d_faces.c) that touch, as one body each: small, and off the walls, it is a widget. */
 enum { kMostFaces = 24576 };
 typedef struct Body { float x0, y0, z0, x1, y1, z1; int parent; } Body;
-static Body s_body[kMostFaces];
-static int Root(int i) { while (s_body[i].parent != i) i = s_body[i].parent = s_body[s_body[i].parent].parent; return i; }
+static const float kTouch = 1.5f;
+static Body s_body[2][kMostFaces];
+static int Root(const Body *all, int i) { while (all[i].parent != i) i = all[i].parent; return i; }
+
+static Body Box(const M3dVertex *v)
+{
+    Body b = { 1e9f, 1e9f, 1e9f, -1e9f, -1e9f, -1e9f, 0 };
+    for (int c = 0; c < 3; c++) b.x0 = fminf(b.x0, v[c].x), b.x1 = fmaxf(b.x1, v[c].x), b.y0 = fminf(b.y0, v[c].y), b.y1 = fmaxf(b.y1, v[c].y), b.z0 = fminf(b.z0, v[c].z), b.z1 = fmaxf(b.z1, v[c].z);
+    return b;
+}
+
+static Body Both(Body a, Body b) { return (Body){ fminf(a.x0, b.x0), fminf(a.y0, b.y0), fminf(a.z0, b.z0), fmaxf(a.x1, b.x1), fmaxf(a.y1, b.y1), fmaxf(a.z1, b.z1), b.parent }; }
+
+/* A piece joins the bodies it touches, which become one; what does not touch any is a new one. */
+static int Join(Body *all, int *bodies, Body b)
+{
+    int hit = -1;
+    for (int i = 0; i < *bodies; i++) {
+        Body *o = &all[i];
+        if (o->parent != i || b.x0 > o->x1 + kTouch || b.x1 < o->x0 - kTouch || b.y0 > o->y1 + kTouch || b.y1 < o->y0 - kTouch || b.z0 > o->z1 + kTouch || b.z1 < o->z0 - kTouch) continue;
+        if (hit < 0) hit = i; else o->parent = hit, b = Both(*o, b);
+        all[hit] = Both(b, all[hit]);
+    }
+    if (hit < 0 && *bodies < kMostFaces) hit = b.parent = *bodies, all[(*bodies)++] = b;
+    return hit < 0 ? 0 : hit;
+}
 
 static void Faces(const M3dWorld *w, M3dModel *m, const M3dMesh *mesh)
 {
-    static const float kTouch = 1.5f, kWide = 96, kHigh = 112;
+    static const float kWide = 96, kHigh = 112;
     static int of[kMostFaces];
-    int bodies = 0;
-    /* Pieces of one face follow each other: a run whose boxes touch is one to begin with. */
-    for (int k = mesh->first; k < mesh->first + mesh->count; k += 3) {
-        const M3dVertex *v = &m->vertex[k];
-        Body b = { 1e9f, 1e9f, 1e9f, -1e9f, -1e9f, -1e9f, 0 };
-        for (int c = 0; c < 3; c++) b.x0 = fminf(b.x0, v[c].x), b.x1 = fmaxf(b.x1, v[c].x), b.y0 = fminf(b.y0, v[c].y), b.y1 = fmaxf(b.y1, v[c].y), b.z0 = fminf(b.z0, v[c].z), b.z1 = fmaxf(b.z1, v[c].z);
-        int hit = -1;
-        for (int i = 0; i < bodies; i++) {
-            Body *o = &s_body[i];
-            if (o->parent != i || b.x0 > o->x1 + kTouch || b.x1 < o->x0 - kTouch || b.y0 > o->y1 + kTouch || b.y1 < o->y0 - kTouch || b.z0 > o->z1 + kTouch || b.z1 < o->z0 - kTouch) continue;
-            Body *to = o;
-            if (hit >= 0) to = &s_body[hit], o->parent = hit, b = (Body){ fminf(b.x0, o->x0), fminf(b.y0, o->y0), fminf(b.z0, o->z0), fmaxf(b.x1, o->x1), fmaxf(b.y1, o->y1), fmaxf(b.z1, o->z1), 0 };
-            else hit = i;
-            *to = (Body){ fminf(b.x0, to->x0), fminf(b.y0, to->y0), fminf(b.z0, to->z0), fmaxf(b.x1, to->x1), fmaxf(b.y1, to->y1), fmaxf(b.z1, to->z1), hit };
-        }
-        if (hit < 0 && bodies < kMostFaces) hit = bodies, b.parent = bodies, s_body[bodies++] = b;
-        if ((k - mesh->first) / 3 < kMostFaces) of[(k - mesh->first) / 3] = hit < 0 ? 0 : hit;
-    }
+    int bodies = 0, things = 0;
+    for (int i = 0; i < mesh->count / 3 && i < kMostFaces; i++) of[i] = Join(s_body[0], &bodies, Box(&m->vertex[mesh->first + i * 3]));
     /* What is painted where a face stands says more than its size: a gate between two posts is as wide as a house, and all three touch. A run of triangles is one face, seen from the south or from above. */
-    static uint8_t told[kMostFaces];
+    static uint8_t told[kMostFaces], side[kMostFaces];
     for (int first = 0, all = mesh->count / 3; first < all && first < kMostFaces;) {
         int end = first, stands = 0, room = 0;
         const M3dVertex *f = &m->vertex[mesh->first + first * 3];
@@ -178,18 +244,29 @@ static void Faces(const M3dWorld *w, M3dModel *m, const M3dMesh *mesh)
             if (end > first && (M3dAngleOf(v, n) < 0 || a0 < 0 || n[0] * n0[0] + n[1] * n0[1] + n[2] * n0[2] < 0.98f || fabsf((v[0].x - f[0].x) * n0[0] + (v[0].y - f[0].y) * n0[1] + (v[0].z - f[0].z) * n0[2]) > 1.5f)) break;
             const int at = NodeAt(w, (v[0].x + v[1].x + v[2].x) / 3, (v[0].z - v[0].y + v[1].z - v[1].y + v[2].z - v[2].y) / 3);
             if (at < 0) continue;
-            const int cell = CellOf(w, at), says = w->says[1][cell] && w->bg1[cell] ? w->says[1][cell] : w->says[0][cell];
-            if (says == kSaysStands) stands++; else if (says && says != kSaysAdorns) room++;
+            /* What is painted from BG2 alone lies behind whatever BG1 has there. A face with both kinds of paint does where a body took BG1's. */
+            const int from = M3dFacesHow(end) & 3, cell = CellOf(w, at), one = from == 2 || (from == 3 && s.body[at]) ? 0 : M3dBareSays(w, 1, cell), says = one && (w->bg1[cell] || M3dBareCell(w, cell)) ? one : M3dBareSays(w, 0, cell);
+            if (says == kSaysStands) stands++; else if (says && says != kSaysAdorns && says != kSaysCrown) room++;
         }
-        memset(told + first, a0 >= 0 && n0[2] + n0[1] > 0.5f && stands * 3 > (stands + room) * 2, (size_t)(end - first));
+        const int seen = a0 >= 0 && n0[2] + n0[1] > 0.5f;
+        memset(told + first, seen && stands * 3 > (stands + room) * 2, (size_t)(end - first)), memset(side + first, !seen, (size_t)(end - first));
         first = end;
+    }
+    /* Nothing is painted where the side of a thing lies: one within the bounds of what was told goes with it. */
+    for (int i = 0; i < mesh->count / 3 && i < kMostFaces; i++) if (told[i]) Join(s_body[1], &things, Box(&m->vertex[mesh->first + i * 3]));
+    for (int i = 0; i < mesh->count / 3 && i < kMostFaces; i++) {
+        const Body b = Box(&m->vertex[mesh->first + i * 3]);
+        for (int k = 0; k < things && side[i] && !told[i]; k++) {
+            const Body *o = &s_body[1][k];
+            told[i] = o->parent == k && b.x0 > o->x0 - kTouch && b.x1 < o->x1 + kTouch && b.y0 > o->y0 - kTouch && b.y1 < o->y1 + kTouch && b.z0 > o->z0 - kTouch && b.z1 < o->z1 + kTouch;
+        }
     }
     for (int k = mesh->first; k < mesh->first + mesh->count; k += 3) {
         const int i = (k - mesh->first) / 3;
         if (m->part[k / 3] != kM3dUnsaid) continue;        /* somebody said it of the face itself */
         if (i >= kMostFaces || !bodies) { m->part[k / 3] = kM3dBone; continue; }
         if (told[i]) { m->part[k / 3] = kM3dWidget; continue; }
-        const Body *b = &s_body[Root(of[i])];
+        const Body *b = &s_body[0][Root(s_body[0], of[i])];
         const int small = b->x1 - b->x0 <= kWide && b->z1 - b->z0 <= kWide && b->y1 - b->y0 <= kHigh, flat = b->y1 - b->y0 < 3;
         m->part[k / 3] = (uint8_t)(!small || flat ? kM3dBone : M3dLoose(w, (int)b->x0, (int)(b->z0 - b->y0), (int)b->x1, (int)(b->z1 - b->y0)));
     }
@@ -205,8 +282,8 @@ static int Memory(const M3dWorld *w)
         free(s.node[k]), s.node[k] = malloc((size_t)n), free(s.lies[k]), s.lies[k] = malloc((size_t)n);
         free(s.under[k]), s.under[k] = malloc((size_t)n * sizeof **s.under);
     }
-    free(s.todo), s.todo = malloc((size_t)n * sizeof *s.todo);
-    s.nodes = s.node[0] && s.node[1] && s.lies[0] && s.lies[1] && s.under[0] && s.under[1] && s.todo ? n : 0;
+    free(s.todo), s.todo = malloc((size_t)n * sizeof *s.todo), free(s.body), s.body = malloc((size_t)n);
+    s.nodes = s.body && s.node[0] && s.node[1] && s.lies[0] && s.lies[1] && s.under[0] && s.under[1] && s.todo ? n : 0;
     return s.nodes != 0;
 }
 
@@ -262,6 +339,9 @@ static void Name(const M3dWorld *w, M3dModel *m)
 {
     const int speaks = Speaks(w->room);
     for (int layer = 0; layer < 2; layer++) Bodies(w, layer);
+    Shadows(w);
+    memset(s.body, 0, (size_t)(w->nodes_w * w->nodes_h));
+    for (int i = 0; i < m->meshes; i++) for (int k = m->mesh[i].first; m->mesh[i].texture == 3 && k < m->mesh[i].first + m->mesh[i].count; k += 3) if (m->part[k / 3] > kM3dBone) Covers(w, &m->vertex[k], 0, m->part[k / 3], s.body);
     for (int i = 0; i < m->meshes; i++) {
         const M3dMesh *mesh = &m->mesh[i];
         if (mesh->texture == 7) Faces(w, m, mesh);
@@ -269,6 +349,7 @@ static void Name(const M3dWorld *w, M3dModel *m)
             const M3dVertex *v = &m->vertex[k];
             const float x = (v[0].x + v[1].x + v[2].x) / 3, row = (v[0].z - v[0].y + v[1].z - v[1].y + v[2].z - v[2].y) / 3;
             uint8_t *part = &m->part[k / 3];
+            if (mesh->texture == 7 && M3dFacesHow((k - mesh->first) / 3) & (kFaceBone | kFaceAdorns)) continue;      /* a stall with its awning is one thing */
             if (*part == kM3dUnsaid) {
                 const int sheet = mesh->texture == 1, at = NodeAt(w, x, row);
                 *part = kM3dBone;
@@ -295,11 +376,61 @@ static void Name(const M3dWorld *w, M3dModel *m)
             /* The rectangle round a wall has the awning over it too, and the one round a widget has floor. */
             const int at = NodeAt(w, x, row);
             if (*part == kM3dRoofs && at >= 0 && w->hung[CellOf(w, at)]) continue;
+            if (mesh->texture < 2 && at >= 0 && M3dBareCell(w, CellOf(w, at))) continue;      /* what the folder means is gone from here */
             const float y = (v[0].y + v[1].y + v[2].y) / 3;
             if (said == kM3dWidget && mesh->texture < 2 && at >= 0 && w->walk[at] && fabsf(y - w->level[at]) < 2) continue;
             *part = (uint8_t)said;
         }
     }
+}
+
+void M3dPartsGone(const M3dWorld *w, const M3dModel *m, unsigned off, const uint8_t *drawn1, uint8_t *gone, uint8_t *stands)
+{
+    enum { kSome = 2 /* nodes of a cell's 16: less than that is a body's edge */, kItself = 0x80 /* a face that says so itself, and its layers from bit 4 on */ };
+    const int cw = w->cells_w, gw = w->nodes_w, speaks = Speaks(w->room);
+    uint8_t *body = calloc((size_t)(gw * w->nodes_h), 1), *face = calloc((size_t)(gw * w->nodes_h), 1);      /* of what stays, too: a pipe keeps its paint */
+    memset(gone, 0, (size_t)(cw * w->cells_h)), memset(stands, 0, (size_t)(cw * w->cells_h));
+    for (int i = 0; body && face && i < m->named_meshes; i++) {
+        const int texture = m->mesh[i].texture;
+        if (texture != 3 && texture != 5 && texture != 7 && texture != 8) continue;
+        for (int k = m->mesh[i].first; k < m->mesh[i].first + m->mesh[i].count; k += 3) {
+            const int how = texture == 7 ? M3dFacesHow((k - m->mesh[i].first) / 3) : 0, itself = how & (kFaceBone | kFaceAdorns) ? kItself | (how & 3) << 4 : 0;
+            if (off >> m->part[k / 3] & 1 || texture == 8) Covers(w, &m->vertex[k], texture == 7, (uint8_t)(m->part[k / 3] | itself), texture == 7 ? face : body);
+        }
+    }
+    for (int cell = 0; body && face && cell < cw * w->cells_h; cell++) {
+        int drawn[2] = { 0 }, hidden[2] = { 0 }, bodies = 0, widgets = 0, faced = 0, itself = 0, from = 0, stays = 0;
+        for (int k = 0; k < 16; k++) {
+            const int x = cell % cw * 4 + (k & 3), y = cell / cw * 4 + (k >> 2), at = y * gw + x;
+            const int said = speaks ? Said(w->room, (float)(x * kM3dNode + 2), (float)(y * kM3dNode + 2)) : 0;
+            for (int layer = 0; layer < 2; layer++) {
+                if ((layer && (w->apart || !w->cover[at])) || M3dTreeAt(cell) || M3dHedgeAt(cell)) continue;      /* these are bodies, whole */
+                int part = s.node[layer][at];
+                const int floor = w->walk[at] && fabsf((layer ? w->high : w->low)[at] - w->level[at]) < 2;
+                if (said && part != kM3dRoofs && !(said == kM3dWidget && floor)) part = said;
+                drawn[layer]++;
+                if (part && off >> part & 1) hidden[layer]++, widgets += part == kM3dWidget;
+            }
+            if (body[at] == kM3dBone && !face[at]) stays++;
+            else if (body[at] || face[at]) bodies++, widgets += body[at] == kM3dWidget || (face[at] & 15) == kM3dWidget;
+            faced += face[at] != 0, itself += face[at] >= kItself, from |= face[at] >> 4 & 3;
+        }
+        if (stays > 8) continue;
+        /* Too little is painted there for a sheet (the foot of a stilt in the water), or it sank below the other: its words are all there is. */
+        const int own = w->says[1][cell] == kSaysStands ? kM3dWidget : w->says[1][cell] == kSaysAdorns ? kM3dAdorns : 0;
+        if (!drawn[1] && drawn1[cell] && !w->apart && own && off >> own & 1) hidden[1]++, widgets += own == kM3dWidget;
+        for (int layer = 0; layer < 2; layer++) if (hidden[layer] * 2 > drawn[layer]) gone[cell] |= (uint8_t)(layer ? 1 : 2);
+        if (bodies >= kSome) {      /* it took its paint from the layer in front, if that has any here */
+            const int one = w->says[1][cell], two = w->says[0][cell], thing1 = one >= kSaysAdorns, thing2 = two >= kSaysAdorns;
+            if (thing1 && !w->apart) gone[cell] |= 1;
+            else if (thing2) gone[cell] |= 2;
+            else if (from == 1 || from == 2) gone[cell] |= (uint8_t)from;      /* a flame has moments when it is not there */
+            else gone[cell] |= (uint8_t)(drawn1[cell] && (itself || !(w->hung[cell] & 1)) ? 1 : 2);      /* an awning is no crown over somebody's head once its stall is gone */
+        }
+        if (faced && gone[cell]) gone[cell] |= kM3dGoneFace;
+        stands[cell] = widgets > 0;
+    }
+    free(body), free(face);
 }
 
 void M3dPartsFind(const M3dWorld *w, M3dModel *m, M3dShow show)

@@ -7,6 +7,7 @@
  */
 #include "soe_maps3d_faces.h"
 #include "soe_maps3d_light.h"
+#include "soe_maps3d_parts.h"
 
 #include <math.h>
 #include <stdlib.h>
@@ -15,7 +16,7 @@
 enum { kMaxFaces = 4096, kMaxTall = 2048, kMaxBars = 24 };
 #define kSpan 16.0f              /* no edge is longer: the camera's depth bends a long one */
 
-typedef struct Face { const M3dFaceSaid *said; int x, y, w, h, u, v; } Face;      /* the paint's place in the drawing, and in the texture */
+typedef struct Face { const M3dFaceSaid *said; int x, y, w, h, u, v, end; } Face;      /* the paint's place in the drawing, and in the texture; how many triangles the model has up to its last */
 /* What throws a shadow through its dots: a corner and its two edges in space (x, y up, z south), with what the ray needs of them. */
 typedef struct Bar { const Face *f; float a[3], e[3], g[3], n[3], ee, gg, eg, det; } Bar;
 
@@ -59,6 +60,7 @@ static void Take(const M3dWorld *w, const Face *f)
     for (int y = f->y > 0 ? f->y : 0; y < f->y + f->h && y < w->h; y++)
         for (int x = f->x > 0 ? f->x : 0; x < f->x + f->w && x < w->w; x++) {
             const size_t i = (size_t)y * (size_t)w->w + (size_t)x;
+            if (f->said->how & kFaceHole && M3dBareFace(w, (float)x, (float)y)) continue;      /* what stood over the hole is hidden: there is ground again */
             if (f->said->paint[2] || Shows(f->said, (float)x + 0.5f, (float)y + 0.5f)) s.takes[i >> 2] |= (uint8_t)((f->said->how & 3) << (i & 3) * 2);
         }
 }
@@ -67,10 +69,20 @@ static void Take(const M3dWorld *w, const Face *f)
 static void Hole(const M3dWorld *w, const Face *f)
 {
     for (int y = (f->y + kM3dNode - 1) / kM3dNode; (y + 1) * kM3dNode <= f->y + f->h && y < w->nodes_h; y++)
-        for (int x = (f->x + kM3dNode - 1) / kM3dNode; (x + 1) * kM3dNode <= f->x + f->w && x < w->nodes_w; x++) s.hole[y * w->nodes_w + x] = 1;
+        for (int x = (f->x + kM3dNode - 1) / kM3dNode; (x + 1) * kM3dNode <= f->x + f->w && x < w->nodes_w; x++) s.hole[y * w->nodes_w + x] = !M3dBareCell(w, (y >> 2) * w->cells_w + (x >> 2));      /* with the thing hidden there is ground again */
 }
 
 int M3dFacesHole(int node) { return s.holes && s.hole[node]; }
+
+void M3dFacesKeep(const M3dWorld *w, uint8_t *kept)
+{
+    for (int i = 0; i < s.faces; i++) {
+        const Face *f = &s.face[i];
+        if ((f->said->how & (kFaceBone | kFaceAdorns)) != kFaceBone || (f->said->how & kFaceUnseen) == kFaceUnseen) continue;
+        for (int y = f->y > 0 ? f->y / 16 : 0; y * 16 < f->y + f->h && y < w->cells_h; y++)
+            for (int x = f->x > 0 ? f->x / 16 : 0; x * 16 < f->x + f->w && x < w->cells_w; x++) kept[y * w->cells_w + x] |= (uint8_t)(f->said->how & 3);
+    }
+}
 
 static int Taller(const void *a, const void *b)
 {
@@ -106,8 +118,8 @@ int M3dFacesFind(M3dWorld *w, int room)
     s.faces = s.bars = s.holes = 0, s.tall = 0, s.room = room, s.read = w->measured - 1, s.painted = NULL;
     const M3dFaceSaid *d;
     int takes = 0, holes = 0;
-    for (int next = 0; s.faces < kMaxFaces && (d = M3dShapeFace(room, &next)) != NULL;) {
-        Face f = { d, d->paint[0], d->paint[1], d->paint[2], d->paint[3], 0, 0 };
+    for (int next = 0; !w->turned && s.faces < kMaxFaces && (d = M3dShapeFace(room, &next)) != NULL;) {
+        Face f = { d, d->paint[0], d->paint[1], d->paint[2], d->paint[3], 0, 0, 0 };
         if (!f.w) {
             int x1 = -(1 << 20), y1 = -(1 << 20);
             f.x = f.y = 1 << 20;
@@ -173,7 +185,7 @@ void M3dFacesStand(M3dWorld *w)
     for (int i = 0; i < s.faces; i++) if (s.face[i].said->how & kFaceHollow) Hollow(w, s.face[i].said);
     for (int i = 0; i < s.faces; i++) {
         const M3dFaceSaid *d = s.face[i].said;
-        if (!(d->how & (kFaceSolid | kFaceAir))) continue;
+        if (!(d->how & (kFaceSolid | kFaceAir)) || M3dBareFace(w, (float)(d->at[0][0] + d->at[2][0]) / 2, (float)(d->at[0][1] + d->at[2][1] - d->at[0][2] - d->at[2][2]) / 2)) continue;
         float *to = d->how & kFaceSolid ? w->top : w->crown, p[3];
         const int across = (int)(fmaxf(Long(d->at[0], d->at[1]), Long(d->at[3], d->at[2])) / 2) + 1, down = (int)(fmaxf(Long(d->at[0], d->at[3]), Long(d->at[1], d->at[2])) / 2) + 1;
         for (int k = 0; k <= across * down + across + down; k++) {
@@ -299,7 +311,8 @@ void M3dFacesModel(const M3dWorld *w, M3dModel *m, int texture)
     if (w->flat || !s.faces) return;
     M3dBeginMesh(m, texture, 0);
     m->mesh[m->meshes - 1].lit = 1;
-    for (int i = 0; i < s.faces; i++) {
+    const int first = m->vertices;
+    for (int i = 0; i < s.faces; s.face[i++].end = (m->vertices - first) / 3) {
         const Face *f = &s.face[i];
         const M3dFaceSaid *d = f->said;
         float x0 = 1e9f, x1 = -1e9f, y0 = 1e9f, y1 = -1e9f, a[kMostCuts], b[kMostCuts];
@@ -336,6 +349,14 @@ void M3dFacesModel(const M3dWorld *w, M3dModel *m, int texture)
             }
     }
     m->now = kM3dUnsaid;
+}
+
+int M3dFacesHow(int triangle)
+{
+    static int i;      /* one asks for one after the other */
+    if (i >= s.faces || (i && triangle < s.face[i - 1].end)) i = 0;
+    while (i < s.faces && triangle >= s.face[i].end) i++;
+    return i < s.faces ? s.face[i].said->how : 0;
 }
 
 int M3dFacesBar(void) { return s.bars; }

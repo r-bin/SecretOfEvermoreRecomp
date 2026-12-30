@@ -1,6 +1,6 @@
 {
   "says": "The round wall of a hut from outside: dark hides over grey poles, tufts of yellow leaves stuck on, and a doorway between two pale bowed tusks that meet above it, darkness behind",
-  "is": "ground",
+  "is": "fixture",
   "material": "hide",
   "use": "wall",
   "form": "round",

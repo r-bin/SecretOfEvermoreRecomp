@@ -1779,7 +1779,7 @@ static int Measure(M3dWorld *w, int room, const uint16_t *vram, uint32_t tiles1,
     M3dGuttersStand(w);
     M3dBlocksStand(w);
     M3dTreesStand(w);
-    w->faced = M3dFacesFind(w, room) > 0;
+    w->faced = M3dFacesFind(w, room) > 0 || w->turned;      /* the palm at the oasis stands as in the room with its faces */
     if (w->faced && !w->apart) Uncovered(w, vram, tiles1, tiles2, cgram);
     if (w->faced) M3dTreesGround(w, vram, tiles1, tiles2, cgram);
     M3dFacesStand(w);
@@ -1934,6 +1934,7 @@ int M3dWorldUpdate(M3dWorld *w, int room, const uint8_t *wram, const uint16_t *v
     static uint16_t first_vram[0x8000], first_cgram[0x100];
     if (w->room != room || parted || w->news || w->had_water != w->water) memcpy(first_vram, vram, sizeof first_vram), memcpy(first_cgram, cgram, sizeof first_cgram);
     w->again = same;
+    w->turned = M3dEndlessTurned(endless, wram);
     w->room = room;      /* half of what is asked meanwhile looks its lines up by it */
     memcpy(w->first, w->collision, (size_t)(cw * ch) * sizeof *w->first);
     if (!endless) M3dChanged(wram, cw, ch, w->changed, w->first);

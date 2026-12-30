@@ -9,21 +9,21 @@
   "biomes": ["jungle"],
   "rooms": "5c",
   "tiles": {
-    "01fe5636": {"says":"curved leaves lying on the earth beside the bush","is":"ground","form":"level","no":[5771],"game":"back layer, open and shut","beside":["ec20c4a1"]},
+    "01fe5636": {"says":"curved leaves lying on the earth beside the bush","form":"level","no":[5771],"game":"back layer, open and shut","beside":["ec20c4a1"]},
     "0c3cec09": {"says":"crown, outermost leaf tips at the side","no":[5775],"game":"front layer, hides people, open, only after a change","beside":["65d30ae7","416af3f0"]},
     "2b3cc2b8": {"says":"foot at the left with a fallen leaf","no":[5782],"game":"front layer, hides people, open and shut, only after a change","beside":["416af3f0","b9061189","2e394051","cb2a9384"]},
-    "2e394051": {"says":"curved leaves lying on the earth before the bush","is":"ground","form":"level","no":[5768],"game":"front layer, people stand before it, open and shut","beside":["8438e45d","752cf007","2b3cc2b8","7b09c0da"]},
+    "2e394051": {"says":"curved leaves lying on the earth before the bush","form":"level","no":[5768],"game":"front layer, people stand before it, open and shut","beside":["8438e45d","752cf007","2b3cc2b8","7b09c0da"]},
     "3c7a564d": {"says":"crown, leaf tips at the other side","no":[5773],"game":"front layer, hides people, open, only after a change","beside":["65d30ae7","bd88cfb7"]},
     "416af3f0": {"says":"side, leaf tips to the right","no":[5778],"game":"front layer, hides people, open, only after a change","beside":["0c3cec09","90d951b8","fff7ba6c","2b3cc2b8"]},
     "65d30ae7": {"says":"crown, light middle leaves","no":[5774],"game":"front layer, hides people, open, only after a change","beside":["3c7a564d","0c3cec09","90d951b8"]},
     "752cf007": {"says":"foot at the left with a fallen leaf, second picture","no":[5779],"game":"front layer, hides people, cut across, only after a change","beside":["bd88cfb7","b9061189","2e394051"]},
     "7b09c0da": {"says":"foot at the right with a fallen leaf","no":[5783],"game":"front layer, hides people, open and shut, only after a change","beside":["bd88cfb7","b9061189","2e394051","cb2a9384"]},
-    "8438e45d": {"says":"curved leaves lying on the earth before the bush","is":"ground","form":"level","no":[5769],"game":"front layer, people stand before it, open and shut","beside":["2e394051","cb2a9384","b9061189"]},
+    "8438e45d": {"says":"curved leaves lying on the earth before the bush","form":"level","no":[5769],"game":"front layer, people stand before it, open and shut","beside":["2e394051","cb2a9384","b9061189"]},
     "90d951b8": {"says":"dense middle","no":[5777],"game":"front layer, hides people, open, only after a change","beside":["65d30ae7","bd88cfb7","416af3f0","b9061189"]},
     "b9061189": {"says":"foot, dark middle with hanging tips","no":[5780],"game":"front layer, over people, shut, only after a change","beside":["90d951b8","8438e45d","752cf007","fff7ba6c"]},
     "bd88cfb7": {"says":"side, leaf tips to the left","no":[5776],"game":"front layer, hides people, open, only after a change","beside":["3c7a564d","90d951b8","752cf007","7b09c0da"]},
-    "cb2a9384": {"says":"curved leaves lying on the earth before the bush","is":"ground","form":"level","no":[5770],"game":"front layer, people stand before it, open and shut","beside":["8438e45d","fff7ba6c","2b3cc2b8","7b09c0da"]},
-    "ec20c4a1": {"says":"curved leaves lying on the earth beside the bush","is":"ground","form":"level","no":[5772],"game":"back layer, open and shut","beside":["01fe5636"]},
+    "cb2a9384": {"says":"curved leaves lying on the earth before the bush","form":"level","no":[5770],"game":"front layer, people stand before it, open and shut","beside":["8438e45d","fff7ba6c","2b3cc2b8","7b09c0da"]},
+    "ec20c4a1": {"says":"curved leaves lying on the earth beside the bush","form":"level","no":[5772],"game":"back layer, open and shut","beside":["01fe5636"]},
     "fff7ba6c": {"says":"foot at the right with a fallen leaf, second picture","no":[5781],"game":"front layer, hides people, cut across, only after a change","beside":["cb2a9384","416af3f0","b9061189"]}
   }
 }

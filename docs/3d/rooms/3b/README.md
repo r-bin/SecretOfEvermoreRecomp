@@ -14,5 +14,4 @@ A wide lake of glowing lava with islands of dark crust. Ways of grey rock climb 
 | Floors at | 0, 48 |
 | Widgets | gourd (full, looted) at 652,464 |
 | Decoration | bubbles<br>cracks in the crust |
-| Parts said by hand | bone except what is named: the edges of the ridges and of the crust are rock |
 <!-- end of facts -->

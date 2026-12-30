@@ -28,7 +28,7 @@ Every thing of this folder, set by set. What the columns mean: [README.md](READM
 | [round-bush](jungle/round-bush.json) | A round bush of narrow dark leaves, three tiles wide and three high, that stands free in a clearing; what stands north of it is hidden | decoration, leaves, undergrowth | ball | 16 |
 | [stone-plate](jungle/stone-plate.json) | A flat plate of grey stone let into the ground, two tiles wide; some crack and shine when something happens | ground, stone, floor | level | 6 |
 | [thicket](jungle/thicket.json) | A thicket of broad yellow-green leaves and fronds on shut ground, a soft bank about two tiles high with flowers in it | ground, leaves, undergrowth | bank | 72 |
-| [vines](jungle/vines.json) | Thin green vines that climb over a face of rock, rooted earth or old brick | ground, leaves, ornament | wall | 10 |
+| [vines](jungle/vines.json) | Thin green vines that climb over a face of rock, rooted earth or old brick | decoration, leaves, ornament | wall | 10 |
 
 ### village: the prehistoric village, huts of hide and bone
 
@@ -40,9 +40,9 @@ Every thing of this folder, set by set. What the columns mean: [README.md](READM
 | [hide-rug](village/hide-rug.json) | The hide of a large animal spread on the ground as a rug, its four legs stretched out; one walks over it | decoration, hide, furniture | level | 8 |
 | [hide-stool](village/hide-stool.json) | A low seat of dark brown hide stretched over a board, on three curved legs like tusks, two by two tiles; one has to walk round it | decoration, hide, furniture | top | 4 |
 | [hut-floor](village/hut-floor.json) | Floor of a hut, covered with dark straw in short bowed blades | ground, straw, floor | level | 13 |
-| [hut-front](village/hut-front.json) | The round wall of a hut from outside: dark hides over grey poles, tufts of yellow leaves stuck on, and a doorway between two pale bowed tusks that meet above it, darkness behind | ground, hide, wall | round | 15 |
+| [hut-front](village/hut-front.json) | The round wall of a hut from outside: dark hides over grey poles, tufts of yellow leaves stuck on, and a doorway between two pale bowed tusks that meet above it, darkness behind | fixture, hide, wall | round | 15 |
 | [hut-rim](village/hut-rim.json) | The darkness round the inside of a hut, a thin violet edge where the floor ends and a few dark blades beyond it; it hides the feet of who stands there | ground, nothing, void | hole | 11 |
-| [hut-roof](village/hut-roof.json) | Roof of a round hut from outside: a tall bell of yellow straw running down from its tip on all sides, below it a wide dark red-brown brim with a ragged hem; it hides who walks behind the hut | ground, straw, roof | dome | 21 |
+| [hut-roof](village/hut-roof.json) | Roof of a round hut from outside: a tall bell of yellow straw running down from its tip on all sides, below it a wide dark red-brown brim with a ragged hem; it hides who walks behind the hut | fixture, straw, roof | dome | 21 |
 | [hut-wall](village/hut-wall.json) | The inner wall of a hut: rough grey-brown hides or clay without a joint, bent round the floor, violet shade along its foot, a ragged upper edge against the dark | ground, hide, wall | wall | 22 |
 | [hut-window](village/hut-window.json) | A wide window in the wall of a hut, four tiles across: thin pale skins stretched in a dark rim, daylight coming through and falling on the wall below | ground, hide, window | wall | 27 |
 | [stump-table](village/stump-table.json) | A table made of a great tree stump: a broad oval top with its rings, thick roots spreading all round as feet | decoration, wood, furniture | round | 9 |
@@ -82,7 +82,7 @@ Every thing of this folder, set by set. What the columns mean: [README.md](READM
 | [giant-insect-limb](swamp/giant-insect-limb.json) | The thin jointed limbs of the giant insect, bristles on their outer side: they lie bent beside its head and over its back, and frame the way in at its rear | fixture, chitin, statue | pipe | 12 |
 | [grass-floor](swamp/grass-floor.json) | Short light green grass with fine streaks, the paths of the swamp | ground, grass, path | level | 10 |
 | [hollow-stump](swamp/hollow-stump.json) | The stump of a giant dead tree in the water: a hollow trunk, broken off in points, on wide roots that run out like arms | fixture, bark, tree | round | 23 |
-| [hut-porch](swamp/hut-porch.json) | The porch round a hut on stilts: a round floor of bundled red-brown reeds running outward, its lighter ends hanging over the rim, dark below, short stilts standing in the water; one walks up to the rim | ground, straw, floor | top | 24 |
+| [hut-porch](swamp/hut-porch.json) | The porch round a hut on stilts: a round floor of bundled red-brown reeds running outward, its lighter ends hanging over the rim, dark below, short stilts standing in the water; one walks up to the rim | fixture, straw, support | top | 24 |
 | [lily-pads](swamp/lily-pads.json) | Round green leaves of water lilies, one or a few together, flat on the water | decoration, leaves, ornament | level | 11 |
 | [nest-platform](swamp/nest-platform.json) | A platform like a nest: sticks and poles heaped and tied round the trunk of a dead tree, high above the water; one walks on it, shreds and rope hang from its rim | ground, wood, floor | top | 15 |
 | [plank-bridge](swamp/plank-bridge.json) | A bridge of rough poles on two long beams, tied with rope, high above water and paths; one walks on it, and people below pass under it | ground, wood, bridge | top | 8 |
@@ -390,7 +390,7 @@ Every thing of this folder, set by set. What the columns mean: [README.md](READM
 | [lashed-ladder](works/lashed-ladder.json) | A ladder of round orange rungs tied with rope to two uprights, two tiles wide, leaning against a cliff or the hull of a wreck; one climbs it | ground, wood, ladder | ladder | 2 |
 | [lashed-poles](works/lashed-poles.json) | Round poles of orange wood that lie across, bound with rope and blue-grey bands, their ends cut to a point: the props under the wreck, and its long yard, on which one walks from cave to cave | ground, wood, bridge | pipe | 5 |
 | [machine-parts](works/machine-parts.json) | Parts of a taken-apart machine of copper and wicker, lying on shelves and crates of the workshop | decoration, metal, machine | round | 1 |
-| [pipe-basin](works/pipe-basin.json) | A deep round basin of rusty metal, seen from above: a riveted flange as its rim, the inner wall green above and lost in black below; half pipes end over it. The same ring crowns a tower | fixture, metal, container | top | 14 |
+| [pipe-basin](works/pipe-basin.json) | A deep round basin of rusty metal, seen from above: a riveted flange as its rim, the inner wall green above and lost in black below; half pipes end over it. The same ring crowns a tower | ground, metal, container | top | 14 |
 | [pipe-mouth](works/pipe-mouth.json) | The round mouth of a great closed pipe that comes out of the sewer's wall or out of rock, with the shell above it; one walks into its dark and is hidden by the shell | fixture, metal, pipe | opening | 10 |
 | [pipe-outfall](works/pipe-outfall.json) | Water that shoots out of the end of a half pipe, falls free and foams white over the drain below it; see-through | fixture, water, water | fall | 14 |
 | [pipe-shadow](works/pipe-shadow.json) | See-through dark shade that a pipe throws on the rock and crust beside it, a thin brown line where it ends | decoration, shadow, shadow | shade | 3 |

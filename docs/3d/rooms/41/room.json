@@ -2,7 +2,7 @@
   "says": "The jungle at the foot of a rock",
   "biome": "jungle",
   "tags": ["canopy","cliffs","night"],
-  "walls": [38],
+  "walls": [48,96],
   "floors": [0],
   "widgets": [
     {"what":"gourd","at":[[480,496,32,32],[208,192,32,32]],"states":["full","looted"]},

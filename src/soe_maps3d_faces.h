@@ -29,6 +29,10 @@ int M3dFacesTall(void);
 int M3dFacesTexture(M3dModel *m);
 void M3dFacesPaint(const M3dWorld *w, M3dTexture *t, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, const M3dColours *c);
 void M3dFacesModel(const M3dWorld *w, M3dModel *m, int texture);
+/* `how` of the face a triangle belongs to, counted from the mesh's first. */
+int M3dFacesHow(int triangle);
+/* What a face of the room itself is painted from stays when the thing before it goes: 1 BG1, 2 BG2, per cell. */
+void M3dFacesKeep(const M3dWorld *w, uint8_t *kept);
 /* This dot of BG1 (layer 0) or BG2 (1) is on a face and no longer on the sheet. */
 int M3dFaceTakes(const M3dWorld *w, int x, int y, int layer);
 /* Faces build this node of the room, a trench or a stand: the sheets, which bend from its one height to the next, leave it out. */
