@@ -60,7 +60,7 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 | `0x51` | Inside nine huts | 12 / 39; there | no, 2 / 2 | – | – | nine huts: straight northern front, black gap, slabs instead of a round wall |
 | `0x26` | A small clearing with three gourds | 0 / 1; canopy | no, 3 / 3 | – | – | leaves missing round the southern gourd, 96,208 |
 | `0x5B` | Where the jungle ends in sand | 3 / 6; cliffs carried | no, 3 / 4 | – | – | the grey rock in the southeast lies flat, held down by lines of rough.inc; black past column 880 |
-| `0x59` | The canyon with sand pits | 3 / 17; cliffs carried | no, 2 / 3 | – | – | the gourd’s rock at the entrance is torn; black shards hang loose |
+| `0x59` | The canyon with sand pits | 3 / 17; cliffs carried | no, 2 / 3 | 12-30 | – | the gourd at 33,365 leaves the picture when one stands at 60,330 (camera); rock tops told as widgets (C) |
 | `0x67` | The mire with the giant insect | 11 / 36; even carried | no, 3 / 4 | – | – | the giant insect’s flanks are torn into black bands |
 | `0x16` | A field of bones above a chasm | 10 / 63; closed carried apart | no, 3 / 3 | 12-30 | – | hidden, claws and vertebrae should leave black (now they stay: grey plugs otherwise, with O5); the black shells beside the brown ground lean |
 | `0x17` | Bone galleries in three storeys | 3 / 8; apart | 8 to 9 of 10 (owner) | 12-30, all four points | – | the owner’s verdict; a dotted triangle of light in a spine’s shadow, 128..150,240..272 (C); 4060 of 4096 faces used |
@@ -87,10 +87,10 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 |---|---|---|---|---|---|---|
 | `0x53` | A still picture | – | – | 12-30, 4 / 4 by its builder | – | the ferns hang low; the painted mirror of the cliff lies level |
 | `0x6A` | A still picture | – | – | 12-30, 4 / 4 by its builder | – | wide: a bank where 2D has a black bar |
-| `0x0A` | The market | 1 / 43; upright apart | no (owner) | 12-30, all six points | – | the owner’s verdict; hidden, counters, posts, cages and carts stay (C: a face must be able to say that it is a widget) |
+| `0x0A` | The market | 1 / 43; upright apart | no (owner) | 12-30, all six points | – | the owner’s verdict; hidden, stalls, cages and carts go, but the awnings stay (with O5) |
 | `0x08` | City square: a statue in a moat | 2 / 20; upright | – | – | – | |
 | `0x09` | The same square in a scene | 0 / 5 | – | – | – | |
-| `0x1E` | A brick holding room and a hidden chamber | 0 / 3; round | no (owner) | 12-30, seven of eight points | – | the owner’s verdict; hidden, the table and the jars at a wall stay (C: a face must be able to say that it is a widget); the low step in the south breaks *south* and *middle* on purpose |
+| `0x1E` | A brick holding room and a hidden chamber | 0 / 3; round | no (owner) | 12-30, all eight points | – | the owner’s verdict; the low step in the south breaks *south* and *middle* on purpose |
 | `0x1D` | The arena | 5 / 22; apart | pillars good (owner) | 12-30, all points of the owner | – | the owner’s verdict; a pillar broken by a script differs by some 370 dots; a hidden fence still throws its shadow on the wall |
 | `0x4C` | The gate court with six stone beasts | 2 / 11; upright carried | – | – | – | |
 | `0x0B` | The palace’s front with two pools | 5 / 27; upright carried | – | – | – | |
