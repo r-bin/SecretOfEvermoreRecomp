@@ -59,9 +59,9 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 | `0x25` | The village | 13 / 32; cliffs even canopy | no, 2 / 3 | – | – | the ledge of rock at 540..700,430..535 looks like plain ground |
 | `0x51` | Inside nine huts | 12 / 39; there | no, 2 / 2 | – | – | nine huts: straight northern front, black gap, slabs instead of a round wall |
 | `0x26` | A small clearing with three gourds | 0 / 1; canopy | no, 3 / 3 | – | – | leaves missing round the southern gourd, 96,208 |
-| `0x5B` | Where the jungle ends in sand | 3 / 6; cliffs carried | no, 3 / 4 | 12-30 | – | the rock stands as in `0x59`; left: a few dots of rock on the sand at 848,350 and 720,480; smear at the western border |
+| `0x5B` | Where the jungle ends in sand | 3 / 6; cliffs carried | no, 3 / 4 | 12-30 | – | from 656,632 a corner of rock pokes through the leaves; two dark slivers in the pool, 785,426; words (C) |
 | `0x59` | The canyon with sand pits | 3 / 17; cliffs carried | no, 2 / 3 | 12-30 | – | the gourd at 33,365 leaves the picture when one stands at 60,330 (camera); rock tops told as widgets (C) |
-| `0x67` | The mire with the giant insect | 11 / 36; even carried | no, 3 / 4 | – | – | the giant insect’s flanks are torn into black bands |
+| `0x67` | The mire with the giant insect | 11 / 36; even carried | no, 3 / 4 | 12-30 | – | the giant insect’s flanks are torn into black bands and its bones mirror (C); below its opened flaps a floor in 2 places without head room |
 | `0x16` | A field of bones above a chasm | 10 / 63; closed carried apart | no, 3 / 3 | 12-30 | – | hidden, claws and vertebrae should leave black (now they stay: grey plugs otherwise, with O5); the black shells beside the brown ground lean |
 | `0x17` | Bone galleries in three storeys | 3 / 8; apart | 8 to 9 of 10 (owner) | 12-30, all four points | – | the owner’s verdict; a dotted triangle of light in a spine’s shadow, 128..150,240..272 (C); 4060 of 4096 faces used |
 | `0x18` | The lair of the great insect | 0 / 2; round apart | no, 2 / 4 | 12-30 | – | hidden, grey scraps stay where the insect was (C); the light of the two holes is yellow-green, white in 2D (C) |
@@ -71,9 +71,9 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 | `0x69` | The stepped rock temple in the jungle | 5 / 26; height cliffs even carried there | no, 4 / 5 | – | – | floors of terraces are told as decoration; hidden, slits stay |
 | `0x52` | Snow mountains with a crater | 0 / 6; height | yes, 4 / 5 | – | – | in the wide picture the neighbour mountain is cut into blocks |
 | `0x50` | A still picture | – | – | 12-30, 4 / 5 by its builder | – | heads up to 5 dots off |
-| `0x66` | Where the jungle ends in the swamp | 1 / 7; canopy | no, 2 / 4 | – | – | a gourd shows that the sedge hides in 2D, 272,128; bank and water on one level |
-| `0x65` | The swamp’s maze of paths | 1 / 9; carried there | no, 2 / 4 | – | – | paths at 0, bridges begin at 64 (784,222; 540,830); bank and water on one level |
-| `0x01` | Swamp: a hut on stilts and grass islets | 7 / 6; apart | no, 3 / 5 | – | – | the bridge to the hut falls to the water and climbs the bank |
+| `0x66` | Where the jungle ends in the swamp | 1 / 7; canopy | no, 2 / 4 | 12-30 | – | the shore lies at -12, the page names only 0; words and the thickets at the border (C) |
+| `0x65` | The swamp’s maze of paths | 1 / 9; carried there | no, 2 / 4 | 12-30 | – | the two great trees at the western edge lie flat; rock below high paths a third darker than 2D (C) |
+| `0x01` | Swamp: a hut on stilts and grass islets | 7 / 6; apart | no, 3 / 5 | 12-30 | – | the hut leans back (the program’s round body); the hump at 176,224 lower at its front edge than drawn |
 | `0x3C` | Caves of the volcano | 10 / 61; height | no, 2 / 5 | – | – | no southern wall; the lava’s trench lies flat; the floor stands up in two tunnels |
 | `0x3B` | The volcano’s lake of lava | 12 / 20; carried apart | no, 4 / 5 | – | – | three mouths of tunnels are paint on a wall; the southern way out drops; no southern wall |
 | `0x3D` | Green pipes above the lava | 26 / 57 | no, 4 / 5 | 12-30 | – | crossings, hollow pipes (O3); left: the grates that open in the half pipes lie up the far wall |
@@ -206,6 +206,8 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 - 2026-12-30: act 0 repaired: high windows and the cinema’s board keep their painted light, the houses at the ends of the street are whole, the mansion’s rail is one piece and its house has a back. `0x17`: teeth flat, the giant insect’s legs at the side exits, a deep gate in the north, legs of the bridges with inlets.
 - 2026-12-30: `0x16`: the deck reaches under every cell one can walk on (rule `carried` kept, 40 wrong levels gone), teeth flat, legs in one piece, no squares of blue in the depth.
 - 2026-12-30: mod *Whole sprites* (off by default): the rest of whoever the 4:3 border cuts, and in grey who is inactive; checked dot by dot against the game’s own over both openings. Without any mod: a figure is shown whole or hidden by something that really stands before it.
+- 2026-12-30: rocks and swamp in: `0x59` `0x5B` `0x67` stand (rims, hollows, cracks, feelers, thickets in one piece); `0x65` `0x66` `0x01` have banks between water and grass, paths that climb to the bridges, hollow stumps, humps as closed half barrels. `flat` at most 0.02 %. All six wait for a fresh reviewer.
+- 2026-12-30: to correct in the review: `floating` counts from 0, so reeds in water at -16 are told as hanging (12 in `0x66`).
 
 ## Next
 

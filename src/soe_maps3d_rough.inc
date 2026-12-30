@@ -110,10 +110,13 @@
 { 0x52, kRoughHeaven, 0, 0, 0, 0, 1 },   /* a painted mountain country: no lamp, no shadow */
 { 0x60, kRoughTall, 0, 0, 0, 0, 130 },   /* cellar */
 { 0x64, kRoughTall, 0, 0, 0, 0, 128 },   /* cave under a cliff */
-{ 0x66, kRoughFlat, 290, 0, 768, 128, 0 },   /* swamp from here on: grass and water are even, only reeds stand */
-{ 0x66, kRoughFlat, 304, 128, 768, 608, 0 },
-{ 0x66, kRoughFlat, 272, 160, 304, 608, 0 },   /* a gourd stands north of it */
-{ 0x66, kRoughFlat, 220, 130, 272, 608, 0 },   /* the meadows and the planks into them begin here; north of it are leaves */
+{ 0x66, kRoughFlat, 290, 0, 384, 128, 0 },   /* the thickets at the swamp's edge, and the earth below them */
+{ 0x66, kRoughFlat, 384, 0, 768, 608, -16 },   /* water from here on; the islets are faces, only reeds stand by the general rules */
+{ 0x66, kRoughFlat, 304, 128, 384, 608, -16 },
+{ 0x66, kRoughFlat, 272, 160, 304, 608, -12 },   /* the shore; a gourd stands north of it */
+{ 0x66, kRoughFlat, 220, 130, 272, 200, 0 },   /* the first planks; north of it are leaves */
+{ 0x66, kRoughFlat, 220, 200, 272, 540, -12 },
+{ 0x66, kRoughFlat, 220, 540, 336, 608, 0 },   /* the thickets of the south */
 { 0x17, kRoughPlane, 0, 0, 464, 176, 40, 1 },   /* bridges of bone in three storeys: who walks on which, the game says; the first line that fits counts */
 { 0x17, kRoughPlane, 80, 160, 144, 528, 40, 1 },
 { 0x17, kRoughPlane, 320, 160, 384, 528, 40, 1 },
@@ -369,16 +372,6 @@
 { 0x3D, kRoughLow, 0, 0, 0, 0, 0, 1 << 4 | 1 << 7 },
 { 0x3D, kRoughRock, 0, 0, 0, 0, 16, 1 << 2 | 1 << 3 | 1 << 6 },
 /* The swamp of wooden walkways on dead trees: wood, treetops and ladders have a palette of their own, all else is grass and water below. */
-{ 0x65, kRoughCliff, 0, 0, 0, 0, 64, 0 },
-{ 0x65, kRoughLow, 0, 0, 0, 0, 0, 0x7E },
-{ 0x65, kRoughRock, 0, 0, 0, 0, 8, 1 << 7 },
-{ 0x65, kRoughPlane, 0, 0, 0, 0, 0, 2 },   /* who walks through the grass, also beneath the wood */
-{ 0x65, kRoughLevel, 1096, 936, 1144, 1088, 0, 0 },   /* a plank from grass to grass */
-{ 0x65, kRoughRamp, 104, 728, 152, 968, 64, 0 },   /* the ladders */
-{ 0x65, kRoughRamp, 712, 728, 760, 808, 64, 0 },
-{ 0x65, kRoughRamp, 920, 872, 968, 1016, 64, 0 },
-{ 0x65, kRoughRamp, 968, 280, 1016, 406, 64, 0 },
-{ 0x65, kRoughRamp, 616, 1248, 664, 1396, 64, 0 },
 { 0x24, kRoughHall, 0, 0, 1136, 592, 64 },   /* halls stamped into stone; between them a chasm under open sky */
 { 0x24, kRoughHall, 0, 736, 1136, 1600, 64 },
 { 0x24, kRoughGap, 144, 624, 1136, 736, 250 },
@@ -1710,6 +1703,8 @@
 { 0x06, kRoughTree, 1056, 1232, 1104, 1280, -33, 1 << 7 }, { 0x06, kRoughTree, 1104, 1232, 1152, 1280, -1, 1 << 7 },
 { 0x01, kRoughFlat, 160, 128, 272, 160, 30 },   /* the planks round the hut lie as high as its balcony: they were cut out in steps. Each piece is a flat block, */
 { 0x01, kRoughFlat, 184, 164, 188, 168, 30 },   /* its height is asked for here, south of the first */
+{ 0x01, kRoughFlat, 136, 128, 140, 132, -16 },   /* and that of the water behind the hut, which lay as high as the balcony in every cell of the hut's drawing */
+{ 0x01, kRoughBlock, 128, 16, 288, 124, 0 },
 { 0x01, kRoughBlock, 176, 144, 256, 160, 0 },
 { 0x01, kRoughBlock, 160, 128, 176, 144, 0 },
 { 0x01, kRoughBlock, 256, 128, 272, 144, 0 },
