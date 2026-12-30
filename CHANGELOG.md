@@ -21,7 +21,7 @@ One section per release, newest first; the release page shows it. `VERSION` name
 - **3D maps: the desert's false shadows are gone.** A tuft of dry grass beside another one threw a shadow far away from itself (`0x1B`, `0x05`).
 - **3D maps: flowers underfoot, leaves overhead.** The tiny flowers in the moss of the jungle, the swamp and the dark wood stand over the grass, stir in the wind and give way to whoever walks through them; trodden on, they lie flat for a while.
   The roof of leaves hangs lower, so a clearing stays open where 2D shows it (`0x41`, `0x38`, `0x5B`).
-- **3D maps: no shadow without a thing in the desert.** The temples in the north threw theirs onto open sand while the desert still went round (`0x1B`).
+- **3D maps: no shadow without a thing in the desert.** The temples in the north threw theirs onto open sand while the desert still went round, and clouds that nobody saw went over it (`0x1B`).
 - **3D maps: pits and cliffs.** The pits of the bone yard have upright walls and one depth (`0x27`); in the jungle below it the rock stands, with a second step and two caves (`0x41`).
 - **3D maps: no black strips at the desert's western edge.** In a wide picture near the temples in the north every other row of sand was missing there (`0x1B`).
 - **3D maps: the swamp and the mire have depth.** Grass paths stand on banks above the water and climb to the bridges, stumps are hollow, and the scaly humps rise out of the swamp as closed round backs (`0x65` `0x66` `0x01`). In the mire and in the canyon rock faces, their hollows and rims stand,
@@ -31,7 +31,9 @@ One section per release, newest first; the release page shows it. `VERSION` name
 - **3D maps: the first scene and the bone galleries.** Tall windows and the cinema's sign are as bright as in 2D, and the houses at both ends of the street are whole (`0x31` `0x32` `0x02` `0x03`). In `0x17` all teeth of the bridges lie flat, the ways out at the
   sides run over legs of the giant insect, the bridges' own legs have depth, and a tall gate leads to its lair. In `0x16` the bone deck reaches to the ragged rims of the holes: the camera no longer dives after whoever steps on them.
 - **3D maps: the market and the great insect.** In `0x0A` every stall has counters on its open sides and straight posts up to its awning, cages are boxes one looks into, the houses in the south are whole houses with a sloping roof, and the doors are whole again.
-  In `0x1E` the holding room has a bench of brick blocks along its walls, side walls of brick, and whoever walks in the hidden passage is hidden as in 2D.
+  In `0x1E` the holding room has a bench of brick blocks along its walls, side walls of brick, a southern wall as high as the others, and whoever walks in the hidden passage is hidden by the wall's straight edge.
+- **3D maps: torches light their surroundings.** Where many hang in one room each reaches less far, so there is light round them, dusk between them, and people, statues and jars throw shadows one can see (`0x1E`, the throne room `0x4D`).
+  Nobody is cut off any more by a piece of the flat picture that stands elsewhere in 3D: only what really stands before him hides him.
   In `0x18` the great insect is a body that stands before its wall, with every leg a leg of its own. In `0x5A` the rock in the west and the launch ring stand, and in the canyon `0x59` no splinters of rock lie on the sand any more; its rocks go on standing in the jungle's half `0x5B`.
 - **3D maps: the throne room.** The polished floor of `0x4D` really mirrors pillars, torches, throne and people instead of showing painted arches; the banners hang inside, the town goes on behind every arch, and the red cloth at both sides hangs in the foreground.
 - **3D maps: what you hide leaves plain ground.** With widgets (key 4) or decoration (key 3) hidden, a hut goes as a whole, with its dark doorway, its door stones and its shadow, and earth, water or lava goes on below it. The same for bones, bushes,

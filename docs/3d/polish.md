@@ -53,7 +53,7 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 | Room | What it is | Before | Reviewed | Repaired | Works | What is left |
 |---|---|---|---|---|---|---|
 | `0x38` | The jungle’s maze of thickets | 2 / 14 | no, 2 / 4 | – | – | thickets and rooty banks nearly flat; weeds flat; crowns of palms |
-| `0x33` | A hut in the jungle | 1 / 1 | no, 3 / 4 | 12-30 | – | a few level edges at the clearing’s northern rim when the hut is hidden |
+| `0x33` | A hut in the jungle | 1 / 1 | no, 3 / 4 | 12-30 | – | **Owner, 12-30:** floor good; hidden, the thicket behind the hut goes too and leaves a straight edge |
 | `0x34` | Inside the hut | – | no, 3 / 4 | – | – | the northern wall 76 high, the others 32 |
 | `0x5C` | The raptors’ clearing | 0 / 5 | no, 3 / 4 | – | – | a weed becomes a wedge when the fight shuts the way out; thickets flat |
 | `0x25` | The village | 13 / 32; cliffs even canopy | no, 2 / 3 | 12-30 | – | the ledge of rock at 540..700,430..535 looks like plain ground; behind the western hut (280,380) the bank stands a tile too far south when huts are hidden |
@@ -67,7 +67,7 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 | `0x18` | The lair of the great insect | 0 / 2; round apart | no, 2 / 4 | 12-30 | – | hidden, grey scraps stay where the insect was (C); the light of the two holes is yellow-green, white in 2D (C) |
 | `0x5A` | A ledge above a river | 0 / 0; there | no, 3 / 4 | 12-30 | – | the thickets still lie flat (as in `0x36`); the launch ring is told as one body with the cliff (C) |
 | `0x41` | The jungle at the foot of a rock | 0 / 4; cliffs | no, 3 / 3 | 12-30 | – | the program leaves 29 findings, most of them usual forms measured while this rock lay flat; leaves drift over the way out in the southwest |
-| `0x27` | The bone yard | 0 / 14; inclines even | no, 4 / 4 | 12-30 | – | a second block behind each crystal; with widgets hidden the crown of the great skull stays (C) |
+| `0x27` | The bone yard | 0 / 14; inclines even | no, 4 / 4 | 12-30 | – | **Owner, 12-30:** pits good; some bones float; the great skull is too flat, it needs a body with a flat top. A second block behind each crystal (C) |
 | `0x69` | The stepped rock temple in the jungle | 5 / 26; height cliffs even carried there | no, 4 / 5 | – | – | floors of terraces are told as decoration; hidden, slits stay |
 | `0x52` | Snow mountains with a crater | 0 / 6; height | yes, 4 / 5 | – | – | in the wide picture the neighbour mountain is cut into blocks |
 | `0x50` | A still picture | – | – | 12-30, 4 / 5 by its builder | – | heads up to 5 dots off |
@@ -90,15 +90,15 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 | `0x0A` | The market | 1 / 43; upright apart | no (owner) | 12-30, all six points | – | the owner’s verdict; hidden, stalls, cages and carts go, but the awnings stay (with O5) |
 | `0x08` | City square: a statue in a moat | 2 / 20; upright | – | – | – | |
 | `0x09` | The same square in a scene | 0 / 5 | – | – | – | |
-| `0x1E` | A brick holding room and a hidden chamber | 0 / 3; round | no (owner) | 12-30, all eight points | – | the owner’s verdict; the low step in the south breaks *south* and *middle* on purpose |
-| `0x1D` | The arena | 5 / 22; apart | pillars good (owner) | 12-30, all points of the owner | – | the owner’s verdict; a pillar broken by a script differs by some 370 dots; a hidden fence still throws its shadow on the wall |
+| `0x1E` | A brick holding room and a hidden chamber | 0 / 3; round | no (owner) | 12-30, all eight points | – | second round 12-30: only depth hides the Boy, torches throw shadows, the southern wall stands as high as the northern one; the owner’s verdict; review measures that wall as 0 high (it stands 64 further south than the collision) |
+| `0x1D` | The arena | 5 / 22; apart | pillars good (owner) | 12-30, all points of the owner | – | **Third look (owner, 12-30):** the fire has corners and hangs on the back wall, it belongs into the middle of the trench; as many lights as fire; the covered boxes in the audience stand out too little. A pillar broken by a script differs by some 370 dots |
 | `0x4C` | The gate court with six stone beasts | 2 / 11; upright carried | – | – | – | |
 | `0x0B` | The palace’s front with two pools | 5 / 27; upright carried | – | – | – | |
-| `0x4D` | The throne room | 17 / 20; upright square height carried | no (owner) | 12-30 | – | banners hang inside, the town fills every arch, the floor mirrors by itself, curtains in the foreground. Second look (owner, 12-30): *really good*; drapes go on in black, the whole arch in the floor, railings as cubes, no smoke from the portrait: done, waits for a third look. Left: the lower floor does not mirror |
+| `0x4D` | The throne room | 17 / 20; upright square height carried | no (owner) | 12-30 | – | **Third look (owner, 12-30):** the mirror image is poor (streaks), and a column’s is longer than the wall’s. The lower floor does not mirror |
 | `0x3A` | A court with a launch ring | 0 / 2; upright | – | – | – | |
 | `0x0C` | An inn and a store, two houses on one map | 12 / 23; apart | – | – | – | |
 | `0x1C` | A court with a colonnade and a fountain | 4 / 21 | – | – | – | |
-| `0x1B` | The endless desert | 0 / 28; carried apart | – | 12-30 | – | the shadows of the temples that stood unseen in the sand are gone; a hard edge at column 84 in the far north-east |
+| `0x1B` | The endless desert | 0 / 28; carried apart | – | 12-30 | – | **Owner, 12-30:** the dark spots were cloud shadows: gone from the desert. The oasis is bad: a cuboid pool with the water cut into it, a palm like a tree |
 | `0x6B` | Autumn rocks and a waterfall, pieces of a scene | 1 / 23; cliffs | – | – | – | |
 | `0x05` | Autumn undergrowth between a cliff and the sea | 3 / 21; carried | – | – | – | |
 | `0x07` | A river between a wood and grey rock | 1 / 8; cliffs apart there | – | – | – | |
@@ -211,6 +211,8 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 - 2026-12-30: what is hidden leaves plain ground (`soe_maps3d_bare.c`): the room is measured once more without the thing, in a copy of the game's memory. Merged with two repairs: the endless desert was measured anew in every frame (the picture stood still), and water goes on over a hole that was cut out below a hut (`0x01`). With everything shown twelve rooms are the same dot by dot. Left: `0x22` `0x24` black blocks where dark trees stood, `0x0A` caps of the painted traders, `0x67` two pieces of thicket, `0x05` square patches, `0x1D` some flames, words of a dozen things.
 - 2026-12-30: `0x27` has pits with upright walls, `0x41` a cliff of 48 with a step to 96 and two caves. `0x41` is identical in the flat picture, `0x27` differs by 0.60 % at one place (ribs beside a crystal).
 - 2026-12-30: `0x1B`: the faint dark rectangle of the owner's picture was the shadow of the temple in the north: while the desert goes round, sand lies there, and the temple's faces stood in it unseen. They are left out until the last turn (`M3dEndlessTurned`).
+- 2026-12-30, 22:45: the owner looked at `4D` `33` `1B` `1D` `27`: rules in [owner-rules.md](owner-rules.md), faults in the tables above.
+- 2026-12-30: a torch reaches less far the more others hang near it (`0x1E`: 14 torches each lit the whole room, so nobody threw a shadow). 21 rooms with torches look different; the eight compared are all nearer to 2D now.
 - 2026-12-30: to correct in the review: `floating` counts from 0, so reeds in water at -16 are told as hanging (12 in `0x66`).
 
 ## Next

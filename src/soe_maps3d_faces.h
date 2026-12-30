@@ -35,6 +35,10 @@ int M3dFacesHow(int triangle);
 void M3dFacesKeep(const M3dWorld *w, uint8_t *kept);
 /* This dot of BG1 (layer 0) or BG2 (1) is on a face and no longer on the sheet. */
 int M3dFaceTakes(const M3dWorld *w, int x, int y, int layer);
+/* A face shows this dot, or replaces it: whom the game hides behind the drawing is hidden here by the body, or by nothing. */
+int M3dFaceHas(const M3dWorld *w, int x, int y, int layer);
+/* An upright face shows the flame drawn at (x, row), higher than the sheets say (h): they are bare there and tell only of the floor. 0: none does. */
+int M3dFacesFlame(float x, float row, float *h);
 /* Faces build this node of the room, a trench or a stand: the sheets, which bend from its one height to the next, leave it out. */
 int M3dFacesHole(int node);
 /* How much light comes past the bars: from the place p along the unit vector d (y up, z south), `far` pixels long. */

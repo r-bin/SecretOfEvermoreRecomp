@@ -63,8 +63,10 @@ only what really stands gets a line after it: three machines as `Block`, their p
 Later lines win, so the order is hall, floor, bodies.
 
 **A room of faces with one door of the hall** (`0x1E`). Its wings, bench and hidden way are more than the rule can read, so the whole room is described (`shape.json`), 80 high as it is drawn, and the hall keeps only the door, which has two states.
-A side wall is painted with the northern wall's own bricks at twice their size: from above one sees it at such a slant that bricks of the drawn size run together into streaks. In the south a step as high as the bench shuts the room where the
-collision does, and the block rises behind it: a full wall there would hide floor that the game shows. **A hidden way inside a hall shows who walks there**, because the black top counts as ground (`FillBehind` in `src/soe_maps3d.c`); in `0x1E` that top is
+A side wall is painted with the northern wall's own bricks at twice their size: from above one sees it at such a slant that bricks of the drawn size run together into streaks. **Its southern wall is as high
+as the northern one** and stands where a wall must stand whose top, 80 high, is drawn on the painted strip: 80 further south than the strip. So the strip is the wall's edge again, drawn where 2D draws it, black from there to the ceiling, and
+its niches have side walls. Between the row where the way ends and the wall's foot one sees 64 pixels of floor that 2D hides, with the statues, jars and benches whole. A step in the drawing's place (until 2026-12-30) kept that floor hidden, but was a kerb
+before a block, in two shades of black. **A hidden way inside a hall shows who walks there**, because the black top counts as ground (`FillBehind` in `src/soe_maps3d.c`); in `0x1E` that top is
 faces and hides them as in 2D. Other halls with such a way are not looked up yet.
 
 **Furniture before a wall.** A crate, a shelf or a barrel is drawn into the wall's column, so the wall came forward to its front, in a spike as high as the room. Two lines: a `Card` in the thing's palette over the thing, and a

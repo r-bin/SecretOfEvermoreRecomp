@@ -10,7 +10,10 @@ wished by the owner on 2026-12-30. Who adds something that 2D does not show writ
 | `0x0A` | Counters with their cloth on the open sides of the stalls (north, east, west), where the drawing has only one or two | Added | without them a stall looks like a hole (owner) |
 | `0x0A` | The stalls' poles go on, straight, from the ground to the awning; the cages have bars on all sides and on top; the southern houses have a roof with a slope | Added | the hidden part of a thing that is drawn |
 | `0x1E` | The bench of bricks in the southwest and the southeast corner | Added | the owner's wish; the drawing shows it in the north only |
-| `0x1E` | The armour in the south stands on the ground, where the wall mostly hides it | Replaced | drawn, it would hang in the wall |
+| `0x1E` | The armour and the jars in the south stand on the ground and are whole; the drawing shows their upper halves | Replaced | drawn, they would hang in the wall |
+| `0x1E` | 64 pixels of floor between the row where the way ends and the southern wall, with the benches and the side walls going on to it | Added | a wall as high as the others whose edge is where it is drawn stands that far back |
+| `0x1E` | The painted shadows on the floor are gone, the computed ones are there instead | Left out | two shadows of one thing, and only one of them follows the torches |
+| Rooms with many torches (`0x1E`, `0x4D`, the pyramid's maze and others) | Pools of light round the torches, dusk between them | Added | [light.md](../renderer/light.md), *Many torches* |
 | `0x4D` | The arches painted into the floor are gone, the floor mirrors what stands in the hall | Replaced | owner |
 | `0x4D` | Left and right of the red curtain plain black goes on as far as one sees, and over the hall | Added | owner: one looks in from under a canopy |
 | `0x4D` | The railings of the balconies are rows of cubes with openings, their top seen from above | Replaced | owner; the drawing shows top and front in one tile |

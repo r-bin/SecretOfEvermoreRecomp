@@ -126,8 +126,9 @@ Before building, colour the levels over the drawing and look: a wrong level show
 ### Described in part
 
 **Why.** The village `0x25` has huts, palms and bushes, all made by general rules, and banks of earth that these rules draw as slopes. A room that is described loses the rules: one would have to write down every hut.
-So a `shape.json` with `"partly": true` changes nothing but what it names. The rules run as in any room; after them each named corner of the lower sheet gets its height, faces and `clean` count as usual, and
-`stand` lifts people. The room's program writes only corners whose height differs from what the rules give.
+So a `shape.json` with `"partly": true` changes nothing but what it names. The rules run as in any room; after them each named corner of the lower sheet gets its height (of the upper one only where it is named by itself, `"layers": "1"`, and BG1 covers something), faces and `clean` count as
+usual, painted shadows too, and `stand` lifts people. The room's program writes only corners whose height differs from what the rules give.
+**Say no height for the upper sheet where faces took its dots.** The general rules still see a cover there; in `0x1E` that made two walls of 96 in the open wings that nobody saw, and the torches beside them lit nothing.
 
 - **What a hut hides needs a bank too.** In 3D one sees behind the hut. The foot goes on behind it, and its paint comes from the bank beside it (`moved`), never from the hut's own dots.
 - **Leaves over a bank** rise with it, by their distance to the rim; else they hang in the air before it or cut through it.

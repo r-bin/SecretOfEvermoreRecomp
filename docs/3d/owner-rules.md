@@ -142,9 +142,15 @@ What the owner asked of every room when the polish round began ([polish.md](poli
 | `0x3F`: the floor of pipes shows that it is made of pipes: the round of each pops out a little, though one walks on it (2026-12-30) | `0x3F` |
 | **Nothing invisible hides people.** Where a face replaced a drawing, the dots of the old drawing hide nobody any more: `0x1E`, below the torch in the south and in the hidden passage (2026-12-30) | `0x1E`, all rooms with faces |
 | Never incomplete sprites: nobody is cut off at the edge of the old 4:3 picture, and nobody is a neck and a paw because the game hides the rest behind a wall that stands elsewhere in 3D (2026-12-30, `0x1B` `0x08`) | `FindWhole` in `src/soe_maps3d.c`; [whole-sprites.md](../mods/whole-sprites.md) |
-| `0x1E` looks very good (2026-12-30). Left: its southern wall looks weird, and the room lies in painted shadows while the light seems not to work there | `0x1E`, [light.md](../renderer/light.md) |
+| `0x1E` looks very good (2026-12-30). What he missed: its southern wall looked weird, and the room lay in painted shadows while the light seemed not to work there. Both rebuilt the same day, not seen by him yet | `0x1E`, [light.md](../renderer/light.md) |
 | The mesh of `0x17` is a 10 of 10 (2026-12-30) | `0x17` |
 | The desert goes round (`0x1B`), and its shadows must go round with it: no dark squares on open sand (2026-12-30) | `0x1B` |
+| **No cloud shadows in the desert** (2026-12-30, `0x1B`): on open sand they were taken for faulty shadows, and the sun is what hurts there | `M3dCloudless`, [weather.md](../renderer/weather.md) |
+| **The oasis** (2026-12-30, `0x1B`): the pool is a cuboid of stone with a smaller cuboid cut out of it, and in that the water. The palm follows the rules for trees: its trunk stands up, its leaves come a little towards us, so that they pop out | `0x1B`, all palms and basins |
+| **A mirroring floor is as sharp as the picture** (2026-12-30, `0x4D`): no streaks, no torn rows. A column's mirror image is as long as that of the wall behind it, for in 2D both are equally high | `0x4D`, `soe_maps3d_mirror.c` |
+| **What grows behind a hut is not part of it** (2026-12-30, `0x33`): with the hut hidden the thicket behind it goes on, also where the hut had covered it in the drawing; no earth with a straight edge | `soe_maps3d_bare.c`, all huts |
+| **Fire burns in the middle of its trench** (2026-12-30, `0x1D`): it looks like real fire, not like a picture on the back wall and along its corners. There are as many lights as there is fire. The covered boxes in the audience, like tents, stand out clearly | `0x1D` |
+| `0x27` (2026-12-30): that bones stick out is good, but none of them floats. The great skull in the north is a body, flat on top, where the alchemist walks over it | `0x27` |
 | Pillars are bodies, what decorates them is a flat plane before them | `0x1C`, `0x2B`, panels |
 | Walls look alike from all sides | `0x0C` |
 | The ravine `0x4F` is deep and steep; the holes in `0x2F` are cuts of 90°; its dry grass stands up flat | [terraces.md](../renderer/terraces.md), [props.md](../renderer/props.md) |

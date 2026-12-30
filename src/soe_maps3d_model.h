@@ -45,13 +45,13 @@ typedef struct M3dTexture {
 
 /* What a dot of a texture, and of the finished picture, does to someone behind it: its alpha. Ground: the
  * game never draws it over anybody, and its height is a guess; only what is far nearer hides. Thing: a body whose shape is known; what is nearer
- * hides. Roof: the game draws it over everybody. Day: a thing out of doors, seen from a hall, which no lamp there lights. Small: a thing of a few dots, a blossom:
- * it has no flanks to speak of and takes the light as the ground does. */
-enum { kM3dIsGround = 0xFF, kM3dIsThing = 0xFE, kM3dIsRoof = 0xFC, kM3dIsDay = 0xFB, kM3dIsSmall = 0xFA };
+ * hides. Front: a body painted with what the game draws over everybody, so nobody is ever shown before it whom its shape hides. Roof: the game draws it over everybody. Day: a thing out of doors, seen from a hall, which no lamp there lights.
+ * Small: a thing of a few dots, a blossom: it has no flanks to speak of and takes the light as the ground does. */
+enum { kM3dIsGround = 0xFF, kM3dIsThing = 0xFE, kM3dIsFront = 0xFD, kM3dIsRoof = 0xFC, kM3dIsDay = 0xFB, kM3dIsSmall = 0xFA };
 static inline uint32_t M3dAs(uint32_t argb, int is) { return argb ? (argb & 0xFFFFFFu) | (uint32_t)is << 24 : 0; }
 
 /* Not of the room's sheets: what the map says of the place where it is painted (water, sand, nothing at all) is not true of it. */
-static inline int M3dIsBody(uint32_t dot) { return dot >> 24 == kM3dIsThing || dot >> 24 == kM3dIsDay || dot >> 24 == kM3dIsSmall; }
+static inline int M3dIsBody(uint32_t dot) { return dot >> 24 == kM3dIsThing || dot >> 24 == kM3dIsFront || dot >> 24 == kM3dIsDay || dot >> 24 == kM3dIsSmall; }
 
 typedef struct M3dVertex { float x, y, z, u, v, light; } M3dVertex;
 typedef struct M3dMesh { int texture, first, count, one_sided, lit; } M3dMesh;      /* lit: its corners' light counts in every room, not only where the whole model's does */

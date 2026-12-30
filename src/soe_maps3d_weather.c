@@ -41,6 +41,9 @@ M3dPlace M3dPlaceOf(int room)
     }
 }
 
+/* The desert's sun hurts whoever walks there, and on open sand a cloud's shadow is a dark spot without a cause. */
+int M3dCloudless(int room) { return M3dEndlessOf(room) != NULL; }
+
 int M3dSkyOver(int room) { return room >= 0 && room <= 0x7E && kPlaceOf[room] >= 'A' && kPlaceOf[room] <= 'Z'; }
 
 /* How bad the front has to be, 0 to 1, until clouds close, rain falls, thunder comes; 2: never. Then until sand is blown. */
@@ -163,7 +166,7 @@ static const M3dSky *Step(const M3dWish *wish, int room, M3dPlace place, int ope
     float cover = 0, rain = 0, storm = 0, snow = 0, sand = 0;
     switch (wish->weather) {
     case kWeatherChanging:
-        cover = Over(f, t->clouds, 0.15f), rain = wish->rain || (wish->snow && s_sky.place == kPlaceCastle) ? Over(f, t->rain, 0.15f) : 0, storm = wish->rain ? Over(f, t->storm, 0.08f) : 0;
+        cover = M3dCloudless(room) ? 0 : Over(f, t->clouds, 0.15f), rain = wish->rain || (wish->snow && s_sky.place == kPlaceCastle) ? Over(f, t->rain, 0.15f) : 0, storm = wish->rain ? Over(f, t->storm, 0.08f) : 0;
         if (s_sky.place == kPlaceCastle && wish->snow && (s.snows || !wish->rain)) snow = rain, rain = storm = 0, cover = fminf(cover, 0.62f);
         break;
     case kWeatherCloudy: cover = 1; break;

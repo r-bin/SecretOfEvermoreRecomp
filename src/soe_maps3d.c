@@ -40,6 +40,7 @@
 #include "soe_debug_overlay.h"
 #include "soe_hud.h"
 #include "soe_maps3d_lava.h"
+#include "soe_maps3d_faces.h"
 #include "soe_maps3d_light.h"
 #include "soe_maps3d_beam.h"
 #include "soe_maps3d_mirror.h"
@@ -1392,7 +1393,7 @@ static void LightUp(const M3dCamera *camera, int w, int h)
     /* Clouds: the sun's light only, so what lies in their shadow keeps the light of the sky. */
     static float wind;
     wind = fmodf(wind + 0.14f, 2048 * 5);
-    l.clouds = Wish()->clouds && Wish()->weather != kWeatherClear ? 0.55f : 0, l.wind_x = wind, l.wind_z = wind * 0.4f;
+    l.clouds = Wish()->clouds && Wish()->weather != kWeatherClear && !M3dCloudless(s_now.room) ? 0.55f : 0, l.wind_x = wind, l.wind_z = wind * 0.4f;
     /* What the artist drew dark is dark enough: a cellar, a cave. Half of it was too little to read. */
     const float drawn = M3dSmoothstep((s_world.drawn - 0.12f) / 0.13f), dark = mood.dark * drawn;
     l.ambient = sun ? 1.02f - l.sun : dramatic ? 0.98f - 0.10f * drawn - 0.38f * dark : 0.96f - 0.18f * dark;
@@ -1468,33 +1469,45 @@ static uint32_t SpriteColour(int sx, int sy)
     return priority == 2 || (!one && !two) ? Colour(own) : 0;
 }
 
+/* The game's layers hide this dot of a character. Has every drawing that does so become faces? Then what stands there says whether he is hidden (FillBehind), not a drawing that lies nowhere any more. */
+static int FacesHide(int sx, int sy)
+{
+    const int priority = s_sprites.priority[Dot(sx, sy)], x = sx + s_now.scroll_x, y = sy + s_now.scroll_y, ox = x + s_now.shift_x, oy = y + s_now.shift_y;
+    if (!s_world.faced || s_shown != &s_world_model || s_world.room != s_now.room || x < 0 || y < 0 || x >= s_room.w || y >= s_room.h) return 0;
+    const uint16_t word1 = ox >= 0 && oy >= 0 && ox < s_room.w && oy < s_room.h ? s_room.bg1[(oy >> 4) * s_room.cells_w + (ox >> 4)] : 0, word2 = s_room.bg2[(y >> 4) * s_room.cells_w + (x >> 4)];
+    const int one = (priority < 2 || word1 & 0x2000) && M3dWorldDot(s_now.vram, s_now.tiles1, word1, ox, oy), two = (priority < 2 || word2 & 0x2000) && M3dWorldDot(s_now.vram, s_now.tiles2, word2, x, y);
+    return (one || two) && (!one || M3dFaceHas(&s_world, ox, oy, 0)) && (!two || M3dFaceHas(&s_world, x, y, 1));
+}
+
 /* The same with the room's depth: what is seen at each dot of the finished picture says whether it hides one at this depth (M3dAs). Not
  * the game's layers: they say it for the flat picture, where things are elsewhere. But where the game shows a dot (`shown`) and what covers it here is the very piece of
  * the picture the game painted it over, the shape has that piece too near: the mouth of a cave, a hole in a wall, a doorway, a step. He stands before it. In the middle of the
  * window that is always so, the camera looks there along the game's own lines; toward the edges things really stand before one another, and there whom one plays (`mine`)
- * shimmers through, while most of them is hidden (s_lost). `rise`: so much higher the slope they stand on is in this column. */
-static struct Lost { int seen, hidden; float veil; } s_lost[2];         /* the Boy and the Dog: dots of the last picture one sees, those only the game shows, and how far they shimmer, 0 to 1 */
+ * shimmers through, while most of them is hidden (s_lost). A face painted with what the game draws over people (kM3dIsFront) is no such piece: it hides with its own edge. `rise`: so much higher the slope they stand on is in this column. */
+static struct Lost { int seen, hidden, covered, inside; float veil; } s_lost[2];         /* the Boy and the Dog: dots of the last picture one sees, those only the game shows, those the game hides too; pictures since he was inside a wall, counted down; how far they shimmer, 0 to 1 */
 static void FillBehind(const M3dCamera *camera, int x0, int y0, int x1, int y1, uint32_t c, float depth, float rise, int above, int shown, int id, int mine, int w, int h)
 {
     const float kSamePiece = 8;         /* room pixels between what the game painted there and what is seen here */
     /* Where nobody described the ground its height is a guess, and the game never draws it over anybody. */
     const int indoor_model = s_shown == &s_model && M3dProfileOf(s_now.room) && !M3dProfileOf(s_now.room)->outdoor;
-    const float kRoofReach = 12, kThingSlack = 6, kGroundSlack = indoor_model ? 2.0f : s_world.described && s_shown == &s_world_model ? 56 : 1e6f;
+    const float kRoofReach = 12, kThingSlack = 6, kFrontSlack = 2, kGroundSlack = indoor_model ? 2.0f : s_world.described && s_shown == &s_world_model ? 56 : 1e6f;
     if (x0 < 0) x0 = 0;
     if (y0 < 0) y0 = 0;
     for (int y = y0; y < y1 && y < h; y++) for (int x = x0; x < x1 && x < w; x++) {
         const size_t o = (size_t)y * (size_t)w + (size_t)x;
         const uint32_t is = s_window[o] >> 24;
+        const int front = is == kM3dIsFront && !above;      /* `above`: the game draws nothing over him */
         /* Nothing was built here: the game's picture decides. In a hand-made hut the black round the floor is no mask: nobody hides in it. */
         if (s_depth[o] >= 1e8f && !shown && s_shown != &s_model) continue;
-        float slack = s_id[o] ? 0 : M3dIsBody(s_window[o]) ? kThingSlack : is == kM3dIsGround || above ? kGroundSlack : -kRoofReach;
+        float slack = s_id[o] ? 0 : front ? kFrontSlack : M3dIsBody(s_window[o]) ? kThingSlack : is == kM3dIsGround || above ? kGroundSlack : -kRoofReach;
         if (rise > 0 && !s_id[o]) slack = fmaxf(slack, 2 * rise + 4);
         const float beside = fmaxf(fabsf((float)x - camera->half_w), fabsf((float)y - camera->half_h)) * (depth - s_depth[o]) / (camera->scale * camera->distance);
-        if (s_depth[o] < depth - slack && (s_id[o] || !shown || beside > kSamePiece || indoor_model)) {
-            if (mine && shown && !s_id[o]) {
+        if (s_depth[o] < depth - slack && (s_id[o] || !shown || front || beside > kSamePiece || indoor_model)) {
+            if (mine && !shown) s_lost[mine - 1].covered++;
+            if (mine && (shown || front) && !s_id[o]) {      /* whole, not cut where the drawing that hides him in the game ends */
                 const uint32_t part = (uint32_t)(6 * s_lost[mine - 1].veil + 0.5f), was = s_window[o];      /* sixteenths */
                 s_window[o] = is << 24 | (((was & 0xFF00FF) * (16 - part) + (c & 0xFF00FF) * part) >> 4 & 0xFF00FF) | (((was & 0xFF00) * (16 - part) + (c & 0xFF00) * part) >> 4 & 0xFF00);
-                s_lost[mine - 1].hidden++;
+                s_lost[mine - 1].hidden += shown;
             }
             continue;
         }
@@ -1555,13 +1568,16 @@ static float RiseAt(const Owner *o, int x, float level)
     return rise > 0 && rise <= 1.25f * (float)far + 2 && near > 0 ? rise : 0;
 }
 
-/* Behind a neck, a post, the edge of a wall one sees enough of them, a sixth is enough. It comes and goes within a fifth of a second, and does not flicker at the border. */
+/* Behind a neck, a post, the edge of a wall one sees enough of them, a sixth is enough. Nor does he shimmer whom the game hides for the most part, and half a second longer: he walks inside a wall,
+ * and comes out of it past its edge. It comes and goes within a fifth of a second, and does not flicker at the border. */
 static void Shimmer(void)
 {
     for (int i = 0; i < 2; i++) {
         struct Lost *l = &s_lost[i];
-        const int all = l->seen + l->hidden, lost = all && l->hidden * 12 > all * (l->veil > 0 ? 9 : 10);
-        l->veil = M3dClamp(l->veil + (lost ? 1 : -1) / 12.0f, 0, 1), l->seen = l->hidden = 0;
+        const int all = l->seen + l->hidden;
+        l->inside = l->covered > all ? 30 : l->inside ? l->inside - 1 : 0;
+        const int lost = all && !l->inside && l->hidden * 12 > all * (l->veil > 0 ? 9 : 10);
+        l->veil = M3dClamp(l->veil + (lost ? 1 : -1) / 12.0f, 0, 1), l->seen = l->hidden = l->covered = 0;
     }
 }
 
@@ -1608,7 +1624,7 @@ static void FindWhole(int deep)
     for (int i = 0; deep && i < s_now.owners.count; i++) {
         if (!s_stands[i].met) continue;
         for (int sy = s_sprites.box[i + 1].y0; sy <= s_sprites.box[i + 1].y1 && !s_whole[i]; sy++) for (int sx = s_sprites.box[i + 1].x0; sx <= s_sprites.box[i + 1].x1 && !s_whole[i]; sx++)
-            s_whole[i] = s_sprites.dot[Dot(sx, sy)] && s_sprites.owner[Dot(sx, sy)] == i + 1 && (SpriteColour(sx, sy) || (s_sprites.priority[Dot(sx, sy)] >= 2 && Passes(sx, sy) && Rises(i, sx, sy)));
+            s_whole[i] = s_sprites.dot[Dot(sx, sy)] && s_sprites.owner[Dot(sx, sy)] == i + 1 && (SpriteColour(sx, sy) || (s_sprites.priority[Dot(sx, sy)] >= 2 && Passes(sx, sy) && (Rises(i, sx, sy) || FacesHide(sx, sy))));
     }
 }
 

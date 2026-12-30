@@ -158,7 +158,7 @@ typedef struct M3dWorld {
     float *own[4];               /* per node: the floor of whoever is on that plane, where it is not `level` (soe_maps3d_tunnel.c); NULL: nowhere */
     float *said[2];              /* per node: what somebody said these are; NAN: nobody did */
     uint8_t *meant;              /* per node, 1 for BG1 and 2 for BG2: that entry knows better than the tile; 4: BG2 is drawn with BG1;
-                                  * 8: only for that is there a cover here; 16: a shadow is painted here; 32: black lies below */
+                                  * 8: only for that is there a cover here; 16: a shadow is painted here; 32: black lies below; 128: 16 in a room described in part */
     int *beside;                 /* per node with 4 or 16: how many nodes away the same ground lies bare */
     int halls;                   /* rooms stamped into one block of stone (soe_maps3d_hall.c) */
     float outside;               /* so high lies the black outside them (kM3dNowhere) */

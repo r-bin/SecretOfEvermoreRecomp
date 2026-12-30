@@ -355,7 +355,7 @@ int M3dShapeRoom(M3dWorld *w, int room)
 {
     Nothing(w);
     LinkLines();
-    const int n = w->nodes_w * w->nodes_h;
+    const int n = w->nodes_w * w->nodes_h, part = M3dShapePartly(room);
     int any = 0;
     w->partly = 0;
     memset(w->meant, 0, (size_t)n), memset(w->beside, 0, (size_t)n * sizeof *w->beside);      /* also of a room nobody described: M3dHallBehind adds to them */
@@ -378,7 +378,7 @@ int M3dShapeRoom(M3dWorld *w, int room)
                  * own tree's foot, also where its tiles would hang at the usual height. */
                 const int cell = (i / w->nodes_w >> 2) * w->cells_w + (i % w->nodes_w >> 2);
                 const M3dTile *one = w->tile1[cell], *two = w->tile2[cell];
-                if (d->layers & 1 && w->cover[i] && (!one || one->stands == kStands || (d->layers & 4 && one->stands == kHangs))) w->said[1][i] = h, w->meant[i] |= (uint8_t)(1 | (d->layers & 4 ? 64 : 0));
+                if (d->layers & 1 && w->cover[i] && (!one || one->stands == kStands || (d->layers & 4 && one->stands == kHangs))) w->said[1][i] = h, w->meant[i] = part ? w->meant[i] & ~1 : w->meant[i] | (uint8_t)(1 | (d->layers & 4 ? 64 : 0));
                 if ((d->layers & 7) == 6) {                 /* leaves on BG2: up to the rest of the crown, open ground below */
                     if (isnan(w->said[0][i])) w->said[0][i] = w->level[i];
                     w->said[1][i] = h, w->meant[i] |= 7 | (w->cover[i] ? 0 : 8), w->cover[i] = 1;
@@ -411,7 +411,8 @@ int M3dShapeRoom(M3dWorld *w, int room)
         }
     }
     if (any) M3dBareShape(w);
-    if (!any || !M3dShapePartly(room)) return any;
+    if (!any || !part) return any;
+    for (int i = 0; i < n; i++) if (!(w->meant[i] & 1)) w->said[1][i] = NAN;       /* above the ground only what a shape says of BG1 alone: a roof keeps its height when the ground below it gets one */
     memset(w->meant, 0, (size_t)n);          /* the general rules ask it, too, and mean their own marks */
     w->partly = 1;
     return 0;
@@ -421,9 +422,19 @@ void M3dShapePart(M3dWorld *w)
 {
     LinkLines();
     for (int i = 0; w->partly && i < w->nodes_w * w->nodes_h; i++) {
-        if (isnan(w->said[0][i])) continue;
-        w->low[i] = w->said[0][i];
-        if (!w->cover[i] || w->high[i] < w->low[i]) w->high[i] = w->low[i];
+        const float low = w->said[0][i], high = w->said[1][i];
+        if (!isnan(low)) w->low[i] = low;
+        if (!isnan(high) && w->cover[i]) w->high[i] = high;
+        if (!isnan(low) && (!w->cover[i] || w->high[i] < low)) w->high[i] = low;
+    }
+    /* A painted shadow, too: only the marks of the general rules are kept above, and they know of none. */
+    for (size_t k = 0; w->partly && k < s_space.cleans; k++) {
+        const int c = s_space.clean[k].cell, to = s_space.clean[k].clean, x = c % w->cells_w * 4, y = c / w->cells_w * 4;
+        if (s_space.clean[k].room != w->room || c >= w->cells_w * w->cells_h || to >= w->cells_w * w->cells_h) continue;       /* the marked ones: M3dShapeRoom */
+        for (int i = 0; i < 16; i++) {
+            const int node = (y + (i >> 2)) * w->nodes_w + x + (i & 3);
+            if (!(w->meant[node] & 16)) w->meant[node] |= 128, w->beside[node] = (to / w->cells_w * 4 - y) * w->nodes_w + to % w->cells_w * 4 - x;
+        }
     }
 }
 

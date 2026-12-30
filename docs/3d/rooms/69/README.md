@@ -10,9 +10,9 @@ A hill of grey rock in steps, with tunnels and ledges, rises in the north above 
 | | |
 |---|---|
 | Biome | [jungle](../../biomes.md#jungle); cliffs, storeys, stairs, maze |
-| Walls end at | 95, 192, 248, 376 |
+| Walls end at | 48, 95, 144, 192, 248, 304, 352, 376 |
 | Floors at | 0, 24, 48, 96, 144, 304 |
-| Widgets | stone plate (shut, open) at 448,464<br>palm ×3 at 800,752; 816,896; 816,1104 |
-| Decoration | moss<br>roots<br>leaves overhead |
+| Widgets | palm ×3 at 800,752; 816,896; 816,1104 |
+| Decoration | moss<br>stone plate in the floor, walked on (shut, open) at 448,464<br>roots<br>leaves overhead |
 | Parts said by hand | bone: a rock of its own beside the hill |
 <!-- end of facts -->

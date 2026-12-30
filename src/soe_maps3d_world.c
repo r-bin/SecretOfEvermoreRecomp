@@ -2657,7 +2657,11 @@ static void Border(const M3dWorld *w, M3dModel *m, int texture, const float *hei
         }
 }
 
-static int Shaded(const M3dWorld *w, int x, int y) { return (w->described ? w->shadows || (w->faced && !w->flat) : w->halls) && w->meant[(y / kM3dNode) * w->nodes_w + x / kM3dNode] & 16; }
+static int Shaded(const M3dWorld *w, int x, int y)
+{
+    const int is = w->meant[(y / kM3dNode) * w->nodes_w + x / kM3dNode];
+    return (is & 128 && w->shadows) || (is & 16 && (w->described ? w->shadows || (w->faced && !w->flat) : w->halls));
+}
 
 /* BG2's dot of the bare ground that belongs here. */
 static int Bare(const M3dWorld *w, const uint16_t *vram, uint32_t tiles2, int x, int y)

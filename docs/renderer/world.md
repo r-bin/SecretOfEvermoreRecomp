@@ -98,6 +98,7 @@ layers (`FillBehind` in `src/soe_maps3d.c`). Each dot of the finished picture ca
 | Kind | Hides a character who is |
 |---|---|
 | Thing: a body of known shape (hut, a hand-made room's furniture) | more than 6 px behind it |
+| Front: a [face](faces.md) with a dot of priority, so the game draws it over people | more than 2 px behind it, with its own edge (below) |
 | Roof: dots with priority on either layer, unless colour math lets one see through | behind it, or up to 12 px in front: these are guessed heights, and the game means them to cover |
 | Ground: everything else | more than 56 px behind it in a described room, never where the ground is a guess |
 | Another character | behind them |
@@ -105,6 +106,11 @@ layers (`FillBehind` in `src/soe_maps3d.c`). Each dot of the finished picture ca
 **Whom the game shows stands before what the game painted him over.** If the dot that covers him here is the very piece of picture the game drew him on, within 8 room pixels, our shape has that piece too near:
 the mouth of a cave, a hole in a wall, a doorway. He is drawn. In the middle of the window the camera looks along the game's own lines, so there that holds for every wall; toward the edges
 it holds only for a wall just before him, and what really stands before him hides him. Before, people stood as shadows in every cave mouth, and anybody but the Boy and the Dog was gone.
+
+**A drawing that became a face hides nobody by itself** (2026-12-30). The strip along a southern wall is drawn over people. As a face it is the edge of a wall that stands further back, and the Boy was still cut off where the
+strip had been: nothing visible stood there (`0x1E`, below the southern torches and at both ends of the hidden passage). Now, where faces show all that covers him in the game (`M3dFaceHas`, `FacesHide`), the game's picture is not asked any more and only depth decides:
+he is whole until a body really stands before him, and then hidden along its straight edge. Such a body is painted with *Front* dots, and there the rule of the same piece does not hold: the game never shows anybody before it.
+Whom the game draws over everything (highest priority) is judged as before. In a passage inside a wall the Boy does not shimmer, nor for half a second after it: the game hides most of him, and one knows where he went (`inside` in `Shimmer`).
 
 A figure that hangs on a wall (the winged idol of `0x58`) has its place on top of it and its picture below: `Hang` in `src/soe_maps3d.c` stands it upright just before what it is drawn over.
 So does whom a scene throws into the middle of a wall (more than 48 px of it above his floor) while the game shows him whole: the Boy before the house front of `0x32`.

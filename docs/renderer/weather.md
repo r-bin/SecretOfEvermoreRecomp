@@ -16,7 +16,7 @@ A capital letter means open sky: rain can fall there. The letters come from look
 | Village | `25` `33` | clouds, rain, storm | the same, fewer beams |
 | Swamp | `01` `40` `5A` `65` `66` | clouds early, rain, storm | green mist, fireflies by day too, spores, bubbles, gnats, dragonflies, ants |
 | Bog | `67` | clouds early, rain, storm | brown haze, gas bubbles, gnats, a few fireflies |
-| Desert and ruins | `05` `06` `1B` `27` `2B` `2F` `59` | clouds, sandstorm; never rain | footprints, ripples, blown sand, beetles, ants |
+| Desert and ruins | `05` `06` `1B` `27` `2B` `2F` `59` | clouds, sandstorm; never rain; the endless desert `1B` has no clouds at all | footprints, ripples, blown sand, beetles, ants |
 | Coast | `04` `07` `4F` `68` `6B` | clouds, rain, storm | swell and foam, footprints, dragonflies, butterflies |
 | Nobilia | `08` `09` `0A` `0B` `1C` `1D` `3A` `4C` | clouds, rain, rarely a storm | puddles on the paving, rings in the fountains |
 | Dark forest | `13` `1F` `20` `21` `22` | mostly overcast, rain, storm | thick low fog, fireflies by day too, beetles, moths |

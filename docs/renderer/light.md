@@ -201,9 +201,23 @@ The height map knows one height a dot, and the ground's mark (water, nothing, ni
 ground, roof, thing or day. The fade towards places nobody painted and the waves' light are for ground only; before, the whole pyramid of `0x06` was too dark with a hard edge, and rocks at a chasm were black.
 `day` dots get even daylight and no lamp. The marks go away after the light, so nothing that draws later sees them.
 
+## Many torches, and torches on faces (2026-12-30)
+
+**Why.** The owner saw a room full of painted shadows and no sign of the light (`0x1E`). It was there, but it could not be seen, for four reasons:
+
+- **Fourteen torches, each reaching through the whole room.** All of them lit every place: the floor was twice as bright as drawn and orange, and a person's shadow took away one lamp of fourteen. Now a torch reaches less far the more
+  others hang near it (`Alone` in `src/soe_maps3d_light.c`: 230 pixels, divided by 1 + half the sum of (1 - distance/230)² over the others). Pools of light with dusk between them, and the shadow of the Boy before a torch measured 40 % darker than the floor beside it (before: a tenth).
+  21 other rooms have such crowds and changed (two places of each of 126 rooms compared): `0x0E` `0x0F` `0x11` `0x28` `0x29` `0x2A` `0x2B` `0x2C` `0x2D` `0x3B` `0x3F` `0x4D` `0x55` `0x56` `0x57` `0x58` `0x6F` `0x71` `0x72` `0x77` `0x78`. Most were far brighter
+  and more orange than the drawing and are nearer to it now (the pyramid's maze and the throne room most of all); `0x58`, `0x71` and `0x72` were darker than the drawing already and lost a little more.
+- **Torches lay on the floor.** Where a face shows the wall, the sheet below it is bare and has the floor's height. `M3dFacesFlame` asks the faces how high the flame hangs, and counts where that is higher than the sheet.
+- **Walls nobody saw** stood before two of them ([faces.md](faces.md#described-in-part)).
+- **Only the bench and people threw shadows.** A round thing made of faces throws one if its faces say `"casts": "solid"`.
+
+Shadows the artists painted stay beside the computed ones unless the room says where the same floor lies in the light: `clean` cells without `under` in its `shape.json`. They count while the mod computes shadows, now also in a room described in part.
+
 ## Known faults
 
-- Window glow and indoor fire light (2026-12-29): `M3dLightOver` keeps `floor = w->level[node]` for low indoor still emitters (eliminating square shadows around fire bowls and letting stump tables cast shadows); indoor `kEmitStill` reach is `230`; `PastCasters` dims window rays more softly (`0.05f`) and `Dust` fades horizontally over `kEdge` so shafts never end in hard vertical slices; sunlit rooms (`kLightWindow`/`kLightWell`) brighten `mood.dark` to `0.35f`.
+- Window glow and indoor fire light (2026-12-29): `M3dLightOver` keeps `floor = w->level[node]` for low indoor still emitters (eliminating square shadows around fire bowls and letting stump tables cast shadows); indoor `kEmitStill` reach is `230` for a torch that hangs alone (*Many torches*); `PastCasters` dims window rays more softly (`0.05f`) and `Dust` fades horizontally over `kEdge` so shafts never end in hard vertical slices; sunlit rooms (`kLightWindow`/`kLightWell`) brighten `mood.dark` to `0.35f`.
 - Lamps that never change (stained glass, machines) give light only where someone described them; described so far: 8 rooms by tiles, others by `Shine` lines. The small screens of the shops in `0x54` have none.
 - The glow above the vents of `0x73` is still painted on the wall as well. Later it should come from the light and a bump map (the owner's wish).
 - A lightning strike lights as an effect, not the whole sky.

@@ -117,7 +117,7 @@ What a biome and a tag ask for: [biomes.md](../biomes.md). The room as one pictu
 | [`66`](66/README.md) | Where the jungle ends in the swamp | swamp | canopy water |  | 0 |
 | [`67`](67/README.md) | The mire with the giant insect | swamp | cliffs storeys giant bones | 48 96 | 0 48 |
 | [`68`](68/README.md) | A ship before the cliff | coast | cliffs water storeys bridge ship | 482 211 | 0 100 196 332 |
-| [`69`](69/README.md) | The stepped rock temple in the jungle | jungle | cliffs storeys stairs maze | 95 192 248 376 | 0 24 48 96 144 304 |
+| [`69`](69/README.md) | The stepped rock temple in the jungle | jungle | cliffs storeys stairs maze | 48 95 144 192 248 304 352 376 | 0 24 48 96 144 304 |
 | [`6A`](6a/README.md) | A waterfall the Boy and the Dog fall down | picture | scene water |  | 500 |
 | [`6B`](6b/README.md) | Autumn rocks and a waterfall, pieces of a scene | forest | several water cliffs canopy | 37 | 0 |
 | [`6C`](6c/README.md) | A garden with a well | garden | canopy water | 22 63 | 0 |

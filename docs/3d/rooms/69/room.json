@@ -2,14 +2,14 @@
   "says": "The stepped rock temple in the jungle",
   "biome": "jungle",
   "tags": ["cliffs","storeys","stairs","maze"],
-  "walls": [95,192,248,376],
+  "walls": [48,95,144,192,248,304,352,376],
   "floors": [0,24,48,96,144,304],
   "widgets": [
-    {"what":"stone plate","at":[[448,464,64,48]],"states":["shut","open"]},
     {"what":"palm","at":[[800,752,48,48],[816,896,48,48],[816,1104,48,48]]}
   ],
   "decoration": [
     {"what":"moss"},
+    {"what":"stone plate in the floor, walked on","at":[[448,464,64,48]],"states":["shut","open"]},
     {"what":"roots"},
     {"what":"leaves overhead"}
   ],

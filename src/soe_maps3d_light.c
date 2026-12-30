@@ -319,6 +319,19 @@ static const M3dPanes *Look(const M3dWorld *w, const M3dEmitter *e, const uint16
     return p;
 }
 
+/* Where many torches hang close together each reaches less far. With the reach of a lonely one all of them lit every place in the room: it was twice as bright as drawn and orange, and a shadow
+ * was a tenth darker than the rest. 1: it hangs alone. */
+static float Alone(const M3dWorld *w, const M3dEmitter *e, float reach)
+{
+    float near = 0;
+    for (int i = 0; i < w->emitters; i++) {
+        const M3dEmitter *o = &w->emitter[i];
+        const float x = (float)(o->x0 + o->x1 - e->x0 - e->x1) / 2, y = (float)(o->y0 + o->y1 - e->y0 - e->y1) / 2, off = 1 - sqrtf(x * x + y * y) / reach;
+        if (o != e && o->kind == kEmitStill && off > 0) near += off * off;
+    }
+    return 1 / (1 + 0.5f * near);
+}
+
 void M3dLightsOfRoom(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, const uint16_t *cgram,
                      int scroll_x, int scroll_y, int extra, int added)
 {
@@ -381,10 +394,11 @@ void M3dLightsOfRoom(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, u
             const int near = node + (k % 3 - 1) + (k / 3 - 1) * w->nodes_w, at = near >= 0 && near < w->nodes_w * w->nodes_h && w->cover[near];
             if (at && w->high[near] + (float)((k / 3 - 1) * kM3dNode) > h) h = w->high[near] + (float)((k / 3 - 1) * kM3dNode);
         }
+        const int card = !window && !liquid && M3dFacesFlame(x, y, &h);
         if (e->kind == kEmitFlame) M3dPropsFlame(x, y, &h);
         if (!liquid) M3dBlockFront(x, y, &h);
         /* A fire in a bowl or a ring of stones shines over its rim. */
-        const int still = e->kind == kEmitStill, low = h < w->level[node] + 20, sign = still && !low && !w->cover[node];   /* on the wall itself */
+        const int still = e->kind == kEmitStill, low = h < w->level[node] + 20, sign = still && !low && !card && !w->cover[node];   /* on the wall itself */
         /* A flame hangs in front of its wall; a liquid shines from its surface. */
         if (e->sill) h -= M3dSlitDepth(w, x, y);
         if (clear) r = n, g = 0.97f * n, b = 0.88f * n;       /* what one sees in it is a roof under the sky; the light is that of the day */
@@ -406,8 +420,8 @@ void M3dLightsOfRoom(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, u
             const float most = fmaxf(r, fmaxf(g, b));
             M3dLightSeen(0x20000 + e->id, kLightSpark, x, h + 10, y + h + 4, 2 * r / most, 2 * g / most, 2 * b / most, 72);
         } else {
-            const float up = still ? 14 : 6, most = fmaxf(r, fmaxf(g, b)), s = still ? 1.1f / most : k / n / 31;   /* embers glow stronger than they are painted */
-            const float reach = still ? (w->outdoors ? 136 : 230) : 104;
+            const float up = still && !card ? 14 : 6, most = fmaxf(r, fmaxf(g, b)), s = still ? 1.1f / most : k / n / 31;   /* embers glow stronger than they are painted */
+            const float reach = still ? (w->outdoors ? 136 : 230 * Alone(w, e, 230)) : 104;
             M3dLightSeen(0x20000 + e->id, kLightFlame, x, h + up, y + h + (still ? sign ? 16 : 2 : 9), s * r, s * g, s * b, reach);
         }
         if (e->kind == kEmitFlame || e->kind == kEmitStill) M3dLightOver(0x20000 + e->id, w->level[node], 0);
