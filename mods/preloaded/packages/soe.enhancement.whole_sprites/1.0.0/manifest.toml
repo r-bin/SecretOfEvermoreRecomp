@@ -15,16 +15,16 @@ rom_sha256 = "17c864a76d498feb6479eee8e7d6807b951c66225033228622bb66754baab1db"
 [[feature]]
 id = "whole_sprites"
 name = "Whole sprites"
-description = "No more half characters, enemies and projectiles at the edge of the old 4:3 picture: what the game leaves out is drawn from what it holds in memory. For Widescreen and 3D maps; a plain 4:3 picture has nothing to complete. Presentation only: the game runs exactly as without it."
+description = "No more half characters, enemies and projectiles at the edge of the old 4:3 picture, and nobody missing beyond it: what the game leaves out is drawn from what it holds in memory. For Widescreen and 3D maps; a plain 4:3 picture has nothing to complete. Presentation only: the game runs exactly as without it."
 group = "Display"
 default_enabled = false
 presentation_only = true
 
 [[option]]
 feature = "whole_sprites"
-id = "beyond"
-label = "Characters outside the 4:3 view"
-description = "Characters and enemies the game keeps in memory but shows nothing of. Greyscale marks them: they turn to colour once the game itself shows them. Most of them sleep until then. In Widescreen this decides instead of its own option Characters in the margins."
+id = "inactive"
+label = "Inactive characters"
+description = "Characters and enemies that are in memory but asleep: the game moves them only when the camera comes near. Greyscale marks them, and they turn to colour when they wake. Everybody who is awake is in colour, wherever they are. In Widescreen this decides instead of its own option Characters in the margins."
 type = "choice"
 default = "grey"
 [[option.choice]]

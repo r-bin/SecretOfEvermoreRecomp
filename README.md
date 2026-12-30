@@ -59,7 +59,7 @@ Built in (`mods/preloaded/packages/`), all off by default.
 | Mod | What it does | Changes the game |
 |---|---|---|
 | Widescreen | Shows more of each room to the sides. *Vanilla*: the room's map in the margins; *vanilla extended*: also the characters and projectiles the game already holds; *experimental*: the whole room alive | vanilla modes no, experimental yes |
-| Whole sprites | No more half characters at the edge of the old 4:3 picture, in Widescreen and 3D maps; optionally those the game keeps in memory outside it, in greyscale | no |
+| Whole sprites | No more half characters at the edge of the old 4:3 picture, in Widescreen and 3D maps; inactive ones in greyscale | no |
 | Adaptive HUD | Moves the HUD to the top, to the screen edges of a wide picture, or hides it | no |
 | 3D maps | Draws rooms as 3D models from the game's own tiles; so far Strong Heart's hut, inside and outside | no |
 | Convenience | *Instant loads* (black screens and music uploads take no time), *run without mashing* (with the Jaguar Ring), *hold to talk* through text boxes | loads no, run and talk yes |

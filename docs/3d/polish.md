@@ -205,7 +205,7 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 - 2026-12-30: the bolt of the title is one line again: all sprites of that picture lie on one sheet (`Screen`).
 - 2026-12-30: act 0 repaired: high windows and the cinema’s board keep their painted light, the houses at the ends of the street are whole, the mansion’s rail is one piece and its house has a back. `0x17`: teeth flat, the giant insect’s legs at the side exits, a deep gate in the north, legs of the bridges with inlets.
 - 2026-12-30: `0x16`: the deck reaches under every cell one can walk on (rule `carried` kept, 40 wrong levels gone), teeth flat, legs in one piece, no squares of blue in the depth.
-- 2026-12-30: mod *Whole sprites* (off by default): the rest of whoever the 4:3 border cuts, and in grey who is outside; checked dot by dot against the game’s own over both openings. Without any mod: a figure is shown whole or hidden by something that really stands before it.
+- 2026-12-30: mod *Whole sprites* (off by default): the rest of whoever the 4:3 border cuts, and in grey who is inactive; checked dot by dot against the game’s own over both openings. Without any mod: a figure is shown whole or hidden by something that really stands before it.
 
 ## Next
 

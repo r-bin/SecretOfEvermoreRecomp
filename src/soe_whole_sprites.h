@@ -4,9 +4,9 @@
 
 #include "soe_ws_sprites.h"
 
-/* Is it on: whoever the 4:3 view shows a part of is drawn whole wherever the picture goes on. */
+/* Is it on: everybody the game moves is drawn whole wherever the picture goes on, also outside the 4:3 view. */
 int SoeWholeSprites(void);
-/* How those are drawn whom the game keeps in memory outside the 4:3 view. */
-SoeWsLook SoeWholeSpritesBeyond(void);
+/* How the inactive ones are drawn: in memory, but put to sleep because they are far away. */
+SoeWsLook SoeWholeSpritesInactive(void);
 
 #endif

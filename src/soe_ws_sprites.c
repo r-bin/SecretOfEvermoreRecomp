@@ -58,7 +58,7 @@ typedef struct Item {
     uint8_t priority;        /* OBJ priority: 3 over the canopy, 2 under it */
     int16_t sort;            /* room y: lower is further back */
     uint8_t ghost;           /* a spawn record not spawned yet: a stippled silhouette */
-    uint16_t who;            /* the entity or the projectile it belongs to */
+    uint8_t asleep;          /* of an entity the game has put to sleep: it draws nothing of it anywhere */
 } Item;
 
 typedef struct Snapshot {
@@ -74,7 +74,7 @@ static uint16_t s_pixels[kMaxItems][kSoeSpriteSide * kSoeSpriteSide];
 
 static uint16_t W(uint32_t a) { return (uint16_t)(g_ram[a] | g_ram[a + 1] << 8); }
 
-static void Add(Snapshot *s, uint32_t sprite, int x, int y, uint8_t slot, uint8_t priority, int sort, uint8_t ghost, uint32_t who)
+static void Add(Snapshot *s, uint32_t sprite, int x, int y, uint8_t slot, uint8_t priority, int sort, uint8_t ghost, uint8_t asleep)
 {
     if (s->count >= kMaxItems || (sprite >> 16) < 0xC0 || (sprite & 0xffff) < 3) return;
     s->item[s->count].sprite = sprite;
@@ -84,7 +84,7 @@ static void Add(Snapshot *s, uint32_t sprite, int x, int y, uint8_t slot, uint8_
     s->item[s->count].priority = priority;
     s->item[s->count].sort = (int16_t)sort;
     s->item[s->count].ghost = ghost;
-    s->item[s->count].who = (uint16_t)who;
+    s->item[s->count].asleep = asleep;
     s->count++;
 }
 
@@ -115,7 +115,7 @@ static uint32_t GhostSprite(uint16_t record, int facing)
     return SoeSpriteStanding(record, facing);
 }
 
-static void SnapshotEntity(Snapshot *s, uint32_t e)
+static void SnapshotEntity(Snapshot *s, uint32_t e, uint8_t asleep)
 {
     uint16_t hide = W(e + 0x12);
     uint32_t main = SoeSpriteOf(e);
@@ -126,13 +126,13 @@ static void SnapshotEntity(Snapshot *s, uint32_t e)
     uint8_t slot = g_ram[e + 0x0C];
     const uint16_t record = W(e + 0x60);
     if (SoeAliveHeld((uint16_t)e)) {
-        Add(s, GhostSprite(record, g_ram[e + 0x22]), x, y - (z >> 4), slot, priority, y, 1, e);
+        Add(s, GhostSprite(record, g_ram[e + 0x22]), x, y - (z >> 4), slot, priority, y, 1, asleep);
         return;
     }
     if (record >= 0x8000 && W(e + 0x2A) && (W(e + 0x10) & 0x0100) && !(hide & 0x8000) && W(e + 0x06))
         SeeSprite(record, main);
-    if (!(hide & 0x4000)) Add(s, shadow, x, y, slot, priority, y - 1, 0, e);
-    if (!(hide & 0x8000)) Add(s, main, x, y - (z >> 4), slot, priority, y, 0, e);
+    if (!(hide & 0x4000)) Add(s, shadow, x, y, slot, priority, y - 1, 0, asleep);
+    if (!(hide & 0x8000)) Add(s, main, x, y - (z >> 4), slot, priority, y, 0, asleep);
 }
 
 /* Spawn records with a count left, as ghosts at their points. */
@@ -141,7 +141,7 @@ static void SnapshotGhosts(Snapshot *s)
     for (uint32_t r = kSpawnFirst; r < kSpawnEnd; r += kSpawnStride) {
         if (!W(r + 0x0C) || W(r) < 0x8000) continue;
         const int y = (int16_t)W(r + 0x04);
-        Add(s, GhostSprite(W(r), 4), (int16_t)W(r + 0x02), y, 0, 2, y, 1, r);   /* facing down */
+        Add(s, GhostSprite(W(r), 4), (int16_t)W(r + 0x02), y, 0, 2, y, 1, 0);   /* facing down */
     }
 }
 
@@ -158,20 +158,20 @@ static void TakeSnapshot(Snapshot *s)
             int bit = cur - kSlotFirst;
             if (seen[bit >> 3] & (1 << (bit & 7))) break;
             seen[bit >> 3] |= (uint8_t)(1 << (bit & 7));
-            SnapshotEntity(s, cur);
+            SnapshotEntity(s, cur, (uint8_t)list);
             cur = W(cur + 0x5E);
         }
     }
     for (int k = 0; k < 2; k++) {
         uint16_t e = k ? kDog : kBoy;
         int bit = e - kSlotFirst;
-        if (!(seen[bit >> 3] & (1 << (bit & 7)))) SnapshotEntity(s, e);
+        if (!(seen[bit >> 3] & (1 << (bit & 7)))) SnapshotEntity(s, e, 0);
     }
     for (int p = 0; p < kProjectileCount; p++) {
         uint32_t e = kProjectiles + (uint32_t)p * kProjectileStride;
         if (!W(e + 0x10)) continue;
         int x = (int16_t)W(e + 0x14) >> 4, y = (int16_t)W(e + 0x16) >> 4, z = (int16_t)W(e + 0x18) >> 4;
-        Add(s, (uint32_t)g_ram[e + 0x08] << 16 | W(e + 0x06), x, y - z, g_ram[e + 0x0C], 3, y, 0, e);
+        Add(s, (uint32_t)g_ram[e + 0x08] << 16 | W(e + 0x06), x, y - z, g_ram[e + 0x0C], 3, y, 0, 0);
     }
     SnapshotGhosts(s);
 }
@@ -219,19 +219,6 @@ void SoeWsSpritesReset(void)
     if (g_ppu) PpuSetExtraObjects(g_ppu, NULL, 0);
 }
 
-/* Does the 4:3 view show some of whom the item belongs to? */
-static int InView(const Snapshot *s, uint16_t who, int cam_x, int cam_y)
-{
-    for (int i = 0; i < s->count; i++) {
-        const Item *it = &s->item[i];
-        int x0, y0, x1, y1;
-        if (it->who != who || !SoeSpriteBox(it->sprite, &x0, &y0, &x1, &y1)) continue;
-        const int x = it->x - cam_x, y = it->y - cam_y;
-        if (x + x1 > 0 && x + x0 < 256 && y + y1 > 0 && y + y0 < 224) return 1;
-    }
-    return 0;
-}
-
 void SoeWsSpritesFrame(const SoeWsLooks *looks, int cam_x, int cam_y, int left, int right)
 {
     if (!g_ppu) return;
@@ -241,7 +228,7 @@ void SoeWsSpritesFrame(const SoeWsLooks *looks, int cam_x, int cam_y, int left, 
     }
     TakeSnapshot(&s_next);
     PpuSetExtraObjects(g_ppu, NULL, 0);
-    if ((looks->partly || looks->outside) && s_prev.room == s_next.room && (left || right)) {
+    if ((looks->awake || looks->asleep) && s_prev.room == s_next.room && (left || right)) {
         /* Back to front by room y; a lower order wins, so the front one gets the lowest. */
         int index[kMaxItems], n = s_prev.count;
         for (int i = 0; i < n; i++) index[i] = i;
@@ -254,14 +241,14 @@ void SoeWsSpritesFrame(const SoeWsLooks *looks, int cam_x, int cam_y, int left, 
             const Item *it = &s_prev.item[index[k]];
             int ox, oy, w, h, math;
             uint16_t *px = s_pixels[drawn];
-            const SoeWsLook look = it->ghost ? (looks->ghosts ? kSoeWsColour : kSoeWsNone) : looks->partly == looks->outside || !InView(&s_prev, it->who, cam_x, cam_y) ? looks->outside : looks->partly;
+            const SoeWsLook look = it->ghost ? (looks->ghosts ? kSoeWsColour : kSoeWsNone) : it->asleep ? looks->asleep : looks->awake;
             if (!look || !Compose(it, look == kSoeWsGrey, px, &ox, &oy, &w, &h, &math)) continue;
             int sx = it->x + ox - cam_x + s_shift, sy = it->y + oy - cam_y;
             if (sx + w <= -left || sx >= 256 + right || sy + h <= 0 || sy >= 224) continue;
-            /* Margins only: the 4:3 centre is the game's own picture. SOE_WS_SPRITES_CENTER=1 draws
+            /* Margins only: the 4:3 centre is the game's own picture; whom it has put to sleep it draws nowhere, so he is not cut. SOE_WS_SPRITES_CENTER=1 draws
              * the centre too (under native OAM), to check the placement against the game's own;
              * SOE_WS_SPRITES_SHIFT=<px> moves them, the control that such a check can fail. */
-            if (!s_center)
+            if (!s_center && !it->asleep)
                 for (int r = 0; r < h; r++)
                     for (int q = 0; q < w; q++)
                         if (sx + q >= 0 && sx + q < 256) px[r * w + q] = 0;

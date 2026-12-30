@@ -15,6 +15,7 @@ const looks = [...manifest.matchAll(/^value = "(\w+)"$/gm)].map(m => m[1]).sort(
 assert.deepEqual(looks, ['colour', 'grey', 'none']);
 assert.deepEqual([...named, 'grey'].sort(), looks, 'whatever the code does not name is grey');
 assert.match(manifest, /^default = "grey"$/m);
+assert.ok(manifest.includes('id = "inactive"') && code.includes('"inactive"'));
 for (const look of looks) assert.ok(page.includes(look), `docs/mods/whole-sprites.md names ${look}`);
 // Presentation only: nothing here writes to the game's memory.
 for (const file of ['soe_whole_sprites.c', 'soe_memory_sprites.c', 'soe_ws_sprites.c']) assert.doesNotMatch(read(`src/${file}`), /g_ram\[[^\]]*\]\s*[|&^+-]?=[^=]/, `${file} writes WRAM`);

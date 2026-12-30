@@ -15,13 +15,14 @@ picture goes on there, and people, boats and enemies were cut off at an invisibl
 |---|---|
 | The game shows a part of him | the rest too, in his colours, beyond all four borders |
 | The game shows only some of his pieces because its room for sprites or for new tiles was full (3D maps) | all of them |
-| He is in memory, and the game shows nothing of him | the option *Characters outside the 4:3 view*: greyscale (default), colour, not shown |
+| He is awake, and wholly outside the 4:3 picture | in his colours |
+| He is in memory, but inactive: the game has put him to sleep because the camera is far away | the option *Inactive characters*: greyscale (default), colour, not shown |
 | He stands outside the room, in the black, until a scene needs him (3D maps) | not at all |
 | He was never awake, so he has no sprite yet | as the frame he stands in |
 | Nobody's: numbers, rings, splashes, spells | as far as the game's own pieces of them reach over the border; the game holds no more of them |
 
-In grey he becomes coloured in the frame the game first shows a piece of him. Most of those outside sleep: they stand still until the
-camera comes near ([../widescreen/enemies.md](../widescreen/enemies.md); *Whole room alive* wakes them).
+Grey says: he stands still because the game does not move him, and turns to colour when he wakes. The game wakes everybody before they come into its
+4:3 picture ([../widescreen/enemies.md](../widescreen/enemies.md)); *Whole room alive* keeps all of them awake, so there only those are grey whom it still holds back.
 
 *Widescreen* has an option of its own for the margins, *Characters in the margins*. While *Whole sprites* is on, this one decides there; the
 dark silhouettes of enemies still to spawn stay with Widescreen's option. In the 3D maps only *Whole sprites* adds anybody.
@@ -36,7 +37,7 @@ memory. So those outside stand in the 3D world like everybody else, with a shado
 A sprite of memory and the picture on screen are a frame apart: both use the positions of the frame before
 ([../widescreen/progress.md](../widescreen/progress.md)).
 
-`SOE_WHOLE_SPRITES=0|1` and `SOE_WHOLE_SPRITES_BEYOND=none|grey|colour` win over the launcher.
+`SOE_WHOLE_SPRITES=0|1` and `SOE_WHOLE_SPRITES_INACTIVE=none|grey|colour` win over the launcher.
 
 ## Whole in the 3D maps, always
 

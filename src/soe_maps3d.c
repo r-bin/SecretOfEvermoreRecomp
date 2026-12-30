@@ -430,7 +430,7 @@ static void ReadOwners(Owners *o)
         if (W(p + 0x10) && o->count < kMaxOwners)
             o->o[o->count++] = (Owner){ (int16_t)((int16_t)W(p + 0x14) >> 4), (int16_t)((int16_t)W(p + 0x16) >> 4),
                                         (int16_t)((int16_t)W(p + 0x18) >> 4), Long(p + 0x06), 0, shot, -1, 0, p, g_ram[p + 0x0C], 3, 2, 0 };
-    if (SoeWholeSpritesBeyond() == kSoeWsNone) return;
+    if (SoeWholeSpritesInactive() == kSoeWsNone) return;
     e = W(kAsleepHead);
     for (int guard = 0; guard < 40 && e >= kSlotFirst && e < kSlotEnd; guard++, e = W(e + 0x5Eu))
         if (e != kBoy && e != kDog) AddEntity(o, e, 1);
@@ -814,7 +814,7 @@ static struct {
     uint8_t shines[kRows * kPitch]; /* an effect's or a projectile's bright dot: a light, not lit */
     struct { int from, to; } row[kRows];                      /* the dots in use, `to` not one of them */
     struct { int x0, y0, x1, y1; } box[kMaxOwners + 1];
-    uint8_t grey[kMaxOwners + 1];   /* drawn in grey: the game shows nothing of them */
+    uint8_t grey[kMaxOwners + 1];   /* drawn in grey: the game has put them to sleep */
 } s_sprites;
 static int Dot(int sx, int sy) { return (sy + kAbove) * kPitch + sx + kBeside; }
 
@@ -877,8 +877,8 @@ static void ReadBeyond(void)
         /* Too many at once: the game's room for sprites, or for new tiles, was full, and he has only some of his chunks. With others near him he may just be a frame further than the picture. */
         const int lacks = s_chunks[i] && s_chunks[i] < in && !s_strange[i];
         if (lacks && Log()) fprintf(stderr, "[maps3d] owner %d at %d,%d: the game has drawn %d of %d chunks\n", i + 1, o->x, o->y, s_chunks[i], in);
-        const SoeWsLook look = in && !o->asleep ? kSoeWsColour : SoeWholeSpritesBeyond();
-        if (!o->priority || !look || (o->asleep == 2 && in) || (!in && Nowhere(o))) continue;
+        const SoeWsLook look = o->asleep ? SoeWholeSpritesInactive() : kSoeWsColour;
+        if (!o->priority || !look || (!in && Nowhere(o))) continue;
         s_sprites.grey[i + 1] = look == kSoeWsGrey;
         for (int p = 0; p < 2; p++) {
             int x, y, w, h;

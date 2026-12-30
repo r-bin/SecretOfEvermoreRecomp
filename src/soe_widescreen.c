@@ -354,7 +354,7 @@ void SoeWsBeginFrame(unsigned number)
     s_left = left, s_right = right;
     const SoeWsLook margin = s_set.characters == kCharactersNone ? kSoeWsNone : s_set.characters == kCharactersGrey ? kSoeWsGrey : kSoeWsColour;
     SoeWsLooks looks = { margin, margin, margin != kSoeWsNone };
-    if (SoeWholeSprites()) looks.partly = kSoeWsColour, looks.outside = SoeWholeSpritesBeyond();
+    if (SoeWholeSprites()) looks.awake = kSoeWsColour, looks.asleep = SoeWholeSpritesInactive();
     SoeWsSpritesFrame(&looks, cam_x, cam_y, left, right);
 
     if (!EnvFlag("SOE_WS_PREFILL", 1) || cells_w == 0) return;

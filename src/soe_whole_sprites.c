@@ -4,7 +4,7 @@
  * ended there. While this is on, the missing part is made from what the game holds in memory (src/soe_memory_sprites.c), in the
  * margins of the flat picture by src/soe_ws_sprites.c and in the 3D maps by src/soe_maps3d.c.
  *
- * Presentation only: reads WRAM and the ROM, writes nothing. SOE_WHOLE_SPRITES=0|1 and SOE_WHOLE_SPRITES_BEYOND=none|grey|colour win over
+ * Presentation only: reads WRAM and the ROM, writes nothing. SOE_WHOLE_SPRITES=0|1 and SOE_WHOLE_SPRITES_INACTIVE=none|grey|colour win over
  * the launcher (tests).
  */
 #include "soe_whole_sprites.h"
@@ -17,17 +17,17 @@
 static const char kModPackage[] = "soe.enhancement.whole_sprites", kModFeature[] = "whole_sprites";
 
 static int s_on;
-static SoeWsLook s_beyond;
+static SoeWsLook s_inactive;
 
 static SoeWsLook Look(const char *v) { return !strcmp(v, "none") ? kSoeWsNone : !strcmp(v, "colour") ? kSoeWsColour : kSoeWsGrey; }
 
 static void Read(int on)
 {
-    const char *env = getenv("SOE_WHOLE_SPRITES"), *beyond = getenv("SOE_WHOLE_SPRITES_BEYOND");
+    const char *env = getenv("SOE_WHOLE_SPRITES"), *inactive = getenv("SOE_WHOLE_SPRITES_INACTIVE");
     char v[16] = "";
     s_on = env && *env ? strcmp(env, "0") != 0 : on;
-    if (on && !snes_mod_runtime_feature_option_value_c(kModPackage, kModFeature, "beyond", v, sizeof v)) v[0] = 0;
-    s_beyond = Look(beyond && *beyond ? beyond : v);
+    if (on && !snes_mod_runtime_feature_option_value_c(kModPackage, kModFeature, "inactive", v, sizeof v)) v[0] = 0;
+    s_inactive = Look(inactive && *inactive ? inactive : v);
 }
 
 /* Without the launcher the environment alone may switch it on. */
@@ -35,7 +35,7 @@ static int s_asked;
 static void Known(void) { if (!s_asked++ && !s_on) Read(0); }
 
 int SoeWholeSprites(void) { Known(); return s_on; }
-SoeWsLook SoeWholeSpritesBeyond(void) { Known(); return s_on ? s_beyond : kSoeWsNone; }
+SoeWsLook SoeWholeSpritesInactive(void) { Known(); return s_on ? s_inactive : kSoeWsNone; }
 
 static void ModReset(void) { s_on = s_asked = 0; }
 static void ModActivate(void) { Read(1); }

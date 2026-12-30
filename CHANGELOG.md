@@ -12,8 +12,8 @@ One section per release, newest first; the release page shows it. `VERSION` name
   turquoise with the ground, the tiles and the collision beneath, or hides it. The keys for decoration (3) and widgets (4) go by what each drawing is: the foot of a wall and stairs stay, carpets, flowers, gourds and huts go and leave plain ground.
 - **3D maps: the jungle has depth.** A thicket is a cushion of leaves now, on the bank of roots that is drawn at its foot, and as high as it is broad. Great ferns, fans of leaves, broad-leaved bushes and the weeds one can cut stand out of it like the flowers do,
   and the stripes below the flowers are gone (`0x38` and every room with the same plants).
-- **New mod, *Whole sprites*: no more half characters.** The game cuts everybody off at the edge of its old 4:3 picture; where the picture goes on, in *Widescreen* and in *3D maps*, the rest of them is drawn now. Its option shows whom the game keeps in memory outside that picture, in greyscale,
-  in colour or not at all. Off by default, changes only the picture.
+- **New mod, *Whole sprites*: no more half characters.** The game cuts everybody off at the edge of its old 4:3 picture; where the picture goes on, in *Widescreen* and in *3D maps*, the rest of them is drawn now, and everybody outside it too. Whom the game has put to sleep because he is far away
+  is shown in greyscale (or in colour, or not at all). Off by default, changes only the picture.
 - **3D maps: nobody is shown in pieces.** Whoever stood behind a wall of the 2D picture that stands elsewhere in 3D was a neck and a paw. Now he is there whole, or something in the room really covers him.
 - **Room tour: type the room's number.** With the new option on, `^` asks for a room: its two hex digits take you there, ticked or not.
 - **3D maps: the throne room.** The floor mirrors what stands in the hall, up to the top of the arches; the red curtain hangs in the foreground and goes on in black on both sides; banners hang inside, balconies have railings with depth, and the town goes on behind

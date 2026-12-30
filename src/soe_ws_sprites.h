@@ -7,8 +7,8 @@
 
 typedef enum SoeWsLook { kSoeWsNone, kSoeWsColour, kSoeWsGrey } SoeWsLook;      /* the colours follow CGRAM, so fades apply in grey too */
 typedef struct SoeWsLooks {
-    SoeWsLook partly;        /* whom the 4:3 view shows a part of: the rest of them */
-    SoeWsLook outside;       /* who is wholly outside of it */
+    SoeWsLook awake;         /* whom the game moves */
+    SoeWsLook asleep;        /* whom it has put to sleep because the camera is far away */
     int ghosts;              /* spawn records still to spawn, as dark silhouettes */
 } SoeWsLooks;
 
