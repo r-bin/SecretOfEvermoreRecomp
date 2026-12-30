@@ -11,7 +11,7 @@ A rock ledge with two gourds above a river with a sand bank in the middle. Sand 
 |---|---|
 | Biome | [desert](../../biomes.md#desert); cliffs, water, storeys, ring |
 | Walls end at | 48, 104 |
-| Floors at | 48, 104 |
+| Floors at | 48 |
 | Widgets | gourd ×2 (full, looted) at 128,144; 160,160<br>launch ring at 160,304 |
 | Decoration | ferns<br>ripples of the water |
 | Parts said by hand | bone: the higher rock and its rim |

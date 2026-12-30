@@ -7,18 +7,10 @@
 { 0x11, kRoughTall, 0, 0, 0, 0, 160 },   /* hall with the great fire */
 { 0x78, kRoughTall, 0, 0, 0, 0, 160 },
 { 0x15, kRoughSparks, 0, 0, 0, 0, 0 },   /* a test map of the game's makers: marks on a flat floor */
-{ 0x18, kRoughTall, 0, 0, 0, 0, 176 },   /* the wall that is an insect */
-{ 0x18, kRoughFace, 64, 32, 320, 208, 0 },   /* the insect, one upright front */
-{ 0x18, kRoughFace, 64, 240, 80, 272, 0 },   /* the tips of their roots */
-{ 0x18, kRoughFace, 304, 240, 320, 272, 0 },
-{ 0x18, kRoughFlat, 0, 272, 384, 512, 0 },   /* the floor with its fringed edges */
-{ 0x18, kRoughSparks, 0, 272, 384, 512, 0 },   /* and the pods on it no boulders */
-{ 0x18, kRoughFace, 0, 32, 48, 272, 0 },   /* the outer legs stand further south, and the rock above them on the same foot: between the two it was drawn out into streaks. */
-{ 0x18, kRoughFace, 336, 32, 384, 272, 0 },
-{ 0x18, kRoughFace, 48, 32, 64, 208, 0 },   /* The seam lies in the dark rock, not in the red leg beside it */
-{ 0x18, kRoughFace, 320, 32, 336, 208, 0 },
-{ 0x18, kRoughFace, 48, 176, 64, 272, 0 },
-{ 0x18, kRoughFace, 320, 176, 336, 272, 0 },
+{ 0x18, kRoughTall, 0, 0, 0, 0, 144 },   /* the cave's wall: its foot is the row where the web begins. The insect and its legs are bodies of their own (shape.json) */
+{ 0x18, kRoughFace, 0, 0, 384, 144, 0 },
+{ 0x18, kRoughFlat, 0, 144, 384, 512, 0 },   /* the floor with its fringed edges */
+{ 0x18, kRoughSparks, 0, 144, 384, 512, 0 },   /* and the pods on it no boulders */
 { 0x19, kRoughTall, 0, 0, 0, 0, 24 },   /* hedges */
 { 0x19, kRoughDrop, 0, 0, 176, 480, 72 },   /* the maze lies on a rock: its sides fall away, */
 { 0x19, kRoughDrop, 0, 556, 176, 1056, 72 },

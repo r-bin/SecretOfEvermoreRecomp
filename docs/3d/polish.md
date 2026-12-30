@@ -28,7 +28,7 @@ Handed to the owner on 2026-12-30; an answer goes into [owner-rules.md](owner-ru
 | O1 | `0x38`, `0x33` | How high is a thicket? | **Answered 2026-12-30:** it pops out clearly, brown roots are its raised edge, big leaves like sprites ([owner-rules.md](owner-rules.md)). **Repaired the same day** ([props.md](../renderer/props.md)): waits for the owner, who should walk there; from straight ahead the low bushes gain little |
 | O2 | `0x17` | Is this a 10? | **Answered 2026-12-30:** 8 to 9; four things to the 10 (owner-rules). **Repaired 2026-12-30**, waits for a second look |
 | O3 | `0x3E`, `0x3D` | Pipes and their crossings | **Answered 2026-12-30:** crossings look awful: straight through instead of below; whole pipes hollow; the double pipe looks weird. **Repaired the same day** ([pipes.md](../renderer/pipes.md)): waits for the owner's second look |
-| O4 | `0x0A` `0x1D` `0x1E` `0x4C` `0x06` `0x0B` `0x1B` `0x4D` | Are the faults named on 2026-12-28 gone? | Too vague for the owner: asked again with pictures and one question each. **`0x0A` answered 2026-12-30:** no: stalls open like holes, poles broken, a scrap floats beside a wagon, cages and southern roofs flat, a door broken ([owner-rules.md](owner-rules.md)). Repair open. **`0x1E`, `0x1D`, `0x4D` answered 2026-12-30:** points in owner-rules, repair open. `0x1B`: the game froze there; repaired the same day, it was the script evaluator and not the 3D maps ([bugs-and-todos.md](../bugs-and-todos.md) §2): the room itself still waits for an answer. `0x4C` `0x0B` `0x06` wait for an answer |
+| O4 | `0x0A` `0x1D` `0x1E` `0x4C` `0x06` `0x0B` `0x1B` `0x4D` | Are the faults named on 2026-12-28 gone? | Too vague for the owner: asked again with pictures and one question each. **`0x0A` answered 2026-12-30:** no: stalls open like holes, poles broken, a scrap floats beside a wagon, cages and southern roofs flat, a door broken ([owner-rules.md](owner-rules.md)). Repaired the same day, waits for the owner. **`0x1E`, `0x1D`, `0x4D` answered 2026-12-30:** points in owner-rules, repair open. `0x1B`: the game froze there; repaired the same day, it was the script evaluator and not the 3D maps ([bugs-and-todos.md](../bugs-and-todos.md) §2): the room itself still waits for an answer. `0x4C` `0x0B` `0x06` wait for an answer |
 | O5 | `0x33`, `0x25` | Widgets hidden: does the hut go too? | **Answered 2026-12-30:** yes, all of it, with its doorway’s dark and its shadow; what stays today belongs to the hut. Repair open |
 | O6 | `0x3F` | A southern wall as high as the northern would hide a strip of lava that 2D shows. The wall, or the lava? | the caves of the volcano |
 
@@ -64,8 +64,8 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 | `0x67` | The mire with the giant insect | 11 / 36; even carried | no, 3 / 4 | – | – | the giant insect’s flanks are torn into black bands |
 | `0x16` | A field of bones above a chasm | 10 / 63; closed carried apart | no, 3 / 3 | 12-30 | – | hidden, claws and vertebrae should leave black (now they stay: grey plugs otherwise, with O5); the black shells beside the brown ground lean |
 | `0x17` | Bone galleries in three storeys | 3 / 8; apart | 8 to 9 of 10 (owner) | 12-30, all four points | – | the owner’s verdict; a dotted triangle of light in a spine’s shadow, 128..150,240..272 (C); 4060 of 4096 faces used |
-| `0x18` | The lair of the great insect | 0 / 2; round apart | no, 2 / 4 | – | – | the insect is a flat poster; the opening’s camera cuts off its eyes and feelers |
-| `0x5A` | A ledge above a river | 0 / 0; there | no, 3 / 4 | – | – | the front rock in the west is torn; the launch ring lies flat, `0x36` has a good one |
+| `0x18` | The lair of the great insect | 0 / 2; round apart | no, 2 / 4 | 12-30 | – | hidden, grey scraps stay where the insect was (C); the light of the two holes is yellow-green, white in 2D (C) |
+| `0x5A` | A ledge above a river | 0 / 0; there | no, 3 / 4 | 12-30 | – | the thickets still lie flat (as in `0x36`); the launch ring is told as one body with the cliff (C) |
 | `0x41` | The jungle at the foot of a rock | 0 / 4; cliffs | no, 3 / 3 | – | – | leaves drift over the way out in the southwest and hide the gourd at 480,496; rock lies flat |
 | `0x27` | The bone yard | 0 / 14; inclines even | no, 4 / 4 | – | – | the pits’ bottoms are told as widgets |
 | `0x69` | The stepped rock temple in the jungle | 5 / 26; height cliffs even carried there | no, 4 / 5 | – | – | floors of terraces are told as decoration; hidden, slits stay |
@@ -87,7 +87,7 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 |---|---|---|---|---|---|---|
 | `0x53` | A still picture | – | – | 12-30, 4 / 4 by its builder | – | the ferns hang low; the painted mirror of the cliff lies level |
 | `0x6A` | A still picture | – | – | 12-30, 4 / 4 by its builder | – | wide: a bank where 2D has a black bar |
-| `0x0A` | The market | 1 / 43; upright apart | no (owner) | – | – | six points of the owner of 2026-12-30: stalls, poles, wagon’s scrap, cages, door, southern roofs |
+| `0x0A` | The market | 1 / 43; upright apart | no (owner) | 12-30, all six points | – | the owner’s verdict; hidden, counters, posts, cages and carts stay (C: a face must be able to say that it is a widget) |
 | `0x08` | City square: a statue in a moat | 2 / 20; upright | – | – | – | |
 | `0x09` | The same square in a scene | 0 / 5 | – | – | – | |
 | `0x1E` | A brick holding room and a hidden chamber | 0 / 3; round | no (owner) | – | – | bench, western wall and its collision, armour, passage hides, gourd, all of 2026-12-30 |

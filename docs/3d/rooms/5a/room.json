@@ -3,7 +3,7 @@
   "biome": "desert",
   "tags": ["cliffs","water","storeys","ring"],
   "walls": [48,104],
-  "floors": [48,104],
+  "floors": [48],
   "widgets": [
     {"what":"gourd","at":[[128,144,32,32],[160,160,32,32]],"states":["full","looted"]},
     {"what":"launch ring","at":[[160,304,56,48]]}

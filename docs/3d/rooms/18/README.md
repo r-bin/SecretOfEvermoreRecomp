@@ -12,6 +12,6 @@ A giant red insect with ribs and white claws sits on the northern wall of a blac
 | Biome | [cave](../../biomes.md#cave); boss, bones, pit |
 | Walls end at | 174, 238 |
 | Floors at | 0 |
-| Widgets | great insect at 0,20 |
+| Widgets | great insect at 128,32<br>leg of the insect ×6 at 0,176; 32,128; 64,112; 304,176 … |
 | Decoration | patterns of the web |
 <!-- end of facts -->
