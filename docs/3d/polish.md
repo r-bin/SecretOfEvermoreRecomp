@@ -223,10 +223,10 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
   **Repaired the same night:** `0x33` (leaves and flowers beside the roof stay) and `0x4D` (the daylight in the floor grows from the arches inwards).
   `0x3F`: south-eastern and south-western corner of the wall look odd. `0x3E` `0x3B` `0x3C`: a ramp where the eastern wall should be, and side walls in streaks, **in many rooms**: they shall look like the northern wall ([owner-rules.md](owner-rules.md)).
 - 2026-12-30: `floating` in the review counts from 0; a change of it lies in `out/renderer/polish/r8-float.patch`.
-- 2026-12-31, 00:40: `0x3D` clipping at the whole pipe repaired; `0x69` and `0x25` in. `0x34` `0x26` `0x5C` are as far as descriptions reach: the rest is C (gourds under leaves lie flat with them; the pictured dark on the floor of `0x34`; hidden bushes that still throw shadows).
-- 2026-12-31, 01:20: oasis and great skull in; described things of the desert stand in every turn of it, and `when` ties one to a map object. The six palms of `0x25` could use the same `rooms/palms.mts`.
-- 2026-12-31, 01:50: the arena's fire, lights and booths in. Open there: hidden fences still throw shadows; two spikes are missing once the right pillar is gone (a face with `when: [1, 2]`); is the middle pillar's broad shadow missed?
-- 2026-12-31, 02:30: gourds under leaves are whole, with and without the canopy (`0x26` `0x38` `0x41`). Open: with widgets hidden the southern gourd of `0x26` leaves a strip of dark earth with straight sides.
+- 2026-12-31, 00:17: `0x3D` clipping at the whole pipe repaired; `0x69` and `0x25` in. `0x34` `0x26` `0x5C` are as far as descriptions reach: the rest is C (gourds under leaves lie flat with them; the pictured dark on the floor of `0x34`; hidden bushes that still throw shadows).
+- 2026-12-31, 00:22: oasis and great skull in; described things of the desert stand in every turn of it, and `when` ties one to a map object. The six palms of `0x25` could use the same `rooms/palms.mts`.
+- 2026-12-31, 00:27: the arena's fire, lights and booths in. Open there: hidden fences still throw shadows; two spikes are missing once the right pillar is gone (a face with `when: [1, 2]`); is the middle pillar's broad shadow missed?
+- 2026-12-31, 00:37: gourds under leaves are whole, with and without the canopy (`0x26` `0x38` `0x41`). Open: with widgets hidden the southern gourd of `0x26` leaves a strip of dark earth with straight sides.
 
 ## Next
 
