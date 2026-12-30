@@ -1,9 +1,12 @@
 {
-  "says": "A still picture",
+  "says": "The sky the Boy and the Dog fly through",
   "biome": "picture",
-  "tags": [],
+  "tags": ["scene","parallax"],
   "walls": [],
   "floors": [],
   "widgets": [],
-  "decoration": []
+  "decoration": [
+    {"what":"clouds"},
+    {"what":"haze at the horizon"}
+  ]
 }

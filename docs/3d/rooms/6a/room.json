@@ -1,9 +1,20 @@
 {
-  "says": "A still picture",
+  "says": "A waterfall the Boy and the Dog fall down",
   "biome": "picture",
-  "tags": [],
+  "tags": ["scene","water"],
   "walls": [],
-  "floors": [],
-  "widgets": [],
-  "decoration": []
+  "floors": [500],
+  "widgets": [
+    {"what":"arch of black rock","at":[[0,584,256,224]]},
+    {"what":"rock before the fall","at":[[204,0,52,92],[0,108,84,150],[124,236,132,372],[0,910,84,150]]},
+    {"what":"bush","at":[[0,834,50,76],[170,914,86,130]]}
+  ],
+  "decoration": [
+    {"what":"branches"},
+    {"what":"ferns on the rocks"},
+    {"what":"earth banks"}
+  ],
+  "except": [
+    {"rule":"closed","why":"its only hole lies at 4,1180 in the black foot, far below the last row the scene shows"}
+  ]
 }

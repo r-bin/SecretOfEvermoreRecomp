@@ -172,19 +172,19 @@ The makers’ own test. Nature.
 | cut-away | the southern wall is cut away on purpose, to look inside |  | `height` `round` | 1 |
 | stairs | floors joined by stairs or ramps | `stairs` |  | 34 |
 | storeys | two floors or more, one above or beside the other | `storeys` `floors` |  | 34 |
-| tower | far higher than wide |  |  | 3 |
-| cliffs | rock faces | `cliffs` `height` `relief` | `inclines` | 24 |
+| tower | far higher than wide |  |  | 4 |
+| cliffs | rock faces | `cliffs` `height` `relief` | `inclines` | 25 |
 | cave | a cave in it, or caves only |  |  | 6 |
 | pit | holes, a shaft or a chasm | `pit` |  | 11 |
 | canopy | leaves or crowns overhead | `canopy` |  | 19 |
-| parallax | something far away that moves slower | `parallax` |  | 3 |
+| parallax | something far away that moves slower | `parallax` |  | 5 |
 | endless | the map starts over at its borders | `endless` | `relief` | 1 |
-| water | a river, a lake, a basin, the sea | `water` |  | 27 |
+| water | a river, a lake, a basin, the sea | `water` |  | 29 |
 | lava | lava | `lava` |  | 5 |
 | bridge | a bridge or planks one walks on | `bridge` |  | 12 |
-| pipes | pipes one walks in or beside | `pipes` |  | 15 |
+| pipes | pipes one walks in or beside | `pipes` |  | 16 |
 | columns | pillars or columns | `columns` |  | 27 |
-| machines | machines, consoles, screens | `machines` |  | 12 |
+| machines | machines, consoles, screens | `machines` |  | 13 |
 | windows | windows that throw light | `windows` |  | 9 |
 | beam | a lifting beam | `beam` |  | 10 |
 | ring | a launch ring |  |  | 5 |
@@ -193,9 +193,9 @@ The makers’ own test. Nature.
 | ship | a ship |  |  | 1 |
 | camp | tents and seats |  |  | 1 |
 | boss | the place of one great fight | `boss` |  | 8 |
-| scene | seen in a scene only: one place to stand, one view |  |  | 5 |
+| scene | seen in a scene only: one place to stand, one view |  |  | 9 |
 | dark | nearly black in 2D too | `dark` |  | 10 |
-| night | by night: no sun |  |  | 10 |
+| night | by night: no sun |  |  | 11 |
 | flat | flat on purpose | `flat` | `upright` `square` `height` `round` `relief` `inclines` `even` `doors` | 3 |
 
 ## The rules

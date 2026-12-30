@@ -59,6 +59,7 @@
 { 0x21, kRoughFlat, 208, 260, 272, 304, 0 },   /* the rocks in the southern corner */
 { 0x21, kRoughTree, 0, 112, 48, 224, 0, 1 << 2 },   /* the black trees at the western border stand upright: mist lay across the crown with a straight edge */
 { 0x21, kRoughTree, 0, 224, 112, 304, 0, 1 << 2 },
+{ 0x61, kRoughHeaven, 0, 0, 768, 176, 0 },   /* the sky over the towers and the logo on it: no lamp on them */
 { 0x21, kRoughHeaven, 64, 64, 112, 108, 0 },   /* the cave's dark: no mist and no lamp in it */
 { 0x27, kRoughFlat, 96, 224, 672, 656, 0 },   /* the ground between them */
 { 0x27, kRoughFlat, 624, 640, 704, 688, 0, 1 << 2 | 1 << 3 },   /* ribs half in the leaves */
@@ -114,11 +115,8 @@
 { 0x49, kRoughTube, 528, 64, 544, 208, 0, 1 << 1 | 1 << 4 },
 { 0x49, kRoughSide, 224, 48, 272, 144, 0 },   /* the plates of the northern wall: the side walls were black */
 { 0x49, kRoughCard, 528, 608, 560, 656, 0, 1 << 2 },   /* the rocket in its crater */
-{ 0x50, kRoughPicture, 0, 0, 0, 0, 0 },   /* a sky and nothing else */
 { 0x52, kRoughHeaven, 0, 0, 0, 0, 1 },   /* a painted mountain country: no lamp, no shadow */
-{ 0x53, kRoughPicture, 0, 0, 0, 0, 0 },   /* a river that rushes by */
 { 0x60, kRoughTall, 0, 0, 0, 0, 130 },   /* cellar */
-{ 0x61, kRoughPicture, 0, 0, 0, 0, 0 },   /* a skyline */
 { 0x64, kRoughTall, 0, 0, 0, 0, 128 },   /* cave under a cliff */
 { 0x66, kRoughFlat, 290, 0, 768, 128, 0 },   /* swamp from here on: grass and water are even, only reeds stand */
 { 0x66, kRoughFlat, 304, 128, 768, 608, 0 },
@@ -151,7 +149,6 @@
 { 0x67, kRoughLeg, 1056, 544, 1312, 640, 48 },
 { 0x67, kRoughPlane, 592, 330, 1376, 1168, 0, 2 },   /* who walks in the mud, also beneath the bug's legs */
 { 0x67, kRoughLimb, 592, 548, 736, 720, 48 },   /* the one leg that reaches the ground */
-{ 0x6A, kRoughPicture, 0, 0, 0, 0, 0 },   /* a waterfall one falls down */
 { 0x6D, kRoughTall, 0, 0, 0, 0, 176 },   /* the bottom of a well, */
 { 0x6D, kRoughWell, 128, 276, 304, 452, 0 },   /* its mouth high above, */
 { 0x6D, kRoughGrate, 0, 216, 416, 656, 12, 1 << 3 },   /* a grating over the water, */

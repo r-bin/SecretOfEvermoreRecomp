@@ -92,10 +92,10 @@ What a biome and a tag ask for: [biomes.md](../biomes.md). The room as one pictu
 | [`4D`](4d/README.md) | The throne room | indoor | hall stairs columns parallax | 140 120 | 0 24 36 |
 | [`4E`](4e/README.md) | A long lane in the town | town |  | 92 | 0 |
 | [`4F`](4f/README.md) | A ledge above the beach | coast | cliffs water storeys cave | 96 192 | 0 96 |
-| [`50`](50/README.md) | A still picture | picture |  |  |  |
+| [`50`](50/README.md) | The sky the Boy and the Dog fly through | picture | scene parallax |  |  |
 | [`51`](51/README.md) | Inside nine huts | indoor | several hut | 76 | 0 |
 | [`52`](52/README.md) | Snow mountains with a crater | picture | scene cliffs lava parallax | 60 | 0 |
-| [`53`](53/README.md) | A still picture | picture |  |  |  |
+| [`53`](53/README.md) | A river that carries a boat to its fall | picture | scene water cliffs | 66 | 0 -80 |
 | [`54`](54/README.md) | Station: two halls with podiums | indoor | hall several stairs storeys machines pipes beam | 72 98 | 0 28 |
 | [`55`](55/README.md) | Pyramid: the maze with the canal | indoor | maze columns water | 48 80 96 | 0 |
 | [`56`](56/README.md) | Pyramid: the maze with the sarcophagi | indoor | maze columns | 48 64 80 112 | 0 |
@@ -109,7 +109,7 @@ What a biome and a tag ask for: [biomes.md](../biomes.md). The room as one pictu
 | [`5E`](5e/README.md) | Castle: a hall on three floors | indoor | hall stairs storeys pit | 222 174 | 36 72 80 |
 | [`5F`](5f/README.md) | A black maze with invisible walls | indoor | flat dark maze |  | 0 |
 | [`60`](60/README.md) | A cellar | indoor | stairs storeys | 96 164 142 | 0 68 |
-| [`61`](61/README.md) | A still picture | picture |  |  |  |
+| [`61`](61/README.md) | The front of a tower of machines and the skyline of the title | picture | scene night tower machines pipes parallax |  |  |
 | [`62`](62/README.md) | The fair in a walled yard | town | stairs storeys | 95 185 47 | 0 48 |
 | [`63`](63/README.md) | Inside two wagons | indoor | several stairs | 64 | 0 |
 | [`64`](64/README.md) | A cave with four small pyramids | cave | boss columns | 128 110 | 0 |
@@ -118,7 +118,7 @@ What a biome and a tag ask for: [biomes.md](../biomes.md). The room as one pictu
 | [`67`](67/README.md) | The mire with the giant insect | swamp | cliffs storeys giant bones | 48 96 | 0 48 |
 | [`68`](68/README.md) | A ship before the cliff | coast | cliffs water storeys bridge ship | 482 211 | 0 100 196 332 |
 | [`69`](69/README.md) | The stepped rock temple in the jungle | jungle | cliffs storeys stairs maze | 95 192 248 376 | 0 24 48 96 144 304 |
-| [`6A`](6a/README.md) | A still picture | picture |  |  |  |
+| [`6A`](6a/README.md) | A waterfall the Boy and the Dog fall down | picture | scene water |  | 500 |
 | [`6B`](6b/README.md) | Autumn rocks and a waterfall, pieces of a scene | forest | several water cliffs canopy | 37 | 0 |
 | [`6C`](6c/README.md) | A garden with a well | garden | canopy water | 22 63 | 0 |
 | [`6D`](6d/README.md) | The bottom of the well | cave | boss water | 176 | 12 |

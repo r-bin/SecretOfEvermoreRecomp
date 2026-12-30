@@ -16,7 +16,7 @@ ceiling outside. Every tile is tagged as what it is; decoration and widgets can 
 | S2 | New measures `part` and `border` in `review.mts` | **done** 2026-12-30 (`review/tiles.mts`, `review/border.mts`) |
 | S3 | Decoration and widgets hidden: plain ground in its own paint, measured | **done** 2026-12-30 (rule `bare`: a grey plug is told). Left: the bed below flowers in a thicket is drawn out ([bug 6](bugs.md)) |
 | S4 | Rock faces and waterfalls that lie flat in 25 rooms ([bug 171](bugs.md)), painted wall sides on top of walls (172) | open |
-| S5 | The flat pictures `0x50` `0x53` `0x61` `0x6A` in 3D | open |
+| S5 | The flat pictures `0x50` `0x53` `0x61` `0x6A` in 3D | **done** 2026-12-30: faces by hand, `flat` 0.00 % in all four; small things left in the tables |
 | S6 | The [library](library/README.md) of widgets and decoration | **first list done** 2026-12-30: 203 widgets, 103 kinds of decoration, each looked at in its room. What the rounds find comes on top |
 
 ## The owner's eyes
@@ -42,7 +42,7 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 | Room | What it is | Before | Reviewed | Repaired | Works | What is left |
 |---|---|---|---|---|---|---|
 | `0x15` | The makers’ test map | 0 / 0 | – | – | – | |
-| `0x61` | A still picture | – | – | – | – | |
+| `0x61` | A still picture | – | – | 12-30, 4 / 5 by its builder | – | the bolt of lightning breaks into pieces |
 | `0x31` | The street of the first scene | 4 / 5; square carried apart | no, 3 / 3 | – | – | black corners beside the first and last house; bushes sink out of the picture; the cinema’s board is bleached |
 | `0x02` | The mansion’s front, years before | 14 / 12; square carried stands | no, 2 / 2 | – | – | the upper front half as bright as in 2D; the rail beside the cage; the house has no back |
 | `0x32` | The same street years later | 1 / 4; square stands | no, 3 / 4 | – | – | the head of the parking meter is drawn back to the wall |
@@ -70,7 +70,7 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 | `0x27` | The bone yard | 0 / 14; inclines even | no, 4 / 4 | – | – | the pits’ bottoms are told as widgets |
 | `0x69` | The stepped rock temple in the jungle | 5 / 26; height cliffs even carried there | no, 4 / 5 | – | – | floors of terraces are told as decoration; hidden, slits stay |
 | `0x52` | Snow mountains with a crater | 0 / 6; height | yes, 4 / 5 | – | – | in the wide picture the neighbour mountain is cut into blocks |
-| `0x50` | A still picture | – | – | – | – | |
+| `0x50` | A still picture | – | – | 12-30, 4 / 5 by its builder | – | heads up to 5 dots off |
 | `0x66` | Where the jungle ends in the swamp | 1 / 7; canopy | no, 2 / 4 | – | – | a gourd shows that the sedge hides in 2D, 272,128; bank and water on one level |
 | `0x65` | The swamp’s maze of paths | 1 / 9; carried there | no, 2 / 4 | – | – | paths at 0, bridges begin at 64 (784,222; 540,830); bank and water on one level |
 | `0x01` | Swamp: a hut on stilts and grass islets | 7 / 6; apart | no, 3 / 5 | – | – | the bridge to the hut falls to the water and climbs the bank |
@@ -85,8 +85,8 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 
 | Room | What it is | Before | Reviewed | Repaired | Works | What is left |
 |---|---|---|---|---|---|---|
-| `0x53` | A still picture | – | – | – | – | |
-| `0x6A` | A still picture | – | – | – | – | |
+| `0x53` | A still picture | – | – | 12-30, 4 / 4 by its builder | – | a light strip in the water beside the trees |
+| `0x6A` | A still picture | – | – | 12-30, 4 / 4 by its builder | – | a thin black line across the river; wide: a bank where 2D has a black bar |
 | `0x0A` | The market | 1 / 43; upright apart | – | – | – | |
 | `0x08` | City square: a statue in a moat | 2 / 20; upright | – | – | – | |
 | `0x09` | The same square in a scene | 0 / 5 | – | – | – | |
@@ -200,6 +200,7 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 - 2026-12-30: thirteen more rooms (rocks, mire, volcano, pipes) reviewed: `0x52` works in the game’s frame, the others not. Shared: caves have no southern wall, side walls do not take the northern one’s pattern, bank and water on one level (`0x01` has it right), a widget takes its square of ground along.
 - 2026-12-30: act 1 is reviewed but for its flat picture. The owner on `0x38`, `0x17`, `0x3D` and `0x3E`: see O1 to O3.
 - 2026-12-30: `lab.mts build` had left the reconstructed C as old as the lab: `0x17` aborted at 440,545, repaired in the game since 12-28. It joins now.
+- 2026-12-30: the four still pictures are 3D: a sky, a river with its cliff and trees, the title, the waterfall. Compared with 2D frame by frame in their scenes.
 
 ## Next
 

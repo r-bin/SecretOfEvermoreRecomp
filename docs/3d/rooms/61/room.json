@@ -1,9 +1,17 @@
 {
-  "says": "A still picture",
+  "says": "The front of a tower of machines and the skyline of the title",
   "biome": "picture",
-  "tags": [],
+  "tags": ["scene","night","tower","machines","pipes","parallax"],
   "walls": [],
   "floors": [],
-  "widgets": [],
-  "decoration": []
+  "widgets": [
+    {"what":"creature of metal","at":[[56,184,144,156],[312,184,144,156],[568,184,144,156]]},
+    {"what":"dome","at":[[30,176,68,48],[158,176,68,48],[286,176,68,48],[414,176,68,48],[542,176,68,48],[670,176,68,48]]}
+  ],
+  "decoration": [
+    {"what":"spires on the domes"},
+    {"what":"lit windows"},
+    {"what":"the game's name in the sky"},
+    {"what":"lightning"}
+  ]
 }

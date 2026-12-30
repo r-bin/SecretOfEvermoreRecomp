@@ -1,9 +1,17 @@
 {
-  "says": "A still picture",
+  "says": "A river that carries a boat to its fall",
   "biome": "picture",
-  "tags": [],
-  "walls": [],
-  "floors": [],
-  "widgets": [],
-  "decoration": []
+  "tags": ["scene","water","cliffs"],
+  "walls": [66],
+  "floors": [0,-80],
+  "widgets": [
+    {"what":"tree that leans over the water","at":[[404,48,120,176],[588,48,112,176]]},
+    {"what":"rock in the stream","at":[[176,110,50,34],[334,158,50,34],[544,110,34,34]]}
+  ],
+  "decoration": [
+    {"what":"leaves that hang before the cliff"},
+    {"what":"ferns on the near bank"},
+    {"what":"foam"},
+    {"what":"lake on the land below the fall"}
+  ]
 }

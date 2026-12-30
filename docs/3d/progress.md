@@ -9,7 +9,7 @@ stay flat sprites, and the game notices nothing of it. Imperfections are fine; a
 
 | Part | State | Page |
 |---|---|---|
-| Every room in 3D by a general rule and a line per room where it fails | 123 of 127 rooms; shapes are guesses. `0x50` `0x53` `0x61` `0x6A` are flat still: single pictures without a floor to build on, wanted in 3D since 2026-12-30 | [world](../renderer/world.md) |
+| Every room in 3D by a general rule and a line per room where it fails | 126 of 127 rooms; shapes are guesses. `0x50` `0x53` `0x61` `0x6A`, still pictures, since 2026-12-30: faces by hand. Flat by the owner's wish: `0x15`, a test map | [world](../renderer/world.md) |
 | Rooms described by agents and by hand | 41 of 127 tell their things; 50 their space | below |
 | Light: flames, glowing and bubbling lava, spells, windows, act 4 weapons; ray-traced shadows | works | [light](../renderer/light.md) |
 | Shadows of clouds outdoors | works | [light](../renderer/light.md) |
