@@ -16,7 +16,7 @@
 enum { kFaceStretch = 4, kFaceStraight = 8, kFaceBars = 16, kFaceSolid = 32, kFaceAir = 64, kFaceTakes = 128, kFaceGone = 256, kFaceHollow = 512, kFaceUnseen = 768, kFaceOutline = 1024, kFaceDay = 2048, kFaceHole = 4096, kFaceDim = 8192, kFaceBlack = kFaceDay | kFaceDim, kFaceBone = 16384, kFaceAdorns = 32768 };
 /* Corners: x, the row of the ground below it, the height; from the upper left one round to the lower left, seen from its outside. Paint: x, y, width, height
  * in the drawing; width 0: each corner has the paint the game shows there, moved by x and y. */
-typedef struct M3dFaceSaid { uint8_t room; uint16_t how; int16_t at[4][3], paint[4], air[6]; } M3dFaceSaid;      /* air: three times x, y */
+typedef struct M3dFaceSaid { uint8_t room; uint16_t how; int16_t at[4][3], paint[4], air[6]; uint8_t when[2]; } M3dFaceSaid;      /* air: three times x, y; when: M3dShapeNow */
 const M3dFaceSaid *M3dShapeFace(int room, int *next);       /* soe_maps3d_tiles.c */
 
 /* The faces of the room; how many there are. */

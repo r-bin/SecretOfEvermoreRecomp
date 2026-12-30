@@ -14,7 +14,7 @@
 
 /* WRAM: the room's data in the ROM, how many objects it has and where in that data their list begins; the objects' own data; the state each is shown in. A state's line: how long it is held,
  * x, y, and where its tiles are ($90:A36D, $90:A5D0). */
-enum { kRoomData = 0x8B, kObjects = 0x0FAE, kObjectList = 0x0FA2, kObjectData = 0xAA, kShown = 0x10CE, kMostObjects = 80, kGrid = 0x10000, kLine = 5, kRomSize = 0x300000 };
+enum { kRoomData = 0x8B, kObjects = 0x0FAE, kObjectList = 0x0FA2, kObjectData = 0xAA, kShown = 0x10CE, kGrid = 0x10000, kLine = 5, kRomSize = 0x300000 };
 
 static uint32_t Far(const uint8_t *ram, uint32_t at) { return ((uint32_t)ram[at + 2] << 16 | (uint32_t)ram[at + 1] << 8 | ram[at]) & 0x3FFFFF; }
 static uint16_t Word(const uint8_t *from, uint32_t at) { return (uint16_t)(from[at] | from[at + 1] << 8); }
@@ -47,7 +47,7 @@ static void Objects(const uint8_t *wram, int cw, int ch, uint8_t *changed, uint1
     const uint32_t list = Far(wram, kRoomData) + Word(wram, kObjectList), data = Far(wram, kObjectData);
     uint16_t *turned = NULL;
     memset(changed, 0, (size_t)(cw * ch));
-    if (!count || count > kMostObjects || list + 2u * (uint32_t)count >= kRomSize) return;
+    if (!count || count > kM3dMostObjects || list + 2u * (uint32_t)count >= kRomSize) return;
     for (int k = 0; k < count; k++) {
         const uint32_t own = data + Word(g_rom, list + 2u * (uint32_t)k);
         const int shown = wram[kShown + k];
@@ -70,6 +70,8 @@ void M3dChanged(const uint8_t *wram, int cw, int ch, uint8_t *changed, uint16_t 
     Objects(wram, cw, ch, changed, first);
     M3dBareChanged(wram, cw * ch, changed, first);
 }
+
+void M3dShown(const uint8_t *wram, uint8_t shown[kM3dMostObjects]) { memcpy(shown, wram + kShown, kM3dMostObjects); }
 
 /* A script that shuts a way behind somebody and changes no picture changes no shape either (M3dWorldUpdate). A portcullis does both, on cells side by side: held back in some of them, it
  * hung half in its wall. news: 1 where the picture is another one now, 2 where only the way is and waits; those beside a new picture become 1. */

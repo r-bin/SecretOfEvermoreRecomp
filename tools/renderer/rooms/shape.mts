@@ -25,6 +25,8 @@ export interface Thing extends Area {
     shade?: boolean;             /** a painted shadow: left out in the game where the light throws its own */
     faces?: boolean;             /** faces of shape.json show it in the game (cutouts.mts): only the tile table and the tools still need it here */
 }
+/** An object of the room and a state of it (tools/renderer/objects.mts lists them): what is described is there only while the game shows the object so. */
+export type When = [number, number];
 export interface Shape extends Area {
     id: string; what?: string; kind: 'floor' | 'liquid' | 'wall' | 'ramp' | 'bank' | 'dome' | 'cone' | 'void';
     h?: number; foot?: Point[]; base?: number; height?: number; top?: number; peak?: Point; a?: [number, number, number]; b?: [number, number, number];
@@ -33,6 +35,7 @@ export interface Shape extends Area {
     sides?: number;              /** a plank that slopes to the south (`planes`): its two upright sides, so high */
     thick?: number;              /** a floor that is a slab in the air (`planes`): its northern side reaches down so far, not to the ground */
     deep?: number; ridge?: number; lid?: boolean;   /** a wall that is the front of a block: how deep, how high at its back, whether its top is unpainted */
+    when?: When;
     layers?: '1' | '2';          /** only what this layer draws lies so: a passage on BG2 behind a wall on BG1. The tool's model has one height per dot: BG1's */
 }
 /** rest 'form': what no thing covers belongs to a form of shape.json (a bush, a heap), so its tiles say nothing about ground elsewhere. */
@@ -48,9 +51,9 @@ export interface Panel { id: string; layers?: '1' | '2' | '12'; at?: Rect; poly?
  *  `black`: black in any light.
  *  `dim`: its drawing has the light of the fire before it already, so it takes less of the lamps' (the bricks of a burning trench).
  *  `part`: the room itself, an ornament or a thing (docs/renderer/bones.md), where its place in the picture says something else: a wall one sees only behind flames. */
-export interface Face { id: string; corners: [Corner, Corner, Corner, Corner]; layers?: '1' | '2' | '12'; paint?: Rect; moved?: Point; fit?: 'stretch' | 'straight'; casts?: 'bars' | 'solid' | 'air'; takes?: boolean; air?: Point[]; day?: boolean; black?: boolean; dim?: boolean; part?: 'bone' | 'decoration' | 'widget' }
+export interface Face { id: string; corners: [Corner, Corner, Corner, Corner]; layers?: '1' | '2' | '12'; paint?: Rect; moved?: Point; fit?: 'stretch' | 'straight'; casts?: 'bars' | 'solid' | 'air'; takes?: boolean; air?: Point[]; day?: boolean; black?: boolean; dim?: boolean; part?: 'bone' | 'decoration' | 'widget'; when?: When }
 /** Dots that leave the sheets without a face: rails, bars and leaves that faces show elsewhere. `hole` (with `at`, a multiple of 4): there are no sheets there at all, faces build the place. */
-export interface Gone { layers: '1' | '2' | '12'; hole?: boolean; at?: Rect; poly?: [Point, Point, Point, Point] }
+export interface Gone { layers: '1' | '2' | '12'; hole?: boolean; at?: Rect; poly?: [Point, Point, Point, Point]; when?: When }
 export type Corner = [number, number, number];
 /** planes: every lifted wall, ramp and floor is drawn as a flat piece of its own, and what stands before them as a card. */
 /** `hollow`: above `h` nothing is solid there for the light, what stands there hangs in the air: a ship on posts, a bridge. */

@@ -30,6 +30,8 @@ A **face** is one piece of a real model: four corners in space, and the place of
 | `0x5B` the jungle's edge | plateau 96, ledge 48, and the path that climbs to it from both ends |
 | `0x25` the village | its earth banks, also the pieces hidden behind the huts; everything else stays with the general rules ([Described in part](#described-in-part)) |
 | `0x67` Bugmuck | the same for its plateaus; the bug, the tar and the mud stay with their own rules ([giants.md](giants.md)) |
+| `0x1B` the endless desert | the temples in the north; the oasis: its pool is a box of stone with a box cut out of it for the water, its palm a trunk and seven leaves ([Palms](props.md#palms)). Both go round with the ground ([Endless ground](world.md#endless-ground)) |
+| `0x27` the bone yard | the pits as holes, the great skull as a body of [two nets](#a-body-from-one-drawing), every bone that lies about |
 
 ## How a face is said
 
@@ -48,6 +50,7 @@ In the room's `shape.json`, list `faces`; every number is a room pixel.
 | `dim` | it takes less of the lamps' light than others, because its drawing is lit already: the bricks behind a fire |
 | `part` | `"bone"`, `"decoration"` or `"widget"` ([bones.md](bones.md)). Left out, the drawing at its place says it; needed where several faces stand behind one another in the picture |
 | `black` | black in any light, whatever its paint: a drape that goes on past the end of the picture (`0x4D`) |
+| `when` | `[object, state]`: the face is there only while the game shows that map object in that state (`node tools/renderer/objects.mts <room>` lists them): the oasis of `0x1B` is object 0 in state 1. Shapes and `gone` know it, too. The room is built again when it changes |
 | `day` | it lies out of doors and is seen from a hall (the town below the throne room's balcony, `0x4D`): it keeps its own light, whatever the hall's lamps do. Fire too, which shines by itself. Such faces are drawn up to 400 pixels beside the picture, for a far country is drawn small: paint the town on so far that the last arch never shows its end |
 
 Beside `faces`:
@@ -55,7 +58,7 @@ Beside `faces`:
 | Field | Meaning |
 |---|---|
 | `gone` | `{ layers, at }`: dots that leave the sheets without a face, because faces show the thing elsewhere (both railings, the leaves over the wall). `poly` with four points instead of `at` where it is slanted. With `"hole": true` the ground of these cells is left out as well, for a pit whose floor and walls are all faces |
-| `clean` with `"under": true` | the ground behind a face: this cell of BG2 is drawn like that one, but only where a face took a dot of BG2 away: a `gone` for BG1 alone does not count (`layers` `"12"`). Rock that is only on BG1 cannot come this way: lay a face on the ground, half a pixel high, with a `paint` from the rock beside it (behind the great pillars of `0x74`) |
+| `clean` with `"under": true` | the ground behind a face: this cell of BG2 is drawn like that one, but only where a face took a dot of BG2 away: a `gone` for BG1 alone does not count (`layers` `"12"`). Rock that is only on BG1 cannot come this way: lay a face on the ground, half a pixel high, with a `paint` from the rock beside it (behind the great pillars of `0x74`). Without `under` it holds for the bare ground: what the game hides behind a thing and 3D shows. Cells are counted by the map, also where the world is wider |
 | `hollow` | `{ at, h }`: above `h` nothing in there is solid for the light; what stands higher hangs in the air. The ship stands on posts, and without it lay in its own shadow down to the beach |
 | `sun` | the room has a sun. The program takes a drawing with much black for a night scene and lets nothing throw a shadow; the street and the mansion are black at their edges only |
 
@@ -63,6 +66,18 @@ Beside `faces`:
 as soon as one walks. What a layer hides of the one behind it is painted from a piece of the same drawing where it lies open. A face with holes throws its shadow through them (`casts` `"bars"`).
 
 **Rows that drift.** Some rooms shift single rows of the picture while they draw it (the front rows of the arena's crowd pass faster than the ring). A face finds its paint where the game shows it that moment (`Ahead` in `src/soe_maps3d_faces.c`).
+
+## A body from one drawing
+
+A thing that is drawn once, from the front, and round all the same: a skull, a tusk, a statue. As one card it is flat as soon as one walks round it. Lay **two nets with one outline** over the drawing
+(`net` in the generator of `0x27`): each node keeps its place in the picture, and only how far south it lies is new, once for the front and once for the back. On the outline both have the same depth, so the body is closed.
+
+- The front follows a profile, row by row: a flat top (depth grows with the row), a brow, an upright face. Towards the sides it turns away gently, over 10 to 18 pixels (a sine; an ellipse is so steep at its edge that it smears). Where the outline steps in, average it over some rows, or the front jumps there.
+- Hollows (eyes, nose) are the dark dots: nodes among them lie some pixels deeper. More than 10 pixels between two nodes smears the paint.
+- The back may bulge only as far as the line of sight allows (row = depth - height), or it shows above the drawing.
+- A tube (a tusk, a horn) needs no profile: its thickness is the distance to the outline. Its back shows the same dots as its front.
+- A back nobody drew gets a plain piece of the same material. A black rim in the drawing is a shadow and no body: keep it thin, or the side has black gashes.
+- Front pieces cast `air`, back pieces that reach the ground `solid`.
 
 ## The light
 

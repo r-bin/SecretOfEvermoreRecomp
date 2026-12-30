@@ -6,6 +6,10 @@ Sand without an end: small stones, dry grass, low dunes, and an oasis with a wel
 
 **Look out for.** No border, no jump and no flat strip where the ground starts over. Each stone lies on its own row; nothing floats.
 
+**How it is built.** `out/renderer/rooms/1b/gen.mts` writes faces for the temples in the north and for the oasis (map object 0 in state 1). The pool is a box of stone, 10 high, with a level rim; a second box is cut out of it, with
+the water 3 above the ground, well below the rim. The palm hides most of its southern rim. The palm is a body ([Palms](../../../renderer/props.md#palms)). The oasis
+lies in the part of the desert that goes round, the temples do not ([Endless ground](../../../renderer/world.md#endless-ground)).
+
 <!-- facts: written from room.json by tools/renderer/rooms/pages.mts -->
 | | |
 |---|---|

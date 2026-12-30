@@ -115,6 +115,19 @@ of the tile, by the few of the sixteen colours that are flowers (`kKinds`), and 
 - They are decoration: key 3 marks them or takes them away, and plain grass stays. In flat 2D they stand still where they are painted.
 - Not taken: the white flowers of Podunk's lawn, which the game moves itself.
 
+## Palms
+
+The palm of the villages and the oasis is one drawing of 64 by 80 pixels on BG1. The general rules bend its crown like a cloth and let the trunk lie down. `palm()` in `tools/renderer/rooms/palms.mts` makes a body of it, for
+a room's generator: `palm(id, room, [x, y] of the drawing, ground height, more)`. Every dot keeps its place in the picture.
+
+- **The trunk** is a round tube that leans as drawn, and stands on its lowest row. It is `solid` for the light.
+- **The crown** is seven leaves with their outlines in the drawing, the nearest first. They start at the top of the trunk; the two in front come 26 pixels towards us and hang before trunk and pool, those at the sides 19, those
+  behind only a few. Heart and dark leaves lie behind them. The crown casts `air`: light passes below it.
+- Each leaf goes on 5 pixels under its nearer neighbour, so no light comes between two of them from the side.
+- The whole palm is one widget (key 4).
+
+So far only `0x1B` has it. The six palms of `0x25` show the same drawing.
+
 ## Loose stones
 
 **Why.** Pebbles are drawings on BG1 with air around them. A sheet is lifted by the tile, so a scatter of stones rose in a slope, hung in the air and threw a long shadow far from itself: the owner saw a desert whose

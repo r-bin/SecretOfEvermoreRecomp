@@ -39,6 +39,23 @@ int M3dEndlessShift(const M3dRough *l, const uint8_t *ram, int middle_x, int mid
     return middle_x < room && (!NorthIsReal(l, ram) || middle_y > l->y0 + 5 * kCell) ? wide : 0;
 }
 
+/* Where something described stands in this world: how far each of its copies lies from the place on the map, in pixels. x0, x1: its columns; y0, y1: its rows on the ground. What has its foot
+ * in the part that goes round is there as often as its picture; what lies north of it once, and only when the turns are over. `l` is NULL in a room that ends. */
+int M3dEndlessPlaces(const M3dRough *l, const M3dWorld *w, int x0, int y0, int x1, int y1, int at[kM3dMostPlaces][2])
+{
+    int n = 0;
+    at[0][0] = at[0][1] = 0;
+    if (!l) return 1;
+    if (y1 < l->y0) return !w->turned;
+    const int wide = l->x1 - l->x0, high = l->y1 - l->y0;
+    for (int dy = -high; dy <= high; dy += high)
+        for (int dx = -wide; dx <= wide; dx += wide) {
+            if (x1 + dx < 0 || x0 + dx >= w->w || y1 + dy < (w->turned ? 0 : l->y0) || y0 + dy >= w->h) continue;
+            at[n][0] = dx, at[n][1] = dy, n++;
+        }
+    return n;
+}
+
 /* The same place, as near to `middle` as it gets: in the frame of the step over a border somebody is there already and the picture is not, or the other way round. */
 int M3dEndlessNear(int at, int middle, int turn)
 {

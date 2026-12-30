@@ -67,7 +67,7 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 | `0x18` | The lair of the great insect | 0 / 2; round apart | no, 2 / 4 | 12-30 | – | hidden, grey scraps stay where the insect was (C); the light of the two holes is yellow-green, white in 2D (C) |
 | `0x5A` | A ledge above a river | 0 / 0; there | no, 3 / 4 | 12-30 | – | the thickets still lie flat (as in `0x36`); the launch ring is told as one body with the cliff (C) |
 | `0x41` | The jungle at the foot of a rock | 0 / 4; cliffs | no, 3 / 3 | 12-30 | – | the program leaves 29 findings, most of them usual forms measured while this rock lay flat; leaves drift over the way out in the southwest |
-| `0x27` | The bone yard | 0 / 14; inclines even | no, 4 / 4 | 12-30 | – | **Owner, 12-30:** pits good; some bones float; the great skull is too flat, it needs a body with a flat top. A second block behind each crystal (C) |
+| `0x27` | The bone yard | 0 / 14; inclines even | no, 4 / 4 | 12-30 | – | **Owner, 12-30:** pits good; some bones floated, the great skull was too flat. **Repaired 12-31:** the skull is a closed body with a level top, every bone touches the ground; waits for the owner. Left: a second block behind each crystal (C) |
 | `0x69` | The stepped rock temple in the jungle | 5 / 26; height cliffs even carried there | no, 4 / 5 | 12-31 | – | the path in the south winds round the bank, the wall at 436..552,844..896 stands; review 129 to 75. Left: cliffs 41 %, bug 6, object 5 |
 | `0x52` | Snow mountains with a crater | 0 / 6; height | yes, 4 / 5 | – | – | in the wide picture the neighbour mountain is cut into blocks |
 | `0x50` | A still picture | – | – | 12-30, 4 / 5 by its builder | – | heads up to 5 dots off |
@@ -98,7 +98,7 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 | `0x3A` | A court with a launch ring | 0 / 2; upright | – | – | – | |
 | `0x0C` | An inn and a store, two houses on one map | 12 / 23; apart | – | – | – | |
 | `0x1C` | A court with a colonnade and a fountain | 4 / 21 | – | – | – | |
-| `0x1B` | The endless desert | 0 / 28; carried apart | – | 12-30 | – | **Owner, 12-30:** the dark spots were cloud shadows: gone from the desert. The oasis is bad: a cuboid pool with the water cut into it, a palm like a tree |
+| `0x1B` | The endless desert | 0 / 28; carried apart | – | 12-30 | – | **Owner, 12-30:** the dark spots were cloud shadows: gone from the desert. The oasis was bad. **Repaired 12-31:** a box of stone with the water below its rim, a palm with its leaves before the trunk; waits for the owner |
 | `0x6B` | Autumn rocks and a waterfall, pieces of a scene | 1 / 23; cliffs | – | – | – | |
 | `0x05` | Autumn undergrowth between a cliff and the sea | 3 / 21; carried | – | – | – | |
 | `0x07` | A river between a wood and grey rock | 1 / 8; cliffs apart there | – | – | – | |
@@ -224,10 +224,11 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
   `0x3F`: south-eastern and south-western corner of the wall look odd. `0x3E` `0x3B` `0x3C`: a ramp where the eastern wall should be, and side walls in streaks, **in many rooms**: they shall look like the northern wall ([owner-rules.md](owner-rules.md)).
 - 2026-12-30: `floating` in the review counts from 0; a change of it lies in `out/renderer/polish/r8-float.patch`.
 - 2026-12-31, 00:40: `0x3D` clipping at the whole pipe repaired; `0x69` and `0x25` in. `0x34` `0x26` `0x5C` are as far as descriptions reach: the rest is C (gourds under leaves lie flat with them; the pictured dark on the floor of `0x34`; hidden bushes that still throw shadows).
+- 2026-12-31, 01:20: oasis and great skull in; described things of the desert stand in every turn of it, and `when` ties one to a map object. The six palms of `0x25` could use the same `rooms/palms.mts`.
 
 ## Next
 
-1. Under way (each hands over `out/renderer/polish/f<n>-hand.md`): arena fire `0x1D`; oasis `0x1B`, great skull `0x27`; swamp `0x65` `0x66` `0x01`; rocks `0x59` `0x5B` `0x67`; pyramid, palace, gate court `0x06` `0x0B` `0x4C`; side and
+1. Under way (each hands over `out/renderer/polish/f<n>-hand.md`): arena fire `0x1D`; swamp `0x65` `0x66` `0x01`; rocks `0x59` `0x5B` `0x67`; pyramid, palace, gate court `0x06` `0x0B` `0x4C`; side and
    southern walls like the northern one, `0x3E` `0x3B` `0x3C` `0x3F` `0x1E` `0x3A` `0x08` `0x0C`, then the same for every room whose side walls lean.
 2. Repairs in C, one after the other where they share a file: gourds under leaves (`0x26` `0x38` `0x41`), `0x34`’s baked dark, hidden bushes that throw shadows (`0x5C`); then `0x1C` `0x07` `0x05` and what is left of `0x18` `0x41` `0x5A` `0x16`.
 3. Fresh reviewers for what was repaired, then act 2 on, by the reports in `out/renderer/polish/<room>.md`.

@@ -22,8 +22,9 @@ export interface Room {
 
 export const hex = (id: number): string => id.toString(16).padStart(2, '0');
 
-export function loadRoom({ maps, rom }: Decoder, id: number): Room {
-    const room = maps.applyObjectStates(rom, maps.decodeRoom(rom, id), {});
+/** `states`: objects of the room that are not in their first state, by their number: the oasis of the desert is there only in the second. */
+export function loadRoom({ maps, rom }: Decoder, id: number, states: Record<number, number> = {}): Room {
+    const room = maps.applyObjectStates(rom, maps.decodeRoom(rom, id), states);
     const cw: number = room.header.widthTiles, ch: number = room.header.heightTiles, w = cw * 16, h = ch * 16;
     const bg1: Pic = maps.renderVramLayer(rom, room, room.layer1VramWords), bg2: Pic = maps.renderVramLayer(rom, room, room.layer2VramWords);
     const picture: Pic = maps.compositeLayers(room, bg1, bg2);

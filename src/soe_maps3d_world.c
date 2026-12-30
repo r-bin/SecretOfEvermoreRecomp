@@ -1806,7 +1806,7 @@ static int Measure(M3dWorld *w, int room, const uint16_t *vram, uint32_t tiles1,
     M3dGuttersStand(w);
     M3dBlocksStand(w);
     M3dTreesStand(w);
-    w->faced = M3dFacesFind(w, room) > 0 || w->turned;      /* the palm at the oasis stands as in the room with its faces */
+    w->faced = M3dFacesFind(w, room) > 0 || w->turned;      /* the desert's own things are as they are in the north, where faces stand: a step over its border shows nothing */
     if (w->faced && !w->apart) Uncovered(w, vram, tiles1, tiles2, cgram);
     if (w->faced) M3dTreesGround(w, vram, tiles1, tiles2, cgram);
     M3dFacesStand(w);
@@ -1972,6 +1972,8 @@ int M3dWorldUpdate(M3dWorld *w, int room, const uint8_t *wram, const uint16_t *v
         hash = (hash ^ (uint32_t)(w->bg1[i] | w->bg2[i] << 16)) * 0x01000193u;
         hash = (hash ^ (uint32_t)(w->collision[i] | w->grass[i] << 16)) * 0x01000193u;
     }
+    if (!later) M3dShown(wram, w->shown), w->map_w = map_w;
+    hash = (hash ^ M3dShapeAsks(room, w->shown)) * 0x01000193u;
     w->shift_x = shift_x, w->shift_y = shift_y;
     if (!same) w->apart = 0;
     const int parted = !w->apart && (shift_x || shift_y || w->veil || wram[kCameraMode] == kAhead);      /* the game says so before they part */

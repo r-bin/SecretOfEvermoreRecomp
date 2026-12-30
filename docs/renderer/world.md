@@ -207,6 +207,10 @@ the rule above took the room for one not loaded yet. `$22FC` counts the turns to
 round it (`M3dEndlessCell`). Until the 17th turn the pieces with the pyramids are plain desert like the rest. `GoRound` moves everything that has a place by the same 1024 pixels in the frame of the jump: the camera's
 glide, the lights, the footprints (`M3dSandMoved`). One walks for minutes and sees no seam.
 
+**What a room's `shape.json` says goes round, too** (`M3dEndlessPlaces`). A description is written once, in the map's own coordinates. Whatever has its foot south of the line's first row (480) lies in the part that
+repeats: it is placed at every whole number of turns that touches the world, up to nine times, faces, shapes, `gone` and `clean` alike. What has its foot north of it (the temples) is there once, and only
+once the map has its real north. The copies share one paint. Before, a face stood at its one place or, while the ground went round, not at all: the oasis could not be a body.
+
 ## How much is drawn
 
 Only the part of the net round the picture is drawn. Who stands high sees further, so this part grows with the camera's height, north and to both sides (`s_level` in `src/soe_maps3d.c`); from the pyramid's top the corners

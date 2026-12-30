@@ -19,6 +19,8 @@ const points: number[] = [], lines: string[] = [], faces: string[] = [];
 const decoder = openDecoder();
 let rooms = 0, unmatched = 0;
 const clean: string[] = [], sunny: string[] = [], partly: string[] = [];
+/* Only while an object is in that state: its number + 1, 0 being always. The numbers before it are all written out then. */
+const NO_AIR = ', { 0, 0, 0, 0, 0, 0 }', held = (when?: [number, number]): string => when ? `, { ${when[0] + 1}, ${when[1]} }` : '';
 const corners = ([x, y, w, h]: Rect): Point[] => [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
 
 /** A rectangle without others, as rectangles: rows cut at every edge, equal neighbours joined. */
@@ -143,7 +145,7 @@ function describe(id: string, file: ShapeFile): void {
             : s.kind === 'ramp' ? [...s.a!, ...s.b!]
             : s.kind === 'bank' ? [s.height ?? 0] : [...s.peak!, s.base ?? 0, s.top!];
         const [a, an] = put(area), [l, ln] = put(line);
-        lines.push(`{ 0x${id.toUpperCase()}, ${KIND[s.kind]}, ${(s.layers === '1' ? 1 : s.layers === '2' ? 2 : 3) + (s.lift ? 8 : 0) + (s.stand ? 32 : 0)}, ${a}, ${an}, ${l}, ${ln}, { ${v.map(number).join(', ')} } },`);
+        lines.push(`{ 0x${id.toUpperCase()}, ${KIND[s.kind]}, ${(s.layers === '1' ? 1 : s.layers === '2' ? 2 : 3) + (s.lift ? 8 : 0) + (s.stand ? 32 : 0)}, ${a}, ${an}, ${l}, ${ln}, { ${[...v, ...(s.when ? Array(6 - v.length).fill(0) : [])].map(number).join(', ')} }${held(s.when)} },`);
     }
     if (file.planes) planes(id, file);
     if (file.clean) {
@@ -160,12 +162,12 @@ function describe(id: string, file: ShapeFile): void {
         if (f.corners?.length !== 4 || f.corners.flat().some(v => !Number.isFinite(v))) throw new Error(`room ${id}, face ${f.id}: it needs four corners [x, row, height]`);
         if (f.moved && (f.paint || f.takes)) throw new Error(`room ${id}, face ${f.id}: moved is for a face without paint, and it takes nothing`);
         const how = +({ 1: 1, 2: 2, 12: 3 })[f.layers ?? '12']! + (f.fit === 'stretch' ? 4 : f.fit === 'straight' ? 8 : 0) + (f.casts ? { bars: 16, solid: 32, air: 64 }[f.casts] : 0) + (f.takes ? 128 : 0) + (f.air ? 1024 : 0) + (f.day || f.black ? 2048 : 0) + (f.dim || f.black ? 8192 : 0) + (f.part ? { bone: 16384, decoration: 32768, widget: 49152 }[f.part] : 0);
-        faces.push(`{ 0x${id.toUpperCase()}, ${how}, { ${f.corners.map(c => `{ ${c.map(Math.round).join(', ')} }`).join(', ')} }, { ${(f.paint ?? [...(f.moved ?? [0, 0]), 0, 0]).map(Math.round).join(', ')} }${f.air ? `, { ${[0, 1, 2].flatMap(k => f.air![k] ?? f.air![0]).join(', ')} }` : ''} },`);
+        faces.push(`{ 0x${id.toUpperCase()}, ${how}, { ${f.corners.map(c => `{ ${c.map(Math.round).join(', ')} }`).join(', ')} }, { ${(f.paint ?? [...(f.moved ?? [0, 0]), 0, 0]).map(Math.round).join(', ')} }${f.air ? `, { ${[0, 1, 2].flatMap(k => f.air![k] ?? f.air![0]).join(', ')} }` : f.when ? NO_AIR : ''}${held(f.when)} },`);
     }
-    for (const { layers, poly } of file.gone ?? []) if (poly)
-        faces.push(`{ 0x${id.toUpperCase()}, ${256 + { 1: 1, 2: 2, 12: 3 }[layers]}, { ${poly.map(([x, y]) => `{ ${x}, ${y}, 0 }`).join(', ')} }, { 0, 0, 0, 0 } },`);
-    for (const { layers, at, hole } of file.gone ?? []) if (at) for (const [x, y, w, h] of [at])
-        faces.push(`{ 0x${id.toUpperCase()}, ${256 + (hole ? 4096 : 0) + { 1: 1, 2: 2, 12: 3 }[layers]}, { { ${x}, ${y}, 0 }, { ${x + w}, ${y}, 0 }, { ${x + w}, ${y + h}, 0 }, { ${x}, ${y + h}, 0 } }, { ${x}, ${y}, ${w}, ${h} } },`);
+    for (const { layers, poly, when } of file.gone ?? []) if (poly)
+        faces.push(`{ 0x${id.toUpperCase()}, ${256 + { 1: 1, 2: 2, 12: 3 }[layers]}, { ${poly.map(([x, y]) => `{ ${x}, ${y}, 0 }`).join(', ')} }, { 0, 0, 0, 0 }${when ? NO_AIR + held(when) : ''} },`);
+    for (const { layers, at, hole, when } of file.gone ?? []) if (at) for (const [x, y, w, h] of [at])
+        faces.push(`{ 0x${id.toUpperCase()}, ${256 + (hole ? 4096 : 0) + { 1: 1, 2: 2, 12: 3 }[layers]}, { { ${x}, ${y}, 0 }, { ${x + w}, ${y}, 0 }, { ${x + w}, ${y + h}, 0 }, { ${x}, ${y + h}, 0 } }, { ${x}, ${y}, ${w}, ${h} }${when ? NO_AIR + held(when) : ''} },`);
     for (const { at: [x, y, w, h], h: z } of file.hollow ?? [])
         faces.push(`{ 0x${id.toUpperCase()}, 512, { { ${x}, ${y}, ${z} }, { ${x + w}, ${y}, ${z} }, { ${x + w}, ${y + h}, ${z} }, { ${x}, ${y + h}, ${z} } }, { 0, 0, 1, 1 } },`);
     if (!existsSync(join(OUT, id, 'things.json'))) return;

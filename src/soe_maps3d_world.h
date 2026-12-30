@@ -49,6 +49,8 @@ struct M3dWorld;
 /* The space somebody described for this room (docs/3d/shape-language.md): per node the height of BG2 and of BG1, NAN where nobody
  * said; and the level of the floors one stands on. 0: the room is not described. */
 int M3dShapeRoom(struct M3dWorld *w, int room);
+int M3dShapeNow(const struct M3dWorld *w, const uint8_t when[2]);      /* described for one state of an object: it is in it now. when: the object + 1, the state; 0: always */
+uint32_t M3dShapeAsks(int room, const uint8_t *shown);      /* the states of the objects this room's descriptions ask for, as one number; 0: they ask for none */
 int M3dShapePartly(int room);
 int M3dShapeKnown(int room);                       /* somebody described the room, or a part of it */
 void M3dShapePart(struct M3dWorld *w);             /* a room of the general rules with some described rock in it: that rock, once they are through */
@@ -131,6 +133,7 @@ enum { kRoughTall, kRoughDrop, kRoughLow, kRoughFace, kRoughPicture, kRoughSky, 
        kRoughShine, kRoughBeam, kRoughAcid, kRoughTree, kRoughHeaven, kRoughLit, kRoughSlit, kRoughBall, kRoughRod, kRoughSlab, kRoughBlaze, kRoughEndless, kRoughScreen, kRoughMirror };      /* soe_maps3d_body.c */
 typedef struct M3dRough { uint8_t room, kind; int16_t x0, y0, x1, y1, v; uint8_t colours; } M3dRough;
 const M3dRough *M3dRoughOf(int room, int *next);      /* the next line of this room after *next (start at 0), or NULL */
+enum { kM3dMostObjects = 80 };       /* a room's map objects */
 
 enum { kM3dArt, kM3dGrid, kM3dShape, kM3dBones, kM3dViews };      /* bones: the lines of the shape alone (soe_maps3d_bones.c); the room itself is painted as art */
 
@@ -216,6 +219,8 @@ typedef struct M3dWorld {
     int again;                   /* measured before in this visit */
     int storeys;                 /* lines say how high its storeys lie: its gaps are the shafts between them (M3dLevels) */
     int turned;                  /* an endless ground whose north is its south again: what is described there is not there (M3dEndlessTurned) */
+    int map_w;                   /* the map's own width in cells: an endless ground is wider (cells_w), and whoever counts in the map's cells means this one */
+    uint8_t shown[kM3dMostObjects];      /* the state each object of the room was shown in when the cells above were read (soe_maps3d_objects.c) */
     int apart;                   /* BG1 has a scroll of its own in this room: its cells do not lie over BG2's */
     int veil;                    /* BG1 is darkness over the picture, nothing of it is in the room */
     int outdoors, sunny;         /* no ceiling over it; and the picture is not one of the night */
@@ -269,6 +274,8 @@ int M3dEndlessTurned(const M3dRough *l, const uint8_t *ram);      /* 1: the shap
 int M3dEndlessCell(const M3dRough *l, const uint8_t *ram, int cw, int ch, int x, int y);
 int M3dEndlessShift(const M3dRough *l, const uint8_t *ram, int middle_x, int middle_y);
 int M3dEndlessNear(int at, int middle, int turn);
+enum { kM3dMostPlaces = 9 };
+int M3dEndlessPlaces(const M3dRough *l, const M3dWorld *w, int x0, int y0, int x1, int y1, int at[kM3dMostPlaces][2]);      /* how many copies of what is described there the world has, and how far each is moved; one, not moved, where the ground ends */
 
 int M3dWorldUpdate(M3dWorld *w, int room, const uint8_t *wram, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2,
                    const uint16_t *cgram, int shift_x, int shift_y);
@@ -292,6 +299,7 @@ void M3dTunnels(M3dWorld *w);
 /* soe_maps3d_objects.c: which cells a door, a bridge, a wall that broke have changed since the room's first state; is a node of them open now; and what no longer stands there. */
 enum { kM3dOther = 1, kM3dLooks = 2 };
 void M3dChanged(const uint8_t *wram, int cells_w, int cells_h, uint8_t *changed, uint16_t *first);
+void M3dShown(const uint8_t *wram, uint8_t shown[kM3dMostObjects]);
 void M3dShutToo(const M3dWorld *w, uint8_t *news);
 int M3dBareCell(const struct M3dWorld *w, int cell);      /* soe_maps3d_bare.c: something is hidden here, and the cell has other tiles for that */
 int M3dBareFace(const struct M3dWorld *w, float x, float row);      /* a hidden thing's face is seen there */

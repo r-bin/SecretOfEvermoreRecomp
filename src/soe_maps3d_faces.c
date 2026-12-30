@@ -16,12 +16,13 @@
 enum { kMaxFaces = 4096, kMaxTall = 2048, kMaxBars = 24 };
 #define kSpan 16.0f              /* no edge is longer: the camera's depth bends a long one */
 
-typedef struct Face { const M3dFaceSaid *said; int x, y, w, h, u, v, end; } Face;      /* the paint's place in the drawing, and in the texture; how many triangles the model has up to its last */
+typedef struct Face { const M3dFaceSaid *said; int x, y, w, h, u, v, end, dx, dy; } Face;      /* the paint's place in the drawing, and in the texture; how many triangles the model has up to its last; a copy (M3dEndlessPlaces): how far it is moved */
 /* What throws a shadow through its dots: a corner and its two edges in space (x, y up, z south), with what the ray needs of them. */
 typedef struct Bar { const Face *f; float a[3], e[3], g[3], n[3], ee, gg, eg, det; } Bar;
 
 static struct {
     Face face[kMaxFaces];
+    M3dFaceSaid copy[kMaxFaces];      /* those of a ground that repeats, at the places where it does */
     int faces, tall, room, bars;
     Bar bar[kMaxBars];
     unsigned read;               /* w->measured when the dots were read */
@@ -104,9 +105,10 @@ static void Pack(void)
         const Face *in = NULL;
         for (int k = 0; k < i && !in; k++) {
             const Face *o = &s.face[order[k]];
-            if (f->x >= o->x && f->y >= o->y && f->x + f->w <= o->x + o->w && f->y + f->h <= o->y + o->h && !((o->said->how ^ f->said->how) & (3 | kFaceOutline)) && !memcmp(o->said->air, f->said->air, sizeof f->said->air)) in = o;
+            const int x = f->x - f->dx - (o->x - o->dx), y = f->y - f->dy - (o->y - o->dy);      /* a copy has the very paint of the first */
+            if (x >= 0 && y >= 0 && x + f->w <= o->w && y + f->h <= o->h && !((o->said->how ^ f->said->how) & (3 | kFaceOutline)) && !memcmp(o->said->air, f->said->air, sizeof f->said->air)) in = o, f->u = o->u + x, f->v = o->v + y;
         }
-        if (in) { f->u = in->u + f->x - in->x, f->v = in->v + f->y - in->y; continue; }
+        if (in) continue;
         if (across + f->w > kM3dFacesWide) s.tall += shelf, shelf = across = 0;
         f->u = across, f->v = s.tall, across += f->w;
         if (f->h > shelf) shelf = f->h;
@@ -114,13 +116,37 @@ static void Pack(void)
     s.tall += shelf;
 }
 
+/* Everywhere this face is in the world: once, but for a ground that repeats (M3dEndlessPlaces). */
+static int Places(const M3dRough *endless, const M3dWorld *w, const M3dFaceSaid *d, int at[kM3dMostPlaces][2])
+{
+    int x0 = d->at[0][0], x1 = x0, y0 = d->at[0][1], y1 = y0;
+    for (int k = 1; k < 4; k++) {
+        const int x = d->at[k][0], y = d->at[k][1];
+        x0 = x < x0 ? x : x0, x1 = x > x1 ? x : x1, y0 = y < y0 ? y : y0, y1 = y > y1 ? y : y1;
+    }
+    return M3dEndlessPlaces(endless, w, x0, y0, x1, y1, at);
+}
+
+/* The same face so far away; one without paint of its own shows what is drawn where it is. The dots that name its background stay where the map has them, as its paint is read there (Read). */
+static const M3dFaceSaid *Copy(const M3dFaceSaid *d, int dx, int dy, M3dFaceSaid *to)
+{
+    *to = *d;
+    for (int k = 0; k < 4; k++) to->at[k][0] = (int16_t)(d->at[k][0] + dx), to->at[k][1] = (int16_t)(d->at[k][1] + dy);
+    if (d->paint[2]) to->paint[0] = (int16_t)(d->paint[0] + dx), to->paint[1] = (int16_t)(d->paint[1] + dy);
+    return to;
+}
+
 int M3dFacesFind(M3dWorld *w, int room)
 {
     s.faces = s.bars = s.holes = 0, s.tall = 0, s.room = room, s.read = w->measured - 1, s.painted = NULL;
-    const M3dFaceSaid *d;
+    const M3dRough *endless = M3dEndlessOf(room);
+    const M3dFaceSaid *said;
     int takes = 0, holes = 0;
-    for (int next = 0; !w->turned && s.faces < kMaxFaces && (d = M3dShapeFace(room, &next)) != NULL;) {
-        Face f = { d, d->paint[0], d->paint[1], d->paint[2], d->paint[3], 0, 0, 0 };
+    for (int next = 0, more = 0, places[kM3dMostPlaces][2]; s.faces < kMaxFaces && (more || (said = M3dShapeFace(room, &next)) != NULL);) {
+        if (!more && !(more = M3dShapeNow(w, said->when) ? Places(endless, w, said, places) : 0)) continue;
+        more--;
+        const M3dFaceSaid *d = places[more][0] | places[more][1] ? Copy(said, places[more][0], places[more][1], &s.copy[s.faces]) : said;
+        Face f = { .said = d, .x = d->paint[0], .y = d->paint[1], .w = d->paint[2], .h = d->paint[3], .dx = places[more][0], .dy = places[more][1] };
         if (!f.w) {
             int x1 = -(1 << 20), y1 = -(1 << 20);
             f.x = f.y = 1 << 20;
@@ -252,9 +278,10 @@ static int Ahead(const M3dWorld *w, int layer, int y)
 static uint32_t Look(const M3dWorld *w, const Face *f, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2)
 {
     uint32_t is = 0;
+    const int x0 = f->x - f->dx, y0 = f->y - f->dy;
     if (f->said->how & kFaceUnseen) return 0;
-    for (int cy = f->y >> 4; cy <= (f->y + f->h - 1) >> 4; cy++)
-        for (int cx = f->x >> 4; cx <= (f->x + f->w - 1) >> 4; cx++) {
+    for (int cy = y0 >> 4; cy <= (y0 + f->h - 1) >> 4; cy++)
+        for (int cx = x0 >> 4; cx <= (x0 + f->w - 1) >> 4; cx++) {
             const int cell = cy * w->cells_w + cx;
             if (cx < 0 || cy < 0 || cx >= w->cells_w || cy >= w->cells_h || !w->moving[cell]) continue;
             if (f->said->how & 1) is = is * 31 + M3dGraphicHash(vram, tiles1, w->bg1[cell]);
@@ -276,9 +303,9 @@ static void Read(const M3dWorld *w, const Face *f, const uint16_t *vram, uint32_
         if (x >= 0 && y >= 0 && x < w->w && y < w->h) air[k] = M3dWorldDot(vram, how & 2 ? tiles2 : tiles1, (how & 2 ? w->bg2 : w->bg1)[cell], x & 15, y & 15) & 127;
     }
     for (int y = 0; y < f->h && !(how & kFaceUnseen); y++) {
-        const int py = f->y + y, line = (py >> 4) * w->cells_w, one = Ahead(w, 0, py), two = Ahead(w, 1, py);
+        const int py = f->y - f->dy + y, line = (py >> 4) * w->cells_w, one = Ahead(w, 0, py), two = Ahead(w, 1, py);
         for (int x = 0; x < f->w; x++) {
-            const int px = f->x + x, x1 = one ? ((px + one) % w->w + w->w) % w->w : px, x2 = two ? ((px + two) % w->w + w->w) % w->w : px;       /* its map goes round */
+            const int px = f->x - f->dx + x, x1 = one ? ((px + one) % w->w + w->w) % w->w : px, x2 = two ? ((px + two) % w->w + w->w) % w->w : px;       /* its map goes round */
             int dot = 0, front = 0;
             if (px >= 0 && py >= 0 && px < w->w && py < w->h) {
                 if (how & 1) dot = M3dWorldDot(vram, tiles1, w->bg1[line + (x1 >> 4)], x1 & 15, py & 15), front = w->bg1[line + (x1 >> 4)] & 0x2000;

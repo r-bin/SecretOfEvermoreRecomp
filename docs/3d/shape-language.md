@@ -83,6 +83,8 @@ More fields, for the game (the model pictures of the tools ignore them):
 | `sides` | ramp with `at`, in a room with `planes` | the height of its two upright side faces, for stairs that stand free |
 | `stand: true` | floor, ramp | somebody stands at this height: where a scene puts one and nobody can walk (the arena's gatehouses), and on every raised way of a room with `planes`, or the Boy walks far below it |
 
+`when` `[object, state]`: said only while the game shows that map object so (`node tools/renderer/objects.mts <room>`), for ground that belongs to a thing which comes and goes: the oasis of `0x1B`.
+
 `layers` `"1"` or `"2"` limits a shape to what that layer draws. Said for one layer alone it also beats what a
 tile's own entry says (a gate's repeated bars, a torch on a wall). A rail painted on a front, or bars that became [faces](../renderer/faces.md), want it once for each layer: else the table's height
 stays there, seen as a fan or felt as a shadow without a cause.

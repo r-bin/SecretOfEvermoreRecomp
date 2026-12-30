@@ -421,7 +421,8 @@ void M3dPartsGone(const M3dWorld *w, const M3dModel *m, unsigned off, const uint
         if (!drawn[1] && drawn1[cell] && !w->apart && own && off >> own & 1) hidden[1]++, widgets += own == kM3dWidget;
         for (int layer = 0; layer < 2; layer++) if (hidden[layer] * 2 > drawn[layer]) gone[cell] |= (uint8_t)(layer ? 1 : 2);
         if (bodies >= kSome) {      /* it took its paint from the layer in front, if that has any here */
-            const int one = w->says[1][cell], two = w->says[0][cell], thing1 = one >= kSaysAdorns, thing2 = two >= kSaysAdorns;
+            /* A bone on BG2 goes, the tusk before it on BG1 stays: it is a widget, and those are shown. */
+            const int one = w->says[1][cell], two = w->says[0][cell], before = from == 2 && one == kSaysStands && !(off >> kM3dWidget & 1), thing1 = one >= kSaysAdorns && !before, thing2 = two >= kSaysAdorns;
             if (thing1 && !w->apart) gone[cell] |= 1;
             else if (thing2) gone[cell] |= 2;
             else if (from == 1 || from == 2) gone[cell] |= (uint8_t)from;      /* a flame has moments when it is not there */

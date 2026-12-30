@@ -151,7 +151,7 @@ enum { kFloorAt, kPoolAt, kWallOn, kRampAlong, kBankUp, kDomeOver, kConeOver, kE
  * rows with their heights, how far it reaches down.
  * `layers`: 1 BG1, 2 BG2, 4 a tree's crown, 8 painted on BG2 but no ground, 16 an animal or a person, 32 a roof someone stands on. A wall's further numbers: how deep the block behind it
  * is, how high at its back, 1 for a top nobody painted. */
-typedef struct Described { uint8_t room, kind, layers; uint32_t area; uint16_t areas; uint32_t foot; uint16_t feet; float v[6]; } Described;
+typedef struct Described { uint8_t room, kind, layers; uint32_t area; uint16_t areas; uint32_t foot; uint16_t feet; float v[6]; uint8_t when[2]; } Described;      /* when: M3dShapeNow */
 typedef struct Clean { uint8_t room; uint16_t cell, clean; } Clean;
 #include "soe_maps3d_shapes.inc"
 
@@ -198,7 +198,7 @@ static void ReadSpace(const char *file)
     size_t saids = 0, cleans = 0, faces = 0, flag[2] = { 0 };
     int table = -1;
     for (char *line = text, *next; line && *line; line = next) {
-        float v[24];
+        float v[26];
         next = strchr(line, '\n');
         if (next) *next++ = 0;
         const char *at = line;
@@ -219,14 +219,20 @@ static void ReadSpace(const char *file)
             Described d = { .room = (uint8_t)v[0], .kind = (uint8_t)kind };
             if (kind < 0 || Values(&at, v, 5) != 5) { fprintf(stderr, "[maps3d] %s: a row nobody understands: %s\n", file, line); continue; }
             d.layers = (uint8_t)v[0], d.area = (uint32_t)v[1], d.areas = (uint16_t)v[2], d.foot = (uint32_t)v[3], d.feet = (uint16_t)v[4];
-            Values(&at, d.v, 6), said[saids++] = d;
+            /* A row that says when it holds has all six of its numbers before that. */
+            const int n = Values(&at, v, 8);
+            for (int k = 0; k < n; k++) if (k < 6) d.v[k] = v[k]; else d.when[k - 6] = (uint8_t)v[k];
+            said[saids++] = d;
         } else if (table == 2 && Values(&at, v, 3) == 3) clean[cleans++] = (Clean){ (uint8_t)v[0], (uint16_t)v[1], (uint16_t)v[2] };
-        else if (table == 5 && Values(&at, v, 24) >= 18) {
+        else if (table == 5) {
+            const int n = Values(&at, v, 26);
+            if (n < 18) continue;
             M3dFaceSaid *q = &face[faces++];
             q->room = (uint8_t)v[0], q->how = (uint16_t)v[1];
             for (int k = 0; k < 12; k++) q->at[k / 3][k % 3] = (int16_t)v[2 + k];
             for (int k = 0; k < 4; k++) q->paint[k] = (int16_t)v[14 + k];
             for (int k = 0; k < 6; k++) q->air[k] = q->how & kFaceOutline ? (int16_t)v[18 + k] : 0;
+            for (int k = 0; k < 2; k++) q->when[k] = n == 26 ? (uint8_t)v[24 + k] : 0;
         }
     }
     free(text);
@@ -285,18 +291,59 @@ static float HeightAt(const Described *d, float x, float y)
     return NAN;
 }
 
-/* The nodes an entry can say something about: its outline's box, as x0 y0 x1 y1 with the ends left out. */
-static void Reach(const M3dWorld *w, const Described *d, int box[4])
+/* The box of an entry's outline, x0 y0 x1 y1 in pixels; the whole world where it has none. */
+static void Outline(const M3dWorld *w, const Described *d, float box[4])
 {
-    float x0 = 0, y0 = 0, x1 = (float)w->w, y1 = (float)w->h;
     const int points = d->areas ? d->areas : d->kind == kWallOn ? d->feet : 0;
     const int16_t *p = s_space.point + (d->areas ? d->area : d->foot) * 2;
+    box[0] = box[1] = 0, box[2] = (float)w->w, box[3] = (float)w->h;
     for (int i = 0; i < points; i++) {
         const float x = p[i * 2], y = p[i * 2 + 1], up = d->areas ? 0 : d->v[1];
-        x0 = i ? fminf(x0, x) : x, x1 = i ? fmaxf(x1, x) : x, y0 = i ? fminf(y0, y - up) : y - up, y1 = i ? fmaxf(y1, y) : y;
+        box[0] = i ? fminf(box[0], x) : x, box[2] = i ? fmaxf(box[2], x) : x, box[1] = i ? fminf(box[1], y - up) : y - up, box[3] = i ? fmaxf(box[3], y) : y;
     }
-    box[0] = (int)M3dClamp(floorf(x0 / kM3dNode) - 1, 0, (float)w->nodes_w), box[1] = (int)M3dClamp(floorf(y0 / kM3dNode) - 1, 0, (float)w->nodes_h);
-    box[2] = (int)M3dClamp(floorf(x1 / kM3dNode) + 2, 0, (float)w->nodes_w), box[3] = (int)M3dClamp(floorf(y1 / kM3dNode) + 2, 0, (float)w->nodes_h);
+}
+
+/* The nodes an entry can say something about, moved by `by` pixels, with the ends left out. */
+static void Reach(const M3dWorld *w, const Described *d, const int by[2], int box[4])
+{
+    float at[4];
+    Outline(w, d, at);
+    for (int k = 0; k < 4; k++) box[k] = (int)M3dClamp(floorf((at[k] + (float)by[k & 1]) / kM3dNode) + (k < 2 ? -1 : 2), 0, (float)(k & 1 ? w->nodes_h : w->nodes_w));
+}
+
+/* Everywhere this entry is in the world now: once, but for a ground that repeats (M3dEndlessPlaces), and nowhere while the object it speaks of is in another state. */
+static int Places(const M3dRough *endless, const M3dWorld *w, const Described *d, int at[kM3dMostPlaces][2])
+{
+    float box[4];
+    if (!M3dShapeNow(w, d->when)) return 0;
+    Outline(w, d, box);
+    return M3dEndlessPlaces(endless, w, (int)box[0], (int)box[1], (int)box[2], (int)box[3], at);
+}
+
+/* The table of clean cells counts in the map's own; which cell of the world that is, and -1 beyond it. */
+static int CellAt(const M3dWorld *w, int cell, const int by[2])
+{
+    const int x = cell % w->map_w + by[0] / 16, y = cell / w->map_w + by[1] / 16;
+    return x >= 0 && y >= 0 && x < w->cells_w && y < w->cells_h ? y * w->cells_w + x : -1;
+}
+
+/* The next clean cell of this room: which cell of the world it is, and how far, in nodes, the one with the same ground lies from it. next: a row of the table, one of its places. */
+static const Clean *Cleaned(const M3dWorld *w, const M3dRough *endless, size_t next[2], int *cell, int *far)
+{
+    for (; next[0] < s_space.cleans; next[0]++, next[1] = 0) {
+        const Clean *k = &s_space.clean[next[0]];
+        if (k->room != w->room) continue;
+        const int c = k->cell & 0x7FFF, x = c % w->map_w * 16, y = c / w->map_w * 16;
+        int at[kM3dMostPlaces][2];
+        const size_t places = (size_t)M3dEndlessPlaces(endless, w, x, y, x + 16, y + 16, at);
+        while (next[1] < places) {
+            const int *by = at[next[1]++], from = CellAt(w, c, by), to = CellAt(w, k->clean & 0x7FFF, by);
+            if (from < 0 || to < 0) continue;
+            *cell = from, *far = (to / w->cells_w - from / w->cells_w) * 4 * w->nodes_w + (to % w->cells_w - from % w->cells_w) * 4;
+            return k;
+        }
+    }
+    return NULL;
 }
 
 /* The ground under what is painted on BG2 and is none: the nearest floor beside it a whole number of cells away. */
@@ -351,11 +398,29 @@ static void Nothing(M3dWorld *w)
     free(todo), free(seen);
 }
 
+int M3dShapeNow(const M3dWorld *w, const uint8_t when[2]) { return !when[0] || (when[0] <= kM3dMostObjects && w->shown[when[0] - 1] == when[1]); }
+
+uint32_t M3dShapeAsks(int room, const uint8_t *shown)
+{
+    static int known = -1;
+    static uint8_t asked[kM3dMostObjects];
+    uint32_t is = 0;
+    if (known != room) {
+        LinkLines();
+        known = room, memset(asked, 0, sizeof asked);
+        for (size_t k = 0; k < s_space.saids; k++) if (s_space.said[k].room == room && s_space.said[k].when[0] && s_space.said[k].when[0] <= kM3dMostObjects) asked[s_space.said[k].when[0] - 1] = 1;
+        for (size_t k = 0; k < s_space.faces; k++) if (s_space.face[k].room == room && s_space.face[k].when[0] && s_space.face[k].when[0] <= kM3dMostObjects) asked[s_space.face[k].when[0] - 1] = 1;
+    }
+    for (int k = 0; k < kM3dMostObjects; k++) if (asked[k]) is = is * 31 + (uint32_t)(shown[k] + 1);
+    return is;
+}
+
 int M3dShapeRoom(M3dWorld *w, int room)
 {
     Nothing(w);
     LinkLines();
     const int n = w->nodes_w * w->nodes_h, part = M3dShapePartly(room);
+    const M3dRough *endless = M3dEndlessOf(room);
     int any = 0;
     w->partly = 0;
     memset(w->meant, 0, (size_t)n), memset(w->beside, 0, (size_t)n * sizeof *w->beside);      /* also of a room nobody described: M3dHallBehind adds to them */
@@ -366,11 +431,11 @@ int M3dShapeRoom(M3dWorld *w, int room)
         if (w->apart && !((entry.layers &= 0xFE) & 2)) continue;
         if (!any) for (int i = 0; i < n; i++) w->said[0][i] = w->said[1][i] = NAN;
         any = 1;
-        int box[4];
-        Reach(w, d, box);
-        for (int at = 0; at < (box[2] - box[0]) * (box[3] - box[1]); at++) {
+        int box[4], by[kM3dMostPlaces][2];
+        for (int more = Places(endless, w, d, by) - 1; more >= 0; more--)
+        for (int at = (Reach(w, d, by[more], box), 0); at < (box[2] - box[0]) * (box[3] - box[1]); at++) {
             const int i = (box[1] + at / (box[2] - box[0])) * w->nodes_w + box[0] + at % (box[2] - box[0]);
-            const float h = HeightAt(d, (float)(i % w->nodes_w * kM3dNode + kM3dNode / 2), (float)(i / w->nodes_w * kM3dNode + kM3dNode / 2));
+            const float h = HeightAt(d, (float)(i % w->nodes_w * kM3dNode + kM3dNode / 2 - by[more][0]), (float)(i / w->nodes_w * kM3dNode + kM3dNode / 2 - by[more][1]));
             if (isnan(h)) continue;
             if (d->kind == kThingOn && d->layers & 16 && !isnan(w->said[1][i])) continue;      /* it sits on what is said already: a roof goes on under a dove */
             if (d->kind == kThingOn) {
@@ -399,15 +464,22 @@ int M3dShapeRoom(M3dWorld *w, int room)
             if (w->walk[i] && !w->terraces && (d->layers & 2 || w->said[0][i] < -1) && (d->kind == kFloorAt || d->kind == kRampAlong)) w->level[i] = h;
         }
     }
+    /* Clean cells count in a room without a shape, too: they were left out without a word. */
+    for (size_t k = 0; part && !any && k < s_space.cleans; k++) {
+        if (s_space.clean[k].room != room) continue;
+        for (int i = 0; i < n; i++) w->said[0][i] = w->said[1][i] = NAN;
+        any = 1;
+    }
     if (any) Beneath(w);
-    for (size_t k = 0; any && k < s_space.cleans; k++) {
-        const int c = s_space.clean[k].cell & 0x7FFF, hidden = s_space.clean[k].cell >> 15, to = s_space.clean[k].clean & 0x7FFF, under = s_space.clean[k].clean >> 15, x = c % w->cells_w * 4, y = c / w->cells_w * 4;
-        if (s_space.clean[k].room != room || c >= w->cells_w * w->cells_h || to >= w->cells_w * w->cells_h) continue;
+    const Clean *clean;
+    size_t next[2] = { 0, 0 };
+    for (int cell, far; any && (clean = Cleaned(w, endless, next, &cell, &far)) != NULL;) {
+        const int hidden = clean->cell >> 15, under = clean->clean >> 15, x = cell % w->cells_w * 4, y = cell / w->cells_w * 4;
         for (int i = 0; i < 16; i++) {
             const int node = (y + (i >> 2)) * w->nodes_w + x + (i & 3);
-            if (under) w->beside[node] = (to / w->cells_w * 4 - y) * w->nodes_w + to % w->cells_w * 4 - x;      /* only where a face takes a dot away */
-            else if (!(w->meant[node] & 4) && !hidden) w->meant[node] |= 16, w->beside[node] = (to / w->cells_w * 4 - y) * w->nodes_w + to % w->cells_w * 4 - x;
-            else if (hidden && w->meant[node] & 4) w->beside[node] = (to / w->cells_w * 4 - y) * w->nodes_w + to % w->cells_w * 4 - x;      /* behind a wall */
+            if (under) w->beside[node] = far;      /* only where a face takes a dot away */
+            else if (!(w->meant[node] & 4) && !hidden) w->meant[node] |= 16, w->beside[node] = far;
+            else if (hidden && w->meant[node] & 4) w->beside[node] = far;      /* behind a wall */
         }
     }
     if (any) M3dBareShape(w);
@@ -428,12 +500,14 @@ void M3dShapePart(M3dWorld *w)
         if (!isnan(low) && (!w->cover[i] || w->high[i] < low)) w->high[i] = low;
     }
     /* A painted shadow, too: only the marks of the general rules are kept above, and they know of none. */
-    for (size_t k = 0; w->partly && k < s_space.cleans; k++) {
-        const int c = s_space.clean[k].cell, to = s_space.clean[k].clean, x = c % w->cells_w * 4, y = c / w->cells_w * 4;
-        if (s_space.clean[k].room != w->room || c >= w->cells_w * w->cells_h || to >= w->cells_w * w->cells_h) continue;       /* the marked ones: M3dShapeRoom */
+    const M3dRough *endless = M3dEndlessOf(w->room);
+    const Clean *clean;
+    size_t next[2] = { 0, 0 };
+    for (int cell, far; w->partly && (clean = Cleaned(w, endless, next, &cell, &far)) != NULL;) {
+        if (clean->cell >> 15 || clean->clean >> 15) continue;       /* the marked ones: M3dShapeRoom */
         for (int i = 0; i < 16; i++) {
-            const int node = (y + (i >> 2)) * w->nodes_w + x + (i & 3);
-            if (!(w->meant[node] & 16)) w->meant[node] |= 128, w->beside[node] = (to / w->cells_w * 4 - y) * w->nodes_w + to % w->cells_w * 4 - x;
+            const int node = (cell / w->cells_w * 4 + (i >> 2)) * w->nodes_w + cell % w->cells_w * 4 + (i & 3);
+            if (!(w->meant[node] & 16)) w->meant[node] |= 128, w->beside[node] = far;
         }
     }
 }
@@ -443,18 +517,20 @@ void M3dShapeStands(M3dWorld *w, int room)
     LinkLines();
     for (size_t k = 0; k < s_space.saids; k++) {
         const Described *d = &s_space.said[k];
-        int box[4];
+        int box[4], by[kM3dMostPlaces][2];
         if (d->room != room || !(d->layers & 32)) continue;
-        Reach(w, d, box);
+        for (int more = Places(M3dEndlessOf(room), w, d, by) - 1; more >= 0; more--) {
+        Reach(w, d, by[more], box);
         int in = 0, bare = 0;      /* one that is nearly all hidden is that of the thing, a plateau with something on it goes on */
         for (int turn = 0; turn < 2; turn++)
             for (int y = box[1]; y < box[3]; y++)
                 for (int x = box[0]; x < box[2]; x++) {
-                    const float h = HeightAt(d, (float)(x * kM3dNode + kM3dNode / 2), (float)(y * kM3dNode + kM3dNode / 2));
+                    const float h = HeightAt(d, (float)(x * kM3dNode + kM3dNode / 2 - by[more][0]), (float)(y * kM3dNode + kM3dNode / 2 - by[more][1]));
                     if (isnan(h)) continue;
                     const int gone = M3dBareCell(w, (y >> 2) * w->cells_w + (x >> 2));
                     if (!turn) in++, bare += gone; else if (!gone || bare * 4 <= in * 3) w->level[y * w->nodes_w + x] = h;
                 }
+        }
     }
 }
 
