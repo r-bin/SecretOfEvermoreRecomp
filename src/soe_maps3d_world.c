@@ -421,6 +421,11 @@ static void FindPlain(M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32
             if (abs((v & 31) - (is & 31)) + abs((v >> 5 & 31) - (is >> 5 & 31)) + abs((v >> 10 & 31) - (is >> 10 & 31)) > 3) { w->plain[i] &= (uint8_t)~kM3dBlackNode; break; }
         }
     }
+    enum { kStrip = 12 };        /* nodes */
+    int drawn = 0, all = 0;
+    for (int y = w->nodes_h > kStrip ? w->nodes_h - kStrip : 0; y < w->nodes_h; y++)
+        for (int x = 0; x < w->nodes_w; x++, all++) drawn += !(w->plain[y * w->nodes_w + x] & (kM3dPlainBlack | kM3dBlackNode | kM3dOutsideNode));
+    w->south = all ? M3dSmoothstep(((float)drawn / (float)all - 0.5f) / 0.25f) : 0;
 }
 
 /* What faces took off BG1, and the picture of a mirror painted there, is not there: below a painted shade lies ground, and the light must not end at it as at the dark round a room (the arena's floor, 0x1D). */

@@ -205,6 +205,7 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 - 2026-12-30: the bolt of the title is one line again: all sprites of that picture lie on one sheet (`Screen`).
 - 2026-12-30: act 0 repaired: high windows and the cinema’s board keep their painted light, the houses at the ends of the street are whole, the mansion’s rail is one piece and its house has a back. `0x17`: teeth flat, the giant insect’s legs at the side exits, a deep gate in the north, legs of the bridges with inlets.
 - 2026-12-30: the western and eastern border, all rooms: upright soft bars in a wide picture (`M3dBars`), and the ground goes on below a drifting roof of leaves (`0x41` `0x38` `0x5B` `0x36` `0x5A` `0x59` before and after; `0x1C` `0x08` `0x4D` `0x33` `0x0C` `0x1B` `0x2A` `0x3E` looked at).
+- 2026-12-30: `0x0A`: the southern houses are in the picture as in 2D; all rooms with something drawn in the south show the same last row as 2D now.
 - 2026-12-30: the southern border, all rooms: the picture is held up to 56 lines higher (`Follow`), so whoever leaves in the south is seen whole (`0x18` `0x5B` `0x08` `0x3A` `0x1C` `0x0B` looked at). `0x16`: both backbones are slides, level with the deck; the camera no longer dives into the depth with the Boy.
 - 2026-12-30: `0x16`: the deck reaches under every cell one can walk on (rule `carried` kept, 40 wrong levels gone), teeth flat, legs in one piece, no squares of blue in the depth.
 - 2026-12-30: mod *Whole sprites* (off by default): the rest of whoever the 4:3 border cuts, and in grey who is inactive; checked dot by dot against the game’s own over both openings. Without any mod: a figure is shown whole or hidden by something that really stands before it.
@@ -218,6 +219,8 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 - 2026-12-30: to correct in the review: `floating` counts from 0, so reeds in water at -16 are told as hanging (12 in `0x66`).
 - 2026-12-30, 23:30: the owner looked at the jungle and the swamp. Flowers: good, they rose too soon (now eight to twelve seconds). Swamp: eight points in [owner-rules.md](owner-rules.md), repaired in a working copy of its own (`f16`).
 - 2026-12-30, 23:50: the owner looked at the rocks (`0x59` `0x5B` `0x67`: poor, walls lean and have gaps; built anew by `f17`, who also looks for the fault of all rooms: the edge of a wall is not where the collision stops the Boy), and at `0x06` `0x0B` `0x4C` (`f18`).
+- 2026-12-30, 23:40: the owner looked again. `0x41` flowers: yes. `0x3D`: perfect in play, a little clipping at the whole pipe. `0x33`: close to perfect, but key 4 still takes flowers away. `0x4D`: painted shadow outside beside bright mirror inside looks odd. `0x1E`: tiles float in the upper corner beside a torch.
+  `0x3F`: south-eastern and south-western corner of the wall look odd. `0x3E` `0x3B` `0x3C`: a ramp where the eastern wall should be, and side walls in streaks, **in many rooms**: they shall look like the northern wall ([owner-rules.md](owner-rules.md)).
 - 2026-12-30: `floating` in the review counts from 0; a change of it lies in `out/renderer/polish/r8-float.patch`.
 
 ## Next

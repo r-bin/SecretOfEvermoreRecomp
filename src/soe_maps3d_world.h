@@ -223,6 +223,7 @@ typedef struct M3dWorld {
     int emitters;
     float drawn;                 /* how bright the room is drawn, 0 to 1, without the black round it */
     int black;                   /* the dot most of the black round the room is painted with */
+    float south;                 /* 0 to 1: how much stands at the room's southern border, 0 where it is black */
     int west, east, north;       /* the nodes between which the map is painted: some leave a column or a row empty at their edge */
     int view;                    /* kM3dArt, or what each surface is taken for: as lines over the art, or filled */
     int flat;                    /* seen from straight above, as the game draws it: nothing unpainted may show */

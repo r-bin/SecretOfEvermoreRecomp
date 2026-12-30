@@ -199,25 +199,38 @@ static float ViewLevel(const M3dFilm *f)
     return was.level;
 }
 
+/* How far below its place in the 2D picture the row `y` is seen on a floor at height `h`, in pixels of the map. */
+static float Lower(const M3dCamera *c, float x, float y, float h)
+{
+    float sx, sy, depth;
+    M3dProject(c, x, h, y + h, &sx, &sy, &depth);
+    return (sy - c->half_h) / c->scale - M3dLeast(y - c->z, kLines / 2);
+}
+
 /* At the room's left and right borders the game's camera stops, and what is near the edge is drawn larger: the view goes on with the Boy horizontally
- * so he stays inside the picture. Up and down it never goes on with him: walking near a south wall would shift the camera's angle. But at the southern border, where the way out of a room
- * lies, his feet would be below the picture: there the picture itself is held higher, as one holds a photograph, by as much as they are missing. Nothing in it changes its place or size. */
+ * so he stays inside the picture. Up and down it never goes on with him: walking near a south wall would shift the camera's angle. But what is near is larger in the south too, and the last
+ * rows of the room, its roofs and whoever leaves there, were below the picture, while in the north one saw more than in 2D. There the picture itself is held higher, as one holds a photograph:
+ * at the southern border by so much that the room's last row lies where 2D shows it, from `kNear` pixels before it on gradually. Where only black lies in the south that would cost
+ * the north its rows for nothing (`south`). Nothing in the picture changes its place or size. */
 static void Follow(const M3dFilm *f, M3dCamera *c)
 {
-    enum { kSide = 24, kPast = 24, kFade = 40, kFoot = 6, kMost = 56 };      /* pixels: his body beside the edge; from the picture's edge on he counts less, and no more */
+    enum { kSide = 24, kPast = 24, kFade = 40, kFoot = 6, kMost = 56, kNear = 64 };      /* pixels: his body beside the edge; from the picture's edge on he counts less, and no more */
     static float over_x, over_y;
     static int room = -1, was_x, was_y;
     float to_x = 0, to_y = 0;
+    if (c->distance > 0 && f->world && !M3dEndlessOf(f->room)) {
+        const float left = (float)(f->world->h - f->scroll_y - kLines);
+        to_y = Lower(c, c->x, (float)f->world->h, c->level) * M3dSmoothstep(1 - left / kNear) * f->world->south;
+    }
     if (c->distance > 0 && f->boy && f->seen) {
         const float x = f->x - c->x, v = f->y - c->z, half = c->half_w / c->scale;
         const float out = fmaxf(fmaxf(fabsf(x) - half, fabsf(v) - kLines / 2) - kPast, 0), counts = fmaxf(0, 1 - out / kFade);
         const float s = c->distance / (c->distance - fminf(v, c->distance / 2)), edge = fmaxf(half - kSide, fabsf(x));
         if (fabsf(x) * s > edge) to_x = (x - copysignf(edge / s, x)) * counts;
-        /* Where the game shows them, or as low as they may go. */
-        float foot_x, foot_y, depth;
-        M3dProject(c, f->x, f->floor, f->y + f->floor, &foot_x, &foot_y, &depth);
-        to_y = M3dClamp((foot_y - c->half_h) / c->scale - fmaxf(v, kLines / 2 - kFoot), 0, kMost) * counts;
+        /* His feet stay in it wherever the picture ends. */
+        if (v > 0) to_y = fmaxf(to_y, (Lower(c, f->x, f->y, f->floor) - fmaxf(kLines / 2 - kFoot - v, 0)) * counts);
     }
+    to_y = M3dClamp(to_y, 0, kMost);
     const float way = (float)(abs(f->scroll_x - was_x) + abs(f->scroll_y - was_y));
     const float ease = room != f->room ? 1 : f->boy && f->seen ? 1 - powf(0.8f, (float)f->frames) : 1 - expf(-way / 40);
     over_x += (to_x - over_x) * ease, over_y += (to_y - over_y) * ease;
