@@ -15,7 +15,6 @@
 { 0x17, kM3dBone, 0, -512, 8192, 8192 },   /* the way of bones with its rims and props is the room itself */
 { 0x1C, kM3dBone, 736, 288, 800, 452 },   /* walls between the stalls in the south */
 { 0x1C, kM3dBone, 156, 320, 272, 452 },
-{ 0x1D, kM3dBone, 0, 816, 1104, 896 },   /* the rim of the trench in the south */
 { 0x24, kM3dWidget, 784, 1216, 800, 1472 },   /* columns beside the upper ways */
 { 0x24, kM3dWidget, 480, 1296, 500, 1400 },
 { 0x31, kM3dWidget, 466, 48, 483, 108 },   /* nobody gets to them, so the collision cannot tell */

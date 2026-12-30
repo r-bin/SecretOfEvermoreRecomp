@@ -85,7 +85,7 @@ How it is told, in this order:
 1. **The room's folder**, where one looked and the rest was wrong: `parts` in [docs/3d/rooms/](../3d/rooms/README.md)`<room>/room.json` (`node tools/renderer/rooms/pages.mts` writes `src/soe_maps3d_kinds.inc` from all of them).
 2. **The body**: whoever builds one says what it is (`M3dModel.now`: a gourd is a widget, a flower is not).
 3. **The words of the graphic** in [docs/3d/tiles/](../3d/tiles/README.md) (`src/soe_maps3d_says.inc`, asked with `M3dSays`): a wall's foot is a wall, however its bump was built, and a cliff in the shade of something stays the room: the shade alone adorns. Collision decides only whether something that adorns
-   stops one, and is a widget then. The faces of a described room ([faces.md](faces.md)) are told by what is painted on most of them.
+   stops one, and is a widget then. The faces of a described room ([faces.md](faces.md)) are told by what is painted on most of them, unless the face says its `part` itself: a wall one sees only behind flames is no fire.
 4. **A guess** by surface class and collision, for what nobody described. Until 2026-12-30 it was the rule for everything, and it took the foot of stairs and walls for decoration.
 
 A piece told wrong has wrong words: `tiles.mts <room>@<x>,<y>` names the graphic, `tiles.mts say` corrects it, then `index` and a build. `review.mts` measures it (rule `part`).

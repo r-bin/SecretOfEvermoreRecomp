@@ -111,8 +111,16 @@ their lamps. The first picture of the story (`0x02`) was hardly to be seen.
 
 **What shines is never darker than painted** (`M3dWorldShines`): embers, a sign. Only its bright dots, so letters stay readable.
 
-**A burning trench** (`Blaze` lines, `0x1D`): fire along a whole wall is no row of lamps either. The line names the strip of ground that burns and its strength in hundredths; the warmth spreads from there over
-160 pixels (`Blazes` in `src/soe_maps3d_lava.c`), it flickers more than lava, and the lamps the moving tiles would become are left out. A few `Shine` lines before the wall give the pillars a bright side and a shadow.
+**A burning trench** (`Blaze` lines, `0x1D`): fire along a whole wall is one light, the brightest in the room. The line names the strip of ground that burns, how many lamps stand along it (`colours`) and how much
+it darkens the ground beside it (`v`, hundredths). `src/soe_maps3d_lava.c` does the rest:
+
+- *The lamps* stand in the flames at the height of the tongues (`Blazes`). They flicker gently, and since they are lamps, whatever stands at the trench throws a shadow away from it: fence, pillars, Boy, Dog. One lamp gives one sharp shadow, three
+  close together a soft one, so few are enough; 24 is the most a room can have.
+- *The dark* (`M3dLavaDark`): beside a great fire the eye sees the rest darker. The light from everywhere loses up to 60 % near the strip and nothing farther away, only then the lamps can be bright without washing out the picture. The game paints
+  the same shade along the trench; the room takes it off (`clean`), else it would be there twice.
+- *Left out*: the warmth lava gives, and the lamps the moving tiles would become. Both together painted the whole ring red.
+
+The flames themselves are faces that keep their own colours ([faces.md](faces.md), `air` and `day`).
 
 **A great fire in a bowl** changes like a pool of lava, and would shine as weakly. White heat in more than a fifth of a small patch makes it a flame.
 

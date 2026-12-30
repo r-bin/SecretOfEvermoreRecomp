@@ -9,12 +9,14 @@
 /* `how`: 1 BG1 and 2 BG2 are where its paint is; the paint fills it whatever its size; it goes on straight instead of mirrored; its shadow is that of its
  * dots, so light falls through between bars; it stops light down to the ground; it stops the sun and has air below; its dots leave the room's
  * sheets. And two that are no piece at all: only dots that go; a place where nothing is solid above the height given, what stands there hangs.
- * kFaceFlame: of its paint only what burns, all else is air: rows of flames one behind the other. kFaceDay: it lies out of doors, seen from a hall: the
- * hall's lamps and darkness are not its own, it keeps the light it is drawn with. */
-enum { kFaceStretch = 4, kFaceStraight = 8, kFaceBars = 16, kFaceSolid = 32, kFaceAir = 64, kFaceTakes = 128, kFaceGone = 256, kFaceHollow = 512, kFaceUnseen = 768, kFaceFlame = 1024, kFaceDay = 2048 };
+ * kFaceOutline: cut out along its outline: up to three dots of the drawing (`air`) name the colours behind it, and those are air: flames before a wall, a head before its
+ * seat. kFaceHole, with kFaceGone: the sheets are not drawn there at all, faces build the place. kFaceDay: it lies out of doors, seen from a hall: the
+ * hall's lamps and darkness are not its own, it keeps the light it is drawn with. A flame does, too. kFaceDim: the fire before it is in its drawing
+ * already, so it takes less of the lamps'. kFaceBone, kFaceAdorns, both (a widget): which part of the room it is; else soe_maps3d_parts.c tells it by its place. */
+enum { kFaceStretch = 4, kFaceStraight = 8, kFaceBars = 16, kFaceSolid = 32, kFaceAir = 64, kFaceTakes = 128, kFaceGone = 256, kFaceHollow = 512, kFaceUnseen = 768, kFaceOutline = 1024, kFaceDay = 2048, kFaceHole = 4096, kFaceDim = 8192, kFaceBone = 16384, kFaceAdorns = 32768 };
 /* Corners: x, the row of the ground below it, the height; from the upper left one round to the lower left, seen from its outside. Paint: x, y, width, height
  * in the drawing; width 0: each corner has the paint the game shows there, moved by x and y. */
-typedef struct M3dFaceSaid { uint8_t room; uint16_t how; int16_t at[4][3], paint[4]; } M3dFaceSaid;
+typedef struct M3dFaceSaid { uint8_t room; uint16_t how; int16_t at[4][3], paint[4], air[6]; } M3dFaceSaid;      /* air: three times x, y */
 const M3dFaceSaid *M3dShapeFace(int room, int *next);       /* soe_maps3d_tiles.c */
 
 /* The faces of the room; how many there are. */
@@ -29,6 +31,8 @@ void M3dFacesPaint(const M3dWorld *w, M3dTexture *t, const uint16_t *vram, uint3
 void M3dFacesModel(const M3dWorld *w, M3dModel *m, int texture);
 /* This dot of BG1 (layer 0) or BG2 (1) is on a face and no longer on the sheet. */
 int M3dFaceTakes(const M3dWorld *w, int x, int y, int layer);
+/* Faces build this node of the room, a trench or a stand: the sheets, which bend from its one height to the next, leave it out. */
+int M3dFacesHole(int node);
 /* How much light comes past the bars: from the place p along the unit vector d (y up, z south), `far` pixels long. */
 int M3dFacesBar(void);
 float M3dFacesClear(float px, float py, float pz, float dx, float dy, float dz, float far);

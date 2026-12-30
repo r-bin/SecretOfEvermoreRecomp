@@ -12,8 +12,5 @@
     {"what":"banners"},
     {"what":"cracks in the ground"},
     {"what":"heads of the crowd"}
-  ],
-  "parts": [
-    {"is":"bone","at":[[0,816,1104,80]],"why":"the rim of the trench in the south"}
   ]
 }

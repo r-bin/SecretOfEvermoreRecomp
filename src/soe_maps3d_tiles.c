@@ -217,11 +217,12 @@ static void ReadSpace(const char *file)
             d.layers = (uint8_t)v[0], d.area = (uint32_t)v[1], d.areas = (uint16_t)v[2], d.foot = (uint32_t)v[3], d.feet = (uint16_t)v[4];
             Values(&at, d.v, 6), said[saids++] = d;
         } else if (table == 2 && Values(&at, v, 3) == 3) clean[cleans++] = (Clean){ (uint8_t)v[0], (uint16_t)v[1], (uint16_t)v[2] };
-        else if (table == 5 && Values(&at, v, 18) == 18) {
+        else if (table == 5 && Values(&at, v, 24) >= 18) {
             M3dFaceSaid *q = &face[faces++];
             q->room = (uint8_t)v[0], q->how = (uint16_t)v[1];
             for (int k = 0; k < 12; k++) q->at[k / 3][k % 3] = (int16_t)v[2 + k];
             for (int k = 0; k < 4; k++) q->paint[k] = (int16_t)v[14 + k];
+            for (int k = 0; k < 6; k++) q->air[k] = q->how & kFaceOutline ? (int16_t)v[18 + k] : 0;
         }
     }
     free(text);

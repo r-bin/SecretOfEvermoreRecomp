@@ -14,9 +14,12 @@
 
 enum { kPool = 28, kLeast = 12, kSpread = 3, kBehind = 2, kCovered = 9, kPitLamps = 32 };       /* pixels: the place of one bubble; cells: a smaller lake is a painted stone; how far its light reaches */
 #define kReach 64.0f             /* pixels above the lava where its light ends */
-#define kBlazeReach 160.0f       /* above a fire's foot */
+#define kDark 0.6f               /* beside a fire in a trench at most this much of the light from everywhere is missing */
+#define kDeep 32.0f              /* how deep a trench is, or more */
+#define kTongues 20.0f           /* how high over the ground beside its trench a fire is brightest */
+#define kLampReach 200.0f        /* of each lamp in it */
 
-typedef struct Pit { float x, z, size; } Pit;       /* the middle of a small one, pixels, and half its width */
+typedef struct Pit { float x, z, size; } Pit;       /* the middle of a small one, pixels, and half its width; of a lamp in a trench its reach */
 typedef struct Bubble { float x, y, wide, ring, bright; } Bubble;       /* in its place; the bubble's radius, the radius of its burst ring, how bright that is */
 
 static struct {
@@ -110,7 +113,17 @@ static void PitsAsLamps(void)
 void M3dLavaLamps(int scroll_x, int scroll_y, int extra)
 {
     const float t = (float)(s.time % 1000000);
-    for (int i = 0; s.any && i < s.lamps; i++) {
+    /* The fire in a trench, by its tongues: they stand higher than its rim, and what stands there throws its shadow away from it, far over the ground. It flickers, and
+     * never stands somewhere else: a shadow that jumps would be all one sees. */
+    for (int i = 0; s.blaze && i < s.lamps; i++) {
+        const Pit *p = &s.lamp[i];
+        const float n = (float)i, k = 1 + 0.05f * sinf(t * 0.11f + n * 2.3f) + 0.04f * sinf(t * 0.27f + n * 1.1f) + 0.03f * sinf(t * 0.61f + n * 4.7f);
+        if (p->x < (float)(scroll_x - extra) - p->size || p->x > (float)(scroll_x + 256 + extra) + p->size || p->z < (float)scroll_y - p->size || p->z > (float)scroll_y + 224 + p->size) continue;
+        M3dLightSeen(0x90000 + i, kLightLiquid, p->x, kTongues, p->z, 1.70f * k, 1.25f * k, 0.80f * k, p->size);
+        M3dLightOver(0x90000 + i, -kDeep, 0);
+        M3dLightSize(0x90000 + i, 8, 0, 0);
+    }
+    for (int i = 0; s.any && !s.blaze && i < s.lamps; i++) {
         const Pit *p = &s.lamp[i];
         const float reach = 120 + 2 * p->size, k = 1 + 0.06f * sinf(t * 0.05f + (float)i * 1.7f) + 0.04f * sinf(t * 0.13f + (float)i);
         if (p->x < (float)(scroll_x - extra) - reach || p->x > (float)(scroll_x + 256 + extra) + reach || p->z < (float)scroll_y - reach || p->z > (float)scroll_y + 224 + reach) continue;
@@ -120,8 +133,9 @@ void M3dLavaLamps(int scroll_x, int scroll_y, int extra)
     }
 }
 
-/* A fire in a trench or along a wall (`Blaze` lines) is as wide as a lake, too: one lamp every few steps threw a row of red patches with dark between them. It has no surface of
- * its own to glow, only the warmth, and that reaches farther than a lake's. The lines name the ground it burns on, not its picture. */
+/* A fire in a trench or along a wall (`Blaze` lines): it is so bright that what stands before it throws shadows, so it has no warmth but lamps, `colours` of them in a line's
+ * strip of ground. The game paints it like that, too: along such a fire the ground is drawn darkest. So round the strip the light from everywhere gives way (`v`), and the lamps
+ * give it back wherever nothing stands between. */
 static int Blazes(const M3dWorld *w)
 {
     enum { kPasses = 5 };
@@ -132,7 +146,8 @@ static int Blazes(const M3dWorld *w)
         if (!s.heat) s.heat = calloc((size_t)cells, sizeof(float)), s.next = calloc((size_t)cells, sizeof(float));
         if (!s.heat || !s.next) { Forget(); return 0; }
         for (int y = l->y0 / 16; y < (l->y1 + 15) / 16 && y < s.cells_h; y++)
-            for (int x = l->x0 / 16; x < (l->x1 + 15) / 16 && x < s.cells_w; x++) s.heat[y * s.cells_w + x] = l->v ? (float)l->v / 100 : 1;
+            for (int x = l->x0 / 16; x < (l->x1 + 15) / 16 && x < s.cells_w; x++) if (l->v) s.heat[y * s.cells_w + x] = (float)l->v / 100;
+        for (int k = 0; k < l->colours && s.lamps < kPitLamps; k++) s.lamp[s.lamps++] = (Pit){ (float)l->x0 + (float)(l->x1 - l->x0) * ((float)k + 0.5f) / (float)l->colours, (float)(l->y0 + l->y1) / 2, kLampReach };
         s.blaze = 1;
     }
     for (int pass = 0; s.blaze && pass < kPasses; pass++) {
@@ -272,15 +287,19 @@ float M3dLavaGlow(float x, float row, float y)
     return s.pits ? glow * 0.8f : glow;
 }
 
-float M3dLavaHeat(float x, float y, float z)
+/* How much of it is near, smooth between the middles of the cells. */
+static float Near(float x, float z)
 {
-    const float reach = s.blaze ? kBlazeReach : kReach, t = (float)(s.time % 1000000);
-    if (!s.any || y >= reach) return 0;
-    /* Smooth between the middles of the cells. */
     const float fx = M3dClamp(x / 16 - 0.5f, 0, (float)(s.cells_w - 1) - 0.01f), fy = M3dClamp(z / 16 - 0.5f, 0, (float)(s.cells_h - 1) - 0.01f);
     const int ix = (int)fx, iy = (int)fy;
     const float tx = fx - (float)ix, ty = fy - (float)iy, *h = &s.heat[iy * s.cells_w + ix];
-    const float heat = (h[0] * (1 - tx) + h[1] * tx) * (1 - ty) + (h[s.cells_w] * (1 - tx) + h[s.cells_w + 1] * tx) * ty;
-    const float breath = 1 + 0.07f * sinf(t * 0.045f + x * 0.013f + z * 0.009f) + (s.blaze ? 0.04f * sinf(t * 0.31f + x * 0.05f) + 0.03f * sinf(t * 0.53f - x * 0.03f) : 0);
-    return fminf(s.blaze ? 2.4f : 1, heat * 1.7f) * (1 - (y > 0 ? y : 0) / reach) * breath;
+    return (h[0] * (1 - tx) + h[1] * tx) * (1 - ty) + (h[s.cells_w] * (1 - tx) + h[s.cells_w + 1] * tx) * ty;
 }
+
+float M3dLavaHeat(float x, float y, float z)
+{
+    const float t = (float)(s.time % 1000000);
+    return !s.any || s.blaze || y >= kReach ? 0 : fminf(1, Near(x, z) * 1.7f) * (1 - (y > 0 ? y : 0) / kReach) * (1 + 0.07f * sinf(t * 0.045f + x * 0.013f + z * 0.009f));
+}
+
+float M3dLavaDark(float x, float z) { return s.any && s.blaze ? fminf(kDark, Near(x, z)) : 0; }

@@ -333,6 +333,8 @@ void M3dLightsOfRoom(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, u
         if (e->x1 <= x0 || e->x0 >= x1 || e->y1 <= y0 || e->y0 >= y1) continue;
         if (e->kind == kEmitBeam) continue;                    /* M3dBeamsFind */
         if (e->kind == kEmitShine) { Shine(w, e, vram, tiles1, tiles2, cgram); continue; }
+        /* The tongues and embers of a fire in a trench: it has lamps of its own (M3dLavaLamps), and these would walk about with the picture. */
+        if ((e->kind == kEmitFlame || e->kind == kEmitStill) && M3dLavaDark((float)(e->x0 + e->x1) / 2, (float)(e->y0 + e->y1) / 2) > 0.1f) continue;
         /* A lake of lava is one light, and a million dots: every fourth says the same. */
         const int liquid = e->kind == kEmitLiquid, large = (e->x1 - e->x0) * (e->y1 - e->y0) > 96 * 96, window = e->kind == kEmitWindow || e->kind == kEmitPane, step = liquid || large ? 4 : window ? 2 : 1;
         if (e->kind == kEmitWindow && !added) continue;
@@ -1270,7 +1272,7 @@ static void LightRun(const Job *j, int x, int y, int n)
         r.skin[k] = id == kM3dRoom && ((r.ny[k] < 0.6f && still[k]->shut > 0) || still[k]->what & kInWall) ? 40 : kRing;
         /* Only now: how far a place lies off its surface goes by the mesh, or nothing could be kept of it. */
         const float form = dry && (l->relief > 0 || snow.much > 0) ? Form(j, &r, k, x + k, y, &snow, (float)still[k]->round * (1 / 42.0f)) : 1;
-        const float ambient = l->ambient * (1 - 0.07f * still[k]->shut) * (1 - (float)still[k]->hang * (1 / 255.0f)) * (sand[k] >= 0 ? sand[k] : 1) * form, heat = j->lava ? M3dLavaHeat(p.x, p.y, p.z) * l->power * 0.75f : 0;
+        const float ambient = l->ambient * (1 - 0.07f * still[k]->shut) * (1 - (float)still[k]->hang * (1 / 255.0f)) * (sand[k] >= 0 ? sand[k] : 1) * form * (j->lava && id == kM3dRoom ? 1 - M3dLavaDark(p.x, p.z) : 1), heat = j->lava ? M3dLavaHeat(p.x, p.y, p.z) * l->power * 0.75f : 0;
         base[0][k] = ambient * l->sky_rgb[0] + heat * (green ? 0.40f : 1), base[1][k] = ambient * l->sky_rgb[1] + heat * (green ? 0.9f : 0.42f), base[2][k] = ambient * l->sky_rgb[2] + heat * 0.10f;
         own[0][k] = own[1][k] = own[2][k] = 0;
         if (r.water[k]) j->lies[i] = kOnWater;

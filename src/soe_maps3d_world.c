@@ -2551,6 +2551,7 @@ static void Sheet(const M3dWorld *w, M3dModel *m, int texture, const float *heig
     for (int gy = w->y / kM3dNode; gy < (w->y + w->view_h) / kM3dNode; gy++)
         for (int gx = w->x / kM3dNode; gx < (w->x + w->view_w) / kM3dNode; gx++) {
             if (!w->flat && (gx < w->west || gx >= w->east || gy < w->north)) continue;      /* Border goes on from here */
+            if (w->faced && !w->flat && M3dFacesHole(gy * w->nodes_w + gx)) continue;
             if (only && !only[gy * w->nodes_w + gx] && !w->flat) continue;      /* flat: also the line of single dots a node is not covered for */
             M3dVertex v[4];
             const int hide = w->edged[gy * w->nodes_w + gx] == 8;       /* a giant's: it hangs together, whatever its neighbours do */

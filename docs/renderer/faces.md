@@ -22,7 +22,7 @@ A **face** is one piece of a real model: four corners in space, and the place of
 | `0x4C` before the temple | four jets of water, from their holes in the slanting walls down into the canal; those walls down to below the surface; the six statues, round, on their plinths, and the base each stands on in the water |
 | `0x0A` the market | five handcarts, the wicker cages, tubs, urns and pots, and the painted traders: see [Cutouts](#cutouts) |
 | `0x1C` the arena | the cart at its southern edge, with its load |
-| `0x1D` the ring | four round pillars, and rows of living flames in the trench before the walls ([light.md](light.md)) |
+| `0x1D` the ring | four round pillars; the burning trench, layer by layer: near fence, low flames, far fence, high flames, brick wall ([light.md](light.md)); a flat stand in the south from which only the heads rise |
 | `0x1E` the holding room | all of it but the northern door: walls, bench, table, statues, jars, the step in the south, the hidden way with a top over it |
 | `0x19` the chess board | both railings of the western bridge |
 | `0x59` the canyon | every cliff, every rim, every side and the arch: see [Cliffs](#cliffs) |
@@ -44,17 +44,24 @@ In the room's `shape.json`, list `faces`; every number is a room pixel.
 | `layers` | where the paint is: `"1"`, `"2"` or `"12"`, BG1 before BG2 |
 | `takes` | the dots it is painted from leave the sheets, so the drawing is not there twice |
 | `casts` | its shadow, see below; without it none |
-| `burns` | of its paint only what is fire, all else is air. One row of flames behind another, each beginning elsewhere in the paint: they pass one another as one walks (`0x1D`). The paint is read again whenever its tiles change |
-| `day` | it lies out of doors and is seen from a hall (the town below the throne room's balcony, `0x4D`): it keeps its own light, whatever the hall's lamps do |
+| `air` | up to three dots of the drawing whose colour is air in this paint. For what is painted on one layer with its background: flames before bricks, heads before their seats (`0x1D`). The outline is the drawing's own, and living tiles stay alive: the paint is read again whenever they change |
+| `dim` | it takes less of the lamps' light than others, because its drawing is lit already: the bricks behind a fire |
+| `part` | `"bone"`, `"decoration"` or `"widget"` ([bones.md](bones.md)). Left out, the drawing at its place says it; needed where several faces stand behind one another in the picture |
+| `day` | it lies out of doors and is seen from a hall (the town below the throne room's balcony, `0x4D`): it keeps its own light, whatever the hall's lamps do. Fire too, which shines by itself |
 
 Beside `faces`:
 
 | Field | Meaning |
 |---|---|
-| `gone` | `{ layers, at }`: dots that leave the sheets without a face, because faces show the thing elsewhere (both railings, the leaves over the wall). `poly` with four points instead of `at` where it is slanted |
+| `gone` | `{ layers, at }`: dots that leave the sheets without a face, because faces show the thing elsewhere (both railings, the leaves over the wall). `poly` with four points instead of `at` where it is slanted. With `"hole": true` the ground of these cells is left out as well, for a pit whose floor and walls are all faces |
 | `clean` with `"under": true` | the ground behind a face: this cell of BG2 is drawn like that one, but only where a face took a dot of BG2 away: a `gone` for BG1 alone does not count (`layers` `"12"`). Rock that is only on BG1 cannot come this way: lay a face on the ground, half a pixel high, with a `paint` from the rock beside it (behind the great pillars of `0x74`) |
 | `hollow` | `{ at, h }`: above `h` nothing in there is solid for the light; what stands higher hangs in the air. The ship stands on posts, and without it lay in its own shadow down to the beach |
 | `sun` | the room has a sun. The program takes a drawing with much black for a night scene and lets nothing throw a shadow; the street and the mansion are black at their edges only |
+
+**One picture, several depths** (`0x1D`). The arena's trench is a flat drawing: fence, fire and bricks at one place. Each is a face with the same paint at its own ground row, so from the south the picture stays as it is, and the layers part
+as soon as one walks. What a layer hides of the one behind it is painted from a piece of the same drawing where it lies open. A face with holes throws its shadow through them (`casts` `"bars"`).
+
+**Rows that drift.** Some rooms shift single rows of the picture while they draw it (the front rows of the arena's crowd pass faster than the ring). A face finds its paint where the game shows it that moment (`Ahead` in `src/soe_maps3d_faces.c`).
 
 ## The light
 

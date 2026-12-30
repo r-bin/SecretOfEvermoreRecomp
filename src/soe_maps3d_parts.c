@@ -186,6 +186,7 @@ static void Faces(const M3dWorld *w, M3dModel *m, const M3dMesh *mesh)
     }
     for (int k = mesh->first; k < mesh->first + mesh->count; k += 3) {
         const int i = (k - mesh->first) / 3;
+        if (m->part[k / 3] != kM3dUnsaid) continue;        /* somebody said it of the face itself */
         if (i >= kMostFaces || !bodies) { m->part[k / 3] = kM3dBone; continue; }
         if (told[i]) { m->part[k / 3] = kM3dWidget; continue; }
         const Body *b = &s_body[Root(of[i])];
