@@ -1,0 +1,31 @@
+{
+  "says": "Dark damp earth, brown and violet with specks of moss, beside stone paths, round a well and on the floor of caves",
+  "is": "ground",
+  "material": "earth",
+  "use": "floor",
+  "form": "level",
+  "with": ["woods/stone-path"],
+  "biomes": ["cave","garden"],
+  "rooms": "4b 64 6c 76",
+  "tiles": {
+    "0165b9a2": {"says":"plain dark earth","no":[5131],"game":"back layer, open","beside":["21776807","45f31b7d","a3bc1c46"]},
+    "0185a353": {"says":"dark earth with a lighter patch","no":[5134],"game":"back layer, open","beside":["21776807","a3bc1c46"]},
+    "117ab417": {"says":"plain dark earth","no":[5136],"game":"back layer, open","beside":["45f31b7d","21776807"]},
+    "1bb0a998": {"says":"coarse crumbly earth, short black cracks","no":[5162],"game":"back layer, open","beside":["6447b0f9","605d5a23","2a3f5988"]},
+    "216c3c8e": {"says":"dark earth, slightly lighter, streaks across","no":[6003],"game":"back layer, open and shut"},
+    "21776807": {"says":"dark earth with single black holes","no":[5135],"game":"back layer, open","beside":["0165b9a2","117ab417","a3bc1c46","0185a353"]},
+    "2a3f5988": {"says":"coarse crumbly earth, small holes","no":[5170],"game":"back layer, open","beside":["be094515","1bb0a998","6447b0f9","605d5a23"]},
+    "351e99d6": {"says":"coarse crumbly earth, light grains","no":[5172],"game":"back layer, open"},
+    "45f31b7d": {"says":"plain dark earth","no":[5132],"game":"back layer, open","beside":["117ab417","0165b9a2","a3bc1c46"]},
+    "605d5a23": {"says":"coarse crumbly earth, ridges running down to the right","no":[5166],"game":"back layer, open","beside":["1bb0a998","f0b0ed17","2a3f5988"]},
+    "6447b0f9": {"says":"coarse crumbly earth, ridges running down to the right","no":[5163],"game":"back layer, open","beside":["1bb0a998","f0b0ed17","2a3f5988"]},
+    "76e33b46": {"says":"coarse crumbly earth, light grains, fewer cracks","no":[5171],"game":"back layer, open"},
+    "8b5ca875": {"says":"dark earth, more moss","no":[6446],"game":"back layer, open"},
+    "97e4841d": {"says":"dark earth, smoother","no":[5133],"game":"back layer, open","beside":["e7667605"]},
+    "a3bc1c46": {"says":"plain dark earth","no":[5130],"game":"back layer, open","beside":["21776807","0165b9a2","0185a353","45f31b7d"]},
+    "a68eef45": {"says":"dark earth, the first small stones in it","no":[6002],"game":"back layer, open and shut","beside":["e7667605"]},
+    "c055afe3": {"says":"dark earth with single black holes","no":[6000],"game":"back layer, open"},
+    "e7667605": {"says":"dark earth beside a wall, darker at one side","no":[6001],"game":"back layer, open","beside":["a68eef45","97e4841d"]},
+    "f0b0ed17": {"says":"coarse crumbly earth, black cracks","no":[5167],"game":"back layer, open","beside":["605d5a23","6447b0f9"]}
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "says": "A large open fireplace in the wall with a wooden surround, the fire burning behind bars",
+  "is": "ground",
+  "material": "stone",
+  "use": "light",
+  "form": "opening",
+  "widget": "fireplace",
+  "biomes": ["indoor"],
+  "rooms": "11 78",
+  "tiles": {
+    "f45994c5": {"says":"white-hot middle of the fire","is":"decoration","material":"fire","form":"card","no":[1957],"game":"back layer, shut"}
+  }
+}

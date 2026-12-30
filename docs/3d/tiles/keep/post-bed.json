@@ -1,0 +1,19 @@
+{
+  "says": "A bed along the wall with a high wooden post at each end, a pale blue blanket hanging down in front in folds, a pillow at the head",
+  "is": "decoration",
+  "material": "cloth",
+  "use": "furniture",
+  "form": "box",
+  "widget": "bed",
+  "with": ["keep/board-floor","keep/timbered-wall"],
+  "biomes": ["indoor"],
+  "rooms": "0f 63 71 7d",
+  "tiles": {
+    "109193fc": {"says":"the pillow and the post at the head of the bed","form":"top","no":[1919],"game":"front layer, shut","beside":["4ecdbc84","cca902b1"]},
+    "4902ee78": {"says":"post at the foot, the blanket hanging down in front with a ragged hem","no":[5994],"game":"front layer, shut","beside":["7aba8c77","d3046827","81745101"]},
+    "4ecdbc84": {"says":"far edge of the blanket, folds","form":"top","no":[1918],"game":"front layer, shut","beside":["d3046827","109193fc","7aba8c77"]},
+    "7aba8c77": {"says":"blanket hanging down in front with a ragged hem","no":[5995],"game":"front layer, shut","beside":["4902ee78","cca902b1","4ecdbc84"]},
+    "cca902b1": {"says":"end of the pillow, the wooden side of the bed, foot of the post","no":[5996],"game":"front layer, shut","beside":["7aba8c77","109193fc"]},
+    "d3046827": {"says":"post at the foot of the bed and the beginning of the blanket","form":"card, top","no":[1917],"game":"front layer, shut","beside":["4ecdbc84","4902ee78"]}
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "says": "A black gate of iron, two tiles wide, that comes up out of the southern trench, first one tile high, then two; it stands before the ring's edge and covers the legs of who is there",
+  "is": "fixture",
+  "material": "metal",
+  "use": "door",
+  "form": "lattice",
+  "widget": "gate of the arena",
+  "with": ["nobilia/trench-wall","nobilia/trench-fire","nobilia/iron-spikes"],
+  "biomes": ["town"],
+  "rooms": "1d",
+  "tiles": {
+    "281f39f6": {"says":"lower part, one half: black bars, the fire seen through a slit and along the side","no":[2868],"game":"front layer, shut"},
+    "f019a45d": {"says":"upper end, one half: flat top, a bolt glowing in its corner","no":[2864],"game":"front layer, open and shut"}
+  }
+}

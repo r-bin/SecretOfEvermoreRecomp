@@ -1,0 +1,23 @@
+{
+  "says": "One single colour, without a drawing: what it is depends on the room",
+  "is": "ground",
+  "material": "nothing",
+  "use": "void",
+  "form": "hole",
+  "biomes": ["indoor","town","scaffold","cave","swamp","forest","picture","coast"],
+  "rooms": "01 02 04 05 06 07 0b 0c 0d 0e 0f 11 12 14 16 18 1a 1d 1e 1f 22 23 24 27 28 29 2a 2c 2d 2e 2f 30 34 35 37 39 3b 3c 3d 3e 3f 40 46 4a 4b 4d 4f 50 51 52 53 5a 5d 5e 60 61 62 63 64 65 66 67 68 6a 6b 6c 6d 6e 6f 70 71 72 74 75 77 78 79 7d",
+  "tiles": {
+    "0256dc45": {"says":"one dark colour: the still water of the swamp and of rivers; in other rooms a gap or the nothing round them","no":[84,539,2731,4287,5290],"game":"back layer, open and shut","beside":["df6015ad","5bb51ec5"]},
+    "165a30c5": {"says":"one very dark colour: water in the shadow of a bridge in the swamp, elsewhere a dark cover over the picture","no":[105,423,456,457,458,1679,4186],"game":"both layers, open and shut, moves","beside":["d8c86f45","6cf6109f","1341e335"]},
+    "17fa2d85": {"says":"one dull dark blue: the depth of a chasm; in another room the dark under a shade","no":[2281,2932],"game":"both layers, open and shut","beside":["9a9fe62b","01e40200"]},
+    "322aba05": {"says":"one dark colour: the see-through shade beside and below pipes; in the field of bones the dark of the chasm","is":"decoration","material":"shadow","use":"shadow","form":"shade","no":[2288,4427],"game":"both layers, shut"},
+    "56a4bb05": {"says":"one nearly black colour: the dark round a machine room, a gap under the edge of a lawn","no":[5117,6444],"game":"back layer, shut"},
+    "82ea7ec5": {"says":"one pale colour: haze behind a castle or mountains, the river far below a waterfall","use":"picture","no":[4259,5375,5391],"game":"both layers, open and shut","beside":["cce01461","fba36148","20554a35","13825414"]},
+    "8610aa45": {"says":"one dark colour: mostly the black nothing round a room, in a few pictures deep water or a dark gap","no":[2455,3107,3734,3781,5190,5281,5341,5378,6101,6159,6500],"game":"both layers, open and shut","beside":["665977c9","76d3c566","20f9d277","315573b2"]},
+    "8ed8b345": {"says":"one flat colour laid over what lies behind: mostly a see-through shadow, in one cave the white of daylight in a hole","is":"decoration","material":"shadow","use":"shadow","form":"shade","no":[200,201,548,2003,2467,2468,2919,4360,4951,5219,5819],"game":"both layers, open and shut","beside":["362298b5","4889a26d","45ed0eb9","fd1a6d90"]},
+    "9ebccb45": {"says":"one nearly black colour: the dark one walks into behind the open golden door","form":"opening","no":[1546],"game":"back layer, open and shut"},
+    "b900af45": {"says":"one nearly black colour: the nothing round the rooms of houses and castles, also laid over the front layer","no":[1788,3060,3234,5795],"game":"both layers, hides people here and there, shut"},
+    "cde8fc05": {"says":"one nearly black colour: the dark between and behind the trunks of a wood, darkness in a cave","form":"far","no":[3208,6005],"game":"back layer, shut","beside":["e3347e61","c742663a"]},
+    "dfe8dfd5": {"says":"a nearly even dark tint laid over the front half of the throne hall, where the floor mirrors nothing any more","is":"decoration","material":"shadow","use":"shadow","form":"shade","no":[5268],"game":"front layer, open"}
+  }
+}

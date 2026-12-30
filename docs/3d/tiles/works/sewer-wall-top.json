@@ -1,0 +1,19 @@
+{
+  "says": "Level dark top of the masonry blocks between the pipes, nearly without a drawing; it hides who walks close behind it",
+  "is": "ground",
+  "material": "stone",
+  "use": "wall top",
+  "form": "top",
+  "with": ["works/sewer-wall","works/sewer-wall-side"],
+  "biomes": ["indoor"],
+  "rooms": "05 07 12 1c 21 2f 4f 55 68 79",
+  "tiles": {
+    "05c58e95": {"says":"narrow top, plain","no":[2029],"game":"both layers, over people, open and shut","beside":["a5f4413d"]},
+    "1cff4265": {"says":"top, faint speckles at one side","no":[2012],"game":"both layers, hides people here and there, shut"},
+    "4258d9c7": {"says":"top, faint speckles","no":[1979],"game":"both layers, hides people, shut","beside":["4b3089ac","c83c3286"]},
+    "4b3089ac": {"says":"last strip before the south face, speckled along its lower edge","no":[2014],"game":"both layers, hides people, shut","beside":["4258d9c7","65c6edc5"]},
+    "65c6edc5": {"says":"even dark top, one single colour; in other rooms the same graphic is sky or water","no":[743,2013,2823,5484],"game":"both layers, people stand before it, shut","beside":["d306ce81","e6ae391b","ba5ce2b8","ada6f93d"]},
+    "a5f4413d": {"says":"narrow top with a faint joint","no":[2021],"game":"both layers, open and shut","beside":["05c58e95"]},
+    "c83c3286": {"says":"top, faint speckles at its far edge","no":[1978],"game":"both layers, shut","beside":["4258d9c7"]}
+  }
+}

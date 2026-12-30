@@ -1,0 +1,15 @@
+{
+  "says": "The dark gable of small bricks that frames the upper half of the great window",
+  "is": "ground",
+  "material": "brick",
+  "use": "wall",
+  "form": "wall",
+  "widget": "mansion",
+  "with": ["podunk/mansion-great-window","podunk/mansion-corner"],
+  "biomes": ["town"],
+  "rooms": "02 03",
+  "tiles": {
+    "14ad5d9a": {"says":"bricks, and at their foot the light frame above a step of the window","no":[401],"game":"back layer, open","beside":["f6cfe5f2","1c9e5815"]},
+    "f6cfe5f2": {"says":"plain face of small dark bricks","no":[376],"game":"back layer, open","beside":["14ad5d9a","b2475941"]}
+  }
+}

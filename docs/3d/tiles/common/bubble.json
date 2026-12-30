@@ -1,0 +1,36 @@
+{
+  "says": "A bubble that rises on slime or out of the depth of a chasm: it swells, bursts with a small crown and leaves a ring",
+  "is": "decoration",
+  "material": "slime",
+  "use": "ornament",
+  "form": "water",
+  "widget": "bubble",
+  "with": ["cave/chasm-depth"],
+  "biomes": ["scaffold","indoor"],
+  "rooms": "16 7e",
+  "tiles": {
+    "09330715": {"says":"small bubble, half grown, dark light on it","no":[2404],"game":"both layers, over people, shut, moves"},
+    "1fd89c70": {"says":"burst bubble, the last small ring","no":[2410],"game":"both layers, open, moves"},
+    "29cdec10": {"says":"bubble, half grown, paler","no":[2397],"game":"front layer, over people, shut, moves","beside":["a738615a"]},
+    "4d365f5a": {"says":"small bubble, just coming up, paler","no":[2396],"game":"front layer, over people, shut, moves"},
+    "54f40909": {"says":"bubble bursting, a small crown of drops on its far rim","no":[2407],"game":"front layer, over people, shut, moves"},
+    "65933adc": {"says":"bubble, fully grown, paler","no":[2406],"game":"front layer, over people, shut, moves"},
+    "88203fc1": {"says":"bubble at the moment it bursts, drops flying off its rim","no":[2408],"game":"both layers, open, moves"},
+    "8e17caa6": {"says":"bubble, half grown","no":[2390],"game":"front layer, over people, shut, moves"},
+    "ad229a74": {"says":"small bubble, just coming up","no":[2389],"game":"front layer, over people, shut, moves"},
+    "e937c1d5": {"says":"bubble, fully grown, dark light on it","no":[2405],"game":"both layers, over people, shut, moves"},
+    "ea49343c": {"says":"burst bubble, a flat ring on the water with drops round it","no":[2409],"game":"both layers, open, moves"}
+  },
+  "frames": {
+    "18231e33": "4d365f5a",
+    "6a7e789d": "ad229a74",
+    "6d2f6c7b": "ad229a74",
+    "6f7a5f3c": "4d365f5a",
+    "9936d7ce": "ad229a74",
+    "bbc0682d": "4d365f5a",
+    "ca3d0cbd": "ad229a74",
+    "ea74bb79": "4d365f5a",
+    "eeab4651": "4d365f5a",
+    "f1804651": "ad229a74"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "says": "Smooth plates of blue-green speckled metal, a bright bolt in each corner, set into the walls and fronts of the station",
+  "is": "ground",
+  "material": "metal",
+  "use": "wall",
+  "form": "wall",
+  "with": ["station/riveted-wall"],
+  "biomes": ["indoor"],
+  "rooms": "00 42 43 44 45 46 47 49 4a 54 61 7e",
+  "tiles": {
+    "1d4d34ed": {"says":"large plate, upper left","no":[58],"game":"back layer, shut","beside":["72467f5b","cff8c7e3"]},
+    "72467f5b": {"says":"large plate, upper right","no":[59],"game":"back layer, shut","beside":["1d4d34ed","822ce95c"]},
+    "822ce95c": {"says":"large plate, lower right","no":[64],"game":"back layer, shut","beside":["cff8c7e3","72467f5b"]},
+    "c061faa6": {"says":"small plate of one tile, a dark seam above","no":[42],"game":"both layers, open and shut"},
+    "cff8c7e3": {"says":"large plate, lower left","no":[63],"game":"back layer, shut","beside":["822ce95c","1d4d34ed"]}
+  }
+}

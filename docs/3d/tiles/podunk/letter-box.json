@@ -1,0 +1,15 @@
+{
+  "says": "A dark metal letter box with a slot and pale letters, hung flat on a brick wall beside the door",
+  "is": "decoration",
+  "material": "metal",
+  "use": "container",
+  "form": "wall",
+  "widget": "letter box",
+  "with": ["podunk/light-brick-wall"],
+  "biomes": ["town"],
+  "rooms": "31",
+  "tiles": {
+    "30e9e48d": {"says":"other half, bricks beside it","no":[4051],"game":"back layer, open","beside":["9a5bec2e","fe250653","a6d16511","11febb8f"]},
+    "fe250653": {"says":"one half, bricks beside it","no":[4050],"game":"back layer, open","beside":["30e9e48d","bf6bb2ea","7204aaae","6daa0605"]}
+  }
+}

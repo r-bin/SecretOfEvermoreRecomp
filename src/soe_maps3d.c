@@ -18,8 +18,8 @@
  * Anything else (menus with other modes, a room being loaded, a room that does not look as its profile says) is left
  * as the game draws it. Test overrides: SOE_MAPS3D=0|1, SOE_MAPS3D_DEPTH=2d|subtle|normal|strong (2d, or flat: the game's own
  * projection: with SOE_MAPS3D_LIGHT=off it must equal the vanilla picture), SOE_MAPS3D_LIGHT=off|soft|dramatic,
- * SOE_MAPS3D_DEBUG=1 (the keys), SOE_MAPS3D_VIEW=game|grid|shape|bones, SOE_MAPS3D_COLLISION=on, SOE_MAPS3D_DECORATION and SOE_MAPS3D_WIDGETS=normal|marked|hidden,
- * SOE_MAPS3D_LAMPS=on, SOE_MAPS3D_KEYS=<frame>:<key>,... (0 is the tenth),
+ * SOE_MAPS3D_DEBUG=1 (the keys), SOE_MAPS3D_VIEW=game|grid|shape|bones, SOE_MAPS3D_COLLISION=on, SOE_MAPS3D_DECORATION, _WIDGETS and _CANOPY=normal|marked|hidden,
+ * SOE_MAPS3D_LAMPS=on, SOE_MAPS3D_KEYS=<frame>:<key>,... (0 is the tenth, 11 the one right of it),
  * SOE_MAPS3D_WEATHER, _SUN, _THUNDER and so on: one for each option of the weather and the air (Wish), SOE_MAPS3D_SEED=<n> the same weather each time,
  * SOE_MAPS3D_ROOMS=every|handmade, SOE_MAPS3D_FLIGHTS=3d|plane|off (plane: the game's bare ground through our camera), SOE_MAPS3D_SCALE=1..4 (dots per game pixel), SOE_MAPS3D_LOG=1|2,
  * SOE_MAPS3D_SHOT=<dir> with SOE_MAPS3D_SHOT_FRAMES=<n,n,...>: <n>-{game,field,window,present}-<width>.bgrx; SOE_MAPS3D_SHOT_KINDS=game,window only these,
@@ -73,14 +73,14 @@ enum {
 
 static struct { int on, debug; } s_mod;
 /* What the keys of the debugging feature chose; -1: nothing yet, the options hold. */
-static struct { int view, collision, adorns, widgets, lamps, light, flat, weather, sun, before; unsigned keys; } s_debug = { -1, -1, -1, -1, -1, -1, -1, -1, -1, 0, 0 };
+static struct { int view, collision, adorns, widgets, canopy, lamps, light, flat, weather, sun, before; unsigned keys; } s_debug = { -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 0, 0 };
 
 static void ModActivate(void) { s_mod.on = 1; }
 static void DebugActivate(void) { s_mod.debug = 1; }
 static void ModReset(void)
 {
     s_mod.on = s_mod.debug = 0;
-    s_debug.view = s_debug.collision = s_debug.adorns = s_debug.widgets = s_debug.lamps = s_debug.light = s_debug.flat = s_debug.weather = s_debug.sun = -1;
+    s_debug.view = s_debug.collision = s_debug.adorns = s_debug.widgets = s_debug.canopy = s_debug.lamps = s_debug.light = s_debug.flat = s_debug.weather = s_debug.sun = -1;
 }
 
 SNES_MOD_CONSTRUCTOR(soe_register_maps3d_plugin)
@@ -237,16 +237,18 @@ static int Collision(void)
     return !strcmp(v, "on") || !strcmp(v, "1");
 }
 
-/* What only adorns the room, what stands in it (soe_maps3d_parts.c). The skeleton marks both unless somebody wants it otherwise. */
-static M3dPartShow PartShow(int key, const char *id, const char *env)
+/* What only adorns the room, what stands in it, what hangs over our heads (soe_maps3d_parts.c). Unless somebody wants it otherwise the skeleton marks all of them, and the
+ * canopy, which one looks through then, is marked as soon as collision is shown: it is the ground beneath one wants to see. */
+static M3dPartShow PartShow(int key, const char *id, const char *env, int marked)
 {
     char b[16];
     if (key >= 0) return (M3dPartShow)key;
     const char *v = DebugOption(id, env, b, sizeof b);
-    return !strcmp(v, "marked") ? kM3dPartMarked : !strcmp(v, "hidden") ? kM3dPartHidden : !strcmp(v, "normal") ? kM3dPartNormal : View() == kM3dBones ? kM3dPartMarked : kM3dPartNormal;
+    return !strcmp(v, "marked") ? kM3dPartMarked : !strcmp(v, "hidden") ? kM3dPartHidden : !strcmp(v, "normal") ? kM3dPartNormal : marked ? kM3dPartMarked : kM3dPartNormal;
 }
-static M3dPartShow Adorns(void) { return PartShow(s_debug.adorns, "decoration", "SOE_MAPS3D_DECORATION"); }
-static M3dPartShow Widgets(void) { return PartShow(s_debug.widgets, "widgets", "SOE_MAPS3D_WIDGETS"); }
+static M3dPartShow Adorns(void) { return PartShow(s_debug.adorns, "decoration", "SOE_MAPS3D_DECORATION", View() == kM3dBones); }
+static M3dPartShow Widgets(void) { return PartShow(s_debug.widgets, "widgets", "SOE_MAPS3D_WIDGETS", View() == kM3dBones); }
+static M3dPartShow Canopy(void) { return PartShow(s_debug.canopy, "canopy", "SOE_MAPS3D_CANOPY", View() == kM3dBones || Collision()); }
 
 /* The Boy and the Dog carry lamps. */
 static int Lamps(void)
@@ -257,13 +259,13 @@ static int Lamps(void)
     return !strcmp(v, "on") || !strcmp(v, "1");
 }
 
-/* The keys 1 to 9 and 0, in this order: what shows the room's shape first, what only changes its light last. */
-enum { kKeySkeleton, kKeyCollision, kKeyDecoration, kKeyWidgets, kKeyGrid, kKeyFlat, kKeyLamps, kKeyLight, kKeyWeather, kKeySun, kDebugKeys };
+/* The keys 1 to 9 and 0, in this order: what shows the room's shape first, what only changes its light last. Right of them, where nobody has to learn the ten anew: the canopy. */
+enum { kKeySkeleton, kKeyCollision, kKeyDecoration, kKeyWidgets, kKeyGrid, kKeyFlat, kKeyLamps, kKeyLight, kKeyWeather, kKeySun, kKeyCanopy, kDebugKeys };
 
 /* Which are down. SOE_MAPS3D_KEYS=<frame>:<key>,... presses them in a run without a keyboard. */
 static unsigned KeysDown(unsigned number)
 {
-    static const int kKeys[kDebugKeys] = { SDL_SCANCODE_1, SDL_SCANCODE_2, SDL_SCANCODE_3, SDL_SCANCODE_4, SDL_SCANCODE_5, SDL_SCANCODE_6, SDL_SCANCODE_7, SDL_SCANCODE_8, SDL_SCANCODE_9, SDL_SCANCODE_0 };
+    static const int kKeys[kDebugKeys] = { SDL_SCANCODE_1, SDL_SCANCODE_2, SDL_SCANCODE_3, SDL_SCANCODE_4, SDL_SCANCODE_5, SDL_SCANCODE_6, SDL_SCANCODE_7, SDL_SCANCODE_8, SDL_SCANCODE_9, SDL_SCANCODE_0, SDL_SCANCODE_MINUS };
     const uint8_t *keyboard = snesrecomp_sdl_get_keyboard_state();
     unsigned keys = 0;
     /* While another debugging mod has the number keys, or 9, ours need Shift. */
@@ -272,7 +274,7 @@ static unsigned KeysDown(unsigned number)
         if (keyboard[kKeys[i]] && (shift || !(i == kKeyWeather ? SoeCombatRngOn() : SoeDebugOn()))) keys |= 1u << i;
     for (const char *p = getenv("SOE_MAPS3D_KEYS"); p && *p; p = strchr(p, ',') ? strchr(p, ',') + 1 : NULL) {
         unsigned frame, key;
-        if (sscanf(p, "%u:%u", &frame, &key) == 2 && frame == number && key <= 9) keys |= 1u << (key ? key - 1 : kKeySun);
+        if (sscanf(p, "%u:%u", &frame, &key) == 2 && frame == number && key <= kDebugKeys) keys |= 1u << (key ? key - 1 : kKeySun);
     }
     return keys;
 }
@@ -302,6 +304,11 @@ static void DebugKeys(unsigned number)
         static const char *const kSay[kM3dPartShows] = { "Widgets: normal", "Widgets: marked", "Widgets: hidden" };
         s_debug.widgets = ((int)Widgets() + 1) % kM3dPartShows;
         snes_osd_push(kSay[s_debug.widgets], 0);
+    }
+    if (PRESSED(kKeyCanopy)) {
+        static const char *const kSay[kM3dPartShows] = { "Canopy: normal", "Canopy: see-through", "Canopy: hidden" };
+        s_debug.canopy = ((int)Canopy() + 1) % kM3dPartShows;
+        snes_osd_push(kSay[s_debug.canopy], 0);
     }
     if (PRESSED(kKeyGrid)) {
         static const char *const kSay[kM3dBones] = { "Grid: off", "Grid: lines", "Grid: surfaces" };
@@ -1437,6 +1444,14 @@ static void Shimmer(void)
     }
 }
 
+/* How high the piece lies that the game paints at a map pixel: whom it covers there because he walks behind it, on another plane, it does not cover here. */
+static float Raised(int x, int row)
+{
+    if (x < 0 || row < 0 || x >= s_world.w || row >= s_world.h || !s_world.level) return 0;
+    const int i = row / kM3dNode * s_world.nodes_w + x / kM3dNode;
+    return s_world.cover[i] ? fmaxf(s_world.low[i], s_world.high[i]) : s_world.low[i];
+}
+
 static void DrawSprites(const M3dCamera *camera, int w, int h)
 {
     Hang(camera->distance > 0);
@@ -1453,7 +1468,7 @@ static void DrawSprites(const M3dCamera *camera, int w, int h)
             const int shown = colour != 0;
             if (!colour && s_sprites.dot[sy][sx] && owner >= 0 && s_stands[owner].met && deep && s_sprites.priority[sy][sx] >= 2) {
                 const float x = (float)(sx + s_now.scroll_x), row = (float)(sy + s_now.scroll_y), level = LevelOf(&s_now.owners.o[owner]);
-                if (s_shown != &s_world_model || M3dWorldTop(&s_world, x, row) > level + 6)
+                if (s_shown != &s_world_model || M3dWorldTop(&s_world, x, row) > level + 6 || Raised((int)x, (int)row) > level + 6)
                     colour = Colour(s_now.cgram[s_sprites.dot[sy][sx]]);
             }
             if (!colour) continue;
@@ -1702,20 +1717,20 @@ static uint64_t Stamp(void)
 static void Parts(int told)
 {
     M3dModel *m = s_shown == &s_model ? &s_model : &s_world_model;
-    const M3dPartShow adorns = Adorns(), widgets = Widgets();
+    const M3dShow show = { Adorns(), Widgets(), Canopy() };
     const int bones = View() == kM3dBones;
     m->tone = NULL;
-    if (!Debugging() && !told && !bones && adorns == kM3dPartNormal && widgets == kM3dPartNormal) { m->hidden = 0; return; }
+    if (!Debugging() && !told && !bones && !show.adorns && !show.widgets && !show.roofs) { m->hidden = m->glass = 0; return; }
     const M3dWorld *w = m == &s_world_model ? &s_world : NULL;
-    M3dPartsFind(w, m, adorns, widgets);
-    M3dPartsTone(w, m, bones, adorns, widgets, Stamp());
+    M3dPartsFind(w, m, show);
+    M3dPartsTone(w, m, bones, show, Stamp());
 }
 
 /* The lines of the model, over its surfaces and under the characters. */
 static void DrawBones(const M3dCamera *camera, int w, int h)
 {
     const int known = s_world.room == s_now.room && s_world.measured;
-    const uint64_t stamp = Stamp() * 3 + s_shown->hidden;
+    const uint64_t stamp = Stamp() * 3 + s_shown->hidden + ((uint64_t)s_shown->glass << 32);
     static uint64_t told;
     const uint64_t start = SDL_GetPerformanceCounter();
     const int lines = M3dBonesFind(s_shown, known ? &s_world : NULL, s_shown == &s_model, stamp);

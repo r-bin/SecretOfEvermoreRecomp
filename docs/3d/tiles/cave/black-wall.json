@@ -1,0 +1,12 @@
+{
+  "says": "A high wall, nearly black, covered with a fine scribble of violet lines",
+  "is": "ground",
+  "material": "rock",
+  "use": "wall",
+  "form": "cliff",
+  "biomes": ["cave"],
+  "rooms": "18",
+  "tiles": {
+    "d0886b41": {"says":"violet scribble on black, all over","no":[2470],"game":"back layer, open and shut"}
+  }
+}

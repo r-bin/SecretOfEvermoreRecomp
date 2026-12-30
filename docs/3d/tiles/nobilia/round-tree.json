@@ -1,0 +1,19 @@
+{
+  "says": "A tree with a round clipped crown on a thin leaning trunk",
+  "is": "fixture",
+  "material": "bark",
+  "use": "tree",
+  "form": "round",
+  "widget": "round tree",
+  "with": ["nobilia/house-front","nobilia/cobbles"],
+  "biomes": ["town","indoor","forest","desert","garden","coast"],
+  "rooms": "04 05 06 08 19 1c 2b 2f 44 4f 54 5d 6a 6b 6c 72 76",
+  "tiles": {
+    "0b6d80fe": {"says":"lowest leaves of the crown, the trunk comes out between them","form":"hang, round","material":"leaves","use":"canopy","is":"canopy","no":[700],"game":"front layer, hides people, open and shut","beside":["d425724c","b3d23a0d","5d175d62","58337853"]},
+    "10f50732": {"says":"lower rim of the crown, ragged leaf tips, open below","form":"hang","material":"leaves","use":"canopy","is":"canopy","no":[538],"game":"front layer, hides people, open and shut","beside":["58337853"]},
+    "5d175d62": {"says":"foot of the trunk, short roots spread on the ground; hides who stands close behind it","no":[690],"game":"front layer, hides people, open and shut","beside":["d425724c","0b6d80fe"]},
+    "98f62032": {"says":"foot of the trunk, paving around it","no":[1168],"game":"back layer, over people, open and shut"},
+    "a23162f8": {"says":"trunk between crown and ground","no":[1169],"game":"front layer, open and shut"},
+    "d425724c": {"says":"lower trunk, leaning; hides who stands behind it","no":[703],"game":"front layer, hides people, open and shut","beside":["5d175d62","0b6d80fe"]}
+  }
+}

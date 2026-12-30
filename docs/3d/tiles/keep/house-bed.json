@@ -1,0 +1,19 @@
+{
+  "says": "A bed with a violet-red blanket and a thick bolster, its foot to the left, a dark valance and short feet in front",
+  "is": "decoration",
+  "material": "cloth",
+  "use": "furniture",
+  "form": "box",
+  "widget": "bed",
+  "with": ["keep/plank-floor"],
+  "biomes": ["indoor"],
+  "rooms": "0c",
+  "tiles": {
+    "22520b2b": {"says":"blanket above, valance and foot of the bed in front","no":[1734],"game":"front layer, people stand before it, open and shut","beside":["3b84121b","2291abff"]},
+    "2291abff": {"says":"blanket above, ragged valance in front, dark below","no":[1735],"game":"front layer, over people, shut","beside":["f19a5829","22520b2b","bf4e5c32"]},
+    "3b84121b": {"says":"blanket, the upper corner at the foot","form":"top","no":[1731],"game":"front layer, hides people, open and shut","beside":["f19a5829","22520b2b"]},
+    "645bfa84": {"says":"the bolster","form":"top","no":[1733],"game":"front layer, hides people, open and shut","beside":["f19a5829","bf4e5c32"]},
+    "bf4e5c32": {"says":"end of the bolster above, valance and foot of the bed in front","no":[1736],"game":"front layer, over people, shut","beside":["645bfa84","2291abff"]},
+    "f19a5829": {"says":"blanket, its far edge","form":"top","no":[1732],"game":"front layer, hides people, open and shut","beside":["3b84121b","645bfa84","2291abff"]}
+  }
+}

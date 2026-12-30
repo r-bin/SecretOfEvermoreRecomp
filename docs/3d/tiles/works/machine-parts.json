@@ -1,0 +1,13 @@
+{
+  "says": "Parts of a taken-apart machine of copper and wicker, lying on shelves and crates of the workshop",
+  "is": "decoration",
+  "material": "metal",
+  "use": "machine",
+  "form": "round",
+  "widget": "machine part",
+  "biomes": ["indoor"],
+  "rooms": "14",
+  "tiles": {
+    "dd50d5b6": {"says":"curved copper housing, only its edge","no":[2242],"game":"front layer, shut"}
+  }
+}

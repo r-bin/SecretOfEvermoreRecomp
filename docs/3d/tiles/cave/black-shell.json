@@ -1,0 +1,17 @@
+{
+  "says": "Black shell with grey streaks outside the great backbone, lobed along its edge, a round pale knob in every lobe: the end of the field of bone",
+  "is": "ground",
+  "material": "chitin",
+  "use": "wall",
+  "form": "cliff",
+  "with": ["cave/great-backbone","cave/great-insect-legs"],
+  "biomes": ["scaffold"],
+  "rooms": "16 18",
+  "tiles": {
+    "7322332d": {"says":"black streaks, the edge bulging out","no":[2318],"game":"both layers, shut","beside":["ab7a39b7","944d2b4e"]},
+    "90af834d": {"says":"lower end of a lobe, rounded, open below","no":[2319],"game":"both layers, open and shut"},
+    "944d2b4e": {"says":"inside, black with a few broad grey folds","no":[2317],"game":"both layers, shut","beside":["deea26e4","7322332d"]},
+    "9e91a275": {"says":"black hollows and grey folds, the edge at one side","no":[2308],"game":"both layers, shut","beside":["ab7a39b7","8a63a46b"]},
+    "ab7a39b7": {"says":"round pale knob at the edge, black behind it","no":[2312],"game":"both layers, shut","beside":["9e91a275","7322332d","deea26e4"]}
+  }
+}

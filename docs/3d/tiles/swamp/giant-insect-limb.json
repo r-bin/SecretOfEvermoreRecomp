@@ -1,0 +1,25 @@
+{
+  "says": "The thin jointed limbs of the giant insect, bristles on their outer side: they lie bent beside its head and over its back, and frame the way in at its rear",
+  "is": "fixture",
+  "material": "chitin",
+  "use": "statue",
+  "form": "pipe",
+  "widget": "giant insect",
+  "with": ["swamp/giant-insect-back","swamp/giant-insect-gate"],
+  "biomes": ["swamp"],
+  "rooms": "67",
+  "tiles": {
+    "0530fbdc": {"says":"straight piece across the back, middle","no":[6189],"game":"front layer, over people, shut","beside":["48c7a7c2"]},
+    "0700bbc3": {"says":"last joint but one, a warty edge","no":[6196],"game":"front layer, over people, shut","beside":["a5a6b108","6cbe3725","da653d35","135ea088"]},
+    "09bc44c6": {"says":"underside, rounded, else empty; at the rear it hangs over the way in","no":[6194],"game":"front layer, over people, shut","beside":["98f3d983","b1052575","39a254d8"]},
+    "21cd9835": {"says":"upper side, warts, short bristles","no":[6186],"game":"front layer, over people, shut","beside":["98f3d983","f581b612","b1052575","391276de"]},
+    "48c7a7c2": {"says":"straight piece across the back, its outer end","no":[6188],"game":"front layer, over people, shut","beside":["0530fbdc","b1052575"]},
+    "6cbe3725": {"says":"bristles beside the limb","no":[6191],"game":"front layer, over people, shut","beside":["f9a843b1","0700bbc3"]},
+    "98f3d983": {"says":"underside of the bend, warts","no":[6193],"game":"front layer, over people, shut","beside":["09bc44c6","21cd9835","8fb7a3de","f9a843b1"]},
+    "a5a6b108": {"says":"last joint, its blunt end","no":[6202],"game":"front layer, over people, shut","beside":["0700bbc3","49381b95","06d59ee5"]},
+    "b1052575": {"says":"middle of the bow over the way in at the rear","no":[6187],"game":"front layer, over people, shut","beside":["09bc44c6","21cd9835","48c7a7c2"]},
+    "da653d35": {"says":"thin inner edge, else empty","no":[6197],"game":"both layers, hides people, open and shut","beside":["0700bbc3","f9a843b1"]},
+    "f581b612": {"says":"bend, upper side, bristles","no":[6185],"game":"front layer, over people, shut","beside":["f9a843b1","21cd9835"]},
+    "f9a843b1": {"says":"bend, a round joint","no":[6192],"game":"front layer, hides people, shut","beside":["f581b612","6cbe3725","98f3d983","da653d35"]}
+  }
+}

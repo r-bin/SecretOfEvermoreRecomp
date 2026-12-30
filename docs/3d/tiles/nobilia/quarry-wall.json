@@ -1,0 +1,18 @@
+{
+  "says": "Wall of large dull brown blocks of uneven size, black joints between them, lost in the dark under a beam and along its foot: the palace's front, its halls and cellars",
+  "is": "ground",
+  "material": "stone",
+  "use": "wall",
+  "form": "wall",
+  "with": ["nobilia/stone-arch","antique/ram-horn-column"],
+  "biomes": ["town","indoor","scaffold","garden"],
+  "rooms": "0b 1e 37 4d 73 76",
+  "tiles": {
+    "28df3bf1": {"says":"lighter blocks in three courses","no":[1542],"game":"back layer, shut","beside":["8bc9b77f","55888cdf"]},
+    "55888cdf": {"says":"blocks in uneven courses, two light ones","no":[1543],"game":"back layer, shut","beside":["28df3bf1","fac0cee1"]},
+    "8bc9b77f": {"says":"blocks of different size, one large","no":[1537],"game":"back layer, shut","beside":["28df3bf1","fac0cee1","cd851760"]},
+    "cd851760": {"says":"last blocks before the dark, two upright joints","no":[1578],"game":"back layer, shut","beside":["fe99254d","8bc9b77f"]},
+    "fac0cee1": {"says":"one great block between narrow ones","no":[1538],"game":"back layer, shut","beside":["55888cdf","8bc9b77f","fe99254d"]},
+    "fe99254d": {"says":"last blocks before the dark, a level joint","no":[1579],"game":"back layer, shut","beside":["cd851760","fac0cee1"]}
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "says": "The knee of a hollow leg: a ball of plates as high as two people. Where a path crosses, it spans it like an arch; the way through the leg runs inside it. Both ways one is beneath it and hidden",
+  "is": "canopy",
+  "material": "chitin",
+  "use": "canopy",
+  "form": "hang",
+  "widget": "giant insect",
+  "with": ["swamp/giant-insect-leg","swamp/giant-insect-back","volcano/cracked-rock-floor"],
+  "biomes": ["swamp"],
+  "rooms": "67",
+  "tiles": {
+    "01bdb631": {"says":"upper side, knobs, the torn rim ending in it","no":[6148],"game":"front layer, hides people, open and shut","beside":["fdce0551","9d53134b","6cb3996c"]},
+    "11015009": {"says":"lowest rim beside the spike, hanging into the way","no":[6179],"game":"front layer, hides people, open and shut, only after a change","beside":["1f7de741","16ecb1db"]},
+    "113ca870": {"says":"large plate between folds","no":[6154],"game":"both layers, hides people, open and shut","beside":["516a5702","7f66c585","393ab648","59e15757"]},
+    "16ecb1db": {"says":"spike below the coil, hanging into the way","no":[6178],"game":"front layer, hides people, open and shut","beside":["c10a692c","42baa2c4","11015009"]},
+    "1f7de741": {"says":"coil, left half","no":[6171],"game":"front layer, hides people, open and shut, only after a change","beside":["c10a692c","7b763515","11015009","ef8ba0d3"]},
+    "516a5702": {"says":"round knobs above the coil","no":[6162],"game":"front layer, hides people, open and shut","beside":["ef8ba0d3","c10a692c","113ca870","645c553b"]},
+    "59e15757": {"says":"plates and knobs, upper middle; also on the neck","no":[6155],"game":"both layers, open and shut","beside":["ef8ba0d3","6cb3996c","113ca870"]},
+    "65dcb6e1": {"says":"side towards the leg, long folds","no":[6164],"game":"both layers, hides people, cut across","beside":["7b763515","0e2687ec","fdce0551","ef8ba0d3"]},
+    "7b763515": {"says":"lower side, folds running under","no":[6172],"game":"front layer, hides people, cut across, only after a change","beside":["21ccd60f","1f7de741","65dcb6e1"]},
+    "c10a692c": {"says":"coil with the spike beginning","no":[6170],"game":"front layer, hides people, open and shut","beside":["1f7de741","16ecb1db","516a5702","5bd057e7"]},
+    "ef8ba0d3": {"says":"round knobs, middle; also on the neck","no":[6163],"game":"front layer, hides people, open and shut","beside":["516a5702","1f7de741","65dcb6e1","59e15757"]},
+    "fdce0551": {"says":"side towards the leg, knobs","no":[6156],"game":"front layer, hides people, open and shut","beside":["01bdb631","65dcb6e1"]}
+  }
+}

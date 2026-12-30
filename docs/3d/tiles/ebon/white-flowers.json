@@ -1,0 +1,17 @@
+{
+  "says": "A bush of large white blossoms with violet ones between them, two by two tiles, in troughs, below windows and at corners of the street",
+  "is": "decoration",
+  "material": "flowers",
+  "use": "undergrowth",
+  "form": "ball",
+  "widget": "flowers",
+  "with": ["ebon/flower-trough"],
+  "biomes": ["town"],
+  "rooms": "7b 7c",
+  "tiles": {
+    "1abd6eba": {"says":"blossoms, lower right","no":[6624],"game":"front layer, open and shut","beside":["596e19c1","7dfd8e68"]},
+    "596e19c1": {"says":"blossoms, lower left","no":[6620],"game":"front layer, open and shut","beside":["1abd6eba","5d9cb7dd"]},
+    "5d9cb7dd": {"says":"blossoms, upper left","no":[6619],"game":"front layer, open and shut","beside":["7dfd8e68","596e19c1"]},
+    "7dfd8e68": {"says":"blossoms, upper right, violet at the edge","no":[6622],"game":"front layer, open and shut","beside":["5d9cb7dd","1abd6eba"]}
+  }
+}

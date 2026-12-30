@@ -1,0 +1,19 @@
+{
+  "says": "Paving of the streets: rounded field stones, green-brown with reddish joints, long narrow stones set on a slant between them; dark along the houses",
+  "is": "ground",
+  "material": "stone",
+  "use": "floor",
+  "form": "level",
+  "with": ["nobilia/cobbles","ebon/stone-footing","ebon/flower-trough"],
+  "biomes": ["garden","indoor","town","cave"],
+  "rooms": "10 12 19 1e 4e 5d 5f 62 70 73 74 75 79 7b 7c",
+  "tiles": {
+    "2884ee76": {"says":"round stones in the shade of a house or wall","no":[2689],"game":"back layer, open and shut"},
+    "4fd2ad0f": {"says":"one large round stone, small ones around it","no":[1938],"game":"back layer, open and shut","beside":["5cb9ecf1","f7b89e45"]},
+    "5cb9ecf1": {"says":"two rounded stones, small ones below","no":[1939],"game":"back layer, open and shut","beside":["4fd2ad0f","ebc63e4b"]},
+    "7f800b2d": {"says":"round stones, light ending on a slant, one corner lit","no":[2690],"game":"back layer, open and shut"},
+    "83a30afc": {"says":"shade ending at one side, a lit stone beside it","no":[2693],"game":"back layer, open and shut"},
+    "ebc63e4b": {"says":"stones and one long narrow stone on a slant","no":[1941],"game":"back layer, open and shut","beside":["f7b89e45","5cb9ecf1"]},
+    "f7b89e45": {"says":"large stone, narrow ones on a slant beside it","no":[1940],"game":"back layer, open","beside":["ebc63e4b","4fd2ad0f"]}
+  }
+}

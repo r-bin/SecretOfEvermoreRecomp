@@ -52,9 +52,10 @@ static uint16_t W(const uint8_t *ram, uint32_t a) { return (uint16_t)(ram[a] | r
 
 static void Release(M3dWorld *w)
 {
-    free(w->bg1); free(w->bg2); free(w->collision); free(w->moving);
+    free(w->bg1); free(w->bg2); free(w->collision); free(w->ways); free(w->first); free(w->moving);
     free(w->level); free(w->ground); free(w->over);
-    free(w->tile1); free(w->tile2); free(w->said[0]); free(w->said[1]); free(w->meant); free(w->beside); free(w->pit); free(w->pit_over); free(w->solid); free(w->edged); free(w->relief); free(w->gloom); free(w->marks); free(w->grass); free(w->rays); free(w->unlit); free(w->tinted); free(w->roofed); free(w->hutted); free(w->backing); free(w->plain); free(w->hut_bare);
+    for (int p = 0; p < 4; p++) free(w->own[p]);
+    free(w->tile1); free(w->tile2); free(w->hung); free(w->said[0]); free(w->said[1]); free(w->meant); free(w->beside); free(w->pit); free(w->pit_over); free(w->solid); free(w->edged); free(w->relief); free(w->gloom); free(w->marks); free(w->grass); free(w->changed); free(w->rays); free(w->unlit); free(w->tinted); free(w->roofed); free(w->hutted); free(w->backing); free(w->plain); free(w->hut_bare);
     free(w->walk); free(w->cover); free(w->low); free(w->high); free(w->top); free(w->top_down); free(w->crown); free(w->near_top);
     /* What the caller chose stays, or a room of another size is measured without its water and once more in the next frame. The count goes on: whoever keeps
      * something of a room asks whether it is still the same. */
@@ -72,16 +73,16 @@ static int Resize(M3dWorld *w, int cw, int ch)
     Release(w);
     const size_t cells = (size_t)cw * (size_t)ch, nodes = cells * 16;
     w->cells_w = cw, w->cells_h = ch, w->w = cw * 16, w->h = ch * 16, w->nodes_w = cw * 4, w->nodes_h = ch * 4;
-    w->bg1 = malloc(cells * 2), w->bg2 = malloc(cells * 2), w->collision = malloc(cells * 2), w->moving = calloc(cells, 1);
+    w->bg1 = malloc(cells * 2), w->bg2 = malloc(cells * 2), w->collision = malloc(cells * 2), w->ways = malloc(cells * 2), w->first = malloc(cells * 2), w->moving = calloc(cells, 1);
     w->walk = malloc(nodes), w->cover = malloc(nodes);
     w->low = malloc(nodes * sizeof(float)), w->high = malloc(nodes * sizeof(float)), w->top = malloc(nodes * sizeof(float)), w->top_down = malloc(nodes * sizeof(float)), w->crown = calloc(nodes, sizeof(float));
     w->near_top = malloc(cells * sizeof(float));
     w->level = calloc(nodes, sizeof(float)), w->ground = calloc(nodes, 1), w->over = calloc(nodes, 1);
-    w->tile1 = calloc(cells, sizeof *w->tile1), w->tile2 = calloc(cells, sizeof *w->tile2);
+    w->tile1 = calloc(cells, sizeof *w->tile1), w->tile2 = calloc(cells, sizeof *w->tile2), w->hung = calloc(cells, 1);
     w->said[0] = malloc(nodes * sizeof(float)), w->said[1] = malloc(nodes * sizeof(float));
     w->meant = malloc(nodes), w->beside = calloc(nodes, sizeof *w->beside);
-    w->pit = calloc(nodes, 1), w->pit_over = calloc(nodes, 1), w->solid = calloc(nodes, sizeof *w->solid), w->edged = calloc(nodes, 1), w->relief = calloc(nodes, sizeof *w->relief), w->gloom = calloc(nodes, sizeof *w->gloom), w->marks = calloc(nodes, 1), w->grass = calloc(cells, 1), w->rays = calloc(cells, 1), w->unlit = calloc(cells, sizeof *w->unlit), w->tinted = calloc(nodes, 1), w->roofed = calloc(cells, 1), w->hutted = calloc(cells, 1), w->backing = calloc(cells, 1), w->plain = calloc(nodes, 1), w->hut_bare = calloc(cells, sizeof *w->hut_bare);
-    if (w->pit && w->pit_over && w->solid && w->edged && w->relief && w->gloom && w->marks && w->tinted && w->grass && w->rays && w->unlit && w->roofed && w->hutted && w->backing && w->plain && w->hut_bare && w->meant && w->beside && w->said[0] && w->said[1] && w->tile1 && w->tile2 && w->level && w->ground && w->over && w->bg1 && w->bg2 && w->collision && w->moving && w->walk && w->cover && w->low && w->high && w->top && w->top_down && w->crown && w->near_top) return 1;
+    w->pit = calloc(nodes, 1), w->pit_over = calloc(nodes, 1), w->solid = calloc(nodes, sizeof *w->solid), w->edged = calloc(nodes, 1), w->relief = calloc(nodes, sizeof *w->relief), w->gloom = calloc(nodes, sizeof *w->gloom), w->marks = calloc(nodes, 1), w->grass = calloc(cells, 1), w->changed = calloc(cells, 1), w->rays = calloc(cells, 1), w->unlit = calloc(cells, sizeof *w->unlit), w->tinted = calloc(nodes, 1), w->roofed = calloc(cells, 1), w->hutted = calloc(cells, 1), w->backing = calloc(cells, 1), w->plain = calloc(nodes, 1), w->hut_bare = calloc(cells, sizeof *w->hut_bare);
+    if (w->pit && w->pit_over && w->solid && w->edged && w->relief && w->gloom && w->marks && w->tinted && w->grass && w->changed && w->rays && w->unlit && w->roofed && w->hutted && w->backing && w->plain && w->hut_bare && w->meant && w->beside && w->said[0] && w->said[1] && w->tile1 && w->tile2 && w->hung && w->level && w->ground && w->over && w->bg1 && w->bg2 && w->collision && w->ways && w->first && w->moving && w->walk && w->cover && w->low && w->high && w->top && w->top_down && w->crown && w->near_top) return 1;
     Release(w);
     return 0;
 }
@@ -217,7 +218,8 @@ static int Named(const uint16_t *vram)
 static void NameTiles(M3dWorld *w, int room, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2)
 {
     static const M3dTile *known[2][0x400];
-    static uint8_t looked[2][0x400];
+    static uint8_t looked[2][0x400], hangs[2][0x400];      /* hangs: 1 canopy, 2 draws nothing */
+    static const uint32_t kEmpty = 0xA7B537C5u;      /* the hash of 256 empty dots */
     static int in = -1;
     if (in != room) memset(known, 0, sizeof known), in = room;
     memset(looked, 0, sizeof looked);
@@ -226,7 +228,9 @@ static void NameTiles(M3dWorld *w, int room, const uint16_t *vram, uint32_t tile
         for (int k = 0; k < 2; k++) {
             const uint16_t word = k ? w->bg2[i] : w->bg1[i], slot = word & 0x3FF;
             if (!looked[k][slot]) {
-                const M3dTile *t = M3dTileOf(M3dGraphicHash(vram, k ? tiles2 : tiles1, word));
+                const uint32_t is = M3dGraphicHash(vram, k ? tiles2 : tiles1, word);
+                const M3dTile *t = M3dTileOf(is);
+                hangs[k][slot] = (uint8_t)(is == kEmpty ? 2 : M3dHangs(is) != 0);
                 if (!t) t = s_watch.named[((k ? tiles2 : tiles1) / 16 + slot) & 0x7FF];
                 if (t || !M3dMoves(k ? tiles2 : tiles1, word)) known[k][slot] = t;
                 looked[k][slot] = 1;
@@ -234,6 +238,11 @@ static void NameTiles(M3dWorld *w, int room, const uint16_t *vram, uint32_t tile
             }
             (k ? w->tile2 : w->tile1)[i] = k || !w->apart ? known[k][slot] : NULL;
         }
+    /* A crown is painted on BG2 where nothing is before it, and its body takes the paint from there. */
+    for (int i = 0; i < w->cells_w * w->cells_h; i++) {
+        const int one = hangs[0][w->bg1[i] & 0x3FF], two = hangs[1][w->bg2[i] & 0x3FF];
+        w->hung[i] = (uint8_t)((one == 1 || (one == 2 && two == 1) ? 1 : 0) | (two == 1 ? 2 : 0));
+    }
     WaterBeside(w, w->tile1);
     WaterBeside(w, w->tile2);
 }
@@ -605,6 +614,7 @@ static void ReadRough(const M3dWorld *w, int room, Rough *r, int drawn)
             for (int x = l->x0 / kM3dNode; x < x1 / kM3dNode && x < w->nodes_w; x++) {
                 const int i = y * w->nodes_w + x, cell = (y >> 2) * w->cells_w + (x >> 2);
                 if (l->colours && (!drawn || !w->cover[i] || !(l->colours >> (w->bg1[cell] >> 10 & 7) & 1))) continue;
+                if (drawn && l->kind == kRoughFace && M3dCleared(w, i)) continue;       /* the wall the line speaks of broke */
                 r->kind[i] = l->kind + 1, r->v[i] = l->kind == kRoughFace ? (float)(y1 - y * kM3dNode) : l->v;
             }
     }
@@ -1609,6 +1619,7 @@ static int Measure(M3dWorld *w, int room, const uint16_t *vram, uint32_t tiles1,
     /* A tower drawn from the front: climbing it is no way up into the room, or the sky would be stretched over all its storeys. */
     if (rough.any && rough.kind[0] == kRoughSky + 1) memset(w->level, 0, (size_t)(gw * gh) * sizeof *w->level);
     w->described = M3dShapeRoom(w, room);
+    if (w->described) M3dClearShape(w);
     /* A swamp blocks the way and is no wall. Its floors keep the levels they have without it. */
     for (int i = 0; i < gw * gh; i++) if ((rough.kind[i] == kRoughLow + 1 || rough.kind[i] == kRoughSparks + 1 || rough.kind[i] == kRoughFlat + 1) && !w->walk[i]) w->walk[i] = sunk[i] = 1;
     for (int i = 0; i < gw * gh; i++) if (rough.kind[i] == kRoughFlat + 1) w->level[i] = rough.v[i], rough.v[i] = 0;
@@ -1645,6 +1656,7 @@ static int Measure(M3dWorld *w, int room, const uint16_t *vram, uint32_t tiles1,
     for (int i = 0; w->described && i < gw * gh; i++)
         if (!isnan(w->said[1][i])) w->high[i] = w->cover[i] ? w->said[1][i] : w->low[i], hangs[i] = 0;
     if (!w->apart) Known(w, hangs, cliff > 0);
+    if (!w->apart) M3dClearCover(w, hangs);
     M3dPosts(w, room, hangs);
     /* What goes on under a roof or under leaves (a trunk, a wall, a plant) never comes through them. */
     for (int i = 0; !w->apart && i < gw * gh; i++) if (w->cover[i] && (!w->described || w->terraces || !isnan(w->said[1][i])) && w->low[i] > w->high[i]) w->low[i] = w->high[i];
@@ -1706,6 +1718,7 @@ static int Measure(M3dWorld *w, int room, const uint16_t *vram, uint32_t tiles1,
     free(leaves);
     free(paint);
     if (w->described || w->partly) M3dShapeStands(w, room);
+    M3dTunnels(w);
     w->measured++;
     return 1;
 }
@@ -1724,7 +1737,7 @@ void M3dWorldDump(const M3dWorld *w, const char *file)
         const float at = M3dWorldLevelOn(w, (int)(i % (size_t)w->nodes_w) * kM3dNode + 2, (int)(i / (size_t)w->nodes_w) * kM3dNode + 2, plane);
         fwrite(&at, sizeof at, 1, f);
     }
-    fwrite(w->collision, sizeof *w->collision, (size_t)(w->cells_w * w->cells_h), f);
+    fwrite(w->ways, sizeof *w->ways, (size_t)(w->cells_w * w->cells_h), f);
     fclose(f);
 }
 
@@ -1737,18 +1750,22 @@ static void ReadDots(const uint16_t *vram, uint32_t tiles1, uint32_t tiles2)
     g_m3d_dots.tiles[0] = tiles1, g_m3d_dots.tiles[1] = tiles2, g_m3d_dots.vram = vram;
 }
 
+/* Does the word `is` let somebody through in more places than `was`? */
+static int Frees(uint16_t was, uint16_t is)
+{
+    for (int y = 1; y < 16 && was != is; y += 2)
+        for (int x = 1; x < 16; x += 2) if (SoeCollisionSolid(Blocks(was), x, y) && !SoeCollisionSolid(Blocks(is), x, y)) return 1;
+    return 0;
+}
+
 /* Does a cell let somebody through now, in more places than before? */
 static int Opens(const M3dWorld *w, int cell, uint16_t is)
 {
-    const uint16_t was = w->collision[cell];
-    if (was == is) return 0;
+    if (w->collision[cell] == is) return 0;
     /* What is level floor already becomes nothing else (the desert's hidden doors). */
     int floor = 0;
     for (int k = 0; k < 16; k++) { const int i = (cell / w->cells_w * 4 + (k >> 2)) * w->nodes_w + cell % w->cells_w * 4 + (k & 3); floor += w->ground[i] == kM3dFloor && w->low[i] == w->low[(cell / w->cells_w * w->nodes_w + cell % w->cells_w) * 4]; }
-    if (floor == 16) return 0;
-    for (int y = 1; y < 16; y += 2)
-        for (int x = 1; x < 16; x += 2) if (SoeCollisionSolid(Blocks(was), x, y) && !SoeCollisionSolid(Blocks(is), x, y)) return 1;
-    return 0;
+    return floor != 16 && Frees(w->collision[cell], is);
 }
 
 /* What WRAM says of a cell. */
@@ -1780,11 +1797,26 @@ int M3dWorldUpdate(M3dWorld *w, int room, const uint8_t *wram, const uint16_t *v
         near += (painted || Opens(w, i, c.way)) && x + 16 > w->soon[0] && y + 16 > w->soon[1] && x < w->soon[2] && y < w->soon[3];
     }
     /* A script that shuts a way behind somebody changes no picture, so it changes no shape either: rock does not grow out of a painted floor. One that
-     * opens a way does: somebody walks there now. With many other tiles it is another map, not a script. */
+     * opens a way does: somebody walks there now. With many other tiles it is another map, not a script. Whoever comes in after that finds the way shut, and the same floor. */
     const int same = w->room == room && other * 8 < cw * ch;
     /* Nobody sees it: it can wait. Measuring takes the time of several frames, and one time does for all that changes until somebody comes near. */
     const int later = w->room == room && !near;
     w->why.painted = w->why.opened = 0;
+    static uint8_t news[0x8000];
+    for (int i = 0; same && !later && i < cw * ch; i++) {
+        const M3dCell c = CellNow(endless, wram, map_w, ch, i % cw, i / cw);
+        news[i] = w->bg1[i] != c.one || w->bg2[i] != c.two ? 1 : c.way != w->collision[i] ? 2 : 0;
+    }
+    for (int i = 0; i < cw * ch; i++) w->ways[i] = CellNow(endless, wram, map_w, ch, i % cw, i / cw).way;
+    if (!same && !later) {
+        memcpy(w->collision, w->ways, (size_t)(cw * ch) * sizeof *w->ways), memcpy(w->first, w->ways, (size_t)(cw * ch) * sizeof *w->ways);
+        if (!endless) M3dChanged(wram, cw, ch, w->changed, w->first);
+        for (int i = 0; i < cw * ch; i++) {
+            if (w->changed[i] == kM3dOther) w->collision[i] = w->first[i];
+            news[i] = w->ways[i] == w->collision[i] || Frees(w->collision[i], w->ways[i]) ? 0 : 2;
+        }
+    } else if (!later && !endless) M3dChanged(wram, cw, ch, w->changed, w->first);
+    if (!later) M3dShutToo(w, news);
     uint32_t hash = 0x811C9DC5u;
     for (int i = 0; i < cw * ch; i++) {
         if (!later) {
@@ -1792,7 +1824,7 @@ int M3dWorldUpdate(M3dWorld *w, int room, const uint8_t *wram, const uint16_t *v
             const int painted = w->bg1[i] != c.one || w->bg2[i] != c.two, opened = !painted && Opens(w, i, c.way);
             if (same && painted) w->why.painted++, w->why.at = i;
             if (same && opened) w->why.opened++, w->why.at = i;
-            if (!same || painted || opened) w->collision[i] = c.way;
+            if (same ? news[i] == 1 || opened : news[i] != 2) w->collision[i] = c.way;
             w->grass[i] = c.stamp < cut;
             w->bg1[i] = c.one, w->bg2[i] = c.two;
         }
@@ -1820,6 +1852,8 @@ int M3dWorldUpdate(M3dWorld *w, int room, const uint8_t *wram, const uint16_t *v
     if (w->room != room || parted || w->news || w->had_water != w->water) memcpy(first_vram, vram, sizeof first_vram), memcpy(first_cgram, cgram, sizeof first_cgram);
     w->again = same;
     w->room = room;      /* half of what is asked meanwhile looks its lines up by it */
+    memcpy(w->first, w->collision, (size_t)(cw * ch) * sizeof *w->first);
+    if (!endless) M3dChanged(wram, cw, ch, w->changed, w->first);
     ReadDots(first_vram, tiles1, tiles2);
     const int measured = Measure(w, room, first_vram, tiles1, tiles2, first_cgram);
     g_m3d_dots.vram = NULL;

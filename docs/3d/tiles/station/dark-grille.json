@@ -1,0 +1,19 @@
+{
+  "says": "A grille of thick pale metal bars, three by two dark square holes to a tile and a half, set upright into walls, gates and the fronts of boxes",
+  "is": "ground",
+  "material": "metal",
+  "use": "wall",
+  "form": "lattice",
+  "widget": "grille",
+  "with": ["station/riveted-wall","station/plate-floor"],
+  "biomes": ["indoor","picture"],
+  "rooms": "43 46 49 4a 54 61 73 7e",
+  "tiles": {
+    "1cf454bb": {"says":"left half, uppermost row under a pale ledge","no":[4781],"game":"back layer, open and shut","beside":["ce371e8e","9b310da7"]},
+    "78686d9c": {"says":"right half, lowest row, the frame’s foot","no":[4797],"game":"back layer, open and shut","beside":["81db182a","82b59bd1"]},
+    "81db182a": {"says":"left half, lowest row, the frame’s foot","no":[4796],"game":"back layer, open and shut","beside":["78686d9c","9b310da7"]},
+    "82b59bd1": {"says":"right half, two rows of holes","no":[4789],"game":"back layer, open and shut","beside":["9b310da7","ce371e8e","78686d9c"]},
+    "9b310da7": {"says":"left half, two rows of holes","no":[4788],"game":"back layer, open and shut","beside":["82b59bd1","1cf454bb","81db182a"]},
+    "ce371e8e": {"says":"right half, uppermost row under a pale ledge","no":[4782],"game":"back layer, open and shut","beside":["1cf454bb","82b59bd1"]}
+  }
+}

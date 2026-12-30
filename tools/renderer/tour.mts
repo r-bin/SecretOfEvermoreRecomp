@@ -13,13 +13,13 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { measure } from './heights.mts';
-import { LAB, STATES, each, planeAt, putThere, run } from './lab.mts';
+import { LAB, STATES, each, planeAt, putThere, run, cellsAt } from './lab.mts';
 import { png, unpng } from './shots.mts';
 import { places } from './survey.mts';
 import { heed } from './lock.mts';
 
 const WAIT = 150, EVERY = 5;       // frames: what the view needs to come to rest; pictures drawn in between
-type At = { x: number; y: number; plane?: number };
+type At = { x: number; y: number; plane?: number; cells?: number[] };
 
 /** Those that lie furthest from each other, so that a few of them show most of the room. */
 export function spread(all: At[], n: number): At[] {
@@ -35,7 +35,7 @@ export function tourScript(at: At[], wait = WAIT): { script: string; frames: num
     const script = ['turbo on'], frames: number[] = [];
     let now = 1;
     for (const p of at) {
-        const put = putThere(p.x, p.y, p.plane), lead = 1 + 6 + put.length * 3 + 1;      // what the commands before the wait take
+        const put = putThere(p.x, p.y, p.plane, p.cells), lead = 1 + 6 + put.length * 3 + 1;      // what the commands before the wait take
         script.push('loadstate 0', 'wait 5', ...put, `wait ${wait}`);
         frames.push(Math.floor((now + lead + wait - EVERY) / EVERY) * EVERY);
         now += lead + wait;
@@ -77,7 +77,7 @@ async function main(argv: string[]): Promise<void> {
         }
         if (!at.length) { console.log(`${room}: nowhere to stand`); return; }
         at.sort((a, b) => a.y - b.y || a.x - b.x);
-        const { script, frames } = tourScript(at.map(p => ({ ...p, plane: p.plane ?? planeAt(room, p.x, p.y) })), +(opt.wait ?? WAIT));
+        const { script, frames } = tourScript(at.map(p => ({ ...p, plane: p.plane ?? planeAt(room, p.x, p.y), cells: cellsAt(room, p.x, p.y) })), +(opt.wait ?? WAIT));
         const from = await run({ name: `tour-${room}`, state: join(STATES, `${room}.sav`), script, timeout: 60000 + 30000 * at.length,
             env: { SOE_MAPS3D_EVERY: String(EVERY), SOE_MAPS3D_SHOT_FRAMES: frames.join(','), SOE_MAPS3D_SEED: '7', ...(opt.view ? { SOE_MAPS3D_VIEW: opt.view } : {}) } });
         const shots = readdirSync(join(from, 'shot')), log = readFileSync(join(from, 'run.log'), 'utf8'), pics: { w: number; h: number; data: Buffer }[] = [], said: string[] = [];

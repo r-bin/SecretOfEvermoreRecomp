@@ -1,0 +1,18 @@
+{
+  "says": "A thin trunk standing in the water that carries a bridge: two arms fork up to it, moss and rope hang from them",
+  "is": "fixture",
+  "material": "wood",
+  "use": "support",
+  "form": "round",
+  "widget": "post of a bridge",
+  "with": ["swamp/plank-bridge","swamp/water"],
+  "biomes": ["swamp"],
+  "rooms": "01 65",
+  "tiles": {
+    "708d8ef4": {"says":"fork: the trunk, an arm leaving it","form":"round","no":[6020],"game":"both layers, open and shut","beside":["fad3324d","854bb260"]},
+    "854bb260": {"says":"trunk","no":[6024],"game":"front layer, over people, shut","beside":["98a9b67e","708d8ef4"]},
+    "98a9b67e": {"says":"foot of the trunk, rings of water","no":[135],"game":"front layer, over people, shut","beside":["854bb260"]},
+    "cd4be72a": {"says":"arm rising to the beam, moss hanging from it","form":"card","no":[6023],"game":"both layers, open and shut","beside":["fad3324d"]},
+    "fad3324d": {"says":"trunk right below the beam, an arm beside it","form":"round","no":[6016],"game":"both layers, open and shut","beside":["cd4be72a","708d8ef4"]}
+  }
+}

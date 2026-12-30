@@ -1,0 +1,16 @@
+{
+  "says": "Where paving or the deck of a bridge ends in the open ground: cracked slabs, gaps, single pieces thinning out; one walks over them",
+  "is": "ground",
+  "material": "stone",
+  "use": "floor",
+  "form": "level",
+  "with": ["woods/stone-bridge"],
+  "biomes": ["coast","forest"],
+  "rooms": "04 07 1f",
+  "tiles": {
+    "1ab2f7a2": {"says":"single slabs, many gaps","no":[549],"game":"front layer, open","beside":["4b938c68","ad392b57","335c4378","5f560180"]},
+    "4b938c68": {"says":"slabs with wide dark cracks, small gaps","no":[550],"game":"front layer, open and shut","beside":["5f560180","1ab2f7a2"]},
+    "5f560180": {"says":"rounded blocks with wide gaps between them","no":[546],"game":"front layer, open and shut","beside":["4b938c68","ad392b57","1ab2f7a2"]},
+    "ad392b57": {"says":"the last few pieces, mostly open","no":[545],"game":"front layer, open","beside":["5f560180","1ab2f7a2"]}
+  }
+}

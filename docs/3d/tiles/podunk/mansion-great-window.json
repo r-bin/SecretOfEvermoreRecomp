@@ -1,0 +1,21 @@
+{
+  "says": "The great stepped window of the upper floor: large square panes in a dark grid, an even upright face of glass",
+  "is": "ground",
+  "material": "glass",
+  "use": "window",
+  "form": "wall",
+  "widget": "mansion",
+  "with": ["podunk/mansion-gable","podunk/mansion-balcony","podunk/mansion-wall"],
+  "biomes": ["town"],
+  "rooms": "02 03",
+  "tiles": {
+    "1341e335": {"says":"lit pane, one half broken up by a jagged reflection","material":"light","use":"light","no":[415],"game":"front layer, open","beside":["328e24d7","165a30c5"]},
+    "1c9e5815": {"says":"pane of the upper half, light, in its frame","no":[368],"game":"back layer, open","beside":["14ad5d9a"]},
+    "328e24d7": {"says":"lit pane, the lower part cut off by a slanting reflection","material":"light","use":"light","no":[431],"game":"front layer, open","beside":["1341e335"]},
+    "6f4f8f6c": {"says":"lowest pane, at its foot the first tip of the balcony's pattern","form":"wall, level","no":[463],"game":"back layer, open","beside":["f0f0d794"]},
+    "70721d82": {"says":"pane of the lower half, dark, in its frame","no":[331],"game":"back layer, open","beside":["c6b50b87"]},
+    "c6b50b87": {"says":"dark pane with a lighter strip at its foot, above a step of the wall","no":[350],"game":"back layer, over people, open","beside":["924d54e3","70721d82"]},
+    "c76823ac": {"says":"dark hole with a jagged rim where panes are broken, a quarter of it; also in the tall windows","material":"shadow","no":[475],"game":"front layer, people stand before it, open","beside":["61eecc1f"]},
+    "d8c86f45": {"says":"a lit pane laid over a dark one, flickers","material":"light","use":"light","no":[454,455],"game":"front layer, open, moves","beside":["165a30c5"]}
+  }
+}

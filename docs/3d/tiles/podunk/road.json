@@ -1,0 +1,27 @@
+{
+  "says": "Dark dotted asphalt of the street with the marks painted on it: parking bays, a crossing, worn lines",
+  "is": "ground",
+  "material": "stone",
+  "use": "floor",
+  "form": "level",
+  "with": ["podunk/pavement"],
+  "biomes": ["town"],
+  "rooms": "02 03 31 32",
+  "tiles": {
+    "0480b51a": {"says":"plain asphalt, dotted, grey","no":[464],"game":"back layer, open"},
+    "1e3693f7": {"says":"worn black line along the street, a gap rubbed into it","no":[4131],"game":"back layer, open","beside":["7bc38232"]},
+    "26e7700e": {"says":"yellow line of a parking bay, running along the kerb","no":[4130],"game":"back layer, open","beside":["f80cc1d4"]},
+    "5f5fc2d2": {"says":"worn black line down the side street, crumbling away","no":[4135],"game":"back layer, open","beside":["9565ab6e"]},
+    "7bc38232": {"says":"worn black line along the street","no":[4132],"game":"back layer, open","beside":["1e3693f7"]},
+    "9565ab6e": {"says":"worn black line down the side street","no":[4128],"game":"back layer, open","beside":["5f5fc2d2"]},
+    "9e8ae022": {"says":"broad worn stop line, its ragged end","no":[4122],"game":"back layer, open","beside":["b8964fc3"]},
+    "a9fc5599": {"says":"one stripe of the crossing, lower part","no":[4133],"game":"back layer, open","beside":["bac481c3"]},
+    "b8964fc3": {"says":"broad worn stop line, middle","no":[4123],"game":"back layer, open","beside":["9e8ae022","d4488400"]},
+    "bac481c3": {"says":"one stripe of the crossing, upper part","no":[4121],"game":"back layer, open","beside":["a9fc5599"]},
+    "d4488400": {"says":"broad worn stop line, its other end","no":[4124],"game":"back layer, open","beside":["b8964fc3"]},
+    "d4eda286": {"says":"plain asphalt, dotted, dark green by night","no":[413],"game":"back layer, open"},
+    "d7de8007": {"says":"yellow line of a parking bay in the side street, its corner","no":[4127],"game":"back layer, open","beside":["e12c737a","92a18ef3"]},
+    "e12c737a": {"says":"yellow line of a parking bay in the side street, running down","no":[4134],"game":"back layer, open","beside":["d7de8007"]},
+    "f80cc1d4": {"says":"yellow line of a parking bay, its corner","no":[4129],"game":"back layer, open","beside":["26e7700e"]}
+  }
+}

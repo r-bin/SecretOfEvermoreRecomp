@@ -1,0 +1,17 @@
+{
+  "says": "Food and drink on tables and shelves, each as large as one tile: a dish heaped with fruit, a green bottle with a blue mug beside it",
+  "is": "decoration",
+  "material": "food",
+  "use": "food",
+  "form": "ball",
+  "widget": "food",
+  "with": ["keep/laid-table","keep/plank-table"],
+  "biomes": ["indoor"],
+  "rooms": "0e 0f 6f 71 7d",
+  "tiles": {
+    "059a5d28": {"says":"dish with red fruit, grapes and yellow ones","no":[6553],"game":"front layer, shut","beside":["618362a1"]},
+    "618362a1": {"says":"green bottle half full, a blue mug, open behind","material":"glass","use":"container","form":"round","no":[1874],"game":"front layer, shut","beside":["a88d6298","059a5d28","b8661e9e"]},
+    "8d9511ba": {"says":"green bottle half full, a blue mug, on the white cloth","material":"glass","use":"container","form":"round","no":[6557],"game":"front layer, shut"},
+    "b8661e9e": {"says":"bowl of grey metal full of green and red pieces, a small brown cup behind it, open round them","no":[1873],"game":"front layer, shut","beside":["618362a1"]}
+  }
+}

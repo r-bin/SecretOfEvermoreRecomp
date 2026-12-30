@@ -1,0 +1,13 @@
+{
+  "says": "A small dark bowl with a pale rim and something in it, a spoon leaning on the rim, one tile large, on the floor of huts and cabins",
+  "is": "decoration",
+  "material": "clay",
+  "use": "container",
+  "form": "round",
+  "widget": "bowl",
+  "biomes": ["forest","cave","indoor"],
+  "rooms": "2f 30 51",
+  "tiles": {
+    "8627722c": {"says":"the whole bowl","no":[3808],"game":"front layer, open and shut"}
+  }
+}

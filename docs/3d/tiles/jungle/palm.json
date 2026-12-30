@@ -1,0 +1,27 @@
+{
+  "says": "A palm: a crown of long feathered fronds four tiles wide that hang down on all sides, on a leaning trunk of overlapping scales; people vanish under the crown",
+  "is": "canopy",
+  "material": "leaves",
+  "use": "canopy",
+  "form": "hang",
+  "widget": "palm",
+  "with": ["jungle/thicket","jungle/earth-floor"],
+  "biomes": ["desert","jungle"],
+  "rooms": "1b 25",
+  "tiles": {
+    "1014de6b": {"says":"crown, upper right, tips of the fronds, open above","no":[2784],"game":"front layer, hides people, open and shut","beside":["86848463","54c9d707"]},
+    "1a5ef6ba": {"says":"last tip of a frond at the right, mostly open","no":[2792],"game":"front layer, hides people, open and shut","beside":["f4eb3273","86848463"]},
+    "54c9d707": {"says":"crown, top, right of the middle","no":[2781],"game":"front layer, hides people, open and shut","beside":["f328ec11","a32d1609","1014de6b"]},
+    "86848463": {"says":"crown, right side, frond tips","no":[2788],"game":"front layer, hides people, open and shut","beside":["1014de6b","a32d1609","1a5ef6ba"]},
+    "86f1593a": {"says":"dark underside of the crown, mostly open","no":[2790],"game":"front layer, hides people, open and shut","beside":["e18c10ba","f4eb3273","cfa2787e"]},
+    "87ed728c": {"says":"trunk, upper part, scales one over the other","is":"fixture","material":"bark","use":"tree","form":"round","no":[2793],"game":"front layer, hides people, open and shut","beside":["f4eb3273","8cc71b68"]},
+    "8a893abf": {"says":"crown, upper left, tips of the fronds, open above","no":[2783],"game":"front layer, hides people, open and shut","beside":["f328ec11","a0bde2d2"]},
+    "8cc71b68": {"says":"foot of the trunk on the ground","is":"fixture","material":"bark","use":"tree","form":"round","no":[2795],"game":"both layers, over people, shut","beside":["87ed728c"]},
+    "a0bde2d2": {"says":"crown, left side, two fronds hanging","no":[2787],"game":"front layer, hides people, open and shut","beside":["e18c10ba","cfa2787e","8a893abf"]},
+    "a32d1609": {"says":"crown, fronds right of the middle","no":[2785],"game":"front layer, hides people, open and shut","beside":["54c9d707","e18c10ba","f4eb3273","86848463"]},
+    "cfa2787e": {"says":"last tip of a frond hanging down at the left","no":[2791],"game":"front layer, hides people, open and shut","beside":["a0bde2d2","86f1593a"]},
+    "e18c10ba": {"says":"crown, fronds left of the middle, the trunk’s top in their shade","no":[2786],"game":"front layer, hides people, open and shut","beside":["f328ec11","a32d1609","a0bde2d2","86f1593a"]},
+    "f328ec11": {"says":"crown, top, left of the middle","no":[2782],"game":"front layer, hides people, open and shut","beside":["54c9d707","e18c10ba","8a893abf"]},
+    "f4eb3273": {"says":"dark underside of the crown, the trunk coming out of it","no":[2789],"game":"front layer, hides people, open and shut","beside":["a32d1609","86f1593a","1a5ef6ba","87ed728c"]}
+  }
+}

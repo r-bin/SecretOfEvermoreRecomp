@@ -1,0 +1,17 @@
+{
+  "says": "A squat copper stove with a lobed top, a grate in front and short feet; its lower half also serves as the cabin of a flying machine",
+  "is": "fixture",
+  "material": "metal",
+  "use": "machine",
+  "form": "round",
+  "widget": "stove",
+  "with": ["works/flying-machine"],
+  "biomes": ["indoor"],
+  "rooms": "14",
+  "tiles": {
+    "5fde290f": {"says":"belly with half of the grate and a foot","no":[2236],"game":"front layer, over people, shut","beside":["bcc9632a","c41db4a0"]},
+    "6258afc7": {"says":"lobed top, half","no":[2234],"game":"front layer, over people, shut","beside":["c41db4a0","bcc9632a"]},
+    "bcc9632a": {"says":"belly with half of the grate and a foot","no":[2237],"game":"front layer, over people, shut","beside":["5fde290f","6258afc7"]},
+    "c41db4a0": {"says":"lobed top, half","no":[2233],"game":"front layer, over people, shut","beside":["6258afc7","5fde290f"]}
+  }
+}

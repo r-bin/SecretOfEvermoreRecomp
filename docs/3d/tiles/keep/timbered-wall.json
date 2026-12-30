@@ -1,0 +1,30 @@
+{
+  "says": "Inner wall of a house of the middle ages: rough grey plaster, before it a timber post let into the wall with two braces that spread under the roof",
+  "is": "ground",
+  "material": "plaster",
+  "use": "wall",
+  "form": "wall",
+  "widget": "timbered wall",
+  "with": ["keep/house-wall-top","keep/plank-floor","keep/house-window"],
+  "biomes": ["indoor","scaffold"],
+  "rooms": "0c 37 7d",
+  "tiles": {
+    "052b40cc": {"says":"head of the post, right half with a brace, shade under the roof","no":[1676],"game":"back layer, shut","beside":["e199402a","355a0aa0"]},
+    "0db7d653": {"says":"plain plaster, darker blotches in one corner","no":[1685],"game":"back layer, shut","beside":["cff14d1f"]},
+    "1427ff3d": {"says":"last bit of the post’s foot in one corner, over the floor","material":"wood","use":"support","no":[1729],"game":"front layer, open","beside":["91aa2c72"]},
+    "1d685120": {"says":"plaster in even deep shade, the light beginning in one corner","no":[1677],"game":"both layers, shut"},
+    "355a0aa0": {"says":"right brace joins the post","no":[1682],"game":"back layer, shut","beside":["052b40cc","4ca766f1","561d5ec5"]},
+    "4ca766f1": {"says":"left brace joins the post","no":[1681],"game":"back layer, shut","beside":["e199402a","355a0aa0","b27c1e10"]},
+    "519ecc25": {"says":"plain plaster, darker blotches","no":[1693],"game":"back layer, shut","beside":["bd2769a1","d0fb0e3f"]},
+    "561d5ec5": {"says":"post, right half, plaster beside it","no":[1689],"game":"back layer, shut","beside":["355a0aa0","b27c1e10","56db1393"]},
+    "56db1393": {"says":"foot of wall and post, right half, dark towards the floor","no":[1696],"game":"back layer, shut","beside":["561d5ec5","917c1cba"]},
+    "917c1cba": {"says":"foot of wall and post, left half, dark towards the floor","no":[1695],"game":"back layer, shut","beside":["b27c1e10","56db1393"]},
+    "91aa2c72": {"says":"last bit of the post’s foot in one corner, over the floor","material":"wood","use":"support","no":[1728],"game":"front layer, open","beside":["1427ff3d"]},
+    "b27c1e10": {"says":"post, left half, plaster beside it","no":[1688],"game":"back layer, shut","beside":["4ca766f1","561d5ec5","917c1cba"]},
+    "bd2769a1": {"says":"plain plaster in soft blotches","no":[1692],"game":"back layer, shut","beside":["519ecc25","d453b024"]},
+    "cff14d1f": {"says":"plain plaster, a few darker blotches along one side","no":[1686],"game":"both layers, shut","beside":["0db7d653"]},
+    "d0fb0e3f": {"says":"plain plaster, pale blotches","no":[1700],"game":"back layer, shut","beside":["d453b024","519ecc25"]},
+    "d453b024": {"says":"plaster under the roof or, upside down, at the foot, brown shade along one edge","no":[1699],"game":"back layer, shut","beside":["d0fb0e3f","bd2769a1"]},
+    "e199402a": {"says":"head of the post, left half with a brace, shade under the roof","no":[1675],"game":"back layer, shut","beside":["052b40cc","4ca766f1"]}
+  }
+}

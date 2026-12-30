@@ -1,0 +1,24 @@
+{
+  "says": "Dark cobbled floor of the temple halls, in places under smooth old plaster",
+  "is": "ground",
+  "material": "stone",
+  "use": "floor",
+  "form": "level",
+  "biomes": ["indoor"],
+  "rooms": "23 24 28 29 2a 2c 2d 55 56 5f",
+  "tiles": {
+    "4a33155d": {"says":"edge of the shade, upright, cobbles beside it","no":[3271],"game":"back layer, open and shut"},
+    "55b6b4b6": {"says":"smooth dark floor, its ragged end over the cobbles","no":[3545],"game":"front layer, open"},
+    "5697e265": {"says":"cobbles","no":[3246],"game":"back layer, open and shut","form":"level, wall"},
+    "64b6ee9d": {"says":"cobbles with crumbs of brick at the edge","no":[3546],"game":"back layer, open and shut"},
+    "6666c46b": {"says":"smooth dark floor in the shade, the darkest","no":[3272],"game":"back layer, open and shut","beside":["8c819a54"]},
+    "7dc85b78": {"says":"smooth dark floor in the shade, thin joints","no":[3270],"game":"back layer, open and shut"},
+    "8c819a54": {"says":"corner of the shade, cobbles on a slant beside it","no":[3258],"game":"back layer, open and shut","beside":["6666c46b"]},
+    "8fb9c1d7": {"says":"cobbles, upper half of a torch's light, a dark smear and lumps above it","no":[3256],"game":"back layer, open"},
+    "9e20738b": {"says":"smooth dark floor, thin joints","no":[3253],"game":"back layer, open and shut"},
+    "cf5d6c97": {"says":"cobbles, upper half of the light a torch throws on them","no":[3274],"game":"back layer, open and shut, moves","beside":["fc22a0d5"]},
+    "e7127c75": {"says":"cobbles, upper half of the light a torch throws on them","no":[3273],"game":"back layer, open and shut, moves","beside":["eefdc0fa"]},
+    "eefdc0fa": {"says":"cobbles, lower half of the light a torch throws on them","no":[3275],"game":"back layer, open and shut, moves","beside":["e7127c75"]},
+    "fc22a0d5": {"says":"cobbles, lower half of the light a torch throws on them","no":[3276],"game":"back layer, open and shut, moves","beside":["cf5d6c97"]}
+  }
+}

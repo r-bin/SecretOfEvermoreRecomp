@@ -1,0 +1,21 @@
+{
+  "says": "Two bald figures of stone that sit back to back with their knees drawn up, on a bracket above the front door",
+  "is": "fixture",
+  "material": "stone",
+  "use": "statue",
+  "form": "round",
+  "widget": "twin figures",
+  "with": ["podunk/mansion-door","podunk/mansion-cornice","podunk/winged-figures"],
+  "biomes": ["town"],
+  "rooms": "02 03",
+  "tiles": {
+    "0ce48d58": {"says":"top of the knee, a few dots","no":[330],"game":"front layer, people stand before it, open","beside":["74a778dc","67292cb7"]},
+    "4f94d0f8": {"says":"top of the bracket, pale, with the figures' shadow on it","is":"ground","use":"support","form":"top","no":[300],"game":"back layer, open"},
+    "5ac5e7a0": {"says":"head and shoulder","no":[321],"game":"front layer, people stand before it, open","beside":["422235bc","74a778dc"]},
+    "5d434c24": {"says":"pointed lower end of the bracket, hangs above the door: one walks beneath it","is":"canopy","use":"canopy","form":"hang","no":[316],"game":"front layer, hides people, open"},
+    "67292cb7": {"says":"bent knee, outer side","no":[338],"game":"front layer, hides people, open","beside":["0ce48d58","6e99d0f2","fb338f8a"]},
+    "6e99d0f2": {"says":"thigh and foot on the bracket","no":[337],"game":"front layer, hides people, open","beside":["74a778dc","67292cb7"]},
+    "74a778dc": {"says":"folded arm and flank","no":[329],"game":"front layer, people stand before it, open","beside":["5ac5e7a0","0ce48d58","6e99d0f2"]},
+    "fb338f8a": {"says":"lower leg, tapering against the wall","no":[346],"game":"front layer, hides people, open","beside":["67292cb7"]}
+  }
+}

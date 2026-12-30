@@ -1,0 +1,25 @@
+{
+  "says": "A large framed shop window with a still life of goods in slanting light, a price card in some",
+  "is": "ground",
+  "material": "glass",
+  "use": "window",
+  "form": "wall",
+  "widget": "shop window",
+  "with": ["podunk/shop-front","podunk/light-brick-wall"],
+  "biomes": ["town"],
+  "rooms": "31 32",
+  "tiles": {
+    "10d23504": {"says":"narrow one with a sale card: upper corner","no":[3904],"game":"back layer, open","beside":["2e9034da","fc4364f9"]},
+    "1f5184a6": {"says":"wide one: lower corner","no":[4032],"game":"back layer, open","beside":["3f8945d3","262323d3","449a89a4","eda8baea"]},
+    "23cc00dd": {"says":"wide one: middle, upper half","no":[3922],"game":"back layer, open and shut","beside":["262323d3","e84ff8d4","3f8945d3","fa5dbb9a"]},
+    "262323d3": {"says":"wide one: upper corner","no":[3921],"game":"back layer, open and shut","beside":["23cc00dd","1f5184a6","eae60860","e4fee1c9"]},
+    "2e9034da": {"says":"narrow one with a sale card: lower corner","no":[3911],"game":"back layer, open","beside":["10d23504","c2d231b8"]},
+    "3f8945d3": {"says":"wide one: middle, lower half","no":[4033],"game":"back layer, open","beside":["1f5184a6","23cc00dd","7562ec93"]},
+    "7562ec93": {"says":"wide one: other lower corner","no":[3931],"game":"back layer, open","beside":["e84ff8d4","7a894b18","3f8945d3","00d8550b"]},
+    "7a894b18": {"says":"wide one with a price card: the card, goods","no":[3930],"game":"back layer, open and shut","beside":["d265d574","7562ec93","23cc00dd"]},
+    "c2d231b8": {"says":"narrow one with a sale card: other lower corner with the card","no":[3912],"game":"back layer, open","beside":["2e9034da","fc4364f9","f661703f","d1950512"]},
+    "d265d574": {"says":"wide one with a price card: lower corner","no":[3929],"game":"back layer, open","beside":["7a894b18","578ae10d","262323d3","5a7fc66d"]},
+    "e84ff8d4": {"says":"wide one: other upper corner, two bright glints","no":[3923],"game":"back layer, open","beside":["23cc00dd","7562ec93","de7b46aa","9fffdaaf"]},
+    "fc4364f9": {"says":"narrow one with a sale card: other upper corner, two bright glints","no":[4097],"game":"back layer, open","beside":["290a4709","10d23504","c2d231b8"]}
+  }
+}

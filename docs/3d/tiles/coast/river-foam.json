@@ -1,0 +1,23 @@
+{
+  "says": "A blue river just before it falls: foam drawn out into long white streaks",
+  "is": "fixture",
+  "material": "water",
+  "use": "water",
+  "form": "water",
+  "with": ["coast/waterfall"],
+  "biomes": ["picture"],
+  "rooms": "53",
+  "tiles": {
+    "0e447d35": {"says":"white foam breaking up into blue below","no":[5413],"game":"both layers, open","beside":["dd745a01","b31add61","56e4662a","35071d7c"]},
+    "35071d7c": {"says":"white foam, dots along the top","no":[5412],"game":"both layers, open","beside":["0e447d35","b31add61","ed90273b","94bfc9c8"]},
+    "3dd9d2a1": {"says":"streak of foam, its frayed end","no":[5381],"game":"both layers, open","beside":["706619a2"]},
+    "46dd80f7": {"says":"blue with a last row of foam dots","no":[5404],"game":"back layer, open","beside":["56e4662a","d7ea359c","dd745a01"]},
+    "56e4662a": {"says":"foam above, blue below","no":[5403],"game":"back layer, open","beside":["46dd80f7","94bfc9c8","0e447d35"]},
+    "706619a2": {"says":"streak of foam, thick middle","no":[5382],"game":"both layers, open","beside":["7d305f23","3dd9d2a1"]},
+    "7d305f23": {"says":"streak of foam, its beginning","no":[5383],"game":"both layers, open","beside":["706619a2","d7ea359c"]},
+    "94bfc9c8": {"says":"foam with two blue tongues from the right","no":[5402],"game":"back layer, open","beside":["56e4662a","35071d7c"]},
+    "b31add61": {"says":"white foam, a few dots","no":[5408],"game":"both layers, open","beside":["0e447d35","35071d7c","7dd4103b"]},
+    "d7ea359c": {"says":"blue with a thin broken streak","no":[5384],"game":"both layers, open","beside":["7d305f23","46dd80f7"]},
+    "dd745a01": {"says":"blue with foam tongues from the left","no":[5414],"game":"both layers, open","beside":["0e447d35","46dd80f7"]}
+  }
+}

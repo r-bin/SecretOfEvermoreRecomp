@@ -1,0 +1,40 @@
+{
+  "says": "A great machine like a head, four tiles wide and nine high: a glowing dome over a mouth of bright ribs, a tall glass bottle at each side, a green body with dark roots below that end in lamps",
+  "is": "fixture",
+  "material": "metal",
+  "use": "machine",
+  "form": "wall",
+  "widget": "great machine",
+  "with": ["station/shutter","station/wall-fan","station/plate-floor"],
+  "biomes": ["indoor","picture"],
+  "rooms": "46 47 49 54 61",
+  "tiles": {
+    "0636be7d": {"says":"the glowing dome, one half","form":"ball","no":[4949],"game":"back layer, shut","beside":["37c7d5d9","dec7fde9"]},
+    "07612212": {"says":"dark roots below the body, lamps at their ends","form":"card","no":[4939,5114,5115,5116],"game":"front layer, people stand before it, open and shut, moves","beside":["8f25681c","14e35716","0cb33bc1","366ccc43"]},
+    "0cb33bc1": {"says":"outer root with its lamp","form":"card","no":[4938],"game":"front layer, people stand before it, open and shut","beside":["c396649d","07612212"]},
+    "130e175a": {"says":"glass bottle beside the dome, its round head","material":"glass","form":"round","no":[4947],"game":"front layer, shut","beside":["b1bdce87"]},
+    "14e35716": {"says":"root with a round lamp at its end, a second lamp at the edge","use":"light","form":"card","material":"light","no":[4964],"game":"front layer, people stand before it, open and shut, moves","beside":["e611df3b","07612212"]},
+    "1bbe9506": {"says":"root with a round lamp at its end, its light just fading","use":"light","form":"card","material":"light","no":[4965],"game":"front layer, people stand before it, open and shut, moves","beside":["c07f14cc","07612212"]},
+    "2fca1053": {"says":"green housing over the dome, one half, a pale moulding above","no":[4946],"game":"back layer, shut"},
+    "366ccc43": {"says":"last ends of the roots, a round lamp on the floor's height","form":"card","no":[4941],"game":"front layer, people stand before it, open and shut","beside":["c396649d","07612212"]},
+    "37c7d5d9": {"says":"bright ribs below the dome, upper row, one half","no":[4952],"game":"both layers, shut","beside":["0636be7d","7c253318","8ed8b345"]},
+    "79de0849": {"says":"ribbed foot under the bottle, three shining rings","form":"round","no":[4953],"game":"front layer, over people, shut","beside":["b1bdce87","7382cf8d","07612212"]},
+    "7c253318": {"says":"bright ribs, long lower ones, one half","no":[4955],"game":"both layers, shut","beside":["d6476a7a","37c7d5d9","a8f35299"]},
+    "82678427": {"says":"green body, its lower outer edge on a slant","no":[4956],"game":"front layer, people stand before it, open and shut","beside":["8f25681c"]},
+    "8f25681c": {"says":"outer root on a thin stalk, a lamp at its end","use":"light","form":"card","material":"light","no":[4958],"game":"front layer, people stand before it, open and shut, moves","beside":["e611df3b","07612212","82678427"]},
+    "a8f35299": {"says":"black hollow behind the bottle, its rounded lower end","form":"opening","no":[4954],"game":"back layer, shut","beside":["8ed8b345","7c253318"]},
+    "aa6d2f56": {"says":"outer root on a thin stalk, its lamp at its brightest","use":"light","form":"card","material":"light","no":[4959],"game":"front layer, people stand before it, open and shut, moves","beside":["c07f14cc","07612212"]},
+    "b1bdce87": {"says":"glass bottle, its lower end in a dark socket","material":"glass","form":"round","no":[4950],"game":"both layers, shut","beside":["79de0849","130e175a"]},
+    "c07f14cc": {"says":"only the edge of a lamp, dimmer; upside down it stands on top of an engine","use":"light","form":"card","material":"light","no":[4962],"game":"front layer, people stand before it, open and shut, moves","beside":["aa6d2f56","1bbe9506"]},
+    "c396649d": {"says":"only the edge of the outermost lamp","form":"card","no":[4940],"game":"front layer, people stand before it, open and shut","beside":["0cb33bc1","366ccc43"]},
+    "d6476a7a": {"says":"green body below the ribs, one half","no":[4957],"game":"both layers, shut","beside":["7c253318"]},
+    "dec7fde9": {"says":"black hollow behind the bottle, its rounded upper end; seen only once the bottle is gone","form":"opening","no":[4948],"game":"back layer, shut, only after a change","beside":["e27abf08","8ed8b345","0636be7d"]},
+    "e27abf08": {"says":"green housing beside the dome, outer piece, a pale moulding above","no":[4945],"game":"back layer, shut, only after a change","beside":["dec7fde9","1dfc5d9b"]},
+    "e611df3b": {"says":"only the edge of a lamp from the next root; upside down it stands on top of an engine","use":"light","form":"card","material":"light","no":[4961],"game":"front layer, people stand before it, open, moves","beside":["8f25681c","14e35716"]}
+  },
+  "frames": {
+    "44118390": "8f25681c",
+    "725a57dc": "14e35716",
+    "b67ddf68": "e611df3b"
+  }
+}

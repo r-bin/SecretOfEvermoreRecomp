@@ -1,0 +1,20 @@
+{
+  "says": "A worn stone figure of a bearded man in a long robe, one tile wide and three high, on a pedestal before the temple's walls and in niches",
+  "is": "fixture",
+  "material": "stone",
+  "use": "statue",
+  "form": "round",
+  "widget": "statue",
+  "with": ["antique/temple-wall"],
+  "biomes": ["indoor","forest"],
+  "rooms": "29 2d 2f",
+  "tiles": {
+    "1eb6146d": {"says":"chest, folds of the robe and the hand that gathers them","no":[3598],"game":"front layer, shut","beside":["22f1254d","54a9476c"]},
+    "22f1254d": {"says":"bearded head and shoulders","no":[3594],"game":"front layer, hides people, shut","beside":["1eb6146d"]},
+    "54a9476c": {"says":"hem of the robe and feet on the edge of the pedestal","no":[3603],"game":"front layer, shut","beside":["f0800da1","1eb6146d"]},
+    "b76a8352": {"says":"head and shoulders alone: a figure further south that looks over the edge of a wall","no":[3597],"game":"front layer, hides people, open"},
+    "eee71172": {"says":"only the elbow that stands out at the side","no":[3729],"game":"front layer, over people, shut"},
+    "f0072b29": {"says":"a figure with its head bowed: head and chest in one","no":[3599],"game":"front layer, shut"},
+    "f0800da1": {"says":"pedestal, a dark carved front","form":"box","no":[3607],"game":"front layer, shut","beside":["54a9476c"]}
+  }
+}

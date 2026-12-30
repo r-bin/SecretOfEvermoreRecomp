@@ -1,0 +1,19 @@
+{
+  "says": "The face of a beast carved in dark stone, four tiles wide, on a slab with level grooves let into the cave wall: round ears, hollow eyes, an open mouth with pointed teeth",
+  "is": "fixture",
+  "material": "stone",
+  "use": "statue",
+  "form": "wall",
+  "widget": "stone face",
+  "with": ["cave/rock-wall"],
+  "biomes": ["cave"],
+  "rooms": "2e",
+  "tiles": {
+    "07a7b21b": {"says":"ear, outer half, the slab behind it","no":[3738],"game":"front layer, over people, shut","beside":["8be249c6","f70da788"]},
+    "0d5984de": {"says":"eye, the raised lip and the upper teeth","no":[3743],"game":"front layer, over people, shut","beside":["8be249c6","f70da788","194a80b0"]},
+    "194a80b0": {"says":"lower lip and chin, dark streaks running down from it","no":[3747],"game":"front layer, over people, shut","beside":["0d5984de","22c44260"]},
+    "22c44260": {"says":"jaw, dark streaks running down from it","no":[3746],"game":"front layer, over people, shut","beside":["f70da788","194a80b0"]},
+    "8be249c6": {"says":"inner side of the ear and the brow","no":[3739],"game":"front layer, over people, shut","beside":["07a7b21b","0d5984de"]},
+    "f70da788": {"says":"cheek and outer corner of the eye","no":[3742],"game":"front layer, over people, shut","beside":["07a7b21b","0d5984de","22c44260"]}
+  }
+}

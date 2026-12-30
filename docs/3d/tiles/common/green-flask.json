@@ -1,0 +1,13 @@
+{
+  "says": "A small round-bellied glass flask with a stopper and something green in it, as large as one tile, on the floor or on a counter",
+  "is": "decoration",
+  "material": "glass",
+  "use": "container",
+  "form": "round",
+  "widget": "flask",
+  "biomes": ["cave"],
+  "rooms": "30",
+  "tiles": {
+    "7cf3ebe1": {"says":"whole flask","no":[3854],"game":"front layer, shut"}
+  }
+}

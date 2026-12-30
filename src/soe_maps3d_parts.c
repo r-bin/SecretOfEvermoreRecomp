@@ -4,7 +4,7 @@
  *   bone      floors, walls, rock: the shape a room is judged by
  *   adorns    a flower, a hide on the floor, something that hangs on a wall: nobody walks into it
  *   widget    a gourd, a hut, a table, a torch, a painted animal: it stands in the room and is in the way
- *   roofs     leaves and cloth over our heads
+ *   roofs     leaves and cloth over our heads: the graphics docs/3d/tiles/ calls canopy (M3dHangs), whatever body they have become
  *
  * Bodies of their own say it while they are built (M3dModel.now). What is only a bump in the two sheets is told by its node's class,
  * and the game's own collision decides which of the two it is: a thing one walks into is a widget. Where that is wrong a room's
@@ -68,6 +68,13 @@ int M3dLoose(const M3dWorld *w, int x0, int y0, int x1, int y1)
 
 static int IsThing(int surface) { return surface == kM3dThing || surface == kM3dDecor || surface == kM3dCreature || surface == kM3dGlow || surface == kM3dFixture; }
 
+static int CellOf(const M3dWorld *w, int node) { return (node / w->nodes_w >> 2) * w->cells_w + (node % w->nodes_w >> 2); }
+/* Is what one sees at a node of this layer canopy? docs/3d/tiles/ says so of every graphic there is; w->over and w->ground only guess by what hangs in the air, and a house's roof does too. */
+static int Hangs(const M3dWorld *w, int layer, int i)
+{
+    return !(layer && !w->cover[i]) && w->hung[CellOf(w, i)] >> !layer & 1;
+}
+
 /* Nodes of one layer that hang together and are things, as one body each: widget where it is in somebody's way, a floor being beside it; else it only adorns. What lies
  * flat is paint: a hide, a stain. Water, a pit, the stone a hall is stamped into and a plateau are the room's own shape, whatever tiles they are painted with. */
 static void Bodies(const M3dWorld *w, int layer)
@@ -80,7 +87,8 @@ static void Bodies(const M3dWorld *w, int layer)
     uint8_t *out = s.node[layer];
 #define KIND(i) ((layer && !w->cover[i]) || !IsThing(is[i]) || (w->halls && w->marks[i] & (kM3dStone | kM3dNowhere)) || top[i] - w->level[i] < -3 ? kNone : top[i] - w->level[i] > 3 ? kStands : is[i] == kM3dFixture ? kNone : kFlat)
     memset(out, 0, (size_t)n);
-    for (int i = 0; i < n; i++) if ((!layer || w->cover[i]) && is[i] == kM3dCanopy) out[i] = kM3dRoofs;
+    if (layer && w->apart) return;      /* a sheet that drifts over the room: Name says what it is */
+    for (int i = 0; i < n; i++) if (Hangs(w, layer, i)) out[i] = kM3dRoofs;
     for (int first = 0; first < n; first++) {
         const int kind = KIND(first);
         if (out[first] || kind == kNone) continue;
@@ -195,21 +203,28 @@ static void Name(const M3dWorld *w, M3dModel *m)
             if (*part == kM3dUnsaid) {
                 const int sheet = mesh->texture == 1, at = NodeAt(w, x, row);
                 *part = kM3dBone;
-                if (mesh->texture < 2 && at >= 0 && s.node[sheet][at]) *part = s.node[sheet][at];
-                else {      /* the side of a thing, or where the sheet climbs up to it: the upper corners lie on that thing's border */
+                if (sheet && w->apart) *part = kM3dRoofs;      /* leaves that scroll by themselves hang over all of it, whatever their graphics are elsewhere */
+                else if (mesh->texture < 2 && at >= 0 && s.node[sheet][at]) *part = s.node[sheet][at];
+                else {      /* the side of a thing, or where the sheet climbs up to it: the upper corners lie on that thing's border. A wall behind a crown is none of its sides */
                     const M3dVertex *top = v[0].y >= v[1].y && v[0].y >= v[2].y ? v : v[1].y >= v[2].y ? v + 1 : v + 2;
                     const float low = fminf(v[0].y, fminf(v[1].y, v[2].y));
                     for (int side = -1; side <= 1 && top->y - low > 2 && *part == kM3dBone; side += 2)
                         for (int k2 = 0; k2 < 4 && *part == kM3dBone; k2++) {
                             const int l = k2 & 1, on = NodeAt(w, top->x + (float)(2 * side), top->z - top->y + (k2 & 2 ? 1 : -1));
-                            if (on >= 0 && s.node[l][on] && (!l || w->cover[on]) && fabsf((l ? w->high : w->low)[on] - top->y) < 6) *part = s.node[l][on];
+                            if (on >= 0 && s.node[l][on] && (s.node[l][on] != kM3dRoofs || l == sheet) && (!l || w->cover[on]) && fabsf((l ? w->high : w->low)[on] - top->y) < 6) *part = s.node[l][on];
                         }
                 }
             }
+            /* A crown that became a body of its own, or a face somebody made: what is painted on it says that it hangs. The front layer keeps its graphic where the body took the paint away (cover is 0). */
+            if (mesh->texture == 3 || mesh->texture == 7) {
+                const int at = NodeAt(w, x, row);
+                if (at >= 0 && ((!w->apart && w->hung[CellOf(w, at)] & 1) || Hangs(w, w->cover[at] && !w->apart, at))) *part = kM3dRoofs;
+            }
             const int said = speaks ? Said(w->room, x, row) : 0;
             if (!said) continue;
-            /* The rectangle round a widget has floor in it too. */
+            /* The rectangle round a wall has the awning over it too, and the one round a widget has floor. */
             const int at = NodeAt(w, x, row);
+            if (*part == kM3dRoofs && at >= 0 && w->hung[CellOf(w, at)]) continue;
             const float y = (v[0].y + v[1].y + v[2].y) / 3;
             if (said == kM3dWidget && mesh->texture < 2 && at >= 0 && w->walk[at] && fabsf(y - w->level[at]) < 2) continue;
             *part = (uint8_t)said;
@@ -217,21 +232,24 @@ static void Name(const M3dWorld *w, M3dModel *m)
     }
 }
 
-void M3dPartsFind(const M3dWorld *w, M3dModel *m, M3dPartShow adorns, M3dPartShow widgets)
+void M3dPartsFind(const M3dWorld *w, M3dModel *m, M3dShow show)
 {
-    const int was = (int)m->hidden, fresh = !m->named;
-    m->hidden = (adorns == kM3dPartHidden ? 1u << kM3dAdorns | 1u << kM3dRoofs : 0) | (widgets == kM3dPartHidden ? 1u << kM3dWidget : 0);
-    if (!m->vertices || (w && !Memory(w))) { m->hidden = 0; return; }
+    const unsigned was = m->hidden | m->glass;
+    const int fresh = !m->named;
+    m->hidden = (show.adorns == kM3dPartHidden ? 1u << kM3dAdorns : 0) | (show.widgets == kM3dPartHidden ? 1u << kM3dWidget : 0) | (show.roofs == kM3dPartHidden ? 1u << kM3dRoofs : 0);
+    m->glass = show.roofs == kM3dPartMarked ? 1u << kM3dRoofs : 0;
+    if (!m->vertices || (w && !Memory(w))) { m->hidden = m->glass = 0; return; }
     if (fresh) {
         if (w) Name(w, m);
         else for (int k = 0; k < m->vertices / 3; k++) if (m->part[k] == kM3dUnsaid) m->part[k] = kM3dBone;
         m->named = m->vertices, m->named_meshes = m->meshes;
     }
-    if (!fresh && was == (int)m->hidden) return;
+    const unsigned off = m->hidden | m->glass;       /* the floor goes on under both */
+    if (!fresh && was == off) return;
     m->vertices = m->named, m->meshes = m->named_meshes;
-    for (int i = 0; !(w && w->flat) && m->hidden && i < m->named_meshes; i++) {
+    for (int i = 0; !(w && w->flat) && off && i < m->named_meshes; i++) {
         if (w && m->mesh[i].texture) continue;
-        for (int k = m->mesh[i].first; k < m->mesh[i].first + m->mesh[i].count; k += 3) if (m->hidden >> m->part[k / 3] & 1 && (w || m->part[k / 3] == kM3dAdorns)) Plug(w, m, k, m->mesh[i].texture);
+        for (int k = m->mesh[i].first; k < m->mesh[i].first + m->mesh[i].count; k += 3) if (off >> m->part[k / 3] & 1 && (w || m->part[k / 3] == kM3dAdorns)) Plug(w, m, k, m->mesh[i].texture);
     }
 }
 
@@ -242,11 +260,11 @@ static uint32_t Shaded(uint32_t c, float k)
     return out;
 }
 
-void M3dPartsTone(const M3dWorld *w, M3dModel *m, int bones, M3dPartShow adorns, M3dPartShow widgets, uint64_t stamp)
+void M3dPartsTone(const M3dWorld *w, M3dModel *m, int bones, M3dShow show, uint64_t stamp)
 {
-    const uint64_t now = ((stamp * 32 + (uint64_t)adorns * 8 + (uint64_t)widgets * 2 + (uint64_t)(bones != 0)) << 1 | 1) + (uint64_t)m->vertices * 0x9E3779B97F4A7C15u;
+    const uint64_t now = ((stamp * 64 + (uint64_t)(((show.adorns * kM3dPartShows + show.widgets) * kM3dPartShows + show.roofs) * 2 + (bones != 0))) << 1 | 1) + (uint64_t)m->vertices * 0x9E3779B97F4A7C15u;
     m->tone = NULL;
-    if (!bones && adorns == kM3dPartNormal && widgets == kM3dPartNormal) return;
+    if (!bones && show.adorns == kM3dPartNormal && show.widgets == kM3dPartNormal && show.roofs == kM3dPartNormal) return;
     if (m->vertices / 3 > s.tones) {
         free(s.tone), s.tone = malloc((size_t)m->vertices / 3 * sizeof *s.tone), s.tones = s.tone ? m->vertices / 3 : 0, s.toned = 0;
         if (!s.tones) return;
@@ -257,7 +275,7 @@ void M3dPartsTone(const M3dWorld *w, M3dModel *m, int bones, M3dPartShow adorns,
     for (int i = 0; i < m->vertices / 3; i++) {
         float n[3] = { 0, 1, 0 };
         const M3dVertex *v = &m->vertex[3 * i];
-        const int part = m->part[i], mark = part == kM3dAdorns || part == kM3dRoofs ? adorns == kM3dPartMarked : part == kM3dWidget && widgets == kM3dPartMarked;
+        const int part = m->part[i], mark = (part == kM3dAdorns ? show.adorns : part == kM3dRoofs ? show.roofs : part == kM3dWidget ? show.widgets : kM3dPartNormal) == kM3dPartMarked;
         const float angle = M3dAngleOf(v, n);
         /* A light from the south-west, so that the two sides of a corner differ. */
         const float light = 0.62f + 0.16f * n[1] + 0.32f * fmaxf(0, n[2]) - 0.14f * n[0];

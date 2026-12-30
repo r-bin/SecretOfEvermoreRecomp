@@ -1,0 +1,17 @@
+{
+  "says": "A dark stone way, two slabs wide, that pushes itself out from the broken edge over the chasm",
+  "is": "ground",
+  "material": "stone",
+  "use": "bridge",
+  "form": "level",
+  "widget": "sliding bridge",
+  "with": ["antique/broken-edge"],
+  "biomes": ["indoor"],
+  "rooms": "24 29 2d",
+  "tiles": {
+    "1a53c230": {"says":"right slab, first row, a line across its far end","no":[3287],"game":"both layers, open"},
+    "32123468": {"says":"right slab, pitted","no":[3285],"game":"both layers, open and shut"},
+    "728de84c": {"says":"left slab, first row, a line across its far end","no":[3286],"game":"both layers, open"},
+    "abf84e9e": {"says":"left slab with its lit edge, pitted","no":[3284],"game":"both layers, open and shut"}
+  }
+}

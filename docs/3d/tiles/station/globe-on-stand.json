@@ -1,0 +1,16 @@
+{
+  "says": "A globe of two shells with claws on a round metal foot; it opens and shows a light",
+  "is": "fixture",
+  "material": "metal",
+  "use": "machine",
+  "form": "round",
+  "widget": "globe on a stand",
+  "biomes": ["indoor"],
+  "rooms": "00 42 44 46 47",
+  "tiles": {
+    "09f815ba": {"says":"upper half, the shells nearly shut","no":[19],"game":"front layer, shut"},
+    "43d9e6f6": {"says":"upper half, the shells standing open, the light between them","no":[18],"game":"front layer, shut"},
+    "79048e24": {"says":"upper half shut, one side: a dark claw, light on the shell","no":[17],"game":"front layer, shut","beside":["d34c1b64"]},
+    "d34c1b64": {"says":"lower half, one side: the round foot","no":[20],"game":"front layer, shut, only after a change","beside":["79048e24"]}
+  }
+}

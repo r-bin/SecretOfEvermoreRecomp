@@ -1,0 +1,15 @@
+{
+  "says": "Sky after sunset behind a skyline: dark blue above, dissolving in dots into green-blue, paler band by band down to a light blue horizon",
+  "is": "ground",
+  "material": "air",
+  "use": "picture",
+  "form": "far",
+  "with": ["picture/title-letters"],
+  "biomes": ["picture"],
+  "rooms": "61",
+  "tiles": {
+    "d9a18589": {"says":"level bands of grey-blue, paler downwards","no":[5851],"game":"back layer, open","beside":["d9e81326","f10a64c5"]},
+    "d9e81326": {"says":"dark blue dissolving in loose dots into dull green-blue","no":[5848],"game":"back layer, open","beside":["d9a18589"]},
+    "f10a64c5": {"says":"level bands of light blue, the palest at the horizon","no":[5854],"game":"back layer, open","beside":["d9a18589"]}
+  }
+}

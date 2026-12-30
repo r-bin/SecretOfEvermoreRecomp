@@ -1,0 +1,20 @@
+{
+  "says": "Many narrow bright green leaves adrift on the water, close together like a carpet",
+  "is": "decoration",
+  "material": "leaves",
+  "use": "ornament",
+  "form": "level",
+  "with": ["swamp/water"],
+  "biomes": ["swamp"],
+  "rooms": "01 65",
+  "tiles": {
+    "21be04d0": {"says":"corner of the carpet, a few leaves below","no":[217],"game":"back layer, shut","beside":["fb671691","932fa738","a770f717"]},
+    "45bb8542": {"says":"edge of the carpet, thin above","no":[232],"game":"back layer, shut","beside":["fb671691"]},
+    "909b50b8": {"says":"edge of the carpet on a slant","no":[226],"game":"back layer, shut","beside":["932fa738","fb671691"]},
+    "932fa738": {"says":"lower corner of the carpet","no":[225],"game":"back layer, shut","beside":["fb671691","909b50b8","21be04d0"]},
+    "99d122d5": {"says":"two single leaves","no":[233],"game":"back layer, shut"},
+    "a770f717": {"says":"lower edge of the carpet, a strip of water below","no":[218],"game":"back layer, shut","beside":["21be04d0"]},
+    "fb671691": {"says":"the carpet, closed","no":[239],"game":"back layer, shut","beside":["21be04d0","932fa738","909b50b8","45bb8542"]},
+    "fcace349": {"says":"three single leaves","no":[238],"game":"back layer, shut"}
+  }
+}

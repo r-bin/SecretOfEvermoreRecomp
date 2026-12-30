@@ -1,0 +1,17 @@
+{
+  "says": "Small window with four panes in a moulded wooden frame, a ledge above and a panel below the sill, two by two tiles; in dormers, wagons and the stern of a wreck",
+  "is": "ground",
+  "material": "glass",
+  "use": "window",
+  "form": "wall",
+  "widget": "window",
+  "with": ["ebon/gable-roof","ebon/plaster-wall","ebon/carved-oak-frame","works/ship-hull"],
+  "biomes": ["town","coast"],
+  "rooms": "39 62 68 70 7b 7c",
+  "tiles": {
+    "60d1817e": {"says":"lower panes, sill and panel, left half","no":[4344],"game":"front layer, over people, shut","beside":["f0d538ff","7f1436c9"]},
+    "7f1436c9": {"says":"upper panes and the ledge, left half","no":[4341],"game":"front layer, people stand before it, shut","beside":["e59f930c","60d1817e","e192dfcf","3ad6f3f0"]},
+    "e59f930c": {"says":"upper panes and the ledge, right half","no":[4342],"game":"front layer, people stand before it, shut","beside":["7f1436c9","f0d538ff","73680181","d0372c47"]},
+    "f0d538ff": {"says":"lower panes, sill and panel, right half","no":[4345],"game":"front layer, over people, shut","beside":["60d1817e","e59f930c"]}
+  }
+}

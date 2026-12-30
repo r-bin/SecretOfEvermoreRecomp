@@ -7,7 +7,8 @@ description: Describe rooms of the game for the 3D maps mod, a batch at a time, 
 
 A description says what each part of a room is and how high it stands. Two files per room in `out/renderer/rooms/<room>/`: `things.json` (the five classes,
 [classes.md](../../../docs/3d/classes.md)) and `shape.json` (floors, walls, roofs, [shape-language.md](../../../docs/3d/shape-language.md)).
-They exist on **one machine only** and are not in git (they are traced from the game's maps); two generated tables carry them into the game.
+They are traced from the game's maps, so they stay on **one machine**, out of git; two generated tables carry them into the game. What a room is, in words and with coordinates, is public: `docs/3d/rooms/<room>/`
+(owner, 2026-12-30). So is what each drawing is: [docs/3d/tiles/](../../../docs/3d/tiles/README.md). No picture, map or tile of the game in either.
 
 `<everscript>` below is a built everscript-vscode checkout.
 
@@ -16,6 +17,8 @@ They exist on **one machine only** and are not in git (they are traced from the 
 1. **Choose.** `node tools/renderer/rooms/rooms.mts status`, then *Next* in [progress.md](../../../docs/3d/progress.md): what the owner is
    playing first, then the rooms that explain the most tiles. Take rooms that share drawings together.
 2. **Pictures.** `node tools/renderer/rooms/rooms.mts look <room ...> --from <everscript>`. It lists what other rooms already described: paste it.
+   Then what the game itself knows: `node tools/renderer/tunnels.mts <room>` (who walks over whom), `objects.mts <room>` (which tiles a gate, a bridge, a wall turns into), `tiles.mts <room>@<x>,<y>,<w>,<h>` (what each
+   drawing is and how it has to stand). Give all three to the personas: they need not guess what is written down.
 3. **Separate.** Persona `map-separator`, one per room (large rooms alone). Give it the room, the owner's rules that apply, and the names of known things.
 4. **Judge.** Persona `map-3d-judge`, always a fresh one. Fails go back to the separator with its list, twice at most.
 5. **Model.** Persona `map-modeller`, then `rooms.mts build` and open `player.png` and `model-<part>.png` yourself.
@@ -26,7 +29,7 @@ They exist on **one machine only** and are not in git (they are traced from the 
    node tools/renderer/lab.mts build
    ```
 7. **In the game.** `lab.mts go`, `look` (three to five places per room: each floor, each house from behind, each shore) and `flat`: skill `maps3d` §3-4.
-   Then `node tools/renderer/passages.mts <room>` and, indoors, `boxes.mts <room>`; a room of a recorded scene also `scenes.mts record`.
+   Then `node tools/renderer/passages.mts <room>`, `tunnels.mts <room>` (the Boy on top and beneath), `objects.mts check <room>` (every state of every object) and, indoors, `boxes.mts <room>`; a room of a recorded scene also `scenes.mts record`.
    Repair the description by hand where it is a few numbers; do not send an agent for them.
 8. **Finish.** `rooms.mts archive <topic> <room ...>`, rows in [progress.md](../../../docs/3d/progress.md), commit the two `.inc` files with the docs,
    push, `lab.mts play`.
@@ -41,6 +44,9 @@ The owner drew these; the full list with places is [owner-rules.md](../../../doc
 - **The skeleton decides whether a room is a 5,** not the paint: [bones.md](../../../docs/renderer/bones.md), *What a five looks like here*.
 - **Indoors a room is a hollow box:** the southern wall is as high as the northern one, though 2D shows only a strip of it. `boxes.mts` measures it ([halls.md](../../../docs/renderer/halls.md)).
 - **Doors, arches, crossings and hidden ways keep their floor** from one side to the other: `stand` floors first, then what is over them. `passages.mts` finds the ones that do not.
+- **A room is all its states.** A stamp turns tiles into others and the room is made of tiles: describe the ground behind a gate and under a bridge as well, and never say with a wall of `shape.json` alone what an object can take away ([objects.md](../../../docs/3d/objects.md)).
+- **Tunnels are in the data,** not in the eye: plane and *pass through* of each cell ([tunnels.md](../../../docs/3d/tunnels.md)). Over: a deck and a floor below it, 24 dots apart. Below: one level floor from mouth to mouth.
+- **Canopy** is what one walks beneath and is hidden by. Look with `--canopy hidden`, then `marked`: what is gone or turquoise must be exactly that, and the ground beneath it whole.
 - **A walled place is two outlines:** the inner one is the floor, the outer one the walls' top. Side walls are trapezoids between them.
 - **The southern wall and every house have `lift`,** so the floor goes on behind and whoever stands there is hidden.
 - **Statues stand on solid blocks** (`deep`, `lid`), pits and wells are cylinders from one ellipse, a tree is one thing.

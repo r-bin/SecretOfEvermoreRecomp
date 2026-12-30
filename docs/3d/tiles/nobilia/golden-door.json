@@ -1,0 +1,19 @@
+{
+  "says": "A door of two wings covered with golden scrolls on dark ground, between golden bars, in a round arch; one of them stands open",
+  "is": "fixture",
+  "material": "gold",
+  "use": "door",
+  "form": "opening",
+  "widget": "golden door",
+  "with": ["nobilia/palace-front","nobilia/palace-steps"],
+  "biomes": ["town"],
+  "rooms": "0b",
+  "tiles": {
+    "6113bbba": {"says":"open wing, lowest end of the bar at its hinge","no":[1610],"game":"back layer, shut","beside":["6b2f515b","a07f3c82"]},
+    "6b2f515b": {"says":"open wing, only the golden bar at its hinge","no":[1602],"game":"back layer, shut","beside":["7fc62450","6113bbba"]},
+    "76a14795": {"says":"shut wings: scrolls, the bars in the middle","no":[1601],"game":"back layer, shut","beside":["8b590127"]},
+    "7fc62450": {"says":"open wing, scrolls between the bars","no":[1603],"game":"back layer, shut","beside":["6b2f515b","a07f3c82"]},
+    "8b590127": {"says":"shut wing, only the thin golden bar at its edge","no":[1600],"game":"back layer, shut","beside":["76a14795"]},
+    "a07f3c82": {"says":"open wing, its lower edge on a slant, dark floor below","no":[1611],"game":"back layer, cut across","beside":["8216fb3a","7fc62450","6113bbba"]}
+  }
+}

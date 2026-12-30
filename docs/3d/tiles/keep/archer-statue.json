@@ -1,0 +1,16 @@
+{
+  "says": "A winged child with a drawn bow, in pale stone, on a dark carved post as high as a man; one stands at each side of a doorway",
+  "is": "fixture",
+  "material": "stone",
+  "use": "statue",
+  "form": "round",
+  "widget": "statue",
+  "with": ["ebon/carved-oak-frame","keep/board-floor"],
+  "biomes": ["indoor"],
+  "rooms": "7d",
+  "tiles": {
+    "9a258912": {"says":"neck and shoulders of the post","material":"wood","use":"support","no":[6662],"game":"front layer, over people, shut","beside":["bf99740d","c1e8097b"]},
+    "bf99740d": {"says":"the child with wings and bow","no":[6661],"game":"front layer, over people, shut","beside":["9a258912"]},
+    "c1e8097b": {"says":"body of the post with carved leaves, its foot on the floor","material":"wood","use":"support","no":[6663],"game":"front layer, shut","beside":["9a258912"]}
+  }
+}

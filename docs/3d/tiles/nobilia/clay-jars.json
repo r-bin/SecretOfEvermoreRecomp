@@ -1,0 +1,16 @@
+{
+  "says": "Slate-blue clay vessels: tall pointed jars with two handles, one and a half tiles high, and small cups in threes, standing at stalls and house doors",
+  "is": "decoration",
+  "material": "clay",
+  "use": "container",
+  "form": "round",
+  "widget": "jar",
+  "with": ["nobilia/plank-counter","nobilia/house-front"],
+  "biomes": ["town","indoor"],
+  "rooms": "0a 0c 1c",
+  "tiles": {
+    "1c6bac14": {"says":"mouth and two handles of a tall jar","no":[1456],"game":"front layer, open and shut","beside":["314e262d"]},
+    "314e262d": {"says":"belly of a tall jar, running to a point","no":[1460],"game":"front layer, shut","beside":["1c6bac14"]},
+    "82ca5f5d": {"says":"three small cups close together","no":[1427],"game":"front layer, shut"}
+  }
+}

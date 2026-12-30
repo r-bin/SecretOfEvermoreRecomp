@@ -1,0 +1,17 @@
+{
+  "says": "Sprigs and leaves of the hedges, lying or sprouting in the lawn before them",
+  "is": "ground",
+  "material": "leaves",
+  "use": "hedge",
+  "form": "level",
+  "with": ["woods/hedge","woods/garden-lawn"],
+  "biomes": ["garden"],
+  "rooms": "19 6c 76",
+  "tiles": {
+    "03efb334": {"says":"light sprig lying across, on the front layer","no":[2641],"game":"front layer, open"},
+    "88f8168e": {"says":"light sprig lying across the lawn","no":[2677],"game":"back layer, open"},
+    "9cae83af": {"says":"small sprout with light leaves to all sides, on the front layer","no":[2686],"game":"front layer, open"},
+    "e809431a": {"says":"thin dark roots and twigs reaching out over the lawn, many","no":[2678],"game":"back layer, open"},
+    "fdb3051b": {"says":"thin dark roots and twigs reaching out over the lawn, a few","no":[2685],"game":"back layer, open"}
+  }
+}

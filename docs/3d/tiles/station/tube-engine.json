@@ -1,0 +1,20 @@
+{
+  "says": "An engine that sits astride a glass tube, or on a cabin’s wall: a wide dark funnel on top, ribbed hoses hanging from it over a pale plate",
+  "is": "fixture",
+  "material": "metal",
+  "use": "machine",
+  "form": "round",
+  "widget": "tube engine",
+  "with": ["station/steel-bottles","station/arched-hoses","station/glass-tube"],
+  "biomes": ["indoor","scaffold"],
+  "rooms": "46 47 48 49 54",
+  "tiles": {
+    "41165610": {"says":"top of a hose where it bows over, beside the funnel","no":[4991],"game":"front layer, hides people, open and shut","beside":["6c46f255","e33b8fc6"]},
+    "6c46f255": {"says":"dark plate beside the funnel, a hose in its lower corner","form":"wall","no":[4993],"game":"front layer, hides people, open and shut","beside":["41165610","a95e1d26","c3d25a6c"]},
+    "78a466a0": {"says":"pale plate, the curled end of a hose, half of a thin upright one","form":"wall","no":[4994],"game":"front layer, over people, shut","beside":["c3d25a6c","a95e1d26","783ff336"]},
+    "a95e1d26": {"says":"body of the funnel, one half, a hose springing from it; over a tube running north one walks beneath it","no":[4992],"game":"front layer, hides people, open and shut","beside":["e33b8fc6","6c46f255","78a466a0"]},
+    "c3d25a6c": {"says":"pale plate, a thick ribbed hose hanging down before it","form":"wall","no":[4995],"game":"front layer, over people, shut","beside":["78a466a0","6c46f255","91384cd3"]},
+    "ddce6af5": {"says":"foot of the funnel on its plate, a shining level moulding below, open beneath","form":"wall","no":[4942],"game":"front layer, hides people, open and shut","beside":["e7f201ff","afa16399"]},
+    "e33b8fc6": {"says":"upper rim of the funnel, one half; over a tube running north one walks beneath it","no":[4990],"game":"front layer, hides people, open and shut","beside":["a95e1d26","41165610"]}
+  }
+}

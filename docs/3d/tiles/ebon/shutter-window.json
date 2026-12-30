@@ -1,0 +1,19 @@
+{
+  "says": "Window with two columns of thick bluish panes between short oak boards, a rail with pegs above and below; stacked it makes windows up to five tiles high",
+  "is": "ground",
+  "material": "wood",
+  "use": "window",
+  "form": "wall",
+  "widget": "window",
+  "with": ["ebon/timber-frame","ebon/plaster-wall"],
+  "biomes": ["town"],
+  "rooms": "62 7b 7c",
+  "tiles": {
+    "09829d05": {"says":"panes and boards, left half","no":[5893],"game":"both layers, shut","beside":["ad4f25ae","7ba75319","19b4dd92"]},
+    "19b4dd92": {"says":"upper rail with one column of panes, left half","no":[5890],"game":"both layers, shut","beside":["65027115","09829d05"]},
+    "65027115": {"says":"upper rail with one column of panes, right half","no":[5891],"game":"both layers, shut","beside":["19b4dd92","ad4f25ae"]},
+    "7ba75319": {"says":"lowest panes and the rail below, left half","no":[5897],"game":"both layers, shut","beside":["d5ad582b","09829d05"]},
+    "ad4f25ae": {"says":"panes and boards, right half","no":[5894],"game":"both layers, shut","beside":["09829d05","d5ad582b","65027115"]},
+    "d5ad582b": {"says":"lowest panes and the rail below, right half","no":[5898],"game":"both layers, shut","beside":["7ba75319","ad4f25ae"]}
+  }
+}

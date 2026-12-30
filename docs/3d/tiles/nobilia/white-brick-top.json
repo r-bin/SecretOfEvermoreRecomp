@@ -1,0 +1,16 @@
+{
+  "says": "Pale level masonry of narrow bricks: floor of the balcony over the colonnade, top of the court's walls and of the plinths in the pools",
+  "is": "ground",
+  "material": "brick",
+  "use": "wall top",
+  "form": "top",
+  "with": ["nobilia/carved-band","nobilia/ram-head-column","nobilia/robed-statue"],
+  "biomes": ["town"],
+  "rooms": "1c",
+  "tiles": {
+    "0d0070ee": {"says":"narrow bricks, worn, few joints","no":[2825],"game":"back layer, over people, shut","beside":["ea2b2941"]},
+    "335ea58c": {"says":"larger pale bricks under the statue","no":[2849],"game":"back layer, shut","beside":["79d20879"]},
+    "79d20879": {"says":"narrow bricks, a dark upright joint","no":[2850],"game":"back layer, shut","beside":["335ea58c"]},
+    "ea2b2941": {"says":"narrow bricks, joints dark","no":[2828],"game":"back layer, open and shut","beside":["478da7a4","0d0070ee"]}
+  }
+}

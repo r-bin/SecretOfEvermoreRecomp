@@ -1,0 +1,16 @@
+{
+  "says": "The wide door of the temple behind the colonnade: paving runs in from the porch, black below the lintel, a dark thin edge at each side",
+  "is": "ground",
+  "material": "stone",
+  "use": "door",
+  "form": "opening",
+  "widget": "temple door",
+  "with": ["antique/moulded-beam","nobilia/square-paving","antique/ram-horn-column"],
+  "biomes": ["town"],
+  "rooms": "2b",
+  "tiles": {
+    "1284df05": {"says":"lower end of the jamb's edge, broader, open beside it","form":"wall","no":[3715],"game":"front layer, hides people, open","beside":["62ff0745"]},
+    "62ff0745": {"says":"edge of the jamb, a thin upright line, open beside it","form":"wall","no":[3709],"game":"front layer, hides people, open","beside":["1284df05"]},
+    "ccda23a4": {"says":"the black right below the lintel, the end of a pale round moulding in one corner","material":"shadow","no":[3712],"game":"back layer, shut","beside":["b168f7b8","0be3a289","9a6cf8b7"]}
+  }
+}

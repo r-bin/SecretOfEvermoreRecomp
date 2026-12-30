@@ -1,0 +1,15 @@
+{
+  "says": "A ladder of round orange rungs tied with rope to two uprights, two tiles wide, leaning against a cliff or the hull of a wreck; one climbs it",
+  "is": "ground",
+  "material": "wood",
+  "use": "ladder",
+  "form": "ladder",
+  "widget": "ladder",
+  "with": ["works/ship-hull","cave/rock-wall"],
+  "biomes": ["coast"],
+  "rooms": "68",
+  "tiles": {
+    "7e8779bc": {"says":"two rungs and their lashing at the upright, one half","no":[6224],"game":"front layer, people stand before it, cut across"},
+    "e139f779": {"says":"hooked upper end of an upright that stands out above the last rung","use":"railing","form":"card","no":[6223],"game":"front layer, hides people here and there, open and shut"}
+  }
+}

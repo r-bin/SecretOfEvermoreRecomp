@@ -1,0 +1,15 @@
+{
+  "says": "The level top of the walls of a house, all dark red-brown, with a thin grey rim round each room",
+  "is": "ground",
+  "material": "plaster",
+  "use": "wall top",
+  "form": "top",
+  "with": ["keep/timbered-wall"],
+  "biomes": ["indoor"],
+  "rooms": "0c 7d",
+  "tiles": {
+    "2e777ef5": {"says":"rim beside the room, upright","no":[1683],"game":"front layer, over people, shut","beside":["c9a7f2b3"]},
+    "6cf6109f": {"says":"rim over the northern wall, straight","no":[1678],"game":"front layer, hides people, open and shut","beside":["165a30c5"]},
+    "c9a7f2b3": {"says":"rounded corner of the rim, where the wall between two rooms ends","no":[1684],"game":"front layer, hides people, open and shut","beside":["2e777ef5"]}
+  }
+}

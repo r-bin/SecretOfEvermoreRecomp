@@ -1,0 +1,21 @@
+{
+  "says": "A long violet carpet, three tiles wide, a pattern of teeth along both borders; it runs from the throne down the low steps",
+  "is": "decoration",
+  "material": "cloth",
+  "use": "floor",
+  "form": "level",
+  "widget": "carpet",
+  "with": ["nobilia/polished-floor","nobilia/black-throne"],
+  "biomes": ["indoor"],
+  "rooms": "4d 77",
+  "tiles": {
+    "0b14ef0c": {"says":"border with its teeth","no":[5262],"game":"both layers, open","beside":["e875e858","b9442cb0"]},
+    "67315760": {"says":"middle where it runs down the low steps, below the band","form":"stairs","no":[5275],"game":"back layer, open","beside":["f4387e41","f28beb27"]},
+    "b9442cb0": {"says":"end of the carpet, corner of the border","no":[5284],"game":"back layer, open","beside":["d7cfdff2","0b14ef0c","f28beb27"]},
+    "d7cfdff2": {"says":"end of the carpet, middle","no":[5285],"game":"back layer, open","beside":["b9442cb0","e875e858"]},
+    "e32b4289": {"form":"stairs","says":"border where it runs down steps, pale scrolls, one half; two of these side by side make the runner on the stair of a stage","no":[5264],"game":"back layer, open","beside":["f28beb27","f4387e41"]},
+    "e875e858": {"says":"plain dark middle between two lighter stripes","no":[5263],"game":"both layers, open","beside":["0b14ef0c","d7cfdff2"]},
+    "f28beb27": {"form":"stairs","says":"border where it runs down steps, pale scrolls broken by a step, one half","no":[5265],"game":"back layer, open and shut","beside":["e32b4289","67315760","b9442cb0"]},
+    "f4387e41": {"says":"middle where it runs down the low steps, the pattern broken by a dark band","form":"stairs","no":[5272],"game":"back layer, open","beside":["67315760","e32b4289"]}
+  }
+}

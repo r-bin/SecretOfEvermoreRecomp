@@ -113,7 +113,8 @@ static inline int Fixed(float v) { return (int)(v * 65536.0f); }
 #define kSame 0.02f
 
 /* The rows top to bottom - 1 of one triangle: per row the dots inside it first, so the loop over them has nothing to ask but the depth. */
-static void Triangle(const M3dVertex *v, const Dot p[3], const M3dTexture *t, int one_sided, int lit, uint32_t tone, uint32_t *out,
+/* glass: laid over what is there, a third of it, and what lies behind stays what one can stand on, walk on and measure. */
+static void Triangle(const M3dVertex *v, const Dot p[3], const M3dTexture *t, int one_sided, int glass, int lit, uint32_t tone, uint32_t *out,
                      float *depth, int w, int top, int bottom)
 {
     const float x_least = M3dLeast(p[0].x, M3dLeast(p[1].x, p[2].x)), x_most = M3dMost(p[0].x, M3dMost(p[1].x, p[2].x));
@@ -166,12 +167,13 @@ static void Triangle(const M3dVertex *v, const Dot p[3], const M3dTexture *t, in
             if (a >= tw || b >= th) continue;
             uint32_t c = argb[(size_t)b * tw + a];
             if (!c) continue;
-            deep[x] = d;
+            if (!glass) deep[x] = d;
             if (shade) {
                 const uint32_t k = !lit ? 256 : same ? level : (uint32_t)M3dClamp(l, 0, 256);
                 c = (c & 0xFF000000u) | (((c & 0xFF00FF) * k >> 8) & 0xFF00FF) | (((c & 0x00FF00) * k >> 8) & 0x00FF00);
                 if (mark) c = (c & 0xFF000000u) | (((c & 0xFF00FF) * left + tone_rb) >> 8 & 0xFF00FF) | (((c & 0x00FF00) * left + tone_g) >> 8 & 0x00FF00);
             }
+            if (glass) c = (dot[x] & 0xFF000000u) | (((dot[x] & 0xFF00FF) * 11 + (c & 0xFF00FF) * 5) >> 4 & 0xFF00FF) | (((dot[x] & 0x00FF00) * 11 + (c & 0x00FF00) * 5) >> 4 & 0x00FF00);
             dot[x] = c;
         }
     }
@@ -273,16 +275,21 @@ static void DrawBand(int band, int bands, void *data)
     const M3dModel *m = p->model;
     const int w = p->w, top = p->h * band / bands, bottom = p->h * (band + 1) / bands;
     for (size_t i = (size_t)top * (size_t)w; i < (size_t)bottom * (size_t)w; i++) p->out[i] = p->back, p->depth[i] = 1e9f;
-    /* What is hidden comes last and in one colour, and only where nothing lies behind it: a window taken out of its wall is no hole. */
-    for (int pass = 0; pass < (m->hidden ? 2 : 1); pass++)
+    /* What is hidden comes later and in one colour, and only where nothing lies behind it: a window taken out of its wall is no hole. What one looks through comes last. */
+    enum { kSolid, kFill, kGlass, kPasses };
+    for (int pass = kSolid; pass < kPasses; pass++) {
+        if ((pass == kFill && !m->hidden) || (pass == kGlass && !m->glass)) continue;
         for (int i = 0; i < m->meshes; i++) {
             const M3dMesh *mesh = &m->mesh[i];
             for (int k = mesh->first; k < mesh->first + mesh->count; k += 3) {
                 if (k % kGroup == 0 && (p->group[k / kGroup].bottom < (float)top || p->group[k / kGroup].top > (float)bottom)) { k += kGroup - 3; continue; }
-                if ((int)(m->hidden >> m->part[k / 3] & 1) != pass) continue;
-                Triangle(&m->vertex[k], &p->dot[k], &m->texture[mesh->texture], pass ? kM3dFills : mesh->one_sided, p->lit, pass ? 0xFF000000u | kM3dPlugColour : m->tone ? m->tone[k / 3] : 0, p->out, p->depth, w, top, bottom);
+                const int part = m->part[k / 3];
+                if ((m->hidden >> part & 1 ? kFill : m->glass >> part & 1 ? kGlass : kSolid) != pass) continue;
+                Triangle(&m->vertex[k], &p->dot[k], &m->texture[mesh->texture], pass == kFill ? kM3dFills : mesh->one_sided, pass == kGlass, p->lit,
+                         pass == kFill ? 0xFF000000u | kM3dPlugColour : m->tone ? m->tone[k / 3] : 0, p->out, p->depth, w, top, bottom);
             }
         }
+    }
 }
 
 static Picture s_picture;

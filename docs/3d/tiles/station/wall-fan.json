@@ -1,0 +1,25 @@
+{
+  "says": "A round fan behind an opening in a riveted square plate on the wall, two by two tiles, copper brown or grey; its blades turn",
+  "is": "ground",
+  "material": "metal",
+  "use": "machine",
+  "form": "wall",
+  "widget": "fan",
+  "with": ["station/riveted-wall"],
+  "biomes": ["indoor","picture"],
+  "rooms": "42 43 44 46 47 4a 61 7e",
+  "tiles": {
+    "1dfc5d9b": {"says":"third kind, lower right: shining rim of the opening","no":[4758],"game":"back layer, shut, moves","beside":["656af29b","8f546f4b","e27abf08"]},
+    "318f01d5": {"says":"first kind, upper right: blade and bolts","no":[4753],"game":"both layers, shut, moves","beside":["362deca8","d15a0fa6"]},
+    "362deca8": {"says":"first kind, upper left: blade and bolts","no":[4751],"game":"both layers, shut, moves","beside":["318f01d5","c979f35a"]},
+    "4dd9639a": {"says":"second kind, upper right: a bright blade","no":[4743],"game":"both layers, shut, moves","beside":["b627d952","9a010663"]},
+    "656af29b": {"says":"third kind, upper right: bright blade","no":[4754],"game":"back layer, shut, moves","beside":["9bb75afb","1dfc5d9b"]},
+    "8f546f4b": {"says":"third kind, lower left: shining rim of the opening","no":[4756],"game":"back layer, shut, moves","beside":["9bb75afb","1dfc5d9b"]},
+    "9a010663": {"says":"second kind, lower right: shining rim of the opening","no":[4746],"game":"both layers, shut, moves","beside":["b921c4a2","4dd9639a"]},
+    "9bb75afb": {"says":"third kind, upper left: dark gap","no":[4752],"game":"back layer, shut, moves","beside":["656af29b","8f546f4b"]},
+    "b627d952": {"says":"second kind, upper left: a dark gap and a blade","no":[4742],"game":"both layers, shut, moves","beside":["4dd9639a","b921c4a2"]},
+    "b921c4a2": {"says":"second kind, lower left: shining rim of the opening","no":[4745],"game":"both layers, shut, moves","beside":["9a010663","b627d952"]},
+    "c979f35a": {"says":"first kind, lower left: shining rim of the opening","no":[4755],"game":"both layers, open and shut, moves","beside":["d15a0fa6","362deca8"]},
+    "d15a0fa6": {"says":"first kind, lower right: shining rim of the opening, a blade above it","no":[4757],"game":"both layers, open and shut, moves","beside":["c979f35a","318f01d5"]}
+  }
+}

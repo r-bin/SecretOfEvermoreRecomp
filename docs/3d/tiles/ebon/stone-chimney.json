@@ -1,0 +1,19 @@
+{
+  "says": "A thick chimney of rounded field stones on a shingle roof, a square head with a dark hole on top, two tiles wide and three high",
+  "is": "fixture",
+  "material": "stone",
+  "use": "chimney",
+  "form": "wall",
+  "widget": "chimney",
+  "with": ["ebon/shingle-roof"],
+  "biomes": ["town"],
+  "rooms": "7b 7c",
+  "tiles": {
+    "071c7d82": {"says":"head with the hole, right half","form":"top, wall","no":[6630],"game":"front layer, hides people, open and shut","beside":["fae1f029","0b53d9f4"]},
+    "0b53d9f4": {"says":"shaft of field stones, dark right half","no":[6632],"game":"front layer, hides people, open and shut","beside":["660ed8e7","e51a8d76","071c7d82"]},
+    "660ed8e7": {"says":"shaft of field stones, lit left half","no":[6631],"game":"front layer, hides people, open and shut","beside":["0b53d9f4","a84d6779","fae1f029"]},
+    "a84d6779": {"says":"foot of the shaft on the roof, left half","no":[6633],"game":"front layer, over people, shut","beside":["660ed8e7","e51a8d76"]},
+    "e51a8d76": {"says":"foot of the shaft on the roof, right half","no":[6634],"game":"front layer, over people, shut","beside":["0b53d9f4","a84d6779"]},
+    "fae1f029": {"says":"head with the hole, left half","form":"top, wall","no":[6629],"game":"front layer, hides people, open and shut","beside":["071c7d82","660ed8e7"]}
+  }
+}

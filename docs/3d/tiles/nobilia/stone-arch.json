@@ -1,0 +1,21 @@
+{
+  "says": "Round arch of dressed stone over a gate; whoever goes through is hidden by its upper half",
+  "is": "canopy",
+  "material": "stone",
+  "use": "door",
+  "form": "hang",
+  "widget": "gate arch",
+  "with": ["nobilia/brick-wall","nobilia/portcullis"],
+  "biomes": ["town","indoor","scaffold","garden"],
+  "rooms": "0b 1e 37 4d 76",
+  "tiles": {
+    "1c5a5c32": {"says":"inner curve of the arch, open below it","no":[1573],"game":"both layers, hides people, open and shut","beside":["e9f91464","44274858"]},
+    "1fb7ec19": {"says":"crown of the arch: two pale wedge stones, wall above; upside down also its image in the polished floor","no":[1574],"game":"both layers, people stand before it, open and shut","beside":["44274858","fe1f2245"]},
+    "44274858": {"says":"shoulder of the arch, the stones begin to turn down, wall above; upside down also its image in the polished floor","no":[1568],"game":"both layers, hides people here and there, open and shut","beside":["1c5a5c32","f00b635f","1fb7ec19"]},
+    "70a85951": {"says":"curved rim of a blind arch before a plastered wall, nobody gets beneath it","use":"ornament","form":"wall","is":"ground","no":[4265],"game":"front layer, shut"},
+    "852e6d35": {"says":"jamb further down, two dressed stones at its edge","use":"wall","form":"wall","is":"ground","no":[1580],"game":"both layers, people stand before it, open and shut","beside":["cec40460"]},
+    "cec40460": {"says":"jamb below the arch, two dressed stones at its edge","use":"wall","form":"wall","is":"ground","no":[1577],"game":"both layers, people stand before it, open and shut","beside":["852e6d35","e9f91464"]},
+    "e9f91464": {"says":"blocks beside the arch, where it springs from the jamb","is":"ground","use":"wall","form":"wall","no":[1572],"game":"both layers, over people, open and shut","beside":["1c5a5c32","cec40460","f00b635f"]},
+    "f00b635f": {"says":"blocks in the shade at the top of the wall beside the arch","use":"wall","form":"wall","is":"ground","no":[1567],"game":"both layers, people stand before it, open and shut","beside":["44274858","e9f91464","5e3ba164","28695faa"]}
+  }
+}

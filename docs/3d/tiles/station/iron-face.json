@@ -1,0 +1,31 @@
+{
+  "says": "The great face of a machine on the wall, six tiles wide and high, one half mirrored: one round eye in a riveted brow, a wide slit of a mouth, a jaw like a trunk, bunches of claws at both sides; it ends above the floor",
+  "is": "fixture",
+  "material": "metal",
+  "use": "machine",
+  "form": "wall",
+  "widget": "machine face",
+  "with": ["station/riveted-wall","station/bolted-plate"],
+  "biomes": ["town","indoor"],
+  "rooms": "09 49",
+  "tiles": {
+    "1d8ee4de": {"says":"brow: pale flat top edge, rivets","no":[1325],"game":"front layer, people stand before it, open and shut","beside":["bbee899f","f6d45c51","8ea43062"]},
+    "39d6ed0c": {"says":"side shell, lower outer end","no":[1334],"game":"front layer, people stand before it, open and shut","beside":["518bb77c","4cc9d5d6","ac0af9be"]},
+    "3d98cc49": {"says":"tip of an inner claw","no":[1346],"game":"front layer, people stand before it, open and shut","beside":["7085555c","c1417ad1","d12ffb49"]},
+    "4915f3bc": {"says":"side shell with upright ribs, its rounded shoulder","no":[1327],"game":"front layer, people stand before it, open and shut","beside":["bbee899f","8ea43062","518bb77c"]},
+    "4cc9d5d6": {"says":"cheek, ribs and hoses running down","no":[1335],"game":"front layer, people stand before it, open and shut","beside":["75641478","39d6ed0c","91eccbbc","7085555c"]},
+    "518bb77c": {"says":"side shell, upright ribs","no":[1330],"game":"front layer, people stand before it, open and shut","beside":["4915f3bc","75641478","39d6ed0c"]},
+    "7085555c": {"says":"claws, inner bunch","no":[1339],"game":"front layer, over people, shut","beside":["4cc9d5d6","ac0af9be","98f5974a","3d98cc49"]},
+    "75641478": {"says":"end of the mouth, pale cheek below","no":[1331],"game":"both layers, over people, open and shut","beside":["8ea43062","518bb77c","b686a46c","4cc9d5d6"]},
+    "8ea43062": {"says":"pale plate beside the eye","no":[1328],"game":"front layer, people stand before it, open and shut","beside":["1d8ee4de","4915f3bc","b13290bc","75641478"]},
+    "91eccbbc": {"says":"half of the round dark hole below the nose","no":[1336],"game":"front layer, people stand before it, open and shut","beside":["b686a46c","4cc9d5d6","98f5974a"]},
+    "98f5974a": {"says":"half of the jaw that hangs down like a trunk, open beside it","no":[1340],"game":"front layer, over people, shut","beside":["91eccbbc","7085555c","d12ffb49"]},
+    "ac0af9be": {"says":"claws, outer bunch","no":[1338],"game":"front layer, over people, shut","beside":["39d6ed0c","7085555c","c1417ad1"]},
+    "b13290bc": {"says":"half of the round eye, pale plate below","no":[1329],"game":"both layers, people stand before it, open and shut","beside":["f6d45c51","8ea43062","b686a46c"]},
+    "b686a46c": {"says":"half of the dark slit of the mouth, bridge of the nose","no":[1332],"game":"both layers, over people, open and shut","beside":["b13290bc","75641478","91eccbbc"]},
+    "bbee899f": {"says":"brow, upper outer end","no":[1324],"game":"front layer, people stand before it, open and shut","beside":["1d8ee4de","4915f3bc"]},
+    "c1417ad1": {"says":"tip of an outer claw","no":[1345],"game":"front layer, people stand before it, open and shut","beside":["ac0af9be","3d98cc49"]},
+    "d12ffb49": {"says":"half of the jaw's rounded end","no":[1347],"game":"front layer, people stand before it, open and shut","beside":["98f5974a","3d98cc49"]},
+    "f6d45c51": {"says":"brow, middle: pale flat top edge, the eye's lid below","no":[1326],"game":"both layers, people stand before it, open and shut","beside":["1d8ee4de","b13290bc"]}
+  }
+}

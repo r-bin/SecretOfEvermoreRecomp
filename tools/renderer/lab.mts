@@ -8,7 +8,8 @@
 //   node tools/renderer/lab.mts empty <room[@x,y] ...>        # the same without the room's own script: teleport, fade in, nobody there.
 //        For rooms no door leads into, or whose script leads on. What the script would set (palette, objects) is missing
 //   node tools/renderer/lab.mts look <room[@x,y] ...> [--out name] [--frame 280] [--cols 3] [--view grid|shape|bones] [--script file]
-//        [--collision on] [--decoration normal|marked|hidden] [--widgets normal|marked|hidden]: docs/renderer/bones.md. Bones also prints faults and walls
+//        [--objects 12=1,13=2]: map objects in these states (objects.mts <room> lists them)
+//        [--collision on] [--decoration normal|marked|hidden] [--widgets normal|marked|hidden] [--canopy normal|marked|hidden]: docs/renderer/bones.md. Bones also prints faults and walls
 //   node tools/renderer/lab.mts flat <room[@x,y] ...>        # the flat picture against a run without the mod
 //   node tools/renderer/lab.mts sync                         # the recorded replays, each plain and with widescreen + 3D
 //   node tools/renderer/lab.mts play                         # checked: copies the lab's program to build/, as ...-3d
@@ -24,6 +25,7 @@ import { REPO, defaultRom } from '../compare/paths.mts';
 import { openDecoder, type Decoder } from './decoder.mts';
 import { png } from './shots.mts';
 import { heed } from './lock.mts';
+import { statesOf, toggle } from './review/toggle.mts';
 
 // SOE_LAB=<name>: a lab of one's own beside this one, with a program that stays the same while others build (`freeze`), its own runs and sheets.
 const OWN = (process.env.SOE_LAB ?? '').replace(/[^\w-]/g, '');
@@ -40,32 +42,38 @@ export function place(text: string): { room: string; x?: number; y?: number; pla
     const m = text.toLowerCase().match(/^(?:0x)?([0-9a-f]{1,2})(?:@(\d+),(\d+)(?:,([12]))?)?$/);
     if (!m) throw new Error(`${text}: a room in hex, or room@x,y`);
     const room = m[1].padStart(2, '0');
-    return m[2] ? { room, x: +m[2], y: +m[3], ...(m[4] ? { plane: +m[4] } : {}), name: `${room}-${m[2]}-${m[3]}` } : { room, name: room };
+    return m[2] ? { room, x: +m[2], y: +m[3], ...(m[4] ? { plane: +m[4] } : {}), name: [room, ...m.slice(2).filter(Boolean)].join('-') } : { room, name: room };
 }
 
-/** The commands that put the Boy and the Dog somewhere; `plane`: the collision plane one is on there (0: leave it), or he stands below a bridge he should stand on. */
-export function putThere(x: number, y: number, plane = 0): string[] {
-    const planes = plane ? [[0x4EA1, plane << 4], [0x4F4F, plane << 4]] : [];
+/** The commands that put the Boy and the Dog somewhere; `plane`: the collision plane one is on there (0: leave it), or he stands below a bridge he should stand on.
+ *  `cells`: which two cells of the grid they stand on. The game notes that (+$3A) only when somebody walks, and by it and the plane it draws him before the scenery or behind it ($8F:C773). */
+export function putThere(x: number, y: number, plane = 0, cells: number[] = []): string[] {
+    const planes = plane ? [[0x4EA1, plane << 4], [0x4F4F, plane << 4], ...cells.map((v, i) => [[0x4EC3, 0x4F71][i], v])] : [];
     return [[0x4EA3, x], [0x4EA5, y], [0x4F51, x - 20], [0x4F53, y + 6], ...planes].map(([a, v]) => `pokefor ${a.toString(16)} ${word(v)} 3`);
 }
 
 /** The collision plane of a place by the room's own data: 0 where two of them cross, and without EVERSCRIPT=<checkout>. */
 const collisions = new Map<string, number[][]>();
-export function planeAt(room: string, x: number, y: number): number {
+const collisionOf = (room: string): number[][] => {
     if (!collisions.has(room)) {
         const from = process.env.EVERSCRIPT;      // without its decoder everybody keeps the plane he came on
         if (from && existsSync(join(from, 'dist/games'))) decoder ??= openDecoder();
         collisions.set(room, decoder ? decoder.maps.decodeRoom(decoder.rom, parseInt(room, 16)).collisionWords : []);
     }
-    const plane = (collisions.get(room)![y >> 4]?.[x >> 4] ?? 0) >> 4 & 3;
-    return plane === 3 ? 0 : plane;
+    return collisions.get(room)!;
+};
+export const planeAt = (room: string, x: number, y: number): number => ((collisionOf(room)[y >> 4]?.[x >> 4] ?? 0) >> 4 & 3) % 3;
+/** The Boy's cell and the Dog's, as putThere() wants them; none without the decoder. */
+export function cellsAt(room: string, x: number, y: number): number[] {
+    const wide = collisionOf(room)[0]?.length ?? 0;
+    return wide ? [[x, y], [x - 20, y + 6]].map(([px, py]) => ((Math.max(0, py) >> 4) * wide + (Math.max(0, px) >> 4)) * 2) : [];
 }
 let decoder: Decoder | undefined;
 
-/** Load the state, put the Boy (and the Dog beside him) somewhere, let the room settle, dump. Fast-forward shifts animations by a frame. */
-export function standScript(at: { x?: number; y?: number; plane?: number }, frames: number, turbo = true): string {
-    const put = at.x === undefined ? [] : putThere(at.x, at.y!, at.plane);
-    return ['loadstate 0', ...turbo ? ['turbo on'] : [], 'wait 10', ...put, `wait ${frames + 20}`, 'dump z', 'quit', ''].join('\n');
+/** Load the state, put the Boy (and the Dog beside him) somewhere, let the room settle, dump. Fast-forward shifts animations by a frame. `then`: commands once he stands there. */
+export function standScript(at: { x?: number; y?: number; plane?: number; cells?: number[] }, frames: number, turbo = true, then: string[] = []): string {
+    const put = at.x === undefined ? [] : putThere(at.x, at.y!, at.plane, at.cells);
+    return ['loadstate 0', ...turbo ? ['turbo on'] : [], 'wait 10', ...put, ...then, `wait ${frames + 20}`, 'dump z', 'quit', ''].join('\n');
 }
 
 /** The script engine starts what lies in a free slot: 20 slots of 79 bytes at $28FC, the running ones listed at $2F28, `$86` bytes long. */
@@ -285,15 +293,16 @@ async function empty(places: string[], frames: number): Promise<void> {
 }
 
 /** Where nobody said it: the plane of the place itself. */
-const onPlane = (p: ReturnType<typeof place>): ReturnType<typeof place> => p.x === undefined ? p : { ...p, plane: p.plane ?? planeAt(p.room, p.x, p.y!) };
+const onPlane = (p: ReturnType<typeof place>): ReturnType<typeof place> & { cells?: number[] } => p.x === undefined ? p : { ...p, plane: p.plane ?? planeAt(p.room, p.x, p.y!), cells: cellsAt(p.room, p.x, p.y!) };
 
-/** `--view`, `--collision`, `--decoration`, `--widgets` as the mod's own switches. */
-const shown = (opt: Record<string, string>): Record<string, string> => Object.fromEntries(['view', 'collision', 'decoration', 'widgets'].filter(k => opt[k]).map(k => [`SOE_MAPS3D_${k.toUpperCase()}`, opt[k]]));
+/** `--view`, `--collision`, `--decoration`, `--widgets`, `--canopy` as the mod's own switches. */
+const shown = (opt: Record<string, string>): Record<string, string> => Object.fromEntries(['view', 'collision', 'decoration', 'widgets', 'canopy'].filter(k => opt[k]).map(k => [`SOE_MAPS3D_${k.toUpperCase()}`, opt[k]]));
 
 async function look(places: string[], opt: Record<string, string>): Promise<void> {
     const at = places.map(place), frame = +(opt.frame ?? 280), pics: { width: number; data: Buffer }[] = [];
+    const objects = opt.objects ? toggle(statesOf(opt.objects)) : [];
     await each(at.map((p, n) => ({ p, n })), async ({ p, n }) => {
-        const dir = await run({ name: `look-${p.name}`, state: join(STATES, `${p.room}.sav`), frame, script: opt.script ? readFileSync(opt.script, 'utf8') : standScript(onPlane(p), frame), env: shown(opt) });
+        const dir = await run({ name: `look-${p.name}`, state: join(STATES, `${p.room}.sav`), frame, script: opt.script ? readFileSync(opt.script, 'utf8') : standScript(onPlane(p), frame, true, objects), env: shown(opt) });
         const shot = readdirSync(join(dir, 'shot')).find(f => f.startsWith(`${frame}-window-`));
         if (!shot) throw new Error(`${p.name}: the mod drew nothing at frame ${frame}, see ${join(dir, 'run.log')}`);
         pics[n] = { width: +shot.match(/-(\d+)\.bgrx/)![1], data: readFileSync(join(dir, 'shot', shot)) };

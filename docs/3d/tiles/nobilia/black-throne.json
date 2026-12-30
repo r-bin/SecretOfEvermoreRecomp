@@ -1,0 +1,20 @@
+{
+  "says": "A black throne, three tiles wide and four high: a tall back with ragged golden points, arms like clenched paws, a dark cloth on the seat",
+  "is": "decoration",
+  "material": "stone",
+  "use": "furniture",
+  "form": "wall",
+  "widget": "throne",
+  "with": ["nobilia/violet-carpet","nobilia/polished-floor"],
+  "biomes": ["indoor"],
+  "rooms": "4d",
+  "tiles": {
+    "0bd07cd6": {"says":"arm from above, its lit knuckles, the back behind it","form":"top","no":[5286],"game":"back layer, over people, open","beside":["8748ddf9","7b3b7f6d","35b9a4bf"]},
+    "1c7b41c8": {"says":"back, golden ornament in the middle of its upper edge","no":[5278],"game":"back layer, over people, open","beside":["e332cc02","8610aa45"]},
+    "35b9a4bf": {"says":"front of an arm with a small dark arch; upside down also its image in the floor","no":[5291],"game":"both layers, people stand before it, open","beside":["ad99e36c","0bd07cd6"]},
+    "7b3b7f6d": {"says":"lower end of the back, the cloth on the seat below","form":"wall, top","no":[5287],"game":"back layer, over people, open","beside":["0bd07cd6","8610aa45","ad99e36c"]},
+    "8748ddf9": {"says":"back, its side, plain black","no":[5280],"game":"back layer, over people, open","beside":["e332cc02","8610aa45","0bd07cd6"]},
+    "ad99e36c": {"says":"front of the seat below the cloth, plain; upside down also its image in the floor","no":[5292],"game":"both layers, people stand before it, open","beside":["35b9a4bf","7b3b7f6d"]},
+    "e332cc02": {"says":"back, upper corner with its golden points","no":[5277],"game":"back layer, over people, open","beside":["1c7b41c8","8748ddf9"]}
+  }
+}

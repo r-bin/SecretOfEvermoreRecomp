@@ -1,0 +1,14 @@
+{
+  "says": "A name board over the door of an inn, two tiles wide: letters and a small burning candle in a frame",
+  "is": "decoration",
+  "material": "wood",
+  "use": "letters",
+  "form": "wall",
+  "widget": "sign",
+  "biomes": ["indoor","town"],
+  "rooms": "54 7c",
+  "tiles": {
+    "997373d1": {"says":"left half, letters","no":[5444],"game":"front layer, over people, shut","beside":["c131be62"]},
+    "c131be62": {"says":"right half, the last letter and the candle","no":[5445],"game":"front layer, over people, shut","beside":["997373d1"]}
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "says": "A small dark blue flag with a pale skull over crossed bones, ragged at its edges; it flutters beside the mast",
+  "is": "decoration",
+  "material": "cloth",
+  "use": "sign",
+  "form": "card",
+  "widget": "flag",
+  "with": ["works/roped-post"],
+  "biomes": ["coast"],
+  "rooms": "68",
+  "tiles": {
+    "4bedfd39": {"says":"the whole flag","no":[6302],"game":"front layer, over people, shut, moves"}
+  },
+  "frames": {
+    "10bbe139": "4bedfd39",
+    "c5e80f3f": "4bedfd39"
+  }
+}

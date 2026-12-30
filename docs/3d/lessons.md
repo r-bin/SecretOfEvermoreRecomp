@@ -242,3 +242,22 @@ nothing to do with it. Found by a build with `-fsanitize=address`; then the line
 - **Skip `tiles.mts` when only `shape.json` / `gen.mts` changed.** Run `tools/renderer/rooms/shapes.mts` alone so unrelated described rooms are not pulled into `soe_maps3d_tiles.inc`.
 - **Verify tile layers (BG1 vs BG2) from ROM/VRAM, not by eye.** An earlier visual read thought `0x78`'s four leaning brown curtains sat on BG2; VRAM showed them on BG1 (`kRoughCard v=1` with clean BG2 stone columns behind them).
 - **Split parallel audits from sequential fixes.** Parallel subagents work great for read-only room audits (127/127 rooms), whereas single-agent sequential execution is far more reliable for fixes sharing `src/soe_maps3d_rough.inc`, `src/soe_maps3d_shapes.inc`, `CHANGELOG.md`, and docs — avoiding worktree merge conflicts, permission timeouts, and stale errored subagents.
+
+## Tunnels, objects, tiles (2026-12-30)
+
+- **We had only ever looked at the first state of a room.** 1146 objects change the picture: a gate, a bridge, a wall that breaks. The body is made of tiles, and lines written for the first state (`kRoughFace`, a `wall` of
+  `shape.json`) held a wall that was gone. Ask the ROM what can change before you describe a room ([objects.md](objects.md)).
+- **What the game knows need not be guessed.** Who walks over whom stands in the collision word of every tile. We had marked bridges by eye, and 112 places where a floor jumped under somebody vanished once each level had a floor of its own ([tunnels.md](tunnels.md)).
+- **A level is no height,** and the smaller number is on top. Two levels on a rope or a ladder are one floor.
+- **The front layer is no canopy.** 2799 graphics lie on it, 754 hide somebody who stands there: the collision word's bit 12 and level decide, not the layer. And a leaf roof lies mostly over shut ground, so collision alone does not find it either: a
+  person or an agent has to look at the drawing. That is what [tiles/](tiles/README.md) is for.
+- **A front layer may lie over other cells at every step.** In the jungle it scrolls 1.25 times as fast as the ground. Read cell by cell, as in every other room, its leaves seemed to lie on the path (234 places in `0x38`), and only scraps of them were marked. The body says so now (`drifts`), and the checks leave that layer out.
+- **A guess outlives its reason.** Before every graphic had words, the program took for canopy what hangs in the air. That marked 16,000 pieces of the house roofs in `0x7B`, and missed the inside of the crowns in `0x1C`, which lies on the back layer.
+  With all 6,325 graphics described the guess went. When the truth is there, look for what stood in for it.
+- **Zero is a choice.** The lowest floor of a room is its zero, and which one that is depended on what was open. Heights somebody wrote by hand hold only as long as zero stays: so the floors are always reckoned as the room is at first.
+- **Ask the map editor.** The first version of the tile tool collected all graphics itself, with a second list of what lies beside what. The editor of everscript-vscode has both, with animations, object states and widgets; the owner said so.
+- **A crown is a piece of its palm.** When leaves became a part of their own, the reviewer missed the palms: what is drawn as a body counts for the widget it sits on (`crown` in `tools/renderer/review/bones.mts`).
+- **A rule that did not exist finds what everybody had passed.** The four great stumps of `0x65` lay flat in the bog through every audit; the tunnel check found them, because whoever walks behind one had no floor.
+- **Look at one of each kind before you list a hundred.** The rule that holds a body against the words said "floor stands upright" in 21 rooms. Ten pictures showed three causes that were no faults: a statue before the floor, a railing one sees it
+  through, a drawing used as a floor here and in a wall there. The rule measures a drawing's own dots now, and a drawing may have two forms. What is left are planters and ledges that really are painted on a wall.
+- **A change is judged by what it opens, not by what it touches.** Coils that sink in deep water "opened a way" where nobody wades: the cell was shut before and after.

@@ -1,0 +1,33 @@
+{
+  "says": "A crouching stone giant before a wall, three tiles wide and six high: a huge head in profile with an open mouth, its flat crown glowing, arms drawn up, both hands on a broad socket with carved signs",
+  "is": "fixture",
+  "material": "stone",
+  "use": "statue",
+  "form": "card",
+  "widget": "idol",
+  "with": ["works/sewer-wall"],
+  "biomes": ["indoor"],
+  "rooms": "55 56 58",
+  "tiles": {
+    "0921ff41": {"says":"shade behind the idol, the pale top of the socket and the side wall at its rim; mostly hidden","is":"ground","use":"wall","form":"wall","no":[5474],"game":"back layer, shut","beside":["e5b181d0","2ae4e0d3","6478e63e"]},
+    "16600058": {"says":"flat glowing crown and the brow","no":[5454],"game":"front layer, hides people, open and shut","beside":["b883df9e","b0104229"]},
+    "18e390bc": {"says":"breast and the other arm","no":[5463],"game":"front layer, over people, shut","beside":["9d7954e9","7fda23a7","e489abfb"]},
+    "22873a12": {"says":"socket: other end of the front with a sign, open beside it","form":"top, wall","no":[5475],"game":"front layer, shut","beside":["feb52814"]},
+    "22e68032": {"says":"socket: edge of the top, two carved signs on the front below","form":"top, wall","no":[5476],"game":"back layer, shut","beside":["6478e63e","2ae4e0d3"]},
+    "2ae4e0d3": {"says":"wall behind the idol: one even shade, the rim of the socket's top along the bottom; hidden","is":"ground","material":"shadow","use":"shadow","form":"wall","no":[5473],"game":"back layer, shut","beside":["793770c9","4ad9d571","0921ff41","22e68032"]},
+    "3471d567": {"says":"rounded shoulder","no":[5461],"game":"front layer, over people, shut","beside":["68772a3d","9d7954e9","7fda23a7"]},
+    "4ad9d571": {"says":"socket: level top at its end, the wall beside it","form":"top","no":[5472],"game":"back layer, shut","beside":["2ae4e0d3","d93d3800"]},
+    "6478e63e": {"says":"socket: end of the front with a sign, the corner of the side wall beside it","form":"top, wall","no":[5477],"game":"back layer, shut","beside":["22e68032","0921ff41"]},
+    "68772a3d": {"says":"back of the head and the neck, falling off","no":[5457],"game":"front layer, hides people, open and shut","beside":["b883df9e","b0104229","3471d567"]},
+    "793770c9": {"says":"wall behind the idol: its shade, a bit of the blocks; mostly hidden","is":"ground","use":"wall","form":"wall","no":[5470],"game":"back layer, shut","beside":["e5b181d0","2ae4e0d3","d93d3800"]},
+    "7fda23a7": {"says":"upper arm down to the elbow","no":[5464],"game":"front layer, over people, shut","beside":["3471d567","18e390bc","e2c9cbc8"]},
+    "9d7954e9": {"says":"open mouth and chin","no":[5460],"game":"front layer, over people, shut","beside":["b0104229","3471d567","18e390bc"]},
+    "b0104229": {"says":"eyes and nose","no":[5456],"game":"front layer, hides people, cut across","beside":["16600058","68772a3d","9d7954e9"]},
+    "b883df9e": {"says":"back of the head, edge of the glowing crown","no":[5455],"game":"front layer, hides people, open and shut","beside":["16600058","68772a3d"]},
+    "d93d3800": {"says":"wall behind the idol: foot of a block, the first strip of the socket's top","is":"ground","use":"wall","form":"wall, top","no":[5469],"game":"back layer, shut","beside":["793770c9","4ad9d571"]},
+    "e2c9cbc8": {"says":"only the edge of the lower arm","no":[5467],"game":"front layer, over people, shut","beside":["7fda23a7","e489abfb"]},
+    "e489abfb": {"says":"fingers of both hands on the socket","no":[5466],"game":"front layer, over people, shut","beside":["18e390bc","feb52814","e2c9cbc8"]},
+    "e5b181d0": {"says":"wall behind the idol: one even shade, a bit of the side wall in a corner; hidden","is":"ground","material":"shadow","use":"shadow","form":"wall","no":[5471],"game":"back layer, shut","beside":["793770c9","0921ff41"]},
+    "feb52814": {"says":"tips of the fingers, open beside them","no":[5465],"game":"front layer, over people, shut","beside":["e489abfb","22873a12"]}
+  }
+}

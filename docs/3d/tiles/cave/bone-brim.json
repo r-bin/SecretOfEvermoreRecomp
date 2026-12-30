@@ -1,0 +1,18 @@
+{
+  "says": "The near edge of the floor of bone, seen from the front: thick lobes that droop over the chasm, violet dark between them",
+  "is": "ground",
+  "material": "bone",
+  "use": "edge",
+  "form": "cliff",
+  "with": ["cave/bone-floor","cave/bone-props"],
+  "biomes": ["scaffold"],
+  "rooms": "16 17",
+  "tiles": {
+    "10824b5b": {"says":"drooping lobe, small violet hollows at both sides","no":[2304],"game":"front layer, hides people, shut","beside":["f3c37f1f"]},
+    "131ea12b": {"says":"drooping lobe in the shade, narrow black hollow","no":[2439],"game":"front layer, shut","beside":["4e10cd0a"]},
+    "4e10cd0a": {"says":"drooping lobe in the shade, black hollow","no":[2438],"game":"front layer, shut","beside":["131ea12b"]},
+    "8a0bb165": {"says":"corner of the edge: a lobe hooked in, violet above it","no":[2310],"game":"both layers, people stand before it, cut across","beside":["c93e4e6b","cbb361f7"]},
+    "c711cbcd": {"says":"corner of the edge: a broad smooth lobe, hollow below its end","no":[2315],"game":"both layers, people stand before it, cut across","beside":["cbb361f7","c93e4e6b"]},
+    "f3c37f1f": {"says":"drooping lobe, large violet hollow beside it","no":[2303],"game":"front layer, hides people here and there, shut","beside":["10824b5b"]}
+  }
+}

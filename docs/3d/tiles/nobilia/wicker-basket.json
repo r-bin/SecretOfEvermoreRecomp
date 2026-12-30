@@ -1,0 +1,23 @@
+{
+  "says": "Large round baskets of red-brown wicker, two tiles wide and one and a half high, heaped with green olives or pale meal; they stand in groups",
+  "is": "decoration",
+  "material": "wicker",
+  "use": "container",
+  "form": "round",
+  "widget": "basket",
+  "with": ["nobilia/plank-counter","nobilia/cobbles"],
+  "biomes": ["town","forest"],
+  "rooms": "0a 1c 2f",
+  "tiles": {
+    "080d0c65": {"says":"other side of the rim; before it the upright canes of an open basket","no":[1394],"game":"front layer, hides people, open and shut","beside":["38c32755"]},
+    "2937d1d6": {"says":"rim and heap of green olives, other half","form":"top, round","no":[1396],"game":"front layer, hides people, shut","beside":["7aa9e3fd"]},
+    "341115e5": {"says":"lower half, other side, its shadow on the paving","no":[1404],"game":"back layer, shut","beside":["e94bb2d8"]},
+    "38c32755": {"says":"rim and heap of dull green meal, one half","form":"top, round","no":[1393],"game":"front layer, over people, shut","beside":["080d0c65"]},
+    "6542a13f": {"says":"lower half with upright canes above, seen between two others","no":[1402],"game":"back layer, shut","beside":["71ae8025"]},
+    "6c1a10ef": {"says":"rim and heap of pale meal, one half","form":"top, round","no":[1470],"game":"front layer, people stand before it, open and shut","beside":["a1e4c693"]},
+    "71ae8025": {"says":"side of a basket in the shade of the one before it","no":[1401],"game":"back layer, open and shut","beside":["6542a13f"]},
+    "7aa9e3fd": {"says":"rim and heap of green olives, one half","form":"top, round","no":[1395],"game":"front layer, hides people, shut","beside":["2937d1d6"]},
+    "a1e4c693": {"says":"rim and heap of pale meal, other half","form":"top, round","no":[1471],"game":"front layer, over people, shut","beside":["6c1a10ef"]},
+    "e94bb2d8": {"says":"lower half, one side, its shadow on the paving","no":[1403],"game":"back layer, open and shut","beside":["341115e5"]}
+  }
+}

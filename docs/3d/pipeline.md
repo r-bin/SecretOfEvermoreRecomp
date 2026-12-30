@@ -31,8 +31,8 @@ node tools/renderer/rooms/rooms.mts archive <topic> [room ...]             # kee
 ```
 
 `<everscript>` is an everscript-vscode checkout with a build. Several rooms run at once, at most four. A room takes 1 to 10 seconds.
-Everything lands in `out/renderer/rooms/<room>/`, which git ignores: pictures hold the game's art, and whether the descriptions
-(traced from its maps) may be published is the owner's decision ([progress.md](progress.md)).
+Everything lands in `out/renderer/rooms/<room>/`, which git ignores: pictures hold the game's art, and `things.json` and `shape.json` are traced from its maps. What a room *is*, in our own words and with coordinates,
+is public and lives in [rooms/](rooms/README.md)`<room>`, what a drawing is in [tiles/](tiles/README.md) (owner, 2026-12-30: [progress.md](progress.md)).
 
 | File | From | Holds |
 |---|---|---|

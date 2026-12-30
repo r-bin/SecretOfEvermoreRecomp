@@ -1,0 +1,19 @@
+{
+  "says": "A dark figure wrapped in folded wings that tapers to a point, small yellow feet below, high on a pair of columns; the room ends above its chest, so nobody sees its head",
+  "is": "fixture",
+  "material": "stone",
+  "use": "statue",
+  "form": "hang",
+  "widget": "winged figure",
+  "with": ["nobilia/banded-column"],
+  "biomes": ["indoor"],
+  "rooms": "4d",
+  "tiles": {
+    "1d76a901": {"says":"end of the wings, other yellow foot","no":[5283],"game":"back layer, over people, open","beside":["a7f1355d","e189bc86","3260e449"]},
+    "65236d88": {"says":"dark chest and a grey hand, edge of one wing","no":[5288],"game":"back layer, over people, open","beside":["f8b0faf1","b746e43f"]},
+    "a7f1355d": {"says":"end of the wings, one yellow foot","no":[5282],"game":"back layer, over people, open","beside":["1d76a901","b746e43f"]},
+    "b746e43f": {"says":"folds of the wings, one side, a small dark clasp","no":[5293],"game":"back layer, over people, open","beside":["a7f1355d","65236d88","e189bc86"]},
+    "e189bc86": {"says":"folds of the wings, other side","no":[5294],"game":"back layer, over people, open","beside":["1d76a901","f8b0faf1","b746e43f","8d1afeb7"]},
+    "f8b0faf1": {"says":"dark chest, edge of the other wing","no":[5289],"game":"back layer, over people, open","beside":["65236d88","e189bc86","a60e712c"]}
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "says": "Low stone parapet along the edges of the temple's upper storeys: a broad pale brown rail with small arches in its front; between short columns",
+  "is": "ground",
+  "material": "stone",
+  "use": "railing",
+  "form": "top, wall",
+  "widget": "parapet",
+  "with": ["antique/column","antique/temple-wall"],
+  "biomes": ["indoor"],
+  "rooms": "29 2a 2d 4d",
+  "tiles": {
+    "2a4da5a1": {"says":"rail running towards the viewer, seen from above","form":"top","no":[3642],"game":"front layer, cut across","beside":["9000c6ba"]},
+    "5405c0c1": {"says":"rail running towards the viewer, its shadow on the floor beside it","form":"top","no":[3733],"game":"both layers, open and shut"},
+    "9000c6ba": {"says":"the rail turning towards the viewer, a column's shaft and its shadow beside it","form":"top","no":[3610],"game":"front layer, hides people, shut","beside":["507ec4bb","2a4da5a1"]},
+    "f8fafda5": {"says":"rail running across, small arches in its front, one looks through between them","no":[3613],"game":"front layer, hides people, open and shut","beside":["f74bb466"]},
+    "fced4aee": {"says":"end of the rail that runs towards the viewer: its fluted front","no":[3732],"game":"front layer, people stand before it, cut across"}
+  }
+}

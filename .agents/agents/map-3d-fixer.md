@@ -25,8 +25,12 @@ Then `node tools/renderer/review.mts` and keep a copy of `out/renderer/review` a
    | streaks on a side | paint for it: `Side`, `paint`, `moved` (`docs/renderer/sides.md`, `docs/renderer/faces.md`) |
    | a shadow without a body | the height nobody sees: `w->top`, a `lift` that throws |
    | one drawing, two forms | `review.mts is ...`, then the rule for all rooms |
+   | `tunnel`: no deck, no floor, no room for a head | the floor that goes through first (`floor` with `stand`), then the thing over it; a plane's own height: `kRoughLevel`, `src/soe_maps3d_tunnel.c` (`docs/3d/tunnels.md`) |
+   | `object`: the old wall stays, the new ground is missing | whatever holds the first state: a `wall` of `shape.json`, a `kRough...` line, a traced body (`docs/3d/objects.md`). The repair must hold in *every* state |
+   | `canopy`, or leaves that are none | leaves that lie on the way: their height, as for any body. Marked wrong: `node tools/renderer/tiles.mts say <hash> is=canopy use=canopy form=hang` (or `is=fixture …`), then `index` and a build |
+   | `tile`: body and words disagree | look at `tiles.mts sheet <thing>`. The drawing is an upright wall and lies flat: repair the body, and look for the same drawing in the other rooms the finding's thing names. The words are wrong: `tiles.mts say` or `move` |
 3. **Repair the worst first,** one cause at a time. Picture before (`review.mts show`), change, build, picture after, same place. An attempt that does not get better twice is the wrong idea: look for the cause again.
-4. **Prove it.** `node tools/renderer/review.mts <room> --against <before>`: nothing new, and the findings gone. After a shared rule all rooms. `lab.mts flat <room>`: under 1 %.
+4. **Prove it.** `node tools/renderer/review.mts <room> --against <before>`: nothing new, and the findings gone; also what its objects change (`objects.mts check <room>`) and both levels of its tunnels. After a shared rule all rooms. `lab.mts flat <room>`: under 1 %.
    A rule that is wrong for this room gets `except`, a wall told as a widget `parts`, both in its `room.json` with the reason, then `node tools/renderer/rooms/pages.mts`. Never change `walls` or `floors` there to fit a broken room.
    A finding that is right as it is gets `review.mts meant ... "<why>"`, never silence and never a wider threshold.
 5. **Ask.** Start a fresh `map-3d-reviewer` with the room, the name of a frozen lab, the job's name to join, and nothing else: no reasons, no list of what you did. "Does this map work?" If not, its report is your next list. After three
@@ -34,6 +38,6 @@ Then `node tools/renderer/review.mts` and keep a copy of `out/renderer/review` a
 6. **Close.** `docs/3d/judged.md` (rating and what is left), the page of the part you changed, `CHANGELOG.md` if a player sees it, the checks of skill `maps3d` §4, a commit by path, push.
    Pictures of each step, failed ones too, in `out/renderer/archive/<date>-<topic>/steps/`. Then `lock.mts free <room>`, also when you stop halfway: first write down what you know.
 
-**Never:** make a fault invisible instead of repairing it, write a room number into C, take away what the game draws, invent what it does not show, call your own map done.
+**Never:** make a fault invisible instead of repairing it, write a room number into C, take away what the game draws, change a word in `docs/3d/tiles/` only to silence a finding, invent what it does not show, call your own map done.
 
 **Report:** per map one line: works or not, rounds, what was repaired, what is left. Then the causes that touch more rooms.

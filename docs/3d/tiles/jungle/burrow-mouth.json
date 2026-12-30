@@ -1,0 +1,27 @@
+{
+  "says": "The round mouth of a tunnel in a face of rooted earth, three tiles wide: a rim of roots, dark green blackness, trodden earth before it",
+  "is": "ground",
+  "material": "earth",
+  "use": "door",
+  "form": "opening",
+  "widget": "tunnel mouth",
+  "with": ["jungle/rooted-cliff","jungle/earth-floor"],
+  "biomes": ["jungle"],
+  "rooms": "25 38 69",
+  "tiles": {
+    "1646770b": {"says":"dark inside, left side of the rim","no":[6331],"game":"back layer, open and shut","beside":["5bd83456","5c6f155f"]},
+    "1abfde27": {"says":"left side of the rim, on the front layer","no":[6333],"game":"front layer, hides people, open and shut","beside":["2fa7dede","3cafe7dd"]},
+    "2fa7dede": {"says":"rim overhead, upper left, on the front layer: hides who walks in","is":"canopy","no":[6328],"game":"front layer, over people, shut","beside":["ce2a420c","1abfde27"]},
+    "3cafe7dd": {"says":"foot of the left side, on the front layer","no":[6336],"game":"front layer, hides people here and there, cut across","beside":["1abfde27"]},
+    "3e3154e1": {"says":"rim overhead, upper right, on the front layer: hides who walks in","is":"canopy","no":[6330],"game":"front layer, over people, shut","beside":["ce2a420c","78f1f347"]},
+    "5a2b8076": {"says":"middle of the upper edge: a strip of earth over the dark","form":"cliff, opening","no":[6327],"game":"back layer, shut","beside":["5bd83456","ee37ad1b"]},
+    "5bd83456": {"says":"upper left corner: rooted earth over the dark","form":"cliff, opening","no":[6326],"game":"back layer, shut","beside":["5a2b8076","1646770b"]},
+    "5c6f155f": {"says":"trodden earth in the mouth, left end","use":"floor","form":"level","no":[4331],"game":"back layer, cut across","beside":["1646770b"]},
+    "78f1f347": {"says":"right side of the rim, on the front layer","no":[6334],"game":"front layer, hides people, open and shut","beside":["3e3154e1","9e1c32d9"]},
+    "8aa7f8d2": {"says":"trodden earth in the mouth, right end","use":"floor","form":"level","no":[6335],"game":"back layer, cut across","beside":["c4e1e0da"]},
+    "9e1c32d9": {"says":"foot of the right side, on the front layer","no":[6337],"game":"front layer, hides people here and there, cut across","beside":["78f1f347"]},
+    "c4e1e0da": {"says":"dark inside, right side of the rim and the first floor","no":[6332],"game":"back layer, open and shut","beside":["8aa7f8d2","ee37ad1b"]},
+    "ce2a420c": {"says":"rim overhead, middle, on the front layer: hides who walks in","is":"canopy","no":[6329],"game":"front layer, over people, shut","beside":["2fa7dede","3e3154e1"]},
+    "ee37ad1b": {"says":"upper right corner: rooted earth over the dark","form":"cliff, opening","no":[3450],"game":"back layer, shut","beside":["5a2b8076","c4e1e0da"]}
+  }
+}

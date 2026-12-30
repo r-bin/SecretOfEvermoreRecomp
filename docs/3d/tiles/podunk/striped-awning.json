@@ -1,0 +1,17 @@
+{
+  "says": "A striped awning over the doors and windows of a shop: it hangs out from the wall over the pavement, sloping towards the viewer",
+  "is": "canopy",
+  "material": "cloth",
+  "use": "canopy",
+  "form": "hang",
+  "widget": "awning",
+  "with": ["podunk/shop-front"],
+  "biomes": ["town"],
+  "rooms": "31",
+  "tiles": {
+    "619991fa": {"says":"lower corner, the last tip of the lit side wall above it","no":[3940],"game":"back layer, open","beside":["10d6414a","cce802e9"]},
+    "8b941ec1": {"says":"lower half: a seam, stripes, the straight lower edge, open below","no":[3919],"game":"back layer, open","beside":["fad6d4b0","5a7fc66d"]},
+    "a6db295f": {"says":"other lower corner, the dark side wall above it","no":[4057],"game":"back layer, open","beside":["cdc61b9f","96f9c4a2"]},
+    "fad6d4b0": {"says":"upper half: fringe where it hangs on the wall, stripes","no":[3920],"game":"back layer, open","beside":["8b941ec1"]}
+  }
+}

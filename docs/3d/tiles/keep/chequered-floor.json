@@ -1,0 +1,15 @@
+{
+  "says": "Smooth castle floor in large squares, light and dark in turn",
+  "is": "ground",
+  "material": "stone",
+  "use": "floor",
+  "form": "level",
+  "with": ["keep/red-carpet"],
+  "biomes": ["indoor","scaffold"],
+  "rooms": "0d 0e 11 14 1a 5e 6e 6f 71 72 77 78",
+  "tiles": {
+    "2c40525d": {"says":"squares, one corner in the shade, the rest shining in the light","no":[1952],"game":"back layer, open and shut"},
+    "3185e433": {"says":"squares shining in the light, a slanting reflection on each","no":[1755],"game":"back layer, open and shut","beside":["42e441a5"]},
+    "42e441a5": {"says":"squares in even shade","no":[1758],"game":"back layer, open and shut","beside":["3185e433"]}
+  }
+}

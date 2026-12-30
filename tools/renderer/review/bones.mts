@@ -48,12 +48,15 @@ export function shares(list: [number, number][], near: number): [number, number]
     return out.sort((a, b) => b[1] - a[1]);
 }
 
+/** A palm's crown hangs over our heads and is a piece of the palm all the same: what is drawn as a body of its own (textures 3 and 7) belongs to the widget it sits on. */
+const crown = (b: Body, t: number): boolean => b.part[t] === PART.roof && (b.meshOf[t] === 3 || b.meshOf[t] === 7);
+
 /** Triangles of one part that share corners, as a body each. `reached`: where one gets to; a hut's collision is a ring, and its tiles inside are open. */
 export function things(b: Body, part: number, reached: Uint8Array): Thing[] {
     const v = b.at, parent = new Map<number, number>(), at = new Map<string, number>(), { w, h } = b.map;
     const root = (i: number): number => { let r = i; while (parent.get(r)! !== r) r = parent.get(r)!; for (let k = i; k !== r;) { const n = parent.get(k)!; parent.set(k, r), k = n; } return r; };
     for (let t = 0; t < b.triangles; t++) {
-        if (b.part[t] !== part) continue;
+        if (b.part[t] !== part && !(part === PART.widget && crown(b, t))) continue;
         parent.set(t, t);
         for (let c = 0; c < 3; c++) {
             const k = t * 18 + c * 6, key = `${Math.round(v[k])},${Math.round(v[k + 1])},${Math.round(v[k + 2])}`, other = at.get(key);

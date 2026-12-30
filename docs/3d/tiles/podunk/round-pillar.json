@@ -1,0 +1,25 @@
+{
+  "says": "A round pillar at each side of the cinema's entrance, five tiles high: a lamp like a flower on top, three smooth drums, a lit poster frame, a wider ring near its foot",
+  "is": "fixture",
+  "material": "plaster",
+  "use": "support",
+  "form": "round",
+  "widget": "cinema",
+  "with": ["podunk/cinema-canopy","podunk/pavement"],
+  "biomes": ["town"],
+  "rooms": "31 32",
+  "tiles": {
+    "04ce9845": {"says":"last sliver of the foot, on the front layer","no":[4094],"game":"front layer, open","beside":["c5977664"]},
+    "48ade191": {"says":"pavement, only the side of the foot in it","material":"stone","use":"path","form":"level","is":"ground","no":[4030],"game":"back layer, open","beside":["e49eabea","acdd137b"]},
+    "55e895f2": {"says":"lamp like a flower of light, the ledge of the canopy behind it","material":"glass","use":"light","form":"ball","no":[3968],"game":"back layer, open","beside":["6c86e765","1e62106e","7b5ae41d"]},
+    "75c09d79": {"says":"drums, the slanting beam meets them","no":[3984],"game":"back layer, open","beside":["7b5ae41d","6d69ccba","bb006dc8","9dc768ee"]},
+    "7b5ae41d": {"says":"foot of the lamp, rim and uppermost drum","no":[3976],"game":"back layer, open","beside":["55e895f2","7aa5e650","a6b0694d","75c09d79"]},
+    "7d80deda": {"says":"pavement, only the side of the foot in it","material":"stone","use":"path","form":"level","is":"ground","no":[4016],"game":"back layer, open","beside":["e4442efa","acdd137b"]},
+    "9dc768ee": {"says":"lowest drum, upper edge of the poster frame","no":[3992],"game":"back layer, open","beside":["75c09d79","db5c53dc","36446731","a20ae360"]},
+    "a20ae360": {"says":"poster frame, light falling into it from above","no":[4000],"game":"back layer, open","beside":["9dc768ee","6daa0605","89ece9ac","f9be610c"]},
+    "c5977664": {"says":"foot of the pillar, on the front layer","no":[4093],"game":"front layer, open","beside":["04ce9845","ebb7e81a"]},
+    "e4442efa": {"says":"foot of the pillar on the pavement","no":[4015],"game":"back layer, open","beside":["7d80deda","f9be610c"]},
+    "e49eabea": {"says":"foot of the pillar on the pavement","no":[4031],"game":"back layer, open","beside":["48ade191","f9be610c"]},
+    "f9be610c": {"says":"lower edge of the poster frame, the wider ring","no":[4008],"game":"back layer, open","beside":["a20ae360","8904af41","acdd137b","e4442efa"]}
+  }
+}

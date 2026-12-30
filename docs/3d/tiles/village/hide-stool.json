@@ -1,0 +1,17 @@
+{
+  "says": "A low seat of dark brown hide stretched over a board, on three curved legs like tusks, two by two tiles; one has to walk round it",
+  "is": "decoration",
+  "material": "hide",
+  "use": "furniture",
+  "form": "top",
+  "widget": "hide on a frame",
+  "with": ["village/hide-rug"],
+  "biomes": ["cave","indoor"],
+  "rooms": "35 51 63",
+  "tiles": {
+    "066cf23e": {"says":"under the seat: one leg bent aside, one leg running to the front","material":"bone","form":"card","no":[4251],"game":"front layer, cut across","beside":["0995548e","32bd81ee"]},
+    "0995548e": {"says":"seat, one end with a pale knob","no":[4249],"game":"front layer, cut across","beside":["b3bbd4ce","066cf23e"]},
+    "32bd81ee": {"says":"under the seat: the third leg bent aside","material":"bone","form":"card","no":[4250],"game":"front layer, cut across","beside":["b3bbd4ce","066cf23e"]},
+    "b3bbd4ce": {"says":"seat, the other end with two pale knobs","no":[4248],"game":"front layer, cut across","beside":["0995548e","32bd81ee"]}
+  }
+}

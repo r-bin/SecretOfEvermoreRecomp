@@ -1,0 +1,21 @@
+{
+  "says": "The town far below and behind everything: hundreds of tiny pale houses between grey-green trees, seen beyond the arena and through the arches of a balcony",
+  "is": "ground",
+  "material": "plaster",
+  "use": "picture",
+  "form": "far",
+  "with": ["nobilia/arena-gallery"],
+  "biomes": ["town","indoor"],
+  "rooms": "1d 4d",
+  "tiles": {
+    "0444fb55": {"says":"one larger pale house with two windows","no":[3023],"game":"both layers, open and shut","beside":["5b119316","c39cf107","7d6d184b"]},
+    "37e9658e": {"says":"tiny houses, long grey-green streaks between them","no":[3018],"game":"both layers, open and shut","beside":["e356fa05","87bf5f67"]},
+    "4dc68669": {"says":"tiny houses and trees, evenly mixed","no":[3024],"game":"both layers, open and shut","beside":["cfa761fe","e356fa05","5b119316"]},
+    "5b119316": {"says":"trees and houses, darker below","no":[3026],"game":"both layers, open and shut","beside":["0444fb55","cfa761fe","4dc68669"]},
+    "7d6d184b": {"says":"pale houses round a dark gap","no":[3022],"game":"both layers, open and shut","beside":["e356fa05","0444fb55","cfa761fe","87bf5f67"]},
+    "87bf5f67": {"says":"tiny houses, wide streaks of trees below","no":[3019],"game":"both layers, open and shut","beside":["37e9658e","c39cf107","7d6d184b"]},
+    "c39cf107": {"says":"tiny houses, a pale roof in the lower part","no":[3020],"game":"both layers, open and shut","beside":["0444fb55","87bf5f67"]},
+    "cfa761fe": {"says":"mostly trees, few houses","no":[3025],"game":"both layers, open and shut","beside":["4dc68669","5b119316","7d6d184b"]},
+    "e356fa05": {"says":"mostly pale houses, rows of windows","no":[3021],"game":"both layers, open and shut","beside":["37e9658e","7d6d184b","4dc68669"]}
+  }
+}

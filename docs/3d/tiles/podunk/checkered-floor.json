@@ -1,0 +1,16 @@
+{
+  "says": "Floor of the cinema's entrance in small black and pale squares",
+  "is": "ground",
+  "material": "stone",
+  "use": "floor",
+  "form": "level",
+  "widget": "cinema",
+  "with": ["podunk/padded-door","podunk/ticket-booth"],
+  "biomes": ["town"],
+  "rooms": "31 32",
+  "tiles": {
+    "6cdfbfe3": {"says":"rear edge under the door, the side of the booth in one corner","no":[4011],"game":"back layer, open","beside":["9dcb715d","5dc8f9e5","eb2d2454","cea3418c"]},
+    "9dcb715d": {"says":"rear edge, the foot of the pier in one corner","no":[4010],"game":"back layer, open","beside":["acdd137b","6cdfbfe3","2892aeb5","124e3135"]},
+    "dc0aa79d": {"says":"behind the open door: squares that fade into the dark","no":[4169],"game":"back layer, open"}
+  }
+}

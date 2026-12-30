@@ -1,0 +1,26 @@
+{
+  "says": "A puff of steam that shoots up in a thin jet and curls over to both sides like a mushroom, first small, then larger; see-through",
+  "is": "decoration",
+  "material": "steam",
+  "use": "ornament",
+  "form": "shade",
+  "widget": "steam",
+  "with": ["volcano/pipe-creature","common/fading-puff"],
+  "biomes": ["volcano"],
+  "rooms": "3f",
+  "tiles": {
+    "1d259ea3": {"says":"thin jet below the large puff, left edge","no":[4643],"game":"front layer, open and shut, moves"},
+    "4997cf43": {"says":"thin jet below the small puff, left edge","no":[4584],"game":"front layer, open and shut"},
+    "61869e66": {"says":"small puff, left curl","no":[4582],"game":"front layer, shut"},
+    "89f691e5": {"says":"thin jet below the puff, right edge","no":[4585,4645],"game":"front layer, shut, moves"},
+    "b6355b06": {"says":"large puff, right half","no":[4641],"game":"front layer, shut, moves"},
+    "cfbdd47b": {"says":"small puff, right curl and the jet","no":[4583],"game":"front layer, shut"},
+    "f7ccec6b": {"says":"large puff, left half","no":[4639],"game":"front layer, shut, moves"}
+  },
+  "frames": {
+    "62091bbc": "f7ccec6b",
+    "8859b988": "b6355b06",
+    "dda86045": "89f691e5",
+    "ea16de0f": "1d259ea3"
+  }
+}

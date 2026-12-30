@@ -1,0 +1,38 @@
+{
+  "says": "The upper stands of the arena, a slope wholly covered with people so far away that each is a dot, brown and orange above, violet further down; nobody walks there",
+  "is": "ground",
+  "material": "cloth",
+  "use": "person",
+  "form": "bank",
+  "with": ["nobilia/arena-parapet","nobilia/arena-faces","nobilia/stand-awning"],
+  "biomes": ["town"],
+  "rooms": "1d",
+  "tiles": {
+    "0352568c": {"says":"sparse dots below the end of the upper wall","no":[2903],"game":"front layer, over people, shut","beside":["c1ddd371"]},
+    "05efa1b5": {"says":"rows of dots, the narrow stair slanting down through them","no":[2882],"game":"front layer, over people, shut","beside":["e124054a","c1ddd371","6cef2d88"]},
+    "2e49ce20": {"says":"rows of dots, a small red awning among them","no":[2971],"game":"front layer, over people, shut","beside":["1dd7ecfd","05d0803e"]},
+    "3930726a": {"says":"yellow-brown rows, a longer piece of the narrow stair at one side","no":[2883],"game":"front layer, over people, shut","beside":["751525d9","5556922a"]},
+    "5556922a": {"says":"yellow-brown rows, a narrow stair at one side","no":[2878],"game":"front layer, over people, shut","beside":["9e70baa3","751525d9","3930726a"]},
+    "6ca0868c": {"says":"first rows below the gallery","no":[2910],"game":"front layer, over people, shut","beside":["02220d51","bf9ad4a4","62a446c3"]},
+    "6cef2d88": {"says":"rows of dots, a red cloth lying aslant over them","no":[2975],"game":"front layer, over people, shut","beside":["e124054a","05efa1b5","52a427d1","94ab235e"]},
+    "718c81b0": {"says":"violet and brown rows, heads and shoulders to be told apart","no":[3040],"game":"front layer, over people, shut, moves","beside":["b4948b8a","751525d9","47efe69c"]},
+    "751525d9": {"says":"yellow-brown rows, heads already like small blocks","no":[2884],"game":"front layer, over people, shut, moves","beside":["718c81b0","5556922a","3930726a","ae7209fb"]},
+    "98bf39c3": {"says":"rows of dots, some reddish benches left empty","no":[2974],"game":"front layer, over people, shut","beside":["4f16deca","a52412f1","bf9ad4a4"]},
+    "9c25d37e": {"says":"even rows of dots, the common piece of the upper tiers","no":[2871],"game":"front layer, over people, shut","beside":["c569e8f1","cafe82cb","ac32283b"]},
+    "a52412f1": {"says":"long rows of empty reddish benches between the dots","no":[2973],"game":"front layer, over people, shut","beside":["98bf39c3","05d0803e"]},
+    "ac32283b": {"says":"rows of dots, thin reddish benches along the lower part","no":[2972],"game":"front layer, over people, shut","beside":["9c25d37e"]},
+    "b4948b8a": {"says":"lowest violet rows, heads and shoulders larger","no":[3034],"game":"front layer, over people, shut, moves","beside":["4f3c99d8","718c81b0","16bd1f8e"]},
+    "bf9ad4a4": {"says":"first rows below the gallery, the end of its ledge in one corner","no":[3015],"game":"front layer, over people, shut","beside":["6ca0868c","4e5f7ea9","5e874f2e","98bf39c3"]},
+    "c1ddd371": {"says":"rows of dots, the stair ends at a slanting ledge","no":[2889],"game":"front layer, over people, shut","beside":["05efa1b5","52a427d1","0352568c"]},
+    "c569e8f1": {"says":"rows of dots turning from red-brown to yellow-brown","no":[3028],"game":"front layer, over people, shut, moves","beside":["ae7209fb","9e70baa3","9c25d37e","47b5fa88"]},
+    "cafe82cb": {"says":"rows of dots, a narrow pale stair at one side","no":[2867],"game":"front layer, over people, shut","beside":["d661fe21","65423191","4c0a9bf5","9c25d37e"]},
+    "e124054a": {"says":"rows of dots, the head of a slanting stair with its small gate","no":[2877],"game":"front layer, over people, shut","beside":["05efa1b5","b7ea5349","6cef2d88"]},
+    "f22f30eb": {"says":"yellow-brown rows, the edge of the dark wall above them","no":[2876],"game":"front layer, over people, shut","beside":["d13f18ea","88aeb420","751525d9"]}
+  },
+  "frames": {
+    "99b08f18": "718c81b0",
+    "d658c7a8": "c569e8f1",
+    "dc54aeb2": "b4948b8a",
+    "fc811a3b": "751525d9"
+  }
+}

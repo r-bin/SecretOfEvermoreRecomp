@@ -1,0 +1,25 @@
+{
+  "says": "A wide black crack that runs through the paving on a pyramid's step and a little down its front; broken stone hangs over its rims, one has to walk round it",
+  "is": "ground",
+  "material": "stone",
+  "use": "floor",
+  "form": "level",
+  "widget": "crack",
+  "with": ["antique/pyramid-front","nobilia/square-paving","nobilia/carved-border"],
+  "biomes": ["desert"],
+  "rooms": "06",
+  "tiles": {
+    "16e82e18": {"says":"the crack, a long piece of broken stone at its rim, paving beyond","no":[845],"game":"back layer, cut across","beside":["afafe44e","e5a80234","8f348a0d"]},
+    "3382b7aa": {"says":"border slab with a carved sign, broken off at the crack","no":[851],"game":"back layer, cut across","beside":["8f348a0d","e5a80234","fc1f6c7f","f69cc517"]},
+    "3c120605": {"says":"the broad crack in the front, a broken rim beside it","use":"wall","form":"bank","no":[847],"game":"back layer, shut","beside":["9910616c","fc1f6c7f","8f348a0d"]},
+    "3fcdb11a": {"says":"paving, broken stone leaning into the crack in one corner","no":[843],"game":"back layer, cut across","beside":["dc6fa1cb","afafe44e","e5a80234"]},
+    "8f348a0d": {"says":"the crack, the rest of a border slab beyond it","no":[850],"game":"back layer, open and shut","beside":["3382b7aa","16e82e18","3c120605","f69cc517"]},
+    "94183055": {"says":"blocks of the front, a thin end of the crack","use":"wall","form":"bank","no":[849],"game":"back layer, shut","beside":["9910616c","fc1f6c7f"]},
+    "9910616c": {"says":"blocks of the front, a forked end of the crack","use":"wall","form":"bank","no":[844],"game":"back layer, shut","beside":["3c120605","94183055"]},
+    "afafe44e": {"says":"the crack growing wider, paving beyond","no":[842],"game":"back layer, cut across","beside":["f69cc517","3fcdb11a","16e82e18"]},
+    "dc6fa1cb": {"says":"paving, the narrow crack along one side","no":[841],"game":"back layer, cut across","beside":["f69cc517","3fcdb11a","3382b7aa"]},
+    "e5a80234": {"says":"paving, the crack cutting in with a point","no":[846],"game":"back layer, cut across","beside":["3fcdb11a","16e82e18","3382b7aa"]},
+    "f69cc517": {"says":"the crack, broken stone leaning into it, paving beyond","no":[840],"game":"back layer, cut across","beside":["dc6fa1cb","afafe44e","8f348a0d","3382b7aa"]},
+    "fc1f6c7f": {"says":"blocks of the front, the crack at one side","use":"wall","form":"bank","no":[848],"game":"back layer, shut","beside":["3c120605","94183055","3382b7aa"]}
+  }
+}

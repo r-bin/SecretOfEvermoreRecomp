@@ -1,0 +1,19 @@
+{
+  "says": "The upper rim of a cave mouth in scaled rock, a flat pointed arch two tiles wide, black below it; whoever goes in is hidden by it. Also hangs over the end of a pipe or a gate in the rock",
+  "is": "canopy",
+  "material": "rock",
+  "use": "door",
+  "form": "hang",
+  "widget": "cave mouth",
+  "with": ["volcano/scaled-cliff","volcano/bar-gate","works/pipe-mouth"],
+  "biomes": ["volcano"],
+  "rooms": "3b 3c 3e",
+  "tiles": {
+    "102b370e": {"says":"the dark inside the cave mouth, left half: black rock, faint red strokes","is":"ground","form":"opening","no":[4390],"game":"both layers, open and shut","beside":["250599f1","27c2abc8"]},
+    "250599f1": {"says":"the dark inside the cave mouth, right half: black rock, faint red strokes","is":"ground","form":"opening","no":[4391],"game":"both layers, open and shut","beside":["102b370e","a0949410"]},
+    "27c2abc8": {"says":"the dark inside the cave mouth, lowest part, left half","is":"ground","form":"opening","no":[4392],"game":"both layers, open and shut","beside":["a0949410","102b370e"]},
+    "74c00a7d": {"says":"right half, its pale lower edge falling from the middle, open below","no":[4389],"game":"front layer, hides people, open and shut","beside":["befea28f"]},
+    "a0949410": {"says":"the dark inside the cave mouth, lowest part, right half, a few glowing strokes","is":"ground","form":"opening","no":[4393],"game":"both layers, open and shut","beside":["27c2abc8","250599f1"]},
+    "befea28f": {"says":"left half, its pale lower edge rising to the middle, open below","no":[4388],"game":"front layer, hides people, open and shut","beside":["74c00a7d"]}
+  }
+}

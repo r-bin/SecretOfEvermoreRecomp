@@ -1,0 +1,14 @@
+{
+  "says": "Brackets of oak under jutting storeys, eaves and wagons: curled up like a snail where they stick out at a corner, round knobs where they hang in a row below a beam",
+  "is": "canopy",
+  "material": "wood",
+  "use": "support",
+  "form": "hang",
+  "with": ["ebon/timber-frame","ebon/shingle-roof","ebon/carved-oak-frame","works/deck-railing"],
+  "biomes": ["town","indoor","coast"],
+  "rooms": "39 62 63 68 7b 7c 7d",
+  "tiles": {
+    "49d7f3d8": {"says":"curled bracket at the corner under a jutting storey or the eaves, open below it; at a lane one walks beneath it; also an ornament on wagons and gables","no":[4343],"game":"front layer, hides people, open and shut"},
+    "e1436082": {"says":"round knob hanging from the end of a beam, before the wall under a jetty; turned over it is the foot of a carved post","is":"ground","form":"wall","no":[4346],"game":"front layer, over people, shut"}
+  }
+}

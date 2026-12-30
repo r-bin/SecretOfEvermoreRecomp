@@ -1,0 +1,29 @@
+{
+  "says": "Low dunes in the endless sand: a crest bent like an S, light on one side, a brown soft shade on the other, four tiles wide; it rises hardly at all, one walks over it",
+  "is": "ground",
+  "material": "sand",
+  "use": "floor",
+  "form": "level",
+  "widget": "dune",
+  "with": ["desert/sand-floor"],
+  "biomes": ["desert"],
+  "rooms": "1b",
+  "tiles": {
+    "0b081b1d": {"says":"thin brown line of the crest beginning","no":[2754],"game":"back layer, open","beside":["42f6ac93","2f1637e5","7880bffc"]},
+    "264e796d": {"says":"brown line of the crest above the light side","no":[2763],"game":"back layer, open","beside":["78bc68da","27cc1023","51d6aa57"]},
+    "27cc1023": {"says":"plain sand beside the dune, single darker grains","no":[2759],"game":"back layer, open","beside":["2f1637e5","264e796d"]},
+    "2f1637e5": {"says":"shade beginning below the crest","no":[2758],"game":"back layer, open and shut","beside":["f2d74116","78bc68da","27cc1023","0b081b1d"]},
+    "37230d38": {"says":"lower end of the light side, the shade begins above","no":[2766],"game":"back layer, open","beside":["f841d6f1","51d6aa57","78bc68da"]},
+    "3f7b8d32": {"says":"last trace of the shade in one corner","no":[2756],"game":"back layer, open and shut","beside":["f2d74116","85c856c6","94a7bdfd"]},
+    "42f6ac93": {"says":"crest and light side, broad shade beside it","no":[2753],"game":"back layer, open","beside":["0b081b1d","85c856c6","f2d74116"]},
+    "51d6aa57": {"says":"light grains fading into plain sand","no":[2767],"game":"back layer, open","beside":["37230d38","264e796d"]},
+    "7206d545": {"says":"last end of the thin line","no":[2764],"game":"back layer, open and shut","beside":["f841d6f1","94a7bdfd"]},
+    "7880bffc": {"says":"nearly plain sand at the upper end, a first trace of the crest","no":[2755],"game":"back layer, open","beside":["0b081b1d"]},
+    "78bc68da": {"says":"light side and the crest, bending","no":[2762],"game":"back layer, open","beside":["d435f405","264e796d","2f1637e5","37230d38"]},
+    "85c856c6": {"says":"upper end of the shade","no":[2752],"game":"back layer, open and shut","beside":["42f6ac93","3f7b8d32"]},
+    "94a7bdfd": {"says":"plain sand beside the dune","no":[2760],"game":"back layer, open and shut","beside":["d435f405","3f7b8d32","7206d545"]},
+    "d435f405": {"says":"shade ending in a corner","no":[2761],"game":"back layer, open and shut","beside":["78bc68da","f2d74116","f841d6f1","94a7bdfd"]},
+    "f2d74116": {"says":"light crest running up, brown shade beside it","no":[2757],"game":"back layer, open and shut","beside":["2f1637e5","3f7b8d32","d435f405","42f6ac93"]},
+    "f841d6f1": {"says":"shade running out in a long thin line","no":[2765],"game":"back layer, open","beside":["37230d38","7206d545","d435f405"]}
+  }
+}

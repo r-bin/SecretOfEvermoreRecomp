@@ -1,0 +1,17 @@
+{
+  "says": "A pale skull on the wall with a tall yellow flame burning out of its crown, two tiles high",
+  "is": "decoration",
+  "material": "bone",
+  "use": "light",
+  "form": "card",
+  "widget": "torch",
+  "biomes": ["cave"],
+  "rooms": "30",
+  "tiles": {
+    "614acbae": {"says":"face and teeth of the skull","no":[3811],"game":"front layer, over people, shut","beside":["92ade249"]},
+    "92ade249": {"says":"flame above the crown of the skull","material":"fire","no":[3879],"game":"front layer, over people, shut, moves","beside":["614acbae"]}
+  },
+  "frames": {
+    "deb378ac": "92ade249"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "says": "The solid rock round a cave cut off level: dark red-brown with a fine level grain, a pale ragged edge towards the floor",
+  "is": "ground",
+  "material": "rock",
+  "use": "wall top",
+  "form": "top",
+  "with": ["cave/rock-wall","common/grey-gravel"],
+  "biomes": ["cave"],
+  "rooms": "30",
+  "tiles": {
+    "24fa25c9": {"says":"grain above, the head of the wall climbing steeply","form":"top, cliff","no":[3817],"game":"back layer, over people, shut","beside":["e7be590d"]},
+    "5838318d": {"says":"grain above, the head of the wall below","form":"top, cliff","no":[3816],"game":"back layer, shut","beside":["e7be590d"]},
+    "63c17a91": {"says":"near rock, side with a notch in its pale edge; hides who stands behind it","no":[3853],"game":"front layer, hides people, open and shut","beside":["7295fe1f"]},
+    "7295fe1f": {"says":"near rock, rounded corner with its pale edge; hides who stands behind it","no":[3849],"game":"front layer, hides people, open and shut","beside":["63c17a91","80805144"]},
+    "7e946afe": {"says":"all grain, inside of the rock","no":[3815],"game":"both layers, shut"},
+    "80805144": {"says":"near rock, pale edge with a dip along the northern side; hides who stands behind it","no":[3851],"game":"front layer, hides people, open and shut","beside":["d06dffb0","7295fe1f"]},
+    "b25202d1": {"says":"a thin pale strip of the side face along one edge","no":[3820],"game":"back layer, shut","beside":["d4d500bd"]},
+    "d06dffb0": {"says":"near rock, pale edge in steps on a slant; hides who stands behind it","no":[3848],"game":"front layer, hides people, open and shut","beside":["80805144"]},
+    "d4d500bd": {"says":"grain in one corner, a pale jut of the side face","form":"top, cliff","no":[3819],"game":"back layer, over people, shut","beside":["b25202d1"]},
+    "e7be590d": {"says":"grain above, the head of the wall climbing gently","form":"top, cliff","no":[3818],"game":"back layer, over people, shut","beside":["24fa25c9","5838318d"]}
+  }
+}

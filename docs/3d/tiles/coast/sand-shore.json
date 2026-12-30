@@ -1,0 +1,18 @@
+{
+  "says": "Shore of a lake or river where sand ends: a darker even strip along the rim, clear bright water right beside it",
+  "is": "ground",
+  "material": "sand",
+  "use": "edge",
+  "form": "level",
+  "with": ["desert/sand-floor","coast/blue-water","coast/streaked-rock"],
+  "biomes": ["desert","forest"],
+  "rooms": "06 2f",
+  "tiles": {
+    "10db62ad": {"says":"mostly water, the darker strip on a steep slant at one side","material":"water","form":"water","no":[831],"game":"back layer, over people, open and shut","beside":["a9cd3157"]},
+    "2887b215": {"says":"mostly water, the darker strip along one end on a gentle slant","material":"water","form":"water","no":[839],"game":"back layer, over people, shut","beside":["9780eded"]},
+    "4e588221": {"says":"sand, the darker strip, only the tips of the water at one end","no":[827],"game":"back layer, cut across","beside":["9780eded"]},
+    "9780eded": {"says":"sand and the darker strip on a slant, water in one corner","no":[838],"game":"back layer, over people, cut across","beside":["2887b215","4e588221"]},
+    "a165e9d4": {"says":"mostly water, the darker strip round one corner","material":"water","form":"water","no":[826],"game":"back layer, over people, cut across","beside":["2450fe13"]},
+    "a9cd3157": {"says":"sand and the darker strip on a steep slant, water at one side","no":[835],"game":"back layer, over people, cut across","beside":["10db62ad"]}
+  }
+}

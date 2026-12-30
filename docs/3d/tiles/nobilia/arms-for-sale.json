@@ -1,0 +1,22 @@
+{
+  "says": "Weapons and armour for sale on a market counter: a sword, daggers, a golden breastplate, a golden helmet with a bird's crest",
+  "is": "decoration",
+  "material": "metal",
+  "use": "weapon",
+  "form": "level",
+  "with": ["nobilia/plank-counter","nobilia/market-wares"],
+  "biomes": ["town","indoor"],
+  "rooms": "0a 2f 7c 7d",
+  "tiles": {
+    "002afb26": {"says":"helmet, bowl and dark opening for the face","form":"ball","no":[1480],"game":"front layer, over people, shut","beside":["924107be","76f38fba"]},
+    "0445256a": {"says":"golden hilt of a sword lying across, first of the blade","no":[1482],"game":"front layer, over people, shut","beside":["c4723284","76f38fba"]},
+    "6ce5c021": {"says":"a round shield with bosses, lying on the table; once it hangs on a wall","no":[6651],"game":"front layer, shut","beside":["9bf7bf5e"]},
+    "76f38fba": {"says":"two daggers side by side, points up","no":[1478],"game":"front layer, over people, shut","beside":["002afb26","0445256a","c4723284"]},
+    "924107be": {"says":"helmet, the crest like a bird's head","form":"ball","no":[1476],"game":"front layer, over people, shut","beside":["002afb26"]},
+    "9bf7bf5e": {"says":"a sword lying aslant, hilt in the lower corner, one tile long","no":[6650],"game":"front layer, shut","beside":["6ce5c021","d8807af0"]},
+    "c19d818b": {"says":"breastplate standing upright, chest and belly, before the counter's edge","form":"card","no":[1481],"game":"front layer, shut","beside":["f3250279","eb658fda"]},
+    "c4723284": {"says":"blade of the sword, its middle","no":[1483],"game":"front layer, over people, shut","beside":["0445256a","76f38fba"]},
+    "d8807af0": {"says":"a closed helmet with a slit shaped like a T, a plume beside it","form":"ball","no":[6652],"game":"front layer, shut","beside":["9bf7bf5e"]},
+    "f3250279": {"says":"breastplate standing upright, shoulders","form":"card","no":[1477],"game":"front layer, shut","beside":["c19d818b"]}
+  }
+}

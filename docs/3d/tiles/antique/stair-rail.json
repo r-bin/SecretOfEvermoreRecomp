@@ -1,0 +1,18 @@
+{
+  "says": "A low broad wall of rough grey stone, one tile wide, that runs down beside the temple's steps and steps down with them",
+  "is": "ground",
+  "material": "stone",
+  "use": "railing",
+  "form": "top",
+  "widget": "rail of the stairs",
+  "with": ["nobilia/palace-steps"],
+  "biomes": ["town"],
+  "rooms": "2b",
+  "tiles": {
+    "144940bf": {"says":"square block on the wall where it steps down: pale top, front below","form":"box","no":[3665],"game":"front layer, shut"},
+    "217704e6": {"says":"front at the lower end of the wall, pale streaks running down","form":"wall","no":[3655],"game":"back layer, shut","beside":["86434394"]},
+    "33a379a5": {"says":"upper end of the wall's level top, open above it","no":[3716],"game":"front layer, hides people, open"},
+    "5d6c6f3d": {"says":"level top of the wall, rough stone, pale edge at one side","no":[3710],"game":"back layer, open and shut","beside":["3cc4f010","164e7ed7","86434394"]},
+    "86434394": {"says":"front of the wall below the block, dark","form":"wall","no":[3656],"game":"back layer, shut","beside":["217704e6","5d6c6f3d"]}
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "says": "The frame of the town gate, dark stone: a pillar of carved panels at each side, a round arch between them, a winged skull over its middle; whoever goes through is hidden by the upper part",
+  "is": "ground",
+  "material": "stone",
+  "use": "door",
+  "form": "wall",
+  "widget": "town gate",
+  "with": ["nobilia/portcullis","nobilia/town-wall"],
+  "biomes": ["town"],
+  "rooms": "0b 4c",
+  "tiles": {
+    "1e597639": {"says":"lower panel of the pillar, inner half","no":[1576],"game":"front layer, shut","beside":["792a8498","76de2836"]},
+    "4065ec2d": {"says":"one half of the winged skull over the middle of the arch","form":"hang","is":"canopy","no":[1556],"game":"front layer, hides people, open and shut","beside":["ee179411","9f77ea6b"]},
+    "48d12675": {"says":"top beam over the pillar, carved panel below","no":[1553],"game":"front layer, over people, shut","beside":["974e3ed7","d0669379","565e19e4"]},
+    "54297c7d": {"says":"outer edge of the pillar, carved panel beside it","no":[1557],"game":"front layer, over people, shut","beside":["974e3ed7","565e19e4","97dd9a45"]},
+    "565e19e4": {"says":"carved panel of the pillar, the arch springs from its corner","no":[1558],"game":"front layer, over people, shut","beside":["48d12675","54297c7d","81d10c4f","8a2b0ae1"]},
+    "76de2836": {"says":"inner half of the ledge, light on it","no":[1571],"game":"front layer, shut","beside":["fea5c6a3","1e597639","8a2b0ae1"]},
+    "792a8498": {"says":"lower panel of the pillar, outer half","no":[1575],"game":"front layer, shut","beside":["1e597639","fea5c6a3"]},
+    "81d10c4f": {"says":"the arch where it leaves the pillar, first bars below it","form":"hang","is":"canopy","no":[1559],"game":"front layer, hides people, open and shut","beside":["d0669379","565e19e4","b5a406d4"]},
+    "8a2b0ae1": {"says":"inner edge of the pillar beside the gate, a pale upright moulding","no":[1566],"game":"front layer, over people, shut","beside":["565e19e4","97dd9a45","76de2836"]},
+    "974e3ed7": {"says":"upper outer corner of the frame, pale top edge","no":[1552],"game":"front layer, over people, shut","beside":["48d12675","54297c7d"]},
+    "97dd9a45": {"says":"outer edge of the pillar, dull carving","no":[1565],"game":"front layer, over people, shut","beside":["54297c7d","8a2b0ae1","fea5c6a3"]},
+    "9f77ea6b": {"says":"bars under the arch, the lower tip of the skull before them","material":"metal","form":"hang","is":"canopy","no":[1561],"game":"front layer, hides people, open and shut","beside":["4065ec2d","b5a406d4"]},
+    "b5a406d4": {"says":"bars directly under the crown of the arch, one looks through","material":"metal","form":"hang","is":"canopy","no":[1560],"game":"front layer, hides people, open and shut","beside":["ee179411","81d10c4f","9f77ea6b"]},
+    "d0669379": {"says":"top beam, the round of the arch begins below","form":"hang","is":"canopy","no":[1554],"game":"front layer, hides people, open and shut","beside":["48d12675","ee179411","81d10c4f"]},
+    "ee179411": {"says":"top beam and the crown of the arch","form":"hang","is":"canopy","no":[1555],"game":"front layer, hides people, open and shut","beside":["d0669379","4065ec2d","b5a406d4"]},
+    "fea5c6a3": {"says":"outer half of a ledge that divides the pillar, light on it","no":[1570],"game":"front layer, shut","beside":["76de2836","792a8498","97dd9a45"]}
+  }
+}

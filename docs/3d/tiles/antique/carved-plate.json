@@ -1,0 +1,23 @@
+{
+  "says": "Plate of olive stone with a carved picture in a double frame, lying on the floor of temples and mazes, two by two tiles; some do something when one steps on them",
+  "is": "ground",
+  "material": "stone",
+  "use": "floor",
+  "form": "level",
+  "widget": "carved plate",
+  "with": ["antique/broken-edge"],
+  "biomes": ["indoor"],
+  "rooms": "24 29 2d 54 55 56 57",
+  "tiles": {
+    "11e87aad": {"says":"far half, one quarter: angular lines round an eye","no":[5511],"game":"front layer, open","beside":["2db552fe"]},
+    "1dc24cd6": {"says":"near half, one quarter: scrolls below the horns, the lit front edge","no":[5486],"game":"front layer, open","beside":["52001012"]},
+    "2db552fe": {"says":"near half, one quarter: angular lines round an eye, the lit front edge","no":[5517],"game":"front layer, open","beside":["11e87aad"]},
+    "423ba121": {"says":"near half: lower frame and the lit front edge, open below","no":[3301],"game":"front layer, hides people here and there, open","beside":["ed168efb"]},
+    "4305540b": {"says":"near half, one quarter: the shaft of the looped cross, the lit front edge","no":[5450],"game":"front layer, open and shut","beside":["5070aa87"]},
+    "5070aa87": {"says":"far half, one quarter: a cross with a loop on top","no":[5448],"game":"front layer, open and shut","beside":["4305540b"]},
+    "52001012": {"says":"far half, one quarter: a disc between two horns","no":[5485],"game":"front layer, open","beside":["1dc24cd6"]},
+    "ca61b5a1": {"says":"far half, one quarter: a beetle","no":[5449],"game":"front layer, open","beside":["d6ab1a89"]},
+    "d6ab1a89": {"says":"near half, one quarter: the beetle's wings, the lit front edge","no":[5451],"game":"front layer, open","beside":["ca61b5a1"]},
+    "ed168efb": {"says":"far half: frame and carving","no":[3300],"game":"both layers, hides people here and there, open","beside":["423ba121"]}
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "says": "Decks of the wreck: narrow dark boards that run away from the viewer, a light moulding round them; the roof of the cabin is of the same",
+  "is": "ground",
+  "material": "wood",
+  "use": "floor",
+  "form": "top",
+  "widget": "ship",
+  "with": ["works/ship-hull","works/deck-railing"],
+  "biomes": ["coast"],
+  "rooms": "68",
+  "tiles": {
+    "17c30e5a": {"says":"boards, the light moulding along one side","use":"edge","no":[6262],"game":"back layer, open and shut","beside":["dd63b931"]},
+    "9a9ccf0b": {"says":"boards","no":[6284],"game":"back layer, open and shut","beside":["adc3fa3d"]},
+    "adc3fa3d": {"says":"boards, the light moulding along one end","use":"edge","no":[6278],"game":"back layer, open and shut","beside":["dd63b931","9a9ccf0b"]},
+    "dd63b931": {"says":"boards, corner of the light moulding","use":"edge","no":[6259],"game":"back layer, open and shut","beside":["adc3fa3d","17c30e5a"]}
+  }
+}

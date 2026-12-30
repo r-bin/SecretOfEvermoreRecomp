@@ -1,0 +1,23 @@
+{
+  "says": "The river deep below a waterfall, one pale even blue between hazy green banks",
+  "is": "fixture",
+  "material": "water",
+  "use": "water",
+  "form": "water",
+  "with": ["coast/waterfall","coast/far-ground"],
+  "biomes": ["picture"],
+  "rooms": "53",
+  "tiles": {
+    "04414a16": {"says":"northern bank with a darker strip of water below it","no":[5386],"game":"back layer, over people, open","beside":["ca7b3163","fba36148","20554a35"]},
+    "20554a35": {"says":"water, a trace of the southern bank below","no":[5392],"game":"back layer, over people, open","beside":["d7053d1d","715d7ad5","04414a16","82ea7ec5"]},
+    "715d7ad5": {"says":"bank at the left","no":[5395],"game":"back layer, over people, open","beside":["20554a35","d7b3e022","84a6f8f1"]},
+    "b3cb0ffa": {"says":"northern bank running down to the right","no":[5388],"game":"back layer, over people, open","beside":["fba36148","cce01461","bc5390fe"]},
+    "ca7b3163": {"says":"northern bank with a darker strip of water below it","no":[5385],"game":"back layer, over people, open","beside":["04414a16","d7053d1d"]},
+    "cce01461": {"says":"water, a trace of the bank upper right","no":[5396],"game":"back layer, over people, open","beside":["82ea7ec5","fba36148","b3cb0ffa"]},
+    "d7053d1d": {"says":"water, a trace of the southern bank below","no":[5390],"game":"back layer, over people, open","beside":["20554a35","ca7b3163","de8f118d"]},
+    "d7b3e022": {"says":"corner of the southern bank, water upper right","no":[5398],"game":"back layer, over people, open","beside":["715d7ad5","f396a636","84a6f8f1"]},
+    "de8f118d": {"says":"water, a trace of the southern bank below","no":[5389],"game":"back layer, over people, open","beside":["f396a636","d7053d1d","82ea7ec5"]},
+    "f396a636": {"says":"southern bank below the water","no":[5399],"game":"back layer, over people, open","beside":["de8f118d","d7b3e022","82ea7ec5"]},
+    "fba36148": {"says":"northern bank with a darker strip of water below it","no":[5387],"game":"back layer, over people, open","beside":["b3cb0ffa","04414a16","cce01461","82ea7ec5"]}
+  }
+}

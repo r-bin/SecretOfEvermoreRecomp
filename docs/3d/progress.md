@@ -21,6 +21,9 @@ stay flat sprites, and the game notices nothing of it. Imperfections are fine; a
 | Halls, caves, castles, huts and stations stamped into stone | 39 rooms | [halls](../renderer/halls.md) |
 | Debugging views: skeleton with angles and heights, collision in 3D, decoration and widgets marked or hidden | work, keys 1 to 4 | [bones](../renderer/bones.md) |
 | A folder for every room with a description, its biome and tags; rules per biome which the reviewer measures; the whole room as one card | 127 folders, 13 biomes, 122 rooms measured on 2026-12-30: [which rooms break what](biomes.md#first-measure-2026-12-30) | [rooms](rooms/README.md), [biomes](biomes.md) |
+| Over and under: a floor for each level where people walk over each other, found in the ROM (52 places over, 396 below something) and measured in the body | works; what is left stands in [bugs.md](bugs.md) 164, 165, 170 | [tunnels](tunnels.md) |
+| What changes in a room: 1748 objects, 1146 of them with other tiles; each state brought about in the running game and measured, for whoever sees it and for whoever comes in later | works; what is left: [bugs.md](bugs.md) 166 to 169, 175, 176 | [objects](objects.md) |
+| What every drawing is: a folder in words, contents, material, use, the whole it belongs to, how it stands in 3D; the canopy known from it, with a colour and a key | done; what it found: [bugs.md](bugs.md) 171 to 174, 177 | [tiles](tiles/README.md) |
 | Modelled pieces with sides of their own: houses, awnings, a gate with the shadow of its bars, a whole ship, show wagons, a stage, a statue, a ruined court, a balcony, the buttresses of the city wall, whole cliffs | `0x02` `0x03` `0x31` `0x32` `0x68`; `0x5D`; every cliff of `0x59` `0x5A` `0x67` and of the temple in `0x69`; parts of `0x08` `0x0A` `0x0B` `0x19` `0x1C` `0x3A` `0x4C` `0x4E` `0x62` | [faces](../renderer/faces.md) |
 | Half pipes, whole pipes and basins: one round form for the whole game, known by the drawing, every end joined | `0x3D` `0x3E` `0x12` `0x79` `0x74` `0x7A` `0x13`; eight crossings, each a closed pipe that dives below the other | [pipes](../renderer/pipes.md) |
 | Smoke over fire pits and hearths, simulated | works | [smoke](../renderer/smoke.md) |
@@ -302,7 +305,8 @@ Faults of one room are in the table. These show in many:
 
 Pictures of each step, faults included, are on the owner's machine in `out/renderer/archive/<date>-<topic>/` (the game's art, never in git).
 
-## Open decision (the owner's)
+## What may be published (the owner, 2026-12-30)
 
-May the descriptions (`things.json`, `shape.json`) be published? They are traced from the game's maps, so they stay in `out/` on one machine; if
-that is lost, they are lost. Their tiles are in git as hashes and measurements, their shapes as outlines and heights.
+**Descriptions of rooms are public and live in `docs/`,** with their coordinates, as long as nothing of the game itself is in them: no picture, no map, no tile, no text of a character. So [rooms/](rooms/README.md) says
+what a place is and where things stand, [tiles/](tiles/README.md) what each drawing is (named by a hash of its dots). The working files `things.json` and `shape.json` are outlines traced dot by dot from the maps
+and stay in `out/` on one machine, as before; what the game needs of them is in git as hashes, measurements and heights.

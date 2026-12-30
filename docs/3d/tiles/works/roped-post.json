@@ -1,0 +1,19 @@
+{
+  "says": "A thick upright post of orange wood, wound with rope in the middle, its head frayed, its foot bound in blue-grey; it carries hammocks and doorways",
+  "is": "fixture",
+  "material": "wood",
+  "use": "support",
+  "form": "round",
+  "widget": "post",
+  "with": ["works/hammock"],
+  "biomes": ["coast","cave"],
+  "rooms": "30 68",
+  "tiles": {
+    "4426c78b": {"says":"post with a blue-grey band, open at both sides; the mast of the wreck is made of it too","no":[6225],"game":"both layers, over people, shut","beside":["fe464c83","56fb507a","c2b244a7"]},
+    "51fe97ac": {"says":"post, ropes crossed over it","no":[6226],"game":"both layers, shut","beside":["d62ae1cf","97e04eb3"]},
+    "56fb507a": {"says":"foot of the post with its binding","no":[3814],"game":"front layer, open and shut","beside":["d62ae1cf","4426c78b"]},
+    "97e04eb3": {"says":"plain post, rounded, dark at one side","no":[6228],"game":"both layers, open and shut","beside":["ba4cad67","f95087fd","51fe97ac"]},
+    "adad1236": {"says":"head of the post, frayed on top; hides who stands behind it","no":[3812],"game":"front layer, hides people, open and shut","beside":["fe464c83"]},
+    "fe464c83": {"says":"post, wound with rope in level turns","no":[3813],"game":"both layers, over people, shut","beside":["adad1236","4426c78b"]}
+  }
+}

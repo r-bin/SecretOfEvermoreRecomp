@@ -1,0 +1,20 @@
+{
+  "says": "Rough grey branches and knotted posts, upright, leaning or forked, that carry the awnings of the market stalls",
+  "is": "decoration",
+  "material": "wood",
+  "use": "support",
+  "form": "card",
+  "widget": "awning pole",
+  "with": ["nobilia/awning","nobilia/brushwood-roof","nobilia/plank-counter"],
+  "biomes": ["town"],
+  "rooms": "0a 1c 2f 4e 7b",
+  "tiles": {
+    "6d41f405": {"says":"only a few dots of a leaning pole in the corner","no":[2801],"game":"front layer, hides people, open","beside":["b2642e82","f46ccefa"]},
+    "7f67b203": {"says":"upper end of a leaning pole, coming out from under the awning","no":[1371],"game":"front layer, shut","beside":["f46ccefa","c1d693cc","b2642e82"]},
+    "b2642e82": {"says":"arm of a forked pole that bends up under the awning","no":[1372],"game":"front layer, hides people, open and shut","beside":["6d41f405","7f67b203","678accbd"]},
+    "c543093c": {"says":"upright post with a broken twig, its foot before the counter","no":[1465],"game":"front layer, over people, shut"},
+    "d583b49b": {"says":"lower part of a leaning pole, down to the counter","no":[1384],"game":"front layer, hides people, open and shut","beside":["f46ccefa"]},
+    "dea9a4c3": {"says":"upright post with a knot","no":[1466],"game":"front layer, hides people, open and shut"},
+    "f46ccefa": {"says":"leaning pole, middle","no":[1378],"game":"front layer, hides people, open and shut","beside":["7f67b203","6d41f405","d583b49b"]}
+  }
+}

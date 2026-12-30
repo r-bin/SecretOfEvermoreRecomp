@@ -1,0 +1,22 @@
+{
+  "says": "The front of the raised platform in the control room: round vents in eight-cornered frames with bright bolts, a row of small ones above",
+  "is": "ground",
+  "material": "metal",
+  "use": "wall",
+  "form": "wall",
+  "widget": "vent",
+  "with": ["station/steel-steps"],
+  "biomes": ["indoor"],
+  "rooms": "00 45 4a 61",
+  "tiles": {
+    "0a9fe5a0": {"says":"large vent, upper left corner of the frame","no":[56],"game":"back layer, shut, moves","beside":["c92e51c0","17cf5c38"]},
+    "17cf5c38": {"says":"large vent, lower left, rim of the opening","no":[61],"game":"back layer, open and shut, moves","beside":["0a9fe5a0","3f2888d3","4514d5f8"]},
+    "2f12b189": {"says":"large vent let into a wall, lower right, rim of the opening","no":[5125],"game":"back layer, open and shut, moves","beside":["9254421b","cd250208"]},
+    "3f2888d3": {"says":"large vent, lower right, rim of the opening","no":[62],"game":"back layer, shut, moves","beside":["c92e51c0","17cf5c38","4514d5f8"]},
+    "4514d5f8": {"says":"small vent, one tile, bolts round it","no":[41],"game":"back layer, shut","beside":["3f2888d3","17cf5c38"]},
+    "9254421b": {"says":"large vent let into a wall, upper right corner, a pale bar above the dark opening","no":[5123],"game":"back layer, open and shut, moves","beside":["c70c4279","2f12b189"]},
+    "c70c4279": {"says":"large vent let into a wall, upper left corner, a pale bar above the dark opening","no":[5122],"game":"back layer, open and shut, moves","beside":["9254421b","cd250208"]},
+    "c92e51c0": {"says":"large vent, upper right corner of the frame","no":[57],"game":"back layer, shut, moves","beside":["0a9fe5a0","3f2888d3"]},
+    "cd250208": {"says":"large vent let into a wall, lower left, rim of the opening","no":[5124],"game":"back layer, open and shut, moves","beside":["c70c4279","2f12b189"]}
+  }
+}

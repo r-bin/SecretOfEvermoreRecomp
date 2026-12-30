@@ -1,0 +1,22 @@
+{
+  "says": "Wall of the station: tall plates of grey metal, a shining moulding on top, rivets along the seams, dark towards the corners",
+  "is": "ground",
+  "material": "metal",
+  "use": "wall",
+  "form": "wall",
+  "with": ["station/slatted-wall-top","station/plate-floor"],
+  "biomes": ["indoor","scaffold","picture"],
+  "rooms": "00 42 43 44 45 46 47 48 49 4a 54 61 7e",
+  "tiles": {
+    "06914760": {"says":"head of the wall in the shade of a corner, shining moulding","no":[23],"game":"both layers, shut","beside":["c7f8e983"]},
+    "110efaa8": {"says":"inside of a plate, no rivets","no":[27],"game":"both layers, shut","beside":["89b34b88","18b73e6f"]},
+    "18b73e6f": {"says":"head of the wall: shining moulding, two rivets below, no seam","no":[22],"game":"both layers, shut","beside":["fdcb6494","110efaa8"]},
+    "1e0b6195": {"says":"plate with two rivets along its lower edge","no":[32],"game":"both layers, shut","beside":["505ecde7"]},
+    "505ecde7": {"says":"seam of a plate at one side, four rivets","no":[31],"game":"both layers, open and shut","beside":["1e0b6195","89b34b88"]},
+    "89b34b88": {"says":"seam of a plate at one side, two rivets","no":[26],"game":"both layers, shut","beside":["fdcb6494","110efaa8","505ecde7"]},
+    "c2240543": {"says":"foot of the wall, two rivets, dark below them","no":[4786],"game":"both layers, shut","beside":["d79c7848"]},
+    "c7f8e983": {"says":"wall in the shade of a corner, two rivets","no":[28],"game":"back layer, shut","beside":["06914760","d79c7848"]},
+    "d79c7848": {"says":"foot of the wall in the shade of a corner, rivets along two sides","no":[4785],"game":"back layer, shut","beside":["c7f8e983","c2240543"]},
+    "fdcb6494": {"says":"head of the wall: shining moulding, the seam of a plate at one side","no":[21],"game":"both layers, open and shut","beside":["89b34b88","18b73e6f"]}
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "says": "Clear blue water of a river or lake: light over the shallow edge, dark where it is deep",
+  "is": "fixture",
+  "material": "water",
+  "use": "water",
+  "form": "water",
+  "biomes": ["coast","forest","desert","swamp","cave","picture"],
+  "rooms": "04 05 06 07 2f 40 4b 4f 53 5a 68 6b 6d",
+  "tiles": {
+    "4ce6df8b": {"says":"from the light edge into the deep","no":[588],"game":"back layer, open and shut, moves","beside":["eb1eea08"]},
+    "eb1eea08": {"says":"from the light edge into the deep, small waves","no":[745],"game":"back layer, open and shut, moves","beside":["4ce6df8b"]}
+  },
+  "frames": {
+    "0ba58f5e": "4ce6df8b",
+    "0e82afd6": "4ce6df8b",
+    "44a1be50": "eb1eea08",
+    "d5ef9630": "eb1eea08"
+  }
+}

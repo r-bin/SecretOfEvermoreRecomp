@@ -1,0 +1,17 @@
+{
+  "says": "Black panels set into the dark walls round the arena of pipes: rows of tiny lit contacts, a small button, pale lines of conduit",
+  "is": "ground",
+  "material": "metal",
+  "use": "screen",
+  "form": "wall",
+  "widget": "switch panel",
+  "with": ["station/upright-pipe"],
+  "biomes": ["indoor","picture"],
+  "rooms": "4a 61",
+  "tiles": {
+    "36facbc0": {"says":"panel with two rows of three small lit contacts, a bright line above","no":[5119],"game":"both layers, open","beside":["e60c5408","250c3fbd","90f3d41c"]},
+    "c0ddf420": {"says":"panel in the dark, two contacts at one side, two bright bolts at its foot","no":[5121],"game":"back layer, open and shut"},
+    "e60c5408": {"says":"panel with one square button, a pale line bending off below","no":[5118],"game":"both layers, open and shut","beside":["36facbc0"]},
+    "f5120643": {"says":"end of the bent conduit lines, a bright ledge below","no":[5120],"game":"back layer, open and shut","beside":["ffcdb3b1"]}
+  }
+}

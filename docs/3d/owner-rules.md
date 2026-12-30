@@ -190,6 +190,12 @@ ours. A new wish gets a line here in the same commit that carries it out.
 
 | Rule | Where |
 |---|---|
+| Descriptions of rooms are public, in `docs/`, as long as nothing of the game itself is in them (2026-12-30) | [progress.md](progress.md), *What may be published* |
+| Objects replace tiles, and the mesh is made of tiles: who looks into a room looks for what changes in it, and whether the new tiles break the room (2026-12-30) | [objects.md](objects.md) |
+| Each tile says *pass through* and its level: tunnels are found without playing, and the mesh holds for whoever walks on top and for whoever walks beneath (2026-12-30) | [tunnels.md](tunnels.md) |
+| The canopy is known exactly, has a colour and a key of its own, and does not hide what is under it (2026-12-30) | [tiles/](tiles/README.md), [bones.md](../renderer/bones.md) |
+| For every tile it is written down what it is, what of, what for, which whole it belongs to and how it stands in 3D: an even wall is 90°, a half pipe a half pipe (2026-12-30) | [tiles/](tiles/README.md) |
+| What tiles there are is asked of the map editor, not collected again (2026-12-30) | `tools/renderer/tiles/facts.mts` |
 | Old and new mansion fronts (`0x02`/`0x03`) share one mesh, walkable porches, extended fence walls without gaps, 3D balcony railing in front of the player, overhead canopy trees, and non-smoking orb (2026-12-29) | `out/renderer/rooms/mansion.mts`, `gate.mts`, `src/soe_maps3d_rough.inc` |
 | Hut collision and 3D southern cutaway wall match strictly outside walkable floor and cover the Boy at the bottom edge; window glow fades softly, brightens the room, and lets actors/tables cast shadows without square fire-bowl shadows (2026-12-29) | `src/soe_maps3d_interior.c`, `src/soe_maps3d.c`, `src/soe_maps3d_light.c`, `0x51` `kRoughHall` |
 | Fire Eyes' Village (`0x25`): four earth tiers (`0`/`32`/`48`/`80`), marked vertical ramps and front-bank horizontal ramp H1, pure dirt/plants without artificial walls, canopy removed from ground level instead of doubled (2026-12-29) | `src/soe_maps3d_rough.inc`, `src/soe_maps3d_tiles.c`, `src/soe_maps3d_world.c`, `out/renderer/rooms/25/gen.mts` |

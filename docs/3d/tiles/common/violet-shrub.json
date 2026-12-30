@@ -1,0 +1,15 @@
+{
+  "says": "A knee-high shrub of blue and violet blossoms on red-brown stalks, one tile wide; one has to walk round it",
+  "is": "decoration",
+  "material": "flowers",
+  "use": "undergrowth",
+  "form": "card",
+  "widget": "violet shrub",
+  "with": ["desert/sand-floor"],
+  "biomes": ["desert","forest","coast"],
+  "rooms": "1b 2f 4f",
+  "tiles": {
+    "4f527edf": {"says":"the shrub from its blossoms to its dark foot","no":[2770],"game":"front layer, shut","beside":["bd43a81e"]},
+    "bd43a81e": {"says":"only the tip of the shrub","no":[2768],"game":"front layer, open and shut","beside":["4f527edf"]}
+  }
+}

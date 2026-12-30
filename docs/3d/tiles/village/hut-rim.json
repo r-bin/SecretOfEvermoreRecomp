@@ -1,0 +1,23 @@
+{
+  "says": "The darkness round the inside of a hut, a thin violet edge where the floor ends and a few dark blades beyond it; it hides the feet of who stands there",
+  "is": "ground",
+  "material": "nothing",
+  "use": "void",
+  "form": "hole",
+  "with": ["village/hut-floor"],
+  "biomes": ["indoor"],
+  "rooms": "34 51",
+  "tiles": {
+    "06745487": {"says":"steep edge, darkness in a narrow corner","no":[4224],"game":"front layer, hides people, open","beside":["6e64c78f"]},
+    "134c6db3": {"says":"slanting edge, darkness only in the lower corner, floor open above","no":[4229],"game":"front layer, hides people, open","beside":["6e64c78f","d17939e9"]},
+    "3abb1fe8": {"says":"edge running down on a slant, darkness in one half","no":[4219],"game":"front layer, hides people, open","beside":["c624d7bb"]},
+    "61a4699e": {"says":"end of the edge, rounded, beside the way out","no":[4233],"game":"front layer, hides people, open","beside":["a4378a03"]},
+    "6e64c78f": {"says":"edge across the corner, mostly darkness","no":[4230],"game":"front layer, hides people, open","beside":["06745487","134c6db3"]},
+    "8696a015": {"says":"nearly all darkness, blades round the far corner of the edge","no":[4220],"game":"both layers, open and shut","beside":["7ea31a28","0c8ac598","d227e695"]},
+    "a4378a03": {"says":"gentle edge, darkness below it","no":[4234],"game":"front layer, hides people, open","beside":["61a4699e"]},
+    "b62ffb09": {"says":"gentle edge, darkness in the lower corner","no":[4231],"game":"front layer, hides people, open","beside":["d17939e9"]},
+    "b7182471": {"says":"darkness beside the hut, the upright violet edge at one side","no":[4181],"game":"both layers, open and shut"},
+    "c624d7bb": {"says":"steep edge, only a narrow strip of darkness, floor open beside it","no":[4215],"game":"front layer, hides people, open","beside":["3abb1fe8"]},
+    "d17939e9": {"says":"edge across the far corner, nearly all darkness","no":[4232],"game":"front layer, hides people, open","beside":["134c6db3","b62ffb09"]}
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "says": "A pale smooth stone half a tile high, slanting out of a dark hollow in the undergrowth",
+  "is": "decoration",
+  "material": "rock",
+  "use": "rubble",
+  "form": "ball",
+  "widget": "pale stone",
+  "with": ["woods/dark-undergrowth"],
+  "biomes": ["forest"],
+  "rooms": "1f 20 22",
+  "tiles": {
+    "084b8b66": {"says":"small pale stone over a hollow with light crumbs","no":[3116],"game":"back layer, open and shut","beside":["4dcbbfd5","60e864a8"]},
+    "2e3d5f5a": {"says":"dark hollow with crumbs, right side","no":[3098],"game":"back layer, open and shut, only after a change","beside":["32043c2d","539f6f70"]},
+    "32043c2d": {"says":"the lit upper half of the stone","no":[3095],"game":"back layer, open and shut, only after a change","beside":["4f28b63b","2e3d5f5a"]},
+    "4dcbbfd5": {"says":"undergrowth, the lower end of a small pale stone in the upper corner","material":"leaves","use":"undergrowth","form":"bank","is":"ground","no":[3115],"game":"back layer, shut","beside":["9ebc6cda","084b8b66"]},
+    "4f28b63b": {"says":"mostly undergrowth, the lower end of the stone","no":[3094],"game":"back layer, open and shut, only after a change","beside":["32043c2d","539f6f70"]},
+    "539f6f70": {"says":"under the stone: dark hollow with light crumbs","no":[3097],"game":"back layer, open and shut, only after a change","beside":["4f28b63b","2e3d5f5a"]},
+    "60e864a8": {"says":"small pale stone, its lit top, blades around it","no":[3112],"game":"back layer, open and shut","beside":["9ebc6cda","084b8b66","91802829"]},
+    "9ebc6cda": {"says":"undergrowth, the lit top of a small pale stone in the lower corner","material":"leaves","use":"undergrowth","form":"bank","is":"ground","no":[3111],"game":"back layer, shut","beside":["4dcbbfd5","60e864a8"]}
+  }
+}

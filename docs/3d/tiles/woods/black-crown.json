@@ -1,0 +1,28 @@
+{
+  "says": "The crown of a tree as a black outline of pointed leaves, light falling through; people vanish under it",
+  "is": "canopy",
+  "material": "leaves",
+  "use": "canopy",
+  "form": "hang",
+  "widget": "tree",
+  "biomes": ["forest","picture","indoor","scaffold","town"],
+  "rooms": "13 1f 20 21 22 37 39 40 46 53 6a",
+  "tiles": {
+    "01746b86": {"says":"inside of the crown, small gaps between bowed leaves","no":[2182],"game":"front layer, hides people, open and shut","beside":["656089e1","fd16e753"]},
+    "07a82ae0": {"says":"rim, pointed leaves reaching out to one side, open beside them","no":[2179],"game":"front layer, hides people, open and shut","beside":["ba715e5d","cef5d353"]},
+    "29583cb3": {"says":"inside of the crown where light falls on it: yellowish leaves, many small gaps","no":[3108],"game":"front layer, hides people, open and shut","beside":["bfbc4ff0","5903e49c","b39ef5fc"]},
+    "5903e49c": {"says":"inside of the crown where light falls on it: pale green leaves, many small gaps","no":[3102],"game":"front layer, hides people, open and shut","beside":["29583cb3","bfbc4ff0","b39ef5fc"]},
+    "656089e1": {"says":"inside of the crown, bowed leaves with narrow gaps","no":[3195],"game":"front layer, hides people, open and shut","beside":["01746b86","f67842f4"]},
+    "9833888f": {"says":"inside near the edge, dense leaves, small gaps","no":[3099],"game":"front layer, hides people, open and shut"},
+    "9efec243": {"says":"edge of the crown, loose pointed leaves, many gaps","no":[2167],"game":"front layer, hides people, open and shut"},
+    "b39ef5fc": {"says":"inside of the crown where light falls on it: pale grey-green leaves, many small gaps","no":[3103],"game":"front layer, hides people, open and shut","beside":["bfbc4ff0","29583cb3","5903e49c","cef5d353"]},
+    "ba715e5d": {"says":"rim, a few leaf tips from one corner, mostly open","no":[2183],"game":"front layer, hides people, open and shut","beside":["07a82ae0","bf33c3a3"]},
+    "bf33c3a3": {"says":"rim, leaf tips standing out in a row along the lower or upper edge, open beyond","no":[2184],"game":"front layer, hides people, open and shut","beside":["ba715e5d","cef5d353"]},
+    "bfbc4ff0": {"says":"inside of the crown where light falls on it: yellowish and violet leaves, many small gaps","no":[3109],"game":"front layer, hides people, open and shut","beside":["29583cb3","5903e49c","b39ef5fc"]},
+    "cef5d353": {"says":"inside of the crown close to the rim, small gaps","no":[2180],"game":"front layer, hides people, open and shut","beside":["da566a4b","bf33c3a3","07a82ae0","b39ef5fc"]},
+    "da566a4b": {"says":"inside of the crown, small gaps","no":[2181],"game":"front layer, hides people, open and shut","beside":["cef5d353"]},
+    "f64cb789": {"says":"inside of the crown, small gaps between the leaves","no":[2186],"game":"front layer, hides people, open and shut"},
+    "f67842f4": {"says":"inside of the crown, gaps on a slant","no":[2185],"game":"front layer, hides people, open and shut","beside":["656089e1"]},
+    "fd16e753": {"says":"inside of the crown, wider gaps","no":[3104],"game":"front layer, hides people, open","beside":["01746b86"]}
+  }
+}

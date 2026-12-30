@@ -1,0 +1,25 @@
+{
+  "says": "Spectators at the near side of the arena, seen from behind: rows of dark heads and shoulders with a thin rim of firelight, larger from row to row towards the viewer",
+  "is": "sprite",
+  "material": "cloth",
+  "use": "person",
+  "form": "card",
+  "widget": "front rows of the crowd",
+  "with": ["nobilia/trench-wall","nobilia/arena-faces"],
+  "biomes": ["town"],
+  "rooms": "1d",
+  "tiles": {
+    "03b86ac0": {"says":"outer corner of the violet strip where the ring's edge steps up, dark below","no":[2904],"game":"back layer, shut","beside":["435ce3ca","8b9753c5"]},
+    "0ea73df5": {"says":"nearly black back, no line but two dots","no":[2965],"game":"back layer, shut","beside":["b9163c7d","cedc7f95"]},
+    "1eb01462": {"says":"third row: neck and shoulder of one head, the next beside it","no":[2957],"game":"back layer, shut","beside":["cedc7f95","4111d46e"]},
+    "39c5cc8b": {"says":"third row: head with curled hair, one half, open beside it","no":[2955],"game":"front layer, over people, shut","beside":["a949496d","d4fadabe","acc60b01"]},
+    "4111d46e": {"says":"second row: the gap between two heads, shoulders at its sides","no":[2956],"game":"back layer, shut","beside":["fdf924e8","1eb01462"]},
+    "435ce3ca": {"says":"inner corner of the violet strip, half of a head beside it","no":[2960],"game":"back layer, shut","beside":["03b86ac0"]},
+    "a949496d": {"says":"second row: crown of a larger head, open above","no":[2949],"game":"front layer, over people, shut","beside":["39c5cc8b"]},
+    "acc60b01": {"says":"last row: crown of the largest head, open above","no":[2959],"game":"front layer, over people, shut","beside":["d4fadabe","39c5cc8b"]},
+    "b9163c7d": {"says":"nearly black back, the thin line of a shoulder","no":[2964],"game":"back layer, shut","beside":["0ea73df5","cedc7f95"]},
+    "cedc7f95": {"says":"last row but one: back of the neck, a thin light line","no":[2961],"game":"back layer, shut","beside":["1eb01462","b9163c7d","0ea73df5"]},
+    "d4fadabe": {"says":"last row: edge of a large head, open above it","no":[2958],"game":"front layer, over people, shut","beside":["acc60b01","39c5cc8b"]},
+    "fdf924e8": {"says":"first row: a small round head before a violet strip, the wall's edge above","no":[2948],"game":"back layer, shut","beside":["4111d46e"]}
+  }
+}

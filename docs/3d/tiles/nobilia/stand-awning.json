@@ -1,0 +1,22 @@
+{
+  "says": "Awnings stretched over a few of the seats in the arena's stands, violet far up, dark green with a torn orange fringe near the ring; painted people sit under them, nobody walks there",
+  "is": "fixture",
+  "material": "cloth",
+  "use": "roof",
+  "form": "hang",
+  "widget": "awning in the stands",
+  "with": ["nobilia/arena-stands","nobilia/arena-faces"],
+  "biomes": ["town"],
+  "rooms": "1d",
+  "tiles": {
+    "004a32b4": {"says":"dark green cloth, lower edge with the orange fringe, dark below it","no":[2892],"game":"back layer, shut","beside":["3b401b87","9c8ec642","01e7be32","d3dd4ed7"]},
+    "16bd1f8e": {"says":"below the end of the violet cloth: its pole, people in the shade","use":"person","form":"bank","no":[2872],"game":"front layer, over people, shut","beside":["47efe69c","b4948b8a","8f750f68"]},
+    "3b401b87": {"says":"dark green cloth, upper edge, a crease in it","no":[2886],"game":"back layer, shut","beside":["004a32b4","cab76171"]},
+    "47b5fa88": {"says":"a tiny orange awning far up","no":[2879],"game":"front layer, over people, shut","beside":["c569e8f1"]},
+    "47efe69c": {"says":"violet cloth, sagging, one end with the head of its pole","no":[2865],"game":"front layer, over people, shut","beside":["16bd1f8e","e57076e1","718c81b0"]},
+    "8f750f68": {"says":"below the middle of the violet cloth: people in the shade","use":"person","form":"bank","no":[2873],"game":"front layer, over people, shut","beside":["e57076e1","16bd1f8e","d086d90c"]},
+    "9c8ec642": {"says":"dark green cloth, lower corner: the fringe gathered at the pole","no":[2891],"game":"back layer, shut","beside":["cab76171","004a32b4","36a46bb3","e162a1aa"]},
+    "cab76171": {"says":"dark green cloth, upper edge falling at its end","no":[2885],"game":"back layer, shut","beside":["9c8ec642","3b401b87"]},
+    "e57076e1": {"says":"violet cloth, middle piece, its lower edge hanging through","no":[2866],"game":"front layer, over people, shut","beside":["8f750f68","47efe69c"]}
+  }
+}

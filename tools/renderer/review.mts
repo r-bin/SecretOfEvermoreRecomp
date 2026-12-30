@@ -4,14 +4,17 @@
 // Needs `lab.mts build` (or SOE_LAB=<frozen>) and the lab's states.
 //
 //   node tools/renderer/review.mts                       # all rooms, two to three minutes, the worst first. Refreshes what is usual for each drawing
-//   node tools/renderer/review.mts <room ...>            # these, a few seconds each: every fault A and B        [--all]: C too        [--lines 8]: so many a rule
+//   node tools/renderer/review.mts <room ...>            # these, ten to thirty seconds each: every fault A and B        [--all]: C too        [--lines 8]: so many a rule
+//        [--objects 6]: at most so many runs for what a script can change in the room (docs/3d/objects.md); 0: none. For all rooms at once it is 0 unless one asks. Needs EVERSCRIPT
 //        [--against <folder>]: what is new and what is gone since that folder (a copy of out/renderer/review)
 //   node tools/renderer/review.mts rules                 # from the last review of each room: which rule of the biomes is broken where
 //   node tools/renderer/review.mts show <room> [n|x,y,w,h|whole ...]   # finding n of the last review, a place, or the whole room: 2D, 3D from where one stands, and four sides
+//        [--objects 12=1,13=2]: before and after these objects change. A finding about an object is shown so by itself
 //   node tools/renderer/review.mts is <room@x,y,w,h> <level|upright|round|trough|slope|box> "<name>" "<what it is>"      # gives the drawings there a name and a form for the whole game
 //   node tools/renderer/review.mts meant <room> <rule> <x,y,w,h> "<why>"             # looked at, and right as it is: is not told again
 import { spawn } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { REPO } from '../compare/paths.mts';
@@ -27,19 +30,30 @@ import { canvas, frame as rim, text, type Rgb } from './rooms/draw.mts';
 import { pageOf } from './rooms/pages.mts';
 import { png } from './shots.mts';
 import { gotTo, standing } from './review/reach.mts';
+import { tunnels, tunnelsOf } from './review/tunnels.mts';
+import { canopies, marked, otherwise, type Book } from './review/tiles.mts';
+import { entries } from './tiles/book.mts';
+import { objectsOf, statesOf, toggle, type Decoded } from './review/objects.mts';
+import { openDecoder, type Decoder } from './decoder.mts';
 import { heed } from './lock.mts';
 
 const OUT = process.env.SOE_REVIEW_OUT ?? join(REPO, 'out/renderer/review'), NAMES = join(REPO, 'tools/renderer/review/forms.json'), TABLE = join(REPO, 'src/soe_maps3d_forms.inc'), MEANT = join(REPO, 'tools/renderer/review/meant.json'), USUAL = join(OUT, 'usual.json'), WORKERS = Math.min(4, Number(process.env.SOE_LAB_JOBS ?? 3));
 export type Meant = { room: string; rule: string; at: Rect; what?: string; why: string };
-export type Review = { room: string; outdoors: boolean; floor: number; wall: number; w: number; h: number; findings: Finding[]; meant: number; cells: { w: number; h: number }; forms?: Cell[]; biome?: string; tags?: string[]; rules?: Verdict[] };
+export type Review = { room: string; outdoors: boolean; floor: number; wall: number; w: number; h: number; findings: Finding[]; meant: number; cells: { w: number; h: number };
+    /** Places where one walks over or below something; states its objects can be brought into, and in how many the room was looked at. */
+    tunnels?: number; changes?: number; looked?: number; forms?: Cell[]; biome?: string; tags?: string[]; rules?: Verdict[] };
 const read = <T,>(file: string, none: T): T => existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) as T : none, by = (f: Finding): number => 'ABC'.indexOf(f.severity) * 1e9 - f.size;
 
-/** Everything that is measured of one body. `flat`: the same room without depth, the game's own picture. */
-export function measure(b: Body, flat: Body | null, built = true, step = 160): Finding[] {
+let words: Book | undefined;
+/** What docs/3d/tiles/ says of every graphic. */
+const book = (): Book => words ??= entries();
+
+/** Everything that is measured of one body. `flat`: the same room without depth, the game's own picture. `near`: looked at only from round these places. */
+export function measure(b: Body, flat: Body | null, built = true, step = 160, near?: Rect[]): Finding[] {
     const reached = gotTo(b), p = C.planOf(b, reached), t = C.triangles(b), pic = flat ? paint(flat, drawn, asDrawn(flat).s) : null;
     const dark = (x: number, row: number): boolean => { if (!pic) return false; const d = pic[Math.min(b.h - 1, Math.max(0, Math.floor(row))) * b.w + Math.min(b.w - 1, Math.max(0, Math.floor(x)))] ?? 0; return (d >> 16 & 255) + (d >> 8 & 255) + (d & 255) < 24; };
     return [...C.leaning(b, p, t, built), ...C.middle(b, p, t), ...C.floors(b, p, reached), ...C.edges(b, p, reached), ...C.lying(b, p, t, dark), ...C.cards(b, p), ...C.floating(b),
-        ...C.walked(b, t, standing(b, reached, step), dark), ...flat ? C.sameAsGame(b, flat, (o, s) => paint(o, drawn, s)) : [], ...C.shadows(b, p)];
+        ...tunnels(b, dark), ...canopies(b, book(), reached), ...C.walked(b, t, standing(b, reached, step).filter(q => !near || near.some(r => q.x > r[0] - 200 && q.x < r[0] + r[2] + 200 && q.y > r[1] - 120 && q.y < r[1] + r[3] + 160)), dark), ...flat ? C.sameAsGame(b, flat, (o, s) => paint(o, drawn, s)) : [], ...C.shadows(b, p)];
 }
 
 /** Has somebody built what stands there? In a wood, a cave or a swamp a wall is rock and may be crooked. */
@@ -56,19 +70,32 @@ export function badness(findings: Finding[], rules: Verdict[] = []): number {
     return Math.round([...n].reduce((sum, [k, v]) => sum + Math.log2(1 + v) * (k.endsWith('A') ? 10 : k.endsWith('B') ? 3 : 0), 0)) + 10 * rules.filter(r => r.ok === false).length;
 }
 
-async function one(room: string): Promise<Review | null> {
+/** What the ROM says of a room, in any state of its objects; null without EVERSCRIPT=<checkout>, whose decoder reads it. */
+let decoder: Decoder | null | undefined;
+export function decodedOf(room: string): ((states: Record<number, number>) => Decoded) | null {
+    decoder ??= process.env.EVERSCRIPT ? openDecoder() : null;
+    if (!decoder) return null;
+    const { maps, rom } = decoder, r = maps.decodeRoom(rom, parseInt(room, 16));
+    return states => maps.applyObjectStates(rom, r, states) as Decoded;
+}
+
+/** `objects`: at most so many runs for what a script can change there; 0: not looked at. */
+async function one(room: string, objects = Number(process.env.SOE_REVIEW_OBJECTS ?? 0), together = 1): Promise<Review | null> {
     const b = await bodyOf(room).catch(() => bodyOf(room));
     if (!b) return null;
-    const flat = await bodyOf(room, 60, { SOE_MAPS3D_DEPTH: '2d' }).catch(() => null), p = C.planOf(b, gotTo(b)), page = pageOf(room), findings = measure(b, flat, made(page));
-    return { room, outdoors: b.outdoors, floor: p.floor, wall: p.wall, w: b.w, h: b.h, findings, meant: 0, cells: { w: b.cells.w, h: b.cells.h }, forms: formsOf(b), ...page ? { biome: page.biome, tags: page.tags, rules: judge(bonesOf(b, gotTo(b), placedAt(page)), findings, page) } : {} };
+    const flat = await bodyOf(room, 60, { SOE_MAPS3D_DEPTH: '2d' }).catch(() => null), p = C.planOf(b, gotTo(b)), page = pageOf(room), findings = measure(b, flat, made(page)), as = objects ? decodedOf(room) : null;
+    const seen = as ? await objectsOf(room, as, { body: b, findings }, (o, f, near) => measure(o, f, made(page), 160, near), objects, together) : null, more = seen ? { changes: seen.changes.length, looked: seen.changes.length - seen.left.length - seen.missed.length } : {};
+    const cells = formsOf(b);
+    findings.push(...seen?.findings ?? [], ...marked(b, book()), ...otherwise(b, cells, book(), new Set(read<Named[]>(NAMES, []).flatMap(n => n.tiles))));
+    return { room, outdoors: b.outdoors, floor: p.floor, wall: p.wall, w: b.w, h: b.h, findings, meant: 0, ...more, tunnels: tunnelsOf(b).length, cells: { w: b.cells.w, h: b.cells.h }, forms: cells, ...page ? { biome: page.biome, tags: page.tags, rules: judge(bonesOf(b, gotTo(b), placedAt(page)), findings, page, more) } : {} };
 }
 
 /** Some processes, each with its own rooms: the measuring is sums, one core each. */
-async function all(rooms: string[]): Promise<Record<string, Review>> {
+async function all(rooms: string[], objects: number): Promise<Record<string, Review>> {
     const found: Record<string, Review> = {}, todo = [...rooms];
-    if (rooms.length === 1) { const r = await one(rooms[0]); if (r) found[rooms[0]] = r; return found; }
+    if (rooms.length === 1) { const r = await one(rooms[0], objects, 3); if (r) found[rooms[0]] = r; return found; }
     await Promise.all(Array.from({ length: Math.min(WORKERS, rooms.length) }, () => new Promise<void>((done, fail) => {
-        const child = spawn(process.execPath, [fileURLToPath(import.meta.url), 'worker'], { stdio: ['pipe', 'pipe', 'inherit'], env: process.env });
+        const child = spawn(process.execPath, [fileURLToPath(import.meta.url), 'worker'], { stdio: ['pipe', 'pipe', 'inherit'], env: { ...process.env, SOE_REVIEW_OBJECTS: String(objects) } });
         let text = '';
         const next = (): void => { const r = todo.shift(); if (r) child.stdin.write(`${r}\n`); else child.stdin.end(); };
         child.stdout.setEncoding('utf8').on('data', (d: string) => {
@@ -93,7 +120,7 @@ const say = (f: Finding, n: number): string => `  ${String(n).padStart(3)} ${f.s
 async function review(argv: string[]): Promise<void> {
     const opt: Record<string, string> = {}, named: string[] = [];
     for (let i = 0; i < argv.length; i++) if (argv[i] === '--all') opt.all = '1'; else if (argv[i].startsWith('--')) opt[argv[i].slice(2)] = argv[++i]; else named.push(argv[i].toLowerCase().replace(/^0x/, ''));
-    const every = readdirSync(STATES).filter(f => /^[0-9a-f]{2}\.sav$/.test(f)).map(f => f.slice(0, 2)).sort(), found = await all(named.length ? named : every), names = read<Named[]>(NAMES, []), meant = read<Meant[]>(MEANT, []);
+    const every = readdirSync(STATES).filter(f => /^[0-9a-f]{2}\.sav$/.test(f)).map(f => f.slice(0, 2)).sort(), found = await all(named.length ? named : every, Number(opt.objects ?? (named.length ? 6 : 0))), names = read<Named[]>(NAMES, []), meant = read<Meant[]>(MEANT, []);
     mkdirSync(OUT, { recursive: true });
     let use: Map<string, Usual>;
     if (!named.length) { use = usual(Object.fromEntries(Object.entries(found).map(([r, v]) => [r, v.forms!]))); writeFileSync(USUAL, JSON.stringify([...use])); } else use = new Map(read<[string, Usual][]>(USUAL, []));
@@ -105,8 +132,8 @@ async function review(argv: string[]): Promise<void> {
         const old = opt.against ? read<Review | null>(join(opt.against, `${r.room}.json`), null) : null;
         writeFileSync(join(OUT, `${r.room}.json`), JSON.stringify(r));
         if (old) {
-            const like = (a: Finding, b: Finding): boolean => a.rule === b.rule && a.at[0] < b.at[0] + b.at[2] + 8 && b.at[0] < a.at[0] + a.at[2] + 8 && a.at[1] < b.at[1] + b.at[3] + 8 && b.at[1] < a.at[1] + a.at[3] + 8, bad = (l: Finding[]): Finding[] => l.filter(x => x.severity !== 'C');
-            const fresh = bad(r.findings).filter(x => !old.findings.some(o => like(o, x))), gone = bad(old.findings).filter(o => !r.findings.some(x => like(o, x)));
+            // Objects are not looked at in every review: what only one of the two has asked for is neither new nor gone.
+            const both = (l: Finding[]): Finding[] => r.changes === undefined || old.changes === undefined ? l.filter(f => f.rule !== 'object') : l, fresh = C.fresh(both(r.findings), old.findings), gone = C.fresh(both(old.findings), r.findings);
             if (fresh.length || gone.length) console.log(`${r.room}: ${badness(old.findings, old.rules)} -> ${badness(r.findings, r.rules)}`);
             for (const x of fresh) console.log(`  new ${say(x, r.findings.indexOf(x) + 1)}`);
             for (const x of gone) console.log(`  gone${say(x, 0)}`);
@@ -121,6 +148,7 @@ async function review(argv: string[]): Promise<void> {
         const broken = (r.rules ?? []).filter(v => v.ok === false);
         console.log(`${r.room}  ${String(badness(r.findings, r.rules)).padStart(3)}  ${r.outdoors ? 'under the sky' : 'indoors      '}  floor ${r.floor}${r.wall ? `, walls ${r.wall} high` : ''}  A ${n('A')}  B ${n('B')}  C ${n('C')}${r.meant ? `  (${r.meant} looked at and right)` : ''}${broken.length ? `  breaks ${broken.map(v => v.rule).join(' ')}` : ''}`);
         if (!named.length) continue;
+        if (r.changes || r.tunnels) console.log(`  ${r.tunnels ?? 0} places where one walks over or below something (tunnels.mts ${r.room})${r.changes === undefined ? '; its objects were not looked at' : `; ${r.looked} of the ${r.changes} states of its objects looked at (objects.mts ${r.room})`}`);
         rules(r);
         const told = new Map<string, number>();
         r.findings.forEach((f, i) => { if (f.severity === 'C' && !opt.all) return; const k = (told.get(f.rule) ?? 0) + 1; told.set(f.rule, k); if (k <= most) console.log(say(f, i + 1)); });
@@ -157,8 +185,19 @@ function view(b: Body, look: Look, w: number, h: number, title: string, zoom = 1
     return p;
 }
 
-async function show(room: string, what: string[]): Promise<void> {
-    const [b, flat] = await Promise.all([bodyOf(room), bodyOf(room, 60, { SOE_MAPS3D_DEPTH: '2d' })]), last = read<Review | null>(join(OUT, `${room}.json`), null);
+/** The room with its objects in other states: as whoever stands in it sees them change, as whoever comes in later finds it, and the game's own picture. */
+async function changed(room: string, states: Record<number, number>): Promise<{ live: Body; back: Body; flat: Body }> {
+    const keep = join(tmpdir(), `show-${room}-${process.pid}.sav`), flatly = { SOE_MAPS3D_DEPTH: '2d' };
+    try {
+        const live = await bodyOf(room, 60 + Object.values(states).reduce((n, s) => n + s, 0), {}, { first: toggle(states), keep }), [back, flat] = await Promise.all([bodyOf(room, 60, {}, { state: keep }), bodyOf(room, 60, flatly, { state: keep })]);
+        if (!live || !back || !flat) throw new Error(`${room}: nothing drawn`);
+        return { live, back, flat };
+    } finally { rmSync(keep, { force: true }); }
+}
+
+async function show(room: string, args: string[]): Promise<void> {
+    const wants = args.indexOf('--objects'), what = wants < 0 ? args : args.toSpliced(wants, 2), last = read<Review | null>(join(OUT, `${room}.json`), null);
+    const [b, flat] = await Promise.all([bodyOf(room), bodyOf(room, 60, { SOE_MAPS3D_DEPTH: '2d' })]);
     if (!b || !flat) throw new Error(`${room}: nothing drawn`);
     const reached = gotTo(b), p = C.planOf(b, reached), W = 560, H = 400;
     for (const name of what.length ? what : ['whole']) {
@@ -173,12 +212,17 @@ async function show(room: string, what: string[]): Promise<void> {
             const t = turn * Math.PI / 180, d = down * Math.PI / 180, [ct, st] = [Math.abs(Math.cos(t)), Math.abs(Math.sin(t))];
             return side(cx, cy, cz, turn, down, whole ? Math.min(W / (b.w * ct + b.h * st), H / ((b.w * st + b.h * ct) * Math.sin(d) + (p.wall + 120) * Math.cos(d))) * 0.95 : zoom, W, H);
         };
-        const pics = [view(flat, flatLook, W, H, `${room} ${name}: 2D`, 1, whole ? undefined : mark), whole ? view(b, (x, y, z, out, k) => { out[k] = W / 2 + (x - cx) * zoom, out[k + 1] = H / 2 + (z - p.floor - row) * zoom, out[k + 2] = 8192 - y; }, W, H, 'from above') : view(b, seen.look, W, H, `as one sees it from ${stand.x},${stand.y}`.replace(/[^ -~]/g, '')),
+        // A finding about an object names it, and is shown with it changed.
+        const says = f ? /^object (\d+) in state (\d+)/.exec(f.says) : null, states = wants >= 0 ? statesOf(args[wants + 1]) : says ? { [says[1]]: +says[2] } : null;
+        const late = states ? await changed(room, states) : null, as = (o: Body): Look => C.from(o, stand).look;
+        const pics = late ? [view(flat, flatLook, W, H, `${room} ${name}: 2D before`, 1, mark), view(late.flat, flatLook, W, H, `2D with ${Object.entries(states!).map(p => p.join('=')).join(' ')}`, 1, mark),
+            view(b, seen.look, W, H, `before, from ${stand.x},${stand.y}`), view(late.live, as(late.live), W, H, 'right after it'), view(late.back, as(late.back), W, H, 'for whoever comes in later'), view(late.back, s(35, 30), W, H, 'later, from the southeast')]
+            : [view(flat, flatLook, W, H, `${room} ${name}: 2D`, 1, whole ? undefined : mark), whole ? view(b, (x, y, z, out, k) => { out[k] = W / 2 + (x - cx) * zoom, out[k + 1] = H / 2 + (z - p.floor - row) * zoom, out[k + 2] = 8192 - y; }, W, H, 'from above') : view(b, seen.look, W, H, `as one sees it from ${stand.x},${stand.y}`.replace(/[^ -~]/g, '')),
             view(b, s(35, 30), W, H, 'from the southeast'), view(b, s(-35, 30), W, H, 'from the southwest'), view(b, s(80, 12), W, H, 'from the east, low'), view(b, s(-80, 12), W, H, 'from the west, low')];
-        if (whole) pics.push(view(b, s(0, 8), W, H, 'from the south, low'), view(b, s(180, 30), W, H, 'from the north'));
+        if (whole && !late) pics.push(view(b, s(0, 8), W, H, 'from the south, low'), view(b, s(180, 30), W, H, 'from the north'));
         const cols = 2, rows = Math.ceil(pics.length / cols), sheet = Buffer.alloc((W + 4) * cols * (H + 4) * rows * 4, 90);
         pics.forEach((q, n) => { for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const o = ((Math.floor(n / cols) * (H + 4) + y) * (W + 4) * cols + n % cols * (W + 4) + x) * 4, k = (y * W + x) * 4; sheet[o] = q.data[k + 2], sheet[o + 1] = q.data[k + 1], sheet[o + 2] = q.data[k]; } });
-        const file = join(OUT, `${room}-${name.replaceAll(',', '_')}.png`);
+        const file = join(OUT, `${room}-${name.replaceAll(',', '_')}${late && wants >= 0 ? `-${args[wants + 1].replaceAll(/[^0-9]+/g, '_')}` : ''}.png`);
         writeFileSync(file, png(sheet, (W + 4) * cols));
         console.log(`${file}${f ? `\n${say(f, Number(name))}` : ''}`);
     }

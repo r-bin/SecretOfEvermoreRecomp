@@ -1,0 +1,17 @@
+{
+  "says": "Short square pillars that carry the storey above the terrace; its shadow falls on them as a V",
+  "is": "ground",
+  "material": "stone",
+  "use": "support",
+  "form": "wall",
+  "widget": "mansion",
+  "with": ["podunk/crouching-figures","podunk/mansion-cornice","podunk/mansion-terrace"],
+  "biomes": ["town"],
+  "rooms": "02 03",
+  "tiles": {
+    "4105b065": {"says":"base in deep shade behind the figure, paving in front of it","form":"wall, level","no":[289],"game":"back layer, open","beside":["ee183b5d","51262cbb"]},
+    "85b921a7": {"says":"shaft, the V of the shadow above, lit stone below, paving beside it","no":[299],"game":"back layer, open","beside":["ee183b5d"]},
+    "a86a1247": {"says":"head of the pillar in deep shade, the point of the moulding above it","no":[291],"game":"front layer, people stand before it, open","beside":["c857a032","860768db"]},
+    "ee183b5d": {"says":"shaft with a dark groove, its base begins","no":[293],"game":"back layer, open","beside":["85b921a7","4105b065"]}
+  }
+}

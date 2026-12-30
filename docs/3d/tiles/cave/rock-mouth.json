@@ -1,0 +1,29 @@
+{
+  "says": "The mouth of a cave in brown streaked rock, three tiles wide and as high: rounded rim, black-violet inside, a floor of rippled pale rock running out; whoever goes in vanishes behind the rim",
+  "is": "ground",
+  "material": "rock",
+  "use": "door",
+  "form": "opening",
+  "widget": "cave mouth",
+  "with": ["coast/streaked-rock","coast/rippled-rock"],
+  "biomes": ["forest","desert","coast","cave"],
+  "rooms": "06 07 21 4f 68 74",
+  "tiles": {
+    "13ebe9f1": {"says":"dark inside below the rim, middle","form":"opening","no":[853],"game":"both layers, open and shut","beside":["6c7da0ad","8e7f9c7e","386ca2a6"]},
+    "386ca2a6": {"says":"dark inside, growing lighter towards the floor","form":"opening","no":[856],"game":"both layers, open and shut","beside":["13ebe9f1","ee8d7e7a","a9459af3","51a6d3d9"]},
+    "51a6d3d9": {"says":"rippled floor in the mouth, darker towards the inside","form":"level","use":"floor","no":[859],"game":"both layers, open and shut","beside":["386ca2a6","57e4d5cd","8a424689"]},
+    "57e4d5cd": {"says":"lowest dark at one side, the rippled floor running in","form":"opening, level","no":[858],"game":"both layers, cut across","beside":["ee8d7e7a","51a6d3d9"]},
+    "674824df": {"says":"side of the mouth, a wavy strip of rock, on the front layer; also the rim of a river's bank","form":"cliff","use":"wall","no":[905],"game":"front layer, hides people, open and shut","beside":["eb0f0e22","dd4f93eb"]},
+    "6c7da0ad": {"says":"dark inside below the rim, upper corner","form":"opening","no":[852],"game":"both layers, open and shut","beside":["13ebe9f1","ee8d7e7a"]},
+    "8a424689": {"says":"lowest dark at the other side, the rippled floor running in","form":"opening, level","no":[860],"game":"both layers, cut across","beside":["a9459af3","51a6d3d9"]},
+    "8e7f9c7e": {"says":"dark inside below the rim, the other upper corner","form":"opening","no":[854],"game":"both layers, open and shut","beside":["13ebe9f1","a9459af3"]},
+    "8f97ae08": {"says":"side of the mouth, only a narrow strip with a lump, on the front layer; also the rim of a river's bank","form":"cliff","use":"wall","no":[908],"game":"front layer, hides people here and there, open and shut","beside":["a9bff121"]},
+    "a9459af3": {"says":"dark inside, the other side","form":"opening","no":[857],"game":"both layers, open and shut","beside":["8e7f9c7e","386ca2a6","8a424689"]},
+    "a9bff121": {"says":"side of the mouth, a narrow strip of rock, on the front layer","form":"cliff","use":"wall","no":[906],"game":"front layer, hides people, open and shut","beside":["f4dbd82f","8f97ae08"]},
+    "dd4f93eb": {"says":"rim: upper corner, open below, on the front layer","form":"hang","is":"canopy","no":[902],"game":"front layer, hides people, open and shut","beside":["674824df","fc7aae02"]},
+    "eb0f0e22": {"says":"side of the mouth, lower end with a round stone, on the front layer; also the rim of a river's bank","form":"cliff","use":"wall","no":[907],"game":"front layer, hides people, open and shut","beside":["674824df"]},
+    "ee8d7e7a": {"says":"dark inside, one side, lit rock beside it","form":"opening","no":[855],"game":"both layers, open and shut","beside":["6c7da0ad","386ca2a6","57e4d5cd"]},
+    "f4dbd82f": {"says":"rim: the other upper corner, open below, on the front layer","form":"hang","is":"canopy","no":[904],"game":"front layer, hides people, open and shut","beside":["a9bff121","fc7aae02"]},
+    "fc7aae02": {"says":"rim: its middle with three small lobes, open below, on the front layer","form":"hang","is":"canopy","no":[903],"game":"front layer, hides people, open and shut","beside":["dd4f93eb","f4dbd82f"]}
+  }
+}

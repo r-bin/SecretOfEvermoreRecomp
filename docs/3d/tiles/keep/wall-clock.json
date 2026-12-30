@@ -1,0 +1,19 @@
+{
+  "says": "A wooden clock on the wall, one tile wide and two high: a carved gable over a pale dial, below it a glass case in which a pendulum swings",
+  "is": "decoration",
+  "material": "wood",
+  "use": "furniture",
+  "form": "wall",
+  "widget": "clock",
+  "with": ["keep/timbered-wall"],
+  "biomes": ["indoor"],
+  "rooms": "7d",
+  "tiles": {
+    "32560cb7": {"says":"carved gable and the dial","no":[6653],"game":"front layer, shut","beside":["905de335","ca01107f"]},
+    "905de335": {"says":"case with the pendulum behind glass, two short feet","no":[6676],"game":"front layer, shut, moves","beside":["32560cb7","4c01f37b"]}
+  },
+  "frames": {
+    "654f3003": "905de335",
+    "dfe8f607": "905de335"
+  }
+}

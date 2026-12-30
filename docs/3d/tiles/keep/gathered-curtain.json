@@ -1,0 +1,15 @@
+{
+  "says": "A curtain of cloth drawn up in even scallops, four tiles wide, that closes one of the stages in a showman's wagon; each stage has its own colour",
+  "is": "decoration",
+  "material": "cloth",
+  "use": "ornament",
+  "form": "card",
+  "widget": "curtain",
+  "with": ["ebon/carved-oak-frame","keep/stage-monster","keep/one-horned-goat","keep/creature-in-crate"],
+  "biomes": ["indoor"],
+  "rooms": "63",
+  "tiles": {
+    "08836d80": {"says":"scalloped folds, one above the other","no":[5968],"game":"back layer, shut"},
+    "7fc175e8": {"says":"lower hem, rounded, open below","no":[5973],"game":"both layers, shut"}
+  }
+}

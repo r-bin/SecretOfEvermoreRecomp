@@ -1,0 +1,13 @@
+{
+  "says": "A strip of short upright greenish boards over a dark ledge, left lying wholly beneath a pile of crates: nobody sees it in the game",
+  "is": "ground",
+  "material": "wood",
+  "use": "ornament",
+  "form": "level",
+  "biomes": ["cave"],
+  "rooms": "30",
+  "tiles": {
+    "8b2bbb81": {"says":"strip, left end","no":[3834],"game":"back layer, shut","beside":["a00d7a5e"]},
+    "a00d7a5e": {"says":"strip, going on to the right","no":[3855],"game":"back layer, shut","beside":["8b2bbb81"]}
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "says": "A fence of wire mesh between pale metal posts, four tiles high, before an empty lot; one sees through it, notices hang on it",
+  "is": "fixture",
+  "material": "metal",
+  "use": "fence",
+  "form": "lattice",
+  "widget": "wire fence",
+  "with": ["common/lying-barrel","podunk/pavement"],
+  "biomes": ["town"],
+  "rooms": "32",
+  "tiles": {
+    "2cff6120": {"says":"mesh","no":[4110],"game":"front layer, people stand before it, open","beside":["f663e1ad","abc42d78","cc25f77d","d1bcf8f5"]},
+    "316e4105": {"says":"small framed warning board, other half","use":"letters","no":[4145],"game":"front layer, open","beside":["4f0fb0b5","c43888a3","e3ec5e4d"]},
+    "4f0fb0b5": {"says":"small framed warning board, post beside it","use":"letters","no":[4144],"game":"front layer, open","beside":["316e4105","d1bcf8f5","b35f4bed"]},
+    "5c752d8f": {"says":"grey notice board with dark and red letters, post beside it","use":"letters","no":[4140],"game":"front layer, people stand before it, open","beside":["dbf149f5","cc25f77d"]},
+    "abc42d78": {"says":"mesh, its lower edge","no":[4116],"game":"front layer, open","beside":["e3ec5e4d","b35f4bed","2cff6120","ebb7e81a"]},
+    "b35f4bed": {"says":"foot of a post, lower edge of the mesh","no":[4114],"game":"front layer, open","beside":["e3ec5e4d","abc42d78","cc25f77d","4f0fb0b5"]},
+    "c43888a3": {"says":"pale notice board with red letters, other half","use":"letters","no":[4147],"game":"front layer, people stand before it, open","beside":["d1bcf8f5","f663e1ad","316e4105","2cff6120"]},
+    "cc25f77d": {"says":"post, mesh beside it","no":[4108],"game":"front layer, people stand before it, open","beside":["f663e1ad","d1bcf8f5","5c752d8f","b35f4bed"]},
+    "d1bcf8f5": {"says":"pale notice board with red letters, post beside it","use":"letters","no":[4146],"game":"front layer, people stand before it, open","beside":["c43888a3","cc25f77d","4f0fb0b5","2cff6120"]},
+    "dbf149f5": {"says":"grey notice board with dark and red letters, other half","use":"letters","no":[4141],"game":"front layer, people stand before it, open","beside":["5c752d8f","f663e1ad"]},
+    "e3ec5e4d": {"says":"mesh, lower edge","no":[4115],"game":"front layer, open","beside":["b35f4bed","abc42d78","f663e1ad","316e4105"]},
+    "f663e1ad": {"says":"mesh, its upper edge","no":[4109],"game":"front layer, people stand before it, open","beside":["cc25f77d","c43888a3","2cff6120","dbf149f5"]}
+  }
+}

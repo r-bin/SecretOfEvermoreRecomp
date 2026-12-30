@@ -17,12 +17,16 @@ the lab's states; with `EVERSCRIPT` set to a checkout with a door graph it knows
 | Call | Gives |
 |---|---|
 | `review.mts` | all rooms, the worst first; renews what is *usual* for each drawing |
-| `review.mts <room ...>` | each fault of these: rule, place in the game's picture, the spot to see it from, numbers |
+| `review.mts <room ...>` | each fault of these: rule, place in the game's picture, the spot to see it from, numbers. Also what the room's most important objects change (`--objects 0`: not, `--objects 99`: every state) |
 | `review.mts <room ...> --against <folder>` | what a change repaired and what it broke; the folder is a copy of `out/renderer/review` from before |
 | `review.mts rules` | which rule of the biomes is broken in which rooms, after a run over all of them |
 | `rooms/card.mts <room>` | the whole room in one picture: 2D, skeleton, bare with collision, bare from aside; its measures above |
 | `review.mts show <room> whole` | the room from eight sides. **Look at this first:** what is a box, and what only looks like one, is plain at once |
 | `review.mts show <room> <n ...>` or `x,y,w,h` | finding n: the game's picture, the view of somebody who stands there, four sides |
+| `review.mts show <room> <x,y,w,h> --objects 12=1` | a place before and after object 12 goes into state 1: the broken wall, the open gate, the bridge that came down |
+| `objects.mts <room>`, `objects.mts check <room>` | what can change in a room, from the ROM; then each state in the running game ([objects.md](objects.md)) |
+| `tunnels.mts <room>` | where one walks over somebody or below something, and whether the body carries both ([tunnels.md](tunnels.md)) |
+| `tiles.mts <room>@<x>,<y>,<w>,<h>` | what each drawing there is, and how it has to stand ([tiles/](tiles/README.md)) |
 | `review.mts is <room@x,y,w,h> <form> "<name>" "<what it is>"` | names the drawings there: from now on they have this form in every room |
 | `review.mts meant <room> <rule> <x,y,w,h> "<why>"` | looked at and right as it is. It is not told again, so the reason must convince somebody who was not there |
 
@@ -58,13 +62,25 @@ A broken rule weighs as much as an A: it is about the room, a finding about a sp
 | Is it still the game's picture? | `gone` (other colour or missing), `covered` | the 2D picture beside it: same mood, same things, nothing invented |
 | Does it hold from every side? | `smear` (paint drawn out), `hole` | the four sides: shards, fans, streaks, needles |
 | Walk through it | all of the above are measured from each place one gets to | start where the finding says, then the doors, the ways behind walls |
+| Does it carry whoever walks on top, and leave room for whoever walks beneath? | `tunnel`: each place where the game's own levels cross, with a deck, a floor below it and 24 dots for a head | the Boy on both levels: `look <room>@x,y,1` and `,2` |
+| Is it still whole when a gate opens, a bridge falls, a gourd is taken? | `object`: every state against the one before, at once and for whoever comes in later | `show … --objects`: did the wall really go, is there ground where it stood? |
+| Is what hangs over us the canopy, all of it and nothing else? | `canopy`: leaves that lie on the way beneath them; pieces the program misses, or takes for canopy against the words in [tiles/](tiles/README.md) | `look … --canopy hidden`, then `marked`: what is gone or turquoise is what the program takes for canopy |
+| Is it what the drawing is? | `tile`: a wall that lies, a floor that stands, a half pipe that is flat, against the words in [tiles/](tiles/README.md) | which of the two is wrong, the body or the words? Correct that one |
 | Do the shadows make sense? | `shadow` (light stopped where nothing stands), `unlit` | lead each shadow back to what throws it |
 | Is the same drawing the same thing everywhere? | `form`: what it is in most rooms, or what its name says | would somebody who saw it in the other room recognise it? |
 
 Severity: **A** one sees while playing, **B** one sees when looking at the place, **C** a remark, listed with `--all`. A rule is a question, not a verdict: `lean` is right for a roof, `way` for a room where nobody
 walks. Whoever says so writes it down with `meant`; whoever cannot give a reason repairs it.
 
+## Three things a still picture hides
+
+1. **The room after something happened.** We looked at every room as one enters it for the first time. 1748 objects can change tiles, and the body is made of tiles. `objects.mts <room>` first: what is there to change?
+2. **The way under the way.** The camera shows whoever is on top. `tunnels.mts <room>` names both, by the levels the game keeps for every tile; a tunnel is no matter of opinion.
+3. **What lies below the leaves.** `--canopy hidden` (key right of 0 in the game). Holes and torn ground below a crown count: the light, the Boy and the skeleton all meet them.
+
 ## A drawing has one form
+
+What each drawing *is* stands in [tiles/](tiles/README.md), one file a thing, in words, for every drawing of the game; `review.mts` holds the body to it. The table below is the smaller one of drawings the *mod builds* by name.
 
 [forms.json](../../tools/renderer/review/forms.json) gives names to drawings: a half pipe is a round trough in every room that has one. The table holds hashes of graphics (as [tiles.md](tiles.md) does), a form
 and one sentence. Forms: `level`, `upright`, `round` (its height changes across it), `trough`, `slope`, `box`. Some names carry more: `bed` (the middle cells of a half pipe), `lip` (its rounded end), `corners` (of a basin). Of a named
@@ -84,4 +100,6 @@ Room, severity, rule, place, where to stand, what is there in numbers, **what sh
 - **A repair moves faults.** `--against` a copy from before, always, and in the other rooms when a shared rule changed.
 - **An exception hides faults.** Before the tool learns to be silent about something, look at the place from the side. Eight "false alarms" at crossings were pipes that ended in the air ([pipes.md](../renderer/pipes.md)).
 - **The review's pictures have no light.** What is dark by a corner's value there is bright in the game. Look once in the running game (`lab.mts look`), too.
+- **A script moves things back.** Some objects are held by the room itself (a lamp that blinks, a boss): the check says so and does not judge them.
+- **The words can be wrong, too.** A `tile` finding is a contradiction, not a verdict. It measures a drawing by its own dots: a statue before it, or a railing one sees it through, does not count. Look at the drawing (`tiles.mts sheet <thing>`), then correct the body or the file, and say which.
 - **Whoever built it does not judge it.** The fixer never says that a map works; a fresh reviewer does.

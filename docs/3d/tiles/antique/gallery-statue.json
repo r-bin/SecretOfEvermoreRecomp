@@ -1,0 +1,15 @@
+{
+  "says": "A pale stone figure in the dark gap between two columns of a gallery; one sees it only from the knees down, one half mirrored",
+  "is": "fixture",
+  "material": "stone",
+  "use": "statue",
+  "form": "card",
+  "widget": "statue",
+  "with": ["antique/ram-horn-column","antique/spiked-coping"],
+  "biomes": ["indoor"],
+  "rooms": "55 56",
+  "tiles": {
+    "3a3dded6": {"says":"foot on a pale ledge, darkness behind","no":[5501],"game":"back layer, shut","beside":["85c3aa2e"]},
+    "85c3aa2e": {"says":"knee and shin, darkness behind","no":[5494],"game":"back layer, shut","beside":["3a3dded6"]}
+  }
+}

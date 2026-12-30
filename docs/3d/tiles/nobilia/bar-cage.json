@@ -1,0 +1,28 @@
+{
+  "says": "A cage of thin bars, a cube seen over one corner, one can look through it from all sides",
+  "is": "decoration",
+  "material": "metal",
+  "use": "container",
+  "form": "lattice",
+  "widget": "cage",
+  "biomes": ["town","forest"],
+  "rooms": "0a 2f",
+  "tiles": {
+    "1f7ca423": {"says":"the bars of the lid and behind them those of the sides","no":[1392],"game":"front layer, hides people, open and shut","beside":["d8d7d14d","ff63303e","58561d2c","c5ddb966"]},
+    "58561d2c": {"says":"rear corner of the lid, other half, bars of the cage behind it","form":"top","no":[1389],"game":"front layer, over people, shut","beside":["a31d5d0f","1f7ca423"]},
+    "8601fe28": {"says":"front half of the lid, a yellow bird flutters behind the bars","form":"top, wall","no":[1495],"game":"front layer, hides people, open and shut, moves","beside":["a31d5d0f","a15d6c4b","ff63303e","1f7ca423"]},
+    "a15d6c4b": {"says":"rear corner of the lid, one half","form":"top","no":[1386],"game":"front layer, hides people, open and shut","beside":["ff63303e","d8d7d14d","8601fe28"]},
+    "a31d5d0f": {"says":"rear corner of the lid, one half, bars of the cage behind it","form":"top","no":[1388],"game":"front layer, hides people, open and shut","beside":["58561d2c","d8d7d14d","8601fe28"]},
+    "c5ddb966": {"says":"bars of the other side","form":"wall","no":[1398],"game":"front layer, hides people, open and shut","beside":["e655961a","da3f8d02","d45a2e2a","1f7ca423"]},
+    "d45a2e2a": {"says":"bars of the other side, a brown parrot with a yellow head sits behind them","form":"wall","no":[1497],"game":"front layer, hides people, open and shut, moves","beside":["da3f8d02","c5ddb966","1f7ca423"]},
+    "d8d7d14d": {"says":"front half of the lid, the side bars begin below","form":"top, wall","no":[1391],"game":"front layer, hides people, open and shut","beside":["1f7ca423","a15d6c4b","a31d5d0f","e73ee661"]},
+    "da3f8d02": {"says":"bars of one side","form":"wall","no":[1397],"game":"front layer, hides people, open and shut","beside":["d45a2e2a","e73ee661","c5ddb966","d8d7d14d"]},
+    "e655961a": {"says":"lower edge of the other side, rising from the corner","no":[1406],"game":"front layer, hides people here and there, open and shut","beside":["e73ee661","c5ddb966","1f7ca423"]},
+    "e73ee661": {"says":"lower edge of one side, running down to the corner","no":[1405],"game":"front layer, hides people here and there, open and shut","beside":["e655961a","da3f8d02","d8d7d14d"]},
+    "ff63303e": {"says":"rear corner of the lid, other half","form":"top","no":[1387],"game":"front layer, hides people, open and shut","beside":["a15d6c4b","1f7ca423","8601fe28"]}
+  },
+  "frames": {
+    "7aa8313c": "d45a2e2a",
+    "c064d900": "8601fe28"
+  }
+}

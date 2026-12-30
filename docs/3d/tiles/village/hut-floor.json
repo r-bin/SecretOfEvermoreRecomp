@@ -1,0 +1,25 @@
+{
+  "says": "Floor of a hut, covered with dark straw in short bowed blades",
+  "is": "ground",
+  "material": "straw",
+  "use": "floor",
+  "form": "level",
+  "with": ["village/hut-rim","village/hide-rug"],
+  "biomes": ["indoor"],
+  "rooms": "34 51",
+  "tiles": {
+    "0c6eb475": {"says":"dark straw beside the end of the wall, blades only on one side","no":[4209],"game":"back layer, open and shut","beside":["15274e7e"]},
+    "17380da6": {"says":"straw, blades rising to one side","no":[4197],"game":"back layer, open and shut","beside":["dd3f8010","c16fa1e4"]},
+    "1f1f17ed": {"says":"straw, short blades running level","no":[4208],"game":"back layer, open and shut","beside":["a309b590","97af9a2e","dd3f8010"]},
+    "97af9a2e": {"says":"straw, long light blades","no":[4200],"game":"back layer, open and shut","beside":["1f1f17ed","b83a937c"]},
+    "a309b590": {"says":"straw, one broad light blade","no":[4207],"game":"back layer, open and shut","beside":["1f1f17ed","b2b64d02","b83a937c"]},
+    "b2b64d02": {"says":"straw, blades meeting in the middle","no":[4206],"game":"back layer, open and shut","beside":["dd3f8010","a309b590","c16fa1e4"]},
+    "b83a937c": {"says":"straw, darker, a light tuft in one corner","no":[4199],"game":"back layer, open and shut","beside":["a309b590","c16fa1e4","97af9a2e"]},
+    "c16fa1e4": {"says":"straw, tangled blades","no":[4198],"game":"back layer, open and shut","beside":["17380da6","b2b64d02","b83a937c","dd3f8010"]},
+    "d31fa0f7": {"says":"dark straw at the foot of the wall, the shade in one corner","no":[5361],"game":"back layer, open and shut","beside":["ef8624b4","bcc30578"]},
+    "d5fbec45": {"says":"dark straw, the last of the wall's foot in one corner","no":[4187],"game":"back layer, open and shut","beside":["4a6ff73d","ef8624b4"]},
+    "dd3f8010": {"says":"straw, blades fanning out from the side","no":[4205],"game":"back layer, open and shut","beside":["b2b64d02","17380da6","c16fa1e4","1f1f17ed"]},
+    "ef8624b4": {"says":"corner below the wall: violet shade above, dark straw","no":[4180],"game":"back layer, open and shut","beside":["182b815f","d31fa0f7","d5fbec45"]},
+    "f4795c0b": {"says":"corner below the wall: the last of its foot, its violet shade, the straw","no":[4195],"game":"back layer, cut across, only after a change"}
+  }
+}

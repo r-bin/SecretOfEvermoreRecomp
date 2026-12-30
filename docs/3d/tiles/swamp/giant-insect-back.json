@@ -1,0 +1,27 @@
+{
+  "says": "The back of an insect as large as a house: a long dome of rows of small plates, ridges and thorns; nobody walks on it",
+  "is": "fixture",
+  "material": "chitin",
+  "use": "statue",
+  "form": "ball",
+  "widget": "giant insect",
+  "with": ["swamp/giant-insect-head","swamp/giant-insect-knee","swamp/giant-insect-leg","swamp/giant-insect-limb","swamp/giant-insect-gate"],
+  "biomes": ["swamp"],
+  "rooms": "67",
+  "tiles": {
+    "105d8ce2": {"says":"plates like hooks, the middle of the back","no":[6180],"game":"back layer, shut","beside":["9062bd61"]},
+    "393ab648": {"says":"folds round a thorn; also at the top of a knee","no":[6146],"game":"front layer, hides people, open and shut","beside":["7980e873","63fcc5b6","6cb3996c","113ca870"]},
+    "448a231b": {"says":"edge of the side, slanting gills","no":[6137],"game":"both layers, over people, shut"},
+    "52ff6fa3": {"says":"edge of the side, first gill, rounded","no":[6140],"game":"front layer, over people, shut","beside":["b72fa045"]},
+    "63fcc5b6": {"says":"rim of a plate in steps, like a shield; also the lobed end of a hollow leg","no":[6190],"game":"front layer, hides people, open and shut","beside":["393ab648","cdad2877","6cb3996c","0d3a19c8"]},
+    "645c553b": {"says":"two long plates in a row of knobs, on the ridge of the back and on a knee","no":[6161],"game":"both layers, hides people, open and shut","beside":["7f66c585","516a5702","45b5744b","5bd057e7"]},
+    "6cb3996c": {"says":"plate beside the middle line, round knobs; also at the top of a knee","no":[6147],"game":"front layer, hides people, open and shut","beside":["393ab648","63fcc5b6","01bdb631","59e15757"]},
+    "721107f5": {"says":"rows of round scales towards the sides","no":[6182],"game":"back layer, shut","beside":["9062bd61"]},
+    "772e2ff8": {"says":"lower edge towards the rear, one gill like a shell","no":[6141],"game":"front layer, over people, shut"},
+    "7784a72d": {"says":"see-through dark shade over the flank where a hollow leg runs in, its slanting edge","material":"shadow","use":"shadow","form":"shade","no":[6183],"game":"front layer, cut across","beside":["8610aa45","0e2687ec"]},
+    "7980e873": {"says":"large bright thorn; also at the top of a knee","no":[6145],"game":"front layer, hides people, open and shut","beside":["393ab648"]},
+    "7f66c585": {"says":"two long plates in folds, on the ridge of the back and on a knee","no":[6153],"game":"both layers, open and shut","beside":["645c553b","113ca870","e8d64326"]},
+    "9062bd61": {"says":"plates like hooks, narrower, beside the middle","no":[6181],"game":"back layer, shut","beside":["721107f5","105d8ce2"]},
+    "b72fa045": {"says":"edge of the side, gills with a light rim","no":[6136],"game":"both layers, over people, shut","beside":["52ff6fa3"]}
+  }
+}

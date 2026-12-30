@@ -1,0 +1,21 @@
+{
+  "says": "A glowing globe with bars across it, on the edge of a wall between two houses, its light falling on the wall",
+  "is": "decoration",
+  "material": "glass",
+  "use": "light",
+  "form": "ball",
+  "widget": "street lamp",
+  "with": ["podunk/shop-front","podunk/cinema-canopy"],
+  "biomes": ["town"],
+  "rooms": "31 32",
+  "tiles": {
+    "04a6842a": {"says":"shaded slabs of the alley, the upper quarter of the globe in one corner","material":"stone","use":"path","form":"level","is":"ground","no":[4017],"game":"back layer, open","beside":["ef9a467d","bf14319d"]},
+    "061942db": {"says":"lower quarter of the globe towards the alley, on the front layer","no":[4107],"game":"front layer, people stand before it, open","beside":["562a1a44"]},
+    "0c345fa3": {"says":"edge of the corrugated roof in the glow, the upper quarter of the globe in one corner","material":"metal","use":"roof","form":"bank","is":"ground","no":[4041],"game":"back layer, open","beside":["23f145c5","ff8894fa","7bd222a2","bf14319d"]},
+    "562a1a44": {"says":"upper quarter of the globe towards the alley, on the front layer","no":[4104],"game":"front layer, people stand before it, open","beside":["061942db"]},
+    "bf14319d": {"says":"boards in the glow, the upper quarter of the globe in one corner","material":"wood","use":"wall","form":"wall","is":"ground","no":[4018],"game":"back layer, open","beside":["eb9fa787","04a6842a","6f76bbc7","0c345fa3"]},
+    "eb9fa787": {"says":"last bracket in the glow, the lower quarter of the globe in one corner","material":"wood","use":"wall","form":"wall","is":"ground","no":[4026],"game":"back layer, open","beside":["6c86e765","bf14319d","ef9a467d","ff8894fa"]},
+    "ef9a467d": {"says":"shaded slabs of the alley, the lower quarter of the globe in one corner","material":"stone","use":"path","form":"level","is":"ground","no":[4025],"game":"back layer, open","beside":["04a6842a","eb9fa787"]},
+    "ff8894fa": {"says":"edge of the corrugated roof in the glow, the lower quarter of the globe in one corner","material":"metal","use":"roof","form":"bank","is":"ground","no":[4047],"game":"back layer, open","beside":["0c345fa3","81089f39","deb47bb5","eb9fa787"]}
+  }
+}

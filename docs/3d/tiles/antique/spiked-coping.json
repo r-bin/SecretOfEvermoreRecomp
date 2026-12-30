@@ -1,0 +1,29 @@
+{
+  "says": "The coping on the walls of the pyramid's mazes: small square stones in one row, a tall green metal spike set in each, a chain from spike to spike; over a gate the same stones are its lintel",
+  "is": "ground",
+  "material": "stone",
+  "use": "wall top",
+  "form": "top",
+  "widget": "spiked wall",
+  "with": ["antique/spiked-chain","works/sewer-wall","works/sewer-wall-side","antique/gate-pillar"],
+  "biomes": ["indoor"],
+  "rooms": "0b 55 56 57 58 5f",
+  "tiles": {
+    "20d2e68e": {"says":"corner stone with a spike and its rust","no":[5506],"game":"front layer, hides people, shut","beside":["788ae99e"]},
+    "4131828a": {"says":"half a stone without a spike, open beside it","no":[5507],"game":"front layer, over people, shut"},
+    "50ad4a17": {"says":"half a stone with the upper tip of the next spike, on a wall that runs from north to south","no":[5520],"game":"front layer, over people, shut","beside":["7dac19c3"]},
+    "54fe56ea": {"says":"corner stone, outer half, only the edge of a spike","no":[5493],"game":"front layer, people stand before it, open and shut","beside":["d7fd04c3","9bedf8af"]},
+    "77f0cc38": {"says":"half a stone, on its edge the chain of spikes that runs from north to south","no":[5499],"game":"front layer, hides people here and there, shut","beside":["9f50a3df"]},
+    "788ae99e": {"says":"corner stone: the chain bends round it on a slant to the next spike","no":[5504],"game":"front layer, hides people, shut","beside":["d7fd04c3","20d2e68e","9bedf8af"]},
+    "7dac19c3": {"says":"half a stone with half a spike, on a wall that runs from north to south, open beside it","no":[5521],"game":"front layer, over people, shut","beside":["50ad4a17"]},
+    "939ea692": {"says":"in the dark: half a stone, a glowing chain on its edge","no":[5813],"game":"front layer, shut","beside":["f6b360f1","d0776432"]},
+    "988f5a1d": {"says":"whole stone, the foot of a spike and its rust","no":[1550],"game":"both layers, hides people, cut across","beside":["db2933b5"]},
+    "9bedf8af": {"says":"corner stone with a spike, the chain runs on along the edge","no":[5492],"game":"front layer, hides people, open and shut","beside":["b453c6ca","788ae99e","54fe56ea"]},
+    "9f50a3df": {"says":"half a stone, on its edge the chain of spikes that runs from north to south, other half","no":[5500],"game":"front layer, hides people here and there, shut","beside":["77f0cc38"]},
+    "aa1da8da": {"says":"whole stone, the foot of a spike and its rust, over a gate","no":[5480],"game":"both layers, hides people, open and shut"},
+    "d7fd04c3": {"says":"corner stone: half of it with half a spike, open beside it","no":[5505],"game":"front layer, people stand before it, shut","beside":["788ae99e","54fe56ea"]},
+    "d93a9fd6": {"says":"whole stone without a spike","no":[5459],"game":"both layers, open and shut"},
+    "db2933b5": {"says":"whole stone, the foot of a spike and its rust","no":[1551],"game":"both layers, hides people, cut across","beside":["988f5a1d"]},
+    "f6b360f1": {"says":"in the dark: half a stone, a glowing chain on its edge, other half","no":[5814],"game":"front layer, shut","beside":["939ea692","c2129ca5"]}
+  }
+}

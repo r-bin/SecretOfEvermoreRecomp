@@ -1,0 +1,29 @@
+{
+  "says": "A large brown board with ragged dark red letters on a house front, a smaller board under it, and beside it the cut-out painted head of a bald bearded man with a tuft",
+  "is": "decoration",
+  "material": "wood",
+  "use": "letters",
+  "form": "wall",
+  "widget": "shop sign",
+  "with": ["podunk/shop-front"],
+  "biomes": ["town"],
+  "rooms": "32",
+  "tiles": {
+    "2e1d5258": {"says":"one side of the head: moustache and beard","use":"sign","form":"card","no":[4148],"game":"front layer, people stand before it, open","beside":["3edb546a","68137dbf","9903fd27"]},
+    "3c5e93e2": {"says":"lower edge of the large board, small letters below","no":[4162],"game":"front layer, people stand before it, open","beside":["dbed4f70","6d9d1c02","c671f866","4d71d40a"]},
+    "3edb546a": {"says":"one side of the head: brow, eye and tuft","use":"sign","form":"card","no":[4142],"game":"front layer, people stand before it, open","beside":["adb77ada","2e1d5258","d2533581","aa125244"]},
+    "4d71d40a": {"says":"lower edge of the large board, small letters below","no":[4163],"game":"front layer, people stand before it, open","beside":["74c480f1","fbecbfc3","3c5e93e2","b6fd52ea"]},
+    "55c01a95": {"says":"large board: upper corner, letters","no":[4152],"game":"front layer, people stand before it, open","beside":["905fb360","e96221cd","0d39bfe9"]},
+    "68137dbf": {"says":"other cheek of the head","use":"sign","form":"card","no":[4149],"game":"front layer, people stand before it, open","beside":["adb77ada","2e1d5258","ff3025ff"]},
+    "6d9d1c02": {"says":"large board: upper edge, letters","no":[4154],"game":"front layer, people stand before it, open","beside":["905fb360","fbecbfc3","3c5e93e2"]},
+    "905fb360": {"says":"large board: upper edge, letters","no":[4153],"game":"front layer, people stand before it, open","beside":["55c01a95","6d9d1c02","c671f866","aa125244"]},
+    "9903fd27": {"says":"large board: other lower corner, last letters","no":[4165],"game":"front layer, people stand before it, open","beside":["2e1d5258","d2533581","b6fd52ea"]},
+    "adb77ada": {"says":"other side of the head: hair and ear","use":"sign","form":"card","no":[4143],"game":"front layer, people stand before it, open","beside":["3edb546a","68137dbf"]},
+    "b6fd52ea": {"says":"large board: lower edge, the small board ends","no":[4164],"game":"front layer, people stand before it, open","beside":["fae6d433","4d71d40a","9903fd27"]},
+    "c671f866": {"says":"large board: lower edge, the small board begins","no":[4161],"game":"front layer, people stand before it, open","beside":["905fb360","e96221cd","3c5e93e2"]},
+    "d2533581": {"says":"large board: other upper corner, last letters","no":[4157],"game":"front layer, people stand before it, open","beside":["3edb546a","fae6d433","9903fd27","0d39bfe9"]},
+    "e96221cd": {"says":"large board: lower corner, letters","no":[4160],"game":"front layer, people stand before it, open","beside":["55c01a95","c671f866"]},
+    "fae6d433": {"says":"large board: upper edge, letters","no":[4156],"game":"front layer, people stand before it, open","beside":["fbecbfc3","d2533581","b6fd52ea"]},
+    "fbecbfc3": {"says":"large board: upper edge, letters","no":[4155],"game":"front layer, people stand before it, open","beside":["6d9d1c02","fae6d433","4d71d40a"]}
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "says": "A simple wooden chair, one tile wide: a high back between two posts with knobs, a seat on four legs; drawn from the front, from behind and from the side",
+  "is": "decoration",
+  "material": "wood",
+  "use": "furniture",
+  "form": "box",
+  "widget": "chair",
+  "with": ["keep/plank-table"],
+  "biomes": ["indoor"],
+  "rooms": "0f 14 63 71 77 7d",
+  "tiles": {
+    "0f62d025": {"says":"from the front: high back, two posts with knobs and two boards between them","form":"card","no":[1912],"game":"front layer, open and shut","beside":["81745101"]},
+    "12363304": {"says":"from the side: post of the back with its knobs, the seat's rim along the bottom, open behind","form":"card","no":[1913],"game":"front layer, open and shut","beside":["421708d0"]},
+    "421708d0": {"says":"from the side: seat from above, front edge and legs","no":[1916],"game":"front layer, shut","beside":["12363304"]},
+    "650e87d6": {"says":"from behind: the seat between the posts, legs with a rung","no":[6605],"game":"front layer, shut","beside":["a88d6298","5f38bce4"]},
+    "81745101": {"says":"from the front: round seat, legs with a rung","no":[1915],"game":"front layer, shut","beside":["0f62d025","4902ee78"]},
+    "a88d6298": {"says":"from behind: high back, two posts with knobs and boards; it stands before the table","form":"card","no":[6604],"game":"front layer, shut","beside":["650e87d6","4ace3b08","618362a1"]}
+  }
+}

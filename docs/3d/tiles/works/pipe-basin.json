@@ -1,0 +1,27 @@
+{
+  "says": "A deep round basin of rusty metal, seen from above: a riveted flange as its rim, the inner wall green above and lost in black below; half pipes end over it. The same ring crowns a tower",
+  "is": "fixture",
+  "material": "metal",
+  "use": "container",
+  "form": "top",
+  "widget": "basin",
+  "with": ["works/half-pipe","works/pipe-outfall","works/pipe-water","works/damp-stain"],
+  "biomes": ["volcano","town"],
+  "rooms": "39 3d",
+  "tiles": {
+    "3233d78b": {"says":"outer wall round the corner, below it specks of rust on the ground","form":"wall","no":[4366],"game":"front layer, over people, shut","beside":["fac85e6e","4866d3e2","c936ff31"]},
+    "4866d3e2": {"says":"near flange bending up to the corner, the rusty outer wall below it","form":"top, wall","no":[4367],"game":"front layer, hides people, open and shut","beside":["bd3dbe93","3233d78b","5e15a66d"]},
+    "4c904afc": {"says":"inner wall, last brown specks in the dark","form":"wall","no":[4432],"game":"back layer, shut","beside":["e895b357","92f0a997"]},
+    "60726684": {"says":"far flange, straight, the green inner wall below it","form":"top, wall","no":[4426],"game":"back layer, shut","beside":["d32fa2d6","e895b357"]},
+    "634945d4": {"says":"near flange, straight, the rusty outer wall below it","form":"top, wall","no":[4440],"game":"back layer, shut"},
+    "92f0a997": {"says":"side of the flange, straight, the inner wall already dark beside it","no":[4431],"game":"back layer, shut","beside":["5b4d323d","4c904afc"]},
+    "9bab1060": {"says":"side of the flange below the corner, the green inner wall beside it","form":"top","no":[4361],"game":"front layer, over people, shut","beside":["f08221bf","cfcdeaee"]},
+    "bd3dbe93": {"says":"near corner of the flange, only its inner curve, a little brown wall, dark beside it","no":[4365],"game":"front layer, hides people, open and shut","beside":["fac85e6e","4866d3e2","d23fb7f4","8e1e100e"]},
+    "d8043738": {"says":"inner wall beside a corner, green running into brown","form":"wall","no":[4430],"game":"back layer, shut","beside":["ef9e23f3"]},
+    "e895b357": {"says":"inner wall, green streaks running down into the dark","form":"wall","no":[4362],"game":"back layer, shut","beside":["4c904afc","60726684","d32fa2d6"]},
+    "ef9e23f3": {"says":"inner wall beside a corner, brown streaks in the dark","form":"wall","no":[4374],"game":"back layer, shut","beside":["d8043738","8ed8b345"]},
+    "f08221bf": {"says":"far corner of the flange, its outer curve, open outside","no":[4358],"game":"front layer, over people, shut","beside":["ff91de80","9bab1060"]},
+    "fac85e6e": {"says":"near corner of the flange, the outer wall beginning beside it","no":[4364],"game":"front layer, over people, shut","beside":["bd3dbe93","3233d78b"]},
+    "ff91de80": {"says":"far flange bending down to the corner, the green inner wall below it","form":"top, wall","no":[4359],"game":"front layer, hides people, shut","beside":["f08221bf"]}
+  }
+}

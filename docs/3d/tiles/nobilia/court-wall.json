@@ -1,0 +1,18 @@
+{
+  "says": "The rear wall of the colonnade, dark bricks in deep shade with a row of blind arches and a fringe of dark points along its foot",
+  "is": "ground",
+  "material": "brick",
+  "use": "wall",
+  "form": "wall",
+  "with": ["nobilia/ram-head-column","nobilia/carved-band"],
+  "biomes": ["town"],
+  "rooms": "1c",
+  "tiles": {
+    "10c78a03": {"says":"dark bricks, middle of the wall","no":[2814],"game":"back layer, shut","beside":["1a6d4dde","11969275","70f955ac"]},
+    "11969275": {"says":"blind arch, one half of the lower part","use":"door","form":"opening","no":[2822],"game":"back layer, shut","beside":["c55703d4","10c78a03","70f955ac"]},
+    "1a6d4dde": {"says":"dark bricks beside an arch","no":[2811],"game":"back layer, shut","beside":["10c78a03","c55703d4","ed22a3ae","478da7a4"]},
+    "63f98a60": {"says":"highest courses under the balcony","no":[2805],"game":"back layer, shut","beside":["ed22a3ae","478da7a4","c55703d4"]},
+    "70f955ac": {"says":"foot of the wall: a row of dark points like a fence","no":[2817],"game":"back layer, shut","beside":["10c78a03","11969275"]},
+    "c55703d4": {"says":"blind arch, one half of its round head","use":"door","form":"opening","no":[2818],"game":"back layer, shut","beside":["11969275","1a6d4dde","63f98a60","ed22a3ae"]}
+  }
+}

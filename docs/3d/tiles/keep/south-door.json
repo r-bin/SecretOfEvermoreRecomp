@@ -1,0 +1,15 @@
+{
+  "says": "A doorway in the southern wall, seen from inside the room: the pale edge of the floor steps down, the round head of the arch rises before it, darkness below; who goes out vanishes beneath it",
+  "is": "canopy",
+  "material": "stone",
+  "use": "door",
+  "form": "hang",
+  "widget": "door",
+  "with": ["keep/near-wall-top"],
+  "biomes": ["indoor","town"],
+  "rooms": "0d 0e 0f 11 39 5e 6e 6f 71 75 78",
+  "tiles": {
+    "1941f1c0": {"says":"round head of the arch, one half, floor above it, darkness below","no":[1796],"game":"front layer, hides people, open","beside":["2a37f2d1"]},
+    "2a37f2d1": {"says":"side of the doorway: the pale edge goes down and along, the arch begins","no":[1795],"game":"front layer, hides people, open and shut","beside":["1941f1c0"]}
+  }
+}

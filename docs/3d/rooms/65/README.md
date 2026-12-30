@@ -2,15 +2,15 @@
 
 Winding grass paths in green swamp water, joined by many plank bridges; a stair of planks leads up in places.
 
-**Shape.** Everything flat: paths, water and leaves. The bridges bear the only heights.
+**Shape.** Paths, water and leaves are flat. The bridges bear the heights, and where they meet a ring of planks leads round a great hollow stump that stands in the water and rises above it.
 
-**Look out for.** Water lies a little below the paths, and the paths have a dark bank. Bridges have posts and a gap below them. The water is one even level.
+**Look out for.** Water lies a little below the paths, and the paths have a dark bank. Bridges have posts and a gap below them. The four stumps are upright bodies, and whoever walks behind one is on planks. The water is one even level.
 
 <!-- facts: written from room.json by tools/renderer/rooms/pages.mts -->
 | | |
 |---|---|
 | Biome | [swamp](../../biomes.md#swamp); maze, bridge, water |
 | Floors at | 0, 64 |
-| Widgets | post of a bridge ×14 at 192,176; 944,192; 1004,192; 288,272 … |
+| Widgets | post of a bridge ×14 at 192,176; 944,192; 1004,192; 288,272 …<br>great tree stump ×4 at 720,602; 112,600; 928,762; 624,1152 |
 | Decoration | floating leaves<br>lilies |
 <!-- end of facts -->

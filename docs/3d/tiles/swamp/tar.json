@@ -1,0 +1,20 @@
+{
+  "says": "Black tar, still and shiny, one sees nothing in it; bubbles rise. In the volcano the same two graphics are lava",
+  "is": "fixture",
+  "material": "tar",
+  "use": "water",
+  "form": "water",
+  "with": ["volcano/cracked-rock-floor","jungle/grey-cliff","volcano/lava"],
+  "biomes": ["volcano","picture","swamp","scaffold"],
+  "rooms": "16 3b 3f 52 67",
+  "tiles": {
+    "77dca905": {"says":"the plain surface, one colour","no":[2267],"game":"back layer, shut, moves","beside":["9ecc22bd"]},
+    "9ecc22bd": {"says":"a small bubble","no":[4410],"game":"back layer, shut, moves","beside":["77dca905"]}
+  },
+  "frames": {
+    "5c4b3923": "77dca905",
+    "7043a5b5": "77dca905",
+    "9dcbacb0": "77dca905",
+    "d86b6edb": "77dca905"
+  }
+}

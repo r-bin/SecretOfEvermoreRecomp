@@ -1,0 +1,14 @@
+{
+  "says": "A thick upright tube of dark red metal, held by brass rings",
+  "is": "fixture",
+  "material": "metal",
+  "use": "pipe",
+  "form": "round",
+  "widget": "tube",
+  "biomes": ["indoor","picture"],
+  "rooms": "14 49 4a 54 61 73",
+  "tiles": {
+    "752f1342": {"says":"lower end of a tube with a brass ring","no":[2224],"game":"both layers, shut","beside":["b6b3a8d7","963d9e8d","acd08c5b"]},
+    "f0666790": {"says":"tube with a brass ring","no":[2219],"game":"both layers, people stand before it, open and shut"}
+  }
+}

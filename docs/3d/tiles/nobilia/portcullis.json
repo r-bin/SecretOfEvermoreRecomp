@@ -1,0 +1,19 @@
+{
+  "says": "A gate of crossed iron bars that is pulled up into its arch",
+  "is": "fixture",
+  "material": "metal",
+  "use": "door",
+  "form": "lattice",
+  "widget": "portcullis",
+  "with": ["nobilia/stone-arch","nobilia/gateway","nobilia/dark-gate"],
+  "biomes": ["town","indoor","cave","desert"],
+  "rooms": "06 0b 1e 4c 70 74",
+  "tiles": {
+    "1ea77e15": {"says":"narrow lattice of thin bars, studs at the crossings","no":[3056],"game":"back layer, shut"},
+    "20be2b6b": {"says":"crossed bars, a level bar across the middle","no":[875],"game":"both layers, open and shut","beside":["c7881165","94760a90"]},
+    "94760a90": {"says":"foot of the lowered bars: last crossbar, points in the ground, the paving seen between them","no":[1582],"game":"front layer, hides people, open and shut, only after a change","beside":["20be2b6b"]},
+    "ba2514fa": {"says":"crossed bars","no":[3055],"game":"both layers, shut"},
+    "c7881165": {"says":"one opening of the lattice between two level bars","no":[878],"game":"front layer, hides people, open and shut","beside":["20be2b6b"]},
+    "d678b932": {"says":"lower end of the bars with their points, half pulled up","no":[3054],"game":"back layer, shut"}
+  }
+}

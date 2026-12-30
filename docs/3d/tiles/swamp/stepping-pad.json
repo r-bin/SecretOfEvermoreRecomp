@@ -1,0 +1,26 @@
+{
+  "says": "Large lily leaves one steps on to cross the water; some come up out of it: first rings, then a splash, then the leaf",
+  "is": "fixture",
+  "material": "leaves",
+  "use": "path",
+  "form": "level",
+  "widget": "stepping leaf",
+  "with": ["swamp/water","swamp/sedge-fringe"],
+  "biomes": ["swamp","town"],
+  "rooms": "0b 65 66",
+  "tiles": {
+    "0dc5b61a": {"says":"leaf three tiles wide: middle of the far half","no":[1605],"game":"front layer, people stand before it, open and shut","beside":["5486f014","de3ae0c3","a3d742f5"]},
+    "3740f9f4": {"says":"large leaf, its other half","no":[6011],"game":"back layer, open","beside":["730f86d9"]},
+    "4f3a9941": {"says":"middling leaf, whole","no":[6015],"game":"back layer, open"},
+    "5486f014": {"says":"leaf three tiles wide: far edge, one corner","no":[1604],"game":"front layer, people stand before it, cut across","beside":["0dc5b61a","fdec828d"]},
+    "55d0d425": {"says":"wide rings where a leaf will come up, one half","material":"water","use":"water","form":"water","no":[6021],"game":"back layer, open and shut"},
+    "571c2461": {"says":"narrow rings where a leaf will come up, one half","material":"water","use":"water","form":"water","no":[6017],"game":"back layer, open and shut"},
+    "730f86d9": {"says":"large leaf, its half with the notch","no":[6010],"game":"back layer, open","beside":["3740f9f4"]},
+    "a378c0c7": {"says":"leaf three tiles wide: near edge, other corner","no":[1614],"game":"front layer, people stand before it, cut across","beside":["de3ae0c3","a3d742f5"]},
+    "a3d742f5": {"says":"leaf three tiles wide: middle of the near half","no":[1613],"game":"front layer, people stand before it, open and shut","beside":["0dc5b61a","fdec828d","a378c0c7"]},
+    "d4fcef28": {"says":"two small leaves, one behind the other","no":[6014],"game":"back layer, open"},
+    "de3ae0c3": {"says":"leaf three tiles wide: far edge, other corner","no":[1606],"game":"front layer, people stand before it, cut across","beside":["0dc5b61a","a378c0c7"]},
+    "e2d82038": {"says":"splash with bits of green, a leaf coming up or going down, one half","material":"water","use":"water","form":"water","no":[6025],"game":"back layer, open and shut"},
+    "fdec828d": {"says":"leaf three tiles wide: near edge with the notch","no":[1612],"game":"front layer, people stand before it, cut across","beside":["5486f014","a3d742f5"]}
+  }
+}

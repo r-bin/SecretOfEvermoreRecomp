@@ -1,0 +1,16 @@
+{
+  "says": "A ribbed metal dustbin, one tile wide and nearly two high, open and full of rubbish; some stand one before the other",
+  "is": "decoration",
+  "material": "metal",
+  "use": "container",
+  "form": "round",
+  "widget": "dustbin",
+  "with": ["podunk/pavement"],
+  "biomes": ["town"],
+  "rooms": "32",
+  "tiles": {
+    "1678330a": {"says":"ribs of one bin, the rim of the next one before it","no":[4126],"game":"front layer, open","beside":["fe00125b","ff3025ff"]},
+    "fe00125b": {"says":"ribs and foot","no":[4117],"game":"front layer, open","beside":["1678330a","ff3025ff"]},
+    "ff3025ff": {"says":"round rim with rubbish in it","no":[4120],"game":"front layer, people stand before it, open","beside":["1678330a","68137dbf","abc42d78","fe00125b"]}
+  }
+}

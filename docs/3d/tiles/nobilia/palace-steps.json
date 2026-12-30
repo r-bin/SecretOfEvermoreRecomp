@@ -1,0 +1,33 @@
+{
+  "says": "Broad low steps of pinkish stone that run round the platform before the palace on three sides",
+  "is": "ground",
+  "material": "stone",
+  "use": "stairs",
+  "form": "stairs",
+  "with": ["nobilia/palace-front","nobilia/golden-door"],
+  "biomes": ["town"],
+  "rooms": "0b 2b 4c 4d",
+  "tiles": {
+    "06fa18d2": {"says":"steps running west to east, in the shade of a podium: upper half","no":[3708],"game":"both layers, open, climbs","beside":["a22644da","3cc4f010","255b4de5"]},
+    "0aa10cf6": {"says":"steps running west to east: upper half, a crack in the tread","no":[3646],"game":"back layer, open, climbs","beside":["ce138320"]},
+    "164e7ed7": {"says":"steps running west to east: lower half, the shade ending at one side","no":[3713],"game":"back layer, open, climbs","beside":["3cc4f010","18337f6b","5d6c6f3d"]},
+    "3cc4f010": {"says":"steps running west to east: upper half, the shade ending at one side","no":[3707],"game":"both layers, open, climbs","beside":["164e7ed7","18337f6b","06fa18d2","5d6c6f3d"]},
+    "77ef55e9": {"says":"steps running north to south","no":[1589],"game":"back layer, open and shut, climbs","beside":["931bfc34"]},
+    "7b5c67e0": {"says":"platform: level sandy paving, its pale front edge","use":"floor","form":"level","no":[1587],"game":"back layer, open and shut","beside":["1865ac13","ce138320"]},
+    "807c74b2": {"says":"carved front of the platform, the lower side step begins in its corner","use":"edge","form":"wall","no":[1584],"game":"back layer, cut across","beside":["d08bba70"]},
+    "8216fb3a": {"says":"platform behind the open door: level floor that vanishes in the dark","use":"floor","form":"level","no":[1581],"game":"back layer, open","beside":["a07f3c82"]},
+    "931bfc34": {"says":"steps running north to south, two treads with their edges","no":[1590],"game":"back layer, open, climbs","beside":["77ef55e9"]},
+    "96f3c939": {"says":"steps running north to south, end of the platform beside them","no":[1586],"game":"back layer, open, climbs"},
+    "a22644da": {"says":"steps running west to east, in the shade of a podium: lower half","no":[3714],"game":"back layer, open, climbs","beside":["06fa18d2"]},
+    "a86f08f9": {"says":"corner where the lower step turns, close to the edge","no":[1593],"game":"back layer, open, climbs","beside":["e63fcd7b"]},
+    "aea60c25": {"says":"corner where the upper step turns from west-east to north-south","no":[1591],"game":"back layer, open, climbs","beside":["e63fcd7b"]},
+    "c16f8a62": {"says":"steps running west to east: lower half, dark riser at the foot","no":[1595],"game":"back layer, open, climbs","beside":["ce138320","e1ece3f0"]},
+    "c25b1beb": {"says":"steps running west to east, close to the corner","no":[1597],"game":"back layer, open, climbs","beside":["fa170abd","e59d4c41"]},
+    "ce138320": {"says":"steps running west to east: upper half, dark riser at the top","no":[1592],"game":"back layer, open, climbs","beside":["c16f8a62","0aa10cf6","7b5c67e0"]},
+    "d08bba70": {"says":"end of the platform's carved front, the upper side step begins below it","no":[1585],"game":"back layer, open, climbs","beside":["807c74b2"]},
+    "e1ece3f0": {"says":"steps running west to east: lower half, a crack in the tread","no":[3649],"game":"back layer, open, climbs","beside":["c16f8a62"]},
+    "e59d4c41": {"says":"corner where the lower step turns","no":[1599],"game":"back layer, open, climbs","beside":["c25b1beb"]},
+    "e63fcd7b": {"says":"lower step right beside its corner","no":[1594],"game":"back layer, open, climbs","beside":["aea60c25","a86f08f9"]},
+    "fa170abd": {"says":"corner where the upper step turns","no":[1598],"game":"back layer, open, climbs","beside":["c25b1beb"]}
+  }
+}

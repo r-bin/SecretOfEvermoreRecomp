@@ -1,0 +1,24 @@
+{
+  "says": "Goods laid out on the counters of the market or beside them: trays of jewels, flasks, dishes, pails, fish, fruit, rolls of cloth",
+  "is": "decoration",
+  "material": "metal",
+  "use": "goods",
+  "form": "round",
+  "with": ["nobilia/plank-counter","nobilia/arms-for-sale"],
+  "biomes": ["town","indoor"],
+  "rooms": "0a 0c 1c 2f 7d",
+  "tiles": {
+    "56d544b2": {"says":"one fat brown-green fruit like a pear","material":"food","use":"food","form":"ball","no":[1351],"game":"front layer, over people, shut","beside":["9395e7a4","b04d266b"]},
+    "67101f76": {"says":"pail heaped with something yellow","no":[1429],"game":"front layer, hides people, shut"},
+    "6bf15384": {"says":"heap of slender blue fish","material":"food","use":"food","form":"level","no":[1352],"game":"front layer, over people, shut"},
+    "7ac2c7ca": {"says":"two brown bottles and a few coins","material":"clay","no":[1464],"game":"front layer, over people, shut"},
+    "7f0de387": {"says":"tray in a pale frame, a golden necklace and rings on dark cloth","use":"ornament","form":"level","no":[1484],"game":"both layers, shut","beside":["f8403030"]},
+    "9395e7a4": {"says":"four fat brown-green fruits like pears","material":"food","use":"food","form":"ball","no":[1353],"game":"front layer, shut","beside":["56d544b2"]},
+    "998dd9e5": {"says":"two small flasks of blue glass","material":"glass","no":[1407],"game":"front layer, people stand before it, shut"},
+    "c5f5edd7": {"says":"roll of golden cloth, seen from its end","material":"cloth","use":"ornament","form":"pipe","no":[1399],"game":"front layer, over people, shut","beside":["feedfc02"]},
+    "d62aff3a": {"says":"silver dish with a golden rim","form":"level","no":[1408],"game":"front layer, over people, shut"},
+    "f1e47139": {"says":"two rows of round silvery beads held in gold","use":"ornament","form":"ball","no":[1369],"game":"front layer, over people, shut"},
+    "f8403030": {"says":"tray in a pale frame, small golden pieces strewn on dark cloth","use":"ornament","form":"level","no":[1479],"game":"both layers, over people, shut","beside":["7f0de387"]},
+    "feedfc02": {"says":"roll of blue cloth, seen from its end","material":"cloth","use":"ornament","form":"pipe","no":[1400],"game":"front layer, over people, shut","beside":["c5f5edd7","4d5af189"]}
+  }
+}

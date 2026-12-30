@@ -1,32 +1,38 @@
 // The same drawing is the same thing: a pipe is round and a column stands in every room that uses it. This measures how each 16x16 cell of a room stands in the 3D maps
 // mod, by the hash of its graphic, and compares it with all the other places of that graphic (docs/3d/reviewing.md, *A drawing has one form*).
-import type { Body } from './body.mts';
+import type { Body, Texture } from './body.mts';
 import { asDrawn, ofForm, patches, type Finding, type Rect } from './checks.mts';
+import { drawn, paint } from './see.mts';
 
 /** How a cell stands: the shares of its dots that lie level, stand upright, slope between the two, and turn sideways (a round thing does; a flat one does not). */
 export type Form = [number, number, number, number];
 export type Cell = { x: number; y: number; layer: 0 | 1; tile: string; form: Form };
 const CELL = 16;
+export const EMPTY = 0xA7B537C5;       // the hash of 256 empty dots
+const THINGS = new Set([2, 3]);        // sheets of what BG1 had taken out of it: huts, things (body.mts, SHEET)
 
-/** The cells of a room whose own drawing one sees (BG1 where it draws something, else BG2), with the form each has. */
+/** The cells of a room whose own drawing one sees (BG1 where it draws something, else BG2), with the form each has: of its own dots only. A statue taken out of BG1 stands before the floor BG2 draws
+ *  behind it, and between the spikes of a fence one sees the floor beyond. */
 export function formsOf(b: Body): Cell[] {
-    const { s, low } = asDrawn(b), w = b.w, pipes = ofForm(b), out: Cell[] = [], blank = blanks(b), plain = new Map<number, boolean>();
+    const { s, low } = asDrawn(b), w = b.w, pipes = ofForm(b), seen = paint(b, drawn, s), out: Cell[] = [], blank = blanks(b), plain = new Map<number, boolean>();
     for (let cy = 0; cy < b.cells.h; cy++) for (let cx = 0; cx < b.cells.w; cx++) {
-        const c = cy * b.cells.w + cx, layer = blank.has(b.cells.hash[0][c]) ? 1 : 0, tile = b.cells.hash[layer][c];
+        const c = cy * b.cells.w + cx, layer = b.drifts || blank.has(b.cells.hash[0][c]) ? 1 : 0, tile = b.cells.hash[layer][c];
         if (layer && blank.has(tile)) continue;
         // A cell of one or two colours is no drawing: black, sand, water. It lies on the floor here and closes a wall there.
         let few = plain.get(tile);
         if (few === undefined) {
-            const tex = b.textures[layer ? 0 : 1], seen = new Set<number>();
-            for (let j = 0; j < CELL; j++) for (let i = 0; i < CELL; i++) seen.add(tex.dots[(cy * CELL + j - tex.y) * tex.w + cx * CELL + i - tex.x] & 0xFFFFFF);
-            plain.set(tile, few = seen.size < 5);
+            const tex = b.textures[layer ? 0 : 1], colours = new Set<number>();
+            for (let j = 0; j < CELL; j++) for (let i = 0; i < CELL; i++) colours.add(tex.dots[(cy * CELL + j - tex.y) * tex.w + cx * CELL + i - tex.x] & 0xFFFFFF);
+            plain.set(tile, few = colours.size < 5);
         }
         if (few) continue;
+        const alone = layer === 1 && (b.cells.hash[0][c] === EMPTY || !b.cells.hash[0][c]), sheet = b.textures[1 - layer];      // alone: nothing before it, whatever stands here has its paint
         let n = 0, level = 0, upright = 0, slope = 0, turned = 0;
         for (let y = cy * CELL + 1; y < cy * CELL + CELL && y < b.h; y++) for (let x = cx * CELL + 1; x < cx * CELL + CELL && x < w; x++) {
             const i = y * w + x;
             if (s.tri[i] < 0 || s.tri[i - w] < 0 || s.tri[i - 1] < 0) continue;
             if (layer && pipes(s.tri[i])) continue;      // a pipe hangs before this ground: its form, not the ground's
+            if (layer ? !alone && b.meshOf[s.tri[i]] && (THINGS.has(b.meshOf[s.tri[i]]) || !near(sheet, x, y, seen[i])) : !b.meshOf[s.tri[i]] && !dot(sheet, x, y)) continue;
             const up = low[i - w] - low[i], side = Math.abs(low[i] - low[i - 1]);
             if (up < -0.2 || up > 1.6 || side > 3) continue;        // an edge between two things
             n++;
@@ -36,6 +42,13 @@ export function formsOf(b: Body): Cell[] {
         if (n >= 100) out.push({ x: cx * CELL, y: cy * CELL, layer, tile: tile.toString(16).padStart(8, '0'), form: [level / n, upright / n, slope / n, turned / n].map(v => Math.round(v * 100) / 100) as Form });
     }
     return out;
+}
+
+const dot = (t: Texture, x: number, y: number): number => x < t.x || y < t.y || x >= t.x + t.w || y >= t.y + t.h ? 0 : t.dots[(y - t.y) * t.w + x - t.x];
+/** Is that this sheet's paint? A piece of its own (a wall's side, a thing) has it a dot or two away. */
+function near(t: Texture, x: number, y: number, colour: number): boolean {
+    for (let j = -2; j <= 2; j++) for (let i = -2; i <= 2; i++) if (!((dot(t, x + i, y + j) ^ colour) & 0xFFFFFF)) return true;
+    return false;
 }
 
 /** The graphics that draw nothing: BG1's most frequent one where the cover has no dots. */

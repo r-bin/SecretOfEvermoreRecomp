@@ -1,0 +1,27 @@
+{
+  "says": "The end of a path of bone between two jaws of a green-black shell, seen from the side: the upper one rises behind the path, the lower one lies before it and hides who goes in; both studded with pale bulging plates",
+  "is": "fixture",
+  "material": "chitin",
+  "use": "door",
+  "form": "round",
+  "widget": "jaws",
+  "with": ["cave/bone-floor","cave/bone-spikes"],
+  "biomes": ["scaffold"],
+  "rooms": "17",
+  "tiles": {
+    "0644f137": {"says":"lower jaw, before the path: dark edge rising on a slant","no":[2421],"game":"front layer, hides people, open","beside":["40b5e0fc","247411fb","f7249960","0cc87618"]},
+    "0ce950f8": {"says":"lower jaw, before the path: foremost tip, two shining knobs like eyes","no":[2425],"game":"front layer, hides people, open","beside":["247411fb"]},
+    "24431f0f": {"says":"lower jaw, before the path: two long bright plates, dark edge below","no":[2423],"game":"front layer, hides people, open","beside":["40b5e0fc","d7f41ebf","247411fb"]},
+    "247411fb": {"says":"lower jaw, before the path: its tip, one large shining plate","no":[2424],"game":"front layer, hides people, open","beside":["24431f0f","0644f137","0ce950f8"]},
+    "40b5e0fc": {"says":"lower jaw, before the path: two bright round plates, dark edge above","no":[2420],"game":"front layer, hides people, open","beside":["d733e47f","24431f0f","0644f137","0cc87618"]},
+    "47bd9e58": {"says":"upper jaw, its pale rounded back, dark below","no":[2413],"game":"back layer, shut","beside":["9c09d005","b039aafc","e5779197"]},
+    "506f9411": {"says":"upper jaw, two bulging plates, on the front layer","no":[2412],"game":"front layer, over people, shut","beside":["6100d91e"]},
+    "5e42e0a9": {"says":"upper jaw, its pale edge falling towards the path, folds below","no":[2417],"game":"back layer, shut","beside":["9c09d005","b039aafc"]},
+    "6100d91e": {"says":"upper jaw, bright plates along its edge on a slant, on the front layer","no":[2415],"game":"front layer, over people, shut","beside":["506f9411","0cc87618","d733e47f"]},
+    "9c09d005": {"says":"upper jaw, only the last corner of its edge","no":[2414],"game":"back layer, shut","beside":["47bd9e58","5e42e0a9"]},
+    "b039aafc": {"says":"upper jaw, inside, dark folds","no":[2416],"game":"both layers, shut","beside":["47bd9e58","5e42e0a9","e5779197","d733e47f"]},
+    "d733e47f": {"says":"lower jaw, before the path: round plate and the bow of a large one","no":[2419],"game":"front layer, hides people, open","beside":["40b5e0fc","d7f41ebf","6100d91e","b039aafc"]},
+    "d7f41ebf": {"says":"lower jaw, before the path: dark lower edge, one bright plate above","no":[2422],"game":"front layer, hides people, open","beside":["d733e47f","24431f0f"]},
+    "e5779197": {"says":"upper jaw, two bulging plates and bright ones beside them","no":[2418],"game":"both layers, shut","beside":["b039aafc","47bd9e58"]}
+  }
+}

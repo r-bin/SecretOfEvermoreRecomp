@@ -66,7 +66,7 @@ The light sees a height map ([light.md](light.md)), and a face is too thin for i
 
 ## Writing them
 
-Nobody types hundreds of faces. A room with faces has a small program, `out/renderer/rooms/<room>/gen.mts` (on one machine only, like all descriptions), that writes `shape.json`
+Nobody types hundreds of faces. A room with faces has a small program, `out/renderer/rooms/<room>/gen.mts` (on one machine only, like all tracings), that writes `shape.json`
 with the bodies of `tools/renderer/rooms/solids.mts`: `box`, `skin` (between two lines of points), `round`, `column`. What two rooms share lies one folder up: the wall with its gate, the cinema.
 
 **A body from the drawing itself** (`relief`): for a statue, or whatever else is no cuboid. A function says for each dot how far south its surface lies; its height follows, so every dot keeps its place in the

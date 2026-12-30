@@ -1,0 +1,15 @@
+{
+  "says": "The level top of the town wall and of its buttresses: one row of large rounded pale stones",
+  "is": "ground",
+  "material": "stone",
+  "use": "wall top",
+  "form": "top",
+  "with": ["nobilia/town-wall"],
+  "biomes": ["town","desert"],
+  "rooms": "08 0a 0b 1b 4c 70 7b 7c",
+  "tiles": {
+    "09ab9e67": {"says":"two broken stones, the joint between them","no":[1051],"game":"both layers, shut","beside":["fbb51eb0","6d6e3f3a"]},
+    "6d6e3f3a": {"says":"one large bright stone, a joint below","no":[1037],"game":"both layers, open and shut","beside":["fbb51eb0","09ab9e67"]},
+    "fbb51eb0": {"says":"two stones, the joint between them","no":[1045],"game":"both layers, shut","beside":["09ab9e67","6d6e3f3a"]}
+  }
+}

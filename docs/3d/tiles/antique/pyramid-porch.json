@@ -1,0 +1,20 @@
+{
+  "says": "A porch before a door in a pyramid, four tiles wide: a heavy stone beam with carved signs, rounded off above, that juts out over the way on two swelling columns",
+  "is": "canopy",
+  "material": "stone",
+  "use": "roof",
+  "form": "hang",
+  "widget": "porch",
+  "with": ["cave/leafy-column","nobilia/portcullis","antique/pyramid-front"],
+  "biomes": ["desert"],
+  "rooms": "06",
+  "tiles": {
+    "26172f34": {"says":"top of the beam, dark at the pyramid, light in front, right end","no":[814],"game":"front layer, shut","beside":["4d34e80e","f1b1fb92"]},
+    "4d0aecce": {"says":"top of the beam, dark at the pyramid, light in front, left end","no":[812],"game":"front layer, shut","beside":["533c0e32","f1b1fb92"]},
+    "4d34e80e": {"says":"front of the beam, a sign like a star, over a column","no":[819],"game":"front layer, over people, shut","beside":["26172f34","e28ec64b","eb9f6e4e"]},
+    "533c0e32": {"says":"front of the beam, carved strokes, over a column","no":[817],"game":"front layer, over people, shut","beside":["4d0aecce","e28ec64b","eb9f6e4e"]},
+    "a7cbd776": {"says":"floor in the porch: light falling in from outside on a slant, brown dark beside it","use":"floor","form":"level","is":"ground","no":[808],"game":"back layer, open and shut, only after a change"},
+    "e28ec64b": {"says":"front of the beam, carved signs, open below","no":[818],"game":"front layer, over people, shut","beside":["f1b1fb92","533c0e32","4d34e80e"]},
+    "f1b1fb92": {"says":"top of the beam, dark at the pyramid, light in front, middle","no":[813],"game":"front layer, over people, shut","beside":["e28ec64b","4d0aecce","26172f34"]}
+  }
+}

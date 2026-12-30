@@ -1,0 +1,15 @@
+{
+  "says": "A small window with a round arch in the wall of a house: a stone frame with a ledge at each side, a sill, bright daylight in it",
+  "is": "ground",
+  "material": "stone",
+  "use": "window",
+  "form": "opening",
+  "widget": "house window",
+  "with": ["keep/timbered-wall","keep/light-beam"],
+  "biomes": ["indoor"],
+  "rooms": "0c",
+  "tiles": {
+    "8d917216": {"says":"half of the round arch, plaster beside it","no":[1680],"game":"front layer, shut","beside":["dba98c8c"]},
+    "dba98c8c": {"says":"half of the lower part: jamb with its ledge, sill, wall below","no":[1687],"game":"front layer, shut","beside":["8d917216"]}
+  }
+}

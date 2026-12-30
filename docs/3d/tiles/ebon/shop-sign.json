@@ -1,0 +1,15 @@
+{
+  "says": "A wooden board with carved letters over the door of a shop, two tiles wide and one high, flat on the wall",
+  "is": "decoration",
+  "material": "wood",
+  "use": "sign",
+  "form": "wall",
+  "widget": "sign",
+  "with": ["ebon/timber-frame"],
+  "biomes": ["indoor","town"],
+  "rooms": "54 7c",
+  "tiles": {
+    "83a6df7a": {"says":"left half with letters","no":[5446],"game":"front layer, over people, shut","beside":["e058b24d"]},
+    "e058b24d": {"says":"right half with letters","no":[5447],"game":"front layer, over people, shut","beside":["83a6df7a"]}
+  }
+}

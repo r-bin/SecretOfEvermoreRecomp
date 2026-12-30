@@ -1,0 +1,17 @@
+{
+  "says": "A long wooden trough with dark earth along the foot of a house, two tiles deep, planted with flowers",
+  "is": "decoration",
+  "material": "wood",
+  "use": "container",
+  "form": "top",
+  "widget": "flower trough",
+  "with": ["ebon/white-flowers","ebon/stone-footing"],
+  "biomes": ["town"],
+  "rooms": "5d 7b 7c",
+  "tiles": {
+    "6ba9562f": {"says":"front corner, the end board and the front board","form":"top, wall","no":[5798],"game":"back layer, shut","beside":["c8e876a1","773dc2b8"]},
+    "773dc2b8": {"says":"dark earth, the front board below it","form":"top, wall","no":[5799],"game":"back layer, shut","beside":["e74c4cfa","6ba9562f"]},
+    "c8e876a1": {"says":"rear corner, the end board","no":[5796],"game":"back layer, shut","beside":["6ba9562f","e74c4cfa"]},
+    "e74c4cfa": {"says":"rear board and dark earth","no":[5797],"game":"back layer, shut","beside":["773dc2b8","c8e876a1"]}
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "says": "The round wall of a hut from outside: dark hides over grey poles, tufts of yellow leaves stuck on, and a doorway between two pale bowed tusks that meet above it, darkness behind",
+  "is": "ground",
+  "material": "hide",
+  "use": "wall",
+  "form": "round",
+  "widget": "hut",
+  "with": ["village/hut-roof","jungle/earth-floor","swamp/hut-porch"],
+  "biomes": ["jungle","swamp"],
+  "rooms": "01 25 33 69",
+  "tiles": {
+    "1e620716": {"says":"upper part, a tuft of yellow leaves between two poles","no":[192],"game":"both layers, shut","beside":["bb0343a6","ed46e487","85b272fb","bc67b4df"]},
+    "20f11971": {"says":"side, yellow leaves, grey poles","no":[198],"game":"both layers, shut","beside":["bc67b4df","324f8615","ed46e487"]},
+    "324f8615": {"says":"foot at the side, rounded off, last leaves","no":[205],"game":"front layer, cut across","beside":["20f11971","62383970"]},
+    "5f8ebd1a": {"says":"over the doorway: dark shade of the hem, half of the arch’s top","no":[194],"game":"both layers, over people, shut","beside":["bb0343a6","f055842b","a7c113a7"]},
+    "62383970": {"says":"foot, grey poles with small yellow leaves","no":[206],"game":"both layers, shut","beside":["ed46e487","324f8615","c7a309c9","672fbbb5"]},
+    "672fbbb5": {"says":"upright tusk beside the doorway","material":"bone","use":"door","no":[216],"game":"front layer, over people, shut","beside":["fd393ee6","8bc858ef","62383970"]},
+    "785cc535": {"says":"rim overhead, half of the arch’s inner curve, on the front layer: over whoever steps in","is":"canopy","material":"bone","use":"door","form":"hang","no":[210],"game":"front layer, over people, shut","beside":["fd393ee6"]},
+    "8bc858ef": {"says":"foot of the tusk, set forward on the ground","material":"bone","use":"door","no":[224],"game":"front layer, over people, shut","beside":["c7a309c9","672fbbb5"]},
+    "a7c113a7": {"says":"dark inside of the doorway, brown streaks at its edge","material":"shadow","use":"door","form":"opening","no":[3316],"game":"back layer, shut","beside":["cc616df5","5f8ebd1a","ed46e487"]},
+    "bb0343a6": {"says":"upper part beside the doorway, dark shade of the hem, tops of poles","no":[193],"game":"both layers, over people, shut","beside":["37b0becc","5f8ebd1a","1e620716","ed46e487"]},
+    "bc67b4df": {"says":"upper end at the side, tuft of yellow leaves, the hem’s shade","no":[191],"game":"both layers, shut","beside":["20f11971","154d7044","617762b9","1e620716"]},
+    "c7a309c9": {"says":"last corner of the foot beside the tusk, mostly open","no":[213],"game":"front layer, hides people here and there, cut across","beside":["8bc858ef","62383970"]},
+    "cc616df5": {"says":"trodden earth in the doorway, dark streaks above","material":"earth","use":"door","form":"level","no":[3349],"game":"back layer, open and shut","beside":["a7c113a7"]},
+    "ed46e487": {"says":"dark hide between two leaves, a grey pole aslant","no":[199],"game":"both layers, shut","beside":["1e620716","62383970","20f11971","a7c113a7"]},
+    "fd393ee6": {"says":"shoulder of the arch: the tusk bends over, a yellow leaf beside it","material":"bone","use":"door","no":[209],"game":"front layer, over people, shut","beside":["785cc535","672fbbb5"]}
+  }
+}

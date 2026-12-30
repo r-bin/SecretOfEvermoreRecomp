@@ -1,0 +1,15 @@
+{
+  "says": "A low case of dark brown wood, two tiles wide, two rows of coloured books to a tile, a broad board on top; several stand one above the other",
+  "is": "decoration",
+  "material": "wood",
+  "use": "furniture",
+  "form": "wall",
+  "widget": "bookcase",
+  "with": ["keep/stone-wall"],
+  "biomes": ["indoor"],
+  "rooms": "0f 11 14 71 72 77 78 7d",
+  "tiles": {
+    "3ec400f3": {"says":"two rows of coloured books on their boards","no":[1904],"game":"both layers, shut","beside":["cd5955df"]},
+    "cd5955df": {"says":"level board on top, rough grain","form":"top","no":[1903],"game":"both layers, open and shut","beside":["3ec400f3"]}
+  }
+}

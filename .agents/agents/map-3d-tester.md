@@ -35,6 +35,10 @@ picture of it: *would somebody who never saw the game draw this very room from t
   `node tools/renderer/boxes.mts <room>` names the places.
 - **Ways.** Doors, arches, crossings, secret passages, tunnels, bridges: `node tools/renderer/passages.mts <room>` names every spot where the floor jumps under somebody who walks on. Put the Boy there and a step before
   and behind it, on each plane the way has (`look <room>@x,y,1`). He must stay on one floor, not on the arch's roof, and the camera must not jump.
+- **Tunnels are in the data.** `node tools/renderer/tunnels.mts <room>` lists every place where the game lets somebody walk over or below something, by the level of each tile (`docs/3d/tunnels.md`), and measures deck, floor and headroom there.
+- **A room has many states.** `node tools/renderer/objects.mts <room>`: gourds, gates, bridges, walls that break put other tiles into the room, and the body is made of tiles. `objects.mts check <room>` tries each; look with
+  `look <room>@x,y --objects 12=1` (`docs/3d/objects.md`). A wall that stays after it broke, ground missing behind it, pieces in the air: bugs.
+- **What the leaves hide.** `look <room>@x,y --canopy hidden` and `--canopy marked` (key right of 0): torn ground below a crown, and leaves that are no canopy or the other way round (`docs/3d/tiles/README.md`), are bugs.
 - **Scenes.** `node tools/renderer/scenes.mts record` when code or a room of its two scenes changed: "nothing found" everywhere, and then look at its stills. What it calls `zoom`, `jerk`, `jump`, `hidden`: `docs/renderer/camera.md`.
 
 ## Seven-Category Audit Checklist
@@ -56,6 +60,7 @@ Every room must be audited across all seven categories — do not skip one just 
 2. **Its architecture.** `node tools/renderer/rooms/facts.mts <room>`:
    - *Palettes* tell materials. The same palette is the same stuff: ground, wall or rock everywhere in the room.
    - *Floors* apart from each other lie on different heights or behind doors. *Rims* are edges of the higher one: it is higher than what goes on behind.
+   - *What is this drawing?* `node tools/renderer/tiles.mts <room>@<x>,<y>`: contents, material, and whether it has to stand, lie or be round.
    - A wall's height is its painted rows: 48 rows from foot to rim are 3 tiles, and the floor above it lies 48 higher.
    - *Stairs* are the only slopes the game knows. Cracked or striped ground between two floors is a painted ramp. Any other slope is wrong.
    - *Currents* and *moving pictures* must be seen running, the right way. *Doors* must be openings.

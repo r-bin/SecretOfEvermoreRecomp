@@ -207,7 +207,7 @@ static void ShaftLevels(M3dWorld *w, int room)
     }
 }
 
-void M3dLevels(M3dWorld *w, int room)
+static void Levels(M3dWorld *w, int room)
 {
     const int n = w->nodes_w * w->nodes_h;
     uint8_t *seen = calloc((size_t)n, 1);
@@ -245,6 +245,66 @@ void M3dLevels(M3dWorld *w, int room)
     free(stairs);
     free(place);
     free(shut);
+}
+
+/* What has opened since the first state lies as high as the floor it is walked to from. What one cannot walk to at all lies on the usual height. */
+static void OpenedLevels(M3dWorld *w, const uint8_t *known)
+{
+    const int gw = w->nodes_w, n = gw * w->nodes_h;
+    uint8_t *seen = malloc((size_t)n);
+    int *todo = malloc((size_t)n * sizeof *todo), end = 0, count[2 * (int)kHighest + 1] = { 0 }, usual = 0;
+    for (int i = 0; seen && i < n; i++) seen[i] = w->walk[i] && known[i];
+    for (int i = 0; seen && todo && i < n; i++) if (seen[i]) { const int l = (int)M3dClamp(w->level[i], 0, 2 * kHighest); todo[end++] = i; if (++count[l] > count[usual]) usual = l; }
+    for (int k = 0; k < end; k++) {
+        static const int kWay[4][2] = { { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 } };
+        const int i = todo[k], here = Stairs(w, i);
+        for (int j = 0; j < 4; j++) {
+            const int dx = kWay[j][0], dy = kWay[j][1], x = i % gw + dx, m = i + dx + dy * gw;
+            if (x < 0 || x >= gw || m < 0 || m >= n || seen[m] || !w->walk[m]) continue;
+            const int there = Stairs(w, m);
+            if ((here == 1 || there == 1) && here != there && dx) continue;
+            seen[m] = 1, todo[end++] = m, w->level[m] = M3dClamp(w->level[i] + (here ? Climb(here, dx, dy) : Climb(there, dx, dy)), 0, 2 * kHighest);
+        }
+    }
+    for (int i = 0; seen && todo && i < n; i++) if (w->walk[i] && !seen[i]) w->level[i] = (float)usual;
+    free(seen), free(todo);
+}
+
+static int OpenBy(M3dWorld *w, uint16_t *ways, int node)
+{
+    uint16_t *own = w->collision;
+    w->collision = ways;
+    const int open = OpenNode(w, node);
+    w->collision = own;
+    return open;
+}
+
+/* How high the floors lie, as the room is in its first state (soe_maps3d_objects.c). An open gate joins two places, and one of them rose or sank for whoever came back, away from the lines
+ * and shapes that were written for the room as it is at first. */
+void M3dLevels(M3dWorld *w, int room)
+{
+    const int gw = w->nodes_w, n = gw * w->nodes_h;
+    int other = 0;
+    for (int i = 0; i < w->cells_w * w->cells_h && !other; i++) other = w->first[i] != w->collision[i];
+    uint8_t *now = other ? malloc((size_t)n) : NULL, *then = other ? malloc((size_t)n) : NULL;
+    if (now && then) {
+        memcpy(now, w->walk, (size_t)n);
+        uint16_t *ways = w->collision;
+        for (int i = 0; i < n; i++) {
+            const int cell = (i / gw >> 2) * w->cells_w + (i % gw >> 2), was = w->first[cell] != ways[cell] ? OpenBy(w, w->first, i) : 0;
+            if (w->first[cell] != ways[cell] && was != OpenBy(w, ways, i)) w->walk[i] = (uint8_t)was;
+        }
+        w->collision = w->first;
+        memcpy(then, w->walk, (size_t)n);
+        Levels(w, room);
+        w->collision = ways;
+        /* It cuts shafts and gives them an edge. */
+        for (int i = 0; i < n; i++) if (w->walk[i] != then[i]) now[i] = w->walk[i];
+        memcpy(then, w->walk, (size_t)n), memcpy(w->walk, now, (size_t)n);
+        for (int i = 0; i < n; i++) if (!now[i]) w->level[i] = 0;
+        OpenedLevels(w, then);
+    } else Levels(w, room);
+    free(now), free(then);
 }
 
 /* ---- classes ---------------------------------------------------------------------------------- */

@@ -1,0 +1,19 @@
+{
+  "says": "A pale block of metal, one tile wide and four to five high, at the side of a cabin, where a glass tube ends in it; who goes through is hidden behind its front",
+  "is": "ground",
+  "material": "metal",
+  "use": "door",
+  "form": "wall",
+  "widget": "cabin on legs",
+  "with": ["station/glass-tube","station/cabin-front"],
+  "biomes": ["scaffold"],
+  "rooms": "48",
+  "tiles": {
+    "4e4ed831": {"says":"its higher half, a narrow upper end, open above and beside","use":"edge","no":[5008],"game":"front layer, over people, shut","beside":["68c543d5"]},
+    "5c8d0d2a": {"says":"darker plate before the way itself, a seam in its upper part","no":[5023],"game":"front layer, hides people, open and shut","beside":["9dc994ea","642f11bc","33095c7d"]},
+    "642f11bc": {"says":"its foot, nearly black","use":"edge","no":[5029],"game":"front layer, over people, shut","beside":["5c8d0d2a","b6624724"]},
+    "68c543d5": {"says":"upper row, pale plate beside a darker one","no":[5012],"game":"front layer, over people, shut","beside":["d4744fe8","4e4ed831"]},
+    "9dc994ea": {"says":"pale plate above, a bright edge, darker plate below","no":[5018],"game":"front layer, over people, shut","beside":["d4744fe8","5c8d0d2a","587f5b8a"]},
+    "d4744fe8": {"says":"pale plate, one small slot","no":[5016],"game":"front layer, over people, shut","beside":["68c543d5","9dc994ea","19218df9"]}
+  }
+}

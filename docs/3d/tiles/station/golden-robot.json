@@ -1,0 +1,15 @@
+{
+  "says": "A golden robot that stands on a heap of scrap, two tiles wide and three high, one half mirrored: a tall ribbed dome for a head, a round grille on its chest, long arms like shells down to the ground",
+  "is": "fixture",
+  "material": "metal",
+  "use": "machine",
+  "form": "round",
+  "widget": "robot",
+  "biomes": ["indoor"],
+  "rooms": "49",
+  "tiles": {
+    "5a12bf05": {"says":"long arm down to the ground, half of the body and a pale ball at its foot","no":[5084],"game":"front layer, over people, shut","beside":["c209d177"]},
+    "7baa50a3": {"says":"half of the ribbed dome","no":[5080],"game":"front layer, hides people, open","beside":["c209d177"]},
+    "c209d177": {"says":"shoulder and half of the round grille on the chest","no":[5082],"game":"front layer, hides people, open","beside":["7baa50a3","5a12bf05"]}
+  }
+}

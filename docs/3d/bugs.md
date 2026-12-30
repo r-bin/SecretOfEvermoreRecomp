@@ -491,6 +491,81 @@ Found during Wave 3 of the 127-room walk audit (`2026-12-28`).
 - **Root cause:** `Read1()` in `src/soe_maps3d_side.c:437-460` stops at `end = (w->y + w->view_h) / kM3dNode`, so where a `48`-high hall wall sits beside a `0`-high pipe floor, the wall's `z` extends 48 px past `end * kM3dNode` while the pipe column's profile stays `kDeep` (`dof = -1`), causing `Cut()` (`src/soe_maps3d_side.c:570`) to skip the side face.
 - **Experiments:** Extending `Read1()` blindly to `p->from + p->n` dropped tears to `0` across all 7 pipe rooms but added `503`/`1147` `see through` dots and `23-29 ms` frame times. Filling only `l.of[z] >= 0 && r.of[z] < 0` past `end * kM3dNode` in `M3dSideJoins()` cut tears **`1,036 -> 99`** with `0` hole/jump regressions, but still raised frame times to `14-23 ms` (`side.c` left unchanged pending a faster fix).
 
+### 164. The great stumps inside the platforms of the bog lie flat, with a black board on them  (A)
+- **Where:** `0x65` 624..656,1152..1212; 720..752,602..700; 928..960,762..852; 112..144,600..690: a walkway leads round each stump, 64 high
+- **2D shows / 3D shows:** a thick hollow stump rises out of a ring of planks / the stump lies on the water like a picture, its roots beside it, a black upright board on it; the ring is open in the middle
+- **Proof:** `tunnels.mts 65` (one walks behind it on plane 1 and no floor is drawn there); `review.mts show 65 620,1150,60,80`
+- **Likely cause:** nothing says that the stump is a body: a `round` thing from the bog up through the ring, and the plank floor behind it at 64
+
+### 165. The giant bug's shell and legs stand 19 to 27 above or below whoever walks on or under them  (B)
+- **Where:** `0x67` on top at 1156..1264,368..432; 752,448; 1200,448; 1200,544: the deck is 22 off. Beneath at 624,400 and 624,480: less than a head's room. The floor leaps 48 to 0 at 282,398 and 48 to 81 at 912,80; also at 498,126 786,110 252,382
+- **Proof:** `tunnels.mts 67`; `lab.mts look 67@1230,382,1 67@1230,382,2`
+- **Likely cause:** the traced body (`src/soe_maps3d_body.c`) and the floor each plane has beside it do not share one height
+
+### 166. When the giant bug's shell opens, the new way leads through its legs  (B)
+- **Where:** `0x67` objects 0 to 5, state 1
+- **Proof:** `objects.mts check 67`: a body up to 24 high still stands on the way it opens
+- **Likely cause:** the body is traced once, by colour; it is not traced again when tiles change
+
+### 167. The rock wall that breaks leaves its rubble in the air  (B)
+- **Where:** `0x05` object 4, state 1, round 520,600: three pieces hang 28 above the ground. Object 2, state 1, at 394..450,134: no floor, it leaps 0 to 80 (without the object too)
+- **Proof:** `review.mts show 05 500,560,80,80 --objects 4=1`
+- **Likely cause:** the pieces are described at the wall's height; the ground behind the wall never was
+
+### 168. The ravine's opened passage joins floors 96 and 112  (B)
+- **Where:** `0x4F` object 17, state 1: a jump of 16 at 432,306 and 450,382, and the room changes its shape 20 away; object 0, state 1: no floor at 280,80, shape changed 48 away
+- **Likely cause:** the line `kRoughLevel 460,370` sets the ledge to 112, the rock beside it is 96
+
+### 169. Pieces of the bridges float after they broke, and ways jump by 160  (B)
+- **Where:** `0x16` objects 2, 3, 6, 7, 14; `0x7B` objects 3, 18, 27: the room changes its shape 80 to 144 away
+- **Proof:** `objects.mts check 16`, `objects.mts check 7b`
+
+### 170. At crossings of paths one is not carried, or has no floor  (B)
+- **Where:** `0x3B` 894,358 on plane 2: 11 to 0; 880,448: too low for a head; jumps 0 to 48 at 978,1350 and 374,602. `0x3C` 1690,690 on plane 2: the Boy is not seen, in 2D he is. `0x65` 624,1296: the deck is 18 off on 81 % of the way. `0x1B` 612..656,1360..1392: too low for a head. `0x12` jumps at 1184,134 and 1222,134
+- **Proof:** `tunnels.mts <room>`, then `lab.mts look <room>@x,y,1` and `,2`
+
+### 171. Rock faces and cliffs lie flat on the ground, painted like a carpet  (A)
+- **Where:** all of the rock: `0x05` 0,0,304,144; `0x07` 336,176,256,336; `0x13` 208,0,160,64; `0x19` 1040,560,144,304; `0x2B` 928,416,176,112; `0x2F` 928,0,112,336; `0x40` 0,416,160,256; `0x41` 112,64,144,64; `0x4F` 0,0,224,512; `0x65` 576,256,192,48; `0x69` 304,288,48,48; `0x6B` 304,272,224,272 with its waterfall 608,32,128,512; `0x74` 608,336,160,32; `0x76` 560,336,96,144; `0x7A` 0,0,256,304. In lava: `0x12` 192,128,512,96; `0x79` 464,0,656,112; `0x35` 448,32,192,192; `0x3B` 176,0,304,176; `0x3C` 1104,0,144,256. Smaller ones in `0x1F` `0x21` `0x28` `0x2C` `0x30` `0x64` `0x6D`
+- **2D shows / 3D shows:** a rock face, its streaks running down / the same picture on level ground; from the side the room has no rim, and the fall in `0x6B` is a blue road
+- **Proof:** the rule `tile`: `coast/streaked-rock`, `coast/rock-crest`, `volcano/scaled-cliff`, `cave/chasm-wall`, `jungle/grey-cliff`, `swamp/rock-bank`, `coast/waterfall` are cliffs in [tiles/](tiles/README.md), 80 to 100 % of their cells lie level here; `review.mts show 6b 592,0,176,160`, `review.mts show 05 0,0,304,144`
+- **Likely cause:** the rock is shut and nobody walks on top of it, so nothing says how high it is, and what has no height lies. The graphic says it: a cliff's rows are its height
+
+### 172. The painted side faces of the great halls' walls lie on top of them  (B)
+- **Where:** `0x12` 1648,304,32,992; `0x55` 144,272,64,768; `0x56` 64,352,16,144; `0x57` 736,48,64,384; `0x58` 176,480; `0x79` 112,304,32,992, and at 30 to 130 more places of each
+- **2D shows / 3D shows:** the wall seen from above with both of its sides, big slabs in a slant / the slabs form a wide roof with a ridge, and the true sides have streaks or nothing
+- **Proof:** the rule `tile`: `works/sewer-wall-side`, 97 to 100 % of its cells; `review.mts show 55 144,272,64,96`
+- **Likely cause:** a wall that runs north to south shows its sides in the picture, and the mod takes them for its top. They belong on the sides (`M3dSide`), the ridge between them is the top
+
+### 173. Leaves and arches lie on the way they should hang over  (B)
+- **Where:** `0x13` 96,224,176,128 (65 cells, black crowns on the ground); `0x71` 352,192 and 16 more: the arches over the southern doors, also `0x0F` 208,128 and 11 more, `0x72` 96,544, `0x75` 48,240; `0x67` 944,80,96,64; `0x25` 864,688 and 24 more; `0x26` 96,80; `0x02` 432,560; `0x03` 0,432; `0x3D` 384,368; `0x4E` 240,496; `0x66` 176,0; `0x0E` 240,432; `0x3B` 752,688
+- **2D shows / 3D shows:** a crown or an arch covers whoever walks there / he walks on it or through it
+- **Proof:** the rule `canopy`; `lab.mts look 13@180,290 --canopy marked`: turquoise at his feet
+- **No fault:** the arches of `0x4D` at 80,160: their image in the polished floor
+- **Likely cause:** over a way without a trunk or wall beside it nothing tells the crown's height; in the south the arch hangs on a wall one looks at from behind
+
+### 174. Walls of the station and of the towns lie on the floor in places  (B)
+- **Where:** station: `0x14` 288,416; `0x44` 576,240,144,64; `0x47` 432,128 (engine); `0x48` 192,96 and 27 more (iris doors); `0x49` 240,144; `0x4A` 240,192; `0x54` 128,16,112,64; `0x7E` 960,128,256,32. Towns and halls: `0x0A` 80,112; `0x0D` 464,16,96,64; `0x27` 576,288,32,48; `0x29` 112,128; `0x37` 720,1424,32,80 (arches); `0x4E` 416,32,16,32; `0x63` 112,96,32,48; `0x70` 160,32,144,96; `0x73` 48,352,48,64; `0x75` 336,80,16,144
+- **2D shows / 3D shows:** a wall goes on upwards / its upper rows lie on the ground behind it
+- **Proof:** the rule `tile`, a share of the thing's cells between 20 and 100 %; `review.mts show 70 160,32,144,96`
+- **Likely cause:** several; mostly the upper rows of a wall that goes on beyond the border or behind a roof
+
+### 175. A way opens, and its floor is not there or the old thing still stands on it  (B)
+- **Where:** still something on it: `0x24` object 3 in states 2 and 3 at 416,632 (22 high); `0x3C` object 2 at 1632,256; `0x67` objects 0, 1, 5 (see 166); `0x6D` object 0 at 192,608; `0x6E` object 5 at 112,240; `0x77` object 13 at 208,192 (22 high). No floor: `0x06` object 13 in state 2 at 640,432; `0x0B` object 11 at 224,272; `0x18` object 0 at 160,200 (since 2026-12-30 the lowest claws of the gate bend onto the floor there; before that they stood on the open way); `0x24` objects 2 and 3 in state 11; `0x3D` objects 3 and 5 at 256,720 and 624,720; `0x67` objects 0, 1, 4; `0x6D` object 1 at 160,320 (he walks 12 above the ground); `0x77` object 13
+- **Proof:** `objects.mts check <room>`; `review.mts show <room> <x,y,w,h> --objects <object>=<state>`
+- **Likely cause:** the place was described in its first state only
+
+### 176. When something changes, the room moves elsewhere too  (C)
+- **Where:** `0x37` (55 places, from -30 to 0, in the sky beside the scaffolds); `0x71` 21 and `0x72` 5, black tops of walls 48 beside a door that opens; `0x23` object 3 at 128,352; `0x43` object 1 at 192,0; `0x74` objects 1, 6, 7, 9 in state 4; `0x4A` objects 3 and 7, and `0x5E` object 1: 12 to 72 lower for whoever comes in later
+- **2D shows / 3D shows:** only the object changes / a black or blue piece near it jumps; seldom in view
+- **Proof:** `objects.mts check 71`: "the room changes its shape 48 away from it"
+- **Likely cause:** the top of a wall is as high as the highest thing it touches, and that changed
+
+### 177. Ledges and plates that lie are painted on the wall behind them  (B)
+- **Where:** `0x68` 20,0,80,50, 704,640 and 8 more: the gravel ledges in the upper cliff; `0x54` 144,96 752,96 192,544 512,544: the planters, their trees pressed flat above them, and 864,80 64,576; `0x19` 720,608 400,512: the body behind a statue's plinth has the floor's paint
+- **2D shows / 3D shows:** a level place in the wall, one could stand on it / a picture on the wall
+- **Proof:** the rule `tile`, "here it stands upright"; `review.mts show 54 135,85,80,50`, `review.mts show 68 20,0,80,50`
+- **Likely cause:** nobody gets there, so the wall's rule runs over it: the graphic says that it is level
+
 ## Repaired
 
 | Bug | Commit |

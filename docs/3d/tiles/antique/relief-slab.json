@@ -1,0 +1,23 @@
+{
+  "says": "Sunken square slab in the temple floor with a worn carved head in a double frame, two by two tiles",
+  "is": "ground",
+  "material": "stone",
+  "use": "floor",
+  "form": "level",
+  "widget": "relief slab",
+  "biomes": ["indoor"],
+  "rooms": "23 24 28 29 2c 2d",
+  "tiles": {
+    "0a6cffc3": {"says":"upper left: frame and half of the head","no":[3244],"game":"back layer, open","beside":["fc7065d2","a7731e4b"]},
+    "2233c3c5": {"says":"line of light that draws the outline, upright side","is":"decoration","material":"light","use":"light","no":[3726],"game":"front layer, open"},
+    "8ce68ffa": {"says":"awake, eyes lit: upper left, frame and half of the head","no":[3249],"game":"both layers, open","beside":["bb78361b","96f816e5"]},
+    "96f816e5": {"says":"awake, mouth lit: lower left, corner of the double frame","no":[3251],"game":"both layers, open","beside":["8ce68ffa","9ab9eacf"]},
+    "9ab9eacf": {"says":"awake, mouth lit: lower right, corner of the frame","no":[3252],"game":"both layers, open","beside":["bb78361b","96f816e5"]},
+    "a7731e4b": {"says":"lower left: corner of the double frame","no":[3247],"game":"back layer, open","beside":["c88c3615","0a6cffc3"]},
+    "bb78361b": {"says":"awake, eyes lit: upper right, the other half of the head","no":[3250],"game":"both layers, open","beside":["8ce68ffa","9ab9eacf"]},
+    "c88c3615": {"says":"lower right: chin and frame","no":[3248],"game":"back layer, open","beside":["a7731e4b","fc7065d2"]},
+    "f78a3a5d": {"says":"line of light that draws the outline before the slab is there, corner","is":"decoration","material":"light","use":"light","no":[3724],"game":"front layer, open"},
+    "fc7065d2": {"says":"upper right: the other half of the head","no":[3245],"game":"back layer, open","beside":["0a6cffc3","c88c3615"]},
+    "fcb42c5d": {"says":"line of light that draws the outline, level side","is":"decoration","material":"light","use":"light","no":[3725],"game":"front layer, open"}
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "says": "Speckled plaster of the house front, here and there fallen off so that dark bricks show",
+  "is": "ground",
+  "material": "plaster",
+  "use": "wall",
+  "form": "wall",
+  "widget": "mansion",
+  "with": ["podunk/mansion-cornice","podunk/mansion-great-window","podunk/mansion-tall-windows"],
+  "biomes": ["town"],
+  "rooms": "02 03",
+  "tiles": {
+    "0faa53a9": {"says":"foot of the terrace's face, grass grows up before it","use":"edge","no":[414],"game":"front layer, people stand before it, open","beside":["18a5b608","dee75242"]},
+    "18a5b608": {"says":"face of the terrace, the dark edge where the stairs cut into it","no":[295],"game":"both layers, open","beside":["0faa53a9","c7efde4e"]},
+    "25e6b4d2": {"says":"plain speckled face","no":[308],"game":"back layer, open"},
+    "289852f9": {"says":"ragged end of a gap, a few bricks show","no":[477],"game":"both layers, open"},
+    "3be5a708": {"says":"plain speckled face","no":[365],"game":"back layer, open","beside":["924d54e3"]},
+    "476f9990": {"says":"gap with dark bricks, plaster all round","material":"brick","no":[470],"game":"back layer, open"},
+    "924d54e3": {"says":"a sill in the light at the great window's stepped foot, plaster below","form":"top, wall","use":"edge","no":[364],"game":"back layer, open","beside":["c6b50b87","3be5a708"]},
+    "9f5aa74a": {"says":"plaster broken off in the middle, bricks show","material":"brick","no":[472],"game":"back layer, open"},
+    "b35c2ad8": {"says":"face between two tall windows, with the end of a sill at its corner","no":[296],"game":"back layer, open","beside":["8b181702","39c8f656","c6ede86a"]},
+    "dc1a60cc": {"says":"large gap, nearly only dark bricks","material":"brick","no":[471],"game":"both layers, open"},
+    "dee75242": {"says":"foot of the terrace's face at its outer corner, grass grows up before it","use":"edge","no":[386],"game":"front layer, people stand before it, open","beside":["0faa53a9"]},
+    "e1bb6b27": {"says":"plain speckled face","no":[311],"game":"back layer, open"}
+  }
+}

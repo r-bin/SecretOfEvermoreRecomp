@@ -1,0 +1,33 @@
+{
+  "says": "Four tall pointed windows between the winged figures, a round pane above, a small grid below, their foot stepped to a point; plants stand dark in the lowest panes",
+  "is": "ground",
+  "material": "glass",
+  "use": "window",
+  "form": "wall",
+  "widget": "mansion",
+  "with": ["podunk/winged-figures","podunk/mansion-wall","podunk/mansion-cornice"],
+  "biomes": ["town"],
+  "rooms": "02 03",
+  "tiles": {
+    "174e7a49": {"says":"round pane, lower quarter, chipped, above the first small panes","no":[480],"game":"back layer, open","beside":["6cb19c6f","9b9ab4ed"]},
+    "358bfb2b": {"says":"small panes, tops of dark plants in them","no":[377],"game":"back layer, open","beside":["840030d0","564752e5","f03a8f3d"]},
+    "37c6eaaf": {"says":"small panes, a hole with jagged rim in the middle","no":[474],"game":"back layer, open","beside":["bab498b5"]},
+    "39c8f656": {"says":"lowest panes, the window narrows to its foot","no":[371],"game":"back layer, open","beside":["b35c2ad8","5683d6d8","840030d0","ac9b4773"]},
+    "564752e5": {"says":"small panes with a warm light behind them, edge of the light","no":[366],"game":"back layer, open","beside":["358bfb2b","ac23b9da","f03a8f3d"]},
+    "61eecc1f": {"says":"lower quarter of a large hole with jagged rim","material":"shadow","no":[476],"game":"front layer, people stand before it, open","beside":["c76823ac"]},
+    "6cb19c6f": {"says":"round pane, upper quarter, its rim chipped","no":[473],"game":"back layer, open","beside":["174e7a49","db6512d6"]},
+    "840030d0": {"says":"small panes full of dark leaves, near the stepped foot","no":[383],"game":"back layer, open","beside":["ac9b4773","358bfb2b","8b181702","39c8f656"]},
+    "85cab2a3": {"says":"round pane, lower quarter, whole, above the first small panes","no":[379],"game":"back layer, open","beside":["88541fde","9b9ab4ed"]},
+    "88541fde": {"says":"round pane, upper quarter, whole","no":[372],"game":"back layer, open","beside":["85cab2a3","db6512d6","8faf652d"]},
+    "8b181702": {"says":"foot of the outer panes, a sill in the light, plaster below","form":"wall, top, wall","use":"edge","no":[288],"game":"back layer, open","beside":["b35c2ad8","840030d0","ac9b4773"]},
+    "8faf652d": {"says":"deep shade in the recess above the window, behind the wings","material":"shadow","use":"wall","no":[381],"game":"back layer, open","beside":["c0b4e708","88541fde","e63b5b4b"]},
+    "97e26ac5": {"says":"small panes with a warm light behind them","no":[461],"game":"back layer, open"},
+    "9b9ab4ed": {"says":"dark recess with the first curve of the pointed window","material":"shadow","no":[370],"game":"back layer, open","beside":["85cab2a3","174e7a49"]},
+    "ac23b9da": {"says":"windows of the ground floor in the shade of the storey above, only their lowest row shows","no":[359],"game":"back layer, open","beside":["bab498b5","564752e5","96887f41"]},
+    "ac9b4773": {"says":"small panes full of dark leaves, near the stepped foot","no":[384],"game":"back layer, open","beside":["840030d0","f03a8f3d","8b181702","39c8f656"]},
+    "bab498b5": {"says":"small dark panes in their grid","no":[369],"game":"back layer, open","beside":["ac23b9da","37c6eaaf"]},
+    "c0dbaeda": {"says":"two sills like steps down to the window's lowest point, plaster around them","material":"stone","form":"top, wall","use":"edge","no":[287],"game":"front layer, people stand before it, open","beside":["23f68024","300836d9"]},
+    "db6512d6": {"says":"lintel: plaster, the dark of the recess below it","material":"plaster","use":"edge","no":[380],"game":"back layer, open","beside":["88541fde","aafa1a91","6cb19c6f"]},
+    "f03a8f3d": {"says":"small panes, tops of dark plants in them","no":[378],"game":"back layer, open","beside":["ac9b4773","358bfb2b","564752e5"]}
+  }
+}

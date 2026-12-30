@@ -8,6 +8,7 @@
 import { existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { STATES, each, run } from './lab.mts';
+import { closed } from './review/planes.mts';
 
 const NODE = 4;      // room pixels
 export type Ways = { w: number; h: number; low: Float32Array; high: Float32Array; level: Float32Array; walk: Uint8Array; cover: Uint8Array; floor: Float32Array[]; words: Uint16Array };
@@ -19,25 +20,8 @@ export function parseWays(file: Buffer): Ways {
     return { w, h, low: floats(8), high: floats(8 + 4 * n), level: floats(8 + 8 * n), walk: file.subarray(8 + 16 * n, 8 + 17 * n), cover: file.subarray(8 + 17 * n, 8 + 18 * n), floor: [0, 1, 2, 3].map(p => floats(planes + 4 * n * p)), words: new Uint16Array(file.buffer.slice(file.byteOffset + words, file.byteOffset + words + n / 8)) };
 }
 
-/** Is this pixel of a cell with this collision word closed to somebody on a plane? (docs/renderer/terraces.md; the game's own routine at $90:9DE8) */
-export function closed(word: number, plane: number, x: number, y: number): boolean {
-    const same = (word >> 4 & 3) === plane, other = (word >> 4 & 3) ^ plane;
-    if ((word & 0x100) && (word >> 8 & 15) === 7) return true;
-    if (!same && !(word & 0x40) && ((other & 2) || !(word & 0x2000))) return true;
-    if ((word & 0x40) ? !same : word & 0x2000) return false;
-    switch (word & 15) {
-        case 15: return true;
-        case 2: case 6: return y >= x;
-        case 1: case 5: return x + y >= 15;
-        case 10: case 14: return x + y <= 15;
-        case 9: case 13: return y <= x;
-        case 3: case 4: return y >= 8;
-        case 11: case 12: return y < 8;
-        case 8: return x >= 8;
-        case 7: return x < 8;
-        default: return false;
-    }
-}
+/** Is this pixel of a cell with this collision word closed to somebody on a plane? The game's own rule: review/planes.mts. */
+export { closed } from './review/planes.mts';
 
 const MOST = 9, LEAST = 2;      // a stair of four pixels a node and its rounding are none; nodes beside each other, or nobody fits through
 /**

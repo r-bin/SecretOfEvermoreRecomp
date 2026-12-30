@@ -1,0 +1,27 @@
+{
+  "says": "The storeys of a tall patched tower: platforms of rough violet-grey planks that run towards the viewer, bound crosswise with twine, frayed and broken at their ends, sky below",
+  "is": "ground",
+  "material": "wood",
+  "use": "floor",
+  "form": "top",
+  "widget": "platform",
+  "with": ["works/plank-steps","works/plank-ramp","works/scaffold-poles"],
+  "biomes": ["scaffold"],
+  "rooms": "37",
+  "tiles": {
+    "0955b6e5": {"says":"ragged far ends of boards, rising to one side","use":"edge","no":[4269],"game":"front layer, cut across","beside":["4ad9cb4e"]},
+    "1827753d": {"says":"broken corner, boards ending on a slant","use":"edge","no":[4282],"game":"front layer, cut across"},
+    "2ee874cd": {"says":"near end of the platform: two rounded light board ends","use":"edge","no":[4283],"game":"back layer, open and shut","beside":["75ff0506"]},
+    "3d0dbec7": {"says":"boards, light streaks, a knot of twine","no":[4263],"game":"back layer, open and shut","beside":["9723902a","81a27476"]},
+    "46396689": {"says":"two crooked boards, one sees through the gaps","no":[4281],"game":"front layer, open","beside":["d7d236da","4ad9cb4e"]},
+    "4ad9cb4e": {"says":"ragged far ends of two boards, a gap between them","use":"edge","no":[4275],"game":"front layer, cut across","beside":["0955b6e5","46396689"]},
+    "75ff0506": {"says":"near end of the platform: uneven light board ends","use":"edge","no":[4284],"game":"back layer, open and shut","beside":["2ee874cd"]},
+    "81a27476": {"says":"boards, a knot of twine at one side","no":[4277],"game":"back layer, open and shut","beside":["cb2fe245","9723902a","3d0dbec7"]},
+    "9723902a": {"says":"boards, small knots of twine","no":[4266],"game":"back layer, open and shut","beside":["3d0dbec7","81a27476","cb2fe245"]},
+    "b14321f1": {"says":"far end of the boards, dark, light grain","no":[4271],"game":"back layer, open and shut","beside":["c17c02fd"]},
+    "c17c02fd": {"says":"far end of the boards, dark in the shade of what stands behind","no":[4270],"game":"back layer, open and shut","beside":["b14321f1"]},
+    "cb2fe245": {"says":"boards bound with a cross of twine","no":[4278],"game":"back layer, open and shut","beside":["81a27476","9723902a"]},
+    "d7d236da": {"says":"splintered board ends hanging free","use":"edge","no":[4286],"game":"front layer, cut across","beside":["46396689"]},
+    "df645bab": {"says":"two crooked boards, on the front layer","no":[4276],"game":"both layers, open and shut"}
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "says": "Daylight in an open doorway, one pale colour two tiles wide and three high under a carved arch; one walks through it",
+  "is": "ground",
+  "material": "light",
+  "use": "door",
+  "form": "opening",
+  "widget": "doorway",
+  "with": ["ebon/carved-oak-frame","keep/board-floor"],
+  "biomes": ["indoor"],
+  "rooms": "7d",
+  "tiles": {
+    "0c5658c5": {"says":"the bright opening, a ragged darker edge at the side","no":[6674],"game":"back layer, open and shut","beside":["298f1e92"]},
+    "298f1e92": {"says":"its foot, the light breaking up into dots towards the floor","no":[6675],"game":"back layer, open","beside":["0c5658c5"]}
+  }
+}

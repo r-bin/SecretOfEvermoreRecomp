@@ -1,0 +1,18 @@
+{
+  "says": "A broad upright sheet of flames that shoots up behind the bursting beast",
+  "is": "fixture",
+  "material": "fire",
+  "use": "light",
+  "form": "card",
+  "widget": "pillar of fire",
+  "with": ["nobilia/seated-beast-bursting","nobilia/iron-beast"],
+  "biomes": ["town"],
+  "rooms": "09",
+  "tiles": {
+    "316c89b3": {"says":"yellow and orange flames, upright streaks","no":[1263],"game":"back layer, open and shut"},
+    "8aaf6c7a": {"says":"yellow and orange flames, upright streaks","no":[1268],"game":"back layer, open","beside":["e038327e"]},
+    "e1064dbc": {"says":"yellow and orange flames, upright streaks","no":[1264],"game":"back layer, open and shut"},
+    "f3aaf585": {"says":"plain orange glow that shows through the cracks","no":[1259],"game":"back layer, open"},
+    "f4d55397": {"says":"yellow and orange flames, upright streaks","no":[1267],"game":"back layer, open and shut"}
+  }
+}

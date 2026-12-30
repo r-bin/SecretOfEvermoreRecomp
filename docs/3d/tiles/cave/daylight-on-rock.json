@@ -1,0 +1,26 @@
+{
+  "says": "Daylight that falls from high above on a cave's wall: a pale patch, see-through, with a frayed rim of upright strokes",
+  "is": "decoration",
+  "material": "light",
+  "use": "light",
+  "form": "shade",
+  "with": ["cave/rock-wall"],
+  "biomes": ["cave"],
+  "rooms": "6d",
+  "tiles": {
+    "08493c5b": {"says":"inside the rim, streaked","no":[6498],"game":"front layer, shut","beside":["665977c9","41cf8d1f","76fb6fc9"]},
+    "0afb1f06": {"says":"bright middle, faint strokes","no":[6503],"game":"front layer, shut","beside":["6a0fda93","b732666a","76fb6fc9","665977c9"]},
+    "37e813da": {"says":"lower rim, frayed into strokes","no":[6510],"game":"front layer, shut","beside":["b732666a","bb228411","ab33b012"]},
+    "39e7ad38": {"says":"rim at the side, frayed","no":[6501],"game":"front layer, shut","beside":["76fb6fc9","f9cf8154","41cf8d1f"]},
+    "41cf8d1f": {"says":"rim at the side, frayed","no":[6497],"game":"front layer, shut","beside":["08493c5b","39e7ad38"]},
+    "665977c9": {"says":"bright middle, faint strokes","no":[6499],"game":"front layer, shut","beside":["8610aa45","08493c5b","0afb1f06"]},
+    "6a0fda93": {"says":"brightest middle","no":[6504],"game":"front layer, shut","beside":["0afb1f06","76e9f4c4","8610aa45"]},
+    "76e9f4c4": {"says":"brightest middle","no":[6508],"game":"front layer, shut","beside":["6a0fda93","b732666a","ab33b012"]},
+    "76fb6fc9": {"says":"inside the rim, streaked","no":[6502],"game":"front layer, shut","beside":["39e7ad38","0afb1f06","7fdf0029","08493c5b"]},
+    "7fdf0029": {"says":"lower corner, streaked","no":[6506],"game":"front layer, shut","beside":["f9cf8154","b732666a","bb228411","76fb6fc9"]},
+    "ab33b012": {"says":"lower rim, frayed into strokes","no":[6511],"game":"front layer, shut","beside":["76e9f4c4","37e813da"]},
+    "b732666a": {"says":"light growing weaker below","no":[6507],"game":"front layer, shut","beside":["0afb1f06","7fdf0029","76e9f4c4","37e813da"]},
+    "bb228411": {"says":"lower corner, only a few strokes","no":[6509],"game":"front layer, shut","beside":["7fdf0029","37e813da"]},
+    "f9cf8154": {"says":"rim at the side, turning in below","no":[6505],"game":"front layer, shut","beside":["7fdf0029","39e7ad38"]}
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "says": "Level top of the temple's walls, all dark, with a thin pale edge",
+  "is": "ground",
+  "material": "stone",
+  "use": "wall top",
+  "form": "top",
+  "with": ["antique/temple-wall"],
+  "biomes": ["indoor"],
+  "rooms": "23 24 28 29 2a 2d",
+  "tiles": {
+    "14553a45": {"says":"a pale line along one side","no":[3231],"game":"both layers, hides people, shut"},
+    "29c697f7": {"says":"only the lit edge of a wall block, a thin orange strip","no":[3237],"game":"front layer, hides people, shut"},
+    "357a51e5": {"says":"narrow wall between two ways, a pale edge on both sides","no":[3227],"game":"back layer, over people, shut"},
+    "bf53cdac": {"says":"southern wall: a pale edge where the floor ends, darkness below; it hides the feet of who stands there","no":[3298],"game":"both layers, hides people, open and shut"},
+    "d4de22a9": {"says":"corner of a wall block, a pale line on two sides","no":[3263],"game":"back layer, over people, open and shut"},
+    "d936b2fd": {"says":"northern edge of a wall block, a pale line; it hides the feet of who stands there","no":[3229],"game":"both layers, hides people, open and shut"}
+  }
+}

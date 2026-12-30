@@ -1,0 +1,16 @@
+{
+  "says": "A brown mushroom with a broad cap that grows out of a thicket: first a sprout, then small, then as wide as a tile",
+  "is": "decoration",
+  "material": "mushroom",
+  "use": "undergrowth",
+  "form": "round",
+  "widget": "mushroom",
+  "with": ["jungle/thicket"],
+  "biomes": ["forest"],
+  "rooms": "07",
+  "tiles": {
+    "392ce08a": {"says":"half grown, a round cap on a short stalk","no":[895],"game":"back layer, shut, moves"},
+    "3da042dc": {"says":"full grown, a broad flat cap, dark shade under it","no":[893],"game":"back layer, shut, moves"},
+    "cc81ef98": {"says":"only a sprout, on speckled leaves","no":[892],"game":"both layers, shut, moves"}
+  }
+}

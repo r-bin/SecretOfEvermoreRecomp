@@ -1,0 +1,33 @@
+{
+  "says": "A mossy stone beast with a small head on a long upright neck, lying in profile on a fluted plinth, three tiles wide and six high; one of them has lost its neck",
+  "is": "fixture",
+  "material": "stone",
+  "use": "statue",
+  "form": "card",
+  "widget": "statue on a socket",
+  "with": ["nobilia/square-paving"],
+  "biomes": ["indoor","town"],
+  "rooms": "4c 55 56",
+  "tiles": {
+    "06d11921": {"says":"tail end, dark hind leg","no":[5235],"game":"front layer, over people, shut","beside":["bb79b0f9","d33e0136","d389208d"]},
+    "1d2ddf85": {"says":"without a neck: only a dot of the broken shoulder","no":[5489],"game":"front layer, hides people, open and shut","beside":["f6d03d73","d3985a09"]},
+    "31a31c0d": {"says":"foreleg, open beside it","no":[5238],"game":"front layer, hides people here and there, open and shut","beside":["6e3c8bbf","90c6c6a0","c0b6ad06"]},
+    "6b0d9de5": {"says":"only the tip of the snout","no":[5228],"game":"front layer, hides people, open and shut","beside":["ddabb967","a32c235d"]},
+    "6e3c8bbf": {"says":"plinth: its bright edge corner below the foreleg, open beside it","form":"box","no":[5242],"game":"front layer, people stand before it, open and shut","beside":["31a31c0d","f58cda04"]},
+    "8c15e90b": {"says":"plinth: its upper edge below the dark belly, the fluted front below","form":"top, wall","no":[5240],"game":"both layers, shut","beside":["d389208d","f58cda04","d33e0136"]},
+    "90c6c6a0": {"says":"breast at the foot of the neck","no":[5234],"game":"front layer, hides people, open and shut","beside":["a32c235d","a3e2f358","31a31c0d"]},
+    "a32c235d": {"says":"neck, only its edge","no":[5230],"game":"front layer, hides people, open and shut","beside":["6b0d9de5","d0e99d9d","90c6c6a0"]},
+    "a3e2f358": {"says":"shoulder, the neck begins","no":[5233],"game":"front layer, hides people, open and shut","beside":["d0e99d9d","90c6c6a0","d0ea1c82","c0b6ad06"]},
+    "bb79b0f9": {"says":"back above the tail, falling off, open beside it","no":[5231],"game":"front layer, hides people, open and shut","beside":["d0ea1c82","06d11921"]},
+    "c0b6ad06": {"says":"belly and fold of the foreleg","no":[5237],"game":"both layers, over people, shut","beside":["d33e0136","31a31c0d","a3e2f358","f58cda04"]},
+    "d0e99d9d": {"says":"neck","no":[5229],"game":"front layer, hides people, open and shut","beside":["ddabb967","a32c235d","a3e2f358"]},
+    "d0ea1c82": {"says":"back, the hump lit from above","no":[5232],"game":"front layer, hides people, open and shut","beside":["bb79b0f9","a3e2f358","d33e0136"]},
+    "d33e0136": {"says":"hollow flank in the shade","no":[5236],"game":"both layers, over people, shut","beside":["c0b6ad06","d0ea1c82","06d11921","8c15e90b"]},
+    "d389208d": {"says":"plinth: its other end, the tail hanging down over the fluted front","form":"top, wall","no":[5239],"game":"both layers, shut","beside":["8c15e90b","06d11921"]},
+    "d3985a09": {"says":"without a neck: only the upper rim of the back","no":[5488],"game":"front layer, hides people, open","beside":["1d2ddf85","d57f403e"]},
+    "d57f403e": {"says":"without a neck: rough broken shoulder","no":[5495],"game":"front layer, hides people, cut across","beside":["f6d03d73","d3985a09"]},
+    "ddabb967": {"says":"head and the bend of the neck","no":[5227],"game":"front layer, hides people, open and shut","beside":["6b0d9de5","d0e99d9d"]},
+    "f58cda04": {"says":"plinth: the paw on its lit upper edge, the fluted front below","form":"top, wall","no":[5241],"game":"both layers, shut","beside":["8c15e90b","c0b6ad06","6e3c8bbf"]},
+    "f6d03d73": {"says":"without a neck: the broken edge of the shoulder, open beside it","no":[5496],"game":"front layer, hides people, open and shut","beside":["1d2ddf85","d57f403e"]}
+  }
+}

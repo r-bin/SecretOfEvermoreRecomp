@@ -1,0 +1,18 @@
+{
+  "says": "A squat wide pot of brown clay with a thick rim, two by two tiles; opened, one sees its dark inside",
+  "is": "decoration",
+  "material": "clay",
+  "use": "container",
+  "form": "round",
+  "widget": "wide pot",
+  "biomes": ["cave","indoor","volcano"],
+  "rooms": "30 34 3c 51",
+  "tiles": {
+    "0c22827a": {"says":"shut: lid with a flat knob, the shaded half","no":[3868],"game":"front layer, open and shut","beside":["3d9452eb","214a9916"]},
+    "214a9916": {"says":"belly below the rim, the shaded half with dark cracks","no":[3871,3876],"game":"front layer, cut across","beside":["0c22827a","70d14509","6f104561"]},
+    "3d9452eb": {"says":"shut: lid with a flat knob and small holes, one half","no":[3867],"game":"front layer, open and shut","beside":["0c22827a","70d14509"]},
+    "6f104561": {"says":"open mouth, right half with the rim","no":[3873],"game":"front layer, open and shut","beside":["7c20053a","214a9916"]},
+    "70d14509": {"says":"belly below the rim, one half","no":[3870,3875],"game":"front layer, cut across","beside":["3d9452eb","214a9916","7c20053a"]},
+    "7c20053a": {"says":"open mouth, left half with the rim","no":[3872],"game":"front layer, open and shut","beside":["6f104561","70d14509"]}
+  }
+}

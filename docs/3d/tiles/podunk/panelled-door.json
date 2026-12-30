@@ -1,0 +1,29 @@
+{
+  "says": "The front door of a small town's house: wood with one panel below, two small panes above and a round knob, in a pale frame, two tiles wide and three high",
+  "is": "ground",
+  "material": "wood",
+  "use": "door",
+  "form": "opening",
+  "widget": "door",
+  "with": ["podunk/shop-front","podunk/light-brick-wall"],
+  "biomes": ["town"],
+  "rooms": "31 32",
+  "tiles": {
+    "11febb8f": {"says":"middle: lower end of a pane, the panel begins","no":[3916],"game":"back layer, open","beside":["e05a7c58","7b3a7fef","30e9e48d","5cef388f"]},
+    "290a4709": {"says":"one pane, upper part, shining through the leaf on the front layer","material":"glass","no":[4166],"game":"back layer, open","beside":["fc4364f9","9f5f7a08","f661703f"]},
+    "578ae10d": {"says":"upper half in the dark under the awning, other side with the knob","no":[3927],"game":"back layer, open","beside":["d1950512","e54d885d","d265d574","5a7fc66d"]},
+    "5cef388f": {"says":"foot: panel, dark threshold","no":[3924],"game":"back layer, open","beside":["e54d885d","11febb8f","d1950512","a6d16511"]},
+    "74c480f1": {"says":"other upper corner of the frame, on the front layer","no":[4103],"game":"front layer, open","beside":["dbed4f70","a78c136c","4d71d40a"]},
+    "7b3a7fef": {"says":"middle: lower end of a pane, the knob","no":[3917],"game":"back layer, open","beside":["b8bc87f0","11febb8f","449a89a4","e54d885d"]},
+    "9f5f7a08": {"says":"other pane, upper part, shining through the leaf on the front layer","material":"glass","no":[4167],"game":"back layer, open","beside":["290a4709","eda8baea","262323d3"]},
+    "a78c136c": {"says":"middle of the leaf with a yellow knob, on the front layer","no":[4106],"game":"front layer, open","beside":["74c480f1","b1edcb89"]},
+    "b1edcb89": {"says":"middle of the leaf, on the front layer","no":[4105],"game":"front layer, open","beside":["dbed4f70","a78c136c"]},
+    "b8bc87f0": {"says":"other upper corner of the frame, other pane","no":[3909],"game":"back layer, open","beside":["e05a7c58","7b3a7fef","b83343aa","e4fee1c9"]},
+    "d1950512": {"says":"upper half in the dark under the awning, one side","no":[3926],"game":"back layer, open","beside":["578ae10d","5cef388f","c2d231b8","5a7fc66d"]},
+    "dbed4f70": {"says":"upper corner of the frame, on the front layer","no":[4102],"game":"front layer, open","beside":["74c480f1","b1edcb89","3c5e93e2"]},
+    "e05a7c58": {"says":"upper corner of the frame, one pane","no":[3908],"game":"back layer, open","beside":["b8bc87f0","11febb8f","9a5bec2e","52ae147d"]},
+    "e54d885d": {"says":"foot: other half of the panel, dark threshold","no":[3925],"game":"back layer, open","beside":["5cef388f","7b3a7fef","578ae10d","2fdd9dc1"]},
+    "eda8baea": {"says":"other pane, lower part","material":"glass","no":[4171],"game":"back layer, open","beside":["9f5f7a08","f661703f","1f5184a6","e54d885d"]},
+    "f661703f": {"says":"one pane, lower part","material":"glass","no":[4170],"game":"back layer, open","beside":["290a4709","eda8baea","c2d231b8","5cef388f"]}
+  }
+}

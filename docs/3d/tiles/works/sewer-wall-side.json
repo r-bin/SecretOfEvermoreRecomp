@@ -1,0 +1,26 @@
+{
+  "says": "Side face of a masonry block, seen steeply: a band of upright blocks with slanting joints beside the top, green between the pipes of the sewers, brown in the mazes of the pyramid",
+  "is": "ground",
+  "material": "stone",
+  "use": "wall",
+  "form": "wall",
+  "looks": "w",
+  "with": ["works/sewer-wall","works/sewer-wall-top","works/half-pipe"],
+  "biomes": ["indoor"],
+  "rooms": "12 55 56 57 58 79",
+  "tiles": {
+    "08251d7d": {"says":"outer half with a slanting joint and a dark gap at the foot; mirrored it is the eastern face","no":[2010],"game":"back layer, shut","beside":["d21252ae","1a7c69ec","da663d9a"]},
+    "1a7c69ec": {"says":"outer half, plain; mirrored it is the eastern face","no":[2005],"game":"back layer, shut","beside":["be3a9e80","da663d9a","08251d7d"]},
+    "21a8520f": {"says":"inner half below the inner corner: one side the face, the other the dark level top","no":[2000],"game":"back layer, shut","beside":["e58bd899","3b7428b3"]},
+    "3b7428b3": {"says":"inner corner: the end of a south face's lower course, a slanting joint, then the side face","no":[1999],"game":"back layer, shut","beside":["0458eecb","21a8520f"]},
+    "7661139d": {"says":"far end, inner half: it rounds off in front of the pipe's near flange","no":[1977],"game":"front layer, hides people, shut","beside":["b95177ed"]},
+    "9e236129": {"says":"inner half at its upper end: the face begins on a slant below the corner, the dark top beside it","no":[1986],"game":"back layer, shut","beside":["e58bd899","db8cfd4b"]},
+    "b95177ed": {"says":"far end, outer half: it rounds off in front of the pipe's near flange","no":[1976],"game":"front layer, hides people, open and shut","beside":["fa9e06a4","7661139d"]},
+    "be3a9e80": {"says":"inner half: one side the dark level top, the other the face; mirrored it is the eastern face","no":[2006],"game":"back layer, shut","beside":["1a7c69ec","d7731b67","d21252ae"]},
+    "d21252ae": {"says":"inner half: one side the dark level top, the other the face; mirrored it is the eastern face","no":[2011],"game":"back layer, shut","beside":["08251d7d","be3a9e80","d7731b67"]},
+    "d7731b67": {"says":"inner half: one side the dark level top, the other the face; mirrored it is the eastern face","no":[2002],"game":"back layer, shut","beside":["da663d9a","be3a9e80","d21252ae"]},
+    "da663d9a": {"says":"outer half, plain; mirrored it is the eastern face","no":[2001],"game":"back layer, shut","beside":["d7731b67","1a7c69ec","08251d7d"]},
+    "e58bd899": {"says":"inner half, plain: one side the face, the other the dark level top","no":[1994],"game":"back layer, shut","beside":["9e236129","21a8520f","0458eecb"]},
+    "fa9e06a4": {"says":"far end, where the face rounds off: a slanting joint, the first coping stone beside it","no":[5479],"game":"front layer, hides people, cut across","beside":["b95177ed"]}
+  }
+}

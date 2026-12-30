@@ -1,0 +1,25 @@
+{
+  "says": "A small bridge of pale stone, bowed over the moat, with a railing of carved posts on both sides",
+  "is": "fixture",
+  "material": "stone",
+  "use": "bridge",
+  "form": "bank",
+  "widget": "bridge",
+  "with": ["nobilia/moat","nobilia/carved-border"],
+  "biomes": ["town"],
+  "rooms": "08 09",
+  "tiles": {
+    "32b231fb": {"says":"broken bridge: water and the first stones of the stump at the bank","is":"fixture","use":"remains","form":"water, wall","no":[1333],"game":"back layer, shut"},
+    "3a72c014": {"says":"rising deck, its slanting near edge, a corner of water","no":[1114],"game":"back layer, open and shut","beside":["7e92ad25","de04fc47"]},
+    "4a48b6c8": {"says":"railing over the middle: level handrail, carved post","use":"railing","form":"card","no":[1094],"game":"front layer, open and shut","beside":["b8294e2c","b53c1bb0"]},
+    "654f9d36": {"says":"far railing's edge, the deck's level middle below","form":"card, level","no":[1110],"game":"back layer, open and shut","beside":["7e92ad25","de04fc47"]},
+    "7e92ad25": {"says":"far railing's post and slanting edge with water behind, the rising deck below","form":"card, bank","no":[1109],"game":"back layer, open and shut","beside":["654f9d36","3a72c014"]},
+    "a9245863": {"says":"broken bridge: stump of the deck at the bank, water beside it","use":"remains","form":"wall","no":[1337],"game":"back layer, shut"},
+    "b53c1bb0": {"says":"near railing in the middle: foot of a post on the level edge","use":"railing","form":"card","no":[1102],"game":"front layer, over people, shut","beside":["f3ee98a9","4a48b6c8"]},
+    "b8294e2c": {"says":"railing over the rising end: slanting handrail, head of a carved post","use":"railing","form":"card","no":[1093],"game":"front layer, open and shut","beside":["4a48b6c8","f3ee98a9"]},
+    "de04fc47": {"says":"near edge of the deck's middle, below it the round pier in the water","form":"level, round","no":[1115],"game":"back layer, shut","beside":["3a72c014","654f9d36"]},
+    "e25933ac": {"says":"broken bridge: the pier alone in the water","use":"remains","form":"round","no":[1348],"game":"back layer, shut"},
+    "f3ee98a9": {"says":"near railing at the rising end: foot of a post on the slanting edge","use":"railing","form":"card","no":[1101],"game":"front layer, hides people, open and shut","beside":["b53c1bb0","b8294e2c"]},
+    "f84b4b2a": {"says":"broken bridge: water, the head of the pier","use":"remains","form":"water, round","no":[1341],"game":"back layer, shut"}
+  }
+}

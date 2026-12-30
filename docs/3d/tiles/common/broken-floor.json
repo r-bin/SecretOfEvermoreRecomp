@@ -1,0 +1,15 @@
+{
+  "says": "A patch of floor broken up, two by two tiles: splintered slabs and lumps of dark grey stone, in temples and castles; one walks over it",
+  "is": "ground",
+  "material": "stone",
+  "use": "rubble",
+  "form": "level",
+  "biomes": ["indoor","town"],
+  "rooms": "0f 11 23 24 29 2a 2c 2d 5d 71 72",
+  "tiles": {
+    "027000bd": {"says":"upper right, long pale splinters","no":[1961],"game":"back layer, open and shut","beside":["1d91bdc8","cf0f19c6"]},
+    "1d91bdc8": {"says":"upper left, small splinters","no":[1960],"game":"back layer, open and shut","beside":["027000bd","2e830520"]},
+    "2e830520": {"says":"lower left, square lumps","no":[1907],"game":"back layer, open and shut","beside":["1d91bdc8","cf0f19c6"]},
+    "cf0f19c6": {"says":"lower right, a large round lump","no":[1908],"game":"back layer, open and shut","beside":["027000bd","2e830520"]}
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "says": "A lawn of a castle garden, green speckled with yellow and brown, plain and darker under trees; its edges lie ragged over path and rock",
+  "is": "ground",
+  "material": "grass",
+  "use": "floor",
+  "form": "level",
+  "with": ["woods/hedge","woods/stone-path","woods/dark-earth"],
+  "biomes": ["garden"],
+  "rooms": "19 6c 76",
+  "tiles": {
+    "16883212": {"says":"northern edge, slightly slanting","use":"edge","no":[2650],"game":"front layer, open and shut","beside":["4a58b75d","24c343a6"]},
+    "185524bc": {"says":"speckled lawn in the light","no":[2653],"game":"back layer, open and shut","beside":["28eddbd3","e6e589aa"]},
+    "1fffd0fb": {"says":"southern edge rising slowly, mostly lawn, dark blades hanging over","use":"edge","no":[2655],"game":"front layer, open and shut","beside":["f872d7be","96de7e30"]},
+    "24c343a6": {"says":"northern edge, straight","use":"edge","no":[2648],"game":"front layer, open and shut","beside":["16883212"]},
+    "28eddbd3": {"says":"speckled lawn in the light","no":[2654],"game":"back layer, open and shut","beside":["185524bc","32686b4f","e6e589aa"]},
+    "29df5a3f": {"says":"plain lawn in the shade of a crown","no":[2674],"game":"back layer, open and shut","beside":["a2115e2a"]},
+    "32686b4f": {"says":"speckled lawn in the light","no":[2658],"game":"back layer, open and shut","beside":["e6e589aa","28eddbd3","d909932c"]},
+    "37fd4953": {"says":"northern edge running slanting, lawn in the lower corner","use":"edge","no":[2649],"game":"front layer, open and shut"},
+    "448f9cf3": {"says":"side edge, lawn on two thirds","use":"edge","no":[2684],"game":"front layer, open and shut","beside":["b3a48ec0"]},
+    "492be565": {"says":"speckled lawn in the light","no":[6445],"game":"back layer, open and shut"},
+    "4a58b75d": {"says":"northern edge, only the tips in the lower corner","use":"edge","no":[2651],"game":"front layer, open and shut","beside":["16883212"]},
+    "4fb6474c": {"says":"plain lawn in the shade of a crown","no":[2679],"game":"back layer, open and shut","beside":["c8fe2416"]},
+    "96de7e30": {"says":"southern edge, straight, dark blades hanging over","use":"edge","no":[2659],"game":"front layer, open and shut","beside":["1fffd0fb"]},
+    "a6bf22ec": {"says":"nearly all lawn, thin ragged edge at one side","use":"edge","no":[2661],"game":"front layer, open and shut"},
+    "b3a48ec0": {"says":"side edge, lawn only in the lower corner","use":"edge","no":[2682],"game":"front layer, open and shut","beside":["448f9cf3"]},
+    "ba02970c": {"says":"southern edge running slanting, dark blades hanging over","use":"edge","no":[2662],"game":"front layer, open and shut"},
+    "c8fe2416": {"says":"lawn where the shade of a crown ends in a bow","no":[2675],"game":"back layer, open and shut","beside":["4fb6474c"]},
+    "cc109f67": {"says":"plain lawn beside a hedge, the shade ending at one side","no":[2676],"game":"back layer, open and shut"},
+    "e6e589aa": {"says":"speckled lawn in the light","no":[2657],"game":"back layer, open and shut","beside":["32686b4f","185524bc","28eddbd3"]},
+    "f872d7be": {"says":"southern edge rising slowly, only the last lawn and its dark blades","use":"edge","no":[2656],"game":"front layer, open and shut","beside":["1fffd0fb"]}
+  }
+}

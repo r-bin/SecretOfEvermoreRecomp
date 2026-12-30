@@ -1,0 +1,19 @@
+{
+  "says": "Floor of the balcony before the great window: lozenges in green and black, a golden rim, bowed outwards in the middle",
+  "is": "ground",
+  "material": "stone",
+  "use": "floor",
+  "form": "level",
+  "widget": "mansion",
+  "with": ["podunk/iron-railing","podunk/cage-of-globes","podunk/mansion-corner"],
+  "biomes": ["town"],
+  "rooms": "02 03",
+  "tiles": {
+    "13804fff": {"says":"first tip of a lozenge, laid over the foot of the window","no":[460],"game":"front layer, open"},
+    "92aaf333": {"says":"rim bends towards the middle, lozenges above, the wall's face below","form":"level, wall","use":"edge","no":[351],"game":"back layer, open","beside":["f9f4beb6","e63b5b4b"]},
+    "a62218a3": {"says":"lozenges, the golden rim, straight","form":"level, wall","use":"edge","no":[344],"game":"back layer, open","beside":["f0f0d794"]},
+    "b4855ec5": {"says":"lozenges, the rim starts to bow outwards","form":"level, wall","use":"edge","no":[345],"game":"back layer, open"},
+    "f0f0d794": {"says":"lozenges, plain floor","no":[348],"game":"back layer, open","beside":["a62218a3","6f4f8f6c"]},
+    "f9f4beb6": {"says":"rim on a slant, little floor, the wall's face below","form":"level, wall","use":"edge","no":[352],"game":"back layer, open","beside":["92aaf333"]}
+  }
+}

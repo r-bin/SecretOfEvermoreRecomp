@@ -1,0 +1,32 @@
+{
+  "says": "Round green leaves of water lilies, one or a few together, flat on the water",
+  "is": "decoration",
+  "material": "leaves",
+  "use": "ornament",
+  "form": "level",
+  "widget": "lily pads",
+  "with": ["swamp/water","swamp/water-lily"],
+  "biomes": ["swamp","town"],
+  "rooms": "0b 1c 40 65 66",
+  "tiles": {
+    "0594be90": {"says":"two small leaves side by side","no":[6086],"game":"both layers, shut","beside":["c7cec5ef"]},
+    "0bfe7c13": {"says":"large leaf, its upper half","no":[6053],"game":"both layers, shut","beside":["9b13712a","2ac946f4"]},
+    "1414d0c5": {"says":"one tiny bright yellow-green leaf","no":[2847],"game":"front layer, over people, shut","beside":["6bb43922"]},
+    "2ac946f4": {"says":"edge of the large leaf and a small one","no":[6052],"game":"both layers, shut","beside":["0bfe7c13","e2c53330"]},
+    "2cff711c": {"says":"one small dark leaf with notches","no":[1671],"game":"front layer, over people, shut, moves"},
+    "4077f1e3": {"says":"middling dark leaf, its half with the notch","no":[1661],"game":"front layer, over people, shut, moves","beside":["48d6a917"]},
+    "48d6a917": {"says":"middling dark leaf, its closed half","no":[1658],"game":"front layer, over people, shut, moves","beside":["4077f1e3"]},
+    "6bb43922": {"says":"three tiny bright yellow-green leaves","no":[2848],"game":"front layer, over people, shut","beside":["1414d0c5"]},
+    "9b13712a": {"says":"large leaf, its lower rim and a ring of water","no":[6059],"game":"both layers, shut","beside":["0bfe7c13","e2c53330"]},
+    "c7cec5ef": {"says":"one small leaf","no":[6085],"game":"both layers, shut","beside":["0594be90"]},
+    "e2c53330": {"says":"one middling leaf with a notch","no":[6058],"game":"both layers, shut","beside":["9b13712a","2ac946f4"]}
+  },
+  "frames": {
+    "13c09634": "4077f1e3",
+    "39aa1413": "2cff711c",
+    "6fece653": "48d6a917",
+    "d97dfd3e": "48d6a917",
+    "ea321320": "2cff711c",
+    "ee53a38e": "4077f1e3"
+  }
+}

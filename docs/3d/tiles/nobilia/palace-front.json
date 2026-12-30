@@ -1,0 +1,17 @@
+{
+  "says": "What frames the front of the palace: a golden crest along the edge of its roof, pale grey ledges the columns stand on, dark edges at its ends",
+  "is": "ground",
+  "material": "marble",
+  "use": "edge",
+  "form": "top",
+  "widget": "palace",
+  "with": ["nobilia/golden-door","antique/sign-frieze","nobilia/palace-steps"],
+  "biomes": ["town"],
+  "rooms": "0b",
+  "tiles": {
+    "46bcb3b8": {"says":"golden crest: balls in half rings between points, upright on the roof's edge","material":"gold","use":"ornament","form":"card","is":"decoration","no":[1547],"game":"front layer, over people, shut"},
+    "741304b5": {"says":"level ledge before the wall, dark at the wall, pale towards its edge","no":[1563],"game":"back layer, shut","beside":["8c47d397"]},
+    "8c47d397": {"says":"level ledge before the wall, other stones","no":[1562],"game":"back layer, shut","beside":["741304b5"]},
+    "d4b7f3d5": {"says":"end of the front, light running into the dark","material":"stone","use":"wall","form":"wall","no":[1596],"game":"back layer, over people, shut"}
+  }
+}

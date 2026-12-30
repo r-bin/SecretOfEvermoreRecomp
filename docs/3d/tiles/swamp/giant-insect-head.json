@@ -1,0 +1,29 @@
+{
+  "says": "The head of the giant insect: two curved jaws, a comb of bristles, three domes of its brow and two great oval eyes; one walks from the rock in under brow and jaws and vanishes there",
+  "is": "fixture",
+  "material": "chitin",
+  "use": "statue",
+  "form": "ball",
+  "widget": "giant insect",
+  "with": ["swamp/giant-insect-back","swamp/giant-insect-limb"],
+  "biomes": ["swamp"],
+  "rooms": "67",
+  "tiles": {
+    "06d59ee5": {"says":"eye, lower outer end, the rim closing","no":[6220],"game":"front layer, over people, shut","beside":["135ea088","b428c76d","a5a6b108"]},
+    "135ea088": {"says":"eye, outer side, the streak running down","no":[6214],"game":"front layer, over people, shut","beside":["90c2d1c1","e53564ad","06d59ee5","0700bbc3"]},
+    "1d86b1c3": {"says":"jaw, its toothed tip, over open ground","is":"canopy","form":"hang","no":[6203],"game":"front layer, hides people, open","beside":["530f4399"]},
+    "391276de": {"says":"eye, upper outer side, a bright streak","no":[6207],"game":"front layer, over people, shut","beside":["f277f75d","90c2d1c1","e53564ad","21cd9835"]},
+    "4ff31ca5": {"says":"cheek beside the outer dome","no":[6215],"game":"both layers, over people, shut","beside":["6b06bac4","530f4399"]},
+    "530f4399": {"says":"jaw, its thick root, over open ground","is":"canopy","form":"hang","no":[6209],"game":"front layer, hides people, open","beside":["1d86b1c3","cf525c2f","4ff31ca5"]},
+    "6b06bac4": {"says":"outer dome of the brow, half of the way in under it","is":"canopy","form":"hang","no":[6216],"game":"both layers, hides people, open and shut","beside":["4ff31ca5","e99433f4","cf525c2f"]},
+    "89b09c2c": {"says":"eye, inner side, a light rim","no":[6212],"game":"front layer, over people, shut","beside":["f277f75d","e53564ad","c50afc30"]},
+    "90c2d1c1": {"says":"outermost rim of the eye, else empty","no":[6208],"game":"front layer, over people, shut","beside":["391276de","135ea088"]},
+    "b428c76d": {"says":"eye, lower end, a glint","no":[6219],"game":"front layer, over people, shut","beside":["e53564ad","c50afc30","06d59ee5"]},
+    "c50afc30": {"says":"lower inner rim of the eye, else empty","no":[6218],"game":"front layer, over people, shut","beside":["89b09c2c","b428c76d"]},
+    "cf525c2f": {"says":"comb of bristles, outer end, over open ground","is":"canopy","form":"hang","no":[6210],"game":"front layer, hides people, open","beside":["530f4399","d6da2fc9","6b06bac4"]},
+    "d6da2fc9": {"says":"comb of bristles, middle, over open ground","is":"canopy","form":"hang","no":[6211],"game":"front layer, hides people, open","beside":["cf525c2f","e99433f4"]},
+    "e53564ad": {"says":"eye, middle, a glint","no":[6213],"game":"front layer, over people, shut","beside":["391276de","89b09c2c","135ea088","b428c76d"]},
+    "e99433f4": {"says":"middle dome of the brow, the way in runs under it","is":"canopy","form":"hang","no":[6217],"game":"both layers, hides people, open","beside":["6b06bac4","d6da2fc9"]},
+    "f277f75d": {"says":"eye, upper end, a light rim","no":[6206],"game":"front layer, over people, shut","beside":["391276de","89b09c2c"]}
+  }
+}

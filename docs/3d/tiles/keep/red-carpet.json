@@ -1,0 +1,19 @@
+{
+  "says": "A long red-brown carpet with a lighter border on the castle floor",
+  "is": "decoration",
+  "material": "cloth",
+  "use": "floor",
+  "form": "level",
+  "widget": "carpet",
+  "with": ["keep/stone-floor"],
+  "biomes": ["indoor","town"],
+  "rooms": "0d 0e 0f 11 5e 6e 6f 70 71 72 78 7d",
+  "tiles": {
+    "2fec4e33": {"says":"edge with its border, darker weave; nearly black it is the cloth on a table with arms","no":[1814],"game":"back layer, open","beside":["3aa048d5"]},
+    "310a76f7": {"says":"outer corner of the border; nearly black it is the cloth on a table with arms","no":[1813],"game":"back layer, open","beside":["ac02960d"]},
+    "3aa048d5": {"says":"inside of the carpet, plain weave","no":[1819],"game":"back layer, open","beside":["2fec4e33"]},
+    "6a1376b5": {"says":"inner corner of the border","no":[1815],"game":"back layer, open"},
+    "6c454205": {"says":"edge with its border, dark in the shade of a doorway","no":[1816],"game":"back layer, open and shut"},
+    "ac02960d": {"says":"edge with its border","no":[1818,1905],"game":"back layer, open","beside":["310a76f7"]}
+  }
+}

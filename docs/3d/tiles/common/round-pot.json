@@ -1,0 +1,14 @@
+{
+  "says": "A round wide pot with a light rim, standing on the ground or on a table",
+  "is": "decoration",
+  "material": "metal",
+  "use": "container",
+  "form": "round",
+  "widget": "pot",
+  "biomes": ["forest","cave"],
+  "rooms": "2f 30",
+  "tiles": {
+    "384f832c": {"says":"the other half: rim, hollow and belly","no":[3810],"game":"front layer, shut","beside":["f59ead36"]},
+    "f59ead36": {"says":"one half: rim, hollow and belly","no":[3809],"game":"front layer, open and shut","beside":["384f832c"]}
+  }
+}

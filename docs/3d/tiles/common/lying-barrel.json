@@ -1,0 +1,23 @@
+{
+  "says": "A small barrel lying on its side, its round head to the viewer or its hoops upright; they lie in rows and piles",
+  "is": "decoration",
+  "material": "wood",
+  "use": "container",
+  "form": "pipe",
+  "widget": "barrel",
+  "with": ["common/barrel","common/crate"],
+  "biomes": ["indoor","cave","coast","town"],
+  "rooms": "30 32 47 60 68 6f 71 72 74 77 7b 7c 7d",
+  "tiles": {
+    "29746ba3": {"says":"lowest row of a pile: round end of the outer barrel","no":[3865],"game":"both layers, shut","beside":["395c3b1f","3ed2a83e"]},
+    "395c3b1f": {"says":"side of a pile: rounded barrel, open beside it","no":[3863],"game":"front layer, open and shut","beside":["29746ba3","7cfcadc9"]},
+    "3ed2a83e": {"says":"lowest row of a pile: round end of an inner barrel","no":[3866],"game":"both layers, shut","beside":["7cfcadc9","29746ba3"]},
+    "40d67789": {"says":"lower half: the round head in its hoop","no":[6235],"game":"front layer, shut","beside":["ec098caa"]},
+    "4ace3b08": {"says":"a whole small barrel lying aslant on a stand, its head with a tap to the viewer, on a table","no":[6552],"game":"front layer, shut","beside":["a88d6298"]},
+    "7ad3cb04": {"says":"top of a pile: one half of the uppermost barrel's round; hides who walks behind","no":[3858],"game":"front layer, hides people, open and shut","beside":["bae6f7d5"]},
+    "7cfcadc9": {"says":"inside of a pile: between the ends of two rows","no":[3864],"game":"front layer, open and shut","beside":["3ed2a83e","395c3b1f","bae6f7d5"]},
+    "bae6f7d5": {"says":"top of a pile: one half of the uppermost barrel's end, the next ones begin below","no":[3861],"game":"front layer, hides people, open and shut","beside":["7ad3cb04","7cfcadc9"]},
+    "ca497a2e": {"says":"end of a dark barrel lying across, hoops upright, the rest behind a cupboard","no":[6582],"game":"front layer, shut"},
+    "ec098caa": {"says":"upper half of the barrel, staves running away; alone it peeps out behind another one","no":[6231],"game":"front layer, open and shut","beside":["40d67789"]}
+  }
+}

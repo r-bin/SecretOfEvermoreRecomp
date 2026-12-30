@@ -1,0 +1,15 @@
+{
+  "says": "Grey pointed eggs with ridges, half sunk in the tar or standing on rock, one large or a few small",
+  "is": "decoration",
+  "material": "chitin",
+  "use": "ornament",
+  "form": "ball",
+  "widget": "egg",
+  "with": ["swamp/tar","swamp/giant-insect-back"],
+  "biomes": ["swamp"],
+  "rooms": "67",
+  "tiles": {
+    "b40594e3": {"says":"one as large as a tile","no":[6109],"game":"front layer, people stand before it, shut"},
+    "e01ee5d9": {"says":"three small round ones","no":[6112],"game":"front layer, over people, shut"}
+  }
+}

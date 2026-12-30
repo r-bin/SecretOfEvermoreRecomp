@@ -1,0 +1,19 @@
+{
+  "says": "A dark green fern, two by two tiles, its fronds arching to all sides from one middle; stands by itself or before a thicket",
+  "is": "decoration",
+  "material": "leaves",
+  "use": "undergrowth",
+  "form": "ball",
+  "widget": "fern",
+  "with": ["jungle/thicket","jungle/earth-floor"],
+  "biomes": ["jungle"],
+  "rooms": "27 38 5b",
+  "tiles": {
+    "2818f0e5": {"says":"upper right fronds, earth behind","no":[3527],"game":"back layer, open and shut","beside":["bd4e2fe2","fdd3abab"]},
+    "2858b2b9": {"says":"upper left fronds, thicket behind","no":[4332],"game":"back layer, shut","beside":["57086aea","92a5a29d"]},
+    "57086aea": {"says":"upper right fronds, thicket behind","no":[4333],"game":"back layer, shut","beside":["2858b2b9","fdd3abab"]},
+    "92a5a29d": {"says":"lower left fronds on earth","no":[3530],"game":"back layer, cut across","beside":["fdd3abab","2858b2b9","bd4e2fe2"]},
+    "bd4e2fe2": {"says":"upper left fronds, earth behind","no":[3526],"game":"back layer, open and shut","beside":["2818f0e5","92a5a29d"]},
+    "fdd3abab": {"says":"lower right fronds on earth","no":[3531],"game":"back layer, cut across","beside":["92a5a29d","57086aea","2818f0e5"]}
+  }
+}

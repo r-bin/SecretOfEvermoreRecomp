@@ -1,0 +1,17 @@
+{
+  "says": "A bush of broad pointed leaves on thin stalks, two by two tiles, light green over dark; it stands before a face of earth or a thicket",
+  "is": "decoration",
+  "material": "leaves",
+  "use": "undergrowth",
+  "form": "ball",
+  "widget": "bush",
+  "with": ["jungle/thicket","jungle/rooted-cliff"],
+  "biomes": ["jungle"],
+  "rooms": "25 69",
+  "tiles": {
+    "150ae03c": {"says":"upper left quarter","no":[3386],"game":"front layer, over people, shut","beside":["8b739d13","6a03649e"]},
+    "5978104b": {"says":"lower right quarter, one large light leaf","no":[3391],"game":"front layer, people stand before it, open and shut","beside":["6a03649e","8b739d13"]},
+    "6a03649e": {"says":"upper right quarter, a thin shoot beside it","no":[3387],"game":"front layer, over people, shut","beside":["5978104b","150ae03c"]},
+    "8b739d13": {"says":"lower left quarter","no":[3390],"game":"front layer, people stand before it, open and shut","beside":["150ae03c","5978104b"]}
+  }
+}

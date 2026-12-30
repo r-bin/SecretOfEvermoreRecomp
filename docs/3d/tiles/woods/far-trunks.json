@@ -1,0 +1,23 @@
+{
+  "says": "Bare pale violet trunks and saplings that stand in the dark behind the undergrowth, only the last tree or two one can still see",
+  "is": "fixture",
+  "material": "bark",
+  "use": "tree",
+  "form": "card",
+  "widget": "far trunk",
+  "with": ["woods/great-trunk","woods/dark-undergrowth"],
+  "biomes": ["forest"],
+  "rooms": "20 22",
+  "tiles": {
+    "049f3451": {"says":"foot of a thin sapling in the haze above the forest floor","no":[3157],"game":"back layer, shut","beside":["4ffc1222","8972ef39","d2f35b56","e3347e61"]},
+    "3c95f3d8": {"says":"faint bent sapling, middle","no":[3156],"game":"back layer, shut","beside":["8972ef39","76a32386","4ffc1222","c742663a"]},
+    "4ffc1222": {"says":"thin crooked sapling, middle, leaning to the right","no":[3154],"game":"back layer, shut","beside":["9c820104","049f3451","3c95f3d8","c742663a"]},
+    "76a32386": {"says":"faint bent sapling, upper piece","no":[3150],"game":"back layer, shut","beside":["3c95f3d8","9c820104","e3690146"]},
+    "8972ef39": {"says":"foot of the faint sapling in the haze","no":[3159],"game":"back layer, shut","beside":["3c95f3d8","049f3451","d2f35b56"]},
+    "9c820104": {"says":"thin crooked sapling, upper piece","no":[3148],"game":"back layer, shut","beside":["4ffc1222","76a32386","e3690146"]},
+    "c742663a": {"says":"thicker straight trunk, middle","no":[3155],"game":"back layer, shut","beside":["e3690146","d2f35b56","4ffc1222","3c95f3d8"]},
+    "d2f35b56": {"says":"foot of the thicker trunk, its roots spread out","no":[3158],"game":"back layer, shut","beside":["c742663a","8972ef39","049f3451","e3347e61"]},
+    "e3347e61": {"says":"no trunk: the dark, and below it the haze where the forest floor begins","is":"ground","material":"shadow","use":"void","form":"far","no":[3210],"game":"back layer, shut","beside":["cde8fc05","049f3451","d2f35b56"]},
+    "e3690146": {"says":"thicker straight trunk, upper piece","no":[3149],"game":"back layer, shut","beside":["c742663a","76a32386","9c820104"]}
+  }
+}

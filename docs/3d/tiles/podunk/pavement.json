@@ -1,0 +1,31 @@
+{
+  "says": "The pavement along the small town's houses: large dotted slabs, one tile wide, with a kerb towards the road; later cracked and brown",
+  "is": "ground",
+  "material": "stone",
+  "use": "path",
+  "form": "level",
+  "with": ["podunk/road","podunk/shop-front"],
+  "biomes": ["town"],
+  "rooms": "02 03 31 32",
+  "tiles": {
+    "059f7a66": {"says":"side street: slabs lying across, a joint in the middle, the pale kerb at the side","no":[3948],"game":"back layer, open","beside":["92a18ef3"]},
+    "11e72d7e": {"says":"one slab, rear part, a joint at its side","no":[446],"game":"back layer, open","beside":["90b12fad","1e7b6b0f","9c185032"]},
+    "1e7b6b0f": {"says":"rear part of a slab, a crack rising to one side","no":[448],"game":"back layer, open","beside":["9c185032","1eb6e900","11e72d7e"]},
+    "1eb6e900": {"says":"front part of a slab with a branching crack, the dark front of the kerb along the bottom","use":"edge","form":"level, wall","no":[453],"game":"back layer, open","beside":["1e7b6b0f","90b12fad","5da679df"]},
+    "40b0add4": {"says":"slabs lying across in the shade between and behind the houses, a joint in the middle","no":[4043],"game":"back layer, open","beside":["975a51aa"]},
+    "4b6c8918": {"says":"slabs lying across, a soft shadow of the house at the side","no":[3957],"game":"back layer, open","beside":["cce802e9"]},
+    "5da679df": {"says":"front part of a slab with the bars of a drain in the kerb","use":"edge","form":"level, wall","no":[452],"game":"back layer, open","beside":["9c185032","90b12fad","1eb6e900"]},
+    "817d109c": {"says":"slab half in the shadow of the house, its edge slanting, the end of a drainpipe's spout in the corner","no":[4048],"game":"back layer, open","beside":["96f9c4a2","c6db861c","bf5b551f","8904af41"]},
+    "90b12fad": {"says":"one slab, front part, the dark front of the kerb along the bottom","use":"edge","form":"level, wall","no":[451],"game":"back layer, open","beside":["11e72d7e","1eb6e900","5da679df"]},
+    "92a18ef3": {"says":"side street: slabs lying across, a joint low down, the pale kerb at the side","no":[3956],"game":"back layer, open","beside":["059f7a66","d23a75c6","d7de8007"]},
+    "96f9c4a2": {"says":"slabs in the deep shadow of the last house","no":[4042],"game":"back layer, open","beside":["817d109c","a6db295f","5a7fc66d"]},
+    "975a51aa": {"says":"slabs lying across in the shade between and behind the houses, a joint at the top","no":[4049],"game":"back layer, open","beside":["40b0add4"]},
+    "9c185032": {"says":"rear part of a slab, a bowed crack across it","no":[447],"game":"back layer, open","beside":["1e7b6b0f","5da679df","11e72d7e"]},
+    "a1645b66": {"says":"corner slab: the kerb's worn pale line begins, its dark front below","use":"edge","form":"level, wall","no":[3952],"game":"back layer, open","beside":["c6db861c","dc1db5cd"]},
+    "c6db861c": {"says":"corner slab with a slanting crack","no":[3947],"game":"back layer, open","beside":["d23a75c6","a1645b66","817d109c","d5dc205b"]},
+    "cce802e9": {"says":"slabs lying across, shade of a house gathering at one side","no":[3949],"game":"back layer, open","beside":["d5dc205b","619991fa","4b6c8918","211b572f"]},
+    "d23a75c6": {"says":"corner slab: a crack begins, the pale kerb at the side","no":[3946],"game":"back layer, open","beside":["c6db861c","dc1db5cd","92a18ef3"]},
+    "d5dc205b": {"says":"slabs lying across in the shade beside a house, the spout of a drainpipe in the lower corner","no":[3932],"game":"back layer, open","beside":["cce802e9","c6db861c"]},
+    "dc1db5cd": {"says":"corner of the kerb: its pale line turns, the dark front of the kerb below","use":"edge","form":"level, wall","no":[3951],"game":"back layer, open","beside":["d23a75c6","a1645b66"]}
+  }
+}

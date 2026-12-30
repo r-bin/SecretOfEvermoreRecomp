@@ -1,0 +1,16 @@
+{
+  "says": "A lattice of pale round bars bent back at its rim before a dark opening in the station's wall, two by two tiles; in the workshop the same bars, rusty, lie as a grating in the floor",
+  "is": "ground",
+  "material": "metal",
+  "use": "wall",
+  "form": "lattice",
+  "widget": "lattice",
+  "with": ["works/iron-grating","station/wall-fan"],
+  "biomes": ["indoor","picture"],
+  "rooms": "14 42 49 54 61 7e",
+  "tiles": {
+    "2d1fba2a": {"says":"other upper corner, bars bent back at the side","no":[2239],"game":"back layer, shut","beside":["70b8f468","98bba81a"]},
+    "70b8f468": {"says":"upper corner, bars bent back at the side","no":[2238],"game":"back layer, open and shut","beside":["2d1fba2a","c309f9f5"]},
+    "c309f9f5": {"says":"lower corner, crossing bars","no":[2240],"game":"back layer, open and shut","beside":["98bba81a","70b8f468"]}
+  }
+}

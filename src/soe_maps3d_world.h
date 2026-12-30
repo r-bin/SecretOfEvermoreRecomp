@@ -38,6 +38,7 @@ typedef struct M3dTile {
 extern const M3dTile kM3dShoreTile;      /* water and shore in one tile, found and not described */
 extern const M3dTile kM3dTarTile;        /* the same for tar: a liquid only where it has the tar's colour */
 const M3dTile *M3dTileOf(uint32_t graphic);   /* NULL: nobody did */
+int M3dHangs(uint32_t graphic);                /* one walks beneath it and is hidden: leaves, a crown, an awning */
 
 struct M3dWorld;
 /* The space somebody described for this room (docs/3d/shape-language.md): per node the height of BG2 and of BG1, NAN where nobody
@@ -137,13 +138,16 @@ typedef struct M3dWorld {
     int room, cells_w, cells_h, w, h, nodes_w, nodes_h;
     uint32_t hash;
     struct { int painted, opened, at; } why;      /* cells with another picture, and that let somebody through since the last frame; the last of them */
-    uint16_t *bg1, *bg2, *collision;
+    uint16_t *bg1, *bg2, *collision;      /* collision: what the shape goes by. A way a script has shut in an unchanged picture is still open in it */
+    uint16_t *ways;              /* per cell: what one may do there now */
+    uint16_t *first;             /* and what one might in the first state of every object: the floors' heights go by it */
     uint8_t *walk;               /* per node: one can stand here, or it is a liquid */
     uint8_t *cover;              /* per node: BG1 draws here */
     float *level;                /* per node: height of the floor here, or of the floor nearest to it */
     uint8_t *ground, *over;      /* per node: what BG2 and BG1 are here (kM3dFloor ...) */
     float tallest;               /* the highest top */
     float *low, *high;           /* per node: height of BG2 and of BG1 */
+    float *own[4];               /* per node: the floor of whoever is on that plane, where it is not `level` (soe_maps3d_tunnel.c); NULL: nowhere */
     float *said[2];              /* per node: what somebody said these are; NAN: nobody did */
     uint8_t *meant;              /* per node, 1 for BG1 and 2 for BG2: that entry knows better than the tile; 4: BG2 is drawn with BG1;
                                   * 8: only for that is there a cover here; 16: a shadow is painted here; 32: black lies below */
@@ -177,6 +181,7 @@ typedef struct M3dWorld {
     int creature;                /* somebody rises from the water: behind its back the sheet is cut */
     int pipes;                   /* one walks on pipes there, over what BG2 paints below them */
     uint8_t *grass;              /* per cell: grass that can be cut, and is not */
+    uint8_t *changed;            /* per cell: an object of the room has other tiles here than when it was made (soe_maps3d_objects.c) */
     int slits;                   /* windows in niches of their own depth (soe_maps3d_slit.c) */
     uint8_t *rays;               /* per cell: one layer is only the light of a window there, kM3dRaysOver BG2 and kM3dRaysUnder BG1 (soe_maps3d_rays.c); kM3dRaysEither: the window itself tells which */
     uint16_t *unlit;             /* per cell: the word of BG2 without the light that is painted into it; 0: none is */
@@ -197,6 +202,7 @@ typedef struct M3dWorld {
     struct { int y, shift[2]; } band[kM3dMaxBands];   /* from this row of the room on, BG1 and BG2 are this far ahead */
     uint8_t wet[128];            /* the colours of this room's water: what tells it from the shore in one tile (M3dWet) */
     const M3dTile **tile1, **tile2;   /* per cell: what is known of BG1's and BG2's graphic, or NULL */
+    uint8_t *hung;               /* per cell: 1, BG1's graphic is canopy; 2, BG2's (M3dHangs). For naming parts; the shape goes by tile1 and tile2 */
     int again;                   /* measured before in this visit */
     int storeys;                 /* lines say how high its storeys lie: its gaps are the shafts between them (M3dLevels) */
     int apart;                   /* BG1 has a scroll of its own in this room: its cells do not lie over BG2's */
@@ -268,6 +274,15 @@ float M3dCliffs(int room);
 int M3dGrassKinds(int room);
 int M3dTerraces(M3dWorld *w, int room, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, const uint16_t *cgram, uint8_t *leaves);
 int M3dBehindRim(const M3dWorld *w, int node);
+void M3dTunnels(M3dWorld *w);
+
+/* soe_maps3d_objects.c: which cells a door, a bridge, a wall that broke have changed since the room's first state; is a node of them open now; and what no longer stands there. */
+enum { kM3dOther = 1, kM3dLooks = 2 };
+void M3dChanged(const uint8_t *wram, int cells_w, int cells_h, uint8_t *changed, uint16_t *first);
+void M3dShutToo(const M3dWorld *w, uint8_t *news);
+int M3dCleared(const M3dWorld *w, int node);
+void M3dClearShape(M3dWorld *w);
+void M3dClearCover(M3dWorld *w, uint8_t *hangs);      /* soe_maps3d_tunnel.c: each plane's own floor where people pass over and under each other; the last thing measured */
 int M3dTerraceWalls(M3dWorld *w, float tall, const uint8_t *leaves);
 void M3dPosts(M3dWorld *w, int room, uint8_t *hangs);
 void M3dTerraceRims(M3dWorld *w, const uint8_t *leaves);

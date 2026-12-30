@@ -1,0 +1,16 @@
+{
+  "says": "Low footing of small flat stones, grey and violet, one tile high, on which the timber walls of a house stand",
+  "is": "ground",
+  "material": "stone",
+  "use": "wall",
+  "form": "wall",
+  "widget": "half-timbered house",
+  "with": ["ebon/timber-frame","ebon/plaster-wall"],
+  "biomes": ["town","indoor"],
+  "rooms": "55 56 57 7b 7c",
+  "tiles": {
+    "7a96caa3": {"says":"small stones at the end of a row, dark beside them; in the pyramid the lower rows of a walled-up gate","no":[5497],"game":"back layer, open and shut","beside":["c63b4cef","b120eee2"]},
+    "b120eee2": {"says":"small stones in rows","no":[5498],"game":"back layer, shut","beside":["7a96caa3"]},
+    "dd8d56fa": {"says":"small stones, a shadow falling over one side","no":[6618],"game":"back layer, open and shut"}
+  }
+}

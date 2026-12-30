@@ -1,0 +1,15 @@
+{
+  "says": "A low rounded boulder like a sleeping animal, two tiles long, small stones along its foot; one has to walk round it",
+  "is": "decoration",
+  "material": "rock",
+  "use": "rubble",
+  "form": "ball",
+  "widget": "low boulder",
+  "with": ["common/loose-stones"],
+  "biomes": ["desert","forest","cave"],
+  "rooms": "06 07 1b 1f 2f 64 6b",
+  "tiles": {
+    "81f39504": {"says":"the thinner half, running out","no":[803],"game":"front layer, shut","beside":["f7f0acf9"]},
+    "f7f0acf9": {"says":"the thick half","no":[802],"game":"front layer, shut","beside":["81f39504"]}
+  }
+}

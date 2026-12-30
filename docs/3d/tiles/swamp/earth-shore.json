@@ -1,0 +1,20 @@
+{
+  "says": "The shore of brown earth where the jungle’s floor ends in swamp water: a mossy rim and a thin olive line",
+  "is": "ground",
+  "material": "earth",
+  "use": "edge",
+  "form": "level",
+  "with": ["jungle/earth-floor","swamp/water"],
+  "biomes": ["swamp","jungle","forest"],
+  "rooms": "05 66 69",
+  "tiles": {
+    "3b09fe85": {"says":"straight side","no":[6103],"game":"front layer, open and shut"},
+    "4073135a": {"says":"side with a small bay","no":[6106],"game":"front layer, cut across"},
+    "a2b1c408": {"says":"side with a round dip","no":[6105],"game":"front layer, open and shut","beside":["a65bb3a1","fdc1a93e"]},
+    "a65bb3a1": {"says":"lower side","no":[658],"game":"front layer, people stand before it, open and shut","beside":["a2b1c408","fdc1a93e"]},
+    "c0cf2cee": {"says":"side slanting out to a point","no":[6102],"game":"front layer, people stand before it, cut across"},
+    "e1390e16": {"says":"lower side running out in a point","no":[660],"game":"front layer, people stand before it, open and shut","beside":["fdc1a93e"]},
+    "fdc1a93e": {"says":"lower side, slanting","no":[659],"game":"front layer, people stand before it, cut across","beside":["e1390e16","a65bb3a1","a2b1c408"]},
+    "ff88d0ff": {"says":"rounded corner","no":[6104],"game":"front layer, people stand before it, open and shut"}
+  }
+}

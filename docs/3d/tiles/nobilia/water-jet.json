@@ -1,0 +1,30 @@
+{
+  "says": "A thick jet of water that shoots out of the side wall of a basin and falls into it in a bow, rings spreading where it strikes",
+  "is": "fixture",
+  "material": "water",
+  "use": "water",
+  "form": "fall",
+  "widget": "water jet",
+  "with": ["nobilia/moat"],
+  "biomes": ["town"],
+  "rooms": "4c",
+  "tiles": {
+    "56b7fe85": {"says":"foot of the jet, one side of the rings","no":[5255],"game":"front layer, over people, shut, moves","beside":["b2658489","a7b537c5","8294de0f"]},
+    "8294de0f": {"says":"foot of the jet where it strikes the water, other side of the rings","no":[5258],"game":"front layer, over people, shut, moves","beside":["86fb6b97","56b7fe85"]},
+    "86fb6b97": {"says":"the jet's side, upper arc of the rings","no":[5249],"game":"front layer, over people, shut, moves","beside":["b2658489","8294de0f"]},
+    "b2658489": {"says":"the bow, broad and bright","no":[5246],"game":"front layer, over people, shut, moves","beside":["fde2010f","86fb6b97","56b7fe85"]},
+    "fde2010f": {"says":"thin beginning at the wall","no":[5243],"game":"front layer, over people, shut, moves","beside":["b2658489","a7b537c5"]}
+  },
+  "frames": {
+    "092962c3": "8294de0f",
+    "1e8e62a5": "b2658489",
+    "49d6d7bc": "fde2010f",
+    "4c303302": "b2658489",
+    "723314b5": "86fb6b97",
+    "79f2ff0e": "8294de0f",
+    "83ccf941": "fde2010f",
+    "84649b48": "56b7fe85",
+    "b807ab5a": "86fb6b97",
+    "e4e59cc1": "56b7fe85"
+  }
+}

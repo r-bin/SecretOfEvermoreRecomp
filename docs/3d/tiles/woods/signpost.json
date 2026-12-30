@@ -1,0 +1,16 @@
+{
+  "says": "A thin post in the undergrowth with three pointed boards, one above the other, that show the ways",
+  "is": "decoration",
+  "material": "wood",
+  "use": "sign",
+  "form": "card",
+  "widget": "signpost",
+  "with": ["woods/dark-undergrowth"],
+  "biomes": ["forest"],
+  "rooms": "22",
+  "tiles": {
+    "83bf3a83": {"says":"a pointed board across the post","no":[3212],"game":"back layer, open and shut, only after a change","beside":["906942b8","db1cd9c3"]},
+    "906942b8": {"says":"the bare post and its foot in the undergrowth","no":[3217],"game":"back layer, open and shut, only after a change","beside":["83bf3a83"]},
+    "db1cd9c3": {"says":"two pointed boards, one to the right, one to the left","no":[3213],"game":"back layer, open and shut, only after a change","beside":["83bf3a83"]}
+  }
+}

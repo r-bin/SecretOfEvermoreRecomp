@@ -1,0 +1,20 @@
+{
+  "says": "A round shaft of pale light with rising sparks that carries people up and down, a grating under it, a pipe on either side",
+  "is": "decoration",
+  "material": "light",
+  "use": "light",
+  "form": "shade",
+  "widget": "lifting beam",
+  "biomes": ["indoor"],
+  "rooms": "00 42 43 44 45 46 47 49 54 7e",
+  "tiles": {
+    "1b8e8dc1": {"says":"rounded lower end, half of it, many sparks","no":[76],"game":"back layer, over people, open, moves"},
+    "5e2f8a5d": {"says":"half of the shaft of light, sparks near its middle","no":[69],"game":"back layer, people stand before it, open and shut, moves","beside":["b53c2644","a904d2c6","fe8e5a3e"]},
+    "8f8f48ff": {"says":"lower end of the shaft of light, rounded, sparks in it","no":[75],"game":"back layer, over people, open, moves","beside":["e379172f"]},
+    "a904d2c6": {"says":"half of the shaft of light, few sparks","no":[70],"game":"back layer, people stand before it, open and shut, moves","beside":["5e2f8a5d"]},
+    "b53c2644": {"says":"one half of the shaft of light, darker to the outside, sparks in it","no":[71],"game":"back layer, over people, open and shut, moves","beside":["5e2f8a5d"]},
+    "e379172f": {"says":"rounded end, half of it; in all colours it also fills an eight-cornered gate as its door","no":[73],"game":"back layer, over people, open and shut, moves","beside":["f74643ff","8f8f48ff"]},
+    "f74643ff": {"says":"rounded end, half of it, other sparks","no":[74],"game":"back layer, over people, open, moves","beside":["e379172f"]},
+    "fe8e5a3e": {"says":"half of the shaft of light, sparks in it","no":[72],"game":"back layer, over people, shut, moves","beside":["5e2f8a5d"]}
+  }
+}

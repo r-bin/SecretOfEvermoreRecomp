@@ -1,0 +1,17 @@
+{
+  "says": "A small square stone in the ground beside the gate of a pyramid; it sinks into the ground when one steps on it",
+  "is": "ground",
+  "material": "stone",
+  "use": "machine",
+  "form": "box",
+  "widget": "push stone",
+  "with": ["antique/pyramid-porch","nobilia/portcullis"],
+  "biomes": ["desert"],
+  "rooms": "06",
+  "tiles": {
+    "5d4984f9": {"says":"the stone sunk, paving round it","form":"level","no":[816],"game":"back layer, open"},
+    "68f4f706": {"says":"the stone up, paving round it: top and dark front","no":[822],"game":"back layer, open, only after a change"},
+    "6919febf": {"says":"the stone up, sand round it: light top, dark front and side","no":[864],"game":"front layer, people stand before it, open"},
+    "cd1178c4": {"says":"the stone sunk, sand round it, a thin dark line at its rims","form":"level","no":[861],"game":"back layer, open"}
+  }
+}

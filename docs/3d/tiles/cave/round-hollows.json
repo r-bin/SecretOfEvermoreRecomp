@@ -1,0 +1,19 @@
+{
+  "says": "Oval hollows of all sizes, close together like a honeycomb, each with a thin pale rim, on the rock deep in a well and on old metal",
+  "is": "ground",
+  "material": "rock",
+  "use": "ornament",
+  "form": "wall",
+  "with": ["cave/rock-wall"],
+  "biomes": ["cave","indoor"],
+  "rooms": "49 6d",
+  "tiles": {
+    "1197fba6": {"says":"small hollows at the end of a patch, rock below","no":[6492],"game":"front layer, over people, shut","beside":["382c5351","a78bd759"]},
+    "382c5351": {"says":"one tall hollow, small ones at both sides","no":[6491],"game":"front layer, over people, shut","beside":["3abfaa1d","1197fba6","a78bd759"]},
+    "3abfaa1d": {"says":"only small and narrow hollows","no":[6486],"game":"front layer, over people, shut","beside":["382c5351","a78bd759"]},
+    "582e2345": {"says":"one large hollow, three small ones beside it","no":[5110],"game":"front layer, over people, shut","beside":["cc1246aa","a78bd759"]},
+    "a78bd759": {"says":"one large hollow among small ones","no":[6487],"game":"front layer, over people, shut","beside":["3abfaa1d","1197fba6","382c5351","582e2345"]},
+    "cc1246aa": {"says":"four small hollows, open between them","no":[5109],"game":"front layer, over people, shut","beside":["582e2345"]},
+    "e96b63c0": {"says":"one small hollow alone, on the station's walls","no":[5108],"game":"front layer, over people, shut"}
+  }
+}

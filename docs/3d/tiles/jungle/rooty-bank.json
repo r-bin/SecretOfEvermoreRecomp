@@ -1,0 +1,23 @@
+{
+  "says": "Brown earth combed by roots into long grooves: a low slope at the edge of a clearing or under a thicket",
+  "is": "ground",
+  "material": "earth",
+  "use": "edge",
+  "form": "bank",
+  "with": ["jungle/earth-floor","jungle/thicket"],
+  "biomes": ["jungle","swamp"],
+  "rooms": "25 27 36 38 41 5a 5b 5c 66 69",
+  "tiles": {
+    "1182caba": {"says":"roots at the foot of a thicket","no":[4330],"game":"back layer, open and shut","beside":["ffb41d77"]},
+    "1d071e96": {"says":"foot under a thin dark line, one root in a bow, earth in it","no":[3334],"game":"back layer, open and shut","beside":["5e4d2d35"]},
+    "1f650bd6": {"says":"lower end of the grooves, running out on the earth","no":[3528],"game":"back layer, open and shut","beside":["cdd0d3e8"]},
+    "5a9bfbe0": {"says":"dark tangle of roots below a thicket","no":[4328],"game":"back layer, cut across"},
+    "5b5223b8": {"says":"upper edge, first grooves below moss","no":[3320],"game":"back layer, cut across","beside":["5e4d2d35","c9f9906b"]},
+    "8ff42604": {"says":"end of the upper edge, the grooves turning down in a bow","no":[3327],"game":"back layer, open and shut, grass one cuts","beside":["cdd0d3e8","c9f9906b"]},
+    "c9f9906b": {"says":"dense dark grooves, nearly upright","no":[3329],"game":"back layer, shut","beside":["e10109ad","8ff42604","5b5223b8"]},
+    "ca347b64": {"says":"grooves running down aslant, moss between them","no":[3347],"game":"back layer, open and shut, grass one cuts","beside":["9d3b5b47"]},
+    "cdd0d3e8": {"says":"grooves in a curve, moss at one side","no":[3328],"game":"back layer, open and shut","beside":["1f650bd6","8ff42604"]},
+    "e10109ad": {"says":"grooves running down to the right","no":[3525],"game":"back layer, open and shut","beside":["c9f9906b","5e4d2d35"]},
+    "ffb41d77": {"says":"upright roots at the foot of a thicket, earth below","no":[4329],"game":"back layer, open and shut","beside":["1182caba"]}
+  }
+}

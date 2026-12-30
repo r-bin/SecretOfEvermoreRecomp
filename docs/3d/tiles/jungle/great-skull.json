@@ -1,0 +1,32 @@
+{
+  "says": "A huge skull with two curved tusks that juts out of a bank above a hollow; the tusks come down to the ground and curl up at their ends. Both halves use the same pieces, mirrored",
+  "is": "fixture",
+  "material": "bone",
+  "use": "remains",
+  "form": "ball",
+  "widget": "skull with tusks",
+  "with": ["common/old-bones","volcano/cracked-rock-floor"],
+  "biomes": ["jungle"],
+  "rooms": "27",
+  "tiles": {
+    "104cdea3": {"says":"tusk where its thin tip crosses it","form":"pipe","no":[3505],"game":"front layer, over people, shut","beside":["9de51c8b","c13beafe","4f72a12b"]},
+    "1081eb81": {"says":"cheek, narrowing downwards","no":[3492],"game":"front layer, over people, shut","beside":["932c6aff","c9374749","cb40d9bb"]},
+    "4ad1903b": {"says":"brow, outer upper corner","no":[3488],"game":"front layer, shut","beside":["ae667ff5","932c6aff"]},
+    "4f72a12b": {"says":"curl of the tusk, outer side","form":"pipe","no":[3511],"game":"front layer, over people, shut","beside":["104cdea3","eed9c88d","5a0cbb15"]},
+    "58888a10": {"says":"tusk, full width","form":"pipe","no":[3502],"game":"front layer, over people, shut","beside":["f25ccca5","9de51c8b","62b345a0","c13beafe"]},
+    "5a0cbb15": {"says":"curl, lowest part, outer side","form":"pipe","no":[3517],"game":"front layer, people stand before it, cut across","beside":["4f72a12b","e2d08b57"]},
+    "62b345a0": {"says":"tusk, a sliver of its inner edge","form":"pipe","no":[3503],"game":"front layer, hides people, open and shut, only after a change","beside":["cae36b3b","58888a10"]},
+    "8a7c9d92": {"says":"eye hollow and half of the nose hollow","no":[3491],"game":"front layer, over people, shut","beside":["ae667ff5","932c6aff","c9374749"]},
+    "932c6aff": {"says":"temple with a hollow at its side","no":[3490],"game":"front layer, over people, shut","beside":["4ad1903b","8a7c9d92","1081eb81"]},
+    "9de51c8b": {"says":"tusk, a sliver of its outer edge","form":"pipe","no":[3501],"game":"front layer, over people, shut","beside":["58888a10","104cdea3"]},
+    "ae667ff5": {"says":"top of the skull, middle","no":[3489],"game":"front layer, shut","beside":["4ad1903b","8a7c9d92"]},
+    "c13beafe": {"says":"tusk, inner edge above the curl","form":"pipe","no":[3506],"game":"front layer, over people, shut","beside":["58888a10","104cdea3","eed9c88d"]},
+    "c9374749": {"says":"cheekbone where a tusk begins","no":[3493],"game":"front layer, over people, shut","beside":["8a7c9d92","1081eb81","df6b3820"]},
+    "cae36b3b": {"says":"tusk, inner edge, the hollow beside it","form":"pipe","no":[3499],"game":"front layer, hides people, open and shut, only after a change","beside":["df6b3820","f25ccca5","62b345a0"]},
+    "cb40d9bb": {"says":"root of a tusk, outer half with its collar","form":"pipe","no":[3494],"game":"front layer, over people, shut","beside":["1081eb81","df6b3820","f25ccca5"]},
+    "df6b3820": {"says":"root of a tusk, thick collar","form":"pipe","no":[3495],"game":"front layer, over people, shut","beside":["c9374749","cb40d9bb","cae36b3b"]},
+    "e2d08b57": {"says":"curl, lowest part, inner side","form":"pipe","no":[3518],"game":"front layer, people stand before it, cut across","beside":["eed9c88d","5a0cbb15"]},
+    "eed9c88d": {"says":"curl of the tusk, inner side running to the tip","form":"pipe","no":[3512],"game":"front layer, over people, shut","beside":["c13beafe","4f72a12b","e2d08b57"]},
+    "f25ccca5": {"says":"tusk going down outwards, outer edge","form":"pipe","no":[3498],"game":"front layer, over people, shut","beside":["cb40d9bb","cae36b3b","58888a10"]}
+  }
+}

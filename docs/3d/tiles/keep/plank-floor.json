@@ -1,0 +1,22 @@
+{
+  "says": "Floor of broad brown planks laid across, dark joints between them",
+  "is": "ground",
+  "material": "wood",
+  "use": "floor",
+  "form": "level",
+  "with": ["keep/timbered-wall"],
+  "biomes": ["indoor"],
+  "rooms": "0c 46",
+  "tiles": {
+    "0e309559": {"says":"planks, one joint high up at the side","no":[1690],"game":"back layer, open and shut","beside":["4f5388d6","21862c75","492fc357"]},
+    "1daff6ed": {"says":"deep shade below crates or a wall","no":[1716],"game":"back layer, open and shut","beside":["d6b30a60","6cf560f3"]},
+    "21862c75": {"says":"planks, one joint in the middle","no":[1697],"game":"back layer, open and shut","beside":["492fc357","0e309559","4f5388d6"]},
+    "492fc357": {"says":"planks, joints above and below","no":[1698],"game":"back layer, open and shut","beside":["21862c75","4f5388d6","0e309559"]},
+    "4f5388d6": {"says":"planks, one joint in the lower half","no":[1691],"game":"back layer, open and shut","beside":["0e309559","492fc357","21862c75"]},
+    "6cf560f3": {"says":"planks in the half shade, two joints","no":[1723],"game":"back layer, open and shut","beside":["1daff6ed","cc7d695e"]},
+    "782352cc": {"says":"first row at the wall: a dark strip of shade, a joint between two planks","no":[1707],"game":"both layers, open and shut","beside":["7ecce46f"]},
+    "7ecce46f": {"says":"first row at the wall: a dark strip of shade, a long plank","no":[1706],"game":"both layers, open and shut","beside":["782352cc"]},
+    "cc7d695e": {"says":"end of the shade below crates or a wall, planks coming out of it","no":[1724],"game":"back layer, open and shut","beside":["6cf560f3","d6b30a60"]},
+    "d6b30a60": {"says":"deep shade below crates or a wall, its rounded end","no":[1717],"game":"back layer, open and shut","beside":["1daff6ed","cc7d695e"]}
+  }
+}

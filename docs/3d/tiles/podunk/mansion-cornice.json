@@ -1,0 +1,30 @@
+{
+  "says": "Ledges, mouldings and brackets of the house front, where a storey juts out over the one below; dark underneath",
+  "is": "ground",
+  "material": "stone",
+  "use": "edge",
+  "form": "wall",
+  "widget": "mansion",
+  "with": ["podunk/mansion-wall","podunk/mansion-pillars","podunk/winged-figures"],
+  "biomes": ["town"],
+  "rooms": "02 03",
+  "tiles": {
+    "12abcd41": {"says":"face above a pillar, one half of the pointed end","no":[312],"game":"back layer, open","beside":["c6ede86a","91cc3886"]},
+    "2906e64c": {"says":"face of the bowed middle, the dark wedge of its underside begins","no":[358],"game":"front layer, people stand before it, open","beside":["559540d1","dd6288b9"]},
+    "300836d9": {"says":"end of the bracket that carries the cage, frieze of raised bars","no":[362],"game":"front layer, people stand before it, open","beside":["3cb0a65f","0e3e0e3c","c0dbaeda","67235e7f"]},
+    "3cb0a65f": {"says":"underside of the bowed middle, a dark wedge","material":"shadow","no":[363],"game":"front layer, people stand before it, open","beside":["dd6288b9","6dea390c","300836d9"]},
+    "559540d1": {"says":"face of the bowed middle below the balcony, turning away","no":[353],"game":"front layer, people stand before it, open","beside":["2906e64c","222d265c","14115d74"]},
+    "5683d6d8": {"says":"foot of a tall window: plaster, the ledge in the light, face below","form":"wall, top, wall","no":[303],"game":"back layer, open","beside":["39c8f656","c6ede86a"]},
+    "67235e7f": {"says":"middle of the bracket that carries the cage, frieze of raised bars above a light line","no":[361],"game":"both layers, open","beside":["c01d3f25","fef2cbba","300836d9","37d0ee56"]},
+    "860768db": {"says":"thin dark strip, the lowest edge of the storey that juts out: one walks beneath it to the windows","is":"canopy","use":"canopy","form":"hang","no":[290],"game":"front layer, people stand before it, open","beside":["a86a1247"]},
+    "91cc3886": {"says":"moulding in a V above a pillar, dark on both sides","no":[320],"game":"back layer, open","beside":["12abcd41","96887f41"]},
+    "96887f41": {"says":"moulding along the storey's lower edge, its dark underside below","no":[319],"game":"back layer, open","beside":["91cc3886","ac23b9da"]},
+    "aafa1a91": {"says":"dark cornice line, plaster below","no":[340],"game":"back layer, open","beside":["db6512d6","b2aca620"]},
+    "b2aca620": {"says":"rim of the balcony below the cage, the cage's shadow under it","no":[355],"game":"back layer, open","beside":["e63b5b4b","aafa1a91"]},
+    "c0b4e708": {"says":"wedge of deep shadow beside the bracket","material":"shadow","no":[382],"game":"back layer, open","beside":["8faf652d","fef2cbba"]},
+    "c6ede86a": {"says":"ledge a winged figure stands on, the shadow of its feet, face below","form":"top, wall","no":[304],"game":"back layer, open","beside":["12abcd41","b35c2ad8","5683d6d8"]},
+    "dd6288b9": {"says":"face of the bowed middle above the dark wedge","no":[357],"game":"front layer, hides people, open","beside":["2906e64c","3cb0a65f","14115d74","c8d8818d"]},
+    "e63b5b4b": {"says":"face of the bowed middle, next to its centre","no":[356],"game":"back layer, open","beside":["92aaf333","b2aca620","8faf652d"]},
+    "fef2cbba": {"says":"dark cornice line, a wedge of shadow on the plaster below","no":[347],"game":"back layer, open","beside":["c0b4e708","ed0a0b55","67235e7f"]}
+  }
+}

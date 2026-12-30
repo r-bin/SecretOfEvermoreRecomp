@@ -73,77 +73,77 @@ nobody misses it. `round` takes a way out for a gap where it is wider than half 
 
 A room somebody built: a hollow cuboid cut into stone, open at the top. People built it.
 
-- Rules: `closed` `round` `upright` `square` `height` `floors` `apart` `stands` `there` `thing` `doors` `bare`
+- Rules: `closed` `round` `upright` `square` `height` `floors` `carried` `objects` `apart` `stands` `there` `thing` `doors` `bare`
 - Rooms: 00 0C 0D 0E 0F 10 11 12 14 1E 23 24 28 29 2A 2C 2D 34 42 43 44 45 46 47 49 4A 4D 51 54 55 56 57 58 5E 5F 60 63 6E 6F 71 72 73 75 77 78 79 7D 7E
 
 ### cave
 
 A hollow in the rock: closed all round like a room, but round and uneven. Nature.
 
-- Rules: `closed` `round` `height` `floors` `even` `apart` `stands` `there` `thing` `doors` `bare`
+- Rules: `closed` `round` `height` `floors` `even` `carried` `objects` `apart` `stands` `there` `thing` `doors` `bare`
 - Rooms: 18 2E 30 35 4B 64 6D 74 7A
 
 ### volcano
 
 Rock, crust and lava. Nature.
 
-- Rules: `closed` `cliffs` `height` `floors` `even` `apart` `stands` `there` `thing` `lava` `doors` `bare`
+- Rules: `closed` `cliffs` `height` `floors` `even` `carried` `objects` `apart` `stands` `there` `thing` `lava` `doors` `bare`
 - Rooms: 3B 3C 3D 3E 3F
 
 ### jungle
 
 Flat earth between thickets below a roof of leaves. Nature.
 
-- Rules: `closed` `inclines` `floors` `even` `apart` `stands` `there` `thing` `trees` `bare`
+- Rules: `closed` `inclines` `floors` `even` `carried` `objects` `apart` `stands` `there` `thing` `trees` `bare`
 - Rooms: 25 26 27 33 36 38 41 5B 5C 69
 
 ### forest
 
 Paths between trees and undergrowth, often beside rock or water. Nature.
 
-- Rules: `closed` `relief` `inclines` `floors` `even` `apart` `stands` `there` `thing` `trees` `bare`
+- Rules: `closed` `relief` `inclines` `floors` `even` `carried` `objects` `apart` `stands` `there` `thing` `trees` `bare`
 - Rooms: 05 07 13 1F 20 21 22 2F 6B
 
 ### swamp
 
 Dark water, islets and planks. Nature.
 
-- Rules: `closed` `inclines` `floors` `even` `apart` `stands` `there` `thing` `water` `bare`
+- Rules: `closed` `inclines` `floors` `even` `carried` `objects` `apart` `stands` `there` `thing` `water` `bare`
 - Rooms: 01 40 65 66 67
 
 ### desert
 
 Sand and rock under the open sky. Nature.
 
-- Rules: `closed` `relief` `floors` `even` `apart` `stands` `there` `thing` `sand` `bare`
+- Rules: `closed` `relief` `floors` `even` `carried` `objects` `apart` `stands` `there` `thing` `sand` `bare`
 - Rooms: 06 1B 59 5A
 
 ### coast
 
 A shore below a cliff. Nature.
 
-- Rules: `closed` `relief` `floors` `even` `apart` `stands` `there` `thing` `water` `bare`
+- Rules: `closed` `relief` `floors` `even` `carried` `objects` `apart` `stands` `there` `thing` `water` `bare`
 - Rooms: 04 4F 68
 
 ### town
 
 Buildings, streets and courts under the open sky: full cuboids on level ground. People built it.
 
-- Rules: `closed` `relief` `upright` `square` `floors` `apart` `stands` `there` `thing` `houses` `doors` `bare`
+- Rules: `closed` `relief` `upright` `square` `floors` `carried` `objects` `apart` `stands` `there` `thing` `houses` `doors` `bare`
 - Rooms: 02 03 08 09 0A 0B 1C 1D 2B 31 32 39 3A 4C 4E 5D 62 70 7B 7C
 
 ### garden
 
 A lawn with hedges and bushes somebody keeps. People built it.
 
-- Rules: `closed` `relief` `upright` `height` `floors` `hedges` `apart` `stands` `there` `thing` `trees` `bare`
+- Rules: `closed` `relief` `upright` `height` `floors` `hedges` `carried` `objects` `apart` `stands` `there` `thing` `trees` `bare`
 - Rooms: 19 6C 76
 
 ### scaffold
 
 Platforms, bridges and stairs high above the ground. People built it.
 
-- Rules: `closed` `relief` `floors` `platforms` `apart` `there` `thing` `bare`
+- Rules: `closed` `relief` `floors` `platforms` `carried` `objects` `apart` `there` `thing` `bare`
 - Rooms: 16 17 1A 37 48
 
 ### picture
@@ -214,6 +214,8 @@ The makers’ own test. Nature.
 | `cliffs` | A cliff is a cliff: mostly upright, flat on top, equally high all along; it may lean, it is no ramp. | the tool |
 | `even` | A rock face is even: no crumpled paper, no saw teeth, no comb at the rim. | the tool |
 | `canopy` | Leaves hang above people’s heads, on a layer of their own that moves on its own; below them the ground goes on. | the tool |
+| `carried` | Whoever walks is carried: on top of a bridge or a rock and below it, each on his own level, and nowhere does the floor jump. | the tool |
+| `objects` | What a script or a hand changes, a gourd, a door, a bridge, a wall that breaks, leaves the room whole: in every state, at once and for whoever comes back. | the tool |
 | `apart` | A widget is a body of its own: it touches the wall at most, it is not one piece with it. | the tool |
 | `stands` | A widget stands on ground nobody can walk on: it is as large as its red tiles, and its foot is on the floor. | the tool |
 | `there` | Every widget its page names is there, as a body of its own. | the tool |

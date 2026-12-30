@@ -1,0 +1,18 @@
+{
+  "says": "An open flower with pale violet pointed petals and yellow threads, on the water; a small one also grows on thickets",
+  "is": "decoration",
+  "material": "leaves",
+  "use": "ornament",
+  "form": "ball",
+  "widget": "water lily",
+  "with": ["swamp/water","swamp/lily-pads"],
+  "biomes": ["swamp"],
+  "rooms": "25 40 65",
+  "tiles": {
+    "10267fa5": {"says":"large flower, petals upper left","no":[4659],"game":"front layer, over people, shut","beside":["ae6a8e96","5c8b5dd7"]},
+    "5c8b5dd7": {"says":"large flower, lower left, dark below","no":[4661],"game":"front layer, over people, shut","beside":["10267fa5","6e3a067a"]},
+    "6e3a067a": {"says":"large flower, lower right, dark below","no":[4662],"game":"front layer, over people, shut","beside":["ae6a8e96","5c8b5dd7"]},
+    "913153fc": {"says":"small flower like a cup, whole in one tile","no":[3304],"game":"front layer, over people, shut","beside":["968ccad4","518a7f88"]},
+    "ae6a8e96": {"says":"large flower, petals upper right","no":[4660],"game":"front layer, over people, shut","beside":["10267fa5","6e3a067a"]}
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "says": "Long table of brown planks laid lengthwise",
+  "is": "decoration",
+  "material": "wood",
+  "use": "furniture",
+  "form": "top",
+  "widget": "table",
+  "biomes": ["indoor"],
+  "rooms": "0e 0f 11 14 39 45 63 6e 6f 71 74 77 78 7b 7c 7d",
+  "tiles": {
+    "2b3db291": {"says":"planks of the top, three to a tile","no":[1911],"game":"both layers, shut","beside":["4f0dd179","5f563911"]},
+    "4f0dd179": {"says":"planks of the top towards the front, the dark edge at one end","no":[1914],"game":"back layer, shut","beside":["2b3db291","976e1079"]},
+    "5f38bce4": {"says":"front under the top: a dark gap and a thin rail, open below","use":"support","form":"wall","no":[1864],"game":"front layer, open and shut","beside":["68242005","650e87d6"]},
+    "5f563911": {"says":"planks of the top","no":[1887],"game":"back layer, shut","beside":["976e1079","2b3db291","c2cd6892"]},
+    "68242005": {"says":"front under the top: a dark gap, a thin rail and one short leg","use":"support","form":"wall","no":[1893],"game":"front layer, open and shut","beside":["5f38bce4"]},
+    "96ba01b3": {"says":"far edge of the top, its first two planks, wall or floor behind above","no":[6572],"game":"front layer, shut, only after a change","beside":["e059707e"]},
+    "976e1079": {"says":"planks of the top, front edge","no":[1891],"game":"both layers, open and shut","beside":["5f563911","b8834f1d","4f0dd179"]},
+    "b8834f1d": {"says":"planks of the top, front edge, at one end","no":[1890],"game":"both layers, open and shut","beside":["c2cd6892","976e1079"]},
+    "c1101979": {"says":"side of the top, a dark edge along the planks; also the side of a wide wooden platform","no":[4356],"game":"both layers, shut","beside":["da5fdd2c"]},
+    "c2cd6892": {"says":"planks of the top, at one end","no":[1886],"game":"back layer, shut","beside":["b8834f1d","5f563911"]},
+    "da5fdd2c": {"says":"planks lengthwise, the middle of a wide wooden platform, on which one walks in places; in the station the top of a desk","is":"ground","use":"floor","no":[4357],"game":"back layer, open and shut","beside":["c1101979","fb8937c4"]},
+    "e059707e": {"says":"far edge of the top at one end, wall or floor behind above","no":[6574],"game":"front layer, over people, shut","beside":["96ba01b3"]}
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "says": "Glowing orange lava, with plates of black crust and with bubbles",
+  "is": "fixture",
+  "material": "lava",
+  "use": "water",
+  "form": "water",
+  "with": ["volcano/glowing-crust","volcano/scorched-bank","volcano/sinking-boulder"],
+  "biomes": ["picture","volcano","swamp"],
+  "rooms": "3b 3f 52 67",
+  "tiles": {
+    "480aed77": {"says":"bubble rising round out of the lava","no":[4413],"game":"back layer, shut, moves"},
+    "96e84b53": {"says":"ring left by a bubble that burst","no":[4415],"game":"back layer, open, moves"},
+    "ea62cd67": {"says":"small plate of black crust adrift in the lava","is":"ground","material":"rock","use":"floor","form":"level","no":[4385],"game":"back layer, cut across","beside":["8a30a6c1"]}
+  }
+}

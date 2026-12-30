@@ -1,0 +1,21 @@
+{
+  "says": "A small round hole in a bank of rooted earth, two by two tiles, a rim of roots round dark green blackness; something small looks out of it at times, nobody can walk in",
+  "is": "ground",
+  "material": "earth",
+  "use": "void",
+  "form": "opening",
+  "widget": "burrow",
+  "with": ["jungle/rooted-cliff","jungle/rooty-bank"],
+  "biomes": ["jungle"],
+  "rooms": "25 5b",
+  "tiles": {
+    "0d51fdf0": {"says":"lower rim of the hole, combed earth before it, one side","use":"edge","form":"bank","no":[3431],"game":"back layer, open and shut, moves","beside":["e277c7d9"]},
+    "e277c7d9": {"says":"upper half of the hole and its rim, one side","no":[3428],"game":"back layer, shut, moves","beside":["0d51fdf0"]}
+  },
+  "frames": {
+    "10b0452b": "e277c7d9",
+    "2d118fb4": "e277c7d9",
+    "4e6fd215": "0d51fdf0",
+    "a9623d61": "0d51fdf0"
+  }
+}

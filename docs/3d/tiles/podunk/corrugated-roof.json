@@ -1,0 +1,25 @@
+{
+  "says": "A steep roof of corrugated metal sheets, their folds running down to a wavy lower edge above the ledge of the house",
+  "is": "ground",
+  "material": "metal",
+  "use": "roof",
+  "form": "bank",
+  "widget": "town house",
+  "with": ["podunk/shop-front","podunk/dormer"],
+  "biomes": ["town"],
+  "rooms": "31",
+  "tiles": {
+    "0553b25d": {"says":"upper edge, folds in the light","no":[3882],"game":"back layer, open","beside":["bdcb0fc5","cc3b430e","71a00145"]},
+    "0f1abc21": {"says":"upper edge in the shade","no":[3998],"game":"back layer, open","beside":["81c73e8b","526c27ab","d232b885"]},
+    "101fbc25": {"says":"border strip and folds in the shade","no":[4021],"game":"back layer, open","beside":["81c73e8b","526c27ab","aad56b86"]},
+    "23f145c5": {"says":"side edge, glaring border strip","no":[3887],"game":"back layer, open","beside":["0c345fa3","7eb14145","4d4e0095"]},
+    "3a3be74d": {"says":"lower wavy edge at the end of the roof, its pale border strip","no":[3897],"game":"back layer, open","beside":["34f41252","9a4598d7","627085a5"]},
+    "526c27ab": {"says":"upper corner in the shade: border strip, first folds","no":[4014],"game":"back layer, open","beside":["0f1abc21","101fbc25","9a4598d7"]},
+    "627085a5": {"says":"other side edge, a pale border before the dark","no":[3889],"game":"back layer, open","beside":["60289d31","3a3be74d","dc259b12","1be90ca0"]},
+    "81089f39": {"says":"lower corner: border strip, wavy edge","no":[3895],"game":"back layer, open","beside":["0e2134bd","6631cef9","ff8894fa","b18fec2e"]},
+    "81c73e8b": {"says":"folds, the slanting edge of the neighbour's shadow on them","no":[4006],"game":"back layer, open","beside":["0f1abc21","101fbc25"]},
+    "aad56b86": {"says":"lower wavy edge, the last of the shadow","no":[4029],"game":"back layer, open","beside":["101fbc25"]},
+    "bdcb0fc5": {"says":"plain folds","no":[3888],"game":"back layer, open","beside":["fbc733c1","0553b25d"]},
+    "fbc733c1": {"says":"lower wavy edge","no":[3896],"game":"back layer, open","beside":["bdcb0fc5","e2642ee0"]}
+  }
+}

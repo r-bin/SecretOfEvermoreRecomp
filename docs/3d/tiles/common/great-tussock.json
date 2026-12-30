@@ -1,0 +1,21 @@
+{
+  "says": "A great tussock of thin stiff blades, two to four tiles wide, green or dry and red; one walks through it",
+  "is": "decoration",
+  "material": "grass",
+  "use": "undergrowth",
+  "form": "card",
+  "widget": "tussock",
+  "with": ["common/dry-tuft","desert/sand-floor"],
+  "biomes": ["desert","forest"],
+  "rooms": "06 2f",
+  "tiles": {
+    "194b6c02": {"says":"inside, blades close together","no":[863],"game":"front layer, open and shut","beside":["672f74b6","1bf703fc"]},
+    "1bf703fc": {"says":"lower side, blades only in the upper corner, open below","no":[872],"game":"front layer, open and shut","beside":["6b5d5b76","194b6c02","479f90c1","672f74b6"]},
+    "1c7bfd2f": {"says":"side, blades close together, a frayed edge","no":[877],"game":"front layer, open and shut, only after a change"},
+    "20cf0baf": {"says":"upper side, single tips standing out","no":[874],"game":"front layer, open and shut","beside":["6b5d5b76","479f90c1","672f74b6"]},
+    "479f90c1": {"says":"upper corner, blades running out","no":[869],"game":"front layer, open and shut","beside":["20cf0baf","1bf703fc"]},
+    "64586ca9": {"says":"inside, blades close together, a few gaps","no":[873],"game":"front layer, shut"},
+    "672f74b6": {"says":"side, blades running out, open in the upper corner","no":[870],"game":"front layer, open and shut","beside":["194b6c02","1bf703fc","20cf0baf"]},
+    "6b5d5b76": {"says":"lower side, dark between the blades","no":[871],"game":"front layer, open and shut","beside":["20cf0baf","1bf703fc"]}
+  }
+}

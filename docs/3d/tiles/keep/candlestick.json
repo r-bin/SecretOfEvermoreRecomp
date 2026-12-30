@@ -1,0 +1,17 @@
+{
+  "says": "A gilt candlestick as high as a man: four candles in a row on arms, a thin rod, a round foot",
+  "is": "decoration",
+  "material": "metal",
+  "use": "light",
+  "form": "card",
+  "widget": "candlestick",
+  "biomes": ["indoor"],
+  "rooms": "0e 0f 10 11 14 60 6f 71 72 77 78 7d",
+  "tiles": {
+    "58aaf5ce": {"says":"four burning candles on their arms, second kind","no":[1899],"game":"front layer, hides people, open and shut, moves","beside":["a3deae24"]},
+    "7d798577": {"says":"end of the rod and the round foot on the floor","no":[1880],"game":"front layer, shut","beside":["a3deae24"]},
+    "9460c40e": {"says":"four burning candles on their arms","no":[1900],"game":"front layer, hides people, open and shut, moves"},
+    "a30660b4": {"says":"four candles on their arms, not burning","no":[1868],"game":"front layer, hides people, open and shut"},
+    "a3deae24": {"says":"the thin rod","no":[1878],"game":"front layer, hides people, open and shut","beside":["58aaf5ce","7d798577"]}
+  }
+}

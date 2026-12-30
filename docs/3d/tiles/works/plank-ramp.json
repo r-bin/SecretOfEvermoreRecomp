@@ -1,0 +1,19 @@
+{
+  "says": "A long gangway of upright planks laid side by side that slopes from a platform down to one further off, open sky at both sides",
+  "is": "ground",
+  "material": "wood",
+  "use": "bridge",
+  "form": "bank",
+  "widget": "gangway",
+  "with": ["works/plank-platform"],
+  "biomes": ["scaffold"],
+  "rooms": "37",
+  "tiles": {
+    "212cd48c": {"says":"upper edge: uneven plank tops, open above","no":[4268],"game":"front layer, cut across","beside":["6078e8cb","5be88cda"]},
+    "5be88cda": {"says":"middle, two planks, a wider gap","no":[4280],"game":"front layer, open, climbs","beside":["76c43282","7fc8770f","212cd48c","997fb018"]},
+    "6078e8cb": {"says":"middle, two planks, a narrow gap between them","no":[4273],"game":"front layer, open, climbs","beside":["212cd48c","997fb018","7fc8770f","76c43282"]},
+    "76c43282": {"says":"upper edge: planks cut on a slant, open above","no":[4274],"game":"front layer, cut across","beside":["5be88cda","6078e8cb"]},
+    "7fc8770f": {"says":"lower edge: light plank ends cut on a slant, open below","no":[4285],"game":"front layer, cut across","beside":["5be88cda","6078e8cb"]},
+    "997fb018": {"says":"lower edge: two plank ends, open below them","no":[4279],"game":"front layer, cut across","beside":["6078e8cb","5be88cda"]}
+  }
+}

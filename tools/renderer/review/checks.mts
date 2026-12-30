@@ -9,7 +9,7 @@ import { above, camera, drawn, see, type Seen } from './see.mts';
 export type Rect = [number, number, number, number];
 /** `at`: x, y, wide, high in the room's own picture. `ground`: the same on the ground. `stand`: where one sees it best. `size`: ground dots it covers, or dots of a picture. */
 export type Finding = { rule: Rule; at: Rect; ground: Rect; stand?: [number, number]; size: number; from: number; to: number; says: string; severity: 'A' | 'B' | 'C' };
-export type Rule = 'crooked' | 'lean' | 'middle' | 'flat' | 'card' | 'floor' | 'float' | 'smear' | 'hole' | 'gone' | 'covered' | 'shadow' | 'unlit' | 'south' | 'way' | 'form';
+export type Rule = 'crooked' | 'lean' | 'middle' | 'flat' | 'card' | 'floor' | 'float' | 'smear' | 'hole' | 'gone' | 'covered' | 'shadow' | 'unlit' | 'south' | 'way' | 'form' | 'tile' | 'canopy' | 'tunnel' | 'object';
 
 const WALL = 40, SPOT = 16;
 
@@ -25,6 +25,12 @@ export function asDrawn(b: Body): { s: Seen; low: Float32Array } {
     const now = { s, low };
     kept.set(b, now);
     return now;
+}
+
+/** What a list tells that another one did not, of the same rule at the same place. C is no news. */
+export function fresh(now: Finding[], before: Finding[]): Finding[] {
+    const like = (a: Finding, b: Finding): boolean => a.rule === b.rule && a.at[0] < b.at[0] + b.at[2] + 8 && b.at[0] < a.at[0] + a.at[2] + 8 && a.at[1] < b.at[1] + b.at[3] + 8 && b.at[1] < a.at[1] + a.at[3] + 8;
+    return now.filter(f => f.severity !== 'C' && !before.some(b => like(b, f)));
 }
 
 /* ---- what each triangle is ---- */
@@ -273,15 +279,15 @@ export function cards(b: Body, p: Plan): Finding[] {
 
 /** Ways: where the floor ends at once under somebody who walks on, and where one walks under something. And, indoors, a southern wall lower than the northern one. */
 export function edges(b: Body, p: Plan, reached: Uint8Array): Finding[] {
-    const { w: cols, level } = b.map, node = (x: number, y: number): number => Math.floor(y / NODE) * cols + Math.floor(x / NODE), there = (x: number, y: number): boolean => reached[node(x, y)] > 0 && y >= 8 && y < b.h - 8;
-    // Only where somebody gets to, on both sides of the step.
-    const steps: Finding[] = ways(b.map).filter(w => there(w.x, w.y) && (there(w.x, w.y + NODE) || there(w.x + NODE, w.y))).map(w => { const step = Math.abs(w.from - w.to); return { rule: 'way', at: (w.down ? [w.x - w.long / 2, w.y - 8, w.long, 16] : [w.x - 8, w.y - w.long / 2, 16, w.long]).map(r5) as Rect, ground: (w.down ? [w.x - w.long / 2, w.y + w.to - 8, w.long, 16] : [w.x - 8, w.y + w.to - w.long / 2, 16, w.long]).map(r5) as Rect, stand: [w.x, w.y], size: w.long * 4,
-        from: Math.min(w.from, w.to), to: Math.max(w.from, w.to), severity: w.kind === 'over' ? 'C' : step >= 16 ? 'A' : 'B',
-        says: w.kind === 'over' ? `one walks under something here, and the floor goes from ${w.from} to ${w.to}: right if it is a bridge or an arch` : `the floor jumps from ${w.from} to ${w.to} under somebody who walks on` } as Finding; });
+    const { w: cols, level } = b.map, node = (x: number, y: number): number => Math.floor(y / NODE) * cols + Math.floor(x / NODE), there = (x: number, y: number, plane: number): boolean => (reached[node(x, y)] >> plane & 1) > 0 && y >= 8 && y < b.h - 8;
+    // Only where somebody gets to on that plane, on both sides of the step.
+    const steps: Finding[] = ways(b.map).filter(w => there(w.x, w.y, w.plane) && (there(w.x, w.y + NODE, w.plane) || there(w.x + NODE, w.y, w.plane))).map(w => { const step = Math.abs(w.from - w.to); return { rule: 'way', at: (w.down ? [w.x - w.long / 2, w.y - 8, w.long, 16] : [w.x - 8, w.y - w.long / 2, 16, w.long]).map(r5) as Rect, ground: (w.down ? [w.x - w.long / 2, w.y + w.to - 8, w.long, 16] : [w.x - 8, w.y + w.to - w.long / 2, 16, w.long]).map(r5) as Rect, stand: [w.x, w.y], size: w.long * 4,
+        from: Math.min(w.from, w.to), to: Math.max(w.from, w.to), severity: step >= 16 && w.kind !== 'over' ? 'A' : 'B',
+        says: w.kind === 'over' ? `under or on top of something the floor jumps from ${w.from} to ${w.to} for whoever is on plane ${w.plane}` : `the floor jumps from ${w.from} to ${w.to} under somebody who walks on` } as Finding; });
     // A step runs along an edge, and each corner of it cuts it in two: one sentence for all of them.
     const out: Finding[] = [];
     for (const f of steps.sort((a, c) => c.size - a.size)) {
-        const near = out.find(o => o.says.startsWith('one walks') === f.says.startsWith('one walks') && Math.abs(o.to - f.to) <= 24 && Math.abs(o.from - f.from) <= 24 && o.at[0] - 24 < f.at[0] + f.at[2] && f.at[0] - 24 < o.at[0] + o.at[2] && o.at[1] - 24 < f.at[1] + f.at[3] && f.at[1] - 24 < o.at[1] + o.at[3]);
+        const near = out.find(o => o.says.startsWith('under') === f.says.startsWith('under') && Math.abs(o.to - f.to) <= 24 && Math.abs(o.from - f.from) <= 24 && o.at[0] - 24 < f.at[0] + f.at[2] && f.at[0] - 24 < o.at[0] + o.at[2] && o.at[1] - 24 < f.at[1] + f.at[3] && f.at[1] - 24 < o.at[1] + o.at[3]);
         if (!near) { out.push(f); continue; }
         const join = (a: Rect, c: Rect): Rect => { const x = Math.min(a[0], c[0]), y = Math.min(a[1], c[1]); return [x, y, Math.max(a[0] + a[2], c[0] + c[2]) - x, Math.max(a[1] + a[3], c[1] + c[3]) - y]; };
         near.at = join(near.at, f.at), near.ground = join(near.ground, f.ground), near.size += f.size, near.from = Math.min(near.from, f.from), near.to = Math.max(near.to, f.to);

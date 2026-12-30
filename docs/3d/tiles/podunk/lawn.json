@@ -1,0 +1,13 @@
+{
+  "says": "Short grass of the garden by night",
+  "is": "ground",
+  "material": "grass",
+  "use": "floor",
+  "form": "level",
+  "with": ["podunk/lawn-flowers","podunk/garden-path"],
+  "biomes": ["town"],
+  "rooms": "02",
+  "tiles": {
+    "719b9479": {"says":"plain dark grass","no":[343],"game":"back layer, open"}
+  }
+}

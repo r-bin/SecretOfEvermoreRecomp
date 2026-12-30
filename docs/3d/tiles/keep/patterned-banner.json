@@ -1,0 +1,24 @@
+{
+  "says": "A square grey and olive cloth with a woven pattern of zigzags and a notched lower edge; it hangs from a rope across a lane and moves in the wind",
+  "is": "canopy",
+  "material": "cloth",
+  "use": "ornament",
+  "form": "hang",
+  "widget": "banner",
+  "with": ["keep/banner"],
+  "biomes": ["indoor","town"],
+  "rooms": "4e 5e 62 77",
+  "tiles": {
+    "3962f240": {"says":"one lower half: border and zigzags","no":[4843],"game":"both layers, hides people, open and shut, moves","beside":["e36be1de","ba063288"]},
+    "46cafb74": {"says":"only the notched lower edge, blown up higher, open below","no":[5319],"game":"front layer, shut, moves"},
+    "ba063288": {"says":"one upper half: border, zigzags, the rope above","no":[4841],"game":"front layer, hides people, open and shut, moves","beside":["3962f240"]},
+    "e36be1de": {"says":"one half of the notched lower edge, open below","no":[4844],"game":"front layer, hides people, open and shut, moves","beside":["3962f240"]}
+  },
+  "frames": {
+    "03d8124e": "3962f240",
+    "2307ea8b": "3962f240",
+    "615fcbda": "ba063288",
+    "ae7ccc67": "e36be1de",
+    "e276b2f8": "ba063288"
+  }
+}

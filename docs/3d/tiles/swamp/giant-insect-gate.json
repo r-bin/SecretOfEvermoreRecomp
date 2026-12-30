@@ -1,0 +1,18 @@
+{
+  "says": "The way into the giant insect at its rear, below a bow of two limbs: black inside, its shade running out over the ground in an arch",
+  "is": "fixture",
+  "material": "shadow",
+  "use": "door",
+  "form": "opening",
+  "widget": "giant insect",
+  "with": ["swamp/giant-insect-limb","swamp/giant-insect-back","volcano/cracked-rock-floor"],
+  "biomes": ["swamp"],
+  "rooms": "67",
+  "tiles": {
+    "39a254d8": {"says":"shade on the ground, top of the arch","use":"shadow","form":"shade","no":[6200],"game":"front layer, open","beside":["8fb7a3de","09bc44c6"]},
+    "49381b95": {"says":"shade on the ground, foot of the arch","use":"shadow","form":"shade","no":[6204],"game":"front layer, open","beside":["ad3f21a1","a5a6b108"]},
+    "8fb7a3de": {"says":"shade on the ground, side of the arch","use":"shadow","form":"shade","no":[6199],"game":"front layer, open","beside":["39a254d8","ad3f21a1","98f3d983"]},
+    "a99c9a17": {"says":"black inside","no":[6198],"game":"back layer, open and shut"},
+    "ad3f21a1": {"says":"shade on the ground, a few dots at the arch’s edge","use":"shadow","form":"shade","no":[6205],"game":"front layer, open","beside":["8fb7a3de","49381b95"]}
+  }
+}

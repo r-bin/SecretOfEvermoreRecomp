@@ -1,0 +1,19 @@
+{
+  "says": "A hole broken through a chequered floor, three by two tiles: bent splinters and torn slabs along its rim, black below; one has to walk round it",
+  "is": "ground",
+  "material": "stone",
+  "use": "void",
+  "form": "hole",
+  "widget": "hole",
+  "with": ["keep/chequered-floor"],
+  "biomes": ["indoor"],
+  "rooms": "77",
+  "tiles": {
+    "27f49326": {"says":"other far corner of the rim: torn slabs and splinters","use":"edge","form":"level","no":[6600],"game":"back layer, cut across"},
+    "5572b5c3": {"says":"far corner of the rim: broken slabs, the floor beside it","use":"edge","form":"level","no":[6598],"game":"back layer, cut across"},
+    "58101272": {"says":"other side of the hole, splinters, black beside them","no":[6603],"game":"back layer, cut across"},
+    "93264dc1": {"says":"far rim: a heap of splinters standing up, something glowing among them","use":"rubble","form":"card","no":[6599],"game":"back layer, shut"},
+    "a5f9cd03": {"says":"middle of the hole, the near rim along the bottom","no":[6602],"game":"back layer, shut"},
+    "fc413a3a": {"says":"side of the hole, broken slabs, black beside them","no":[6601],"game":"back layer, cut across"}
+  }
+}

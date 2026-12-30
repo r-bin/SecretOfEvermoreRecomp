@@ -1,0 +1,23 @@
+{
+  "says": "Roof of wooden shingles in level rows, orange-brown, that slopes down towards the viewer; dark where the shade of a gable lies on it",
+  "is": "ground",
+  "material": "wood",
+  "use": "roof",
+  "form": "bank",
+  "widget": "half-timbered house",
+  "with": ["ebon/gable-roof","ebon/timber-frame","ebon/stone-chimney","ebon/scroll-bracket"],
+  "biomes": ["town"],
+  "rooms": "14 62 68 70 7b 7c",
+  "tiles": {
+    "027afea0": {"says":"end of a low roof over a lane, its last shingles in the shade; who walks below is hidden","is":"canopy","no":[6644],"game":"front layer, hides people, open"},
+    "052aeca9": {"says":"shingles, the slanting edge of a gable’s shade, light below","no":[6628],"game":"back layer, shut","beside":["35263d8e","c455cb80","62eacf0e"]},
+    "1c4afe00": {"says":"end of the roof that juts out over a lane, straight edge; who walks below is hidden","is":"canopy","no":[6627],"game":"front layer, hides people, open and shut"},
+    "35263d8e": {"says":"shingles in the shade","no":[2256],"game":"back layer, shut","beside":["052aeca9","7604f50c"]},
+    "4483bddb": {"says":"uppermost row on the roof of a wagon, short shingles","no":[5902],"game":"back layer, shut"},
+    "62eacf0e": {"says":"uppermost row at the ridge, lit; hides who walks behind the house","no":[6623,6640],"game":"both layers, hides people, open and shut","beside":["052aeca9"]},
+    "7604f50c": {"says":"shingles, the slanting edge of the shade, light in a lower corner","no":[5901],"game":"back layer, shut","beside":["35263d8e"]},
+    "927b0c2a": {"says":"end of the roof that juts out over a lane, ragged edge; who walks below is hidden","is":"canopy","no":[5892],"game":"front layer, hides people, open and shut"},
+    "c455cb80": {"says":"lit shingles","no":[5896],"game":"both layers, shut","beside":["052aeca9"]},
+    "f1172664": {"says":"lowest row and the board along the eaves","no":[5900],"game":"back layer, shut"}
+  }
+}

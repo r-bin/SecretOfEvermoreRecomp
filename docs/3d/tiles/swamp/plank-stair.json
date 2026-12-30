@@ -1,0 +1,21 @@
+{
+  "says": "A long steep ladder of poles and planks tied with rope, two tiles wide, from a path up to a platform or a bridge",
+  "is": "ground",
+  "material": "wood",
+  "use": "ladder",
+  "form": "stairs",
+  "widget": "ladder",
+  "with": ["swamp/nest-platform","swamp/plank-bridge"],
+  "biomes": ["swamp","town","jungle"],
+  "rooms": "01 09 40 65 69",
+  "tiles": {
+    "0379ec1a": {"says":"three level rungs, one half","no":[248],"game":"front layer, people stand before it, open, climbs","beside":["ec2d1c03","a2fee44f","ec79d9fb"]},
+    "a2fee44f": {"says":"three level rungs, a loop of rope, the other half","no":[249],"game":"front layer, people stand before it, open, climbs","beside":["c92ea895","0379ec1a","d661928c"]},
+    "a424c06e": {"says":"rung falling, the other half","no":[257],"game":"front layer, people stand before it, open","beside":["d661928c","b378f47c","c92ea895"]},
+    "b378f47c": {"says":"rung falling, one half","no":[256],"game":"front layer, people stand before it, open","beside":["ec79d9fb","a424c06e","ec2d1c03"]},
+    "c92ea895": {"says":"level and slanting rung, the other half","no":[243],"game":"front layer, people stand before it, open","beside":["a2fee44f","ec2d1c03","a424c06e"]},
+    "d661928c": {"says":"rung rising, the other half","no":[255],"game":"front layer, people stand before it, open","beside":["ec79d9fb","a424c06e","a2fee44f"]},
+    "ec2d1c03": {"says":"level and slanting rung with a knot, one half","no":[242],"game":"front layer, people stand before it, open","beside":["0379ec1a","c92ea895","b378f47c"]},
+    "ec79d9fb": {"says":"rung rising, one half","no":[254],"game":"front layer, people stand before it, open","beside":["d661928c","b378f47c","0379ec1a"]}
+  }
+}

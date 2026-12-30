@@ -1,0 +1,14 @@
+{
+  "says": "An unrolled sheet of old paper, both ends still rolled up, on a table or on the floor",
+  "is": "decoration",
+  "material": "paper",
+  "use": "ornament",
+  "form": "level",
+  "widget": "map",
+  "biomes": ["indoor"],
+  "rooms": "14",
+  "tiles": {
+    "7f5c3ed1": {"says":"right half with its rolled end","no":[2232],"game":"front layer, shut","beside":["f0d89f8a"]},
+    "f0d89f8a": {"says":"left half with its rolled end","no":[2231],"game":"front layer, open and shut","beside":["7f5c3ed1"]}
+  }
+}

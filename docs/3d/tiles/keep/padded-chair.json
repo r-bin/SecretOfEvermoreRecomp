@@ -1,0 +1,17 @@
+{
+  "says": "A high-backed chair of dark wood with a red padded back and thick arms, one tile wide, by the tables and along the walls of a castle",
+  "is": "decoration",
+  "material": "wood",
+  "use": "furniture",
+  "form": "box",
+  "widget": "chair",
+  "with": ["keep/laid-table"],
+  "biomes": ["indoor","cave"],
+  "rooms": "0e 6f 71 72 74",
+  "tiles": {
+    "26f2d289": {"says":"from behind: lower edge of the back, feet, dark below","no":[1872],"game":"front layer, hides people, cut across","beside":["40d773ad"]},
+    "40d773ad": {"says":"from behind: high plain back; it stands before the table","no":[1869],"game":"front layer, hides people, open and shut","beside":["26f2d289","21550278"]},
+    "d233d8fd": {"says":"from the front: seat, arms and feet, dark below","no":[1862],"game":"front layer, open and shut","beside":["df0ee0ad"]},
+    "df0ee0ad": {"says":"from the front: high back with its red pad","no":[1861],"game":"front layer, shut","beside":["d233d8fd"]}
+  }
+}

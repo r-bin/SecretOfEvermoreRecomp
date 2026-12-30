@@ -1,0 +1,26 @@
+{
+  "says": "Wide steps from the garden to the terrace; the lower ones go round both corners",
+  "is": "ground",
+  "material": "stone",
+  "use": "stairs",
+  "form": "stairs",
+  "widget": "mansion",
+  "with": ["podunk/mansion-terrace","podunk/lawn"],
+  "biomes": ["town"],
+  "rooms": "02 03",
+  "tiles": {
+    "06480667": {"says":"outer corner of the lowest step, grass over its edge","no":[334],"game":"front layer, open","beside":["1c1690ed"]},
+    "1c1690ed": {"says":"a few dots of the lowest step's corner between the grass","no":[342],"game":"front layer, open","beside":["06480667","ee28bc66"]},
+    "2675e0bd": {"says":"two straight steps of the lower flight","no":[306],"game":"back layer, open","beside":["cff01e8b","69b0eca1"]},
+    "61dc3974": {"says":"two steps, the edge of the house's shadow across them","no":[339],"game":"back layer, open","beside":["fc70b383","ed0a0b55"]},
+    "681c11cb": {"says":"face of the terrace, the end of a step at its foot","material":"plaster","form":"wall, stairs","no":[327],"game":"back layer, open","beside":["c7efde4e","a488627c"]},
+    "69b0eca1": {"says":"a riser and a wide landing","no":[305],"game":"back layer, open","beside":["2675e0bd","c7efde4e","fc70b383"]},
+    "a488627c": {"says":"slanting treads at the corner","no":[332],"game":"back layer, open","beside":["cff01e8b","c7efde4e","681c11cb"]},
+    "c7efde4e": {"says":"a tread turns the corner against the wall","no":[326],"game":"back layer, open","beside":["681c11cb","a488627c","cff01e8b","18a5b608"]},
+    "cff01e8b": {"says":"two steps turn the corner on a slant","no":[324],"game":"back layer, open","beside":["a488627c","2675e0bd","c7efde4e"]},
+    "e6f84fd6": {"says":"lowest step, grass grows up before it","no":[314],"game":"front layer, open","beside":["ee28bc66"]},
+    "ed0a0b55": {"says":"two steps in the house's shadow","no":[328],"game":"back layer, open","beside":["61dc3974","fef2cbba"]},
+    "ee28bc66": {"says":"lowest step bends round the corner","no":[335],"game":"front layer, open","beside":["1c1690ed","e6f84fd6"]},
+    "fc70b383": {"says":"two straight steps, light treads and speckled risers","no":[322],"game":"back layer, open","beside":["61dc3974","69b0eca1"]}
+  }
+}

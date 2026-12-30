@@ -1,0 +1,16 @@
+{
+  "says": "Rings of broken bright dots that run out on water where something goes under or comes up, two tiles wide, first a small splash in the middle; one half mirrored",
+  "is": "decoration",
+  "material": "water",
+  "use": "water",
+  "form": "water",
+  "widget": "rings on water",
+  "with": ["antique/stepping-stones"],
+  "biomes": ["indoor"],
+  "rooms": "55",
+  "tiles": {
+    "01b5fc91": {"says":"smaller ring with a few dots inside, one half","no":[5525],"game":"front layer, over people, shut"},
+    "55fde03c": {"says":"splash: a thick jet with drops thrown out round it, one half","form":"card","no":[5526],"game":"front layer, people stand before it, open and shut"},
+    "7f64740b": {"says":"two wide rings, one half","no":[5527],"game":"front layer, people stand before it, open and shut"}
+  }
+}

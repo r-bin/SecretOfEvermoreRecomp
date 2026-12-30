@@ -1,0 +1,25 @@
+{
+  "says": "Stone railing with round knobs on its posts, slanting along a flight of stairs",
+  "is": "ground",
+  "material": "stone",
+  "use": "railing",
+  "form": "card",
+  "widget": "stair railing",
+  "with": ["keep/landing-rim"],
+  "biomes": ["indoor","scaffold","town"],
+  "rooms": "0d 0e 0f 11 12 14 1a 39 5d 5e 60 6e 6f 70 71 72 74 75 77 78 79 7c",
+  "tiles": {
+    "197f0c5e": {"says":"steps, and below them the near rail with half a knob","form":"stairs, card","no":[1846],"game":"front layer, cut across","beside":["e41e90d1","44890c77","38d03fd4"]},
+    "38d03fd4": {"says":"knob on its post in front of the rail, open below the slant","no":[1847],"game":"front layer, hides people, open and shut","beside":["e24ff89d","c6514669","eeb49a04","197f0c5e"]},
+    "4c4ebb1c": {"says":"foot of the far railing, the steps begin below it","form":"card, stairs","no":[1851],"game":"both layers, cut across","beside":["9007df29","44890c77"]},
+    "54a1badd": {"says":"rail with a knob, a bit of the steps behind it","no":[1845],"game":"both layers, open and shut"},
+    "5afde1ca": {"says":"post at the end of a railing: square stepped cap, seen from above, the moulding below it","form":"box","no":[1860],"game":"both layers, open and shut"},
+    "68cca148": {"says":"underside of the stairs between two rails, open below","no":[1849],"game":"front layer, over people, shut"},
+    "8899620a": {"says":"knob on its post before the wall","no":[1852],"game":"back layer, shut"},
+    "9007df29": {"says":"far railing: the rail and a knob on its post, open above the slant","no":[1844],"game":"front layer, hides people, shut","beside":["4c4ebb1c"]},
+    "9c8364b3": {"says":"railing beside steps that run straight down: the pale rail, a knobbed post next to it","no":[1876],"game":"both layers, shut","beside":["d9554aec"]},
+    "c6514669": {"says":"steps, and below them the rail with half a knob","form":"stairs, card","no":[1839],"game":"both layers, cut across","beside":["38d03fd4","44890c77"]},
+    "e24ff89d": {"says":"underside of the flight with a small square block hanging from it, open below","use":"stairs","form":"wall","no":[1848],"game":"front layer, hides people, open and shut","beside":["38d03fd4","e41e90d1"]},
+    "e41e90d1": {"says":"near railing: side of the flight below the rail, carved, a post on it, open below the slant","no":[4355],"game":"front layer, shut","beside":["197f0c5e","e24ff89d"]}
+  }
+}

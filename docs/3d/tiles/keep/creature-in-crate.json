@@ -1,0 +1,17 @@
+{
+  "says": "A small dark creature with two white eyes and a wide pink grin that looks out of a wooden crate, shown on a stage",
+  "is": "sprite",
+  "material": "flesh",
+  "use": "animal",
+  "form": "card",
+  "widget": "creature in a crate",
+  "with": ["common/crate","keep/gathered-curtain"],
+  "biomes": ["indoor"],
+  "rooms": "63",
+  "tiles": {
+    "2f0ae17c": {"says":"other half of the grin, below it the other corner of the crate's top","form":"card, box","no":[5991],"game":"front layer, shut"},
+    "5d8f4980": {"says":"half of the grin, below it one corner of the crate's top","form":"card, box","no":[5990],"game":"front layer, shut"},
+    "96981d4f": {"says":"top of the head with one eye","no":[5985],"game":"front layer, shut"},
+    "d34d6a1b": {"says":"top of the head with the other eye","no":[5986],"game":"front layer, shut"}
+  }
+}

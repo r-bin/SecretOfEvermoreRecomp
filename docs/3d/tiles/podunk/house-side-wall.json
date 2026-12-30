@@ -1,0 +1,19 @@
+{
+  "says": "The side of a house at the end of the row: narrow boards drawn slanting as they run back, glaring on the lit side, dark on the other; upright however it is drawn",
+  "is": "ground",
+  "material": "wood",
+  "use": "wall",
+  "form": "wall",
+  "widget": "town house",
+  "with": ["podunk/shop-front","podunk/striped-awning"],
+  "biomes": ["town"],
+  "rooms": "31",
+  "tiles": {
+    "10d6414a": {"says":"lit side: lower end, the edge of the awning before it","looks":"w","no":[3934],"game":"back layer, open","beside":["619991fa","ccfc0566"]},
+    "211b572f": {"says":"dark side: upper end, cut off on a slant, pavement behind it","looks":"e","no":[4052],"game":"back layer, open","beside":["cce802e9","60b7844c"]},
+    "60b7844c": {"says":"dark side: boards","looks":"e","no":[4055],"game":"back layer, open","beside":["060c5d30","211b572f","cdc61b9f"]},
+    "6631cef9": {"says":"lit side: upper end, cut off on a slant, pavement behind it","looks":"w","no":[3918],"game":"back layer, open","beside":["81089f39","ccfc0566"]},
+    "ccfc0566": {"says":"lit side: boards, a post in the middle","looks":"w","no":[3910],"game":"back layer, open","beside":["6631cef9","10d6414a"]},
+    "cdc61b9f": {"says":"dark side: boards, the edge of the awning before them","looks":"e","no":[4056],"game":"back layer, open","beside":["a6db295f","60b7844c"]}
+  }
+}

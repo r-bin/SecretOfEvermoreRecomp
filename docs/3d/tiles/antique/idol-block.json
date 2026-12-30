@@ -1,0 +1,14 @@
+{
+  "says": "Carved square block of stone as high as a child, standing corner forward, an eye on its slanting top",
+  "is": "fixture",
+  "material": "stone",
+  "use": "statue",
+  "form": "box",
+  "widget": "idol",
+  "biomes": ["indoor"],
+  "rooms": "24 28 29 2d",
+  "tiles": {
+    "48c8eae1": {"says":"diamond-shaped top with the eye, the two faces begin","form":"top, wall","no":[3290],"game":"front layer, hides people, open and shut"},
+    "5bded756": {"says":"carved face and foot","form":"wall","no":[3294],"game":"front layer, shut"}
+  }
+}

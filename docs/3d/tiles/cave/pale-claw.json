@@ -1,0 +1,23 @@
+{
+  "says": "A bent pale bone that grows out of the great backbone on a black root and reaches in over the field: a shin, a sharp knee, a thick knob at its end; two to three tiles wide and high",
+  "is": "fixture",
+  "material": "bone",
+  "use": "remains",
+  "form": "round",
+  "widget": "claw",
+  "with": ["cave/great-backbone","cave/bone-floor"],
+  "biomes": ["scaffold"],
+  "rooms": "16",
+  "tiles": {
+    "051c8734": {"says":"below the upper bar: black hollow, the lower bar beginning","no":[2334],"game":"front layer, open and shut","beside":["bcc8782a","f4e5a671","c18d402a","a1f9a57e"]},
+    "06bdef54": {"says":"foot of the shin on its black root, a thin line running to the backbone","no":[2341],"game":"front layer, shut","beside":["c18d402a","a1f9a57e","f1c5d2a7"]},
+    "0b465249": {"says":"pale rim under the black root, end","form":"level","use":"edge","no":[2314],"game":"front layer, hides people, open and shut","beside":["c18d402a","f1c5d2a7","bcc8782a"]},
+    "211817ae": {"says":"last pale line of the root, open below","form":"cliff","no":[2343],"game":"front layer, hides people, cut across","beside":["f4e5a671","c18d402a"]},
+    "a1f9a57e": {"says":"the knee, where the shin bends into the upper bar","no":[2333],"game":"front layer, hides people, open and shut","beside":["051c8734","06bdef54"]},
+    "bcc8782a": {"says":"upper bar rising from the knee","no":[2326],"game":"front layer, hides people, open and shut","beside":["e7391acc","051c8734","0b465249"]},
+    "c18d402a": {"says":"black root with grey streaks","form":"cliff","no":[2342],"game":"front layer, shut","beside":["051c8734","06bdef54","211817ae","0b465249"]},
+    "e7391acc": {"says":"thick round end of the upper bar","no":[2327],"game":"front layer, hides people, open and shut","beside":["bcc8782a","f4e5a671"]},
+    "f1c5d2a7": {"says":"pale rim under the black root, beginning at the backbone","form":"level","use":"edge","no":[2313],"game":"front layer, hides people, open and shut","beside":["0b465249","06bdef54"]},
+    "f4e5a671": {"says":"thick white end of the lower bar, meeting the upper one","no":[2335],"game":"front layer, open and shut","beside":["e7391acc","051c8734","211817ae"]}
+  }
+}

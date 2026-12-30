@@ -1,0 +1,29 @@
+{
+  "says": "A large picture carved in the pale front of a podium, four by four tiles: three people in long robes, standing side by side in a frame",
+  "is": "ground",
+  "material": "stone",
+  "use": "ornament",
+  "form": "wall",
+  "widget": "relief of three figures",
+  "with": ["antique/moulded-beam","antique/petal-band","jungle/vines"],
+  "biomes": ["town","scaffold"],
+  "rooms": "2b 37",
+  "tiles": {
+    "0b7f2683": {"says":"chest and arm of the middle figure","no":[3668],"game":"back layer, shut","beside":["2e6d25de","274fb5f1","6ffee9b7","68d75123"]},
+    "0fae31fc": {"says":"lower edge: foot and hem of the middle figure","no":[3680],"game":"back layer, shut","beside":["2e6d25de","3f9ba140","d34a3895"]},
+    "274fb5f1": {"says":"head and chest of the left figure, turned to the middle","no":[3667],"game":"back layer, shut","beside":["bcc2cde9","560d2acc","0b7f2683","2ff93ed0"]},
+    "2e6d25de": {"says":"folds of a robe between the middle and the right figure","no":[3674],"game":"back layer, shut","beside":["0b7f2683","2ff93ed0","0fae31fc","4fab1d48"]},
+    "2ff93ed0": {"says":"folds of a robe between the left and the middle figure","no":[3673],"game":"back layer, shut","beside":["2e6d25de","274fb5f1","41e3bd79","3f9ba140"]},
+    "3f9ba140": {"says":"lower edge: feet on the ledge, a chip broken out of the frame","no":[3679],"game":"back layer, shut","beside":["42666e6a","2ff93ed0","0fae31fc"]},
+    "41e3bd79": {"says":"left edge, robe of the left figure from the hip down","no":[3672],"game":"back layer, shut","beside":["bcc2cde9","42666e6a","2ff93ed0"]},
+    "42666e6a": {"says":"lower left corner, hem of a robe on the ledge","no":[3678],"game":"back layer, shut","beside":["41e3bd79","3f9ba140"]},
+    "4fab1d48": {"says":"right edge, robe of the right figure","no":[3675],"game":"back layer, shut","beside":["6ffee9b7","d34a3895","2e6d25de"]},
+    "560d2acc": {"says":"upper edge, worn moulding, dark below it","no":[3662],"game":"back layer, shut","beside":["58f62326","274fb5f1","68d75123"]},
+    "58f62326": {"says":"upper left corner of the frame, dark behind the carving","no":[3661],"game":"back layer, shut","beside":["560d2acc","bcc2cde9"]},
+    "68d75123": {"says":"upper edge, the raised arm of the middle figure","no":[3663],"game":"back layer, shut","beside":["7daf2e22","560d2acc","0b7f2683"]},
+    "6ffee9b7": {"says":"right edge, shoulder of the right figure","no":[3669],"game":"back layer, shut","beside":["4fab1d48","0b7f2683","7daf2e22"]},
+    "7daf2e22": {"says":"upper right corner of the frame","no":[3664],"game":"back layer, shut","beside":["68d75123","6ffee9b7"]},
+    "bcc2cde9": {"says":"left edge, shoulder of the left figure","no":[3666],"game":"back layer, shut","beside":["274fb5f1","41e3bd79","58f62326"]},
+    "d34a3895": {"says":"lower right corner, a foot on the ledge","no":[3681],"game":"back layer, shut","beside":["4fab1d48","0fae31fc"]}
+  }
+}

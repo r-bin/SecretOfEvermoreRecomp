@@ -1,0 +1,14 @@
+{
+  "says": "A leafless shrub, one tile wide, its thick knobby twigs spread like a fan, grey or orange; one walks through it",
+  "is": "decoration",
+  "material": "wood",
+  "use": "undergrowth",
+  "form": "card",
+  "widget": "shrub",
+  "with": ["common/grey-gravel"],
+  "biomes": ["coast"],
+  "rooms": "4f 68",
+  "tiles": {
+    "5b2f3ee7": {"says":"the whole shrub","no":[5320],"game":"front layer, people stand before it, open and shut"}
+  }
+}

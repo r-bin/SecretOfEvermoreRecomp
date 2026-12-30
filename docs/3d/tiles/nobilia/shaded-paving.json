@@ -1,0 +1,17 @@
+{
+  "says": "Paving before the seated beast, darkened by its shadow",
+  "is": "ground",
+  "material": "stone",
+  "use": "floor",
+  "form": "level",
+  "with": ["nobilia/seated-beast","nobilia/carved-border"],
+  "biomes": ["town","desert"],
+  "rooms": "06 08 09 0b 2b 4c",
+  "tiles": {
+    "19a3ad46": {"says":"paving in full shadow, right before the block","no":[800],"game":"back layer, cut across","beside":["eb394823","82bd677e"]},
+    "37c5234b": {"says":"paving where the shadow ends","no":[805],"game":"back layer, open and shut","beside":["82bd677e","eb394823","cc406f7a"]},
+    "82bd677e": {"says":"paving where the shadow ends","no":[804],"game":"back layer, open and shut","beside":["37c5234b","19a3ad46"]},
+    "cc406f7a": {"says":"foot of the steps: shadow, then light paving","no":[1143],"game":"both layers, open and shut","beside":["bf5313eb","37c5234b"]},
+    "eb394823": {"says":"paving in full shadow, right before the block","no":[801],"game":"both layers, open and shut","beside":["19a3ad46","37c5234b","bf5313eb"]}
+  }
+}

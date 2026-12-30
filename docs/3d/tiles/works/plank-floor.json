@@ -1,0 +1,16 @@
+{
+  "says": "Floor of a cabin: narrow boards that run away from the viewer",
+  "is": "ground",
+  "material": "wood",
+  "use": "floor",
+  "form": "level",
+  "with": ["works/plank-wall"],
+  "biomes": ["cave"],
+  "rooms": "30",
+  "tiles": {
+    "1cfd626e": {"says":"boards, the shade ending on a slant","no":[3852],"game":"back layer, open and shut","beside":["4bc2e27d"]},
+    "4bc2e27d": {"says":"boards in deep shade, beside walls and counters","no":[3856],"game":"back layer, open and shut","beside":["1cfd626e"]},
+    "69ce5e6b": {"says":"boards in the light","no":[3850],"game":"back layer, open and shut"},
+    "91e16e0c": {"says":"boards with two rows of dark slots, before a counter","no":[3828],"game":"back layer, open and shut"}
+  }
+}

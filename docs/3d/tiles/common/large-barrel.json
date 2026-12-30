@@ -1,0 +1,15 @@
+{
+  "says": "A large upright barrel, two tiles wide and two high, its lid open to the dark inside, broad pale metal hoops round the staves; one half mirrored",
+  "is": "decoration",
+  "material": "wood",
+  "use": "container",
+  "form": "round",
+  "widget": "barrel",
+  "with": ["common/barrel"],
+  "biomes": ["indoor"],
+  "rooms": "63 77",
+  "tiles": {
+    "a9d55515": {"says":"upper half: rim of the open lid, the upper hoop","no":[5962],"game":"front layer, shut","beside":["c4570d4c"]},
+    "c4570d4c": {"says":"lower half: lower hoop, rounded foot; alone it is a tub","no":[5967],"game":"front layer, open and shut","beside":["a9d55515"]}
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "says": "The dark far behind an empty lot and behind an open door: black above, grainy dark grey further down",
+  "is": "ground",
+  "material": "nothing",
+  "use": "void",
+  "form": "far",
+  "with": ["podunk/wire-fence","podunk/padded-door"],
+  "biomes": ["town"],
+  "rooms": "32",
+  "tiles": {
+    "0e789437": {"says":"nearly black, a few grains","no":[4168],"game":"back layer, open","beside":["d5d631b8"]},
+    "a6c9e6b4": {"says":"dark grey, lowest part","no":[4173],"game":"back layer, open","beside":["d5d631b8"]},
+    "d5d631b8": {"says":"very dark, grains changing over to grey","no":[4172],"game":"back layer, open","beside":["a6c9e6b4","0e789437"]}
+  }
+}

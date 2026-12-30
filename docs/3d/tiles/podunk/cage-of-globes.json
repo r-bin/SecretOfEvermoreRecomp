@@ -1,0 +1,29 @@
+{
+  "says": "A large round cage of dark ribs with glowing globes and rings in and around it, on the bracket in the middle of the balcony",
+  "is": "fixture",
+  "material": "metal",
+  "use": "light",
+  "form": "ball",
+  "widget": "cage of globes",
+  "with": ["podunk/mansion-balcony","podunk/mansion-cornice"],
+  "biomes": ["town","indoor"],
+  "rooms": "02 03 14 15",
+  "tiles": {
+    "06b1542f": {"says":"right side, outer ribs","no":[398],"game":"front layer, hides people, open","beside":["f5e83b5f","7fe30f15","edc13fa4"]},
+    "1633f174": {"says":"upper middle, ribs run together","no":[389],"game":"front layer, hides people, open","beside":["edc13fa4","f5e83b5f","5bc73599"]},
+    "1aa4302d": {"says":"large glowing globe at the bottom","material":"light","no":[411],"game":"front layer, hides people, open and shut","beside":["365df7c1","c8d8818d","37d0ee56","67235e7f"]},
+    "3255ccea": {"says":"left side, a small light on a rib","no":[395],"game":"front layer, hides people, open and shut","beside":["6ecfe133","6b04544d","bb817821"]},
+    "365df7c1": {"says":"glowing ring round a light, in front of the ribs","material":"light","no":[405],"game":"front layer, hides people, open and shut","beside":["f5e83b5f","7fe30f15","1aa4302d","cf033230"]},
+    "37d0ee56": {"says":"bottom, ribs close together","no":[410],"game":"front layer, hides people, open and shut","beside":["cf033230","1aa4302d","67235e7f"]},
+    "5bc73599": {"says":"upper left, with the small light at the top","no":[388],"game":"front layer, hides people, open","beside":["bb817821","6ecfe133","1633f174"]},
+    "6b04544d": {"says":"left side lower down, a globe at the rim","no":[403],"game":"front layer, hides people, open and shut","beside":["3255ccea","cf033230"]},
+    "6ecfe133": {"says":"ribs left of the middle, one sees through between them","no":[396],"game":"front layer, hides people, open","beside":["3255ccea","cf033230","5bc73599","f5e83b5f"]},
+    "7fe30f15": {"says":"right side lower down, two small lights","no":[406],"game":"front layer, hides people, open and shut","beside":["06b1542f","365df7c1","c8d8818d"]},
+    "bb817821": {"says":"upper left, only the first bend of a rib","no":[387],"game":"front layer, hides people, open","beside":["5bc73599","3255ccea"]},
+    "c59ed28f": {"says":"lower left, the last bend with a bit of a globe","no":[409],"game":"back layer, open"},
+    "c8d8818d": {"says":"bottom right, the last curve and the globe's rim","no":[412],"game":"front layer, hides people, open and shut","beside":["7fe30f15","1aa4302d","dd6288b9"]},
+    "cf033230": {"says":"lower left, gaps between the ribs","no":[404],"game":"front layer, hides people, open and shut","beside":["6ecfe133","6b04544d","37d0ee56","365df7c1"]},
+    "edc13fa4": {"says":"glowing globe at the upper right","material":"light","no":[390],"game":"front layer, hides people, open","beside":["1633f174","06b1542f"]},
+    "f5e83b5f": {"says":"ribs right of the middle, brightly lit","no":[397],"game":"front layer, hides people, open","beside":["06b1542f","365df7c1","1633f174","6ecfe133"]}
+  }
+}

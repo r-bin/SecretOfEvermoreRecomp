@@ -1,0 +1,27 @@
+{
+  "says": "Floor of bone that has fallen away: broken rows with frayed teeth on both sides of a gap over the chasm; nobody gets across any more",
+  "is": "ground",
+  "material": "bone",
+  "use": "edge",
+  "form": "level",
+  "widget": "crumbling floor",
+  "with": ["cave/bone-floor"],
+  "biomes": ["scaffold"],
+  "rooms": "16",
+  "tiles": {
+    "0139f52b": {"says":"southern side of the gap, loose tips of teeth, a light corner of the row below","no":[2387],"game":"both layers, over people, shut"},
+    "1c34b96b": {"says":"side of a narrow gap, broken end at the right","no":[2377],"game":"front layer, over people, shut"},
+    "22188361": {"says":"southern side of the gap, loose tips of teeth","no":[2388],"game":"both layers, over people, shut"},
+    "235ce6cb": {"says":"northern side of the gap, last loose ends of teeth","no":[2383],"game":"both layers, over people, shut"},
+    "3c35f03b": {"says":"side of a wide gap, torn end at the right, loose chips","no":[2381],"game":"front layer, over people, shut"},
+    "51400165": {"says":"northern side of the gap, teeth hanging over it, right half","no":[2376],"game":"both layers, over people, shut"},
+    "71fd43eb": {"says":"northern side of the gap, teeth hanging over it, left half","no":[2375],"game":"both layers, over people, shut"},
+    "7fc77997": {"says":"side of a wide gap, frayed end at the right, a dark round bite","no":[2373],"game":"both layers, over people, shut"},
+    "98034f67": {"says":"side of a wide gap, frayed end at the left","no":[2386],"game":"front layer, over people, shut"},
+    "99602c9a": {"says":"side of a wide gap, frayed end at the right","no":[2385],"game":"front layer, over people, shut"},
+    "bcf8ca33": {"says":"side of a wide gap, torn end at the left, loose chips","no":[2382],"game":"front layer, over people, shut"},
+    "cee6e812": {"says":"side of a narrow gap, row broken off on a slant, black below","no":[2374],"game":"both layers, over people, shut"},
+    "f7f31cee": {"says":"northern side of the gap, loose splinters","no":[2384],"game":"both layers, over people, shut"},
+    "fcf4d11d": {"says":"side of a narrow gap, broken end at the left, black cracks","no":[2378],"game":"front layer, over people, shut"}
+  }
+}

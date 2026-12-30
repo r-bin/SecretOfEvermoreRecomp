@@ -1,0 +1,18 @@
+{
+  "says": "Inner wall of a cabin: rough level boards one above the other, black joints between them, lost in darkness above",
+  "is": "ground",
+  "material": "wood",
+  "use": "wall",
+  "form": "wall",
+  "with": ["works/plank-wall-top","works/plank-floor"],
+  "biomes": ["cave","coast"],
+  "rooms": "30 68",
+  "tiles": {
+    "53f78518": {"says":"lowest boards, their ends at the corner of the room","no":[3829],"game":"back layer, shut"},
+    "5eb2b467": {"says":"topmost boards, all but lost in the dark; on the wreck the shadow under its gallery","no":[3821],"game":"back layer, shut","beside":["b41e7840","70b7b5bd","b6ccfd4b"]},
+    "b41e7840": {"says":"boards in the upper part, still dark","no":[3825],"game":"back layer, shut","beside":["e8f432fd","5eb2b467"]},
+    "b5d609e8": {"says":"boards in the light, a black joint between them; the stern of the wreck is made of them too","no":[3833],"game":"back layer, shut","beside":["e8f432fd"]},
+    "d9f04809": {"says":"boards with a paler strip set round them, all but hidden behind the carved front of the ship's cabin","no":[6267],"game":"back layer, shut"},
+    "e8f432fd": {"says":"boards in the light, short joints and black cracks; the stern of the wreck is made of them too","no":[3830],"game":"back layer, shut","beside":["b5d609e8","b41e7840"]}
+  }
+}

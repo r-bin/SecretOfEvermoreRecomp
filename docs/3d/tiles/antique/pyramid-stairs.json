@@ -1,0 +1,22 @@
+{
+  "says": "Long straight stairs up the front of a great pyramid, four tiles wide: worn grey steps, two to a tile, between smooth cheeks",
+  "is": "ground",
+  "material": "stone",
+  "use": "stairs",
+  "form": "stairs",
+  "widget": "stairs",
+  "with": ["antique/pyramid-front"],
+  "biomes": ["desert"],
+  "rooms": "06",
+  "tiles": {
+    "213fa7e2": {"says":"uppermost step with its cheek, the corner open, left half, on the front layer","no":[788],"game":"front layer, people stand before it, cut across"},
+    "2dcfb4ee": {"says":"two steps, middle","no":[769],"game":"back layer, open, climbs","beside":["73655a11","e886060a","6ecb0b08"]},
+    "4a3c9479": {"says":"only the last corner of a cheek that reaches into the sand, on the front layer","no":[772],"game":"front layer, cut across"},
+    "6ecb0b08": {"says":"smooth cheek, steps beginning beside it, left half","no":[778],"game":"back layer, shut","beside":["7db5045a","2dcfb4ee"]},
+    "73655a11": {"says":"one lit step between two dark ones, middle","no":[777],"game":"back layer, open, climbs","beside":["2dcfb4ee","92f4d9ba","7db5045a"]},
+    "7db5045a": {"says":"smooth cheek, steps beginning beside it, left half","no":[786],"game":"back layer, shut","beside":["6ecb0b08","73655a11"]},
+    "92f4d9ba": {"says":"steps ending at a rough cheek, right half","no":[776],"game":"back layer, shut","beside":["e886060a","73655a11"]},
+    "c55b6772": {"says":"uppermost step with its cheek, the corner open, right half, on the front layer","no":[780],"game":"front layer, people stand before it, cut across"},
+    "e886060a": {"says":"steps ending at a rough cheek, right half","no":[768],"game":"back layer, shut","beside":["92f4d9ba","2dcfb4ee"]}
+  }
+}

@@ -546,6 +546,7 @@ float M3dWorldLevelOn(const M3dWorld *w, int x, int row, int plane)
     const int inside = x >= 0 && row >= 0 && x < w->w && row < w->h, passage = inside && w->collision[(row >> 4) * w->cells_w + (x >> 4)] & 0x40;
     if (plane >= 0 && inside && (passage || !RampAt(w->room, x / kM3dNode, row / kM3dNode)))      /* a ramp, unless one passes beneath it */
         for (const M3dRough *l; (l = M3dRoughOf(w->room, &next));) if (l->kind == kRoughPlane && l->colours == plane && Covers(w, l, x / kM3dNode, row / kM3dNode)) return l->v;
+    if (plane >= 0 && plane < 4 && inside && w->own[plane]) return w->own[plane][row / kM3dNode * w->nodes_w + x / kM3dNode];
     return M3dWorldLevel(w, x, row);
 }
 

@@ -1,0 +1,16 @@
+{
+  "says": "White hens with a red comb that peck between the stalls or sit on baskets and carts, painted; they move",
+  "is": "sprite",
+  "material": "flesh",
+  "use": "animal",
+  "form": "card",
+  "widget": "hen",
+  "with": ["nobilia/cobbles","nobilia/straw"],
+  "biomes": ["town"],
+  "rooms": "0a 1c",
+  "tiles": {
+    "209d1760": {"says":"last bit of a hen beside the next tile","no":[1500],"game":"both layers, open, moves"},
+    "8fd93ebe": {"says":"hen bent down to peck, tail raised","no":[1501,2862],"game":"front layer, over people, shut, moves","beside":["6abe9169","921c8145"]},
+    "b7c50be4": {"says":"hen standing upright","no":[1350],"game":"front layer, over people, shut, moves","beside":["a7b537c5"]}
+  }
+}

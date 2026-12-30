@@ -1,0 +1,14 @@
+{
+  "says": "A small round tub of wooden staves with water in it, one tile large, seen a little from above",
+  "is": "decoration",
+  "material": "wood",
+  "use": "container",
+  "form": "round",
+  "widget": "tub",
+  "with": ["keep/anvil","keep/board-floor"],
+  "biomes": ["indoor"],
+  "rooms": "63 7d",
+  "tiles": {
+    "78d1c840": {"says":"the whole tub: rim, water with a glint, staves in front","no":[5974],"game":"front layer, shut"}
+  }
+}

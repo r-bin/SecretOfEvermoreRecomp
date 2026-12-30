@@ -1,0 +1,16 @@
+{
+  "says": "A heavy stone ledge under the lit window, three tiles wide, carried by three round-bellied jars, each on a square foot",
+  "is": "decoration",
+  "material": "stone",
+  "use": "furniture",
+  "form": "round",
+  "widget": "clay pot on a stand",
+  "with": ["station/passage-window","nobilia/violet-carpet"],
+  "biomes": ["indoor"],
+  "rooms": "4d",
+  "tiles": {
+    "30b1fc81": {"says":"round-bellied jar with a ringed neck and foot","no":[5276],"game":"front layer, open","beside":["3bdf2361"]},
+    "3bdf2361": {"says":"the ledge: a narrow lit top edge, a grey front with small dots, darkness below","form":"top, wall","no":[5273],"game":"front layer, open","beside":["30b1fc81"]},
+    "5d283867": {"says":"square foot under a jar, open below","form":"box","no":[5279],"game":"back layer, over people, open"}
+  }
+}

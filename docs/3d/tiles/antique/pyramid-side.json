@@ -1,0 +1,24 @@
+{
+  "says": "Sides of a great stepped pyramid: even stone with fine grains and thin upright lines, light in the west, dark brown in the east; they lean in evenly up to the edge of the next step",
+  "is": "ground",
+  "material": "stone",
+  "use": "wall",
+  "form": "bank",
+  "looks": "e",
+  "widget": "pyramid",
+  "with": ["antique/pyramid-front"],
+  "biomes": ["desert"],
+  "rooms": "06",
+  "tiles": {
+    "06dc4133": {"says":"light side","looks":"w","no":[781],"game":"back layer, shut"},
+    "08947fe1": {"says":"upper edge of the dark side, falling on a slant, open above","no":[810],"game":"front layer, open and shut","beside":["4d54cc5a"]},
+    "4622a375": {"says":"light side, the front just beginning","looks":"w","no":[789],"game":"back layer, shut"},
+    "4d54cc5a": {"says":"upper edge of the dark side, only its last corner","no":[811],"game":"front layer, open and shut","beside":["08947fe1"]},
+    "6c54def7": {"says":"dark side","no":[815],"game":"back layer, shut"},
+    "774d780b": {"says":"dark side, a corner of the front beside it","no":[821],"game":"back layer, shut","beside":["1f6b984c"]},
+    "843f2c80": {"says":"light side, right beside the front","looks":"w","no":[766],"game":"back layer, shut"},
+    "88f7a38e": {"says":"light side, a corner of the front in one lower corner","looks":"w","no":[782],"game":"back layer, shut","beside":["400ade1d"]},
+    "92877f0b": {"says":"upper edge of the light side, rising on a slant, open above","looks":"w","no":[774],"game":"front layer, open and shut","beside":["9b694fd4"]},
+    "9b694fd4": {"says":"upper edge of the light side, only its last corner","looks":"w","no":[773],"game":"front layer, open and shut","beside":["92877f0b"]}
+  }
+}

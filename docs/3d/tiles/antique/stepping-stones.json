@@ -1,0 +1,41 @@
+{
+  "says": "Round stone drums, two tiles wide, standing in a canal one before the other: one steps on them to cross. Some lie under the water, seen only as a dull blue shape, until they come up",
+  "is": "ground",
+  "material": "stone",
+  "use": "bridge",
+  "form": "top",
+  "widget": "stepping stones",
+  "with": ["antique/canal","common/water-rings"],
+  "biomes": ["indoor"],
+  "rooms": "55",
+  "tiles": {
+    "3bf9d155": {"says":"sunken drum before the canal's wall: the rim of its top shines through the water, other half","is":"fixture","use":"water","form":"water","no":[5560],"game":"back layer, open and shut, moves"},
+    "7b286eac": {"says":"level round top, other half, its pale rim and a little of the side below","no":[5519],"game":"front layer, people stand before it, open and shut","beside":["818b447d","8455ec02"]},
+    "818b447d": {"says":"level round top, one half, its pale rim and a little of the side below","no":[5518],"game":"front layer, people stand before it, open and shut","beside":["7b286eac","c8f539c2"]},
+    "8455ec02": {"says":"side of the drum below the top, other half","form":"round","no":[5578],"game":"both layers, open and shut, moves","beside":["7b286eac","c8f539c2"]},
+    "85410c69": {"says":"sunken drum under the water: its side, only a dark outline","is":"fixture","use":"water","form":"water","no":[5572],"game":"both layers, shut, moves"},
+    "8e37da8b": {"says":"sunken drum under the water: round top, other half","is":"fixture","use":"water","form":"water","no":[5566],"game":"both layers, people stand before it, shut, moves"},
+    "c6b916ed": {"says":"sunken drum under the water: its side, only a dark outline, other half","is":"fixture","use":"water","form":"water","no":[5569],"game":"both layers, over people, shut, moves","beside":["c8f539c2"]},
+    "c8f539c2": {"says":"side of the drum below the top, one half","form":"round","no":[5575],"game":"both layers, open and shut, moves","beside":["818b447d","c6b916ed","8455ec02"]},
+    "c97d7232": {"says":"sunken drum before the canal's wall: the rim of its top shines through the water, one half","is":"fixture","use":"water","form":"water","no":[5557],"game":"back layer, open and shut, moves"},
+    "e1649eb3": {"says":"sunken drum under the water: round top, one half","is":"fixture","use":"water","form":"water","no":[5563],"game":"both layers, over people, shut, moves"}
+  },
+  "frames": {
+    "0dfb9fb3": "8455ec02",
+    "0ef65b6f": "c8f539c2",
+    "13a9d94e": "c6b916ed",
+    "13f1b1fd": "c8f539c2",
+    "178ab46a": "c6b916ed",
+    "1a0d8ed4": "e1649eb3",
+    "2466a94a": "3bf9d155",
+    "29813019": "8e37da8b",
+    "403444a0": "3bf9d155",
+    "57101640": "e1649eb3",
+    "7eeedf6b": "8e37da8b",
+    "9302f7c9": "85410c69",
+    "ac880bf4": "8455ec02",
+    "b0947f50": "c97d7232",
+    "b3262c86": "c97d7232",
+    "c25128a8": "85410c69"
+  }
+}

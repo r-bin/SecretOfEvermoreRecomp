@@ -1,0 +1,23 @@
+{
+  "says": "A frame of dark oak carved with curls, tendrils and rows of leaves, four tiles wide, round a door or an arch in houses; the stern gallery and the cabin of a wreck are made of the same pieces",
+  "is": "ground",
+  "material": "wood",
+  "use": "ornament",
+  "form": "wall",
+  "widget": "carved frame",
+  "with": ["works/ship-hull","ebon/timber-frame","keep/plank-door"],
+  "biomes": ["town","indoor","coast"],
+  "rooms": "62 63 68 7b 7c 7d",
+  "tiles": {
+    "0005da7e": {"says":"upper corner of the arch over a door or a curtain, open below it","use":"door","form":"opening","no":[5977],"game":"front layer, hides people, shut"},
+    "12ade14c": {"says":"post beside the opening in the shade: a curl, a row of leaves begins; also turned over","no":[5923],"game":"both layers, over people, shut","beside":["9bc00bab"]},
+    "28b70c0a": {"says":"upper outer corner, rounded off, a curl","no":[5907],"game":"both layers, over people, shut","beside":["79766084","fbe1ee72"]},
+    "515caf7d": {"says":"end of the frieze: a large bow in a dark rounded corner","no":[5915],"game":"both layers, over people, shut"},
+    "5d38d842": {"says":"frieze of leaves and tendrils, one half, its middle at the side","no":[5916],"game":"both layers, shut"},
+    "79766084": {"says":"post beside the opening: a curl, a row of leaves begins, the arch springs from it","no":[5913],"game":"both layers, over people, shut","beside":["28b70c0a","8983435f"]},
+    "8983435f": {"says":"inner curve of the arch, open below it; on the wreck, turned over, the pointed bracket under its gallery","use":"door","form":"hang","is":"canopy","no":[5914],"game":"front layer, hides people, open and shut","beside":["a7b537c5","79766084"]},
+    "9bc00bab": {"says":"post beside the opening, a hanging row of leaves on dark ground","no":[5930],"game":"both layers, shut","beside":["12ade14c"]},
+    "b3b42f4d": {"says":"post beside the opening or alone in the wall, a hanging row of leaves in the light","no":[5921],"game":"both layers, shut"},
+    "fbe1ee72": {"says":"crown of leaves and curls over the middle, one half","no":[5908],"game":"both layers, over people, shut","beside":["28b70c0a"]}
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "says": "A small ringed lamp of glowing pale green glass on the inner wall of one basin; its light flickers",
+  "is": "decoration",
+  "material": "glass",
+  "use": "light",
+  "form": "wall",
+  "with": ["works/pipe-basin"],
+  "biomes": ["volcano"],
+  "rooms": "3d",
+  "tiles": {
+    "a46dc374": {"says":"the lamp, a clamp above it, a dot of light at each corner","no":[4499],"game":"front layer, over people, shut, moves"}
+  },
+  "frames": {
+    "478bd879": "a46dc374"
+  }
+}

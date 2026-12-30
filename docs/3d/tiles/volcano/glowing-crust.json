@@ -1,0 +1,16 @@
+{
+  "says": "Black crust over lava, a net of glowing red cracks in it; level ground one walks on, also the ground far below pipes",
+  "is": "ground",
+  "material": "rock",
+  "use": "floor",
+  "form": "level",
+  "with": ["volcano/lava","volcano/cracked-rock-floor","volcano/scaled-cliff"],
+  "biomes": ["scaffold","volcano","indoor","picture","swamp"],
+  "rooms": "16 3b 3c 3d 3f 49 52 67",
+  "tiles": {
+    "15060206": {"says":"one ring of cracks round a black plate","no":[2337],"game":"back layer, open and shut","beside":["93afd49a","3647974c"]},
+    "3647974c": {"says":"ring of cracks, a bright one at the side","no":[2336],"game":"back layer, open and shut","beside":["cd477b1c","15060206"]},
+    "93afd49a": {"says":"cracks forking, a bright one on a slant","no":[2329],"game":"back layer, open and shut","beside":["cd477b1c","15060206"]},
+    "cd477b1c": {"says":"cracks meeting in a bright knot","no":[2328],"game":"back layer, open and shut","beside":["93afd49a","3647974c"]}
+  }
+}

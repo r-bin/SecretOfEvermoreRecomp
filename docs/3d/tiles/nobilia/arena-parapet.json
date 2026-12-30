@@ -1,0 +1,27 @@
+{
+  "says": "The low walls that part one tier of the arena's stands from the next: a pale rail, short posts and arches below it, gates and a gabled house in them",
+  "is": "ground",
+  "material": "stone",
+  "use": "wall",
+  "form": "wall",
+  "with": ["nobilia/arena-stands","nobilia/arena-faces"],
+  "biomes": ["town"],
+  "rooms": "1d",
+  "tiles": {
+    "05d0803e": {"says":"upper wall: rail, a small round arch between two posts","no":[2898],"game":"front layer, over people, shut","beside":["d661fe21","4f16deca","2e49ce20","a52412f1"]},
+    "08f3ed5f": {"says":"gate in the lowest wall: post at the other side, black inside, a head before it","use":"door","form":"opening","no":[2918],"game":"both layers, shut","beside":["22a3efa9","d086d90c"]},
+    "1dd7ecfd": {"says":"gabled roof of the small house in the middle of the upper wall, one half","use":"roof","form":"box","no":[2874],"game":"front layer, over people, shut","beside":["d661fe21","2e49ce20"]},
+    "22a3efa9": {"says":"gate in the lowest wall: post at one side, black inside, a head before it","use":"door","form":"opening","no":[2922],"game":"both layers, shut","beside":["08f3ed5f","d086d90c"]},
+    "4f16deca": {"says":"last post of the upper wall, its rail beginning","no":[2897],"game":"front layer, over people, shut","beside":["52a427d1","98bf39c3","05d0803e"]},
+    "4f3c99d8": {"says":"lowest wall: violet rail on small blocks, thin mouldings below","no":[2911],"game":"front layer, over people, shut","beside":["b4948b8a"]},
+    "52a427d1": {"says":"end of the upper wall running out into the crowd, its rail nearly level","no":[2896],"game":"front layer, over people, shut","beside":["c1ddd371","4f16deca","6cef2d88"]},
+    "67848b0d": {"says":"the middle wall's dark side bending away, the crowd above it","form":"bank, wall","no":[2869],"game":"front layer, over people, shut","beside":["d13f18ea","88aeb420"]},
+    "88aeb420": {"says":"dark side of the middle wall, the crowd in the corner below it","form":"wall, bank","no":[2875],"game":"front layer, over people, shut","beside":["67848b0d","f22f30eb"]},
+    "9e70baa3": {"says":"middle wall: two lit rails, half of a post, a short bar below","no":[2895],"game":"front layer, over people, shut","beside":["ae7209fb","5556922a","c569e8f1"]},
+    "ae7209fb": {"says":"middle wall: two lit rails, beside them half of a post","no":[2881],"game":"front layer, over people, shut","beside":["9e70baa3","c569e8f1","d13f18ea","751525d9"]},
+    "c266c0f8": {"says":"dark face of the lowest wall, the first head of the crowd before its foot","form":"wall","no":[2912],"game":"back layer, shut","beside":["5f0c76c4","699918db"]},
+    "d086d90c": {"says":"gate in the lowest wall: carved post and lintel with a fringe, one half","use":"door","form":"opening","no":[2917],"game":"front layer, over people, shut","beside":["8f750f68","08f3ed5f","22a3efa9"]},
+    "d13f18ea": {"says":"middle wall where it starts to bend, dark face below","no":[2870],"game":"front layer, over people, shut","beside":["67848b0d","f22f30eb","ae7209fb"]},
+    "d661fe21": {"says":"front of the small house, one half: a green cloth, a pale pillar on its base","no":[2880],"game":"front layer, over people, shut","beside":["1dd7ecfd","cafe82cb","05d0803e"]}
+  }
+}

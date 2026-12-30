@@ -1,0 +1,15 @@
+{
+  "says": "Pale metal grating with level slots, two tiles wide: mostly the raised top of partition walls and boxes, which hides the feet of who walks behind, elsewhere a floor or a landing",
+  "is": "ground",
+  "material": "metal",
+  "use": "floor",
+  "form": "top, level",
+  "widget": "grating",
+  "with": ["station/plate-floor"],
+  "biomes": ["indoor","scaffold","coast","cave"],
+  "rooms": "00 42 43 44 45 46 47 48 49 4a 54 68 74 7e",
+  "tiles": {
+    "9abc7706": {"says":"left half, three slots across","no":[24],"game":"both layers, open and shut","beside":["e4bae55e"]},
+    "e4bae55e": {"says":"right half, three slots across","no":[25],"game":"both layers, open and shut","beside":["9abc7706"]}
+  }
+}

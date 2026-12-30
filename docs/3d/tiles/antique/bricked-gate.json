@@ -1,0 +1,21 @@
+{
+  "says": "Rows of small rough stones that wall up a gate between two pillars, two tiles high, in the shade of the lintel; they burst and fall to the ground, then the gate is open",
+  "is": "fixture",
+  "material": "stone",
+  "use": "wall",
+  "form": "wall",
+  "widget": "gate",
+  "with": ["antique/gate-pillar","common/dust-cloud","ebon/stone-footing"],
+  "biomes": ["indoor"],
+  "rooms": "55 56 57",
+  "tiles": {
+    "094a0a99": {"says":"upper rows in the shade, at the edge of the gate","no":[5490],"game":"back layer, over people, open and shut","beside":["67a728f0"]},
+    "6396ac06": {"says":"middle rows, at the edge of the gate, dark beside it","no":[5592],"game":"back layer, shut","beside":["fa694e24","d34b13cb"]},
+    "67a728f0": {"says":"upper rows in the shade, middle","no":[5491],"game":"back layer, over people, open and shut","beside":["094a0a99"]},
+    "7df01c16": {"says":"burst: broken upper edge of the lowest rows, dark behind, middle","no":[5524],"game":"back layer, over people, open and shut"},
+    "aa4a2ab7": {"says":"burst: broken upper edge of the lowest rows, dark behind, at the edge of the gate","no":[5523],"game":"back layer, over people, open and shut"},
+    "d8d49cd6": {"says":"bursting: ragged upper edge of what still stands, open above","no":[5528],"game":"front layer, hides people, open and shut"},
+    "e3e3571b": {"says":"bursting: single stones that fall, gaps between them","use":"rubble","form":"card","no":[5529],"game":"front layer, open and shut"},
+    "fa694e24": {"says":"middle rows","no":[5594],"game":"back layer, shut","beside":["6396ac06"]}
+  }
+}

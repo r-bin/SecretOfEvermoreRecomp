@@ -1,0 +1,21 @@
+{
+  "says": "Traders who stand behind the counters of the market, painted: hooded women, a woman with a tall blue head-cloth, an old man with a white beard, a man in green",
+  "is": "sprite",
+  "material": "cloth",
+  "use": "person",
+  "form": "card",
+  "with": ["nobilia/plank-counter"],
+  "biomes": ["town"],
+  "rooms": "0a",
+  "tiles": {
+    "0392d004": {"says":"woman in profile, face, veil and shoulders","no":[1420],"game":"front layer, over people, shut","beside":["a4848fde"]},
+    "1b313bcd": {"says":"hooded woman who stands in the open, hem of the robe and feet","no":[1390],"game":"front layer, over people, shut"},
+    "3e208a0d": {"says":"man with a green shirt, only the edge of his shoulder","no":[1416],"game":"front layer, over people, shut","beside":["a9162f5f"]},
+    "4d5af189": {"says":"hooded woman, face and folded arms","no":[1452],"game":"front layer, over people, shut","beside":["6acdf6aa","feedfc02"]},
+    "6acdf6aa": {"says":"hooded woman, point of the pale blue hood","no":[1447],"game":"front layer, over people, shut","beside":["4d5af189"]},
+    "8d839902": {"says":"old man in profile, only the top of his bald head","no":[1412],"game":"front layer, over people, shut","beside":["b04d266b"]},
+    "a4848fde": {"says":"woman in profile, top of her wound blue head-cloth","no":[1413],"game":"front layer, over people, shut","beside":["0392d004"]},
+    "a9162f5f": {"says":"man with long red hair and a green shirt, face and chest","no":[1415],"game":"front layer, over people, shut","beside":["3e208a0d"]},
+    "b04d266b": {"says":"old man in profile, white beard and shoulders","no":[1419],"game":"front layer, over people, shut","beside":["8d839902","56d544b2"]}
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "says": "Dark two-winged front door with panels, under the storey that juts out: only its lowest strip shows",
+  "is": "ground",
+  "material": "wood",
+  "use": "door",
+  "form": "opening",
+  "widget": "mansion",
+  "with": ["podunk/twin-figures","podunk/mansion-terrace"],
+  "biomes": ["town"],
+  "rooms": "02 03",
+  "tiles": {
+    "2e32912c": {"says":"inner half of a wing with its panel","no":[466],"game":"back layer, open","beside":["696636d5"]},
+    "696636d5": {"says":"outer half of a wing with the post","no":[465],"game":"back layer, open","beside":["2e32912c"]},
+    "e0226013": {"says":"outer half of a wing with the post, by night","no":[374],"game":"back layer, open","beside":["e03ad713"]},
+    "e03ad713": {"says":"inner half of a wing with its panel, by night","no":[375],"game":"back layer, open","beside":["e0226013"]}
+  }
+}

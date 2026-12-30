@@ -1,0 +1,17 @@
+{
+  "says": "A long counter of grey wood in a shop or inn, nobody gets behind it",
+  "is": "decoration",
+  "material": "wood",
+  "use": "furniture",
+  "form": "top",
+  "widget": "counter",
+  "with": ["keep/shopkeeper"],
+  "biomes": ["indoor"],
+  "rooms": "0c",
+  "tiles": {
+    "1885e6f0": {"says":"level top, its end","no":[1720],"game":"both layers, shut","beside":["24c8ac03","9cd5f724"]},
+    "24c8ac03": {"says":"front: light edge of the top, dark boards below, its end","form":"wall","no":[1725],"game":"both layers, shut","beside":["1885e6f0","fd71b676"]},
+    "9cd5f724": {"says":"level top with grain","no":[1721],"game":"both layers, shut","beside":["fd71b676","1885e6f0"]},
+    "fd71b676": {"says":"front: light edge of the top, dark boards below","form":"wall","no":[1726],"game":"both layers, shut","beside":["9cd5f724","24c8ac03"]}
+  }
+}

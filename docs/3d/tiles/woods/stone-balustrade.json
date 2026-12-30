@@ -1,0 +1,16 @@
+{
+  "says": "A low balustrade of pale stone along a bridge: a thick rounded rail on short turned balusters, one looks through between them",
+  "is": "ground",
+  "material": "stone",
+  "use": "railing",
+  "form": "card",
+  "widget": "balustrade",
+  "biomes": ["garden"],
+  "rooms": "19",
+  "tiles": {
+    "1d781a39": {"says":"the rail, straight","no":[2694],"game":"front layer, open and shut","beside":["e0898d61","4ed0afaf"]},
+    "4ed0afaf": {"says":"end of the rail, rolled up like a snail","no":[2699],"game":"front layer, open and shut","beside":["a065c6be","1d781a39"]},
+    "a065c6be": {"says":"under the rolled end: the first half baluster","no":[2703],"game":"front layer, cut across","beside":["4ed0afaf","e0898d61"]},
+    "e0898d61": {"says":"two balusters, open between them","no":[2695],"game":"front layer, cut across","beside":["1d781a39","a065c6be"]}
+  }
+}

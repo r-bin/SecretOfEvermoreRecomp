@@ -1,0 +1,15 @@
+{
+  "says": "A brass telescope on a wooden stand with three legs",
+  "is": "decoration",
+  "material": "metal",
+  "use": "machine",
+  "form": "card",
+  "widget": "telescope",
+  "biomes": ["indoor"],
+  "rooms": "14",
+  "tiles": {
+    "06483beb": {"says":"slanting brass tube","no":[2248],"game":"front layer, shut","beside":["f02e3549"]},
+    "efcd2359": {"says":"ends of the legs on the floor","material":"wood","no":[2258],"game":"front layer, cut across","beside":["f02e3549"]},
+    "f02e3549": {"says":"joint and upper legs","material":"wood","no":[2254],"game":"front layer, shut","beside":["06483beb","efcd2359"]}
+  }
+}

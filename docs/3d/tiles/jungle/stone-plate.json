@@ -1,0 +1,27 @@
+{
+  "says": "A flat plate of grey stone let into the ground, two tiles wide; some crack and shine when something happens",
+  "is": "ground",
+  "material": "stone",
+  "use": "floor",
+  "form": "level",
+  "widget": "stone plate",
+  "with": ["jungle/grey-rock-top"],
+  "biomes": ["jungle"],
+  "rooms": "69",
+  "tiles": {
+    "44957b77": {"says":"plate with bright cracks that flicker, left half","no":[6391],"game":"front layer, people stand before it, open and shut, moves"},
+    "57f9828c": {"says":"rounded plate in mossy earth, left half","no":[6318],"game":"back layer, open and shut","beside":["914afa0e"]},
+    "914afa0e": {"says":"rounded plate in mossy earth, right half","no":[6319],"game":"back layer, open and shut","beside":["57f9828c"]},
+    "9747b2fb": {"says":"sunk plate in rock, left half","no":[6321],"game":"both layers, open, only after a change","beside":["a439bc62"]},
+    "a439bc62": {"says":"sunk plate in rock, right half","no":[6322],"game":"both layers, open, only after a change","beside":["9747b2fb"]},
+    "cb917618": {"says":"plate with bright cracks that flicker, right half","no":[6395],"game":"front layer, people stand before it, open and shut, moves"}
+  },
+  "frames": {
+    "06a8dea0": "44957b77",
+    "2705e6de": "cb917618",
+    "313b29e5": "cb917618",
+    "612b3387": "44957b77",
+    "8c62d8bc": "44957b77",
+    "e6a7f5ce": "cb917618"
+  }
+}

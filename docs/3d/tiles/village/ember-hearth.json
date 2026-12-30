@@ -1,0 +1,25 @@
+{
+  "says": "A hearth on the floor, four tiles wide and three high: a ring of dark rounded boulders round a bed of glowing embers",
+  "is": "decoration",
+  "material": "stone",
+  "use": "light",
+  "form": "round",
+  "widget": "hearth",
+  "with": ["village/hut-floor"],
+  "biomes": ["cave","indoor"],
+  "rooms": "2e 35 51",
+  "tiles": {
+    "1537433c": {"says":"bed of embers, darker towards one side","material":"fire","form":"level","no":[3764],"game":"front layer, shut","beside":["94bbdfbd","e3dc4503","52e99449","ee17f83a"]},
+    "509a5816": {"says":"side of the ring, one boulder, embers beside it","no":[3762],"game":"front layer, shut","beside":["c8173933","e3dc4503","e7e0dbda"]},
+    "52e99449": {"says":"other side of the ring, one boulder, embers beside it","no":[3765],"game":"front layer, shut","beside":["daf20105","1537433c","f59ba0f1"]},
+    "94bbdfbd": {"says":"boulders of the far rim, embers below, other half","form":"round, level","no":[3760],"game":"front layer, shut","beside":["b55c7ad1","daf20105","1537433c"]},
+    "b55c7ad1": {"says":"boulders of the far rim, embers below","form":"round, level","no":[3759],"game":"front layer, shut","beside":["c8173933","94bbdfbd","e3dc4503"]},
+    "c8173933": {"says":"upper corner of the ring, one boulder","no":[3758],"game":"front layer, cut across","beside":["b55c7ad1","509a5816"]},
+    "daf20105": {"says":"other upper corner of the ring, one boulder","no":[3761],"game":"front layer, cut across","beside":["94bbdfbd","52e99449"]},
+    "e3dc4503": {"says":"bed of embers, brightest in the middle","material":"fire","form":"level","no":[3763],"game":"front layer, shut","beside":["b55c7ad1","509a5816","1537433c","f97ae1df"]},
+    "e7e0dbda": {"says":"lower corner of the ring, only the side of a boulder","no":[3766],"game":"front layer, cut across","beside":["509a5816","f97ae1df"]},
+    "ee17f83a": {"says":"boulder of the near rim, other half","no":[3768],"game":"front layer, shut","beside":["1537433c","f97ae1df","f59ba0f1"]},
+    "f59ba0f1": {"says":"other lower corner of the ring, only the side of a boulder","no":[3769],"game":"front layer, cut across","beside":["52e99449","ee17f83a"]},
+    "f97ae1df": {"says":"boulder of the near rim","no":[3767],"game":"front layer, shut","beside":["e3dc4503","e7e0dbda","ee17f83a"]}
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "says": "A thick rolling cloud of dust or steam, three by two tiles, that covers a thing at the moment it bursts or changes; then it hollows out into curved streaks and is gone",
+  "is": "decoration",
+  "material": "air",
+  "use": "ornament",
+  "form": "shade",
+  "widget": "puff",
+  "with": ["common/fading-puff","antique/bricked-gate"],
+  "biomes": ["indoor","volcano"],
+  "rooms": "3f 55 56 57 6e",
+  "tiles": {
+    "0b6e3f53": {"says":"full, denser: other lower corner, open below","no":[4634],"game":"back layer, over people, open, moves"},
+    "104f92bd": {"says":"hollowing out: lower corner, two curls side by side","no":[4596],"game":"both layers, open and shut"},
+    "136e5b66": {"says":"full, denser: lower corner, open below","no":[4632],"game":"back layer, over people, open, moves"},
+    "1eef0ead": {"says":"hollowing out: two curls round the empty middle","no":[5593],"game":"both layers, over people, open and shut"},
+    "2de9acf1": {"says":"full: other lower corner, open below","no":[4633],"game":"both layers, open and shut, moves"},
+    "4433b363": {"says":"full, denser: other upper corner","no":[4630],"game":"back layer, over people, open, moves"},
+    "477f9f4c": {"says":"hollowing out: upper edge, a hole below it","no":[4591],"game":"front layer, open and shut"},
+    "52e39bff": {"says":"full: middle, frayed lower edge","no":[5599],"game":"both layers, over people, open and shut, moves"},
+    "541c3e61": {"says":"hollowing out: single curls round the empty middle","no":[4597],"game":"both layers, open and shut"},
+    "67706926": {"says":"full, denser: upper corner, open above","no":[4628],"game":"back layer, over people, open, moves"},
+    "8afee4d0": {"says":"full: middle of the upper edge","no":[5597],"game":"both layers, open and shut, moves"},
+    "93c98282": {"says":"full, denser: middle of the upper edge","no":[5598],"game":"back layer, over people, open, moves"},
+    "966a99ae": {"says":"full: other upper corner, open above","no":[4629],"game":"front layer, open and shut, moves"},
+    "b4627f44": {"says":"hollowing out: middle of the upper edge, the hole begins","no":[5591],"game":"both layers, open and shut"},
+    "b9d4b353": {"says":"full: upper corner, open above","no":[4627],"game":"front layer, open and shut, moves"},
+    "d47a528c": {"says":"full: lower corner, open below","no":[4631],"game":"both layers, open and shut, moves"},
+    "d6d66564": {"says":"full, denser: middle, frayed lower edge","no":[5600],"game":"back layer, over people, open, moves"},
+    "d9ebc78c": {"says":"hollowing out: upper corner, a single curl","no":[4590],"game":"front layer, open and shut"}
+  }
+}

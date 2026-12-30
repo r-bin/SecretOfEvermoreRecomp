@@ -1,0 +1,27 @@
+{
+  "says": "Even ground of fine grey-brown gravel with a level grain, in caves, camps and on rock shelves",
+  "is": "ground",
+  "material": "earth",
+  "use": "floor",
+  "form": "level",
+  "biomes": ["forest","cave","coast","town","desert"],
+  "rooms": "04 05 06 07 21 2b 2f 30 4f 68 6b 74",
+  "tiles": {
+    "10e32ced": {"says":"gravel in shade, lighter grains at one side","no":[881],"game":"back layer, open and shut"},
+    "13aa8dfe": {"says":"gravel with flat stones sunk in it, like scales","no":[634],"game":"back layer, open and shut"},
+    "26ae0bd5": {"says":"gravel, its ragged edge at one end, over sand, on the front layer","use":"edge","no":[3773],"game":"both layers, open","beside":["64b39235"]},
+    "355dee12": {"says":"gravel in half shade, grain running aslant","no":[624],"game":"back layer, open and shut"},
+    "3f6549e9": {"says":"gravel, its rounded corner over steps or paving, on the front layer","use":"edge","no":[492],"game":"front layer, open and shut","beside":["58c5ec2e"]},
+    "505fc3df": {"says":"gravel where the shade of a tree thins out","no":[879],"game":"back layer, open and shut"},
+    "5606e5ff": {"says":"gravel where a shadow ends, mostly shade","no":[625],"game":"back layer, open and shut"},
+    "58c5ec2e": {"says":"gravel, its lower end in a flat bow over steps or paving, on the front layer","use":"edge","no":[499],"game":"both layers, open","beside":["3f6549e9"]},
+    "5ab62387": {"says":"gravel in even shade, beside furniture and under trees","no":[630],"game":"back layer, open and shut","beside":["e94215e1"]},
+    "64b39235": {"says":"only a corner of gravel with a ragged edge on a slant, over sand, on the front layer","use":"edge","no":[3774],"game":"both layers, open and shut","beside":["26ae0bd5"]},
+    "8756d45c": {"says":"gravel, a round shade beginning in one corner","no":[898],"game":"both layers, open and shut"},
+    "ce64e240": {"says":"gravel, the shade ending in a rounded corner","no":[3878],"game":"back layer, open and shut"},
+    "e34ba166": {"says":"gravel in full shade","no":[880],"game":"back layer, open and shut","beside":["15720343"]},
+    "e94215e1": {"says":"gravel, the shade ending on a slant","no":[894],"game":"back layer, open and shut","beside":["5ab62387"]},
+    "ef65e645": {"says":"gravel, even level grain, the common piece","no":[490],"game":"back layer, open and shut"},
+    "f6773dce": {"says":"gravel where a shadow ends, mostly light","no":[629],"game":"back layer, open and shut"}
+  }
+}

@@ -15,6 +15,7 @@ Per room:
    place: the picture, where one can stand with the BG1 pieces named C1, C2 ..., BG2 alone, BG1 alone. Rulers count room pixels.
 2. **Name what you see before you look at layers:** what is this place, who is in it, what stands around, what hangs over it, where is water?
    Judge by meaning, as someone who plays the game. Then find each of them in the layers.
+   `node tools/renderer/tiles.mts <room>@<x>,<y>,<w>,<h>` tells what a drawing was found to be in other rooms, its class above all; `find <word>` lists what is known. You see something else: say so in your report.
 3. **Work from the background to the front:** canopy and water in few large entries (`like`, `moving`, `not`), then fixtures, decoration, and
    sprites last: when entries overlap, the later one gets the dot.
 4. **Distrust the layers.** For every thing look at the same place in both layer views: its other half, its shadow, its feet on BG2. What BG1 hides of a thing on BG2 is

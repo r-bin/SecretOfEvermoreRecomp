@@ -1,0 +1,17 @@
+{
+  "says": "A dark panel with nine small round gauges with red hands in three rows, two red knobs below, two by two tiles",
+  "is": "ground",
+  "material": "metal",
+  "use": "screen",
+  "form": "wall",
+  "widget": "gauges",
+  "with": ["station/wall-screen"],
+  "biomes": ["indoor"],
+  "rooms": "42 43 46 47 49 4a 7e",
+  "tiles": {
+    "168ae4a3": {"says":"upper right, two rows of gauges","no":[4721],"game":"both layers, shut","beside":["81dbd769","cb23ac45"]},
+    "32bbf404": {"says":"lower left, last row of gauges, a red knob","no":[4723],"game":"back layer, open and shut","beside":["cb23ac45","81dbd769"]},
+    "81dbd769": {"says":"upper left, two rows of gauges","no":[4720],"game":"both layers, shut","beside":["168ae4a3","32bbf404"]},
+    "cb23ac45": {"says":"lower right, last row of gauges, a red knob","no":[4724],"game":"back layer, open and shut, only after a change","beside":["32bbf404","168ae4a3"]}
+  }
+}

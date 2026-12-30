@@ -1,0 +1,12 @@
+{
+  "says": "Pale sand with a grid of fine dots, the trodden middle of a cave's floor",
+  "is": "ground",
+  "material": "sand",
+  "use": "floor",
+  "form": "level",
+  "biomes": ["cave"],
+  "rooms": "2e",
+  "tiles": {
+    "7bac3ddb": {"says":"plain sand","no":[3735],"game":"back layer, open"}
+  }
+}

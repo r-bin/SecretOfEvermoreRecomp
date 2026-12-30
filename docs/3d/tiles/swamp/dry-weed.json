@@ -1,0 +1,17 @@
+{
+  "says": "A thin dry weed: a few stiff stalks with yellow tips and a yellow head of seeds, two by two tiles",
+  "is": "decoration",
+  "material": "leaves",
+  "use": "undergrowth",
+  "form": "card",
+  "widget": "weed",
+  "with": ["volcano/cracked-rock-floor","swamp/thorn-thicket"],
+  "biomes": ["desert","swamp"],
+  "rooms": "59 67",
+  "tiles": {
+    "2b04349a": {"says":"upper half, the tips of the outer stalks","no":[5692],"game":"front layer, hides people, open and shut","beside":["e5dfb024","8f435640"]},
+    "8f435640": {"says":"foot, the stalks come out of a withered tuft, one side","no":[5695],"game":"front layer, hides people here and there, cut across","beside":["2b04349a","976a782f"]},
+    "976a782f": {"says":"foot, the withered tuft, the other side","no":[5696],"game":"front layer, hides people here and there, cut across","beside":["e5dfb024","8f435640"]},
+    "e5dfb024": {"says":"upper half, one bent stalk with a yellow tip, the seeds beside it","no":[5693],"game":"front layer, hides people, open and shut","beside":["2b04349a","976a782f"]}
+  }
+}

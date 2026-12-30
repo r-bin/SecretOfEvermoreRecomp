@@ -23,7 +23,7 @@ presentation_only = true
 [[feature]]
 id = "debug"
 name = "3D debugging"
-description = "Keys while you play. The room's shape: 1 skeleton, 2 collision, 3 decoration (normal, marked, hidden), 4 widgets (the same), 5 lines and surfaces over the art, 6 flat or 3D. Its light: 7 the Boy and the Dog glow as lamps, 8 light, 9 weather, 0 sun. With the debug overlay on, hold Shift: it uses the same keys; so does the combat RNG mod with 9. The options say how it starts."
+description = "Keys while you play. The room's shape: 1 skeleton, 2 collision, 3 decoration (normal, marked, hidden), 4 widgets (the same), 5 lines and surfaces over the art, 6 flat or 3D. Its light: 7 the Boy and the Dog glow as lamps, 8 light, 9 weather, 0 sun. Right of 0: canopy (normal, see-through, hidden). With the debug overlay on, hold Shift: it uses the same keys; so does the combat RNG mod with 9. The options say how it starts."
 group = "Display"
 default_enabled = false
 presentation_only = true
@@ -337,7 +337,7 @@ id = "soe.maps3d"
 feature = "debug"
 id = "view"
 label = "View (keys 1 and 5)"
-description = "Skeleton leaves the art out: walls are coloured by their angle (blue upright, red leaning, amber a slope), with height and angle written on them, widgets orange, decoration purple, holes magenta. Lines draws the mesh over the art, coloured by what the mod takes each surface for; Surfaces fills them: blue floor, yellow stairs, cyan liquid, green bush, red wall, orange thing, purple decoration, light green hanging, pink creature, white glowing. Crosses are lights."
+description = "Skeleton leaves the art out: walls are coloured by their angle (blue upright, red leaning, amber a slope), with height and angle written on them, widgets orange, decoration purple, canopy turquoise, holes magenta. Lines draws the mesh over the art, coloured by what the mod takes each surface for; Surfaces fills them: blue floor, yellow stairs, cyan liquid, green bush, red wall, orange thing, purple decoration, light green hanging, pink creature, white glowing. Crosses are lights."
 type = "choice"
 default = "grid"
 [[option.choice]]
@@ -371,7 +371,7 @@ label = "On"
 feature = "debug"
 id = "decoration"
 label = "Decoration (key 3)"
-description = "What only adorns the room and stops nobody: flowers, hides on the floor, leaves overhead. Marked paints it purple, leaves green."
+description = "What only adorns the room and stops nobody: flowers, hides on the floor, cracks. Marked paints it purple."
 type = "choice"
 default = "auto"
 [[option.choice]]
@@ -403,6 +403,26 @@ label = "Normal"
 [[option.choice]]
 value = "marked"
 label = "Marked"
+[[option.choice]]
+value = "hidden"
+label = "Hidden"
+
+[[option]]
+feature = "debug"
+id = "canopy"
+label = "Canopy (key right of 0)"
+description = "What hangs over our heads: tree crowns, leaves, awnings, arches. See-through paints it turquoise and shows the ground, the tiles and the collision beneath it."
+type = "choice"
+default = "auto"
+[[option.choice]]
+value = "auto"
+label = "See-through in the skeleton and with collision"
+[[option.choice]]
+value = "normal"
+label = "Normal"
+[[option.choice]]
+value = "marked"
+label = "See-through"
 [[option.choice]]
 value = "hidden"
 label = "Hidden"

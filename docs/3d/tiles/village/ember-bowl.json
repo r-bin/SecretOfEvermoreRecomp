@@ -1,0 +1,17 @@
+{
+  "says": "A wide shallow bowl of dark metal on three short feet, full of glowing embers, two by two tiles",
+  "is": "decoration",
+  "material": "metal",
+  "use": "light",
+  "form": "round",
+  "widget": "ember bowl",
+  "with": ["village/hut-floor"],
+  "biomes": ["indoor","cave"],
+  "rooms": "34 35 51",
+  "tiles": {
+    "13910983": {"says":"left half of the belly, a foot","no":[4188],"game":"front layer, cut across","beside":["c07d0f94","c6840659"]},
+    "20761d10": {"says":"right half of the rim, embers in it","form":"top","no":[4183],"game":"front layer, open and shut","beside":["c07d0f94","c6840659"]},
+    "c07d0f94": {"says":"left half of the rim, embers in it","form":"top","no":[4182],"game":"front layer, open and shut","beside":["20761d10","13910983"]},
+    "c6840659": {"says":"right half of the belly, a foot","no":[4189],"game":"front layer, cut across","beside":["20761d10","13910983"]}
+  }
+}

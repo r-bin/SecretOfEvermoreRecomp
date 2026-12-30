@@ -1,0 +1,23 @@
+{
+  "says": "Thin green vines that climb over a face of rock, rooted earth or old brick",
+  "is": "ground",
+  "material": "leaves",
+  "use": "ornament",
+  "form": "wall",
+  "widget": "vine",
+  "with": ["jungle/cuttable-herbs","jungle/grey-cliff","jungle/rooted-cliff"],
+  "biomes": ["town","jungle"],
+  "rooms": "2b 69",
+  "tiles": {
+    "29c23414": {"says":"vine coming down at one side and bending away along the foot","no":[3693],"game":"front layer, hides people here and there, open and shut"},
+    "2ed780d4": {"says":"vine coming down, curled shoots to both sides","no":[3689],"game":"front layer, people stand before it, open and shut","beside":["582eef85"]},
+    "4ce6c6d2": {"says":"vine bending down to one side, a curled shoot standing up","no":[3688],"game":"front layer, over people, shut","beside":["90ebe027"]},
+    "582eef85": {"says":"upright vine, forked above, shoots bending out","no":[3696],"game":"front layer, people stand before it, open and shut","beside":["2ed780d4"]},
+    "6d094128": {"says":"single vine in a hook","no":[3687],"game":"front layer, people stand before it, shut","beside":["d2611b92"]},
+    "902a8508": {"says":"upright vine, forked above, a shoot curling to one side","no":[3702],"game":"front layer, people stand before it, open and shut"},
+    "90ebe027": {"says":"vine in a wide open ring","no":[3695],"game":"front layer, open and shut","beside":["4ce6c6d2"]},
+    "c23ce1e0": {"says":"vine sagging across, a curled shoot above it","no":[3701],"game":"front layer, people stand before it, open and shut, climbs"},
+    "d2611b92": {"says":"forked vine with curled ends","no":[3694],"game":"front layer, people stand before it, open and shut","beside":["6d094128"]},
+    "e1aa196e": {"says":"tangle of several vines running down to the left","no":[6325],"game":"front layer, people stand before it, open and shut"}
+  }
+}

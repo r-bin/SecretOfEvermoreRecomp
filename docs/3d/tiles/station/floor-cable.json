@@ -1,0 +1,18 @@
+{
+  "says": "A pale thin hose that lies in curls on the floor of the laboratory",
+  "is": "decoration",
+  "material": "metal",
+  "use": "pipe",
+  "form": "pipe",
+  "widget": "hose",
+  "with": ["keep/plank-floor"],
+  "biomes": ["indoor"],
+  "rooms": "46 49",
+  "tiles": {
+    "6241330e": {"says":"hose running down on a slant","no":[4907],"game":"front layer, hides people here and there, open and shut","beside":["da8362e3","91307051"]},
+    "91307051": {"says":"hose turning back in a sharp bend","no":[4911],"game":"front layer, hides people here and there, open and shut","beside":["fb3dc9f6","6241330e","da8362e3","b41ee571"]},
+    "b41ee571": {"says":"hose running level, sagging a little","no":[4917],"game":"front layer, hides people here and there, open and shut","beside":["fb3dc9f6","91307051"]},
+    "da8362e3": {"says":"end of the hose, a small bend","no":[4910],"game":"front layer, open and shut","beside":["6241330e","91307051"]},
+    "fb3dc9f6": {"says":"hose in a narrow double loop","no":[4916],"game":"front layer, open and shut","beside":["b41ee571","91307051"]}
+  }
+}

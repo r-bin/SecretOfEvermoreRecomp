@@ -1,0 +1,18 @@
+{
+  "says": "Tall window of small coloured panes in stone tracery: a round light above, two pointed ones below",
+  "is": "ground",
+  "material": "glass",
+  "use": "window",
+  "form": "opening",
+  "widget": "coloured window",
+  "with": ["keep/light-beam","keep/stone-wall"],
+  "biomes": ["indoor"],
+  "rooms": "0d 0e 10 11 6e 6f 72 78",
+  "tiles": {
+    "82224a76": {"says":"tracery with a quarter of the small round light","no":[1863],"game":"both layers, shut","beside":["63df99c6","f7019a3d"]},
+    "b111096f": {"says":"small coloured panes in rows, the lower part of a light","no":[1881],"game":"both layers, shut"},
+    "c3b8587a": {"says":"pointed end of a slender light, stone round it","no":[1817],"game":"both layers, shut","beside":["f7019a3d"]},
+    "f7019a3d": {"says":"tracery with a quarter of the large round light","no":[1866],"game":"both layers, shut","beside":["82224a76","c3b8587a"]},
+    "febc5cc9": {"says":"sill below the panes, a moulding with small leaves under it","material":"stone","use":"wall","form":"wall","no":[1870],"game":"both layers, shut"}
+  }
+}

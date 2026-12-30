@@ -1,0 +1,17 @@
+{
+  "says": "A floor like a chessboard of large polished slabs, two tiles wide and one high, pale and dark grey by turns, fine veins on a slant; it lies like a carpet in the middle of the halls",
+  "is": "ground",
+  "material": "marble",
+  "use": "floor",
+  "form": "level",
+  "widget": "chequered carpet",
+  "with": ["station/plate-floor"],
+  "biomes": ["garden","indoor"],
+  "rooms": "19 54",
+  "tiles": {
+    "22910418": {"says":"dark slab, one half","no":[2687],"game":"back layer, open","beside":["32715645","f0ceed1e","8cd5aee3"]},
+    "32715645": {"says":"pale slab, one half","no":[2691],"game":"back layer, open and shut","beside":["22910418","8cd5aee3","f0ceed1e"]},
+    "8cd5aee3": {"says":"pale slab, other half","no":[2692],"game":"back layer, open and shut","beside":["f0ceed1e","32715645","22910418"]},
+    "f0ceed1e": {"says":"dark slab, other half","no":[2688],"game":"back layer, open","beside":["8cd5aee3","22910418","32715645"]}
+  }
+}

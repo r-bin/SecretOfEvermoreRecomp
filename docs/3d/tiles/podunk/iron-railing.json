@@ -1,0 +1,21 @@
+{
+  "says": "Low iron railing of two bars on short feet, thin and upright",
+  "is": "fixture",
+  "material": "metal",
+  "use": "railing",
+  "form": "lattice",
+  "widget": "railing",
+  "with": ["podunk/mansion-balcony","podunk/mansion-corner"],
+  "biomes": ["town","indoor"],
+  "rooms": "02 03 11 14 78",
+  "tiles": {
+    "14115d74": {"says":"slanting bars, the end next to the cage","no":[400],"game":"front layer, hides people here and there, open and shut","beside":["a232a720","559540d1","dd6288b9"]},
+    "222d265c": {"says":"bars bend from straight to slanting","no":[393],"game":"front layer, people stand before it, open and shut","beside":["a232a720","559540d1"]},
+    "2ec5db7a": {"says":"both bars bend round the corner","no":[407],"game":"front layer, people stand before it, open and shut","beside":["faaeb5f5"]},
+    "7d7f87ff": {"says":"straight piece, the upper bar broken off","no":[469],"game":"front layer, people stand before it, open"},
+    "a232a720": {"says":"slanting bars, upper part","no":[392],"game":"front layer, hides people here and there, open and shut","beside":["14115d74","222d265c"]},
+    "b260119a": {"says":"the bars' ends, only a few dots wide","no":[437],"game":"front layer, people stand before it, open","beside":["1468cd5d"]},
+    "faaeb5f5": {"says":"upright end post at the corner","no":[399],"game":"front layer, people stand before it, open and shut","beside":["2ec5db7a"]},
+    "fbd88b85": {"says":"straight piece, both bars","no":[391],"game":"front layer, people stand before it, open and shut"}
+  }
+}

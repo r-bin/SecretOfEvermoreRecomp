@@ -1,0 +1,19 @@
+{
+  "says": "Two thin ropes hanging down a deep shaft before the rock; they run when somebody is let down",
+  "is": "fixture",
+  "material": "rope",
+  "use": "support",
+  "form": "card",
+  "widget": "rope",
+  "with": ["cave/ragged-rim"],
+  "biomes": ["indoor"],
+  "rooms": "28",
+  "tiles": {
+    "10bbeb6d": {"says":"both ropes, their lower end fading","no":[3588],"game":"front layer, hides people, open, moves"},
+    "e3a2f1ed": {"says":"both ropes","no":[3586],"game":"front layer, hides people here and there, open, moves"}
+  },
+  "frames": {
+    "1a0d0d1d": "e3a2f1ed",
+    "fe1d02fd": "10bbeb6d"
+  }
+}

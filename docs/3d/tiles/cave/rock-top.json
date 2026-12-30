@@ -1,0 +1,26 @@
+{
+  "says": "The rock round a cave cut off level: dark with a curled scribble, a pale line where it meets floor or wall, fading into black outwards",
+  "is": "ground",
+  "material": "rock",
+  "use": "wall top",
+  "form": "top",
+  "with": ["cave/rock-wall"],
+  "biomes": ["cave"],
+  "rooms": "2e 4b 64 6d",
+  "tiles": {
+    "1af816e2": {"says":"outer corner, rounded off into the black","no":[3750],"game":"back layer, shut","beside":["e989b329","3b4717e7","8222b094"]},
+    "250b7257": {"says":"upright strip beside a face, black beyond","no":[5999],"game":"both layers, shut"},
+    "3b4717e7": {"says":"upright strip with a pale line towards the floor, black beyond","no":[5153],"game":"back layer, shut","beside":["1af816e2","e989b329"]},
+    "52e976eb": {"says":"near rock before the way out, its pale edge climbing on; hides the feet of who stands behind it","no":[3749],"game":"front layer, hides people, open and shut","beside":["98198c4e"]},
+    "5d03fd24": {"says":"river's edge dipping into the pale line, scribble below","no":[5168],"game":"back layer, shut","beside":["79b9fa6d"]},
+    "65ba6b9d": {"says":"near rock at the southern end, its pale edge on a steep slant; hides the feet of who stands behind it","no":[3745],"game":"front layer, hides people here and there, open and shut"},
+    "79b9fa6d": {"says":"river, a pale line on a slant, the scribble","form":"water, top","no":[5169],"game":"back layer, shut","beside":["5d03fd24"]},
+    "8222b094": {"says":"dark earth, a pale line on a slant, the scribble","form":"level, top","no":[5161],"game":"back layer, cut across","beside":["1af816e2","ff4b4660"]},
+    "98198c4e": {"says":"near rock before the way out, its pale edge climbing; hides the feet of who stands behind it","no":[3748],"game":"front layer, hides people, open and shut","beside":["52e976eb"]},
+    "b4e8c23f": {"says":"dark earth, a pale line climbing gently, the scribble","form":"level, top","no":[5158],"game":"back layer, cut across","beside":["efa56bd8"]},
+    "d6ae1422": {"says":"strip above the head of a face, black behind it","no":[3751],"game":"back layer, shut","beside":["e989b329"]},
+    "e8e06087": {"says":"near rock at the southern end, its pale edge in a shallow dip; hides the feet of who stands behind it","no":[3744],"game":"front layer, hides people, shut"},
+    "efa56bd8": {"says":"a pale line climbing gently, scribble below","no":[5159],"game":"back layer, shut","beside":["b4e8c23f"]},
+    "ff4b4660": {"says":"pale line along one side, scribble, black beyond","no":[5160],"game":"back layer, shut","beside":["8222b094"]}
+  }
+}

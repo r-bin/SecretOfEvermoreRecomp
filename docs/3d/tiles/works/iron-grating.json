@@ -1,0 +1,20 @@
+{
+  "says": "Floor of rusty iron bars laid crosswise over the dark; one walks on it",
+  "is": "ground",
+  "material": "metal",
+  "use": "floor",
+  "form": "level",
+  "widget": "grating",
+  "biomes": ["indoor","cave"],
+  "rooms": "14 42 49 61 6d 7e",
+  "tiles": {
+    "0c11be17": {"says":"crossing bars, a stud on the crossing","no":[5105],"game":"front layer, open","beside":["2b5c8f6e","dd0e2bc7","f000a379"]},
+    "2b5c8f6e": {"says":"upper end, the upright bar ending frayed","use":"edge","no":[5101],"game":"front layer, people stand before it, open","beside":["0c11be17"]},
+    "32bada80": {"says":"broken corner, bars ending frayed above and at one side","use":"edge","no":[5102],"game":"front layer, open and shut"},
+    "98bba81a": {"says":"crossing bars, the dark between them","no":[2241],"game":"back layer, open and shut","beside":["c309f9f5","2d1fba2a"],"form":"level, wall"},
+    "dd0e2bc7": {"says":"lower end, the upright bar ending frayed","use":"edge","no":[5107],"game":"front layer, open","beside":["0c11be17"]},
+    "e3b74b6d": {"says":"broken lower corner, bars ending frayed at the side and below","use":"edge","no":[5103],"game":"front layer, people stand before it, open and shut"},
+    "f000a379": {"says":"broken side, the level bar ending frayed","use":"edge","no":[5106],"game":"front layer, open","beside":["0c11be17"]},
+    "f85a39a6": {"says":"last level bar, a frayed stump of an upright one","use":"edge","no":[5104],"game":"front layer, open and shut"}
+  }
+}

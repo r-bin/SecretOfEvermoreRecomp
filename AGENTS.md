@@ -37,14 +37,15 @@ Skills are `.agents/skills/<name>/SKILL.md`, personas `.agents/agents/<name>.md`
 | Task | Read |
 |---|---|
 | build, regenerate, import seeds, run headless | `recomp` |
-| choose a test, compare with MesenCE, find the first differing frame | `replay-testing` |
+| choose a test, compare with MesenCE, first differing frame | `replay-testing` |
 | the game misbehaves, or a comparison parted | `recomp-debugging` |
-| run a routine as reconstructed C | `c-bindings` (also a persona, for a batch) |
+| run a routine as reconstructed C | `c-bindings` (also a persona) |
 | a mod or its MesenCE twin | `mods` |
-| the 3D maps mod: geometry, light, water, speed | `maps3d` |
-| describe a room for it | `rooms-3d`, with the personas `map-separator`, `map-3d-judge`, `map-modeller`; each room: `docs/3d/rooms/` |
-| find what looks wrong in 3D rooms, repair it | [docs/3d/reviewing.md](docs/3d/reviewing.md): personas `map-3d-reviewer`, `map-3d-fixer`, then a fresh one; `map-3d-tester` plays, its list: `docs/3d/bugs.md` |
-| a version | `release`; the persona `release-manager` judges it |
+| the 3D maps mod | `maps3d` |
+| describe a room for it | `rooms-3d`, personas `map-separator`, `map-3d-judge`, `map-modeller`; `docs/3d/rooms/` |
+| find and repair faults of 3D rooms | [docs/3d/reviewing.md](docs/3d/reviewing.md): personas `map-3d-reviewer`, `map-3d-fixer`, then a fresh one; `map-3d-tester` plays, its list: `docs/3d/bugs.md` |
+| what a tile is, what changes, who walks over whom | `docs/3d/` `tiles/`, `objects.md`, `tunnels.md` |
+| a version | `release`; `release-manager` judges it |
 
 ## Where things are
 
@@ -56,7 +57,7 @@ Skills are `.agents/skills/<name>/SKILL.md`, personas `.agents/agents/<name>.md`
 | `src/soe_bindings.c`, `src/soe_cost.c` | routines run as C, and the walk that charges them the ROM's clocks |
 | `src/no_generated_code.c` | the small pack's game: our C entered from the interpreter ([docs/small-pack.md](docs/small-pack.md)) |
 | `src/soe_mesen_state.c` | a MesenCE save state as a run's start |
-| other `src/soe_*.c` | one mod each; `src/soe_ws_*.c` and `src/soe_widescreen.c` are widescreen |
+| other `src/soe_*.c` | one mod each; `src/soe_ws_*.c` are widescreen, too |
 | `recomp/` | seeds, `generate.toml` (all generation switches), `bindings.txt`, `seed-exclusions.txt`, `symbols.toml` |
 | `mods/` | `preloaded/packages/` (shipped mods), `mesen/` (their Lua twins) |
 | `tools/compare/` | MesenCE against the recomp, replays, `probes/` (options: its README) |

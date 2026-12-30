@@ -1,0 +1,15 @@
+{
+  "says": "A thin crooked stovepipe of grey tin with a pointed cap, on the roof of a wagon",
+  "is": "fixture",
+  "material": "metal",
+  "use": "chimney",
+  "form": "round",
+  "widget": "stovepipe",
+  "with": ["ebon/shingle-roof","ebon/wagon-wheel"],
+  "biomes": ["town"],
+  "rooms": "62",
+  "tiles": {
+    "b9e277bb": {"says":"crooked lower part of the pipe","no":[5937],"game":"front layer, over people, shut","beside":["e26dfd70"]},
+    "e26dfd70": {"says":"pointed cap and the pipe’s upper end","no":[5931],"game":"front layer, over people, shut","beside":["b9e277bb"]}
+  }
+}

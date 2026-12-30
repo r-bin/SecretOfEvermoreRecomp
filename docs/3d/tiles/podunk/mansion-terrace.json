@@ -1,0 +1,15 @@
+{
+  "says": "Terrace of small bricks before the front door, dark below the storey that juts out, bright in the open",
+  "is": "ground",
+  "material": "brick",
+  "use": "floor",
+  "form": "level",
+  "widget": "mansion",
+  "with": ["podunk/mansion-steps","podunk/mansion-pillars","podunk/mansion-door"],
+  "biomes": ["town"],
+  "rooms": "02 03",
+  "tiles": {
+    "1cd13648": {"says":"bricks in the shade","no":[336],"game":"back layer, open","beside":["51262cbb"]},
+    "51262cbb": {"says":"bricks in the light","no":[297],"game":"back layer, open","beside":["4105b065","1cd13648"]}
+  }
+}

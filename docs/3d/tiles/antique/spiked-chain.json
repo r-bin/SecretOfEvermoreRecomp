@@ -1,0 +1,19 @@
+{
+  "says": "Tall green metal spikes with a chain from one to the next, standing in a row on a wall: only their upper halves, the floor behind the wall shows between them",
+  "is": "decoration",
+  "material": "metal",
+  "use": "fence",
+  "form": "lattice",
+  "widget": "spiked wall",
+  "with": ["antique/spiked-coping"],
+  "biomes": ["indoor","town"],
+  "rooms": "0b 55 56 57 5f",
+  "tiles": {
+    "1e225727": {"says":"last spike of a row, the chain comes from one side, slightly higher","no":[5478],"game":"front layer, hides people, open and shut"},
+    "60134724": {"says":"spike, the chain on both sides","no":[1548],"game":"front layer, hides people, open and shut","beside":["bc0e28fa"]},
+    "b453c6ca": {"says":"last spike of a row, the chain comes from one side only","no":[5487],"game":"front layer, hides people, open","beside":["9bedf8af"]},
+    "bc0e28fa": {"says":"spike, the chain on both sides","no":[1549],"game":"front layer, hides people, open and shut","beside":["60134724"]},
+    "c2129ca5": {"says":"only the edge of a spike's tip, other half","no":[5513],"game":"front layer, hides people, shut","beside":["d0776432","f6b360f1"]},
+    "d0776432": {"says":"only the edge of a spike's tip, one half","no":[5512],"game":"front layer, hides people, shut","beside":["c2129ca5","939ea692"]}
+  }
+}

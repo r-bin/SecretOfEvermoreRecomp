@@ -1,0 +1,24 @@
+{
+  "says": "A round wooden tub at the mast of the wreck, five tiles wide, seen a little from above: inside of the far wall, floor, front wall of upright staves",
+  "is": "fixture",
+  "material": "wood",
+  "use": "furniture",
+  "form": "round",
+  "widget": "crow's nest",
+  "with": ["works/roped-post","works/pulley-ropes"],
+  "biomes": ["coast"],
+  "rooms": "68",
+  "tiles": {
+    "0525b3be": {"says":"side of the tub, rim, inside and the end of a stay","no":[6295],"game":"front layer, over people, shut","beside":["9701f6e0","4e963ccc","174833f9"]},
+    "174833f9": {"says":"foot of the far wall inside, the floor before it","no":[6296],"game":"front layer, over people, shut","beside":["e9fdd317","3647621c","b30d5cc4","0525b3be"]},
+    "3647621c": {"says":"rim and inside of the far wall beside the mast, a slanting stay","no":[6289],"game":"front layer, over people, shut","beside":["9701f6e0","174833f9"]},
+    "4493d014": {"says":"floor, the front rim, staves below it, in the middle","no":[6292],"game":"both layers, shut","beside":["b30d5cc4","e9fdd317","ec3d7fcf"]},
+    "4e963ccc": {"says":"side of the front wall, rim curving round","no":[6290],"game":"front layer, over people, shut","beside":["b30d5cc4","0525b3be","bbffa7a4"]},
+    "9701f6e0": {"says":"rim and inside of the far wall, its outer corner","no":[6288],"game":"front layer, over people, shut","beside":["3647621c","0525b3be"]},
+    "b30d5cc4": {"says":"floor, the front rim, staves below it","no":[6291],"game":"front layer, over people, shut","beside":["4e963ccc","4493d014","174833f9","d3cc4f96"]},
+    "bbffa7a4": {"says":"only the last corner of the lower edge","no":[6297],"game":"front layer, over people, shut","beside":["4e963ccc","d3cc4f96"]},
+    "d3cc4f96": {"says":"lower edge of the front wall, curving up to one side","no":[6298],"game":"front layer, over people, shut","beside":["b30d5cc4","bbffa7a4","ec3d7fcf"]},
+    "e9fdd317": {"says":"rounded hole in the floor through which the mast goes","no":[6287],"game":"front layer, over people, shut","beside":["174833f9","4493d014"]},
+    "ec3d7fcf": {"says":"lower edge of the front wall, in the middle","no":[6299],"game":"front layer, over people, shut","beside":["d3cc4f96","4493d014"]}
+  }
+}

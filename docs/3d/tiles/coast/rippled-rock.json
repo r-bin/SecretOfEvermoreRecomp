@@ -1,0 +1,13 @@
+{
+  "says": "Level pale rock with short dark ripples: the floor before a cave, shelves in a cliff, bare patches in the sand",
+  "is": "ground",
+  "material": "rock",
+  "use": "floor",
+  "form": "level",
+  "with": ["coast/streaked-rock","cave/rock-mouth","desert/sand-floor"],
+  "biomes": ["coast","forest"],
+  "rooms": "04 05 21 2f 4f 6b",
+  "tiles": {
+    "025054ff": {"says":"rounded end of the rock, on the front layer","use":"edge","no":[512],"game":"front layer, open and shut"}
+  }
+}

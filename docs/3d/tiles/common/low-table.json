@@ -1,0 +1,22 @@
+{
+  "says": "A long low table on short thick feet, a dark gap below; its top is of level planks or covered with a brown patterned cloth",
+  "is": "decoration",
+  "material": "wood",
+  "use": "furniture",
+  "form": "top",
+  "widget": "table",
+  "biomes": ["cave","indoor"],
+  "rooms": "1e 30",
+  "tiles": {
+    "1d7fc0c6": {"says":"plank top, rear edge","no":[3859],"game":"back layer, open and shut","beside":["aafd3c0c","5ca89b97"]},
+    "2a4115b8": {"says":"front: reddish rail, the dark gap below the table","use":"support","form":"wall","no":[3071],"game":"front layer, shut","beside":["3c15533f","55c92fc5"]},
+    "3c15533f": {"says":"front: reddish rail and a thick foot","use":"support","form":"wall","no":[3070],"game":"front layer, shut","beside":["2a4115b8","f319d30f"]},
+    "4bac1c06": {"says":"plank top of a counter, side edge","no":[3842],"game":"back layer, shut","beside":["d1e7e4cd"]},
+    "55c92fc5": {"says":"cloth over the top, middle","material":"cloth","no":[3066],"game":"both layers, cut across","beside":["f319d30f","2a4115b8"]},
+    "5ca89b97": {"says":"plank top, rear corner","no":[3857],"game":"back layer, shut","beside":["fed92144","1d7fc0c6"]},
+    "aafd3c0c": {"says":"plank top, front edge, dark below","no":[3862],"game":"back layer, shut","beside":["1d7fc0c6","fed92144"]},
+    "d1e7e4cd": {"says":"plank top of a counter, where its two arms meet","no":[3843],"game":"back layer, shut","beside":["4bac1c06"]},
+    "f319d30f": {"says":"cloth over the top, end","material":"cloth","no":[3065],"game":"both layers, cut across","beside":["55c92fc5","3c15533f"]},
+    "fed92144": {"says":"plank top, front corner, dark edge below","no":[3860],"game":"back layer, shut","beside":["aafd3c0c","5ca89b97"]}
+  }
+}

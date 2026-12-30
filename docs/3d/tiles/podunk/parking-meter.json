@@ -1,0 +1,15 @@
+{
+  "says": "A parking meter on a thin post, as high as a man, on the pavement",
+  "is": "fixture",
+  "material": "metal",
+  "use": "machine",
+  "form": "card",
+  "widget": "parking meter",
+  "with": ["podunk/pavement"],
+  "biomes": ["town"],
+  "rooms": "32",
+  "tiles": {
+    "98e8374f": {"says":"post and round foot","no":[4125],"game":"front layer, hides people, open","beside":["ebb7e81a"]},
+    "ebb7e81a": {"says":"round head with its dial, the post begins","no":[4119],"game":"front layer, hides people, open","beside":["98e8374f","c5977664","abc42d78"]}
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "says": "A statue with a small head between spread wings, a ribbed body and a round foot; its wings one above the other also make a tall post",
+  "is": "fixture",
+  "material": "stone",
+  "use": "statue",
+  "form": "round",
+  "widget": "winged statue",
+  "biomes": ["indoor"],
+  "rooms": "1e 7d",
+  "tiles": {
+    "0ca824b8": {"says":"left wing and half of the head","no":[3072],"game":"front layer, open and shut","beside":["7ca00b48","73c6d74d"]},
+    "547c6d25": {"says":"round foot on the floor, right half","no":[3081],"game":"front layer, open and shut","beside":["f22af288","bc9edab6"]},
+    "73c6d74d": {"says":"ribbed body and folds of the skirt, left half","no":[3078],"game":"front layer, open and shut","beside":["bc9edab6","f22af288","f9962668","0ca824b8"]},
+    "7ca00b48": {"says":"right wing and half of the head","no":[3073],"game":"front layer, open and shut","beside":["0ca824b8","bc9edab6"]},
+    "a5a1fbfe": {"says":"right wing and half of the neck","no":[3069],"game":"front layer, shut","beside":["f9962668","bc9edab6"]},
+    "bc9edab6": {"says":"ribbed body and folds of the skirt, right half","no":[3079],"game":"front layer, open and shut","beside":["73c6d74d","547c6d25","a5a1fbfe","7ca00b48"]},
+    "f22af288": {"says":"round foot on the floor, left half","no":[3080],"game":"front layer, cut across","beside":["547c6d25","73c6d74d"]},
+    "f9962668": {"says":"left wing and half of the neck","no":[3068],"game":"front layer, shut","beside":["a5a1fbfe","73c6d74d"]}
+  }
+}

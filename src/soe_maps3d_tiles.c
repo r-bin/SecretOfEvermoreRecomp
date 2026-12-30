@@ -25,6 +25,19 @@ const M3dTile *M3dTileOf(uint32_t graphic)
     return NULL;
 }
 
+/* Graphics that hang over our heads (docs/3d/tiles/), sorted; the last one keeps an empty list a list. */
+static const uint32_t kCanopy[] = {
+#include "soe_maps3d_canopy.inc"
+    0xFFFFFFFF
+};
+
+int M3dHangs(uint32_t graphic)
+{
+    size_t low = 0, high = sizeof kCanopy / sizeof *kCanopy;
+    while (low < high) { const size_t mid = (low + high) / 2; if (kCanopy[mid] < graphic) low = mid + 1; else high = mid; }
+    return low < sizeof kCanopy / sizeof *kCanopy && kCanopy[low] == graphic && graphic != 0xFFFFFFFF;
+}
+
 static const M3dRough kRough[] = {
 #include "soe_maps3d_rough.inc"
 };

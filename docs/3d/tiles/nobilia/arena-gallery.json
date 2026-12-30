@@ -1,0 +1,29 @@
+{
+  "says": "The gallery that closes the arena's stands at their head, bent round them: dark arches, banners and carved figures between them, a parapet with points along its top",
+  "is": "ground",
+  "material": "stone",
+  "use": "wall",
+  "form": "wall",
+  "with": ["nobilia/arena-beast","nobilia/arena-stands"],
+  "biomes": ["town"],
+  "rooms": "1d",
+  "tiles": {
+    "02220d51": {"says":"dark wall under an arch, the ledge along the gallery's foot","no":[3010],"game":"front layer, over people, shut","beside":["6ca0868c","ff4904c3","4e5f7ea9","b7ea5349"]},
+    "0de6b26c": {"says":"bend: broken top edge, a green banner below","no":[3001],"game":"front layer, over people, shut","beside":["d59f7406","573e8e22","a335c4b0","1bd18e73"]},
+    "14923d65": {"says":"dark round arch over the middle balcony, the balcony's pale edge below","no":[3006],"game":"front layer, over people, shut","beside":["e6028f31","65423191","e7d85437"]},
+    "1c0bda98": {"says":"bend: a banner and a carved figure, dark arch between them","no":[3003],"game":"front layer, over people, shut","beside":["9ef0dd2f","573e8e22","ff4904c3","4e5f7ea9"]},
+    "4e5f7ea9": {"says":"bend: violet cloth, a grey pillar, the ledge along the gallery's foot","no":[3009],"game":"front layer, over people, shut","beside":["1c0bda98","c7b8b908","02220d51","bf9ad4a4"]},
+    "573e8e22": {"says":"bend: a carved figure beside a banner","no":[3002],"game":"front layer, over people, shut","beside":["bd7945a1","0de6b26c","1c0bda98","c7b8b908"]},
+    "5e874f2e": {"says":"the ledge along the gallery's foot rising gently, the crowd below it","form":"wall, bank","no":[3014],"game":"front layer, over people, shut","beside":["c7b8b908","94ab235e","bf9ad4a4"]},
+    "65423191": {"says":"grey pillars that carry the middle balcony, dark between them","no":[3012],"game":"front layer, over people, shut","beside":["14923d65","b7ea5349","cafe82cb"]},
+    "6de93e26": {"says":"parapet, straight, a moulding below it","no":[2998],"game":"front layer, over people, shut","beside":["9ef0dd2f","ff4904c3","1bd18e73"]},
+    "94ab235e": {"says":"the ledge along the gallery's foot rising steeply, the crowd below it","form":"wall, bank","no":[3013],"game":"front layer, over people, shut","beside":["a335c4b0","5e874f2e","b7ea5349","6cef2d88"]},
+    "9ef0dd2f": {"says":"parapet of the bend with a tall point on it","no":[2997],"game":"front layer, over people, shut","beside":["bd7945a1","6de93e26","1c0bda98"]},
+    "a335c4b0": {"says":"bend: end of a green banner, a violet cloth beside it","no":[3007],"game":"front layer, over people, shut","beside":["0de6b26c","c7b8b908","94ab235e","e7d85437"]},
+    "bd7945a1": {"says":"parapet of the bend, rising to one side","no":[2996],"game":"front layer, over people, shut","beside":["d59f7406","9ef0dd2f","573e8e22"]},
+    "c7b8b908": {"says":"bend: foot of a carved figure on its bracket, dark arch below","no":[3008],"game":"front layer, over people, shut","beside":["573e8e22","a335c4b0","4e5f7ea9","5e874f2e"]},
+    "d59f7406": {"says":"parapet of the bend, a small point standing on it, the far town behind","no":[2995],"game":"front layer, over people, shut","beside":["bd7945a1","0de6b26c","cc3c5246"]},
+    "e6028f31": {"says":"parapet between the two beasts, dark gaps in it","no":[3000],"game":"front layer, over people, shut","beside":["14923d65","1bd18e73"]},
+    "ff4904c3": {"says":"one half of a round dark arch, a thin violet cloth in it","no":[3004],"game":"front layer, over people, shut","beside":["6de93e26","1c0bda98","02220d51","e7d85437"]}
+  }
+}

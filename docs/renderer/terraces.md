@@ -89,7 +89,7 @@ Walls that run north and south show the front of the largest wall in the room, m
 
 **Tunnels.** The game keeps a plane for everyone (+$18 of the entity, bits 4 and 5), and a tile open to both planes leaves it as it was: that is how a bridge
 and the tunnel below share a place. In the swamp `0x65` the wooden walkways are plane 1 and the grass below plane 2, long ladders included. In `0x3B` plane 1 is the rock's top and plane 2 the crust, so the Boy is drawn under the rock or on it (`M3dWorldLevelOn`), and a
-lamp he carries through a tunnel lights nothing above it (`M3dLight.roof`). The black mouths belong to the wall they are painted on, not to the floor (`M3dPaints`):
+lamp he carries through a tunnel lights nothing above it (`M3dLight.roof`). How such places are found in the ROM, what the body needs there and how it is measured: [tunnels.md](../3d/tunnels.md). The black mouths belong to the wall they are painted on, not to the floor (`M3dPaints`):
 black tiles of BG1, or walkable ground between two walls where a character is drawn behind BG1. As floor they were black shafts between brown fronts.
 
 A front painted too short for its rock is filled up with rock to the ground (`FaceSides`).

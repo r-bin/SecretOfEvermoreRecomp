@@ -1,0 +1,21 @@
+{
+  "says": "A row of blunt rough spikes of bone, one tile high, that stands along the far edge of the floor of bone; a pale ridge runs along its foot",
+  "is": "ground",
+  "material": "bone",
+  "use": "edge",
+  "form": "card",
+  "widget": "bone spikes",
+  "with": ["cave/bone-floor","cave/bone-brim"],
+  "biomes": ["scaffold"],
+  "rooms": "16 17",
+  "tiles": {
+    "0cc87618": {"says":"the ridge alone, falling to one side, short points on it","form":"top","no":[2293],"game":"front layer, shut","beside":["f7249960","6100d91e","40b5e0fc","0644f137"]},
+    "1b804c82": {"says":"one spike in the shade and half a gap","no":[2432],"game":"both layers, shut","beside":["2bf92ec9","b4202bcb"]},
+    "21a1574a": {"says":"one spike with a thin tip beside it, pale ridge below","no":[2300],"game":"both layers, hides people, shut","beside":["a6e931e0"]},
+    "2bf92ec9": {"says":"one spike in the shade, a small pit in it, ridge below","no":[2433],"game":"both layers, shut","beside":["1b804c82","fcf41b5f"]},
+    "3458ade4": {"says":"spike at a corner, teeth of the floor going on behind it, a narrow gap between","no":[2296],"game":"both layers, people stand before it, cut across","beside":["0c842b09"]},
+    "a6e931e0": {"says":"one spike and half a gap, pale ridge below","no":[2299],"game":"both layers, shut","beside":["21a1574a"]},
+    "c93e4e6b": {"says":"last spike at a corner, only its thin pale outer edge","no":[2316],"game":"both layers, over people, shut","beside":["8a0bb165","c711cbcd"]},
+    "f7249960": {"says":"the ridge alone with short points on it, no spike","form":"top","no":[2292],"game":"front layer, shut","beside":["0cc87618","0644f137","40b5e0fc"]}
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "says": "A book lying open, seen from above",
+  "is": "decoration",
+  "material": "paper",
+  "use": "letters",
+  "form": "level",
+  "widget": "book",
+  "biomes": ["indoor"],
+  "rooms": "14 7d",
+  "tiles": {
+    "0483d19b": {"says":"both pages with lines of writing","no":[2235],"game":"front layer, shut"}
+  }
+}

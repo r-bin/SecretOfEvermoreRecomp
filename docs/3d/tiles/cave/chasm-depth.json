@@ -1,0 +1,17 @@
+{
+  "says": "The depth of the chasm under the bridges of bone: bands of one colour, from black over dark grey to dull blue, each dissolving in dots into the next",
+  "is": "ground",
+  "material": "nothing",
+  "use": "void",
+  "form": "hole",
+  "with": ["cave/bone-floor","common/bubble"],
+  "biomes": ["scaffold"],
+  "rooms": "16",
+  "tiles": {
+    "5ae912c4": {"says":"dark blue, the first paler dots below","no":[2287],"game":"back layer, open and shut","beside":["be5b48be"]},
+    "694498f6": {"says":"dark grey, the first blue dots below","no":[2273],"game":"back layer, shut","beside":["9a9fe62b"]},
+    "9a9fe62b": {"says":"grey dots ending in dark blue","no":[2280],"game":"back layer, shut","beside":["694498f6","17fa2d85"]},
+    "a8d1af13": {"says":"black dissolving in dots, dark grey below","no":[2266],"game":"back layer, shut"},
+    "be5b48be": {"says":"dark dots ending in paler blue","no":[2294],"game":"back layer, shut","beside":["5ae912c4"]}
+  }
+}

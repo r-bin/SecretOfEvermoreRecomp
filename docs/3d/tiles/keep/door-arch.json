@@ -1,0 +1,19 @@
+{
+  "says": "Round arch of wedge stones with a keystone over a doorway of the castle; whoever goes through is hidden by its upper half",
+  "is": "canopy",
+  "material": "stone",
+  "use": "door",
+  "form": "hang",
+  "widget": "door arch",
+  "with": ["keep/stone-wall","keep/wall-columns","keep/plank-door","keep/banner"],
+  "biomes": ["indoor","town","cave"],
+  "rooms": "0d 0e 0f 11 12 39 5d 5e 6e 6f 70 71 74 78 79 7c",
+  "tiles": {
+    "0308f8a5": {"says":"wall right over the opening with half of the keystone's head","no":[1768],"game":"both layers, hides people, open and shut","beside":["bde66c20","861c53b2"]},
+    "861c53b2": {"says":"blocks beside the arch, its outer ring begins in the corner","is":"ground","use":"wall","form":"wall","no":[1767],"game":"both layers, over people, shut","beside":["97ee9e55","0308f8a5"]},
+    "97ee9e55": {"says":"outer ring of the arch beside the opening, over the column","is":"ground","use":"wall","form":"wall","no":[1773],"game":"both layers, over people, shut","beside":["861c53b2","b06400be","bde66c20"]},
+    "b06400be": {"says":"capital of the short column that carries the arch: a dark gap, then a stepped slab","is":"ground","use":"support","form":"wall","no":[1781],"game":"both layers, hides people, open and shut","beside":["97ee9e55"]},
+    "bc099224": {"says":"rounded foot of the short column beside the door","is":"ground","use":"support","form":"round","no":[1771],"game":"front layer, people stand before it, cut across"},
+    "bde66c20": {"says":"inner curve of the arch, open below it","no":[1774],"game":"front layer, hides people, open and shut","beside":["0308f8a5","97ee9e55"]}
+  }
+}

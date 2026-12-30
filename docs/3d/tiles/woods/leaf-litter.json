@@ -1,0 +1,20 @@
+{
+  "says": "Dead leaves and dry moss, brown and dull green, blown over the steps and the paving of an old temple; thick in the middle, fraying out into single leaves; one walks over them",
+  "is": "ground",
+  "material": "leaves",
+  "use": "floor",
+  "form": "level",
+  "with": ["nobilia/square-paving","nobilia/palace-steps","woods/ragged-crown"],
+  "biomes": ["town"],
+  "rooms": "2b",
+  "tiles": {
+    "16b610fa": {"says":"lower end of a thick patch, ragged edge","no":[3685],"game":"front layer, open","beside":["9ad11891"]},
+    "85b819a0": {"says":"lower fringe, a few leaves along the top, open below","no":[3692],"game":"front layer, people stand before it, open","beside":["a2d264ac"]},
+    "9ad11891": {"says":"lower corner of a patch, fraying out on a slant","no":[3684],"game":"front layer, hides people here and there, open","beside":["16b610fa"]},
+    "a2d264ac": {"says":"upper fringe, a thin line of leaves with a few single ones","no":[3691],"game":"front layer, people stand before it, open","beside":["85b819a0"]},
+    "cc3ea459": {"says":"side end of a patch, ragged, open beside it","no":[3683],"game":"front layer, open and shut"},
+    "d35ea975": {"says":"thick cover, brown","no":[3645],"game":"back layer, cut across","beside":["f39519d7"]},
+    "f39519d7": {"says":"thick cover, dull green streaks, nearest to the wall","no":[3651],"game":"back layer, open and shut","beside":["d35ea975"]},
+    "f94b42bd": {"says":"side fringe, single leaves thinning out","no":[3690],"game":"front layer, open"}
+  }
+}

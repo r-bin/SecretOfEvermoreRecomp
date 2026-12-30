@@ -1,0 +1,28 @@
+{
+  "says": "Rounded grey stones lying at the foot of a cliff",
+  "is": "decoration",
+  "material": "rock",
+  "use": "rubble",
+  "form": "ball",
+  "widget": "stones",
+  "biomes": ["desert","jungle","forest","town"],
+  "rooms": "05 06 07 1b 1f 2b 2f 30 59 64 68 69 6b",
+  "tiles": {
+    "01b7f8e4": {"says":"other end of the broad flat boulder, a small stone beside it, on sand","no":[5664],"game":"back layer, open and shut","beside":["db727b8d","3b244add"]},
+    "065edd4b": {"says":"part of a large round stone at a rim, three pebbles beside it, on the front layer","no":[5656],"game":"front layer, people stand before it, open and shut"},
+    "0c29dadb": {"says":"five pebbles in a loose row; one walks over them","form":"level","no":[701],"game":"front layer, open and shut"},
+    "120962a5": {"says":"five small stones strewn on the ground, a lit side each; one walks over them","form":"level","no":[702],"game":"front layer, open","beside":["274c2e57"]},
+    "274c2e57": {"says":"one large round stone, smaller ones and crumbs round it, one has to walk round it","no":[705],"game":"front layer, open and shut","beside":["120962a5"]},
+    "34024278": {"says":"a lump with a smaller one below it, on sand","no":[5665],"game":"both layers, open and shut","beside":["851fb85b","3b244add"]},
+    "3b244add": {"says":"broken lumps, one large and three small, on sand","no":[5672],"game":"back layer, open and shut","beside":["88c87ee5","34024278","01b7f8e4"]},
+    "5bf6b493": {"says":"four round stones of one size with a lit side, a few crumbs","no":[706],"game":"front layer, open and shut"},
+    "7c2b9df6": {"says":"gravel strewn with small lumps and pale crumbs at the foot of a cliff","form":"level","no":[3775],"game":"back layer, over people, open and shut"},
+    "88c87ee5": {"says":"one large cracked lump that fills the tile, on sand","no":[5673],"game":"back layer, open and shut","beside":["3b244add","f41a8db3"]},
+    "94b06196": {"says":"half of a broad flat stone, a pebble beside it","no":[6338],"game":"front layer, over people, shut"},
+    "a3e396c4": {"says":"four small round stones","no":[6317],"game":"front layer, over people, shut"},
+    "c4c58218": {"says":"two round stones, one above the other; one walks over them here and there","no":[5676],"game":"front layer, cut across"},
+    "db727b8d": {"says":"end of a broad flat boulder, three small stones beside it, on sand","no":[5663],"game":"back layer, open and shut","beside":["01b7f8e4"]},
+    "e031a13d": {"says":"two long stones and a small one","no":[5675],"game":"front layer, people stand before it, shut"},
+    "f41a8db3": {"says":"a round stone between small ones, on sand","no":[5658],"game":"both layers, cut across","beside":["88c87ee5"]}
+  }
+}

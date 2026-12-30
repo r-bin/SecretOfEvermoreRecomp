@@ -1,0 +1,26 @@
+{
+  "says": "The rudder of the wreck: a thick board of upright planks as high as the stern, set edge on in its middle and held by black iron bands; the foot is broader and turned to one side",
+  "is": "fixture",
+  "material": "wood",
+  "use": "machine",
+  "form": "card",
+  "widget": "rudder",
+  "with": ["works/ship-hull"],
+  "biomes": ["coast"],
+  "rooms": "68",
+  "tiles": {
+    "07129d69": {"says":"post, an iron clasp at one side","no":[6277],"game":"front layer, over people, shut","beside":["ec718be5","1b70db90"]},
+    "18d1e384": {"says":"black iron hinge with bright rivets on the stern boards","material":"metal","form":"wall","no":[6279],"game":"front layer, over people, shut","beside":["1b70db90"]},
+    "1b70db90": {"says":"blade, an iron band rising across it","no":[6283],"game":"front layer, over people, shut","beside":["8c86f02a","07129d69","18d1e384","355afe44"]},
+    "337cfa96": {"says":"foot of the blade, rounded corner","no":[6253],"game":"front layer, shut","beside":["d0b162da","fe9fbe56"]},
+    "355afe44": {"says":"the blade begins: its rounded edge, the last boards of the hull beside it","no":[6282],"game":"front layer, over people, shut","beside":["8071ce3c","4e766ed0","1b70db90"]},
+    "8071ce3c": {"says":"blade, rounded lit edge, open beside it","no":[6250],"game":"front layer, shut","beside":["8c86f02a","d0b162da","355afe44"]},
+    "8c86f02a": {"says":"blade, planks, an iron band rising across it","no":[6251],"game":"front layer, shut","beside":["8071ce3c","aff35969","1b70db90"]},
+    "972faf97": {"says":"upper end of the post with an iron band, stern boards beside it","no":[6268],"game":"front layer, over people, shut","beside":["ec718be5"]},
+    "aff35969": {"says":"blade, planks, a dull iron band","no":[6255],"game":"front layer, shut","beside":["8c86f02a","d0b162da","fe9fbe56"]},
+    "d0b162da": {"says":"blade, rounded lit edge, the end of an iron band","no":[6254],"game":"front layer, shut","beside":["8071ce3c","337cfa96","aff35969"]},
+    "d5a10e6d": {"says":"black iron hinge with bright rivets, the hole in the stern begins beside it","material":"metal","form":"wall","no":[6248],"game":"back layer, shut","beside":["8f2c4bc5","64e225b6"]},
+    "ec718be5": {"says":"post, upright planks with black joints","no":[6272],"game":"front layer, over people, shut","beside":["972faf97","07129d69"]},
+    "fe9fbe56": {"says":"foot of the blade, cut off on a slant","no":[6258],"game":"front layer, shut","beside":["337cfa96","aff35969"]}
+  }
+}

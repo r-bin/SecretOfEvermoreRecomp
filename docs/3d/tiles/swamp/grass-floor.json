@@ -1,0 +1,22 @@
+{
+  "says": "Short light green grass with fine streaks, the paths of the swamp",
+  "is": "ground",
+  "material": "grass",
+  "use": "path",
+  "form": "level",
+  "with": ["swamp/sedge-fringe","swamp/sedge-bank","swamp/plank-bridge"],
+  "biomes": ["swamp","town"],
+  "rooms": "01 03 40 65 66",
+  "tiles": {
+    "052ec9fd": {"says":"streaks slanting","no":[95],"game":"back layer, open and shut","beside":["97a4406f","9347be55","e8b2fba3"]},
+    "2456c621": {"says":"darker, in the shadow of a bridge, blades at one side","no":[6070],"game":"both layers, open"},
+    "3ae0c4d5": {"says":"streaks, slightly wavy","no":[101],"game":"back layer, open and shut","beside":["97a4406f","9347be55","e8b2fba3"]},
+    "7760bc9d": {"says":"darker, in the shadow of a bridge","no":[6019],"game":"both layers, open","beside":["919d1159"]},
+    "919d1159": {"says":"darker, end of a bridge’s shadow along its lower edge","no":[6033],"game":"both layers, open","beside":["7760bc9d"]},
+    "9347be55": {"says":"streaks, an even piece","no":[102],"game":"back layer, open and shut","beside":["052ec9fd","3ae0c4d5","e8b2fba3"]},
+    "97a4406f": {"says":"streaks in shallow arcs","no":[94],"game":"back layer, open and shut","beside":["052ec9fd","3ae0c4d5","e8b2fba3"]},
+    "b2ab8d0d": {"says":"one small blue flower in the grass","material":"leaves","no":[6047],"game":"front layer, people stand before it, open","beside":["c93f28d7"]},
+    "c93f28d7": {"says":"three small blue flowers in the grass","material":"leaves","no":[6088],"game":"front layer, people stand before it, open","beside":["b2ab8d0d"]},
+    "e8b2fba3": {"says":"streaks with a few darker flecks","no":[6082],"game":"back layer, open","beside":["9347be55","052ec9fd","97a4406f","3ae0c4d5"]}
+  }
+}

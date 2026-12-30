@@ -1,0 +1,16 @@
+{
+  "says": "A heavy oak beam across the whole room above the heads, a dark blue carved strip on top, pale metal clamps on it, a slanting end at each wall over a curled bracket; one walks beneath it and is hidden",
+  "is": "canopy",
+  "material": "wood",
+  "use": "support",
+  "form": "hang",
+  "widget": "beam",
+  "with": ["ebon/scroll-bracket","keep/board-floor"],
+  "biomes": ["indoor"],
+  "rooms": "7d",
+  "tiles": {
+    "06412b4f": {"says":"beam with half of a clamp at one side","no":[6655],"game":"both layers, hides people, open","beside":["2d92c399","9fd785d2"]},
+    "2d92c399": {"says":"beam between two clamps","no":[6654],"game":"front layer, hides people, open","beside":["06412b4f"]},
+    "9fd785d2": {"says":"slanting end at the wall, half of a clamp","no":[6656],"game":"front layer, hides people, open","beside":["06412b4f"]}
+  }
+}

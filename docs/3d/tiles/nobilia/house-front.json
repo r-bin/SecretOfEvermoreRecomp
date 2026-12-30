@@ -1,0 +1,24 @@
+{
+  "says": "Houses of the town from outside: grey speckled plaster under roofs of yellow tiles, windows with round arches",
+  "is": "ground",
+  "material": "plaster",
+  "use": "wall",
+  "form": "wall",
+  "widget": "house",
+  "with": ["nobilia/round-tree","nobilia/cobbles","nobilia/tile-roof"],
+  "biomes": ["town","scaffold"],
+  "rooms": "08 0a 0c 37",
+  "tiles": {
+    "10bdc57c": {"says":"foot of the house at its corner, or beside a door: one large grey stone","material":"stone","no":[1095],"game":"front layer, shut","beside":["3e4d4ddd"]},
+    "37e687f6": {"says":"window: lower corner of the frame, a lattice inside","use":"window","form":"opening","no":[1127],"game":"both layers, shut","beside":["f708c435"]},
+    "3d8b1e73": {"says":"eaves: last row of roof tiles, their dark shadow on the wall below","material":"clay","use":"roof","form":"bank, wall","no":[1066],"game":"front layer, over people, shut","beside":["eef089ea","aaed3a01"]},
+    "3e4d4ddd": {"says":"corner of the house, large pale stones, lowest part","material":"stone","no":[1079],"game":"front layer, shut","beside":["c7c42ca5","10bdc57c"]},
+    "52d9721c": {"says":"foot of the wall, darker speckles","no":[1080],"game":"both layers, shut"},
+    "66b3a411": {"says":"foot of the house: a row of large grey stones under a pale ledge","material":"stone","no":[1087],"game":"both layers, shut"},
+    "aaed3a01": {"says":"eaves at the corner of the house: last roof tiles, their shadow, the first corner stone","material":"clay","use":"roof","form":"bank, wall","no":[1065],"game":"front layer, over people, shut","beside":["3d8b1e73","c7c42ca5","8dbc5013"]},
+    "c7c42ca5": {"says":"corner of the house, large pale stones one above the other","material":"stone","no":[1072],"game":"front layer, over people, shut","beside":["aaed3a01","3e4d4ddd"]},
+    "d1b94d07": {"says":"plain speckled wall","no":[1073],"game":"both layers, over people, shut","beside":["eef089ea"]},
+    "eef089ea": {"says":"wall with a small vent: a greenish hood over a dark red hollow","no":[1074],"game":"both layers, over people, shut","beside":["3d8b1e73","d1b94d07"]},
+    "f708c435": {"says":"window: half of the round arch, dark inside","use":"window","form":"opening","no":[1119],"game":"both layers, shut","beside":["37e687f6"]}
+  }
+}

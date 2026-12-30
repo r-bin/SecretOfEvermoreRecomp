@@ -1,0 +1,14 @@
+{
+  "says": "A beam of grey stone, one tile high, small worn leaves carved between two mouldings: the lintel over the temple's door, the rim of its podiums, the block under a statue",
+  "is": "ground",
+  "material": "stone",
+  "use": "wall",
+  "form": "wall",
+  "with": ["antique/temple-door","antique/podium-top","antique/jar-bearer"],
+  "biomes": ["town"],
+  "rooms": "2b",
+  "tiles": {
+    "2b561ffc": {"says":"end of the beam, the mouldings turning round it","no":[3658],"game":"both layers, over people, shut","beside":["fb172905","d99043bb"]},
+    "fb172905": {"says":"middle of the beam","no":[3659],"game":"both layers, over people, shut","beside":["2b561ffc","03185d9d"]}
+  }
+}

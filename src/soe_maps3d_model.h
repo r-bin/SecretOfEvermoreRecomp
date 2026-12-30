@@ -68,7 +68,7 @@ typedef struct M3dModel {
     uint8_t *part;               /* per triangle: kM3dBone ... */
     uint8_t now;                 /* what the next ones are; a new mesh starts at kM3dUnsaid */
     int named, named_meshes;     /* that many vertices and meshes have a part, the rest is floor put in; 0: the model is new */
-    unsigned hidden;             /* kinds that are not drawn, as bits */
+    unsigned hidden, glass;      /* kinds that are not drawn, and those one looks through, as bits */
     const uint32_t *tone;        /* per triangle a colour over its paint, how strong in the high byte; NULL: nobody wants one (soe_maps3d_parts.c) */
     M3dMesh mesh[kM3dMaxMeshes];
     M3dTexture texture[kM3dMaxMeshes];

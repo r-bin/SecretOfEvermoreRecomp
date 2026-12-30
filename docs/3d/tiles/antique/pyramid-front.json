@@ -1,0 +1,18 @@
+{
+  "says": "Front of a great stepped pyramid: courses of large brown blocks, a smooth square one here and there; the face leans back evenly",
+  "is": "ground",
+  "material": "stone",
+  "use": "wall",
+  "form": "bank",
+  "widget": "pyramid",
+  "with": ["antique/pyramid-side","antique/pyramid-stairs","antique/pyramid-crack","antique/pyramid-porch"],
+  "biomes": ["desert"],
+  "rooms": "06",
+  "tiles": {
+    "03494da3": {"says":"a smooth square block","no":[799],"game":"back layer, shut","beside":["89d6c38d","e2046a2b","bae82fb3"]},
+    "89d6c38d": {"says":"two blocks, an upright joint, a level joint below","no":[790],"game":"back layer, shut","beside":["94e2f1b8","03494da3","bae82fb3"]},
+    "94e2f1b8": {"says":"long block over a long block","no":[797],"game":"back layer, shut","beside":["89d6c38d","e2046a2b","bae82fb3"]},
+    "bae82fb3": {"says":"last block of a course, a short joint at one side","no":[796],"game":"back layer, shut","beside":["03494da3","89d6c38d","94e2f1b8"]},
+    "e2046a2b": {"says":"blocks of different heights, crossing joints","no":[798],"game":"back layer, shut","beside":["03494da3","94e2f1b8"]}
+  }
+}

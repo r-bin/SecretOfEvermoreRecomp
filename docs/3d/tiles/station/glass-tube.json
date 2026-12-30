@@ -1,0 +1,29 @@
+{
+  "says": "A tube of clear glass round a way of gratings. Of the glass itself one sees only light: broken bright lines along its edges and stars that flash up on them",
+  "is": "decoration",
+  "material": "light",
+  "use": "light",
+  "form": "shade",
+  "widget": "glass tube",
+  "with": ["station/octagon-gate","station/tube-collar","station/tube-engine","works/iron-grating"],
+  "biomes": ["scaffold"],
+  "rooms": "27 48",
+  "tiles": {
+    "22821b85": {"says":"level broken line, far or near edge of a tube running east","no":[5064],"game":"front layer, over people, shut, moves"},
+    "2a3e3810": {"says":"level broken line lower down, a bright spot in it; once a fine seam on a dark crystal","no":[3532],"game":"front layer, hides people, shut","beside":["bfadf821"]},
+    "5934042a": {"says":"upright broken line with half a star flashing on it","no":[5071],"game":"front layer, over people, shut"},
+    "5b56105a": {"says":"upright broken line, edge of a tube running north","no":[5068],"game":"front layer, hides people, open and shut, moves","beside":["b063784a","f117dade"]},
+    "797287e1": {"says":"upper half of a star, standing up from a level edge","no":[3538],"game":"front layer, over people, shut, moves","beside":["bd20f123"]},
+    "844ea2f7": {"says":"upright broken line with a short bright spot","no":[5070],"game":"front layer, over people, shut"},
+    "a1cfbc28": {"says":"lower tips of a star","no":[3539],"game":"both layers, open, moves"},
+    "bd20f123": {"says":"level broken line with the lower half of a star","no":[3541],"game":"front layer, over people, shut, moves","beside":["797287e1"]},
+    "bfadf821": {"says":"level broken line lower down, long dashes","no":[5066],"game":"front layer, over people, shut, moves","beside":["2a3e3810"]},
+    "c5644fb2": {"says":"level broken line with a small whole star","no":[3533],"game":"front layer, over people, shut, moves"}
+  },
+  "frames": {
+    "0dbbaa6c": "5b56105a",
+    "85e52e57": "bfadf821",
+    "86f91426": "c5644fb2",
+    "8e7eb44a": "c5644fb2"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "says": "Dark blue still water of the moat with a net of small waves",
+  "is": "fixture",
+  "material": "water",
+  "use": "water",
+  "form": "water",
+  "with": ["nobilia/carved-border","nobilia/arched-bridge"],
+  "biomes": ["town"],
+  "rooms": "08 09 0b 1b 1c 4c",
+  "tiles": {
+    "6cb48ed9": {"says":"open water","no":[1228,1621],"game":"back layer, shut, moves","beside":["7638d626"]},
+    "7638d626": {"says":"open water, a few more light dots","no":[1349,2797],"game":"back layer, open and shut, moves","beside":["6cb48ed9","be065391"]},
+    "7ef1d64b": {"says":"water, the lighter strip goes round the corner","no":[1215],"game":"both layers, shut, moves"},
+    "8638813a": {"says":"water with a lighter strip below the wall in the north","no":[1218],"game":"back layer, shut, moves","beside":["b6f48d53","ec2086b3"]},
+    "b6f48d53": {"says":"water with a lighter strip below the wall in the north","no":[1221],"game":"back layer, shut, moves","beside":["8638813a","ec2086b3"]},
+    "ba3125bd": {"says":"open water","no":[1230],"game":"back layer, shut, moves","beside":["f46bfa34"]},
+    "be065391": {"says":"water with a lighter strip along the bank at its side","no":[1224],"game":"back layer, shut, moves","beside":["7638d626"]},
+    "f46bfa34": {"says":"open water","no":[1227],"game":"back layer, shut, moves","beside":["ba3125bd"]}
+  },
+  "frames": {
+    "237829d3": "b6f48d53",
+    "3a3d8b78": "b6f48d53",
+    "41c535c8": "be065391",
+    "5f123014": "be065391",
+    "839f33e3": "8638813a",
+    "8bc0261f": "7ef1d64b",
+    "91b4d742": "7ef1d64b",
+    "9216c91c": "8638813a",
+    "a3544cd0": "ba3125bd",
+    "ec97d064": "f46bfa34"
+  }
+}

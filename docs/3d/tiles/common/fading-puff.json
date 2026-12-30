@@ -1,0 +1,18 @@
+{
+  "says": "The last of a puff of steam or dust: thin curved streaks standing in a ring two by two tiles wide, gone in a moment",
+  "is": "decoration",
+  "material": "steam",
+  "use": "ornament",
+  "form": "shade",
+  "widget": "puff",
+  "biomes": ["indoor","volcano"],
+  "rooms": "3f 55 56 57 6e",
+  "tiles": {
+    "13ba358f": {"says":"a short hooked streak inside the ring","no":[5596],"game":"back layer, over people, open"},
+    "53c31ead": {"says":"one tiny streak, the last at the ring's edge","no":[4599],"game":"both layers, open and shut"},
+    "63dfb656": {"says":"upper right arc of the ring, breaking up into dots","no":[4593],"game":"both layers, open and shut"},
+    "ad1b1364": {"says":"left arc running out below, a short streak inside the ring","no":[4598],"game":"both layers, open and shut"},
+    "e00c950b": {"says":"a flat streak at the top of the ring and another below it","no":[5595],"game":"both layers, hides people, open and shut"},
+    "e655970c": {"says":"upper left arc of the ring, thickening below","no":[4592],"game":"both layers, open and shut"}
+  }
+}

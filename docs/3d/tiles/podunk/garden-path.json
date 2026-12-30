@@ -1,0 +1,13 @@
+{
+  "says": "Square pale slabs, laid as a path through the garden and as the flat top of the gate's posts",
+  "is": "ground",
+  "material": "stone",
+  "use": "path",
+  "form": "level",
+  "with": ["podunk/lawn","podunk/garden-gate"],
+  "biomes": ["town"],
+  "rooms": "02 03",
+  "tiles": {
+    "62315497": {"says":"one slab with its dark joint; on the gate's posts it is their level top","no":[292],"game":"back layer, open"}
+  }
+}

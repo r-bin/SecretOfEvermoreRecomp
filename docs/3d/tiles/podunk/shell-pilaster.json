@@ -1,0 +1,19 @@
+{
+  "says": "Flat pilaster at each end of the cinema: fluted, with three square blocks that carry a carved shell",
+  "is": "ground",
+  "material": "stone",
+  "use": "support",
+  "form": "wall",
+  "widget": "cinema",
+  "with": ["podunk/round-pillar"],
+  "biomes": ["town"],
+  "rooms": "31 32",
+  "tiles": {
+    "6c86e765": {"says":"dark wall above, the uppermost block begins","no":[3967],"game":"back layer, open","beside":["55e895f2","7aa5e650","eb9fa787","81089f39"]},
+    "6d69ccba": {"says":"shaft, the middle block begins","no":[3983],"game":"back layer, open","beside":["7aa5e650","75c09d79","db5c53dc","7204aaae"]},
+    "6daa0605": {"says":"fluted shaft","no":[3999],"game":"back layer, open","beside":["db5c53dc","a20ae360","8904af41","fe250653"]},
+    "7aa5e650": {"says":"shell on the uppermost block, fluted shaft below","no":[3975],"game":"back layer, open","beside":["6c86e765","7b5ae41d","6d69ccba"]},
+    "8904af41": {"says":"lowest block with its shell, down on the pavement","no":[4007],"game":"back layer, open","beside":["6daa0605","f9be610c","817d109c","bf6bb2ea"]},
+    "db5c53dc": {"says":"shell on the middle block, shaft below","no":[3991],"game":"back layer, open","beside":["6d69ccba","9dc768ee","6daa0605","7204aaae"]}
+  }
+}

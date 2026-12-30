@@ -1,0 +1,23 @@
+{
+  "says": "Boulders heaped up in a pipe and held by a triangle of pale beams; it blocks the way until it is broken",
+  "is": "fixture",
+  "material": "rock",
+  "use": "rubble",
+  "form": "cliff",
+  "widget": "barricade",
+  "with": ["works/half-pipe"],
+  "biomes": ["indoor","forest"],
+  "rooms": "12 13 57",
+  "tiles": {
+    "00887870": {"says":"end of the cross beam and a slanting beam, boulders behind","material":"wood","no":[1980],"game":"front layer, over people, shut","beside":["984b65e1","6c66a77f","ee266319"]},
+    "0e70446a": {"says":"end of the cross beam and a slanting beam, boulders behind","material":"wood","no":[1982],"game":"front layer, over people, shut","beside":["2a34b3b7","6c66a77f","46543b4e"]},
+    "0fbafb2a": {"says":"the two slanting beams coming together, boulders between","material":"wood","no":[1988],"game":"front layer, over people, shut","beside":["6c66a77f","c99c12e6","2a34b3b7","984b65e1"]},
+    "2a34b3b7": {"says":"lower boulders beside a slanting beam","no":[1989],"game":"front layer, over people, shut","beside":["0e70446a","0fbafb2a"]},
+    "3d702f84": {"says":"boulders on top, middle","form":"ball","no":[1974],"game":"front layer, hides people, shut","beside":["46543b4e","6c66a77f","ee266319"]},
+    "46543b4e": {"says":"boulder on top, at the side","form":"ball","no":[1975],"game":"front layer, hides people, shut","beside":["3d702f84","0e70446a"]},
+    "6c66a77f": {"says":"cross beam, a loose plank behind it","material":"wood","no":[1981],"game":"front layer, over people, shut","beside":["0fbafb2a","0e70446a","00887870","3d702f84"]},
+    "984b65e1": {"says":"lower boulders beside a slanting beam","no":[1987],"game":"front layer, over people, shut","beside":["00887870","0fbafb2a"]},
+    "c99c12e6": {"says":"foot of the triangle, standing in the pipe","material":"wood","form":"card","no":[1995],"game":"front layer, hides people, open and shut","beside":["0fbafb2a"]},
+    "ee266319": {"says":"boulder on top, at the side","form":"ball","no":[1973],"game":"front layer, hides people, open and shut","beside":["00887870","3d702f84"]}
+  }
+}

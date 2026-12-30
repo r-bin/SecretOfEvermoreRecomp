@@ -1,0 +1,31 @@
+{
+  "says": "Tall slender columns of grey stone in a row along a castle's walls, square capital and stepped foot; in bundles they make the free pillars too",
+  "is": "ground",
+  "material": "stone",
+  "use": "support",
+  "form": "round",
+  "widget": "column",
+  "with": ["keep/stone-wall","keep/dark-rim","keep/stone-floor"],
+  "biomes": ["indoor","town","cave","scaffold","garden"],
+  "rooms": "0d 0e 0f 10 11 12 14 1a 37 39 5d 5e 60 6e 6f 70 71 72 74 75 76 77 78 79 7c",
+  "tiles": {
+    "069f37ab": {"says":"pair of narrow shafts that stand aslant, weathered","looks":"sw","no":[1783],"game":"both layers, shut"},
+    "19b303a9": {"says":"darkness over a pair of narrow shafts, their heads just show","form":"hole, round","looks":"sw","no":[1792],"game":"both layers, hides people, open and shut","beside":["b0c960d7","d6ced6cb"]},
+    "26444255": {"says":"top edge of a pillar's black head: it stands over the floor, its foot is further south","is":"fixture","no":[1826],"game":"front layer, hides people, open and shut","beside":["e3458bf4"]},
+    "2a68850f": {"says":"lower end of a pair of narrow shafts, rounding off","looks":"sw","no":[1806],"game":"front layer, hides people, shut","beside":["b183cc74"]},
+    "34c21d83": {"says":"rounded lower end of a shaft that hangs high on the wall","no":[1772],"game":"front layer, over people, shut"},
+    "5edcc249": {"says":"stepped foot of a column that ends above the ground, open round it","no":[1754],"game":"front layer, hides people, shut","beside":["b183cc74"]},
+    "6bb69605": {"says":"inside of a pillar's black head, a few dots of its stepped outline in one corner","is":"fixture","no":[4363],"game":"both layers, hides people, open and shut","beside":["a6a3114a"]},
+    "a08b85b8": {"says":"pair of narrow shafts that stand aslant, smooth","looks":"sw","no":[1802],"game":"both layers, shut","beside":["dc3c8d73"]},
+    "a6a3114a": {"says":"side of a pillar's black head with its stepped outline","is":"fixture","no":[1834],"game":"front layer, hides people, open and shut","beside":["e3458bf4","6bb69605"]},
+    "b0c960d7": {"says":"upper end of a pair of narrow shafts that stand aslant","looks":"sw","no":[1797],"game":"both layers, hides people, open and shut","beside":["19b303a9","d4b39fa6"]},
+    "b0ee28bc": {"says":"stepped foot of a single column","no":[1824],"game":"both layers, shut","beside":["c992a50b"]},
+    "b183cc74": {"says":"foot of a pair of narrow shafts, cut along the diagonal, open below","looks":"sw","no":[1808],"game":"front layer, hides people here and there, open and shut","beside":["2a68850f","5edcc249"]},
+    "d4b39fa6": {"says":"capital of a single column, darkness above it","no":[1760],"game":"both layers, shut","beside":["d6ced6cb","b0c960d7"]},
+    "d6ced6cb": {"says":"darkness over a single column, only its two outer edges show","form":"hole, round","no":[1753],"game":"both layers, shut","beside":["d4b39fa6","19b303a9","d3b2809a"]},
+    "dc3c8d73": {"says":"shaft of a single column, smooth","no":[1766],"game":"both layers, shut","beside":["a08b85b8"]},
+    "e1626652": {"says":"shaft of a single column, weathered","no":[1784],"game":"both layers, shut"},
+    "e3458bf4": {"says":"middle of a pillar's black head, open at both upper corners","is":"fixture","no":[1821],"game":"front layer, hides people, open","beside":["26444255","a6a3114a"]},
+    "f653547f": {"says":"shaft with a thick stepped ring in the middle, where one length stands on the next","no":[1765],"game":"both layers, open and shut"}
+  }
+}

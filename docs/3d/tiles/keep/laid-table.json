@@ -1,0 +1,20 @@
+{
+  "says": "A long table under a white cloth that hangs down in folds in front, laid for a meal: a dish, knife and fork and a goblet on a blue napkin at each place",
+  "is": "decoration",
+  "material": "cloth",
+  "use": "furniture",
+  "form": "top",
+  "widget": "table",
+  "with": ["keep/padded-chair","keep/stone-chair","common/food-and-drink","keep/dinner-guests"],
+  "biomes": ["indoor"],
+  "rooms": "0e 6f 71",
+  "tiles": {
+    "21550278": {"says":"a place laid at the near side: dish, knife, fork, goblet","no":[6550],"game":"both layers, open and shut","beside":["3155e2ab","40d773ad","cb0368e3"]},
+    "3155e2ab": {"says":"plain cloth, inside","no":[6551],"game":"both layers, shut","beside":["21550278","cb0368e3","a7ec8b8a"]},
+    "39b369a8": {"says":"cloth at the table's corner, the seam at its edge","no":[1875],"game":"both layers, open and shut","beside":["4e90b10e","9ebe9a6c"]},
+    "4e90b10e": {"says":"cloth hanging down in front in deep folds","form":"wall","no":[1879],"game":"both layers, shut","beside":["39b369a8"]},
+    "9ebe9a6c": {"says":"cloth at the end of the table, its side edge","no":[6549],"game":"back layer, shut, only after a change","beside":["39b369a8"]},
+    "a7ec8b8a": {"says":"a place laid at the far side: dish, knife, fork, goblet, a strip of the edge above it","no":[6555],"game":"front layer, hides people, cut across","beside":["cb0368e3","3155e2ab"]},
+    "cb0368e3": {"says":"cloth along the table's edge","no":[1871],"game":"both layers, open and shut","beside":["a7ec8b8a","3155e2ab","21550278"]}
+  }
+}

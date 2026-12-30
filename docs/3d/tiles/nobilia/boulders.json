@@ -1,0 +1,15 @@
+{
+  "says": "Knee-high boulders thrown out of the pit; one has to walk round them",
+  "is": "decoration",
+  "material": "rock",
+  "use": "rubble",
+  "form": "ball",
+  "with": ["nobilia/pit"],
+  "biomes": ["town","coast"],
+  "rooms": "04 08 09",
+  "tiles": {
+    "335c4378": {"says":"a single rounded boulder, lit on one side","no":[556],"game":"front layer, open and shut","beside":["1ab2f7a2"]},
+    "7e64100c": {"says":"upright boulder","no":[1191],"game":"front layer, people stand before it, open and shut"},
+    "c38679b8": {"says":"long boulder on its side","no":[1197],"game":"front layer, hides people, open and shut"}
+  }
+}

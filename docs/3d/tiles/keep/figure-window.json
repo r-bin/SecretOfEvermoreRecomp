@@ -1,0 +1,31 @@
+{
+  "says": "A very tall window of the council hall, bright patterned glass with large figures of monsters in it",
+  "is": "ground",
+  "material": "glass",
+  "use": "window",
+  "form": "opening",
+  "widget": "figure window",
+  "with": ["keep/coloured-window","keep/curtain"],
+  "biomes": ["indoor"],
+  "rooms": "10",
+  "tiles": {
+    "0adf3802": {"says":"brown sill of the window, dark wall below it","material":"stone","form":"top, wall","no":[1937],"game":"back layer, shut"},
+    "16375510": {"says":"hooded one-eyed figure: half of the hood and the knob of a staff","no":[1920],"game":"front layer, over people, shut","beside":["c4a29c2f","630cbea8"]},
+    "222c6ed6": {"says":"first violet horned figure: head and shoulders","no":[1929],"game":"front layer, over people, shut","beside":["9017a8f9"]},
+    "424fe3a4": {"says":"fat beast: horned head with a wide mouth","no":[1922],"game":"front layer, over people, shut","beside":["ddb4093a","6795d1ec"]},
+    "5887d421": {"says":"fat beast: arm, side and a foot","no":[1928],"game":"front layer, over people, shut","beside":["ddb4093a","6795d1ec","ad2ffa73"]},
+    "630cbea8": {"says":"hooded one-eyed figure: robe, belt and staff","no":[1925],"game":"front layer, over people, shut","beside":["16375510","c446ffa2","b87f3245"]},
+    "6795d1ec": {"says":"fat beast: yellow belly and a leg","no":[1927],"game":"front layer, over people, shut","beside":["424fe3a4","5887d421","c2a27431"]},
+    "6ff6ff7d": {"says":"second violet horned figure: legs","no":[1936],"game":"front layer, over people, shut","beside":["97652453"]},
+    "9017a8f9": {"says":"first violet horned figure: hips and legs","no":[1935],"game":"front layer, over people, shut","beside":["222c6ed6","97652453"]},
+    "97652453": {"says":"second violet horned figure: head and shoulders","no":[1930],"game":"front layer, over people, shut","beside":["9017a8f9","6ff6ff7d"]},
+    "ad2ffa73": {"says":"fat beast: the claws of a foot","no":[1934],"game":"front layer, over people, shut","beside":["5887d421","c2a27431"]},
+    "b87f3245": {"says":"hooded one-eyed figure: a foot","no":[1931],"game":"front layer, over people, shut","beside":["630cbea8","cef887d9"]},
+    "c2a27431": {"says":"fat beast: only the shadow under its foot","no":[1933],"game":"front layer, over people, shut","beside":["6795d1ec","ad2ffa73"]},
+    "c446ffa2": {"says":"hooded one-eyed figure: edge of the robe","no":[1926],"game":"front layer, over people, shut","beside":["c4a29c2f","630cbea8","cef887d9"]},
+    "c4a29c2f": {"says":"hooded one-eyed figure: other half of the hood","no":[1921],"game":"front layer, over people, shut","beside":["16375510","c446ffa2"]},
+    "cef887d9": {"says":"hooded one-eyed figure: a foot","no":[1932],"game":"front layer, over people, shut","beside":["c446ffa2","b87f3245"]},
+    "d7d59ada": {"says":"bands of yellow, white and blue glass with a violet edge","no":[1924],"game":"back layer, shut"},
+    "ddb4093a": {"says":"fat beast: spines on its back","no":[1923],"game":"front layer, over people, shut","beside":["424fe3a4","5887d421"]}
+  }
+}

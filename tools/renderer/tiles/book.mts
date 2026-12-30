@@ -1,0 +1,165 @@
+// The folder docs/3d/tiles/: every graphic the rooms use, in our own words. One file is one thing (a palm, a cliff face, a riveted floor) with all its graphics; this reads, checks and writes them.
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+
+export const FOLDER = resolve(import.meta.dirname, '../../../docs/3d/tiles');
+
+/** Which of the five classes (docs/3d/classes.md). */
+export const CLASSES = ['ground', 'canopy', 'fixture', 'decoration', 'sprite'] as const;
+/** How it has to stand in the 3D room. The words are explained in docs/3d/tiles/README.md; `as` is what review.mts can measure of it. */
+export const FORMS = {
+    level: { as: 'level', says: 'lies flat: a floor, a path, a rug, paint on the ground' }, top: { as: 'level', says: 'the level top of something raised: a wall, a crate, a table, a plateau' },
+    wall: { as: 'upright', says: 'an even face, upright, 90 degrees' }, cliff: { as: 'upright', says: 'rough rock or earth, as good as upright' }, bank: { as: 'slope', says: 'a slope between two heights' },
+    stairs: { as: null, says: 'steps' }, round: { as: 'round', says: 'an upright cylinder: a trunk, a column, a barrel, an urn' }, pipe: { as: 'round', says: 'a cylinder that lies' },
+    'half pipe': { as: 'trough', says: 'a pipe cut in half along its length, open above' }, ball: { as: 'round', says: 'round on all sides: a bush, a boulder, a gourd' }, dome: { as: null, says: 'the upper half of a ball: a cupola, a hut' }, hull: { as: null, says: 'bent in one direction and steep: a ship, a capsule' }, box: { as: 'box', says: 'a block of which one sees top and front in this one tile' },
+    card: { as: 'upright', says: 'thin and upright: a fence, a fern, a sign, a railing, a painted person' }, lattice: { as: 'upright', says: 'thin, upright, and one sees through it: bars, a wire fence, a bare scaffold' }, pole: { as: null, says: 'a thin pole or rope that leans' }, ladder: { as: null, says: 'upright, and one climbs it' }, hang: { as: null, says: 'hangs over our heads with air below' }, water: { as: 'level', says: 'the surface of a liquid' },
+    fall: { as: 'upright', says: 'liquid that falls' }, opening: { as: null, says: 'a door, an arch, a window one looks or walks into' }, hole: { as: null, says: 'a pit, or the nothing around a room' }, shade: { as: null, says: 'a painted shadow or light, no body at all' }, far: { as: null, says: 'a picture far behind everything: sky, a land deep below' },
+} as const satisfies Record<string, { as: 'level' | 'upright' | 'round' | 'trough' | 'slope' | 'box' | null; says: string }>;
+export const MATERIALS = ['grass', 'leaves', 'wood', 'bark', 'straw', 'earth', 'mud', 'sand', 'rock', 'stone', 'brick', 'plaster', 'clay', 'marble', 'metal', 'glass', 'crystal', 'cloth', 'hide', 'bone', 'rope', 'paper', 'air', 'water', 'lava', 'slime', 'tar', 'ice', 'fire', 'light', 'food', 'flesh', 'chitin', 'gold', 'flowers', 'mushroom', 'wicker', 'steam', 'shadow', 'nothing'] as const;
+/** What it is there for. */
+export const USES = ['floor', 'path', 'edge', 'wall', 'wall top', 'roof', 'door', 'window', 'stairs', 'bridge', 'railing', 'fence', 'ladder', 'chimney', 'support', 'canopy', 'undergrowth', 'hedge', 'tree', 'water', 'light', 'furniture', 'container', 'machine', 'screen', 'switch', 'trap', 'wheel', 'well', 'goods', 'pipe', 'statue', 'sign', 'food', 'weapon', 'person', 'animal', 'remains', 'ornament', 'rubble', 'shadow', 'reflection', 'void', 'scenery', 'picture', 'letters', 'tool'] as const;
+/** The folders: where such drawings belong, not in which room they happen to be. */
+export const SETS = { jungle: 'the jungle and its undergrowth', village: 'the prehistoric village, huts of hide and bone', volcano: 'the volcano, its lava and its pipes', swamp: 'the swamp, the bog and the tar pits', desert: 'sand, dunes, dry river', nobilia: 'the antique town, its market and arena',
+    antique: 'ruins, temples, the pyramid, halls of columns', woods: 'the forests and gardens of the middle ages', ebon: 'the streets and houses of the middle ages, from outside', keep: 'castles and houses of the middle ages, from inside', works: 'scaffolds, sewers, chimneys, ships and their planks',
+    station: 'the space station, its domes and laboratories', podunk: 'the town of the beginning and the end, and its mansion', cave: 'caves and tunnels', coast: 'beaches, cliffs by the sea, waterfalls', common: 'what every world uses: gourds, pots, chests, torches, shadows', picture: 'title, maps, end, test rooms' } as const;
+
+export type Class = (typeof CLASSES)[number];
+export type Form = keyof typeof FORMS;
+/** What is said of a thing holds for each of its graphics, unless that says otherwise. `form`: what one sees in a tile from its top row down, `top wall`: two, joined by a comma. `looks`: which way a
+ *  face looks, by the points of the compass (the viewer stands in the south). */
+export type Said = { says: string; is: Class; material: string; form: string; use: string; looks?: string };
+/** From the map editor, put in by the tool: `no`, its number for the graphic; `game`, what the game does with it; `beside`, what is always drawn next to it. */
+export type Tile = Partial<Said> & { says: string; no?: number[]; game?: string; beside?: string[] };
+export type ThingFile = Said & { widget?: string; with?: string[]; rooms?: string; biomes?: string[]; tiles: Record<string, Tile>; frames?: Record<string, string> };
+export type Entry = Said & { tile: string; thing: string; file: ThingFile; own: Tile; frameOf?: string };
+
+export const formsIn = (form: string): string[] => form.split(',').map(f => f.trim());
+const LOOKS = /^(n|s|e|w|ne|nw|se|sw)$/, NAME = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+
+/** What is wrong with some words. */
+export function wrong(s: Partial<Said>, whole: boolean): string[] {
+    const out: string[] = [], one = (key: keyof Said, list: readonly string[]): void => { const v = s[key]; if (v === undefined) { if (whole) out.push(`no "${key}"`); } else if (!list.includes(v)) out.push(`"${key}": ${JSON.stringify(v)} is none of ${list.join(', ')}`); };
+    if (!s.says || s.says.length < 3) out.push('no "says"'); else if (s.says.length > 220) out.push(`"says" has ${s.says.length} letters, 220 are enough`);
+    one('is', CLASSES), one('material', MATERIALS), one('use', USES);
+    if (s.form === undefined) { if (whole) out.push('no "form"'); } else { const f = formsIn(s.form); if (f.length > 3) out.push('"form": three at most, from the top down'); for (const k of f) if (!(k in FORMS)) out.push(`"form": ${JSON.stringify(k)} is none of ${Object.keys(FORMS).join(', ')}`); }
+    if (s.looks !== undefined && !LOOKS.test(s.looks)) out.push(`"looks": ${JSON.stringify(s.looks)} is no point of the compass`);
+    return out;
+}
+
+export const paths = (folder = FOLDER): string[] => !existsSync(folder) ? [] : readdirSync(folder, { withFileTypes: true }).filter(d => d.isDirectory()).flatMap(d => readdirSync(join(folder, d.name)).filter(f => f.endsWith('.json')).map(f => `${d.name}/${f.slice(0, -5)}`)).sort();
+export const read = (thing: string, folder = FOLDER): ThingFile => JSON.parse(readFileSync(join(folder, `${thing}.json`), 'utf8')) as ThingFile;
+
+/** One line a graphic, so that a change shows which. */
+export function print(t: ThingFile): string {
+    const { tiles, frames, ...head } = t, lines = Object.entries(head).filter(([, v]) => v !== undefined).map(([k, v]) => `  ${JSON.stringify(k)}: ${JSON.stringify(v)}`);
+    lines.push(`  "tiles": {\n${Object.entries(tiles).sort(([a], [b]) => a < b ? -1 : 1).map(([k, v]) => `    ${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(',\n')}\n  }`);
+    if (frames && Object.keys(frames).length) lines.push(`  "frames": {\n${Object.entries(frames).sort(([a], [b]) => a < b ? -1 : 1).map(([k, v]) => `    ${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(',\n')}\n  }`);
+    return `{\n${lines.join(',\n')}\n}\n`;
+}
+export function write(thing: string, t: ThingFile, folder = FOLDER): void { const f = join(folder, `${thing}.json`); mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, print(t)); }
+
+/** Every graphic of the folder, with all that is said of it: its own words over its thing's. */
+export function entries(folder = FOLDER): Map<string, Entry> {
+    const out = new Map<string, Entry>();
+    for (const thing of paths(folder)) {
+        const file = read(thing, folder), { says, is, material, form, use, looks } = file;
+        for (const [tile, own] of Object.entries(file.tiles)) out.set(tile, { says, is, material, form, use, ...(looks ? { looks } : {}), ...own, tile, thing, file, own });
+        for (const [tile, first] of Object.entries(file.frames ?? {})) { const f = out.get(first); if (f) out.set(tile, { ...f, tile, frameOf: first }); }
+    }
+    return out;
+}
+
+/** All that is wrong with the folder, without a ROM: words, names, a graphic in two files, a `with` that leads nowhere. */
+export function faults(folder = FOLDER): string[] {
+    const out: string[] = [], at = new Map<string, string>(), all = new Set(paths(folder));
+    for (const thing of all) {
+        const t = read(thing, folder), [set, name] = thing.split('/');
+        const say = (l: string[], where = ''): void => { for (const w of l) out.push(`${thing}${where}: ${w}`); };
+        if (!(set in SETS)) say([`${set} is no set`]);
+        if (!NAME.test(name)) say(['a name is small letters, digits and hyphens']);
+        say(wrong(t, true));
+        for (const w of t.with ?? []) if (!all.has(w)) say([`"with": there is no ${w}`]);
+        if (!Object.keys(t.tiles).length) say(['no graphics']);
+        for (const [tile, own] of Object.entries(t.tiles)) {
+            if (!/^[0-9a-f]{8}$/.test(tile)) say(['no hash of a graphic'], ` ${tile}`);
+            say(wrong(own, false), ` ${tile}`);
+            if (at.has(tile)) say([`is in ${at.get(tile)} too`], ` ${tile}`); else at.set(tile, thing);
+        }
+        for (const [tile, first] of Object.entries(t.frames ?? {})) if (!(first in t.tiles)) say([`a frame of ${first}, which is not here`], ` ${tile}`);
+    }
+    return out;
+}
+
+/** What somebody wrote about a package: things by their path, graphics by the codes on the sheets, `a1 a2 b3-b9`. */
+export type Written = { things: ({ name: string; tiles: Record<string, string | Tile> } & Said & { widget?: string; with?: string[] })[] };
+export function codesIn(text: string): string[] {
+    return text.split(/[\s,]+/).filter(Boolean).flatMap(p => {
+        const m = /^([A-Z]+)(\d+)(?:-([A-Z]+)?(\d+))?$/.exec(p.toUpperCase());
+        if (!m || (m[3] && m[3] !== m[1]) || (m[4] && +m[4] < +m[2])) throw new Error(`${p} is no code: A7, or A7-A12`);
+        return Array.from({ length: m[4] ? +m[4] - +m[2] + 1 : 1 }, (_, i) => `${m[1]}${+m[2] + i}`);
+    });
+}
+/** Puts graphics, or a whole thing, into another one. What its old head said of a graphic and the new one does not say goes with it; a thing left empty is gone, and who named it names the other. */
+export function move(to: string, what: string[], folder = FOLDER): number {
+    const target = read(to, folder), all = entries(folder), from = new Map<string, string[]>();
+    let n = 0;
+    for (const w of what) {
+        const list = w.includes('/') ? Object.keys(read(w, folder).tiles) : [w];
+        for (const t of list) { const e = all.get(t); if (!e || e.frameOf) throw new Error(`${t}: not in the folder`); if (e.thing !== to) from.set(e.thing, [...from.get(e.thing) ?? [], t]); }
+    }
+    for (const [thing, tiles] of from) {
+        const old = read(thing, folder);
+        for (const t of tiles) {
+            const kept = Object.fromEntries((['is', 'material', 'form', 'use', 'looks'] as const).filter(k => old[k] !== undefined && old[k] !== target[k]).map(k => [k, old[k]])), own = { ...kept, ...old.tiles[t] } as Tile;
+            for (const k of ['is', 'material', 'form', 'use', 'looks'] as const) if (own[k] === target[k]) delete own[k];
+            target.tiles[t] = own, delete old.tiles[t], n++;
+            for (const [f, first] of Object.entries(old.frames ?? {})) if (first === t) (target.frames ??= {})[f] = t, delete old.frames![f];
+        }
+        if (Object.keys(old.tiles).length) { write(thing, old, folder); continue; }
+        rmSync(join(folder, `${thing}.json`));
+        for (const p of paths(folder)) { const t = p === to ? target : read(p, folder); if (!t.with?.includes(thing)) continue; t.with = [...new Set(t.with.map(w => w === thing ? to : w))].filter(w => w !== p); if (p !== to) write(p, t, folder); }
+    }
+    write(to, target, folder);
+    return n;
+}
+/** Says something else of graphics, or of a whole thing's head: `form=lattice is=canopy says=...`. */
+export function say(what: string[], words: Partial<Said>, folder = FOLDER): number {
+    const bad = wrong({ says: 'as before', ...words }, false), all = entries(folder);
+    if (bad.length) throw new Error(bad.join('; '));
+    let n = 0;
+    for (const w of what) {
+        const thing = w.includes('/') ? w : all.get(w)?.thing;
+        if (!thing) throw new Error(`${w}: not in the folder`);
+        const t = read(thing, folder);
+        if (w.includes('/')) { Object.assign(t, words); for (const own of Object.values(t.tiles)) for (const k of Object.keys(words) as (keyof Said)[]) if (k !== 'says' && own[k] === t[k]) delete own[k]; n += Object.keys(t.tiles).length; }
+        else { const own = t.tiles[w]; for (const [k, v] of Object.entries(words) as [keyof Said, never][]) if (k !== 'says' && v === t[k]) delete own[k]; else own[k] = v; n++; }
+        write(thing, t, folder);
+    }
+    return n;
+}
+
+/** From codes to graphics; what is wrong with it: words, a code nobody gave, one twice or not at all. */
+export function resolveCodes(w: Written, code: Record<string, string>): { things: Map<string, ThingFile>; wrong: string[] } {
+    const things = new Map<string, ThingFile>(), bad: string[] = [], used = new Map<string, string>();
+    for (const { name, tiles, ...said } of w.things ?? []) {
+        if (!name || !/^[a-z]+\/[a-z0-9-]+$/.test(name) || !(name.split('/')[0] in SETS)) { bad.push(`${name}: a name is <set>/<thing>, the set one of ${Object.keys(SETS).join(', ')}`); continue; }
+        if (things.has(name)) bad.push(`${name}: twice`);
+        for (const e of wrong(said, true)) bad.push(`${name}: ${e}`);
+        const t: ThingFile = { ...said, tiles: {} };
+        for (const [codes, own] of Object.entries(tiles ?? {})) {
+            const words: Tile = typeof own === 'string' ? { says: own } : own;
+            for (const e of wrong(words, false)) bad.push(`${name} ${codes}: ${e}`);
+            let list: string[] = [];
+            try { list = codesIn(codes); } catch (e) { bad.push(`${name}: ${(e as Error).message}`); }
+            for (const c of list) {
+                if (!code[c]) { bad.push(`${name}: there is no ${c}`); continue; }
+                if (used.has(c)) bad.push(`${c} is in ${used.get(c)} and in ${name}`);
+                used.set(c, name), t.tiles[code[c]] = { ...words };
+            }
+        }
+        things.set(name, t);
+    }
+    const missing = Object.keys(code).filter(c => !used.has(c));
+    if (missing.length) bad.push(`${missing.length} without words: ${missing.join(' ')}`);
+    return { things, wrong: bad };
+}

@@ -1,0 +1,20 @@
+{
+  "says": "A guard in golden armour with a crested helmet and a spear, painted as part of the ground",
+  "is": "sprite",
+  "material": "flesh",
+  "use": "person",
+  "form": "card",
+  "widget": "guard",
+  "biomes": ["town"],
+  "rooms": "08 0a 1c 4c",
+  "tiles": {
+    "30222cff": {"says":"skirt, leg and the end of the spear, left half","no":[1188],"game":"front layer, over people, shut","beside":["ca1df2e5","de3d6cad"]},
+    "361f709f": {"says":"crested helmet and the point of the spear","no":[1174],"game":"front layer, hides people, open and shut","beside":["9ca86325","de3d6cad"]},
+    "9ca86325": {"says":"crest and shoulder plate, only their edge","no":[1175],"game":"front layer, hides people, open and shut","beside":["361f709f","d3cc152d"]},
+    "a18b99f5": {"says":"face and breastplate, left half, looking straight ahead","no":[1239],"game":"front layer, hides people, open, moves","beside":["c6bfdbed"]},
+    "c6bfdbed": {"says":"face and breastplate, right half, looking straight ahead","no":[1241],"game":"front layer, hides people, open, moves","beside":["a18b99f5"]},
+    "ca1df2e5": {"says":"skirt and leg, right half","no":[1189],"game":"front layer, hides people here and there, cut across","beside":["30222cff","d3cc152d"]},
+    "d3cc152d": {"says":"face and breastplate, right half","no":[1240],"game":"front layer, hides people, open and shut, moves","beside":["de3d6cad","9ca86325","ca1df2e5"]},
+    "de3d6cad": {"says":"face and breastplate, left half","no":[1238],"game":"front layer, hides people, open and shut, moves","beside":["d3cc152d","361f709f","30222cff"]}
+  }
+}

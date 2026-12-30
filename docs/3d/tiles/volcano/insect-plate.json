@@ -1,0 +1,17 @@
+{
+  "says": "A green plate let into the ground, two tiles wide and one high, with the picture of an insect with bent legs in it; it gives way when stepped on, and a gate elsewhere opens",
+  "is": "ground",
+  "material": "metal",
+  "use": "machine",
+  "form": "level",
+  "widget": "floor plate",
+  "with": ["volcano/bar-gate"],
+  "biomes": ["volcano"],
+  "rooms": "3e",
+  "tiles": {
+    "014173cb": {"says":"left half, light edge at its side and below","no":[4527],"game":"back layer, open","beside":["960590f9"]},
+    "3c37a1c1": {"says":"right half while it is pressed, light edge above and at its side, dark below","no":[4526],"game":"back layer, open"},
+    "960590f9": {"says":"right half, light edge below, dark at its side and above","no":[4528],"game":"back layer, open","beside":["014173cb"]},
+    "d6a9513f": {"says":"left half while it is pressed, light edge above, dark at its side and below","no":[4525],"game":"back layer, open"}
+  }
+}

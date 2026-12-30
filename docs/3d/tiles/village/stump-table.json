@@ -1,0 +1,22 @@
+{
+  "says": "A table made of a great tree stump: a broad oval top with its rings, thick roots spreading all round as feet",
+  "is": "decoration",
+  "material": "wood",
+  "use": "furniture",
+  "form": "round",
+  "widget": "tree stump table",
+  "with": ["village/hut-floor","village/hide-rug"],
+  "biomes": ["indoor"],
+  "rooms": "34 51",
+  "tiles": {
+    "2a1f62ea": {"says":"tip of a root that reaches out behind","no":[4202],"game":"front layer, hides people, open","beside":["63d4ff3c","fd73068d"]},
+    "63d4ff3c": {"says":"rounded far side of the top, rings","form":"top","no":[4203],"game":"front layer, hides people, open and shut","beside":["2a1f62ea","7c129b69","d275f9dd"]},
+    "7c129b69": {"says":"far middle of the top, rings and a crack","form":"top","no":[4204],"game":"front layer, hides people, cut across","beside":["63d4ff3c","f713e743"]},
+    "827c82c2": {"says":"thick roots in the middle, dark between them","no":[4218],"game":"front layer, shut","beside":["f713e743","9a3b60a0"]},
+    "9a3b60a0": {"says":"two roots, dark between them","no":[4217],"game":"front layer, cut across","beside":["d275f9dd","b095e075","827c82c2"]},
+    "b095e075": {"says":"tips of the outer roots on the floor","no":[4216],"game":"front layer, open and shut","beside":["fd73068d","9a3b60a0"]},
+    "d275f9dd": {"says":"near side of the top, a thick root below its rim","form":"top, round","no":[4211],"game":"front layer, over people, shut","beside":["63d4ff3c","fd73068d","f713e743","9a3b60a0"]},
+    "f713e743": {"says":"near middle of the top, rings","form":"top","no":[4212],"game":"front layer, over people, shut","beside":["7c129b69","d275f9dd","827c82c2"]},
+    "fd73068d": {"says":"roots spreading to the side, dark between them","no":[4210],"game":"front layer, cut across","beside":["2a1f62ea","d275f9dd","b095e075"]}
+  }
+}

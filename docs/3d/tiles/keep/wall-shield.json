@@ -1,0 +1,14 @@
+{
+  "says": "A shield of dark metal, straight above and rounded below, hung on the wall between the windows",
+  "is": "decoration",
+  "material": "metal",
+  "use": "ornament",
+  "form": "wall",
+  "widget": "shield",
+  "with": ["keep/paned-window","keep/timbered-wall","keep/stone-wall"],
+  "biomes": ["indoor"],
+  "rooms": "0f 14 71 72 7d",
+  "tiles": {
+    "22f0c817": {"says":"the whole shield, a seam down its middle","no":[1906],"game":"front layer, over people, shut","beside":["264d47c0","797321ec"]}
+  }
+}

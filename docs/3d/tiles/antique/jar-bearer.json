@@ -1,0 +1,23 @@
+{
+  "says": "A pale statue of a woman in a long robe, twice as high as a man, who steadies a jar on her shoulder with one hand; she stands on a framed square base. Mirrored for the other side",
+  "is": "fixture",
+  "material": "stone",
+  "use": "statue",
+  "form": "round",
+  "widget": "statue with a jar",
+  "with": ["antique/moulded-beam","jungle/vines"],
+  "biomes": ["indoor","town"],
+  "rooms": "29 2a 2b 2d",
+  "tiles": {
+    "1d4b79dd": {"says":"hem of the robe, the framed base begins behind it","no":[3615],"game":"front layer, open and shut","beside":["829a341c","ee2cfd9a","5949cd60"]},
+    "20308405": {"says":"framed square base, lower corner, the last of the robe on it","form":"box","no":[3618],"game":"front layer, shut","beside":["5949cd60","ee2cfd9a"]},
+    "2fda379d": {"says":"only the edge of the other shoulder, nearly all open","no":[3606],"game":"front layer, hides people, open and shut","beside":["b1a63e34","38bcda93"]},
+    "30b1537d": {"says":"hip, folds of the robe, open beside them","no":[3611],"game":"front layer, hides people, open and shut","beside":["630210ec","829a341c","ee2cfd9a"]},
+    "38bcda93": {"says":"shoulder and the upper end of a folded wing","no":[3609],"game":"front layer, hides people, open and shut","beside":["630210ec","829a341c","2fda379d"]},
+    "5949cd60": {"says":"framed square base, lower corner, the last of the robe on it","form":"box","no":[3619],"game":"front layer, shut","beside":["20308405","1d4b79dd"]},
+    "630210ec": {"says":"neck and shoulder, the bent elbow open beside them","no":[3608],"game":"front layer, hides people, open and shut","beside":["38bcda93","30b1537d","b1a63e34"]},
+    "829a341c": {"says":"hip, folds of the robe and the wing's lower end","no":[3612],"game":"front layer, hides people, open and shut","beside":["38bcda93","30b1537d","1d4b79dd"]},
+    "b1a63e34": {"says":"the jar, the head and the raised arm below it","no":[3605],"game":"front layer, hides people, open and shut","beside":["2fda379d","630210ec"]},
+    "ee2cfd9a": {"says":"hem of the robe, the framed base begins behind it","no":[3614],"game":"front layer, open and shut","beside":["30b1537d","1d4b79dd","20308405"]}
+  }
+}

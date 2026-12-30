@@ -1,0 +1,15 @@
+{
+  "says": "A row of loose pale blocks along the brink of a chasm in the temple, darkness beyond them; what is left of a parapet",
+  "is": "ground",
+  "material": "stone",
+  "use": "edge",
+  "form": "box",
+  "widget": "brink stones",
+  "with": ["antique/broken-edge","antique/carved-plate"],
+  "biomes": ["indoor"],
+  "rooms": "24 29 2d",
+  "tiles": {
+    "b1b33875": {"says":"two blocks side by side before the dark","no":[3292],"game":"back layer, people stand before it, open and shut"},
+    "de98c7db": {"says":"two blocks side by side, nothing behind them","no":[3291],"game":"front layer, hides people here and there, open and shut"}
+  }
+}

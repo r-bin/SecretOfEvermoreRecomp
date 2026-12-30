@@ -1,0 +1,15 @@
+{
+  "says": "A small dark red fire hydrant on the pavement, a cap at each side",
+  "is": "fixture",
+  "material": "metal",
+  "use": "machine",
+  "form": "round",
+  "widget": "hydrant",
+  "with": ["podunk/pavement"],
+  "biomes": ["town"],
+  "rooms": "32",
+  "tiles": {
+    "51c830ab": {"says":"body and round foot","no":[4118],"game":"front layer, hides people, open","beside":["e4ae15db"]},
+    "e4ae15db": {"says":"pointed top and side caps","no":[4113],"game":"front layer, hides people, open","beside":["51c830ab"]}
+  }
+}

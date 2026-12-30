@@ -1,0 +1,32 @@
+{
+  "says": "Blue sky of a still picture: a band of clouds above, paler and paler down to a white horizon; far behind everything",
+  "is": "ground",
+  "material": "nothing",
+  "use": "picture",
+  "form": "hole",
+  "with": ["picture/mountain-mist"],
+  "biomes": ["picture"],
+  "rooms": "50 52",
+  "tiles": {
+    "1c298fd8": {"says":"clouds, bright right part of a large one","no":[5333],"game":"back layer, open","beside":["8c4f3a27","ad322fd3"]},
+    "20f9d277": {"says":"pale blue turning white at the horizon","no":[5377],"game":"back layer, shut","beside":["8610aa45","6fa20c32","460d4ee6"]},
+    "460d4ee6": {"says":"pale blue turning white at the horizon","no":[5340],"game":"back layer, open and shut","beside":["f30d52b5","8610aa45","20f9d277"]},
+    "48710e59": {"says":"plain blue","no":[5322],"game":"back layer, open and shut","beside":["9293c672","7599f45d","f30d52b5"]},
+    "51736425": {"says":"clouds, thin left end of a large one","no":[5330],"game":"back layer, open","beside":["f22176c2","621d73f5"]},
+    "5835bbf5": {"says":"plain blue with the last wisps of the clouds","no":[5326],"game":"back layer, open and shut","beside":["d05711cb","bbc50866"]},
+    "621d73f5": {"says":"clouds, two small wisps","no":[5337],"game":"back layer, open","beside":["6f83a452","51736425"]},
+    "6f83a452": {"says":"clouds, thin veil","no":[5336],"game":"back layer, open","beside":["8353fce8","621d73f5"]},
+    "6fa20c32": {"says":"blue turning pale","no":[5376],"game":"back layer, shut","beside":["20f9d277","f30d52b5","9293c672","d05711cb"]},
+    "7599f45d": {"says":"plain blue","no":[5329],"game":"back layer, open and shut","beside":["ada2720d","48710e59","6fa20c32"]},
+    "8353fce8": {"says":"clouds, torn wisps","no":[5335],"game":"back layer, open","beside":["ad322fd3","6f83a452"]},
+    "8c4f3a27": {"says":"clouds, top of a large one","no":[5332],"game":"back layer, open","beside":["f22176c2","1c298fd8"]},
+    "9293c672": {"says":"plain blue","no":[5323],"game":"back layer, open and shut","beside":["48710e59","edaddeba","6fa20c32"]},
+    "ad322fd3": {"says":"clouds, broken up behind the large one","no":[5334],"game":"back layer, open","beside":["1c298fd8","8353fce8"]},
+    "ada2720d": {"says":"plain blue","no":[5328],"game":"back layer, open and shut","beside":["d05711cb","7599f45d","f30d52b5"]},
+    "bbc50866": {"says":"plain blue with the last wisps of the clouds","no":[5325],"game":"back layer, open","beside":["edaddeba","5835bbf5"]},
+    "d05711cb": {"says":"plain blue","no":[5327],"game":"back layer, open and shut","beside":["5835bbf5","ada2720d","6fa20c32"]},
+    "edaddeba": {"says":"plain blue with the last wisps of the clouds","no":[5324],"game":"back layer, open and shut","beside":["9293c672","bbc50866"]},
+    "f22176c2": {"says":"clouds, left part of a large one","no":[5331],"game":"back layer, open","beside":["51736425","8c4f3a27"]},
+    "f30d52b5": {"says":"blue turning pale","no":[5339],"game":"back layer, open and shut","beside":["460d4ee6","6fa20c32","48710e59","ada2720d"]}
+  }
+}

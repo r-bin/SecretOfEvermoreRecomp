@@ -1,0 +1,30 @@
+{
+  "says": "Upright rocks as high as a man with a pale level head and a fluted side, alone, in groups, or in a row along a brink",
+  "is": "fixture",
+  "material": "rock",
+  "use": "rubble",
+  "form": "cliff",
+  "widget": "blunt rock",
+  "biomes": ["forest","desert","coast"],
+  "rooms": "05 06 07 1b 1f 2f 4f 6b",
+  "tiles": {
+    "19fe59af": {"says":"pale rounded heads of two rocks, the first of their sides below","form":"top, cliff","no":[710],"game":"front layer, hides people, open and shut","beside":["b1753b4f","8f78c7a3","b3273654"]},
+    "1afa71bc": {"says":"pale level head, the other outer corner, rounded","form":"top, cliff","no":[708],"game":"front layer, hides people, open and shut","beside":["fef308b1","8f78c7a3","b3273654"]},
+    "1e524cce": {"says":"pale lumpy head, open above, the side below","form":"top, cliff","no":[712],"game":"front layer, hides people here and there, open and shut","beside":["7efccb7c","a129b2ca"]},
+    "2405de2b": {"says":"foot, the other outer corner, crumbs before it","no":[727],"game":"front layer, people stand before it, open and shut","beside":["fb1edadd","b877aefb","8dfaa6d1"]},
+    "294592b8": {"says":"side of the rock, folds running down to the left","no":[717],"game":"front layer, hides people, open and shut","beside":["8f78c7a3","817e16ba","b1753b4f","fef308b1"]},
+    "317cb0f4": {"says":"foot, rounded lumps and crumbs before it","no":[728],"game":"front layer, over people, shut","beside":["52a55f4e"]},
+    "52a55f4e": {"says":"foot, broad lit lump, ragged below","no":[729],"game":"front layer, hides people, open and shut","beside":["317cb0f4"]},
+    "7efccb7c": {"says":"pale lumpy head, open above, one broad slab","form":"top, cliff","no":[713],"game":"front layer, people stand before it, open and shut","beside":["d7f10241","1e524cce"]},
+    "817e16ba": {"says":"foot, middle, crumbs before it","no":[725],"game":"front layer, shut","beside":["294592b8","8dfaa6d1","b877aefb"]},
+    "8dfaa6d1": {"says":"foot, middle, crumbs before it","no":[726],"game":"front layer, shut","beside":["b1753b4f","817e16ba","2405de2b"]},
+    "8f78c7a3": {"says":"pale level head, middle, with a dent, the side below","form":"top, cliff","no":[709],"game":"front layer, hides people, open and shut","beside":["294592b8","19fe59af","1afa71bc"]},
+    "a129b2ca": {"says":"side, broad upright folds","no":[720],"game":"front layer, shut","beside":["d7f10241","1e524cce"]},
+    "b1753b4f": {"says":"side, middle, a lit edge running up to the head","no":[718],"game":"front layer, shut","beside":["19fe59af","8dfaa6d1","294592b8"]},
+    "b3273654": {"says":"pale level head, outer corner, the side below","form":"top, cliff","no":[711],"game":"front layer, hides people, open and shut","beside":["fb1edadd","1afa71bc","19fe59af"]},
+    "b877aefb": {"says":"foot, outer corner, crumbs of rock before it","no":[724],"game":"front layer, people stand before it, open and shut","beside":["fef308b1","817e16ba","2405de2b"]},
+    "d7f10241": {"says":"side with a deep dark gap","no":[721],"game":"front layer, over people, shut","beside":["7efccb7c","a129b2ca"]},
+    "fb1edadd": {"says":"side, upright folds, outer edge","no":[719],"game":"front layer, hides people, open and shut","beside":["b3273654","2405de2b","fef308b1"]},
+    "fef308b1": {"says":"side with a hollow in it, outer edge","no":[716],"game":"front layer, hides people, open and shut","beside":["1afa71bc","b877aefb","fb1edadd","294592b8"]}
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "says": "A small bow of coloured light in the spray before the foot of a waterfall",
+  "is": "decoration",
+  "material": "light",
+  "use": "light",
+  "form": "shade",
+  "widget": "rainbow",
+  "with": ["coast/waterfall"],
+  "biomes": ["forest"],
+  "rooms": "6b",
+  "tiles": {
+    "06a21cc1": {"says":"the bow where it bends","no":[6431],"game":"front layer, shut","beside":["687ca58a","4f0c99ee"]},
+    "4f0c99ee": {"says":"the bow coming down at the left","no":[6433],"game":"front layer, shut","beside":["06a21cc1"]},
+    "687ca58a": {"says":"the bow running out to the right","no":[6432],"game":"front layer, shut","beside":["06a21cc1"]}
+  }
+}

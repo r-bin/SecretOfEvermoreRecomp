@@ -1,0 +1,19 @@
+{
+  "says": "The level top of the podium under one of the temple's great columns, large pale slabs, the broad shade of the column lying across it; nobody gets up there",
+  "is": "ground",
+  "material": "stone",
+  "use": "wall top",
+  "form": "top",
+  "with": ["antique/column","antique/moulded-beam"],
+  "biomes": ["town"],
+  "rooms": "2b",
+  "tiles": {
+    "03185d9d": {"says":"slabs before the column's foot, lit","no":[3706],"game":"back layer, over people, shut","beside":["d99043bb","699d9116","fb172905"]},
+    "58ecd761": {"says":"outer edge, the shade ending level","no":[3657],"game":"back layer, over people, shut","beside":["699d9116","dc2ad243","d99043bb"]},
+    "699d9116": {"says":"the shade ending on a slant","no":[3653],"game":"back layer, over people, shut","beside":["58ecd761","03185d9d","e1b63267"]},
+    "d7777501": {"says":"slab at the outer edge, lit, joints crossing","no":[3699],"game":"back layer, over people, shut","beside":["d99043bb","e1b63267"]},
+    "d99043bb": {"says":"slab at the outer edge, lit, joint to one side","no":[3705],"game":"back layer, over people, shut","beside":["d7777501","03185d9d","2b561ffc","58ecd761"]},
+    "dc2ad243": {"says":"slab in the shade at the outer edge","no":[3654],"game":"back layer, over people, shut","beside":["e1b63267","58ecd761"]},
+    "e1b63267": {"says":"slabs in the column's shade, two joints","no":[3703],"game":"back layer, over people, shut","beside":["dc2ad243","699d9116","d7777501","d99043bb"]}
+  }
+}

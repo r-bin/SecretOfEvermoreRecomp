@@ -1,0 +1,24 @@
+{
+  "says": "A blue banner with small crosses, pointed below, with a fringe; it moves in the draught, on a wall, in a doorway or across a lane",
+  "is": "canopy",
+  "material": "cloth",
+  "use": "ornament",
+  "form": "hang",
+  "widget": "banner",
+  "with": ["keep/door-arch"],
+  "biomes": ["indoor","town"],
+  "rooms": "0d 0f 11 4e 62 6e 71 72 78",
+  "tiles": {
+    "73b4718b": {"says":"upper half with the bar it hangs from","no":[1820],"game":"front layer, hides people, open and shut, moves","beside":["f99a97fd"]},
+    "b8b4e939": {"says":"pointed lower end with the fringe, open below","no":[1829],"game":"front layer, hides people, open and shut, moves","beside":["f99a97fd"]},
+    "f99a97fd": {"says":"middle with a cross and the side border","no":[1825],"game":"both layers, hides people, open and shut, moves","beside":["73b4718b","b8b4e939"]}
+  },
+  "frames": {
+    "06ce7931": "73b4718b",
+    "346b25ed": "f99a97fd",
+    "65f43c01": "b8b4e939",
+    "83c6c0ae": "73b4718b",
+    "a5f5135b": "f99a97fd",
+    "a83ed79b": "b8b4e939"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "says": "Scorched northern bank of a pool of lava: a low dark face of earth between the floor and the lava, its upper edge frayed into fine upright streaks",
+  "is": "ground",
+  "material": "earth",
+  "use": "edge",
+  "form": "bank",
+  "with": ["volcano/lava","volcano/cracked-rock-floor"],
+  "biomes": ["volcano"],
+  "rooms": "3c",
+  "tiles": {
+    "2cfe9520": {"says":"dark face, frayed towards one upper corner","no":[4421],"game":"back layer, cut across","beside":["b4ff86a0"]},
+    "446da237": {"says":"streaks running up over the floor, short, end of the row","form":"level","no":[4419],"game":"front layer, open","beside":["c57d1596"]},
+    "7d91a7a4": {"says":"dark face, frayed at one side","no":[4424],"game":"back layer, cut across","beside":["cd3b1f40"]},
+    "b4ff86a0": {"says":"dark face, frayed along the top","no":[4422],"game":"back layer, shut","beside":["2cfe9520"]},
+    "c57d1596": {"says":"streaks running up over the floor, tall","form":"level","no":[4420],"game":"front layer, open","beside":["446da237"]},
+    "cd3b1f40": {"says":"dark face, its upper edge frayed evenly","no":[4423],"game":"back layer, shut","beside":["7d91a7a4"]}
+  }
+}

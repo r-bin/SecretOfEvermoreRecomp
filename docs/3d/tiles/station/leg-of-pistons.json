@@ -1,0 +1,25 @@
+{
+  "says": "A long jointed leg that carries a cabin high above the ground: bright pistons, dark round tubes and heavy hinge blocks, zigzag, two tiles thick. In a store such legs lean at the wall",
+  "is": "fixture",
+  "material": "metal",
+  "use": "support",
+  "form": "round",
+  "widget": "cabin on legs",
+  "with": ["station/cabin-front","station/foot-plate"],
+  "biomes": ["scaffold","indoor","picture"],
+  "rooms": "47 48 61",
+  "tiles": {
+    "1c351343": {"says":"uppermost hinge, a rod coming out of the black under the cabin","no":[5042],"game":"front layer, over people, shut","beside":["81eeb2d3","d6d9c2bc"]},
+    "3690c5ab": {"says":"clamps between piston and hinge block","no":[4986],"game":"front layer, over people, shut","beside":["45c2777d","3d1da9c8","e851d08d","ae21dbf2"]},
+    "3d1da9c8": {"says":"hinge block, its rounded side","no":[4972],"game":"front layer, over people, shut","beside":["8bbf784e","3690c5ab","d025ac14"]},
+    "428a7ff7": {"says":"dark upright tube","no":[4980],"game":"front layer, hides people here and there, open and shut","beside":["ae21dbf2","d025ac14","e851d08d","c2ae0f86"]},
+    "45c2777d": {"says":"lower end of the piston before a hinge block","no":[4982],"game":"front layer, over people, shut","beside":["3690c5ab","8bbf784e"]},
+    "8bbf784e": {"says":"hinge block, its lower edge with bolts","no":[4973],"game":"front layer, over people, shut","beside":["3d1da9c8","f074bd75","45c2777d"]},
+    "ae21dbf2": {"says":"bright piston on a slant","no":[4981],"game":"front layer, hides people, shut","beside":["428a7ff7","f074bd75","3690c5ab","d6d9c2bc"]},
+    "c2ae0f86": {"says":"below the uppermost hinge, bright collar of a tube","no":[5047],"game":"front layer, over people, shut","beside":["d6d9c2bc","07274252","428a7ff7"]},
+    "d025ac14": {"says":"bright collar of a tube under a hinge block","no":[4974],"game":"front layer, people stand before it, open and shut","beside":["f074bd75","3d1da9c8","428a7ff7"]},
+    "d6d9c2bc": {"says":"below the uppermost hinge, bright end of a piston","no":[5046],"game":"front layer, over people, shut","beside":["1c351343","c2ae0f86","ae21dbf2"]},
+    "e851d08d": {"says":"round end of a hinge’s axle","no":[4985],"game":"front layer, people stand before it, open and shut","beside":["3690c5ab","428a7ff7"]},
+    "f074bd75": {"says":"bright stub of a piston under a hinge block","no":[4975],"game":"front layer, hides people, shut","beside":["8bbf784e","d025ac14","ae21dbf2"]}
+  }
+}

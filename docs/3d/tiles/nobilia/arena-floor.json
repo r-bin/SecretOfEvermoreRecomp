@@ -1,0 +1,32 @@
+{
+  "says": "The ring of the arena: scorched reddish earth, bare grey rock showing through in patches, a ragged rocky edge all round where it falls into the trench",
+  "is": "ground",
+  "material": "earth",
+  "use": "floor",
+  "form": "level",
+  "with": ["nobilia/trench-wall","nobilia/arena-pillar","common/soft-shadow"],
+  "biomes": ["town"],
+  "rooms": "1d",
+  "tiles": {
+    "01168c25": {"says":"earth, bright grain","no":[2952],"game":"back layer, open","beside":["abc9615d"]},
+    "05446976": {"says":"edge towards the trench, a notch broken out of it, fire shining up through","material":"rock","use":"edge","no":[2981],"game":"back layer, open","beside":["21d3b73d","1a5681a2"]},
+    "14e8e1de": {"says":"earth, grain in loose rows","no":[2914],"game":"back layer, open"},
+    "1a5681a2": {"says":"outer corner of the edge, grey rock, firelight along two sides","material":"rock","use":"edge","no":[2940],"game":"back layer, over people, open and shut","beside":["05446976","518e71d1","8b9753c5"]},
+    "200f3333": {"says":"earth with a faint slanting furrow","no":[2951],"game":"back layer, open and shut","beside":["b7570c37"]},
+    "21d3b73d": {"says":"earth, a loose grey patch in the middle","no":[2954],"game":"back layer, over people, open","beside":["05446976"]},
+    "29bcddf7": {"says":"earth, grey crumbs of rock in it, more below","no":[2946],"game":"back layer, over people, open","beside":["5f5b2b01","baee88fd"]},
+    "3fa68685": {"says":"earth, brighter above","no":[2905],"game":"back layer, over people, open and shut","beside":["6a9e05e4","dde303f3"]},
+    "5b05eae2": {"says":"earth with a ring of chips; one walks over it","no":[2962],"game":"back layer, over people, cut across","beside":["75478ac5"]},
+    "5f5b2b01": {"says":"bare grey rock, even","material":"rock","no":[2943],"game":"back layer, open","beside":["baee88fd","d3cdab49","29bcddf7"]},
+    "6a9e05e4": {"says":"earth, a dark shimmer in one corner","no":[2906],"game":"back layer, open","beside":["3fa68685","b7570c37","dde303f3"]},
+    "75478ac5": {"says":"earth with a small heap of chips; one walks over it","no":[2968],"game":"back layer, open","beside":["5b05eae2"]},
+    "8cec11d8": {"says":"earth, the ragged edge of the bare rock at one side","no":[2953],"game":"back layer, open"},
+    "b7570c37": {"says":"earth, even grain","no":[2913],"game":"back layer, open","beside":["dde303f3","6a9e05e4","200f3333"]},
+    "baee88fd": {"says":"earth and grey rock mixed, rock along one side","no":[2945],"game":"back layer, over people, open and shut","beside":["5f5b2b01","29bcddf7","dde303f3","d3cdab49"]},
+    "c8596b59": {"says":"cracked bare rock, left where a pillar has gone; one cannot step on it","material":"rock","no":[2990],"game":"back layer, over people, shut"},
+    "d3cdab49": {"says":"bare grey rock, fine upright cracks","material":"rock","no":[2947],"game":"back layer, open","beside":["5f5b2b01","baee88fd"]},
+    "d41dbbf9": {"says":"edge towards the trench: a row of upright grey stones, a line of firelight","material":"rock","use":"edge","no":[2934],"game":"back layer, over people, open and shut","beside":["dde303f3","d8a7ac6c"]},
+    "d8a7ac6c": {"says":"edge towards the trench: grey rock with cracks, a strip of firelight","material":"rock","use":"edge","no":[2980],"game":"back layer, over people, cut across","beside":["d41dbbf9"]},
+    "dde303f3": {"says":"earth, even grain, a little darker","no":[2924],"game":"back layer, over people, open","beside":["b7570c37","6a9e05e4","baee88fd","d41dbbf9"]}
+  }
+}

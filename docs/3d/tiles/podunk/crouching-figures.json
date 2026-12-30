@@ -1,0 +1,19 @@
+{
+  "says": "Bald, long-armed figures of stone that crouch before the pillars and hold on to the edge of the terrace",
+  "is": "fixture",
+  "material": "stone",
+  "use": "statue",
+  "form": "round",
+  "widget": "crouching figure",
+  "with": ["podunk/mansion-pillars","podunk/mansion-terrace"],
+  "biomes": ["town"],
+  "rooms": "02 03",
+  "tiles": {
+    "0daa5ff1": {"says":"long fingers over the terrace's edge, before its face","form":"card","no":[318],"game":"front layer, people stand before it, open","beside":["d3a4ee89"]},
+    "11560f5b": {"says":"chest in shadow and upper arm","no":[302],"game":"front layer, people stand before it, open","beside":["d3a4ee89","bee1bcfe","9eb17faf"]},
+    "9eb17faf": {"says":"half of the face and a shoulder","no":[482],"game":"front layer, people stand before it, open","beside":["c857a032","11560f5b"]},
+    "bee1bcfe": {"says":"half of the face and a shoulder","no":[294],"game":"front layer, people stand before it, open","beside":["c857a032","11560f5b"]},
+    "c857a032": {"says":"top of the bald head","no":[286],"game":"front layer, people stand before it, open","beside":["a86a1247","bee1bcfe","9eb17faf"]},
+    "d3a4ee89": {"says":"knee, shin and forearm","no":[310],"game":"front layer, people stand before it, open","beside":["11560f5b","0daa5ff1"]}
+  }
+}

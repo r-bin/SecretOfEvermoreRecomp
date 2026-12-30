@@ -1,0 +1,31 @@
+{
+  "says": "Water that shoots out of the end of a half pipe, falls free and foams white over the drain below it; see-through",
+  "is": "fixture",
+  "material": "water",
+  "use": "water",
+  "form": "fall",
+  "widget": "outfall",
+  "with": ["works/pipe-water","works/slatted-drain","works/half-pipe","works/pipe-basin"],
+  "biomes": ["volcano","cave"],
+  "rooms": "3d 3e 74 7a",
+  "tiles": {
+    "026b3e00": {"says":"falling water beside the lip, the first foam on its slanting edge","no":[4511],"game":"back layer, over people, cut across","beside":["b94b3863","ce859aa9","fea60309","5b4d323d"]},
+    "0af3003f": {"says":"broad fall further down, narrower, a second white fringe","no":[4451],"game":"both layers, open and shut","beside":["134005ac","b40d8816"]},
+    "134005ac": {"says":"broad fall, its tip in the dark of a basin","no":[4501],"game":"both layers, shut, moves","beside":["0af3003f"]},
+    "3b60e465": {"says":"foam on the drain, lower part under the fall","form":"water","no":[4516],"game":"back layer, over people, open","beside":["b94b3863","83df0a2d","8fd9149f"]},
+    "83df0a2d": {"says":"foam on the drain, lower outer corner","form":"water","no":[4517],"game":"back layer, over people, open","beside":["d9e9fba3","3b60e465"]},
+    "8fd9149f": {"says":"foam on the drain, lower outer corner, running out narrower","form":"water","no":[4515],"game":"back layer, over people, open","beside":["d9e9fba3","3b60e465"]},
+    "b40d8816": {"says":"broad fall from the end of a pipe that comes from the north, its beginning, a white fringe below","no":[4450],"game":"both layers, shut","beside":["0af3003f","7821d215"]},
+    "b94b3863": {"says":"falling water, its dark edge, white foam beside it","no":[4512],"game":"back layer, over people, open","beside":["d9e9fba3","026b3e00","3b60e465"]},
+    "ce859aa9": {"says":"tip of the foam splashing up, only in one lower corner","form":"shade","no":[4509],"game":"back layer, over people, open","beside":["d9e9fba3","026b3e00"]},
+    "d0549c75": {"says":"narrow fall beside the end of a pipe that goes across, bending over","no":[4439],"game":"both layers, shut","beside":["f3334d8c","22e000d0"]},
+    "d23fb7f4": {"says":"narrow fall, its tip in the dark of a basin","no":[4503],"game":"both layers, open and shut, moves","beside":["f3334d8c","bd3dbe93"]},
+    "d9e9fba3": {"says":"foam on the drain, its upper outer side","form":"water","no":[4508],"game":"back layer, over people, open","beside":["b94b3863","83df0a2d","ce859aa9","fea60309"]},
+    "f3334d8c": {"says":"narrow fall, a white fringe on the slant","no":[4443,6584],"game":"both layers, shut","beside":["d0549c75","cd1ad5c8","d23fb7f4"]},
+    "fea60309": {"says":"tip of the foam splashing up, only a dab in one corner","form":"shade","no":[4510],"game":"back layer, shut","beside":["d9e9fba3","026b3e00"]}
+  },
+  "frames": {
+    "d2d84037": "134005ac",
+    "e5e9deab": "d23fb7f4"
+  }
+}

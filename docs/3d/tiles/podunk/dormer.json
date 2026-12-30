@@ -1,0 +1,25 @@
+{
+  "says": "A dormer that stands out of the corrugated roof: a gable with a wide window of small panes under a pointed roof of boards",
+  "is": "ground",
+  "material": "wood",
+  "use": "roof",
+  "form": "bank",
+  "widget": "dormer",
+  "with": ["podunk/corrugated-roof"],
+  "biomes": ["town"],
+  "rooms": "31",
+  "tiles": {
+    "0c577ddd": {"says":"point of the gable, dark under the two slopes","use":"wall","form":"wall","no":[3899],"game":"back layer, open","beside":["24c1c212","7bd222a2","dc259b12","5a6a217b"]},
+    "0e2134bd": {"says":"corner of the window sill, the wavy edge of the big roof below","use":"window","form":"wall","no":[3913],"game":"back layer, open","beside":["7794b037","81089f39","deb47bb5"]},
+    "1be90ca0": {"says":"window: outer panes, the end of the dark eave above","use":"window","form":"wall","no":[3907],"game":"back layer, open","beside":["dc259b12","5a6a217b","34f41252","627085a5"]},
+    "24c1c212": {"says":"ridge that runs back into the big roof, light slope at one side, dark at the other","no":[3891],"game":"back layer, open","beside":["7eb14145","60289d31","0c577ddd"]},
+    "34f41252": {"says":"other corner of the window sill, the wavy edge of the big roof below","use":"window","form":"wall","no":[3915],"game":"back layer, open","beside":["7794b037","3a3be74d","1be90ca0"]},
+    "5a6a217b": {"says":"window: middle panes","material":"glass","use":"window","form":"wall","no":[3906],"game":"back layer, open","beside":["0c577ddd","deb47bb5","1be90ca0","7794b037"]},
+    "60289d31": {"says":"dark slope of the dormer, folds of the big roof beside it","looks":"e","no":[3892],"game":"back layer, open","beside":["24c1c212","dc259b12","627085a5"]},
+    "7794b037": {"says":"window sill, the wavy edge of the big roof below","use":"window","form":"wall","no":[3914],"game":"back layer, open","beside":["0e2134bd","34f41252","5a6a217b"]},
+    "7bd222a2": {"says":"light slope, boards","looks":"w","no":[3898],"game":"back layer, open","beside":["7eb14145","0c577ddd","deb47bb5","0c345fa3"]},
+    "7eb14145": {"says":"folds of the big roof, the light slope of the dormer rises beside them","looks":"w","no":[3890],"game":"back layer, open","beside":["24c1c212","7bd222a2","23f145c5"]},
+    "dc259b12": {"says":"dark slope, boards, folds of the big roof beside it","looks":"e","no":[3900],"game":"back layer, open","beside":["60289d31","0c577ddd","1be90ca0","627085a5"]},
+    "deb47bb5": {"says":"window: outer panes, the end of the light eave above","use":"window","form":"wall","no":[3905],"game":"back layer, open","beside":["7bd222a2","5a6a217b","0e2134bd","ff8894fa"]}
+  }
+}

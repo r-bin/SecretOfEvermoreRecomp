@@ -1,0 +1,23 @@
+{
+  "says": "A stone figure of a bald thinker in a long robe, one hand at his chin, twice as high as a man, on a plinth in the middle of a pool",
+  "is": "fixture",
+  "material": "stone",
+  "use": "statue",
+  "form": "round",
+  "widget": "statue",
+  "with": ["nobilia/white-brick-top","nobilia/moat"],
+  "biomes": ["town","scaffold"],
+  "rooms": "1c 37",
+  "tiles": {
+    "083f36db": {"says":"face and beard, other half","no":[2852],"game":"front layer, shut","beside":["3fb0c064","9c7a055f","ed0d8bfd"]},
+    "0981acb3": {"says":"foot, pointing down","no":[2861],"game":"front layer, cut across","beside":["a1ab03bf","e727733e"]},
+    "1eaf5c58": {"says":"arm laid across the chest, robe","no":[2856],"game":"front layer, shut","beside":["3fb0c064","9c7a055f","e718822f"]},
+    "3fb0c064": {"says":"head and shoulder, one half","no":[2851],"game":"front layer, shut","beside":["083f36db","1eaf5c58","f84abe89"]},
+    "9c7a055f": {"says":"other arm, hand at the chin","no":[2857],"game":"front layer, shut","beside":["083f36db","1eaf5c58","a1ab03bf"]},
+    "a1ab03bf": {"says":"folds of the robe down to the feet","no":[2859],"game":"front layer, shut","beside":["9c7a055f","e718822f","0981acb3"]},
+    "e718822f": {"says":"hem of the robe, a cloth hanging down beside it","no":[2858],"game":"front layer, shut","beside":["1eaf5c58","a1ab03bf","e727733e"]},
+    "e727733e": {"says":"only the tips of the hanging cloth","no":[2860],"game":"front layer, open and shut","beside":["e718822f","0981acb3"]},
+    "ed0d8bfd": {"says":"brow, only its top","no":[2854],"game":"front layer, hides people, open","beside":["f84abe89","083f36db"]},
+    "f84abe89": {"says":"back of the head, only its top","no":[2853],"game":"front layer, hides people, open","beside":["ed0d8bfd","3fb0c064"]}
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "says": "The wall of the burning trench round the ring, bricks orange in the light of the fire, a bright broken course and thin iron points along its head; also the rear wall of a fireplace",
+  "is": "ground",
+  "material": "brick",
+  "use": "wall",
+  "form": "wall",
+  "with": ["nobilia/trench-fire","nobilia/iron-spikes","nobilia/gargoyle-post","keep/fireplace"],
+  "biomes": ["town","indoor"],
+  "rooms": "11 1d 78",
+  "tiles": {
+    "1690b98d": {"says":"dark corner where the wall steps down, hidden behind the post that stands there","no":[2927],"game":"back layer, shut","beside":["d8cb6a0c","f420c93d"]},
+    "76e6ddc5": {"says":"plain orange face, several joints","no":[1954],"game":"back layer, shut","beside":["db647d21","f420c93d","789ee980","0de4e29c"]},
+    "8b9753c5": {"says":"plain orange face, a bright upright edge at one side","no":[1959],"game":"back layer, shut","beside":["d8cb6a0c","1a5681a2","03b86ac0","789ee980"]},
+    "d8cb6a0c": {"says":"head of the wall at a step, a bright upright edge at one side","no":[2935],"game":"back layer, shut","beside":["1690b98d","8b9753c5"]},
+    "ed53c66a": {"says":"plain orange face, one joint","no":[1958],"game":"back layer, shut","beside":["76e6ddc5"]},
+    "f420c93d": {"says":"head of the wall: a bright broken course, an iron point, the dark behind above it","no":[1955],"game":"back layer, shut","beside":["76e6ddc5","020f1cce","1690b98d"]}
+  }
+}

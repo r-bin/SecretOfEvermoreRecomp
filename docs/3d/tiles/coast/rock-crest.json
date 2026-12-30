@@ -1,0 +1,25 @@
+{
+  "says": "Pointed pale tips along the upper rim of a cliff that falls away to the viewer: they rise from the face below and cover the feet of whoever walks close behind them",
+  "is": "ground",
+  "material": "rock",
+  "use": "edge",
+  "form": "cliff",
+  "widget": "rock crest",
+  "with": ["coast/streaked-rock"],
+  "biomes": ["forest","scaffold","indoor","swamp","picture","cave"],
+  "rooms": "07 1a 1f 21 24 28 29 2c 40 52 53 6a 6b 74 7a",
+  "tiles": {
+    "14bc43d5": {"says":"pale ribs running down from a peak","no":[939],"game":"both layers, hides people, open and shut","beside":["e7c59a7f","1c1e9043"]},
+    "1c1e9043": {"says":"deep notch between two peaks","no":[935],"game":"front layer, hides people, open and shut","beside":["d1c1982b","14bc43d5"]},
+    "2891fa59": {"says":"crest falling on a slant, pale rim, open above","no":[943],"game":"front layer, hides people, open and shut","beside":["7a69c669","9035d986"]},
+    "45baebfc": {"says":"crest rising on a slant, a broad pale face","no":[929],"game":"front layer, hides people, open and shut","beside":["b57f879e","8e07e42a"]},
+    "7a69c669": {"says":"only the last tips of the crest, all the rest open","no":[942],"game":"front layer, hides people, open and shut","beside":["fb559baf","2891fa59"]},
+    "8e07e42a": {"says":"tip of a narrow peak, mostly open","no":[928],"game":"front layer, hides people, open and shut","beside":["cb45b8d3","45baebfc"]},
+    "9035d986": {"says":"right below the crest: a pale ledge, dark folds","no":[947],"game":"front layer, hides people, open and shut","beside":["fb559baf","2891fa59"]},
+    "b57f879e": {"says":"below the crest: broad pale faces, dark gaps","no":[933],"game":"front layer, hides people, open and shut","beside":["45baebfc","cb45b8d3"]},
+    "cb45b8d3": {"says":"narrow peak below its tip, one lit edge","no":[932],"game":"front layer, hides people, open and shut","beside":["8e07e42a","b57f879e"]},
+    "d1c1982b": {"says":"shallow notch between two peaks","no":[936],"game":"front layer, hides people, open and shut","beside":["1c1e9043","e7c59a7f"]},
+    "e7c59a7f": {"says":"peak with ribs to both sides","no":[940],"game":"both layers, hides people, open and shut","beside":["14bc43d5","d1c1982b"]},
+    "fb559baf": {"says":"crest falling steeply, its lower piece","no":[946],"game":"front layer, hides people, open and shut","beside":["7a69c669","9035d986"]}
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "says": "Thin ropes that hang down between the cloths over a stage, one of them with an iron hook",
+  "is": "decoration",
+  "material": "rope",
+  "use": "scenery",
+  "form": "hang",
+  "widget": "ropes",
+  "with": ["keep/torn-cloth"],
+  "biomes": ["indoor"],
+  "rooms": "77",
+  "tiles": {
+    "3c8f2529": {"says":"rope with an iron hook at its end","no":[6589],"game":"front layer, open and shut, only after a change","beside":["156f0674"]},
+    "decfe089": {"says":"two thin upright ropes, only dark lines","no":[6585],"game":"front layer, shut"}
+  }
+}

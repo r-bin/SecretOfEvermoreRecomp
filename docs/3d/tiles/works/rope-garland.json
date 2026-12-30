@@ -1,0 +1,14 @@
+{
+  "says": "A thick pale rope hung in even swags along the stern of the wreck",
+  "is": "decoration",
+  "material": "rope",
+  "use": "ornament",
+  "form": "card",
+  "widget": "rope",
+  "with": ["works/ship-hull"],
+  "biomes": ["coast"],
+  "rooms": "68",
+  "tiles": {
+    "05c87339": {"says":"half a swag, from the knot down to its lowest point","no":[6286],"game":"front layer, over people, shut","beside":["6df9a9e4"]}
+  }
+}

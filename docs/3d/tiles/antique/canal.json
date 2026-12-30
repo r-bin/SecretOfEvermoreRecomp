@@ -1,0 +1,42 @@
+{
+  "says": "A canal of still dark blue water across the floor of a maze: the pale rim of the paving, a broken bright line where the water meets it, blue blocks of the wall seen down through the water, then only blackish blue",
+  "is": "fixture",
+  "material": "water",
+  "use": "water",
+  "form": "water",
+  "widget": "canal",
+  "with": ["antique/stepping-stones","nobilia/square-paving"],
+  "biomes": ["indoor"],
+  "rooms": "55",
+  "tiles": {
+    "18827148": {"says":"rim of the paving, bright broken line, blocks under water","form":"level, water","no":[5531],"game":"back layer, open and shut, moves, only after a change","beside":["cdcb4c43","894d9a83","ba9d5eb9"]},
+    "499660e9": {"says":"blocks deeper under water, fading","no":[5533],"game":"back layer, open and shut, moves","beside":["ba5ce2b8","894d9a83","ba9d5eb9","7fae4fa9"]},
+    "7fae4fa9": {"says":"blocks deeper under water, fading, a dark joint","no":[5535],"game":"back layer, open and shut, moves","beside":["e6ae391b","ba9d5eb9","cdcb4c43","499660e9"]},
+    "894d9a83": {"says":"rim of the paving, bright broken line, first course of blocks under water","form":"level, water","no":[5530],"game":"back layer, open and shut, moves","beside":["18827148","499660e9","cdcb4c43"]},
+    "ada6f93d": {"says":"few scattered specks in even dark water","no":[5537],"game":"back layer, shut, moves","beside":["e6ae391b","ba9d5eb9","ba5ce2b8","65c6edc5"]},
+    "ba5ce2b8": {"says":"last bright specks, below them even dark water","no":[5536],"game":"back layer, open and shut, moves","beside":["499660e9","ada6f93d","e6ae391b","65c6edc5"]},
+    "ba9d5eb9": {"says":"blocks deeper under water, fading","no":[5534],"game":"back layer, open and shut, moves","beside":["7fae4fa9","18827148","499660e9","ada6f93d"]},
+    "cdcb4c43": {"says":"rim of the paving, bright broken line, blocks under water with a dark joint","form":"level, water","no":[5532],"game":"back layer, open and shut, moves, only after a change","beside":["18827148","7fae4fa9","894d9a83"]},
+    "e6ae391b": {"says":"last bright specks, below them even dark water","no":[5538],"game":"back layer, open and shut, moves","beside":["7fae4fa9","ada6f93d","ba5ce2b8","65c6edc5"]}
+  },
+  "frames": {
+    "031224bd": "7fae4fa9",
+    "18553f1c": "18827148",
+    "1b2d4cc7": "ba9d5eb9",
+    "20d657ca": "cdcb4c43",
+    "5d1a511f": "7fae4fa9",
+    "61187160": "ba5ce2b8",
+    "6aff22e8": "894d9a83",
+    "71e54265": "ada6f93d",
+    "77e16b37": "499660e9",
+    "83b2b066": "18827148",
+    "9095271d": "894d9a83",
+    "997b6539": "cdcb4c43",
+    "a8a39fc5": "ada6f93d",
+    "af36a57f": "499660e9",
+    "c10ace09": "ba9d5eb9",
+    "e2c55b95": "e6ae391b",
+    "e7a7c1b0": "e6ae391b",
+    "e844c0f4": "ba5ce2b8"
+  }
+}

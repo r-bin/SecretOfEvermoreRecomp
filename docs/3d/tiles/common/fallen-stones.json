@@ -1,0 +1,17 @@
+{
+  "says": "Pieces fallen out of a wall: a lump as high as a knee, and crumbs",
+  "is": "decoration",
+  "material": "rock",
+  "use": "rubble",
+  "form": "ball",
+  "biomes": ["town","indoor"],
+  "rooms": "03 0d 0e 0f 11 14 23 24 28 29 2a 2c 2d 32 5d 5e 6e 6f 71 72 75",
+  "tiles": {
+    "17e0b5cf": {"says":"round cracked lump with splinters around it, one has to walk round it","no":[459],"game":"front layer, shut"},
+    "41ad467f": {"says":"loose heap of small grey stones","no":[4112],"game":"front layer, people stand before it, open"},
+    "5d8ec9db": {"says":"three small grey stones strewn about, one walks over them","form":"level","no":[3520],"game":"front layer, people stand before it, open","beside":["e7cdae36"]},
+    "8cf2ade7": {"says":"three dark crumbs on the floor, one walks over them","form":"level","no":[467],"game":"front layer, open"},
+    "ce313073": {"says":"a flat crumb and three small ones on the floor, one walks over them","form":"level","no":[468],"game":"front layer, open"},
+    "e7cdae36": {"says":"one large round stone between small ones","no":[4111],"game":"front layer, open","beside":["5d8ec9db"]}
+  }
+}

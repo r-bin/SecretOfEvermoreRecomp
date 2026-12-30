@@ -1,0 +1,22 @@
+{
+  "says": "Raised pale rim round a landing of a castle's stairs, with a dark carved band on the side that faces the room",
+  "is": "ground",
+  "material": "stone",
+  "use": "edge",
+  "form": "top",
+  "widget": "landing",
+  "with": ["keep/stair-railing"],
+  "biomes": ["indoor","scaffold","town"],
+  "rooms": "0d 0e 11 14 1a 39 5e 60 6e 6f 70 71 72 74 75 76 77 78",
+  "tiles": {
+    "58b5ab59": {"says":"front corner: the rim on top, the carved band below it","form":"top, wall","no":[1835],"game":"both layers, shut"},
+    "7c6726ec": {"says":"corner of the rim, the dark band inside it","form":"top, wall","no":[1843],"game":"both layers, shut"},
+    "84468073": {"says":"only the carved band on the front of a parapet, its carving worn and chipped","form":"wall","no":[1951],"game":"both layers, over people, shut"},
+    "9ee084f7": {"says":"gap in the rim round a stairwell, where one goes in: dark floor, the end of the rim in a corner","use":"path","form":"level","no":[6564],"game":"front layer, open"},
+    "adde93ff": {"says":"rim along the landing's side, seen from above","no":[1838],"game":"both layers, hides people, open and shut"},
+    "eeb49a04": {"says":"end of the band's lowest strip, cut off on a slant where the stairs' underside meets it","form":"wall","no":[1841],"game":"front layer, shut","beside":["38d03fd4"]},
+    "f00e0871": {"says":"lowest strip of the dark band: a row of small teeth, a thin pale line, open below","form":"wall","no":[1842],"game":"front layer, hides people here and there, shut","beside":["fe660855"]},
+    "fb7b620b": {"says":"narrow rim along the landing's side, seen from above, open on the outer side","no":[1850],"game":"front layer, open and shut"},
+    "fe660855": {"says":"straight front: the pale rim on top, the dark carved band below it","form":"top, wall","no":[1840],"game":"both layers, shut","beside":["f00e0871"]}
+  }
+}

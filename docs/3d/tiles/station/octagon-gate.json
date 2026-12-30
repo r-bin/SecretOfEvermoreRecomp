@@ -1,0 +1,24 @@
+{
+  "says": "The way out of a cabin or a hall into a tube: an eight-cornered frame of pale ribs round an iris door, a pointed dark hood over it; one walks through beneath hood and upper ribs and is hidden",
+  "is": "ground",
+  "material": "metal",
+  "use": "door",
+  "form": "wall",
+  "widget": "octagon gate",
+  "with": ["station/iris-door","station/cabin-front","station/glass-tube"],
+  "biomes": ["scaffold","indoor"],
+  "rooms": "46 47 48 54",
+  "tiles": {
+    "37a711a4": {"says":"last of the plate, the frame's level lower rib in front of it; one steps over it","form":"level, wall","no":[5052],"game":"front layer, people stand before it, open and shut","beside":["d3afc16a"]},
+    "3cd1af82": {"says":"frame, upright side","no":[5045],"game":"front layer, over people, shut","beside":["5893eabe","f117dade","9d4a15c0"]},
+    "5893eabe": {"says":"frame, upper corner, the pale rib running down on a slant","is":"canopy","form":"hang","no":[5040],"game":"front layer, hides people, shut","beside":["3cd1af82","7c6eec99","e7f201ff","21084425"]},
+    "7cc171cf": {"says":"hood, half of its pointed tip, open above","is":"canopy","form":"hang","no":[5022],"game":"front layer, hides people, open"},
+    "845fcbde": {"says":"frame, only its level upper rib, open below","is":"canopy","form":"hang","no":[5041],"game":"front layer, over people, shut","beside":["a7b537c5"]},
+    "b063784a": {"says":"frame, lower corner, the slanting ribs ending at the level one","no":[5051],"game":"front layer, shut","beside":["f117dade","5b56105a"]},
+    "cbc10ddc": {"says":"frame, a corner, the pale rib bending from slanting to upright; also as the strut under a broken way’s end","no":[4944],"game":"front layer, over people, shut","beside":["e7f201ff","21084425"]},
+    "d3afc16a": {"says":"grey-green plate one steps on inside the frame's lower half; in one hall the same plate also hangs over the gate, behind a sign","use":"floor","form":"level","no":[5050],"game":"both layers, hides people, open and shut","beside":["37a711a4"]},
+    "e4129654": {"says":"hood, lower half: feet of the ribs, grey-green plate, the frame’s level pale upper rib","is":"canopy","form":"hang","no":[5035],"game":"back layer, over people, open and shut","beside":["fdc90427"]},
+    "f117dade": {"says":"frame, lower corner, the ribs running in on a slant","no":[5049],"game":"front layer, shut","beside":["b063784a","3cd1af82","07274252","5b56105a"]},
+    "fdc90427": {"says":"hood, half of its gable, pale ribs running up to the middle","is":"canopy","form":"hang","no":[5028],"game":"back layer, over people, open","beside":["e4129654","49f9dc82","8ab49cbd"]}
+  }
+}

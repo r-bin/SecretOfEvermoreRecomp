@@ -479,7 +479,7 @@ static void Faults(const M3dModel *m, const M3dWorld *w)
 
 const M3dFaults *M3dBonesFaults(void) { return &s.faults; }
 
-/* What is drawn, corner by corner with its paint: a tool looks at it from every side. Little endian: "M3D2", room, outdoors, meshes, textures, vertices; a mesh:
+/* What is drawn, corner by corner with its paint: a tool looks at it from every side. Little endian: "M3D3", room, what it is (1 outdoors, 2 BG1 drifts over it, 4 BG1 is darkness), meshes, textures, vertices; a mesh:
  * texture, first, count, one_sided; a texture: x, y, w, h; a vertex: x, y, z, u, v, light; then the textures' dots; then cells wide and
  * high, and of BG1, then BG2, per cell the graphic's hash (docs/3d/tiles.md) and the map's word; then what is
  * solid with air below it, a node each (M3dWorld.crown); who stands where; last, per triangle what it is part of (kM3dBone ...). */
@@ -487,7 +487,7 @@ void M3dModelTell(const M3dModel *m, const M3dWorld *w, const uint16_t *vram, ui
 {
     FILE *f = fopen(file, "wb");
     if (!f) return;
-    const int32_t head[6] = { 0x3344334D, w->room, w->outdoors, m->meshes, m->textures, m->vertices };
+    const int32_t head[6] = { 0x3344334D, w->room, (w->outdoors != 0) | (w->apart && !w->veil) << 1 | (w->veil != 0) << 2, m->meshes, m->textures, m->vertices };
     fwrite(head, sizeof head, 1, f);
     for (int i = 0; i < m->meshes; i++) { const int32_t v[4] = { m->mesh[i].texture, m->mesh[i].first, m->mesh[i].count, m->mesh[i].one_sided }; fwrite(v, sizeof v, 1, f); }
     for (int i = 0; i < m->textures; i++) { const int32_t v[4] = { m->texture[i].x, m->texture[i].y, m->texture[i].w, m->texture[i].h }; fwrite(v, sizeof v, 1, f); }
@@ -740,7 +740,7 @@ static void Legend(const M3dSlate *c, float fade)
 {
     const struct { const char *word; uint32_t colour; } kWords[] = {
         { "FOOT", kPen[kFoot].colour }, { "RIM", kPen[kRim].colour }, { "CORNER", kPen[kCorner].colour }, { "UPRIGHT", M3dSlantColour(kM3dUpright) }, { "LEANS", M3dSlantColour(kM3dLeans) },
-        { "SLOPE", M3dSlantColour(kM3dSlope) }, { "GENTLE", M3dSlantColour(kM3dGentle) }, { "WIDGET", kM3dWidgetColour }, { "DECORATION", kM3dAdornsColour }, { "GLUED", 0xFF2FA0 }, { "HOLE", 0xFF00D0 },
+        { "SLOPE", M3dSlantColour(kM3dSlope) }, { "GENTLE", M3dSlantColour(kM3dGentle) }, { "WIDGET", kM3dWidgetColour }, { "DECORATION", kM3dAdornsColour }, { "CANOPY", kM3dRoofsColour }, { "GLUED", 0xFF2FA0 }, { "HOLE", 0xFF00D0 },
     };
     const int size = 1, y = c->h - 10 * size;
     int x = 4;

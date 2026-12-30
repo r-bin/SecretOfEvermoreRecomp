@@ -1,0 +1,25 @@
+{
+  "says": "Floor of the station: large plates of faintly speckled metal, blue-grey or grey-green, narrow joints between them",
+  "is": "ground",
+  "material": "metal",
+  "use": "floor",
+  "form": "level",
+  "biomes": ["indoor","scaffold"],
+  "rooms": "00 42 43 44 45 46 47 48 49 4a 54 5f 61 73 7e",
+  "tiles": {
+    "075cbc74": {"says":"shade along the foot of a wall, fading into the plate","no":[37],"game":"back layer, open and shut","beside":["49f559fb","ce9856a4"]},
+    "0d3872d4": {"says":"inside of a plate, faint speckles","no":[34],"game":"back layer, open and shut","beside":["dfbe9b62","5ba865f6","7608cf33"]},
+    "14bcbacd": {"says":"plate, a joint along its lower and one side edge","no":[4780],"game":"back layer, open and shut","beside":["7608cf33","dfbe9b62","70bf49e0"]},
+    "1647d49e": {"says":"shade along the side of a wall, fading into the plate","no":[30],"game":"back layer, open and shut"},
+    "49f559fb": {"says":"inside of a plate, no joint, a little darker towards one edge","no":[4738],"game":"back layer, open and shut","beside":["075cbc74"]},
+    "518e6363": {"says":"deep even shade right at the foot of a wall","no":[4735],"game":"both layers, open and shut"},
+    "54a53463": {"says":"edge of the shade, upright, the plate beside it","no":[33],"game":"back layer, open and shut","beside":["ce9856a4"]},
+    "5ba865f6": {"says":"plate, a joint and a row of bright dots along one side; also the level top of a box before the wall","no":[35],"game":"back layer, open and shut","beside":["70bf49e0","7608cf33","0d3872d4"]},
+    "6c9a6335": {"says":"corner of the shade beside a wall, the plate beginning","no":[29],"game":"back layer, open and shut"},
+    "70bf49e0": {"says":"plate, a light joint along its upper and one side edge","no":[40],"game":"back layer, open and shut","beside":["5ba865f6","dfbe9b62","14bcbacd"]},
+    "7608cf33": {"says":"plate, a joint along one side","no":[4779],"game":"back layer, open and shut","beside":["14bcbacd","5ba865f6","0d3872d4"]},
+    "b1839cf2": {"says":"deep shade under a machine, a little light in one corner","no":[4736],"game":"back layer, open and shut"},
+    "ce9856a4": {"says":"last corner of the shade, the plate in the light","no":[38],"game":"back layer, open and shut","beside":["075cbc74","54a53463"]},
+    "dfbe9b62": {"says":"plate, a light joint along its lower edge","no":[39],"game":"back layer, open and shut","beside":["70bf49e0","0d3872d4","14bcbacd"]}
+  }
+}

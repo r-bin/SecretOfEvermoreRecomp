@@ -1,0 +1,16 @@
+{
+  "says": "A bearded man with a green cap and a white shirt who stands behind the counter, painted",
+  "is": "sprite",
+  "material": "cloth",
+  "use": "person",
+  "form": "card",
+  "widget": "shopkeeper",
+  "with": ["keep/shop-counter"],
+  "biomes": ["indoor","town"],
+  "rooms": "0a 0c",
+  "tiles": {
+    "3449341d": {"says":"other shoulder and arm","no":[1422],"game":"front layer, over people, shut","beside":["c538ea1e"]},
+    "c538ea1e": {"says":"face with the black beard, one shoulder","no":[1421],"game":"front layer, over people, shut","beside":["3449341d","d69673fd"]},
+    "d69673fd": {"says":"only the top of his green cap","no":[1730],"game":"front layer, shut","beside":["c538ea1e"]}
+  }
+}

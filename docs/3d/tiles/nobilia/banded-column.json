@@ -1,0 +1,15 @@
+{
+  "says": "A round fluted column, one tile wide, with thin rings where its drums meet, on a square foot; it stands before the pillars of the throne hall and in a tower of scrap",
+  "is": "fixture",
+  "material": "stone",
+  "use": "support",
+  "form": "round",
+  "widget": "column",
+  "with": ["nobilia/stone-arch","nobilia/floor-reflection"],
+  "biomes": ["scaffold","indoor"],
+  "rooms": "37 4d",
+  "tiles": {
+    "266ba0aa": {"says":"shaft, a ring round it; laid over the polished floor it is also the column's image","no":[4253],"game":"both layers, open and shut","beside":["c5bae40e"]},
+    "c5bae40e": {"says":"lower end of the shaft running to a point on the square foot","form":"round, box","no":[4254],"game":"back layer, open and shut","beside":["266ba0aa"]}
+  }
+}

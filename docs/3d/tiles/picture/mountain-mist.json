@@ -1,0 +1,25 @@
+{
+  "says": "White mist that lies over the feet of snowy mountains, see-through, its upper edge in soft waves",
+  "is": "decoration",
+  "material": "light",
+  "use": "picture",
+  "form": "shade",
+  "with": ["picture/sky"],
+  "biomes": ["picture"],
+  "rooms": "52",
+  "tiles": {
+    "0a5ec6ab": {"says":"upper edge falling steeply to the right","no":[5365],"game":"front layer, shut","beside":["e072fabd","479f2da8","7e846d15"]},
+    "13825414": {"says":"dense mist","no":[5374],"game":"front layer, shut","beside":["f20402a3","c2106fef","82ea7ec5","479f2da8"]},
+    "479f2da8": {"says":"mist with a gap at the right","no":[5364],"game":"front layer, shut","beside":["79947164","0a5ec6ab","13825414"]},
+    "6727c5bb": {"says":"upper edge with two dips","no":[5370],"game":"front layer, shut","beside":["c2106fef","f20402a3","7e846d15","c36914ac"]},
+    "79947164": {"says":"upper edge, a wave with a dip","no":[5362],"game":"front layer, shut","beside":["e072fabd","479f2da8","c2106fef"]},
+    "7e846d15": {"says":"mist, one thin corner","no":[5372],"game":"front layer, shut","beside":["caa79d37","6727c5bb","c2106fef","0a5ec6ab"]},
+    "8fca9134": {"says":"mist with a gap at the left","no":[5369],"game":"front layer, shut","beside":["ba18191b","caa79d37","7e846d15"]},
+    "ba18191b": {"says":"dense mist","no":[5368],"game":"front layer, shut","beside":["c36914ac","8fca9134","f20402a3"]},
+    "c2106fef": {"says":"upper edge rising to the right","no":[5371],"game":"front layer, shut","beside":["6727c5bb","13825414","7e846d15","79947164"]},
+    "c36914ac": {"says":"upper edge, nearly level","no":[5366],"game":"front layer, shut","beside":["ba18191b","caa79d37","6727c5bb"]},
+    "caa79d37": {"says":"upper edge falling to the right","no":[5367],"game":"front layer, shut","beside":["7e846d15","c36914ac","8fca9134"]},
+    "e072fabd": {"says":"only a last puff in the lower left corner","no":[5363],"game":"front layer, shut","beside":["79947164","0a5ec6ab"]},
+    "f20402a3": {"says":"dense mist","no":[5373],"game":"front layer, shut","beside":["13825414","6727c5bb","ba18191b"]}
+  }
+}

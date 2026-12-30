@@ -1,0 +1,17 @@
+{
+  "says": "A red-violet plant with thick drooping leaves in a grated box of the greenhouse, two by two tiles; the boxes stand beside the ways",
+  "is": "decoration",
+  "material": "leaves",
+  "use": "undergrowth",
+  "form": "ball",
+  "widget": "plant in a box",
+  "with": ["station/grating"],
+  "biomes": ["indoor"],
+  "rooms": "44",
+  "tiles": {
+    "44c150b6": {"says":"upper left, drooping leaves and the tuft in the middle","no":[4832],"game":"front layer, hides people, open and shut","beside":["fc08a4ee","b6110732"]},
+    "52323776": {"says":"lower right, a long leaf on the box","no":[4835],"game":"front layer, over people, shut","beside":["fc08a4ee","b6110732"]},
+    "b6110732": {"says":"lower left, leaves on the box","no":[4834],"game":"front layer, over people, shut","beside":["44c150b6","52323776"]},
+    "fc08a4ee": {"says":"upper right, a drooping leaf","no":[4833],"game":"front layer, hides people, open and shut","beside":["44c150b6","52323776"]}
+  }
+}

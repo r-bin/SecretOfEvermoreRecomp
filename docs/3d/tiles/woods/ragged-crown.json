@@ -1,0 +1,28 @@
+{
+  "says": "Dense round crowns of small ragged leaves, green, yellow or red with the season, dark branches showing in gaps; they close to a roof and hide who walks beneath",
+  "is": "canopy",
+  "material": "leaves",
+  "use": "canopy",
+  "form": "hang",
+  "widget": "leafy tree",
+  "biomes": ["town","forest","garden","indoor","coast","desert","picture"],
+  "rooms": "04 05 06 08 19 1c 2b 2f 44 4f 54 5d 6a 6b 6c 70 72 76",
+  "tiles": {
+    "033550a6": {"says":"inside of the crown in deep shade, single leaves lit","no":[532],"game":"back layer, hides people, open and shut","beside":["4432e1f0","e9e209e9"]},
+    "26318f0d": {"says":"only two dark dots at one edge: the last leaf of the crown beside it","no":[2839],"game":"front layer, hides people, open and shut"},
+    "4432e1f0": {"says":"inside of the crown, unbroken lit leaves","no":[520],"game":"back layer, hides people, open and shut","beside":["033550a6","e9e209e9"]},
+    "4cfc8f1b": {"says":"inside of the crown, bright leaves with a few dark gaps","no":[695],"game":"both layers, hides people, open and shut","beside":["b187a8f8"]},
+    "58337853": {"says":"lower rim: only leaf tips hanging down from above, open below","no":[537],"game":"front layer, hides people, open and shut","beside":["10f50732","0b6d80fe"]},
+    "7cdc5965": {"says":"side rim: leaves nearly fill it, a narrow open strip at the side","no":[524],"game":"front layer, hides people, open and shut","beside":["d6be9fa7","a0a9d386"]},
+    "82bff93d": {"says":"upper rim of a crown, above it a bit of the trunk of the tree behind","no":[2846],"game":"front layer, hides people, open and shut"},
+    "a0a9d386": {"says":"upper side rim: leaves below, open upper corner","no":[519],"game":"front layer, hides people, open and shut","beside":["7cdc5965","d6be9fa7","e833decf"]},
+    "b1580793": {"says":"upper rim: leaf tips standing up, open above","no":[517],"game":"front layer, hides people, open and shut","beside":["e833decf"]},
+    "b187a8f8": {"says":"inside of the crown: lit leaves, a dark branch crossing them in a gap","no":[526],"game":"both layers, hides people, open and shut","beside":["f4ed25fb","4cfc8f1b","e9e209e9"]},
+    "b3d23a0d": {"says":"lower rim: ragged leaves in one half, the beginning of a branch in the corner, open below and beside","no":[699],"game":"front layer, hides people, open and shut","beside":["0b6d80fe"]},
+    "d6be9fa7": {"says":"lower side rim: leaves above, ragged edge running in, open lower corner","no":[531],"game":"front layer, hides people, open and shut","beside":["7cdc5965","a0a9d386"]},
+    "e833decf": {"says":"upper rim falling to the side, open above it","no":[516],"game":"front layer, hides people, open and shut","beside":["b1580793","a0a9d386"]},
+    "e9e209e9": {"says":"inside of the crown in deep shade, the end of a branch, a few bright leaves","no":[533],"game":"back layer, hides people, open and shut","beside":["033550a6","4432e1f0","b187a8f8"]},
+    "f4ed25fb": {"says":"inside of the crown: shaded leaves, a dark branch above them","no":[525],"game":"back layer, hides people, open and shut","beside":["b187a8f8"]},
+    "f871e2cf": {"says":"loose bunches of leaves with gaps between them, laid over the inside of a crown; by a temple wall the same drawing is a small yellow weed","no":[696],"game":"front layer, hides people, open and shut"}
+  }
+}

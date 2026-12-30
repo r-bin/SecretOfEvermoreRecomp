@@ -1,0 +1,25 @@
+{
+  "says": "Roof over a gable or a dormer whose ridge runs towards the viewer: the rows of shingles stand upright beside each other, one side lit, the other dark, a board along the lower edge and carved struts in the point",
+  "is": "ground",
+  "material": "wood",
+  "use": "roof",
+  "form": "bank",
+  "widget": "gable",
+  "with": ["ebon/shingle-roof","ebon/framed-window","ebon/plaster-wall","ebon/timber-frame"],
+  "biomes": ["town","coast"],
+  "rooms": "14 62 68 70 7b 7c",
+  "tiles": {
+    "03ee559a": {"says":"lit side, rows without an edge","no":[5895],"game":"both layers, hides people, open and shut"},
+    "0558b1c9": {"says":"dark side, its slanting outer edge","no":[6562],"game":"front layer, hides people, shut","beside":["a8f33358","94b951b3","22ce89b2"]},
+    "0d752cd4": {"says":"lit side, its slanting outer edge, uppermost piece","no":[2255],"game":"front layer, hides people, shut","beside":["22ce89b2","a8f33358"]},
+    "22ce89b2": {"says":"lit side, its slanting outer edge","no":[2259],"game":"front layer, hides people, shut","beside":["0d752cd4","e038d868","0558b1c9"]},
+    "374e5a33": {"says":"dark side, rows without an edge","no":[5917],"game":"both layers, shut","beside":["94b951b3"]},
+    "3ad6f3f0": {"says":"lower end of the board along the gable, left side, its shade below","form":"wall","use":"edge","no":[6276],"game":"front layer, people stand before it, shut","beside":["e038d868","7f1436c9"]},
+    "73680181": {"says":"point of the gable from the front, right half: the board and a crossing strut","form":"wall","use":"wall","no":[6635],"game":"front layer, people stand before it, shut","beside":["94b951b3","e192dfcf","e59f930c"]},
+    "94b951b3": {"says":"dark side, the board along the lower edge beginning","no":[5924],"game":"front layer, hides people here and there, shut","beside":["73680181","d0372c47","0558b1c9","374e5a33"]},
+    "a8f33358": {"says":"dark side, its slanting outer edge, uppermost piece","no":[5903],"game":"front layer, hides people, shut","beside":["0558b1c9","0d752cd4"]},
+    "d0372c47": {"says":"lower end of the board along the gable, right side, its shade below","form":"wall","use":"edge","no":[6563],"game":"front layer, people stand before it, shut","beside":["94b951b3","e59f930c"]},
+    "e038d868": {"says":"lit side, the board along the lower edge beginning","no":[5899],"game":"front layer, people stand before it, shut","beside":["e192dfcf","3ad6f3f0","22ce89b2","94b951b3"]},
+    "e192dfcf": {"says":"point of the gable from the front, left half: the board and a crossing strut","form":"wall","use":"wall","no":[5909],"game":"front layer, people stand before it, shut","beside":["e038d868","73680181","7f1436c9"]}
+  }
+}

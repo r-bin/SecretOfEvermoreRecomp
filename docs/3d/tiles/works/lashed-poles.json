@@ -1,0 +1,18 @@
+{
+  "says": "Round poles of orange wood that lie across, bound with rope and blue-grey bands, their ends cut to a point: the props under the wreck, and its long yard, on which one walks from cave to cave",
+  "is": "ground",
+  "material": "wood",
+  "use": "bridge",
+  "form": "pipe",
+  "widget": "lashed poles",
+  "with": ["works/roped-post","works/ship-hull"],
+  "biomes": ["coast"],
+  "rooms": "68",
+  "tiles": {
+    "7099b8f6": {"says":"pole, wound with rope","no":[6227],"game":"both layers, open and shut","beside":["d62ae1cf","a9b6b104","d16b3818"]},
+    "a9b6b104": {"says":"pointed end of a pole","no":[6229],"game":"front layer, open and shut","beside":["7099b8f6"]},
+    "caf87147": {"says":"plain pole","no":[6230],"game":"both layers, people stand before it, open and shut","beside":["c2b244a7","d16b3818"]},
+    "d16b3818": {"says":"pole with a blue-grey band round it","no":[6233],"game":"front layer, people stand before it, open and shut","beside":["7099b8f6","caf87147","0b024932","0c9f358d"]},
+    "d62ae1cf": {"says":"round end of a cross timber that sticks out below a pole","use":"support","is":"fixture","no":[6232],"game":"front layer, shut","beside":["7099b8f6","51fe97ac","56fb507a"]}
+  }
+}

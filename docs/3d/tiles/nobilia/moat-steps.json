@@ -1,0 +1,16 @@
+{
+  "says": "Steps down from the platform over the moat, a stone railing at each side",
+  "is": "ground",
+  "material": "stone",
+  "use": "stairs",
+  "form": "stairs",
+  "widget": "steps over the moat",
+  "with": ["nobilia/moat","nobilia/carved-border"],
+  "biomes": ["town"],
+  "rooms": "08 09",
+  "tiles": {
+    "411d05d2": {"says":"square post at the side, the first step","no":[1152],"game":"front layer, open and shut","beside":["62350290"]},
+    "62350290": {"says":"side wall, steps","no":[1158],"game":"front layer, open and shut","beside":["411d05d2","b0a6e53d"]},
+    "b0a6e53d": {"says":"carved post at the side, steps","no":[1163],"game":"front layer, open and shut","beside":["62350290"]}
+  }
+}

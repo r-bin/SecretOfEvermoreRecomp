@@ -1,0 +1,15 @@
+{
+  "says": "Broad low steps cut into the brown earth of a slope, one to a tile: a trodden tread with a pale lip and a dark edge below",
+  "is": "ground",
+  "material": "earth",
+  "use": "stairs",
+  "form": "stairs",
+  "widget": "steps",
+  "with": ["jungle/earth-floor","jungle/rooted-cliff"],
+  "biomes": ["jungle"],
+  "rooms": "25",
+  "tiles": {
+    "5be16969": {"says":"middle of a step","no":[3360],"game":"back layer, open","beside":["88bba5e5"]},
+    "88bba5e5": {"says":"end of a step, rounded off","no":[3374],"game":"back layer, open","beside":["5be16969"]}
+  }
+}

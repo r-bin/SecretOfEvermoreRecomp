@@ -1,0 +1,15 @@
+{
+  "says": "Smooth floor of fine-grained stone in the palace and before its front, warm orange indoors, so bright that columns and arches are mirrored in it; dark in the shade of a wall",
+  "is": "ground",
+  "material": "stone",
+  "use": "floor",
+  "form": "level",
+  "with": ["nobilia/floor-reflection","nobilia/palace-front"],
+  "biomes": ["indoor","town"],
+  "rooms": "0b 4d",
+  "tiles": {
+    "1865ac13": {"says":"shade thinning out into the light","no":[1588],"game":"both layers, open and shut","beside":["648e7f87","7b5c67e0"]},
+    "1b82b925": {"says":"open floor, even grain","no":[5267],"game":"back layer, open"},
+    "648e7f87": {"says":"shade right at the foot of a wall or a step","no":[1583],"game":"both layers, open and shut","beside":["1865ac13"]}
+  }
+}

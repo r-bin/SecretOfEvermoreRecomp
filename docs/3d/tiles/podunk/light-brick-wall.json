@@ -1,0 +1,21 @@
+{
+  "says": "A wall of light bricks above a row of rounded blocks: the front of a small shop and the parapet on top of the cinema",
+  "is": "ground",
+  "material": "brick",
+  "use": "wall",
+  "form": "wall",
+  "widget": "town house",
+  "with": ["podunk/panelled-door","podunk/shop-window","podunk/letter-box"],
+  "biomes": ["town"],
+  "rooms": "31",
+  "tiles": {
+    "4d4e0095": {"says":"parapet: bricks above the row of blocks, its other end","no":[4039],"game":"back layer, open","beside":["23f145c5","9fffdaaf","bf14319d"]},
+    "6f76bbc7": {"says":"parapet: bricks above the row of blocks, its end with a bright edge","no":[4037],"game":"back layer, open","beside":["bf14319d"]},
+    "7204aaae": {"says":"plain bricks","no":[4022],"game":"back layer, open","beside":["9a5bec2e","fe250653","990ad0c8","6d69ccba"]},
+    "9a5bec2e": {"says":"bricks, the frame of a door at the side","no":[4023],"game":"back layer, open","beside":["30e9e48d","990ad0c8","e05a7c58","7204aaae"]},
+    "9fffdaaf": {"says":"bricks at the end of the house, a dark edge","no":[4024],"game":"back layer, open","beside":["de7b46aa","4d4e0095","e84ff8d4"]},
+    "a6d16511": {"says":"foot: bricks with the other lower end of the letter box, blocks below","no":[4054],"game":"back layer, open","beside":["30e9e48d","bf6bb2ea","5cef388f"]},
+    "bf6bb2ea": {"says":"foot: bricks with the lower end of the letter box, blocks below","no":[4053],"game":"back layer, open","beside":["fe250653","a6d16511","8904af41"]},
+    "fb153947": {"says":"bricks above the row of blocks: parapet, or foot of the wall","no":[4038],"game":"back layer, open","beside":["f7864495"]}
+  }
+}

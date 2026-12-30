@@ -1,0 +1,17 @@
+{
+  "says": "A doorway in a side wall seen edge on: only its pale outline on the darkness outside the room",
+  "is": "ground",
+  "material": "stone",
+  "use": "door",
+  "form": "opening",
+  "widget": "side door",
+  "looks": "w",
+  "with": ["keep/dark-rim"],
+  "biomes": ["indoor"],
+  "rooms": "0d 0e 0f 11 14 5e 60 6e 6f 71 72 77 78",
+  "tiles": {
+    "7f703860": {"says":"lower end of the outline","no":[1803],"game":"front layer, hides people, open and shut","beside":["97843c90"]},
+    "97843c90": {"says":"middle of the outline, two upright lines","no":[1798],"game":"front layer, hides people, open and shut","beside":["bba604d0","7f703860"]},
+    "bba604d0": {"says":"upper end of the outline","no":[1793],"game":"front layer, over people, shut","beside":["97843c90"]}
+  }
+}

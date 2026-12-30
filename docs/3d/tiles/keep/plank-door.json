@@ -1,0 +1,21 @@
+{
+  "says": "A door of upright brown planks with iron bands and a lock, under a round arch",
+  "is": "ground",
+  "material": "wood",
+  "use": "door",
+  "form": "opening",
+  "widget": "door",
+  "with": ["keep/door-arch","ebon/carved-oak-frame"],
+  "biomes": ["indoor","town","cave"],
+  "rooms": "0d 0f 11 12 39 45 62 6e 6f 71 72 74 77 78 79 7b 7c",
+  "tiles": {
+    "2bc467df": {"says":"lowest planks with an iron band beginning at the hinge, left half","no":[1785],"game":"back layer, shut","beside":["eb0b335c","69c4cf31"]},
+    "3cd8c305": {"says":"rounded upper corner of the door, or of a door leaf that stands open at a side wall","no":[1902],"game":"both layers, shut","beside":["8a62665f"]},
+    "5fda60f7": {"says":"planks with an iron band beginning at the hinge, left half","no":[1779],"game":"back layer, shut","beside":["8a62665f","69c4cf31"]},
+    "69c4cf31": {"says":"plain planks, a dark gap beside them; on a stage the same planks are the floor","no":[1776],"game":"both layers, open and shut","beside":["fb8937c4","5fda60f7","2bc467df"]},
+    "8a62665f": {"says":"planks with an iron hinge across","no":[1780],"game":"both layers, shut","beside":["5fda60f7","3cd8c305","8febe5a2","eb0b335c"]},
+    "8febe5a2": {"says":"planks with the square iron lock","no":[1761],"game":"back layer, shut","beside":["eb0b335c","8a62665f"]},
+    "eb0b335c": {"says":"planks with an iron hinge across, lower edge of the door","no":[1786],"game":"both layers, shut","beside":["2bc467df","8febe5a2","8a62665f"]},
+    "fb8937c4": {"says":"plain planks; on a stage and on some landings the same planks are the floor","no":[1777],"game":"back layer, open and shut","beside":["69c4cf31","da5fdd2c"]}
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "says": "A great round fluted column with a capital like a bearded face with ram's horns, on a square plinth, four tiles wide; it carries the balcony, people walk behind it",
+  "is": "fixture",
+  "material": "stone",
+  "use": "support",
+  "form": "round",
+  "widget": "ram's head column",
+  "with": ["nobilia/carved-band","nobilia/white-brick-top","nobilia/court-wall"],
+  "biomes": ["town"],
+  "rooms": "1c",
+  "tiles": {
+    "07afb9e3": {"says":"fluted shaft, joints between the drums","no":[2806],"game":"front layer, hides people, open","beside":["e9c0484b","3cac8ccc"]},
+    "0a61eeb4": {"says":"capital: only the lowest edge of a leaf beside the shaft","no":[2812],"game":"front layer, hides people, open and shut","beside":["8ff80ed2","e9c0484b"]},
+    "110c3d50": {"says":"plinth: pale top edge, front below","form":"box","no":[2820],"game":"front layer, over people, shut","beside":["3cac8ccc","4e751e19"]},
+    "218aa293": {"says":"capital: end of the slab on top, the horn below","no":[2807],"game":"front layer, hides people, open and shut","beside":["86ce89ab","8ff80ed2"]},
+    "3cac8ccc": {"says":"round foot of the shaft on the plinth","no":[2815],"game":"front layer, over people, shut","beside":["a30f3008","110c3d50","07afb9e3"]},
+    "4e751e19": {"says":"plinth: lower outer corner","form":"box","no":[2821],"game":"front layer, hides people here and there, cut across","beside":["a30f3008","110c3d50"]},
+    "86ce89ab": {"says":"capital: slab on top, brow of the face","no":[2808],"game":"front layer, over people, shut","beside":["218aa293","d25a7acc"]},
+    "8ff80ed2": {"says":"capital: outer curl of the horn","no":[2809],"game":"front layer, hides people, open and shut","beside":["218aa293","d25a7acc","0a61eeb4"]},
+    "a30f3008": {"says":"plinth: upper outer corner","form":"box","no":[2816],"game":"front layer, hides people, cut across","beside":["3cac8ccc","4e751e19"]},
+    "d25a7acc": {"says":"capital: one eye, nose and mouth","no":[2810],"game":"front layer, over people, shut","beside":["86ce89ab","8ff80ed2","e9c0484b"]},
+    "e9c0484b": {"says":"capital: tip of the beard, first of the shaft","no":[2813],"game":"front layer, over people, shut","beside":["d25a7acc","0a61eeb4","07afb9e3"]}
+  }
+}

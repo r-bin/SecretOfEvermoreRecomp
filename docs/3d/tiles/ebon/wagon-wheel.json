@@ -1,0 +1,30 @@
+{
+  "says": "Wheels of the house wagons: thick discs of boards with a raised rim and two cross bars, four tiles wide and three high, an axle between near and far wheel; seen edge on they are narrow upright strips",
+  "is": "fixture",
+  "material": "wood",
+  "use": "wheel",
+  "form": "card",
+  "widget": "wagon",
+  "with": ["ebon/timber-frame","ebon/plank-stairs","ebon/shingle-roof","ebon/stovepipe"],
+  "biomes": ["town"],
+  "rooms": "62",
+  "tiles": {
+    "2560a82d": {"says":"wheel seen edge on, middle, the end of the axle sticks out","no":[5938],"game":"front layer, shut","beside":["3a492a95","48a765d9"]},
+    "3155a5e4": {"says":"near wheel, lower outer curve of the rim","no":[5939],"game":"front layer, people stand before it, cut across","beside":["bcf5afa2","d8d2979d"]},
+    "3a492a95": {"says":"wheel seen edge on","no":[5932],"game":"front layer, hides people here and there, open and shut","beside":["94204957","2560a82d"]},
+    "46852d72": {"says":"far wheel in the shade, upper outer curve of the rim","no":[5944],"game":"front layer, shut","beside":["473d5d36","992a146d"]},
+    "473d5d36": {"says":"far wheel in the shade, side of the rim","no":[5949],"game":"front layer, shut","beside":["46852d72","ad32ada9"]},
+    "48a765d9": {"says":"wheel seen edge on, lower part, darker","no":[5943],"game":"front layer, cut across","beside":["2560a82d","dd47a923"]},
+    "83278f1b": {"says":"near wheel, boards between the cross bars and half the hub; once the end block of a shaft","no":[5934],"game":"front layer, over people, shut","beside":["a2cd8f40","bcf5afa2","d8d2979d"]},
+    "94204957": {"says":"wheel seen edge on, upper end","no":[5925],"game":"front layer, hides people here and there, open and shut","beside":["3a492a95"]},
+    "94b5f335": {"says":"near wheel, upper outer curve of the rim","no":[5926],"game":"front layer, hides people, open and shut","beside":["a2cd8f40","bcf5afa2"]},
+    "992a146d": {"says":"far wheel in the shade, upper rim and cross bar","no":[5945],"game":"both layers, shut","beside":["46852d72","cd72ac42"]},
+    "a2cd8f40": {"says":"near wheel, rim above","no":[5927],"game":"front layer, over people, shut","beside":["94b5f335","83278f1b","bd6a6ac9"]},
+    "ad32ada9": {"says":"far wheel in the shade, lower outer curve of the rim","no":[5951],"game":"front layer, shut","beside":["473d5d36","bd6a6ac9"]},
+    "bcf5afa2": {"says":"near wheel, side of the rim and the outer boards","no":[5933],"game":"front layer, hides people, open and shut","beside":["94b5f335","3155a5e4","83278f1b"]},
+    "bd6a6ac9": {"says":"bearing of the axle: two cross bars, the axle runs through between them","form":"box","no":[5952],"game":"both layers, shut","beside":["a2cd8f40","cd72ac42","ad32ada9"]},
+    "cd72ac42": {"says":"far wheel in the shade, boards, the end of the axle","no":[5950],"game":"back layer, shut","beside":["bd6a6ac9","992a146d"]},
+    "d8d2979d": {"says":"near wheel, lower rim and the ends of the boards","no":[5940],"game":"front layer, over people, shut","beside":["3155a5e4","83278f1b"]},
+    "dd47a923": {"says":"wheel seen edge on, last bit at the ground","no":[5948],"game":"front layer, cut across","beside":["48a765d9"]}
+  }
+}

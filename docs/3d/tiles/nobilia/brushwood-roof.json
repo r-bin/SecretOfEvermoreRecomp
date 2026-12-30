@@ -1,0 +1,19 @@
+{
+  "says": "The roof of a market stall made of loose brushwood: dry pale green sprigs on dark red twigs, ragged at the edges, laid over poles; people vanish under its rear half",
+  "is": "canopy",
+  "material": "leaves",
+  "use": "canopy",
+  "form": "hang",
+  "widget": "brushwood roof",
+  "with": ["nobilia/plank-counter","nobilia/awning-poles"],
+  "biomes": ["town"],
+  "rooms": "0a",
+  "tiles": {
+    "147a5403": {"says":"closed inside of the roof","no":[1375],"game":"front layer, hides people, open and shut","beside":["8ece9aa7","17b3b178","7e2dcf7e","ec74feba"]},
+    "17b3b178": {"says":"rear edge, open notches between the sprigs","no":[1368],"game":"front layer, hides people, open and shut","beside":["147a5403","ae93c345","8ece9aa7"]},
+    "7e2dcf7e": {"says":"rear edge at one side, sprigs sticking out, gaps at the rim","no":[1374],"game":"front layer, hides people, open and shut","beside":["ae93c345","ec74feba","147a5403"]},
+    "8ece9aa7": {"says":"inside of the roof, a few gaps","no":[1381],"game":"front layer, hides people, open and shut","beside":["147a5403","ec74feba","17b3b178","ae93c345"]},
+    "ae93c345": {"says":"side edge, thin slanting sprigs with wide gaps","no":[1367],"game":"front layer, hides people, open and shut","beside":["7e2dcf7e","17b3b178","8ece9aa7"]},
+    "ec74feba": {"says":"side edge, sprigs pointing outwards, gaps between them","no":[1380],"game":"front layer, hides people, open and shut","beside":["7e2dcf7e","8ece9aa7","147a5403"]}
+  }
+}

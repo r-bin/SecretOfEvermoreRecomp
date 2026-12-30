@@ -1,0 +1,15 @@
+{
+  "says": "The darkness round a castle room with the ragged outer edge of its side walls",
+  "is": "ground",
+  "material": "nothing",
+  "use": "void",
+  "form": "hole",
+  "with": ["keep/wall-columns","keep/stone-wall"],
+  "biomes": ["indoor"],
+  "rooms": "0d 0e 0f 11 14 5e 6e 6f 71 72 75 77 78",
+  "tiles": {
+    "54a7b121": {"says":"darkness, the wall's ragged edge along one side","no":[1791],"game":"both layers, hides people, shut"},
+    "67fa551d": {"says":"darkness, a few dots of a column's head at one side","no":[1742],"game":"both layers, open and shut","beside":["f051fce1"]},
+    "e9989d81": {"says":"darkness, the upper end of the ragged edge in the lower corner","no":[1794],"game":"front layer, hides people, open and shut"}
+  }
+}

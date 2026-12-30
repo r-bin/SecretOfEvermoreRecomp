@@ -1,0 +1,15 @@
+{
+  "says": "Kitchen tools hanging side by side from a wooden rail on the wall, one tile each",
+  "is": "decoration",
+  "material": "metal",
+  "use": "tool",
+  "form": "card",
+  "widget": "kitchen tools",
+  "with": ["keep/timbered-wall"],
+  "biomes": ["indoor"],
+  "rooms": "71 7d",
+  "tiles": {
+    "4c01f37b": {"says":"two dark pans, one before the other","no":[6565],"game":"front layer, shut","beside":["ca01107f","905de335"]},
+    "ca01107f": {"says":"a ladle, a cleaver and a long knife","no":[6566],"game":"front layer, over people, shut","beside":["4c01f37b","32560cb7"]}
+  }
+}

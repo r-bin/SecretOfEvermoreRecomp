@@ -1,0 +1,17 @@
+{
+  "says": "A round brown column standing free in a cave, four tiles high: a square block on top, a capital of leaves, a swelling shaft on a square foot",
+  "is": "fixture",
+  "material": "stone",
+  "use": "support",
+  "form": "round",
+  "widget": "column",
+  "with": ["cave/rock-wall"],
+  "biomes": ["cave","desert"],
+  "rooms": "06 64",
+  "tiles": {
+    "7a582209": {"says":"rounded lower end of the shaft on a flat square foot","no":[806],"game":"front layer, shut","beside":["9441fa22"]},
+    "9441fa22": {"says":"swelling shaft, lit along the middle","no":[828],"game":"front layer, over people, shut","beside":["7a582209","eb9f6e4e"]},
+    "d784852a": {"says":"square block on top, light above, a dark band below","form":"box","no":[6004],"game":"back layer, shut"},
+    "eb9f6e4e": {"says":"capital of upright leaves, the shaft begins","no":[823],"game":"front layer, over people, shut","beside":["9441fa22","533c0e32","4d34e80e"]}
+  }
+}

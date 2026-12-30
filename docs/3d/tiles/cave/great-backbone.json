@@ -1,0 +1,23 @@
+{
+  "says": "A backbone as thick as a man is tall that runs along both sides of the field of bone, ring behind ring, straight and then on a slant; where a way meets it one steps on its inner half",
+  "is": "fixture",
+  "material": "bone",
+  "use": "remains",
+  "form": "pipe",
+  "widget": "backbone",
+  "with": ["cave/pale-claw","cave/black-shell"],
+  "biomes": ["scaffold"],
+  "rooms": "16",
+  "tiles": {
+    "122ee6df": {"says":"slanting piece, last ends of the rings on the inner side","no":[2322],"game":"both layers, people stand before it, open and shut","beside":["6468cfaa","d187f46d"]},
+    "6468cfaa": {"says":"slanting piece, rings running up to one side, light at their beginning","no":[2321],"game":"both layers, people stand before it, open and shut","beside":["9a72d078","80548a2d","122ee6df","d187f46d"]},
+    "78d0adc8": {"says":"straight piece, outer half, light on its middle","no":[2301],"game":"back layer, shut","beside":["7bd0e70e","f4fb6889"]},
+    "7bd0e70e": {"says":"straight piece, outer half, light on its middle, next rings","no":[2297],"game":"back layer, shut","beside":["78d0adc8","fba27d63"]},
+    "80548a2d": {"says":"slanting piece, middle, the light runs across","no":[2324],"game":"both layers, people stand before it, open and shut","beside":["6468cfaa","d187f46d","f8c60477","9a72d078"]},
+    "9a72d078": {"says":"slanting piece, outer side, black edge beside the rings","no":[2320],"game":"both layers, people stand before it, open and shut","beside":["6468cfaa","f8c60477","80548a2d"]},
+    "d187f46d": {"says":"slanting piece, inner side, ragged end of the rings","no":[2325],"game":"both layers, people stand before it, open and shut","beside":["80548a2d","122ee6df","6468cfaa"]},
+    "f4fb6889": {"says":"straight piece, inner half, shaded","no":[2302],"game":"back layer, open and shut","beside":["fba27d63","78d0adc8"]},
+    "f8c60477": {"says":"slanting piece, only its black outer edge","no":[2323],"game":"both layers, people stand before it, open and shut","beside":["9a72d078","80548a2d"]},
+    "fba27d63": {"says":"straight piece, inner half, shaded, next rings","no":[2298],"game":"back layer, open and shut","beside":["f4fb6889","7bd0e70e"]}
+  }
+}

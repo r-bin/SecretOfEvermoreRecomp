@@ -5,9 +5,14 @@ import { readFileSync } from 'node:fs';
 import { accepted, badness, measure } from '../tools/renderer/review.mts';
 import type { Body } from '../tools/renderer/review/body.mts';
 import type { Finding } from '../tools/renderer/review/checks.mts';
-import { odd, table, usual, word, type Cell, type Named } from '../tools/renderer/review/forms.mts';
+import { EMPTY, formsOf, odd, table, usual, word, type Cell, type Named } from '../tools/renderer/review/forms.mts';
 import { flood } from '../tools/renderer/review/reach.mts';
 import { pointAt, see, side } from '../tools/renderer/review/see.mts';
+import { batches, broken, changesOf, statesOf, toggle, type Change, type Decoded } from '../tools/renderer/review/objects.mts';
+import { STEP, behind, closed as shutFor, crossings, enter, everywhere, flood as onPlanes, form, passes, type Crossing } from '../tools/renderer/review/planes.mts';
+import { asked, canopies, marked, otherwise, type Book } from '../tools/renderer/review/tiles.mts';
+import { plumb, tunnels, type Measured } from '../tools/renderer/review/tunnels.mts';
+import type { Entry } from '../tools/renderer/tiles/book.mts';
 
 let failed = 0;
 function test(name: string, fn: () => void): void { try { fn(); console.log(`ok   ${name}`); } catch (e) { failed++; console.error(`FAIL ${name}\n     ${(e as Error).message}`); } }
@@ -117,5 +122,118 @@ test('worse is worse: A counts more than B, C nothing', () => { const f = (sever
 test('from the side one sees the box: a dot of the picture names its place', () => {
     const b = Room.sound().front(3, 100, 124, 160, 0, 20).body(), look = side(112, 10, 160, 0, 0, 2, 200, 100), s = see(b, look, 200, 100), i = 50 * 200 + 100, p = pointAt(b, look, s.tri[i], 100, 50);
     assert.ok(Math.abs(p[0] - 112) < 1 && Math.abs(p[1] - 10) < 1, p.join()); assert.equal(Math.round(p[2]), 160);
+});
+
+/* ---- levels: docs/3d/tunnels.md ---- */
+const P1 = 0x1010, P2 = 0x1020, SHUT = 0x101F, THROUGH = 0x40;
+/** A room of cells from words, and who gets where from which cell on which plane. */
+const grid = (rows: number[][]) => ({ cw: rows[0].length, ch: rows.length, words: rows.flat() });
+const bits = (g: ReturnType<typeof grid>, from: [number, number, number][], cx: number, cy: number): number => onPlanes(g, from.map(([x, y, l]) => [(y * 4 + 2) * g.cw * 4 + x * 4 + 2, l]))[(cy * 4 + 2) * g.cw * 4 + cx * 4 + 2];
+test('a level: another plane is shut, unless the cell passes one through, and then one keeps his own', () => {
+    assert.equal(form(P1, 1), 0); assert.equal(form(P1, 2), 15); assert.equal(form(SHUT, 1), 15);
+    assert.ok(passes(P1 | THROUGH)); assert.equal(form(SHUT | THROUGH, 2), 0, 'a shut cell of plane 1 lets plane 2 pass'); assert.equal(form(SHUT | THROUGH, 1), 15);
+    assert.equal(enter(P1 | THROUGH, 2), 2); assert.equal(enter(P1, 1), 1); assert.equal(enter(P2 | 0x2000, 2), 2 | STEP, 'an open cell remembers that he may step down');
+    assert.ok(shutFor(0x1012, 1, 2, 12) && !shutFor(0x1012, 1, 12, 2), 'a slant is half open');
+});
+test('the smaller plane is on top: who has the greater number is behind what the room paints over people', () => {
+    assert.ok(behind(P1, 2)); assert.ok(!behind(P1, 1), 'on its own plane the cell says so itself'); assert.ok(behind(0x0010, 1)); assert.ok(!behind(P2, 1));
+});
+// A bridge from west to east on plane 1, a way from north to south on plane 2 below it; both meet at the middle cell.
+const BRIDGE = grid([[SHUT, P2, SHUT], [P1, P1 | THROUGH, P1], [SHUT, P2, SHUT]]);
+test('a bridge is found from the data: two get to one place, each on his own plane', () => {
+    const from: [number, number, number][] = [[0, 1, 1], [1, 0, 2]];
+    assert.equal(bits(BRIDGE, from, 1, 1), 1 << 1 | 1 << 2); assert.equal(bits(BRIDGE, [[0, 1, 1]], 1, 0), 0, 'from the bridge nobody gets below it');
+    const on = onPlanes(BRIDGE, everywhere(BRIDGE)), [c, ...more] = crossings(BRIDGE, on, new Uint8Array(on.length));
+    assert.equal(more.length, 0); assert.deepEqual([c.kind, c.top, c.under, c.at, c.ways], ['over', 1, 2, [16, 16, 16, 16], 'ns']);
+});
+test('a tunnel on one plane has two mouths; with one it is the back of a wall', () => {
+    const row = (...w: number[]) => w, back = 0x0010, g = grid([row(P1, back, back, P1)]), roofs = Uint8Array.from({ length: 16 * 4 }, (_, i) => i % 16 >= 4 && i % 16 < 12 ? 1 : 0), on = onPlanes(g, everywhere(g));
+    assert.deepEqual(crossings(g, on, roofs).map(c => [c.kind, c.at, c.ways]), [['below', [16, 0, 32, 16], 'ew']]);
+    const dead = grid([row(P1, back, back, SHUT)]);
+    assert.equal(crossings(dead, onPlanes(dead, everywhere(dead)), roofs).length, 0);
+});
+test('the body at a crossing: a deck, a floor and room for a head, or it is told which of them is missing', () => {
+    const b = Room.sound().body(), whole: Measured = { kind: 'over', at: [100, 100, 16, 16], top: 1, under: 2, nodes: [2026], ways: 'ns', up: 48, low: 0, beside: 48, deck: 1, off: 0, floor: 1, head: 1, falls: [] }, told = (m: Partial<Measured>): string => tunnels(b, () => false, [{ ...whole, ...m }]).map(f => `${f.severity} ${f.says}`).join('; ');
+    assert.equal(told({}), ''); assert.match(told({ up: 0 }), /^A .*both stand on one level/); assert.equal(told({ up: 0, beside: 0 }), '', 'a ladder: one floor');
+    assert.match(told({ deck: 0.2, off: 20 }), /^B .*nothing carries the one on top/); assert.match(told({ floor: 0 }), /no floor is drawn beneath/); assert.match(told({ head: 0 }), /room for a head/);
+    assert.match(told({ falls: [{ x: 1, y: 2, plane: 2, from: 0, to: 48 }] }), /plane 2 falls or leaps from 0 to 48 at 1,2/);
+});
+test('a plumb line meets every floor, the lowest first', () => { const down = plumb(Room.sound().level4(0, 100, 130, 180, 190, 48).body()); assert.deepEqual(down(150, 145), [0, 48]); assert.deepEqual(down(60, 160), [0]); });
+
+/* ---- what changes: docs/3d/objects.md ---- */
+/** 6 x 4 cells; object 0 opens a wall in two steps, object 1 only blinks, object 2 shuts a way without a new picture. */
+const decoded = (states: Record<number, number>): Decoded => {
+    const field = (v: number): number[][] => Array.from({ length: 4 }, () => Array<number>(6).fill(v)), d = { layer1VramWords: field(1), layer2VramWords: field(2), collisionWords: field(P1), objects: [{ states: [0, 0] }, { states: [0] }, { states: [0] }] };
+    d.collisionWords[1][1] = d.collisionWords[1][2] = SHUT;
+    if (states[0] >= 1) d.layer1VramWords[1][1] = 7, d.collisionWords[1][1] = P1;
+    if (states[0] >= 2) d.layer1VramWords[1][2] = 7, d.collisionWords[1][2] = P1;
+    if (states[2]) d.collisionWords[3][5] = SHUT;
+    return d;
+};
+test('what a state changes is in the data: picture, ways, and the box of both', () => {
+    assert.deepEqual(changesOf(decoded).map(c => [c.object, c.state, c.picture, c.ways, c.at]), [[0, 1, 1, 1, [16, 16, 16, 16]], [0, 2, 2, 2, [16, 16, 32, 16]], [2, 1, 0, 1, [80, 48, 16, 16]]]);
+    assert.deepEqual(changesOf(decoded, { 0: 2 }).map(c => [c.object, c.state]), [[0, 0], [0, 1], [2, 1]], 'from where the room is now');
+});
+test('states far apart share a run, near ones and two of one object do not', () => {
+    const c = (object: number, x: number, cells = 1): Change => ({ object, state: 1, cells: Array<number>(cells).fill(0), picture: 1, ways: 0, at: [x, 0, 16, 16] });
+    assert.deepEqual(batches([c(0, 0), c(1, 40), c(2, 200), c(0, 400)], 1000).map(l => l.map(q => q.object)), [[0, 2], [1, 0]]);
+    assert.equal(batches([c(0, 0, 60), c(1, 400, 60)], 1000).length, 2, 'too many new tiles at once are another room');
+});
+test('the commands that change an object are the ones a script of the room gives', () => {
+    assert.deepEqual(toggle({ 13: 2, 12: 1 }), ['poke 108a 0102', 'poke 112a 0000', 'poke fb0 0100']); assert.deepEqual(toggle({}), []);
+    assert.deepEqual(statesOf('12=1,13'), { 12: 1, 13: 1 }); assert.throws(() => statesOf('gate'), /<object>=<state>/);
+});
+test('a state that leaves the old wall standing on the new way is told, one that clears it is not', () => {
+    const change: Change = { object: 3, state: 1, cells: [10 * 20 + 9, 10 * 20 + 10], picture: 2, ways: 2, at: [144, 160, 32, 16] }, wall = (r: Room): Room => r.level4(0, 144, 160, 176, 176, 12), shut = wall(Room.sound());
+    for (let y = 40; y < 44; y++) for (let x = 36; x < 44; x++) shut.walk[y * 80 + x] = 0;
+    for (const c of change.cells) shut.words[c] = SHUT;
+    const was = shut.body(), stays = wall(Room.sound()).body(), gone = Room.sound().body(), told = (now: Body): string => broken([change], was, now, now, [], []).map(f => f.says).join('; ');
+    assert.match(told(stays), /object 3 in state 1: it opens a way, and a body up to 12 high still stands on 100 % of it/); assert.doesNotMatch(told(gone), /it opens a way/);
+    const still = wall(Room.sound()); for (const c of change.cells) still.words[c] = SHUT;
+    assert.doesNotMatch(told(still.body()), /it opens a way/, 'shut before and after: a coil in the bog goes, and nobody wades there');
+});
+
+/* ---- what a drawing is: docs/3d/tiles ---- */
+const entry = (tile: number, e: Partial<Entry>): [string, Entry] => { const t = tile.toString(16).padStart(8, '0'); return [t, { tile: t, thing: 'common/thing', says: '', is: 'fixture', material: 'stone', use: 'wall', form: 'wall', ...e } as Entry]; };
+test('what a drawing should look like can be measured, or nothing is said', () => {
+    assert.deepEqual(['wall', 'top', 'half pipe', 'top, wall', 'top, level', 'stairs', 'wall, opening', 'round'].map(asked), ['upright', 'level', 'trough', 'box', 'level', null, null, 'round']);
+});
+test('a drawing is measured by its own dots: a statue before the floor does not make the floor stand', () => {
+    const seen = (front: number): Cell[] => {
+        const b = Room.sound().front(3, 96, 160, 160, 0, 48).body(), c = b.cells;
+        b.textures[1] = { ...b.textures[1], dots: new Uint32Array(b.textures[1].dots.length) };       // BG1 gave its dots to the statue
+        for (let y = 7; y < 12; y++) for (let x = 6; x < 10; x++) { const i = y * c.w + x; c.hash[1][i] = 7; if (y < 10) c.hash[0][i] = front; }
+        return formsOf(b).filter(q => q.tile === '00000007');
+    }, stands = (l: Cell[]): number => l.filter(q => q.form[1] > 0.5).length;
+    assert.equal(stands(seen(5)), 0); assert.equal(seen(5).length, 8, 'the two rows below it are measured');
+    assert.equal(stands(seen(EMPTY)), 12, 'nothing before it: what stands has its paint');
+});
+test('a wall that lies is told, in one finding for all of its cells; one that stands is not, nor one another check answers for', () => {
+    const book: Book = new Map([entry(1, {})]), cell = (x: number, form: Cell['form']): Cell => ({ x, y: 0, layer: 0, tile: '00000001', form }), lies = [0, 16, 32, 48, 64, 80].map(x => cell(x, [1, 0, 0, 0])), b = { cells: { w: 8, h: 1 } };
+    const [f, ...more] = otherwise(b, lies, book);
+    assert.equal(more.length, 0); assert.deepEqual([f.rule, f.severity, f.at], ['tile', 'B', [0, 0, 96, 16]]); assert.match(f.says, /6 of 6 cells of common\/thing \(wall: .*90 degrees\): here it lies level/);
+    const two = otherwise(b, lies.filter(c => c.x !== 48), book); assert.equal(two.length, 1); assert.match(two[0].says, /5 of 5 .*in 1 more places: 64,0/); assert.equal(two[0].severity, 'C');
+    assert.equal(otherwise(b, lies, new Map([entry(1, { form: 'bank' })]))[0].severity, 'C', 'a bank is drawn in many ways'); assert.equal(otherwise(b, lies.map(c => ({ ...c, form: [0, 1, 0, 0] as Cell['form'] })), new Map([entry(1, { form: 'round' })])).length, 0, 'a statue may be a flat piece that stands');
+    assert.equal(otherwise(b, lies.map(c => ({ ...c, form: [0, 1, 0, 0] as Cell['form'] })), book).length, 0); assert.equal(otherwise(b, lies, book, new Set(['00000001'])).length, 0);
+});
+test('leaves over a way hang a head above it, or they are told', () => {
+    const book: Book = new Map([entry(9, { is: 'canopy', form: 'hang' })]), room = (high: number, drifts = false): Finding[] => {
+        const b = { ...Room.sound().level4(3, 128, 112 + high, 192, 144 + high, high).body(), drifts }, reached = new Uint8Array(b.map.w * b.map.h).fill(1);
+        for (let y = 7; y < 9; y++) for (let x = 8; x < 12; x++) b.cells.hash[0][y * b.cells.w + x] = 9;
+        b.map.cover.fill(1);
+        return canopies(b, book, reached);
+    };
+    assert.equal(room(40).length, 0, room(40).map(f => f.says).join()); assert.match(room(8)[0].says, /8 cells of canopy one walks beneath hang 8 over the ground/);
+    assert.equal(room(8, true).length, 0, 'leaves that scroll by themselves lie over other cells at every step');
+});
+test('what the program takes for canopy is what the folder calls so', () => {
+    const book: Book = new Map([entry(9, { is: 'canopy', form: 'hang' })]), room = (part: number, hash = 9): Finding[] => {
+        const r = Room.sound();
+        for (let k = 0; k < 60; k++) r.level4(1, 100 + k, 128, 101 + k, 160, 0);
+        const b = r.body();
+        b.cells.hash[0].fill(hash), b.meshOf.fill(1), b.part = new Uint8Array(b.triangles).fill(part), b.map.cover.fill(1);
+        return marked(b, book);
+    };
+    assert.equal(room(4).length, 0); assert.match(room(1)[0]?.says ?? '', /pieces of canopy are not taken for it/); assert.match(room(4, 8)[0]?.says ?? '', /something else are taken for canopy/); assert.equal(room(1, 8).length, 0);
 });
 if (failed) { console.error(`${failed} failed`); process.exit(1); }

@@ -173,8 +173,8 @@ characters' graphics too, and Bugmuck was measured 53 times in its first 400 fra
 measuring is a frame that comes late. `0x25` was measured 13 times in its first six seconds, now 9 times.
 
 **Measured again, the room keeps what nobody saw change.** The game opens and shuts tiles without painting anything: the way of someone a script moves, a gate behind him. Taken at its word, floors fell,
-walls became floor and halls changed their storey in the middle of a scene. So where the picture is the same, the collision word of the last measuring stays, unless the new one opens a way
-(`M3dWorldUpdate`), and a place keeps the height most of its floor had (`KeepPlaces`). Both end when an eighth of the room is painted anew. `SOE_MAPS3D_LOG=1` says why a room was measured.
+walls became floor and halls changed their storey in the middle of a scene. So where the picture is the same, the collision word of the last measuring stays, unless the new one opens a way, or shuts one beside a cell
+that was painted anew (a portcullis: [objects.md](../3d/objects.md)) (`M3dWorldUpdate`), and a place keeps the height most of its floor had (`KeepPlaces`). Both end when an eighth of the room is painted anew. `SOE_MAPS3D_LOG=1` says why a room was measured.
 
 **People glide to a new floor**, 5 pixels a frame (`Stand` in `src/soe_maps3d.c`): over a sill the shape has and the picture has not, and when a room is measured under them. Whoever moved
 24 pixels in one frame was put there and does not glide.

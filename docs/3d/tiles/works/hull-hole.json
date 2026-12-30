@@ -1,0 +1,21 @@
+{
+  "says": "A ragged hole broken through the stern of the wreck, two tiles wide and high; a ladder leads up to it, one climbs in",
+  "is": "ground",
+  "material": "nothing",
+  "use": "door",
+  "form": "opening",
+  "widget": "hole in the hull",
+  "with": ["works/ship-hull","works/lashed-ladder"],
+  "biomes": ["coast"],
+  "rooms": "68",
+  "tiles": {
+    "1f3be33f": {"says":"stern boards, their broken ends beside the upper hole","material":"wood","use":"wall","form":"wall","no":[6241],"game":"back layer, shut","beside":["8f2c4bc5","ef0ecec4"]},
+    "64e225b6": {"says":"lower rim of the hole: the last boards, a black crack, a pale beam below","material":"wood","use":"edge","form":"wall","no":[6247],"game":"back layer, cut across","beside":["a9ed89ba","d5a10e6d","ab06253a"]},
+    "8f2c4bc5": {"says":"stern boards, their broken ends beside the lower hole","material":"wood","use":"wall","form":"wall","no":[6245],"game":"back layer, shut","beside":["1f3be33f","d5a10e6d","ab06253a"]},
+    "a9ed89ba": {"says":"lower rim of the hole: outline of the hull rising over a pale beam","material":"wood","use":"edge","form":"wall","no":[6246],"game":"back layer, cut across","beside":["c8283117","64e225b6"]},
+    "ab06253a": {"says":"dark inside, a dim light falling in on a slant","no":[6244],"game":"back layer, open and shut","beside":["ef0ecec4","c8283117","8f2c4bc5","64e225b6"]},
+    "c8283117": {"says":"dim inside with an upright beam, broken boards at one side","no":[6243],"game":"back layer, cut across","beside":["f635dad7","a9ed89ba","ab06253a"]},
+    "ef0ecec4": {"says":"dark red blackness, a splinter of a board above","no":[6240],"game":"back layer, shut","beside":["ab06253a","f635dad7","1f3be33f"]},
+    "f635dad7": {"says":"blackness, broken boards at one side","no":[6239],"game":"back layer, shut","beside":["c8283117","ef0ecec4"]}
+  }
+}

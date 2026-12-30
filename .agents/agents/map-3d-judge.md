@@ -20,7 +20,8 @@ Per room, in this order, in `out/renderer/rooms/<room>/`:
 3. **The skeleton,** once the room runs in the game: `node tools/renderer/lab.mts look <room@x,y ...> --view bones`, four to six places, its northern, southern, western and eastern walls and every door among them.
    Compare it with *What a five looks like here* in `docs/renderer/bones.md`, line by line, before you open the same places painted. **It decides:** the painted view can only lower a score.
    Then the two tools that measure what an eye misses: `node tools/renderer/passages.mts <room>` (floors that jump where one walks: doors, arches, crossings, hidden ways)
-   and, indoors, `node tools/renderer/boxes.mts <room>` (a southern wall lower than the northern one). Look at each place they name; say for each: meant, or a fault.
+   and, indoors, `node tools/renderer/boxes.mts <room>` (a southern wall lower than the northern one). `node tools/renderer/tunnels.mts <room>` tells who walks over whom, and `node tools/renderer/objects.mts check <room>` what a gate, a bridge
+   or a broken wall leaves behind. Look at each place they name; say for each: meant, or a fault.
 4. **The machine's faults** in `check.json`: are they real? Each real one counts.
 5. **Only then** the `notes` in `things.json` and `shape.json`: an excuse does not raise a score.
 
@@ -33,7 +34,7 @@ Per room, in this order, in `out/renderer/rooms/<room>/`:
 | 1 or 0 | mostly wrong, or missing |
 
 Rough is wanted: do not mark down missing detail, only a wrong place. Do mark down: a wall lying flat, a floor that slopes, levels in the wrong
-order, an indoor room whose southern wall is a kerb, a side wall that slopes, a way that leads over a roof, a thing left in the plate or cut in half, a character lying on the ground, stairs that lead nowhere.
+order, an indoor room whose southern wall is a kerb, a side wall that slopes, a way that leads over a roof, a bridge that carries nobody or has no floor below it, a wall that still stands after it broke, a thing left in the plate or cut in half, a character lying on the ground, stairs that lead nowhere.
 
 Write `verdict.json`:
 

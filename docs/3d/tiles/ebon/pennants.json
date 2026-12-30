@@ -1,0 +1,19 @@
+{
+  "says": "A string of small pointed flags, blue, green, red and yellow, across a yard, a street or a stage; they flutter, people pass below",
+  "is": "canopy",
+  "material": "cloth",
+  "use": "ornament",
+  "form": "hang",
+  "widget": "pennants",
+  "with": ["works/deck-railing","ebon/stage-floor"],
+  "biomes": ["town"],
+  "rooms": "62",
+  "tiles": {
+    "960a081a": {"says":"a red and a yellow pennant","no":[5955],"game":"front layer, hides people, open and shut, moves","beside":["e2fba9e7"]},
+    "e2fba9e7": {"says":"a blue and a green pennant","no":[5953],"game":"front layer, hides people, open and shut, moves","beside":["960a081a"]}
+  },
+  "frames": {
+    "3915ea9a": "960a081a",
+    "3ac61743": "e2fba9e7"
+  }
+}

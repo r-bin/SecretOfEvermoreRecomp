@@ -1,0 +1,29 @@
+{
+  "says": "Name boards of the shops, flat on the house fronts, one tile high",
+  "is": "decoration",
+  "material": "wood",
+  "use": "letters",
+  "form": "wall",
+  "widget": "shop sign",
+  "with": ["podunk/shop-front","podunk/light-brick-wall","podunk/striped-awning"],
+  "biomes": ["town"],
+  "rooms": "31",
+  "tiles": {
+    "060c5d30": {"says":"long board above the awning: last tall letters, its end","no":[3962],"game":"back layer, open","beside":["a1a4c8e7","60b7844c"]},
+    "0cc121e6": {"says":"long board above the awning: tall upright letters","no":[3960],"game":"back layer, open","beside":["2771a35b","a1a4c8e7","457afb31"]},
+    "19e1bca8": {"says":"long board above the awning: curved small letters","no":[4045],"game":"back layer, open","beside":["51d0bb67","3324268c"]},
+    "2771a35b": {"says":"long board above the awning: tall upright letters begin","no":[3959],"game":"back layer, open","beside":["0cc121e6","3324268c"]},
+    "29536bdb": {"says":"glowing curved letters in a dark frame, other half","material":"light","no":[3954],"game":"back layer, open","beside":["928f54ac","d232b885","457afb31"]},
+    "3324268c": {"says":"long board above the awning: end of the curved word","no":[4046],"game":"back layer, open","beside":["2771a35b","19e1bca8"]},
+    "3888f295": {"says":"dark board with thin pale letters","no":[4035],"game":"back layer, open","beside":["b83343aa","eae60860","e4fee1c9"]},
+    "51d0bb67": {"says":"long board above the awning: its beginning, a curved large letter","no":[4044],"game":"back layer, open","beside":["19e1bca8","64d28429"]},
+    "52ae147d": {"says":"dark board with thin pale letters","no":[4067],"game":"back layer, open","beside":["b83343aa","990ad0c8","e05a7c58"]},
+    "928f54ac": {"says":"glowing curved letters in a dark frame, one half","material":"light","no":[3953],"game":"back layer, open","beside":["29536bdb","d232b885"]},
+    "990ad0c8": {"says":"dark board with thin pale letters: its beginning on the bricks","no":[4066],"game":"back layer, open","beside":["9a5bec2e","52ae147d","7204aaae"]},
+    "a1a4c8e7": {"says":"long board above the awning: tall upright letters","no":[3961],"game":"back layer, open","beside":["0cc121e6","060c5d30","64d28429"]},
+    "b83343aa": {"says":"dark board with thin pale letters","no":[4034],"game":"back layer, open","beside":["3888f295","52ae147d","b8bc87f0"]},
+    "de7b46aa": {"says":"dark board with thin pale letters: its end on the bricks","no":[4069],"game":"back layer, open","beside":["fa5dbb9a","e84ff8d4","9fffdaaf"]},
+    "eae60860": {"says":"dark board with thin pale letters","no":[4036],"game":"back layer, open","beside":["3888f295","fa5dbb9a","262323d3"]},
+    "fa5dbb9a": {"says":"dark board with thin pale letters","no":[4068],"game":"back layer, open","beside":["eae60860","de7b46aa","23cc00dd"]}
+  }
+}

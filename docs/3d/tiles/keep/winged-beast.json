@@ -1,0 +1,25 @@
+{
+  "says": "A crouching beast of stone with raised wings, seen from the front, six tiles high: it stands on the ground in a street, or sits on the wall over a gate",
+  "is": "fixture",
+  "material": "stone",
+  "use": "statue",
+  "form": "round",
+  "widget": "winged beast",
+  "with": ["keep/spear-gate","keep/battlement"],
+  "biomes": ["town"],
+  "rooms": "5d 7b 7c",
+  "tiles": {
+    "17d37620": {"says":"inner edge of a wing, its dark hollow side","no":[5801],"game":"front layer, hides people, open and shut","beside":["3cee5cf6","95653467"]},
+    "1d5ed897": {"says":"foreleg","no":[5810],"game":"front layer, over people, shut","beside":["28d559d9","227ca775"]},
+    "227ca775": {"says":"claws of both forelegs, the foot of the statue; over a gate they grip the upper edge of the opening","no":[5811],"game":"front layer, over people, shut","beside":["1d5ed897"]},
+    "28d559d9": {"says":"chin and upper part of a foreleg","no":[5809],"game":"front layer, over people, shut","beside":["96e26446","e16f7897","1d5ed897"]},
+    "2ab5d74a": {"says":"outer edge of a wing","no":[5802],"game":"front layer, hides people, open and shut","beside":["3cee5cf6","95653467","30062e94"]},
+    "30062e94": {"says":"lower end of a wing","no":[5804],"game":"front layer, hides people, open and shut","beside":["2ab5d74a","7735ed64","5d5d8b6c"]},
+    "3cee5cf6": {"says":"upper bow of a wing","no":[5800],"game":"front layer, hides people, open and shut","beside":["17d37620","2ab5d74a"]},
+    "5d5d8b6c": {"says":"shoulder and folded arm","no":[5806],"game":"front layer, hides people, open and shut","beside":["30062e94","96e26446","e16f7897"]},
+    "7735ed64": {"says":"brow and one eye","no":[5805],"game":"front layer, hides people, open and shut","beside":["95653467","30062e94","96e26446"]},
+    "95653467": {"says":"top of the head, the dark hollow of a wing beside it","no":[5803],"game":"front layer, hides people, open and shut","beside":["17d37620","2ab5d74a","7735ed64"]},
+    "96e26446": {"says":"cheek and teeth","no":[5807],"game":"front layer, hides people, open and shut","beside":["7735ed64","5d5d8b6c","28d559d9"]},
+    "e16f7897": {"says":"elbow, feathers of the folded arm","no":[5808],"game":"front layer, over people, shut","beside":["5d5d8b6c","28d559d9"]}
+  }
+}

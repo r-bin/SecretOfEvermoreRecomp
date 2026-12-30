@@ -1,0 +1,17 @@
+{
+  "says": "Pairs of thin upright ropes that hang down from the rigging of the wreck, wooden pulley blocks between them and at their ends",
+  "is": "fixture",
+  "material": "rope",
+  "use": "support",
+  "form": "card",
+  "widget": "ropes with pulleys",
+  "with": ["works/lashed-poles"],
+  "biomes": ["coast"],
+  "rooms": "68",
+  "tiles": {
+    "0b024932": {"says":"one rope running into a pulley block, one half","no":[6300],"game":"front layer, over people, shut","beside":["0c9f358d","d16b3818","14b74f35"]},
+    "0c9f358d": {"says":"one rope running into a pulley block, the other half","no":[6301],"game":"front layer, over people, shut","beside":["0b024932","d16b3818","c8feac35"]},
+    "14b74f35": {"says":"one rope of the pair, nearly all open","no":[6293],"game":"front layer, over people, shut","beside":["c8feac35","0b024932"]},
+    "c8feac35": {"says":"the other rope of the pair, nearly all open","no":[6294],"game":"front layer, over people, shut","beside":["14b74f35","0c9f358d"]}
+  }
+}

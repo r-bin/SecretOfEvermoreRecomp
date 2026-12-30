@@ -1,0 +1,24 @@
+{
+  "says": "A pit dug into the ground of the camp, a square standing on its corner, five tiles wide, deep dark walls in the north-west, scrap and bones on its floor",
+  "is": "ground",
+  "material": "earth",
+  "use": "void",
+  "form": "hole",
+  "widget": "pit",
+  "with": ["desert/sand-floor","common/old-bones"],
+  "biomes": ["forest"],
+  "rooms": "2f",
+  "tiles": {
+    "1a098297": {"says":"corner where the dark and the light wall meet, floor below","no":[3786],"game":"back layer, shut","beside":["f054c075","b1d819c0","51a3504c","6107b554"]},
+    "2c6b52a6": {"says":"eastern corner, light wall and brink","no":[3791],"game":"back layer, cut across","beside":["f054c075","6107b554"]},
+    "51a3504c": {"says":"the dark wall in the north-west with scratches of the spade","no":[3785],"game":"back layer, shut","beside":["73c47a96","cdcfb37a","1a098297","d9a791f9"]},
+    "6107b554": {"says":"floor of the pit in the light","no":[3790],"game":"back layer, open and shut","beside":["cdcfb37a","1a098297","2c6b52a6"]},
+    "73c47a96": {"says":"ragged brink in the north-west, dark wall below it","no":[3784],"game":"back layer, cut across","beside":["51a3504c","c383a45d"]},
+    "b1d819c0": {"says":"northern corner, other half: brink and the lighter wall","no":[3783],"game":"back layer, cut across","beside":["d9a791f9","1a098297"]},
+    "c383a45d": {"says":"western corner: brink, the dark wall, the first of the floor","no":[3788],"game":"back layer, cut across","beside":["cdcfb37a","73c47a96"]},
+    "cdcfb37a": {"says":"floor of the pit in the shade of the wall","no":[3789],"game":"back layer, shut","beside":["6107b554","51a3504c","c383a45d"]},
+    "d9a791f9": {"says":"northern corner: ragged brink, the dark wall below it","no":[3782],"game":"back layer, cut across","beside":["b1d819c0","51a3504c"]},
+    "eb658fda": {"says":"sand before the pit, cut slanting: the southern brink, laid over it on the front layer","material":"sand","use":"edge","form":"level","no":[3793],"game":"front layer, cut across","beside":["c19d818b"]},
+    "f054c075": {"says":"brink in the north-east, light wall below it","no":[3787],"game":"back layer, cut across","beside":["1a098297","2c6b52a6"]}
+  }
+}

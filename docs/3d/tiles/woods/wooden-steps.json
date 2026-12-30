@@ -1,0 +1,17 @@
+{
+  "says": "A small stair of three wooden treads between two cheeks, a board on top, that leads up to the rim of a well or basin",
+  "is": "decoration",
+  "material": "wood",
+  "use": "stairs",
+  "form": "stairs",
+  "widget": "steps",
+  "with": ["woods/stone-well"],
+  "biomes": ["garden","cave"],
+  "rooms": "6c 74",
+  "tiles": {
+    "120bf416": {"says":"top board and first tread, left half","form":"top, stairs","no":[6454],"game":"front layer, hides people here and there, open","beside":["d60a0e80","83b5a099","d1b5af74","00c3bed0"]},
+    "83b5a099": {"says":"lower treads, left half with the cheek","no":[6461],"game":"front layer, hides people here and there, open","beside":["120bf416","b293bb74","0eb619ff"]},
+    "b293bb74": {"says":"lower treads, right half with the cheek","no":[6462],"game":"front layer, hides people here and there, open and shut","beside":["d60a0e80","83b5a099"]},
+    "d60a0e80": {"says":"top board and first tread, right half","form":"top, stairs","no":[6455],"game":"front layer, hides people here and there, open and shut","beside":["120bf416","b293bb74","00c3bed0","60cf9b14"]}
+  }
+}

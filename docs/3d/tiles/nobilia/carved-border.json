@@ -1,0 +1,17 @@
+{
+  "says": "Border of the square's paving: square slabs with carved signs in a frame, level with the paving",
+  "is": "ground",
+  "material": "stone",
+  "use": "edge",
+  "form": "level",
+  "with": ["nobilia/moat","nobilia/shaded-paving","nobilia/cobbles"],
+  "biomes": ["desert","town"],
+  "rooms": "06 08 09 0b 2b 3a 4c",
+  "tiles": {
+    "42bfd844": {"says":"border that runs north to south, a slab and the half of the next","no":[779],"game":"back layer, open and shut","beside":["59161921"],"form":"level, wall"},
+    "4c0ba301": {"says":"border that runs west to east, a slab and the half of the next","no":[795],"game":"back layer, open and shut","beside":["ca5cc3f4"],"form":"level, wall"},
+    "59161921": {"says":"border that runs north to south, the other two signs","no":[771],"game":"back layer, open and shut","beside":["42bfd844"],"form":"level, wall"},
+    "89b2f67c": {"says":"corner slab with a carved fan","no":[787],"game":"back layer, open and shut","form":"level, wall"},
+    "ca5cc3f4": {"says":"border that runs west to east, the other two signs","no":[794],"game":"back layer, open and shut","beside":["4c0ba301"],"form":"level, wall"}
+  }
+}

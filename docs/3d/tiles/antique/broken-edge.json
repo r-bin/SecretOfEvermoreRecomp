@@ -1,0 +1,16 @@
+{
+  "says": "Where the temple floor breaks off over the chasm: two courses of coloured bricks, the black depth below",
+  "is": "ground",
+  "material": "brick",
+  "use": "edge",
+  "form": "wall",
+  "with": ["antique/sliding-bridge"],
+  "biomes": ["indoor"],
+  "rooms": "24 29 2c 2d",
+  "tiles": {
+    "201c28a2": {"says":"one course of bricks on the front layer, mostly yellow, ragged below: edge of a ledge that carries small columns","no":[3602],"game":"front layer, people stand before it, open and shut","beside":["87daedd3"]},
+    "6ee499a8": {"says":"two courses of bricks, the other half of the pattern","no":[3277],"game":"back layer, open and shut","beside":["9c2eddfc"]},
+    "87daedd3": {"says":"one course of bricks on the front layer, mostly violet, ragged below","no":[3601],"game":"front layer, over people, shut","beside":["201c28a2"]},
+    "9c2eddfc": {"says":"two courses of violet, yellow and grey bricks","no":[3278],"game":"back layer, open and shut","beside":["6ee499a8"]}
+  }
+}

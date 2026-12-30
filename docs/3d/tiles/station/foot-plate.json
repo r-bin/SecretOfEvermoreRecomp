@@ -1,0 +1,21 @@
+{
+  "says": "A flat eight-cornered plate of dark riveted metal, four by two tiles, lying on the soil under a leg, the leg’s foot on it",
+  "is": "fixture",
+  "material": "metal",
+  "use": "support",
+  "form": "top",
+  "widget": "cabin on legs",
+  "with": ["station/leg-of-pistons"],
+  "biomes": ["scaffold","indoor"],
+  "rooms": "47 48 61",
+  "tiles": {
+    "07ae2b20": {"says":"near outer corner, cut off on a slant, the seam running along it","no":[4977],"game":"front layer, people stand before it, open and shut","beside":["543658cd","9ae19f63"]},
+    "0ce450a5": {"says":"far half, the bright tip of a piston standing on it","no":[4987],"game":"front layer, over people, shut","beside":["1cb17fea","543658cd","9ae19f63"]},
+    "1cb17fea": {"says":"far half, piston and clamps of the leg’s foot, plate below","form":"round, top","no":[4979],"game":"front layer, hides people, shut","beside":["d78aa7ab","cd681d98","0ce450a5","ae21dbf2"]},
+    "3c1d1550": {"says":"near corner on the other side, cut off on a slant","no":[4983],"game":"front layer, over people, shut","beside":["d78aa7ab","cd681d98","166dc595"]},
+    "543658cd": {"says":"far outer corner, cut off on a slant, rivets along the seam","no":[5001],"game":"front layer, over people, shut","beside":["0ce450a5","07ae2b20"]},
+    "9ae19f63": {"says":"near half, its light front edge below, a seam at one side","no":[4976],"game":"both layers, over people, shut","beside":["0ce450a5","cd681d98","07ae2b20"]},
+    "cd681d98": {"says":"near half, its light front edge below","no":[4984],"game":"front layer, over people, shut","beside":["1cb17fea","3c1d1550","9ae19f63"]},
+    "d78aa7ab": {"says":"far half, axle of the leg’s foot, plate below and beside","form":"round, top","no":[4978],"game":"front layer, hides people, shut","beside":["1cb17fea","3c1d1550","428a7ff7"]}
+  }
+}

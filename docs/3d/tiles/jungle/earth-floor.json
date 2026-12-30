@@ -1,0 +1,33 @@
+{
+  "says": "Brown earth with fine moss, the paths and clearings of the jungle",
+  "is": "ground",
+  "material": "earth",
+  "use": "path",
+  "form": "level",
+  "with": ["jungle/rooty-bank","jungle/thicket"],
+  "biomes": ["jungle","swamp"],
+  "rooms": "05 07 1b 25 26 27 2e 33 36 38 41 5a 5b 5c 66 69",
+  "tiles": {
+    "0a52ca5f": {"says":"a corner of earth on the front layer, its ragged pale edge on a slant over the foot of a rooted face","use":"edge","no":[3384],"game":"front layer, people stand before it, open and shut"},
+    "1593ae19": {"says":"a loose spray of tiny yellow flowers, alone on the front layer","no":[3399],"game":"front layer, people stand before it, open"},
+    "25b35bfd": {"says":"earth with a loose spray of tiny yellow flowers","no":[2769],"game":"back layer, open","beside":["f3987b89"]},
+    "27e7d8d1": {"says":"end of a path with a pale lit rim, upper piece on the front layer","use":"edge","no":[6308],"game":"front layer, people stand before it, cut across","beside":["fc89c8e8"]},
+    "2800acc3": {"says":"sand with the last of the earth above it","material":"sand","no":[668],"game":"back layer, open and shut","beside":["3a427f51"]},
+    "3a427f51": {"says":"earth running out into sand, left part","material":"sand","no":[669],"game":"back layer, open and shut","beside":["2800acc3"]},
+    "56b94bb1": {"says":"earth, a broad brown streak at the foot of a rooted face","no":[3348],"game":"back layer, open and shut, grass one cuts","beside":["cd77879d"]},
+    "66012aeb": {"says":"bare trodden earth, a corner of moss","no":[3305],"game":"back layer, open","beside":["a8348bc1"]},
+    "8c024654": {"says":"earth with a little moss","no":[3529],"game":"back layer, open and shut"},
+    "90c8ecec": {"says":"earth with moss, everywhere","no":[645],"game":"back layer, open and shut, grass one cuts"},
+    "9d3b5b47": {"says":"earth with the first grooves of a rooty bank","no":[3338],"game":"back layer, open and shut, grass one cuts","beside":["ca347b64"]},
+    "a8348bc1": {"says":"bare trodden earth, dotted, no moss","no":[3309],"game":"back layer, open and shut","beside":["66012aeb","f6c70148","ef53f9dc"]},
+    "b376340b": {"says":"earth beside the first roots of a rooted face","no":[6310],"game":"back layer, cut across"},
+    "cd77879d": {"says":"earth, a flat brown streak at the foot of a rooted face","no":[3315],"game":"back layer, open and shut, grass one cuts","beside":["56b94bb1"]},
+    "d2aac24c": {"says":"earth, the shade and tips of a thicket in one corner","no":[3376],"game":"back layer, cut across","beside":["01a9286e"]},
+    "d4460dcf": {"says":"earth, a rounded corner of sand","no":[637],"game":"back layer, open and shut","beside":["c359eab5"]},
+    "e6b88e37": {"says":"earth beside a rooted face, a narrow dark strip of it at one side","no":[3369],"game":"back layer, shut"},
+    "ef53f9dc": {"says":"mossy earth, trodden bare along one side","no":[3307],"game":"back layer, open, grass one cuts","beside":["a8348bc1"]},
+    "f3987b89": {"says":"earth densely strewn with tiny yellow flowers","no":[3452],"game":"back layer, open and shut, grass one cuts","beside":["25b35bfd"]},
+    "f6c70148": {"says":"mossy earth, trodden bare along the lower edge","no":[3306],"game":"back layer, open","beside":["a8348bc1"]},
+    "fc89c8e8": {"says":"end of a path with a pale lit rim, lower piece on the front layer","use":"edge","no":[6309],"game":"front layer, people stand before it, cut across","beside":["27e7d8d1"]}
+  }
+}

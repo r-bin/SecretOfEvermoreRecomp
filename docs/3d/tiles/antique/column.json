@@ -1,0 +1,23 @@
+{
+  "says": "Tall column of the temple halls: a square slab on top, dark in its upper part, fluted and lit further down",
+  "is": "fixture",
+  "material": "stone",
+  "use": "support",
+  "form": "round",
+  "widget": "temple column",
+  "with": ["antique/temple-wall"],
+  "biomes": ["indoor"],
+  "rooms": "23 24 28 29 2a 2c 2d",
+  "tiles": {
+    "22f72e7d": {"says":"shaft coming out of the dark, flutes and a joint","no":[3232],"game":"front layer, hides people, shut","beside":["2387e6a5","ebad76a5","ef8eda4e"]},
+    "2346f9c6": {"says":"square top slab seen from above, below it the carved front of the capital","form":"top, wall","no":[3225],"game":"both layers, hides people, open and shut","beside":["6ad61904"]},
+    "2387e6a5": {"says":"upper shaft in the dark","no":[3230],"game":"front layer, hides people here and there, shut","beside":["22f72e7d","6ad61904"]},
+    "3ab6e67d": {"says":"square top slab seen from above, a pale frame round the dark","form":"top","no":[3552],"game":"back layer, hides people, open and shut"},
+    "507ec4bb": {"says":"square top slab seen from above, below it the carved front of the capital","form":"top, wall","no":[3226],"game":"front layer, hides people, open and shut","beside":["9000c6ba"]},
+    "6ad61904": {"says":"neck right below the capital, lost in the dark","no":[3228],"game":"front layer, hides people, open and shut","beside":["2346f9c6","2387e6a5"]},
+    "af57625b": {"says":"broken upper end of a shaft, reddish stone in the break","no":[3299],"game":"front layer, hides people, open and shut"},
+    "ebad76a5": {"says":"fluted shaft, lit, a joint between two drums","no":[3235],"game":"front layer, open and shut","beside":["22f72e7d","ef8eda4e"]},
+    "ef8eda4e": {"says":"round foot of the shaft","no":[3238],"game":"front layer, shut","beside":["ebad76a5","22f72e7d"]},
+    "f74bb466": {"says":"round foot on a square block, set into a parapet","no":[3565],"game":"front layer, hides people, shut","beside":["f8fafda5"]}
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "says": "A dead bleached branch that has fallen into the undergrowth, forked, three tiles long",
+  "is": "decoration",
+  "material": "wood",
+  "use": "undergrowth",
+  "form": "pipe",
+  "widget": "dead branch",
+  "with": ["woods/dark-undergrowth"],
+  "biomes": ["forest"],
+  "rooms": "20 22",
+  "tiles": {
+    "27a3deef": {"says":"undergrowth before the branch, a last bent twig","is":"ground","material":"leaves","form":"bank","no":[3151],"game":"back layer, open and shut","beside":["464fe743","404c25e4"]},
+    "3acb2542": {"says":"thick lit middle where it forks","no":[3146],"game":"back layer, open and shut","beside":["464fe743","a9159584","404c25e4"]},
+    "404c25e4": {"says":"undergrowth before the branch, a thin twig hanging down","is":"ground","material":"leaves","form":"bank","no":[3152],"game":"back layer, open and shut","beside":["3acb2542","27a3deef","91802829"]},
+    "464fe743": {"says":"undergrowth, the tips of both forks just reach in","no":[3145],"game":"back layer, open and shut","beside":["3acb2542","27a3deef"]},
+    "91802829": {"says":"undergrowth before the branch, a thin twig hanging down","is":"ground","material":"leaves","form":"bank","no":[3153],"game":"back layer, open and shut","beside":["a9159584","404c25e4","60e864a8"]},
+    "a9159584": {"says":"thin pointed end, undergrowth round it","no":[3147],"game":"back layer, open and shut","beside":["3acb2542","91802829"]}
+  }
+}

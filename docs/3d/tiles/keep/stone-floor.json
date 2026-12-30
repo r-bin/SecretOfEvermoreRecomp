@@ -1,0 +1,14 @@
+{
+  "says": "Castle floor of long brownish slabs laid in zigzag",
+  "is": "ground",
+  "material": "stone",
+  "use": "floor",
+  "form": "level",
+  "biomes": ["indoor","town"],
+  "rooms": "0d 0e 0f 11 14 39 5e 60 6e 71 72 77 78",
+  "tiles": {
+    "113a9f6d": {"says":"slabs in the light","no":[1740],"game":"back layer, open and shut","beside":["c992a50b"]},
+    "8e40cc3e": {"says":"slabs, half in the shade","no":[1822],"game":"back layer, open and shut"},
+    "c992a50b": {"says":"slabs in the shade of a wall","no":[1746],"game":"back layer, open and shut","beside":["113a9f6d","b0ee28bc"]}
+  }
+}

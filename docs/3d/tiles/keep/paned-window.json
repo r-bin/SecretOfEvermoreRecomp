@@ -1,0 +1,17 @@
+{
+  "says": "A window of six bright panes in a plain wooden frame, two tiles wide and two high, in the wall of a house",
+  "is": "ground",
+  "material": "glass",
+  "use": "window",
+  "form": "wall",
+  "widget": "window",
+  "with": ["keep/timbered-wall","keep/board-floor"],
+  "biomes": ["indoor"],
+  "rooms": "63 7d",
+  "tiles": {
+    "264d47c0": {"says":"upper half, left part of the frame","no":[5960],"game":"front layer, over people, shut","beside":["797321ec","df65ef6b","22f0c817"]},
+    "797321ec": {"says":"upper half, right part of the frame","no":[5961],"game":"front layer, over people, shut","beside":["264d47c0","ea1afaab","22f0c817"]},
+    "df65ef6b": {"says":"lower half with the sill, left part","no":[5965],"game":"front layer, shut","beside":["264d47c0","ea1afaab"]},
+    "ea1afaab": {"says":"lower half with the sill, right part","no":[5966],"game":"front layer, shut","beside":["797321ec","df65ef6b"]}
+  }
+}

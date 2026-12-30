@@ -1,0 +1,37 @@
+{
+  "says": "The crowd on the lowest stands, row above row of bluish faces that look down into the ring, each one tile large",
+  "is": "sprite",
+  "material": "flesh",
+  "use": "person",
+  "form": "bank",
+  "widget": "crowd of the arena",
+  "with": ["nobilia/arena-stands","nobilia/stand-awning","nobilia/trench-wall"],
+  "biomes": ["town"],
+  "rooms": "1d",
+  "tiles": {
+    "01e7be32": {"says":"under an awning: a face with long hair","no":[2887],"game":"back layer, shut","beside":["77fac8a6","36a46bb3","004a32b4"]},
+    "020f1cce": {"says":"narrow face with a spot on its brow","no":[3044],"game":"back layer, shut","beside":["bc05f113","05bbc2c5","f420c93d"]},
+    "05bbc2c5": {"says":"slanting face with a dark mouth","no":[3042],"game":"back layer, shut","beside":["347789a7","020f1cce","505f18e6"]},
+    "347789a7": {"says":"round face with two bright eyes and a small mouth","no":[3043],"game":"back layer, shut","beside":["05bbc2c5","bc05f113","d088a73a"]},
+    "36a46bb3": {"says":"under an awning: a head bent down, only its bright hair, a pole at one side","no":[2893],"game":"back layer, shut","beside":["01e7be32","9c8ec642"]},
+    "408be998": {"says":"face with its mouth wide open","no":[3038],"game":"back layer, shut, moves","beside":["505f18e6","e13eb262"]},
+    "505f18e6": {"says":"broad bald face, eyes shut","no":[3032],"game":"back layer, shut, moves","beside":["d088a73a","408be998","05bbc2c5"]},
+    "5f0c76c4": {"says":"last rows, small heads, one with a round open mouth above","no":[2915],"game":"back layer, shut","beside":["699918db","c266c0f8"]},
+    "699918db": {"says":"last rows, small heads, a dim one beside them","no":[2916],"game":"back layer, shut","beside":["5f0c76c4","c266c0f8"]},
+    "76f6bd64": {"says":"under an awning: a face with a flat cap, the awning's pole at one side","no":[2894],"game":"back layer, shut","beside":["a8bb3fb0"]},
+    "77fac8a6": {"says":"under an awning: a small face with hair standing up, a pole at one side","no":[2890],"game":"back layer, shut","beside":["01e7be32","d3dd4ed7","004a32b4"]},
+    "a8bb3fb0": {"says":"under an awning: a face with two pointed ears, a second one below it","no":[2902],"game":"back layer, shut","beside":["76f6bd64","004a32b4"]},
+    "bc05f113": {"says":"narrow face, mouth open","no":[3045],"game":"back layer, shut","beside":["020f1cce","347789a7"]},
+    "d088a73a": {"says":"long face with bright eyes, a pale chin","no":[3030],"game":"back layer, shut, moves","beside":["505f18e6","e13eb262","347789a7"]},
+    "d3dd4ed7": {"says":"under an awning: a face under thick curled hair","no":[2888],"game":"back layer, shut","beside":["77fac8a6","d44139b6","004a32b4"]},
+    "d44139b6": {"says":"under an awning: a bright head with two pointed ears like a cat's","no":[2900],"game":"back layer, shut","beside":["d3dd4ed7","e162a1aa","004a32b4"]},
+    "e13eb262": {"says":"long face with a spot on its brow, mouth open","no":[3036],"game":"back layer, shut, moves","beside":["408be998","d088a73a"]},
+    "e162a1aa": {"says":"under an awning: a bearded head, the awning's pole at the other side","no":[2899],"game":"back layer, shut","beside":["d44139b6","9c8ec642"]}
+  },
+  "frames": {
+    "06733d48": "408be998",
+    "22de351f": "505f18e6",
+    "a82de3a1": "d088a73a",
+    "c147f932": "e13eb262"
+  }
+}

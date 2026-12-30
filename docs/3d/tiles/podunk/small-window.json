@@ -1,0 +1,16 @@
+{
+  "says": "A small square window in a thin pale frame, one tile large, high in a house front",
+  "is": "ground",
+  "material": "glass",
+  "use": "window",
+  "form": "wall",
+  "widget": "window",
+  "with": ["podunk/shop-front"],
+  "biomes": ["town"],
+  "rooms": "31 32",
+  "tiles": {
+    "71a00145": {"says":"a grey pane above, black below","no":[3937],"game":"back layer, open","beside":["cc3b430e","0553b25d","4d85b39b"]},
+    "cc3b430e": {"says":"both halves shut, slats across","no":[3943],"game":"back layer, open","beside":["71a00145","0553b25d"]},
+    "d232b885": {"says":"black above, a grey pane below","no":[3894],"game":"back layer, open","beside":["928f54ac","29536bdb","0f1abc21","9a4598d7"]}
+  }
+}

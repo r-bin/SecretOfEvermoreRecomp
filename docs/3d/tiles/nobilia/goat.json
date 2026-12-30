@@ -1,0 +1,21 @@
+{
+  "says": "A white goat with short red-brown horns that stands in the market chewing leaves, painted; it moves",
+  "is": "sprite",
+  "material": "flesh",
+  "use": "animal",
+  "form": "card",
+  "widget": "goat",
+  "with": ["nobilia/cobbles"],
+  "biomes": ["town","indoor"],
+  "rooms": "0a 63",
+  "tiles": {
+    "329eb3ad": {"says":"chest and forelegs, leaves at its mouth","no":[1486],"game":"front layer, hides people, cut across","beside":["4d83edc2","819d12ce"]},
+    "4d83edc2": {"says":"horns, head and neck","no":[1502],"game":"front layer, hides people, open and shut, moves","beside":["8f997755","329eb3ad"]},
+    "819d12ce": {"says":"belly, hind legs and tail","no":[1504],"game":"front layer, hides people, cut across, moves","beside":["8f997755","329eb3ad"]},
+    "8f997755": {"says":"only the line of its back","no":[1485],"game":"both layers, hides people, open and shut","beside":["4d83edc2","819d12ce","cd09400d"]}
+  },
+  "frames": {
+    "a012cf2b": "819d12ce",
+    "d5168d2e": "4d83edc2"
+  }
+}

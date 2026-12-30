@@ -1,0 +1,23 @@
+{
+  "says": "Floor of short brown boards laid like bricks, in the town's houses and in a wagon",
+  "is": "ground",
+  "material": "wood",
+  "use": "floor",
+  "form": "level",
+  "biomes": ["indoor","town"],
+  "rooms": "62 63 7d",
+  "tiles": {
+    "06e4ab12": {"says":"window’s light on the boards, a whole pane, left half","no":[5975],"game":"back layer, open","beside":["8c5dc080","6949f0fe","0fbdc68e"]},
+    "0fbdc68e": {"says":"upper edge of a window’s light on the boards, left half","no":[5971],"game":"back layer, open and shut","beside":["3ad8727c","06e4ab12"]},
+    "2f816ecd": {"says":"boards in the light","no":[5970],"game":"back layer, open"},
+    "3ad8727c": {"says":"upper edge of a window’s light on the boards, right half","no":[5972],"game":"back layer, open and shut","beside":["0fbdc68e","8c5dc080"]},
+    "3d2d6f65": {"says":"boards in the shade of a wall or of furniture","no":[5922],"game":"back layer, open and shut"},
+    "67e77e13": {"says":"ragged upper edge of the light, shade above it","no":[5929],"game":"back layer, open and shut"},
+    "6949f0fe": {"says":"lower end of a window’s light on the boards, other half","no":[5980],"game":"back layer, open","beside":["f6418e68","06e4ab12"]},
+    "8517bc93": {"says":"edge of the shade on a slant, light in the lower corner","no":[5936],"game":"back layer, open and shut"},
+    "8c5dc080": {"says":"window’s light on the boards, a whole pane, right half","no":[5976],"game":"back layer, open","beside":["f6418e68","06e4ab12","3ad8727c"]},
+    "d4356bb9": {"says":"edge of the shade on a slant, light in the other corner","no":[5964],"game":"back layer, open and shut"},
+    "eb5b7eb9": {"says":"boards in the light, a joint more to the side","no":[5959],"game":"back layer, open"},
+    "f6418e68": {"says":"lower end of a window’s light on the boards, one half","no":[5981],"game":"back layer, open and shut","beside":["8c5dc080","6949f0fe"]}
+  }
+}

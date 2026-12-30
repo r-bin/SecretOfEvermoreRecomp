@@ -1,0 +1,18 @@
+{
+  "says": "The head of a castle's wall: square merlons with dark gaps between them over a ledge; along walls that run north to south they stand one behind the other as a row of points",
+  "is": "ground",
+  "material": "stone",
+  "use": "wall top",
+  "form": "top",
+  "widget": "castle wall",
+  "with": ["keep/stone-wall"],
+  "biomes": ["town"],
+  "rooms": "39 5d 6e 70",
+  "tiles": {
+    "008d4c08": {"says":"wall running back: only the tip of a merlon, on the front layer","no":[4336],"game":"front layer, over people, shut"},
+    "3999095b": {"says":"wall running back: merlon with a light and a dark side, the gap before it","no":[4335],"game":"both layers, over people, shut"},
+    "74a1063e": {"says":"wall seen from the front: a merlon and a gap, the ledge below","form":"top, wall","no":[4337],"game":"back layer, open and shut"},
+    "c9ed50c4": {"says":"corner: last merlon in the angle of the ledge","form":"top, wall","no":[4340],"game":"both layers, over people, shut"},
+    "eb47b5a2": {"says":"corner: end of the row of points, the ledge of the front begins","no":[4338],"game":"both layers, over people, open and shut"}
+  }
+}

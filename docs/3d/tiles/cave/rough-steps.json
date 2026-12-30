@@ -1,0 +1,15 @@
+{
+  "says": "Broad flat steps of rough grey rock between two cliffs, two to a tile, a dark gap under each; one climbs them",
+  "is": "ground",
+  "material": "rock",
+  "use": "stairs",
+  "form": "stairs",
+  "widget": "steps",
+  "with": ["woods/stone-path","coast/streaked-rock"],
+  "biomes": ["desert","cave"],
+  "rooms": "59 7a",
+  "tiles": {
+    "cf3bf7ef": {"says":"two steps, middle","no":[5669],"game":"both layers, open, climbs","beside":["f8cf58ee"]},
+    "f8cf58ee": {"says":"two steps, their ragged ends at one side","no":[5668],"game":"front layer, people stand before it, open, climbs","beside":["cf3bf7ef"]}
+  }
+}

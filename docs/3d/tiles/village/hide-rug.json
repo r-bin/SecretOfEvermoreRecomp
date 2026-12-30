@@ -1,0 +1,20 @@
+{
+  "says": "The hide of a large animal spread on the ground as a rug, its four legs stretched out; one walks over it",
+  "is": "decoration",
+  "material": "hide",
+  "use": "furniture",
+  "form": "level",
+  "widget": "hide",
+  "biomes": ["cave","indoor","forest"],
+  "rooms": "2f 30 34 35 51",
+  "tiles": {
+    "121151ba": {"says":"the straight edge along the back","no":[3806],"game":"front layer, open","beside":["dac919dd","827eb5e7","42135238"]},
+    "42135238": {"says":"the edge between two legs, a dark notch","no":[3797],"game":"front layer, open","beside":["847419fb","e8c7f09b","121151ba"]},
+    "5d7bdb62": {"says":"the end of a leg, two rounded toes","no":[3800],"game":"front layer, open","beside":["e8c7f09b","847419fb"]},
+    "827eb5e7": {"says":"a leg stretched out in a point","no":[3807],"game":"front layer, open","beside":["dac919dd","121151ba"]},
+    "847419fb": {"says":"a leg at the corner, stretched out in a point, ragged","no":[3796],"game":"front layer, open","beside":["42135238","5d7bdb62"]},
+    "dac919dd": {"says":"a rounded corner of the hide, the edge running in","no":[3846],"game":"front layer, open","beside":["827eb5e7","121151ba"]},
+    "e8c7f09b": {"says":"the edge between two legs","no":[3801],"game":"front layer, open","beside":["5d7bdb62","42135238"]},
+    "fd53edc5": {"says":"middle of the hide, all brown","no":[3847],"game":"front layer, open"}
+  }
+}

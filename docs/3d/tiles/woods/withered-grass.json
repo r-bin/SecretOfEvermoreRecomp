@@ -1,0 +1,14 @@
+{
+  "says": "Dark ground of the wood, thin yellow blades of withered grass in even rows",
+  "is": "ground",
+  "material": "grass",
+  "use": "floor",
+  "form": "level",
+  "with": ["cave/chasm-wall"],
+  "biomes": ["forest"],
+  "rooms": "6b",
+  "tiles": {
+    "3a1dc9f1": {"says":"even rows of yellow blades","no":[6411],"game":"back layer, open and shut"},
+    "467b20c6": {"says":"a dark ragged patch over the grass, before a rock","material":"shadow","use":"shadow","form":"shade","no":[6410],"game":"front layer, cut across"}
+  }
+}

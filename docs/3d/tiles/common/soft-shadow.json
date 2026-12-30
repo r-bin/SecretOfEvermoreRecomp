@@ -1,0 +1,30 @@
+{
+  "says": "See-through grey shade in large soft patches laid over rock faces and the ground, its rim a little lighter",
+  "is": "decoration",
+  "material": "shadow",
+  "use": "shadow",
+  "form": "shade",
+  "biomes": ["town","coast","cave","forest"],
+  "rooms": "04 1d 2f 30 46 4f 64 68",
+  "tiles": {
+    "01e40200": {"says":"shade over the ring of the arena, its ragged end along the trench","no":[2950],"game":"front layer, cut across","beside":["17fa2d85","107f29e1","a4cabeaa"]},
+    "107f29e1": {"says":"shade over the ring of the arena, a small lighter bite in one corner","no":[2941],"game":"front layer, open and shut","beside":["a4cabeaa","01e40200"]},
+    "48f7c95b": {"says":"rim upright, bending a little","no":[547],"game":"front layer, shut","beside":["eb20ab01","8ccec6bd","8ed8b345"]},
+    "49e7633e": {"says":"rim of the shade round the light in the ring, gentle slant, mostly shade","no":[2944],"game":"front layer, open","beside":["b43cbe91","9fb222d7","666d8e94"]},
+    "5a07c439": {"says":"rim along the lower end, in a shallow bow","no":[552],"game":"front layer, open and shut"},
+    "666d8e94": {"says":"rim of the shade round the light in the ring, steep slant, open in one corner","no":[2933],"game":"front layer, open","beside":["49e7633e","9b2ea90c"]},
+    "68edad19": {"says":"rim of the shade round the light in the ring, upright","no":[2936],"game":"front layer, open","beside":["9b2ea90c"]},
+    "8ccec6bd": {"says":"rim nearly upright, shade beside it","no":[543],"game":"front layer, shut","beside":["48f7c95b","9563e79f","8ed8b345","fe16c7a5"]},
+    "9563e79f": {"says":"rim in a bow, shade in one corner","no":[544],"game":"front layer, open and shut","beside":["8ccec6bd","8ed8b345"]},
+    "9b04d525": {"says":"shade with a straight level end in two steps","no":[2926],"game":"front layer, open and shut"},
+    "9b2ea90c": {"says":"rim of the shade round the light in the ring, steep slant, mostly shade","no":[2928],"game":"front layer, open","beside":["68edad19","666d8e94"]},
+    "9fb222d7": {"says":"rim of the shade round the light in the ring, gentle slant, middle","no":[2920],"game":"front layer, open","beside":["b43cbe91","49e7633e"]},
+    "a4cabeaa": {"says":"shade over the ring of the arena, its end round an outer corner of the trench","no":[2942],"game":"front layer, open and shut","beside":["107f29e1","66ce23ef","01e40200"]},
+    "aa0c03bd": {"says":"rim on a gentle slant along the top","no":[3777],"game":"front layer, open and shut","beside":["d886ad9d"]},
+    "b43cbe91": {"says":"rim of the shade round the light in the ring, gentle slant, mostly open","no":[2921],"game":"front layer, open and shut","beside":["9fb222d7","49e7633e"]},
+    "c6a888e0": {"says":"shade running out in a narrow point","no":[555],"game":"front layer, shut"},
+    "d886ad9d": {"says":"rim on a steep slant","no":[3776],"game":"front layer, open and shut","beside":["aa0c03bd"]},
+    "eb20ab01": {"says":"rim on a steep slant, shade in one corner","no":[551],"game":"front layer, shut","beside":["48f7c95b"]},
+    "fe16c7a5": {"says":"shade, a small corner of the rim","no":[3772],"game":"front layer, shut","beside":["8ccec6bd"]}
+  }
+}

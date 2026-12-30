@@ -1,0 +1,23 @@
+{
+  "says": "Still, nearly black green water: rings where something moved, and the darker band a bridge’s shadow lays on it",
+  "is": "fixture",
+  "material": "water",
+  "use": "water",
+  "form": "water",
+  "with": ["swamp/lily-pads","swamp/floating-leaves","swamp/sedge-bank"],
+  "biomes": ["swamp"],
+  "rooms": "01 65",
+  "tiles": {
+    "164762f3": {"says":"large rings, upper right quarter","no":[263],"game":"both layers, shut","beside":["181fcee3","71fef9aa"]},
+    "181fcee3": {"says":"large rings, lower right quarter","no":[270],"game":"both layers, shut","beside":["164762f3","eb396491"]},
+    "2871eeb3": {"says":"small rings, whole, an end of the middling ones above","no":[280],"game":"both layers, shut","beside":["7c5e9d00","4f0e9235"]},
+    "31f1a362": {"says":"middling rings, their larger part","no":[275],"game":"both layers, shut","beside":["4f0e9235","7c5e9d00"]},
+    "4f0e9235": {"says":"middling rings, only the lower edge","no":[281],"game":"both layers, shut","beside":["31f1a362","2871eeb3"]},
+    "5798488e": {"says":"uneven edge of a bridge’s shadow, lighter water in one corner","no":[134],"game":"back layer, open and shut","beside":["f92eb45f"]},
+    "71fef9aa": {"says":"large rings, upper left quarter","no":[262],"game":"both layers, shut","beside":["eb396491","164762f3"]},
+    "7c5e9d00": {"says":"middling rings, their other end","no":[274],"game":"both layers, shut","beside":["2871eeb3","31f1a362"]},
+    "eb396491": {"says":"large rings, lower left quarter","no":[269],"game":"both layers, shut","beside":["71fef9aa","181fcee3"]},
+    "f3ddd82b": {"says":"small rings, whole","no":[264],"game":"both layers, shut"},
+    "f92eb45f": {"says":"inside a bridge’s shadow, its edge hardly seen","no":[133],"game":"back layer, open and shut","beside":["5798488e"]}
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "says": "South face of the town wall: level rows of large dull bricks, brownish or green with moss, three to six tiles high; in places worn smooth",
+  "is": "ground",
+  "material": "brick",
+  "use": "wall",
+  "form": "wall",
+  "with": ["nobilia/town-wall","nobilia/town-wall-top","nobilia/cobbles","ebon/street-cobbles"],
+  "biomes": ["town"],
+  "rooms": "08 0a 0b 1b 37 3a 4c 4e 5d 62 70 7b 7c",
+  "tiles": {
+    "0f0d24f6": {"says":"worn away all over","no":[5302],"game":"back layer, shut","beside":["ae2ae630","37a001a3"]},
+    "37a001a3": {"says":"bricks worn away, a trace of a row","no":[5304],"game":"back layer, shut","beside":["0f0d24f6","442b0ab7"]},
+    "442b0ab7": {"says":"worn away at one side, last bricks at the other","no":[5305],"game":"back layer, shut","beside":["37a001a3","ae2ae630"]},
+    "6a1be72c": {"says":"broad brick, a joint at the side","no":[4380],"game":"back layer, shut","beside":["89fb8b39","986720b2"]},
+    "6d887f11": {"says":"worn away at one side, a whole brick begins at the other","no":[5784],"game":"back layer, shut","beside":["6fcc6110"]},
+    "6fcc6110": {"says":"nearly worn away, single specks","no":[5786],"game":"back layer, shut","beside":["6d887f11"]},
+    "89fb8b39": {"says":"broad brick, its left end","no":[4381,5785],"game":"back layer, shut","beside":["6a1be72c","96dc5bf2"]},
+    "96dc5bf2": {"says":"narrow row above a broad one, a joint near the side","no":[4383,5787],"game":"back layer, shut","beside":["986720b2","89fb8b39"]},
+    "986720b2": {"says":"narrow row above a broad one, a long brick","no":[4382],"game":"back layer, shut","beside":["96dc5bf2","6a1be72c"]},
+    "ac41968f": {"says":"two rows of dark even bricks; also the front of a buttress","no":[1076],"game":"both layers, shut"},
+    "ae2ae630": {"says":"worn away, a trace of a row above","no":[5303],"game":"back layer, shut","beside":["0f0d24f6","442b0ab7"]}
+  }
+}

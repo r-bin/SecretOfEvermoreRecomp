@@ -1,0 +1,22 @@
+{
+  "says": "A door of the cinema, padded and studded, red-brown, with a round window and a long bright handle; it opens to darkness",
+  "is": "ground",
+  "material": "hide",
+  "use": "door",
+  "form": "opening",
+  "widget": "door",
+  "with": ["podunk/cinema-canopy","podunk/entrance-wall"],
+  "biomes": ["town"],
+  "rooms": "31 32",
+  "tiles": {
+    "124e3135": {"says":"outer edge with studs, on the back layer","no":[4091],"game":"back layer, open","beside":["326e274e","cea3418c","89ece9ac","9dcb715d"]},
+    "2892aeb5": {"says":"pier beside the door, only the edge of its studs","material":"plaster","use":"wall","form":"wall","no":[4002],"game":"back layer, open","beside":["8033547d","eb2d2454","89ece9ac","9dcb715d"]},
+    "326e274e": {"says":"outer edge beside the window, on the back layer","no":[4090],"game":"back layer, open","beside":["5a6a16f2","124e3135","36446731","3bda7dbc"]},
+    "3bda7dbc": {"says":"round head and window, the side of the booth beside it","no":[3995],"game":"back layer, open","beside":["e57cde89","cf866efc","8033547d","eb2d2454"]},
+    "465b0ad9": {"says":"top of the round head","no":[4089],"game":"back layer, open","beside":["5a6a16f2","ef8dfcea","3bda7dbc","8050e0cc"]},
+    "5a6a16f2": {"says":"only the outermost edge of the round head","no":[4088],"game":"back layer, open","beside":["465b0ad9","326e274e","bb006dc8","cde59d9f"]},
+    "8033547d": {"says":"pier beside the door, only the edge of its round head","material":"plaster","use":"wall","form":"wall","no":[3994],"game":"back layer, open","beside":["0560bc90","2892aeb5","36446731","3bda7dbc"]},
+    "cea3418c": {"says":"studs and handle, on the back layer","no":[4092],"game":"back layer, open","beside":["124e3135","3bda7dbc","ff0305c5","6cdfbfe3"]},
+    "eb2d2454": {"says":"studs and handle","no":[4003],"game":"back layer, open","beside":["2892aeb5","3bda7dbc","ff0305c5","6cdfbfe3"]}
+  }
+}

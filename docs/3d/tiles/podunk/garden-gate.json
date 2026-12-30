@@ -1,0 +1,20 @@
+{
+  "says": "Two-winged garden gate of iron bars with a round top; later its wings lie torn off and bent on the ground",
+  "is": "fixture",
+  "material": "metal",
+  "use": "door",
+  "form": "lattice",
+  "widget": "garden gate",
+  "with": ["podunk/garden-path"],
+  "biomes": ["town"],
+  "rooms": "02 03",
+  "tiles": {
+    "20b2c1bf": {"says":"torn off wing lying on the ground, lower end with the plate of the lock","is":"decoration","form":"level","use":"rubble","no":[483],"game":"front layer, people stand before it, open","beside":["dc457f54"]},
+    "32690fcd": {"says":"bars with a cross bar","no":[429],"game":"front layer, people stand before it, open","beside":["52718eea"]},
+    "4f69a044": {"says":"round top, rising end","no":[421],"game":"front layer, people stand before it, open","beside":["8b3de930"]},
+    "516b67ad": {"says":"torn off wing lying on the ground, round end of the frame","is":"decoration","form":"level","use":"rubble","no":[479],"game":"front layer, people stand before it, open","beside":["dc457f54"]},
+    "52718eea": {"says":"bars, the dark plate of the lock before them","no":[430],"game":"front layer, people stand before it, open","beside":["32690fcd"]},
+    "8b3de930": {"says":"round top, near the middle","no":[422],"game":"front layer, people stand before it, open","beside":["4f69a044"]},
+    "dc457f54": {"says":"torn off wing lying on the ground, bent bars at the frame's corner","is":"decoration","form":"level","use":"rubble","no":[478],"game":"front layer, people stand before it, open","beside":["516b67ad","20b2c1bf"]}
+  }
+}

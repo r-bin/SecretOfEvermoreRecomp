@@ -1,0 +1,15 @@
+{
+  "says": "Broken piece of a temple wall: slanting bricks and splinters below a gap in its head",
+  "is": "ground",
+  "material": "brick",
+  "use": "wall",
+  "form": "wall",
+  "with": ["antique/temple-wall"],
+  "biomes": ["indoor"],
+  "rooms": "24",
+  "tiles": {
+    "05d4de59": {"says":"broken bricks, left","no":[3295],"game":"back layer, open and shut","beside":["e17b90d1"]},
+    "4cb487a6": {"says":"broken bricks, right, the wall whole again","no":[3297],"game":"back layer, open and shut","beside":["e17b90d1"]},
+    "e17b90d1": {"says":"broken bricks, middle, some of them lit","no":[3296],"game":"back layer, open and shut","beside":["05d4de59","4cb487a6"]}
+  }
+}

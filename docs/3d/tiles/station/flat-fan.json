@@ -1,0 +1,21 @@
+{
+  "says": "A fan lying flat in a riveted plate, one sees its opening as an oval: the top of furnaces and consoles",
+  "is": "fixture",
+  "material": "metal",
+  "use": "machine",
+  "form": "top",
+  "widget": "fan",
+  "with": ["station/coil-furnace","station/wall-screen"],
+  "biomes": ["indoor","picture"],
+  "rooms": "42 43 46 47 61",
+  "tiles": {
+    "01e91c20": {"says":"left half, the blades a little further round: one large bright blade","no":[4747],"game":"both layers, open and shut, moves","beside":["fa351021"],"form":"level, wall"},
+    "3338da1c": {"says":"right half: a blade before the dark","no":[4740],"game":"both layers, open and shut, moves","beside":["91b9ccd0","f2280133"],"form":"level, wall"},
+    "437cf6f7": {"says":"without blades, right half of the black opening","no":[4761],"game":"both layers, open and shut","beside":["52738214"]},
+    "52738214": {"says":"without blades, left half of the black opening","no":[4760],"game":"both layers, open and shut","beside":["437cf6f7"]},
+    "91b9ccd0": {"says":"left half: dark gap and bright blades","no":[4739],"game":"both layers, open and shut, moves","beside":["3338da1c","f2280133"],"form":"level, wall"},
+    "d0c7ce4b": {"says":"left half, the blades further round again: two bright blades","no":[4748],"game":"both layers, open and shut, moves","beside":["f5a1030a"]},
+    "f5a1030a": {"says":"right half, the blades further round again: a dark blade before the light","no":[4750],"game":"both layers, open and shut, moves","beside":["d0c7ce4b"]},
+    "fa351021": {"says":"right half, the blades a little further round: a thin bright line in the dark","no":[4749],"game":"both layers, open and shut, moves","beside":["01e91c20"],"form":"level, wall"}
+  }
+}

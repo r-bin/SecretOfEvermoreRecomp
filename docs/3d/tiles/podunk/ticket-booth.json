@@ -1,0 +1,27 @@
+{
+  "says": "The ticket booth in the middle of the cinema's entrance: a round body bowed out over the pavement, a bright bowed rim with spot lamps, an arched ticket window over a counter",
+  "is": "fixture",
+  "material": "plaster",
+  "use": "furniture",
+  "form": "round",
+  "widget": "cinema",
+  "with": ["podunk/cinema-canopy","podunk/checkered-floor"],
+  "biomes": ["town"],
+  "rooms": "31 32",
+  "tiles": {
+    "09262a39": {"says":"one half of the counter under the ticket window","no":[4013],"game":"back layer, open","beside":["a29e7719","5dc8f9e5","c8743aa5","3ae0f1c4"]},
+    "3ae0f1c4": {"says":"foot, its round front on the pavement, other half","no":[4027],"game":"back layer, open","beside":["c8743aa5","fb1c89a4","09262a39"]},
+    "5dc8f9e5": {"says":"body at the side, a corner of the checkered floor","no":[4012],"game":"back layer, open","beside":["ff0305c5","6cdfbfe3","09262a39","cfd1ac61"]},
+    "65b39132": {"says":"foot, its round front, on the front layer","no":[4096],"game":"front layer, people stand before it, open","beside":["d6505a52"]},
+    "a26bf128": {"says":"middle of the bowed head, one half of the round lamp on it","no":[3989],"game":"back layer, open","beside":["ef8dfcea","a902f700","3bc1ee91","6dbd626b"]},
+    "a29e7719": {"says":"one half of the arched ticket window, dark inside","no":[4005],"game":"back layer, open","beside":["a902f700","ff0305c5","09262a39"]},
+    "a902f700": {"says":"bowed rim in the middle, light falling below it","no":[3997],"game":"back layer, open","beside":["a26bf128","e57cde89","a29e7719"]},
+    "c8743aa5": {"says":"foot, its round front on the pavement","no":[4020],"game":"back layer, open","beside":["cfd1ac61","3ae0f1c4","09262a39"]},
+    "cfd1ac61": {"says":"foot, its round side on the pavement","no":[4019],"game":"back layer, open","beside":["c8743aa5","5dc8f9e5"]},
+    "d6505a52": {"says":"foot, only its round side, on the front layer","no":[4095],"game":"front layer, people stand before it, open","beside":["65b39132"]},
+    "e57cde89": {"says":"bowed rim at the side with a spot lamp under it","no":[3996],"game":"back layer, open","beside":["ef8dfcea","3bda7dbc","a902f700","ff0305c5"]},
+    "ef8dfcea": {"says":"upper corner of the bowed head, a strip of the canopy's board beside it","no":[3988],"game":"back layer, open","beside":["a26bf128","e57cde89","cf866efc","465b0ad9"]},
+    "fb1c89a4": {"says":"foot, its other round side on the pavement","no":[4028],"game":"back layer, open","beside":["3ae0f1c4","5dc8f9e5"]},
+    "ff0305c5": {"says":"body at the side","no":[4004],"game":"back layer, open","beside":["e57cde89","a29e7719","5dc8f9e5","eb2d2454"]}
+  }
+}

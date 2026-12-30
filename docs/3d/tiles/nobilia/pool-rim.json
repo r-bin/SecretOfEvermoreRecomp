@@ -1,0 +1,24 @@
+{
+  "says": "Low rim of two pale ridges round a pool, let into the paving, level with it",
+  "is": "ground",
+  "material": "stone",
+  "use": "edge",
+  "form": "level",
+  "widget": "pool",
+  "with": ["nobilia/moat","nobilia/cobbles"],
+  "biomes": ["town","desert","forest"],
+  "rooms": "1b 1c 1f",
+  "tiles": {
+    "0cd48692": {"says":"slanting rim at the far side, dark inner wall in one corner, open over the water","no":[2802],"game":"front layer, people stand before it, cut across","beside":["3c2eedec"]},
+    "271c81cc": {"says":"slanting rim at the near side, open over the water","no":[2830],"game":"front layer, cut across","beside":["4d9f3778"]},
+    "36ec92c2": {"says":"outer corner at the near side","no":[2776],"game":"both layers, open and shut","beside":["75202660"]},
+    "3c2eedec": {"says":"paving, the slanting rim touches its corner","no":[2799],"game":"both layers, open","beside":["0cd48692"]},
+    "4d9f3778": {"says":"paving, the slanting rim across its corner","no":[2836],"game":"both layers, open","beside":["271c81cc"]},
+    "75202660": {"says":"near side, straight","no":[2777],"game":"both layers, open and shut","beside":["36ec92c2"]},
+    "d6ec74dd": {"says":"outer corner at the far side","no":[2773],"game":"back layer, open and shut","beside":["e0f98eba"]},
+    "da51ebf4": {"says":"rim turns from straight to slanting, near side","no":[2829],"game":"both layers, open"},
+    "e0f98eba": {"says":"far side: rim, below it the dark inner wall down to the water","form":"level, wall","no":[2774],"game":"back layer, open and shut","beside":["d6ec74dd"]},
+    "fc1121df": {"says":"running north to south, paving beside it","no":[2775],"game":"back layer, open and shut"},
+    "fc5ff37c": {"says":"rim turns from slanting to straight, far side","no":[2804],"game":"back layer, open"}
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "says": "Pale speckled plaster between the timbers of a half-timbered house, lit or in the shade of the eaves",
+  "is": "ground",
+  "material": "plaster",
+  "use": "wall",
+  "form": "wall",
+  "widget": "half-timbered house",
+  "with": ["ebon/timber-frame","ebon/shutter-window","ebon/stone-footing"],
+  "biomes": ["town"],
+  "rooms": "62 7b 7c",
+  "tiles": {
+    "3b931ef1": {"says":"plaster, a narrow strip of shade along one side","no":[6645],"game":"back layer, shut"},
+    "580723fe": {"says":"even plaster, all in shade","no":[6621],"game":"back layer, shut","beside":["fc51be06"]},
+    "6ae02b68": {"says":"plaster with one round dent","no":[6638],"game":"back layer, open and shut"},
+    "6cf9f1cb": {"says":"plaster with three small round dents","no":[6639],"game":"back layer, shut"},
+    "8d49620a": {"says":"plaster with one large round dent","no":[6636],"game":"back layer, open and shut"},
+    "a5796679": {"says":"plaster below a rail, a narrow line of its shade along the top","no":[6643],"game":"back layer, shut"},
+    "b4108a01": {"says":"plaster with a round dent at one side","no":[6637],"game":"back layer, shut"},
+    "c63b4cef": {"says":"plaster, shade of the eaves above, light below","no":[6626],"game":"back layer, shut","beside":["7a96caa3"]},
+    "f50e9771": {"says":"lit plaster with small specks","no":[5884],"game":"back layer, shut"},
+    "fc51be06": {"says":"plaster, the slanting edge of a gable’s shade across it","no":[6625],"game":"back layer, open and shut","beside":["580723fe"]}
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "says": "Top of the walls in the town’s houses: black, with a brown wooden rim round each room, notched like a row of small teeth",
+  "is": "ground",
+  "material": "wood",
+  "use": "wall top",
+  "form": "top",
+  "with": ["keep/timbered-wall","keep/board-floor"],
+  "biomes": ["indoor"],
+  "rooms": "63 7d",
+  "tiles": {
+    "4df814f4": {"says":"rim beside the room, upright, black beyond","no":[5963],"game":"back layer, over people, shut"},
+    "b0893b1a": {"says":"inner corner of the rim, where a lower room begins beside a higher one","no":[5969],"game":"back layer, over people, cut across"},
+    "d86cb0d5": {"says":"rim over the northern wall or along the southern side, straight, black beyond","no":[5957],"game":"back layer, over people, open and shut","beside":["eb44d219"]},
+    "eb44d219": {"says":"outer corner of the rim, black beyond","no":[5958],"game":"back layer, shut","beside":["d86cb0d5"]}
+  }
+}

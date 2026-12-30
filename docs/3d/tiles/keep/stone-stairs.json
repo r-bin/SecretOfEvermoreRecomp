@@ -1,0 +1,16 @@
+{
+  "says": "Grey stone stairs of a castle, two steps to a tile: broad ones straight up between two railings, and long flights that climb sideways along a wall, their steps upright strips",
+  "is": "ground",
+  "material": "stone",
+  "use": "stairs",
+  "form": "stairs",
+  "widget": "stairs",
+  "with": ["keep/stair-railing","keep/landing-rim"],
+  "biomes": ["indoor","scaffold","town","cave"],
+  "rooms": "0d 0e 0f 11 14 1a 39 5e 60 6e 6f 70 71 72 74 75 77 78",
+  "tiles": {
+    "44890c77": {"says":"steps of a flight that climbs sideways, upright strips","no":[1833],"game":"both layers, open, climbs","beside":["c6514669","4c4ebb1c","197f0c5e"]},
+    "c09867bc": {"says":"first steps of a flight that goes down sideways, cut off on a slant by the masonry over it","no":[1832],"game":"back layer, cut across"},
+    "d9554aec": {"says":"two level steps of a flight one climbs from south to north","no":[1877],"game":"both layers, open, climbs","beside":["9c8364b3"]}
+  }
+}

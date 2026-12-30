@@ -1,0 +1,17 @@
+{
+  "says": "Ragged rim of a shaft or cave in dark rock, with small ledges, darkness outside",
+  "is": "ground",
+  "material": "rock",
+  "use": "edge",
+  "form": "cliff",
+  "with": ["cave/shaft-rope"],
+  "biomes": ["indoor"],
+  "rooms": "28 2c",
+  "tiles": {
+    "5b852673": {"says":"side of the shaft, crumbling; mirrored it is the eastern side","looks":"e","no":[3557],"game":"both layers, shut"},
+    "79ab82c8": {"says":"dark rock with a small ledge","no":[3556],"game":"back layer, shut","beside":["a7b537c5"]},
+    "86c4e80f": {"says":"small ledge at the foot of the shaft, where it narrows","no":[3558],"game":"front layer, hides people, open and shut"},
+    "9d5a203d": {"says":"southern rim: a few lit stones, darkness below","no":[3562],"game":"both layers, hides people, open and shut"},
+    "e1dfb749": {"says":"crumbled stones where the rim meets masonry","no":[3555],"game":"both layers, over people, shut"}
+  }
+}

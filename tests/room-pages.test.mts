@@ -1,4 +1,4 @@
-// Every room's folder (docs/3d/rooms), the biomes and their rules (tools/renderer/review/biomes.mts), and the measures they stand on, on made-up rooms.
+// Every room's folder (docs/3d/rooms), the biomes and their rules (tools/renderer/review/biomes.mts), and the measures they stand on, on made-up rooms. And what every drawing is (docs/3d/tiles).
 // No ROM, no program. Run: node tests/room-pages.test.mts
 import assert from 'node:assert';
 import { existsSync, readFileSync } from 'node:fs';
@@ -7,6 +7,8 @@ import { BIOMES, RULES, TAGS, judge, questions, rulesOf, type Page } from '../to
 import { PART, type Body, type Wall } from '../tools/renderer/review/body.mts';
 import { bonesOf, closedBy, type Bones } from '../tools/renderer/review/bones.mts';
 import { ROOMS, faults, follows, kinds, pages } from '../tools/renderer/rooms/pages.mts';
+import { canopy, table, withTable } from '../tools/renderer/tiles.mts';
+import * as book from '../tools/renderer/tiles/book.mts';
 
 let failed = 0;
 function test(name: string, fn: () => void): void { try { fn(); console.log(`ok   ${name}`); } catch (e) { failed++; console.error(`FAIL ${name}\n     ${(e as Error).message}`); } }
@@ -93,5 +95,40 @@ test('a tag adds and takes away; what an eye must tell is a question', () => {
 test('an excuse needs the rule and keeps its reason', () => {
     const v = judge(bones({ wedge: true }), [], page({ except: [{ rule: 'upright', why: 'the wedge is a tent' }] })).find(q => q.rule === 'upright')!;
     assert.equal(v.ok, true); assert.equal(v.why, 'the wedge is a tent');
+});
+test('ways and objects are the room’s rules too: B breaks one, C is a remark, and not looked at is no verdict', () => {
+    const f = (rule: string, severity: string) => ({ rule, severity, at: [1, 2, 3, 4], ground: [1, 2, 3, 4], size: 1, from: 0, to: 0, says: '' }) as Parameters<typeof judge>[1][number], say = (list: ReturnType<typeof f>[], more = {}): string[] => judge(bones(), list, page({ tags: ['canopy'] }), more).filter(v => v.ok === false).map(v => v.rule);
+    assert.ok(say([f('tunnel', 'B')]).includes('carried') && say([f('way', 'A')]).includes('carried') && !say([f('tunnel', 'C')]).includes('carried'));
+    assert.ok(!say([f('object', 'A')]).includes('objects'), 'without a run for them'); assert.ok(say([f('object', 'A')], { changes: 3, looked: 3 }).includes('objects'));
+    assert.match(judge(bones(), [f('canopy', 'B')], page({ tags: ['canopy'] })).find(v => v.rule === 'canopy')!.is, /lie on the way beneath/);
+});
+
+/* ---- every drawing: docs/3d/tiles ---- */
+const README = readFileSync(join(book.FOLDER, 'README.md'), 'utf8'), LIST = readFileSync(join(book.FOLDER, 'index.md'), 'utf8');
+test('the words for the drawings are known ones, each drawing is in one file, and each name leads somewhere', () => assert.deepEqual(book.faults(), []));
+test('the table and the list of canopy are up to date (node tools/renderer/tiles.mts index)', () => {
+    assert.ok(LIST === withTable(LIST, table()), 'docs/3d/tiles/index.md');
+    assert.ok(readFileSync(join(book.FOLDER, '../../../src/soe_maps3d_canopy.inc'), 'utf8') === canopy(book.entries()), 'src/soe_maps3d_canopy.inc');
+});
+test('the page explains every form there is, and no other', () => {
+    const rows = README.slice(README.indexOf('**Forms**'), README.indexOf('**Canopy**')).split('\n').filter(l => l.startsWith('| `')).flatMap(l => [...l.split('|')[1].matchAll(/`([^`]+)`/g)].map(m => m[1]));
+    assert.deepEqual(rows.sort(), Object.keys(book.FORMS).sort());
+});
+test('a slip in the words is told', () => {
+    const good = { says: 'a wall', is: 'fixture', material: 'stone', form: 'top, wall', use: 'wall' } as const;
+    assert.deepEqual(book.wrong(good, true), []); assert.deepEqual(book.wrong({ says: 'its left end' }, false), []);
+    assert.equal(book.wrong({ ...good, material: 'cheese' as string, form: 'top wall', looks: 'up' }, true).length, 3); assert.equal(book.wrong({ says: 'a wall' }, true).length, 4);
+});
+test('codes of a sheet become drawings, each once and none forgotten', () => {
+    assert.deepEqual(book.codesIn('A1-A3 b7,AA2'), ['A1', 'A2', 'A3', 'B7', 'AA2']); assert.throws(() => book.codesIn('A3-B4')); assert.throws(() => book.codesIn('A9-A2'));
+    const thing = (tiles: Record<string, string>) => ({ things: [{ name: 'common/wall', says: 'a wall', is: 'fixture', material: 'stone', form: 'wall', use: 'wall', tiles }] }) as book.Written, code = { A1: '00000001', A2: '00000002' };
+    const { things, wrong } = book.resolveCodes(thing({ 'A1-A2': 'a piece' }), code);
+    assert.deepEqual(wrong, []); assert.deepEqual(things.get('common/wall')!.tiles, { '00000001': { says: 'a piece' }, '00000002': { says: 'a piece' } });
+    assert.match(book.resolveCodes(thing({ A1: 'a piece' }), code).wrong.join(), /1 without words: A2/); assert.match(book.resolveCodes(thing({ 'A1-A2': 'a piece', A1: 'again' }), code).wrong.join(), /A1 is in/);
+    assert.deepEqual(JSON.parse(book.print(things.get('common/wall')!)), things.get('common/wall'));
+});
+test('what hangs is written for the game in rising order, as it looks it up', () => {
+    const of = (tile: string, is: string) => [tile, { tile, is }] as [string, book.Entry], text = canopy(new Map([of('f0000000', 'canopy'), of('0000abcd', 'canopy'), of('00000001', 'ground')]));
+    assert.deepEqual(text.match(/0x[0-9A-F]{8}/g), ['0x0000ABCD', '0xF0000000']);
 });
 process.exitCode = failed ? 1 : 0;

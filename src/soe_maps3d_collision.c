@@ -22,7 +22,7 @@ enum { kCell = 16, kOwn = -1 };
 static const uint32_t kWalks = 0x3BE06A, kBlocks = 0xFF4A3D, kDrift = 0x00BCD4, kThrough = 0x9C27B0, kGate = 0xEBEBEB;
 static const uint32_t kPlane[4] = { 0x00AAFF, 0xEB1919, 0x00FFAA, 0xBE5AFF };      /* the map editor's */
 
-static int WordAt(const M3dWorld *w, int cx, int cy) { return cx < 0 || cy < 0 || cx >= w->cells_w || cy >= w->cells_h ? -1 : w->collision[cy * w->cells_w + cx]; }
+static int WordAt(const M3dWorld *w, int cx, int cy) { return cx < 0 || cy < 0 || cx >= w->cells_w || cy >= w->cells_h ? -1 : w->ways[cy * w->cells_w + cx]; }
 static int PlaneOf(int word) { return word >> 4 & 3; }
 
 /* Is this dot of the map in the way for someone on `plane`; kOwn: on the cell's own. Outside the room everything is. */
@@ -64,8 +64,8 @@ static int Remember(const M3dWorld *w)
     }
     s.room = w->room, s.measured = w->measured, s.planes = 0;
     for (int i = 0; i < cells; i++) {
-        const int plane = PlaneOf(w->collision[i]);
-        if (SoeCollisionFrom(w->collision[i], plane) != 15) s.planes |= 1 << plane;
+        const int plane = PlaneOf(w->ways[i]);
+        if (SoeCollisionFrom(w->ways[i], plane) != 15) s.planes |= 1 << plane;
         s.far[i] = (uint8_t)Far(w, i % w->cells_w, i / w->cells_w);
     }
     for (int p = 0; p < 4; p++) for (int i = 0; i < nodes; i++) s.level[p][i] = M3dWorldLevelOn(w, i % w->nodes_w * kM3dNode + 2, i / w->nodes_w * kM3dNode + 2, p);

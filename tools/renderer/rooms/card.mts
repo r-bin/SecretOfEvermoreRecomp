@@ -7,7 +7,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { REPO } from '../../compare/paths.mts';
-import { closed } from '../passages.mts';
+import { closed } from '../review/planes.mts';
 import { NODE, PART, bodyOf, type Body } from '../review/body.mts';
 import { bonesOf, degrees, type Bones } from '../review/bones.mts';
 import { gotTo } from '../review/reach.mts';

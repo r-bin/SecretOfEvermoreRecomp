@@ -1,0 +1,26 @@
+{
+  "says": "A round-bellied jar of orange clay with a wide flat mouth, two curved handles and a dark pattern round the belly, two by two tiles; something is inside",
+  "is": "decoration",
+  "material": "clay",
+  "use": "container",
+  "form": "round",
+  "widget": "clay jar",
+  "biomes": ["cave","indoor","forest","coast"],
+  "rooms": "05 1e 23 24 28 29 2d 30 35 4b 4f 55 56 57",
+  "tiles": {
+    "2e62fd20": {"says":"upper left once it is opened, dark inside the mouth","no":[652],"game":"front layer, open and shut","beside":["c69dbaa2"]},
+    "3b9d088d": {"says":"lower right, handle and belly","no":[656],"game":"front layer, open and shut","beside":["a47e0c31"]},
+    "3bf837c1": {"says":"lower left, handle and belly, open behind","no":[647],"game":"front layer, cut across","beside":["be86bf76","6cb74aae"]},
+    "43151f4d": {"says":"upper left, closed mouth, cave earth behind","no":[5137],"game":"back layer, shut","beside":["c15b83a4","8ee9c9bc"]},
+    "6cb74aae": {"says":"upper left, closed mouth, open behind","no":[643],"game":"front layer, open and shut","beside":["93d49dee","3bf837c1"]},
+    "8ee9c9bc": {"says":"lower left, handle and belly, cave earth behind","no":[5139],"game":"back layer, shut, only after a change","beside":["43151f4d","d25f51f3"]},
+    "93d49dee": {"says":"upper right, closed mouth, open behind","no":[644],"game":"front layer, open and shut","beside":["6cb74aae","be86bf76"]},
+    "a47e0c31": {"says":"lower left, handle and belly","no":[655],"game":"front layer, open and shut","beside":["3b9d088d"]},
+    "be86bf76": {"says":"lower right, handle and belly, open behind","no":[648],"game":"front layer, open and shut","beside":["3bf837c1","93d49dee"]},
+    "c15b83a4": {"says":"upper right, closed mouth, cave earth behind","no":[5138],"game":"back layer, shut","beside":["43151f4d","d25f51f3"]},
+    "c69dbaa2": {"says":"upper right once it is opened","no":[653],"game":"front layer, open and shut","beside":["2e62fd20"]},
+    "d25f51f3": {"says":"lower right, handle and belly, cave earth behind","no":[5140],"game":"back layer, shut, only after a change","beside":["c15b83a4","8ee9c9bc"]},
+    "d72f1222": {"says":"upper right once it is opened, cave earth behind","no":[5127],"game":"back layer, shut"},
+    "e44a3d75": {"says":"upper left once it is opened, dark inside the mouth, cave earth behind","no":[5126],"game":"back layer, shut"}
+  }
+}

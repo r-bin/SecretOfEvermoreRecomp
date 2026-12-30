@@ -1,0 +1,25 @@
+{
+  "says": "Scaffold of long thin poles before a tower or a building: uprights, level bars and slanting braces, tied with rope where they meet; one sees through it",
+  "is": "fixture",
+  "material": "wood",
+  "use": "support",
+  "form": "lattice",
+  "widget": "scaffold",
+  "with": ["works/plank-platform","works/plank-steps"],
+  "biomes": ["scaffold","town"],
+  "rooms": "08 37",
+  "tiles": {
+    "00892d96": {"says":"two braces crossing, wound with light rope","no":[4267],"game":"front layer, hides people, shut"},
+    "22023898": {"says":"brace tied under a level bar, dark wrapping","no":[1203],"game":"front layer, hides people here and there, shut"},
+    "234460f9": {"says":"two braces crossing under a thick dark wrapping","no":[1207],"game":"front layer, over people, shut"},
+    "239be1e1": {"says":"dark wrapping where a brace meets an upright, no pole in sight","no":[1205],"game":"front layer, hides people, open and shut"},
+    "3359e8ff": {"says":"brace coming from below into a dark wrapping at an upright","no":[4264],"game":"front layer, over people, shut"},
+    "767fcc87": {"says":"brace on a slant across the whole tile","no":[1208],"game":"front layer, hides people, open and shut"},
+    "78168e6d": {"says":"upright, crooked, with a knot","form":"round","no":[4272],"game":"front layer, hides people, open and shut","beside":["d7b536b5","d4d76f91"]},
+    "983e4238": {"says":"level bar, a joint in it","form":"pipe","no":[1204],"game":"front layer, hides people, shut","beside":["f42b4b1f"]},
+    "d4d76f91": {"says":"brace tied to an upright with a wrapping of rope","no":[4260],"game":"front layer, hides people, open and shut","beside":["78168e6d"]},
+    "d7b536b5": {"says":"upright, straight","form":"round","no":[1212],"game":"front layer, hides people, open and shut","beside":["78168e6d"]},
+    "f0ff9b25": {"says":"last corner of a brace on a slant","no":[4262],"game":"front layer, hides people, shut"},
+    "f42b4b1f": {"says":"level bar, plain","form":"pipe","no":[1211],"game":"front layer, hides people, shut","beside":["983e4238"]}
+  }
+}

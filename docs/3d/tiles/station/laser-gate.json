@@ -1,0 +1,14 @@
+{
+  "says": "A gate of thin green rays that run slanting across a corridor, one close above the other; they draw back when it is switched off",
+  "is": "fixture",
+  "material": "light",
+  "use": "door",
+  "form": "card",
+  "widget": "laser gate",
+  "biomes": ["indoor"],
+  "rooms": "00 45 7e",
+  "tiles": {
+    "79c7ada0": {"says":"the end of a ray that draws back","no":[48],"game":"front layer, hides people, open and shut"},
+    "ff8279d9": {"says":"one ray from corner to corner","no":[44],"game":"front layer, hides people, open and shut"}
+  }
+}

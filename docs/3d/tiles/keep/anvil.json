@@ -1,0 +1,17 @@
+{
+  "says": "A smith’s anvil of blue-grey iron, two tiles wide, its horn to one side, on short thick blocks of wood",
+  "is": "decoration",
+  "material": "metal",
+  "use": "tool",
+  "form": "box",
+  "widget": "anvil",
+  "with": ["common/stone-ring","keep/water-tub"],
+  "biomes": ["indoor"],
+  "rooms": "7d",
+  "tiles": {
+    "43b4664f": {"says":"one wooden block under the blunt end","material":"wood","use":"support","no":[6668],"game":"front layer, cut across","beside":["a28905f0","c2b04342"]},
+    "8b305f20": {"says":"pointed end, the horn, a wooden block below it","no":[6667],"game":"front layer, shut","beside":["a28905f0","c2b04342"]},
+    "a28905f0": {"says":"blunt end of the anvil","no":[6666],"game":"front layer, shut","beside":["8b305f20","43b4664f"]},
+    "c2b04342": {"says":"two wooden blocks under the horn","material":"wood","use":"support","no":[6669],"game":"front layer, cut across","beside":["8b305f20","43b4664f"]}
+  }
+}

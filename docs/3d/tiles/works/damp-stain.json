@@ -1,0 +1,15 @@
+{
+  "says": "Dark specks spread over the ground round a drain or below the mouth of a pipe, as if damp or rust had run out",
+  "is": "ground",
+  "material": "shadow",
+  "use": "shadow",
+  "form": "level",
+  "with": ["works/slatted-drain","works/pipe-basin"],
+  "biomes": ["volcano","town"],
+  "rooms": "39 3d 3e",
+  "tiles": {
+    "5e15a66d": {"says":"stain below the rounded corner of a basin, specks thinning out","no":[4369],"game":"front layer, hides people here and there, open and shut","beside":["c936ff31","4866d3e2","cf4c6ef9"]},
+    "c936ff31": {"says":"outer end of the stain, a few specks thinning out","no":[4368],"game":"front layer, people stand before it, open and shut","beside":["3233d78b","5e15a66d"]},
+    "cf4c6ef9": {"says":"stain below the straight rim of a basin, specks thinning out","no":[4444],"game":"front layer, over people, shut","beside":["5e15a66d"]}
+  }
+}

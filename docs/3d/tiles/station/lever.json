@@ -1,0 +1,19 @@
+{
+  "says": "A lever in an upright slot on the front of a console, a small lamp below it that changes its colour",
+  "is": "ground",
+  "material": "metal",
+  "use": "switch",
+  "form": "wall",
+  "widget": "lever",
+  "with": ["station/wall-screen","station/bolted-plate"],
+  "biomes": ["indoor"],
+  "rooms": "42 43 44 46 4a 54 7e",
+  "tiles": {
+    "0d6e60df": {"says":"lamp, red","material":"light","use":"light","no":[4787],"game":"front layer, shut","beside":["c12a8456"]},
+    "4fc527ce": {"says":"lever up","no":[4744],"game":"both layers, shut"},
+    "900cd7cc": {"says":"lever in the middle","no":[4762],"game":"front layer, shut"},
+    "93d8ebbf": {"says":"lamp, yellow","material":"light","use":"light","no":[4795],"game":"front layer, shut"},
+    "a8bc883d": {"says":"lamp, pale blue","material":"light","use":"light","no":[4800],"game":"front layer, shut"},
+    "c12a8456": {"says":"lever down","no":[4741],"game":"both layers, shut","beside":["0d6e60df"]}
+  }
+}

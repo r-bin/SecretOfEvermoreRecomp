@@ -1,0 +1,16 @@
+{
+  "says": "Floor of loose reddish bricks lying in rows over a chasm; it breaks away row by row",
+  "is": "ground",
+  "material": "brick",
+  "use": "floor",
+  "form": "level",
+  "with": ["cave/chasm-wall"],
+  "biomes": ["indoor"],
+  "rooms": "28",
+  "tiles": {
+    "37abe159": {"says":"far edge of the floor, bricks broken off, rock behind","no":[3560],"game":"front layer, open","beside":["6c4b6890","cebba10d","dbced79d"]},
+    "6c4b6890": {"says":"a few single bricks, open round them","no":[3559],"game":"front layer, open","beside":["37abe159"]},
+    "b33e6cbf": {"says":"row of bricks, two upright and one across","no":[3563],"game":"front layer, open"},
+    "cebba10d": {"says":"row of bricks, one across with a hole","no":[3564],"game":"front layer, open","beside":["37abe159"]}
+  }
+}

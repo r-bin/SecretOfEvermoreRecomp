@@ -1,0 +1,25 @@
+{
+  "says": "A flying machine hanging before the opening in the north of the workshop: broad pale wings on struts, a round cabin of metal ribs in the middle",
+  "is": "fixture",
+  "material": "cloth",
+  "use": "machine",
+  "form": "hang",
+  "widget": "flying machine",
+  "with": ["works/copper-boiler"],
+  "biomes": ["indoor"],
+  "rooms": "14",
+  "tiles": {
+    "18c38608": {"says":"cabin, ribs and seat","material":"metal","no":[2253],"game":"front layer, over people, shut","beside":["ca6d5e5f","4d436831","d8e18dab"]},
+    "4d436831": {"says":"cabin, round underside","material":"metal","no":[2257],"game":"front layer, people stand before it, open and shut","beside":["18c38608"]},
+    "55b12884": {"says":"rear edge of the wing's tip, open below","no":[2249],"game":"front layer, over people, shut","beside":["b20a8d78","f3e14a22"]},
+    "762df545": {"says":"only two dots of the wing's end","no":[2230],"game":"front layer, over people, shut","beside":["b20a8d78"]},
+    "7ebc890f": {"says":"wing with a strut","no":[2244],"game":"front layer, over people, shut","beside":["b20a8d78","91188f8f","f3e14a22"]},
+    "91188f8f": {"says":"wing with a strut","no":[2245],"game":"front layer, over people, shut","beside":["7ebc890f","d9aea541","9da42a9a"]},
+    "9da42a9a": {"says":"rear edge of the wing with the end of a strut, open below","no":[2251],"game":"front layer, over people, shut","beside":["91188f8f","f3e14a22","d8e18dab"]},
+    "b20a8d78": {"says":"tip of the wing with its spar","no":[2243],"game":"front layer, over people, shut","beside":["7ebc890f","55b12884","762df545"]},
+    "ca6d5e5f": {"says":"cabin, upper half with the rotor's gear","material":"metal","no":[2247],"game":"front layer, over people, shut","beside":["18c38608","d9aea541"]},
+    "d8e18dab": {"says":"rear edge of the wing beside the cabin, an exhaust below it","no":[2252],"game":"front layer, over people, shut","beside":["d9aea541","9da42a9a","18c38608"]},
+    "d9aea541": {"says":"wing next to the cabin, a row of rivets","no":[2246],"game":"front layer, over people, shut","beside":["91188f8f","d8e18dab","ca6d5e5f"]},
+    "f3e14a22": {"says":"rear edge of the wing with the end of a strut, open below","no":[2250],"game":"front layer, over people, shut","beside":["7ebc890f","55b12884","9da42a9a"]}
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "says": "Stairs that go down into the floor in a shaft two tiles deep: a pale rim, a fringe of carved points along its far wall, tall steps down to one side into the black",
+  "is": "ground",
+  "material": "stone",
+  "use": "stairs",
+  "form": "stairs",
+  "widget": "stairs into the floor",
+  "biomes": ["desert","garden"],
+  "rooms": "06 19",
+  "tiles": {
+    "04a4efdb": {"says":"far wall with the end of the fringe, before it the edge of a step","form":"wall, stairs","no":[784],"game":"back layer, cut across","beside":["d1e2bfd4","75be0c3d","fc2727a4"]},
+    "751a7a7e": {"says":"tall step, its lit edge upright","no":[793],"game":"back layer, open","beside":["75be0c3d","fc2727a4"]},
+    "75be0c3d": {"says":"far wall of the shaft under its pale rim, black behind the fringe; a tall step before it","form":"wall, stairs","no":[785],"game":"back layer, open","beside":["04a4efdb","751a7a7e"]},
+    "d1e2bfd4": {"says":"far wall of the shaft: rim, below it the carved fringe","form":"wall","use":"wall","no":[783],"game":"back layer, open and shut","beside":["04a4efdb","e4dbc8fa"]},
+    "e4dbc8fa": {"says":"the lowest step, black beyond it","form":"stairs, hole","no":[791],"game":"back layer, open and shut","beside":["d1e2bfd4","fc2727a4"]},
+    "fc2727a4": {"says":"two steps, each a tall riser","no":[792],"game":"back layer, open","beside":["04a4efdb","e4dbc8fa","751a7a7e"]}
+  }
+}

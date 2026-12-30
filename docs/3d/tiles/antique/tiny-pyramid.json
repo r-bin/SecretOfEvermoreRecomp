@@ -1,0 +1,23 @@
+{
+  "says": "A little pyramid of brown stone, two by two tiles, on the corners of a great one or alone in the sand; one has to walk round it",
+  "is": "fixture",
+  "material": "stone",
+  "use": "ornament",
+  "form": "bank",
+  "widget": "tiny pyramid",
+  "with": ["antique/pyramid-front"],
+  "biomes": ["desert","indoor","cave"],
+  "rooms": "06 55 64",
+  "tiles": {
+    "05a8dcca": {"says":"foot, light side and front, open below","no":[836],"game":"front layer, cut across","beside":["5100f0b2","e882f998"]},
+    "180c394e": {"says":"body, blocks of the front, dark side","no":[833],"game":"front layer, open and shut","beside":["f306c567","5100f0b2","e882f998"]},
+    "1f6b984c": {"says":"foot without blocks, half of the front and the smooth dark side","no":[825],"game":"both layers, shut","beside":["400ade1d","774d780b"]},
+    "38021551": {"says":"tip, light half, open above","no":[829],"game":"front layer, open and shut","beside":["f306c567","5100f0b2"]},
+    "400ade1d": {"says":"foot without blocks, smooth side and half of the front","no":[775],"game":"both layers, shut","beside":["1f6b984c","93000621","88f7a38e"]},
+    "4ecaedc8": {"says":"tip without blocks, half of the front and the smooth dark side, open above","no":[809],"game":"front layer, hides people, cut across","beside":["93000621"]},
+    "5100f0b2": {"says":"body, light side, the first blocks of the front","no":[832],"game":"front layer, open and shut","beside":["38021551","180c394e","05a8dcca"]},
+    "93000621": {"says":"tip without blocks, smooth side and half of the front, open above","no":[767],"game":"front layer, hides people, cut across","beside":["4ecaedc8","400ade1d"]},
+    "e882f998": {"says":"foot, front and dark side, open below","no":[837],"game":"front layer, cut across","beside":["180c394e","05a8dcca"]},
+    "f306c567": {"says":"tip, dark half, open above","no":[830],"game":"front layer, open and shut","beside":["38021551","180c394e"]}
+  }
+}

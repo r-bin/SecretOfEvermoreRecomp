@@ -1,0 +1,32 @@
+{
+  "says": "Thick pipes of pale or rusty metal that come down the station's walls, bend and run on level or end in a round flange, rivets round every joint",
+  "is": "fixture",
+  "material": "metal",
+  "use": "pipe",
+  "form": "pipe",
+  "widget": "pipe",
+  "with": ["station/upright-pipe","station/arched-hoses"],
+  "biomes": ["indoor","picture"],
+  "rooms": "00 14 42 43 44 46 47 49 4a 54 61 73",
+  "tiles": {
+    "2e6a3b3e": {"says":"end of the bend, its lower half, a flange at the side","no":[5091],"game":"front layer, over people, shut","beside":["acd08c5b","b6b3a8d7"]},
+    "38056bb0": {"says":"bend running down on a slant","no":[5086],"game":"front layer, people stand before it, shut","beside":["5fd0da49","6d6326cf"]},
+    "452474b5": {"says":"only the inner corner of a bend and the rim of its flange","no":[2216],"game":"both layers, people stand before it, open and shut","beside":["c7298350","a7851b50"]},
+    "55b6b126": {"says":"only the inner corner of a slanting bend","no":[5087],"game":"front layer, people stand before it, shut","beside":["6d6326cf","5fd0da49"]},
+    "5fd0da49": {"says":"bend coming out of the wall, its rounded upper end","no":[5085],"game":"front layer, people stand before it, open and shut","beside":["38056bb0","55b6b126"]},
+    "6d6326cf": {"says":"bend turning from the slant into an upright pipe","no":[5088],"game":"front layer, people stand before it, shut","beside":["55b6b126","38056bb0"]},
+    "742da1c5": {"says":"level pipe, dull, passing behind a row of upright ones, a thin line of light below","no":[5827],"game":"front layer, people stand before it, open","beside":["c90708ca"]},
+    "7e0ed6f5": {"says":"level pipe, a bright band along its upper half; where it crosses a corridor people pass beneath it and are hidden","no":[2212],"game":"both layers, hides people here and there, open and shut","beside":["8cfa5071"]},
+    "7eb06388": {"says":"bend from above to the side, rounded outer corner, dark rim","no":[2227],"game":"front layer, hides people here and there, open and shut","beside":["f1b1bfdc","1568747b"]},
+    "8cfa5071": {"says":"level pipe with a riveted joint at its end; where it crosses a corridor people pass beneath it and are hidden","no":[53],"game":"both layers, hides people, open and shut","beside":["7e0ed6f5"]},
+    "984247f1": {"says":"bend from above to the side, its rounded outer corner below","no":[4734],"game":"front layer, hides people here and there, open and shut","beside":["d4240c8a","bc599177"]},
+    "a7851b50": {"says":"level pipe where a bend downwards begins, a flange at its end","no":[2214],"game":"front layer, hides people here and there, open and shut","beside":["be374c36","452474b5"]},
+    "acd08c5b": {"says":"short round end of a pipe, its upper half, shining","no":[5090],"game":"front layer, over people, shut","beside":["2e6a3b3e","752f1342"]},
+    "b6b3a8d7": {"says":"dark outer corner where a pipe coming down bends level","no":[2226],"game":"both layers, over people, shut","beside":["2e6a3b3e","752f1342"]},
+    "be374c36": {"says":"bend downwards, its rounded outer corner above","no":[2215],"game":"front layer, hides people here and there, open and shut","beside":["a7851b50","c7298350"]},
+    "bfb1eea6": {"says":"only thin edges of two joints and of the bend between them","no":[4731],"game":"front layer, hides people here and there, open and shut","beside":["d4240c8a","bc599177"]},
+    "d4240c8a": {"says":"level pipe right behind a bend, a flange at its end","no":[4733],"game":"both layers, people stand before it, open and shut","beside":["bfb1eea6","984247f1"]},
+    "d766eac8": {"says":"only the inner corner of a bend, the upright pipe at one side","no":[5081],"game":"front layer, hides people here and there, open and shut","beside":["f1b1bfdc","1568747b"]},
+    "f1b1bfdc": {"says":"level pipe, short end with a flange that goes into a box or a wall","no":[5083],"game":"front layer, hides people here and there, open and shut","beside":["d766eac8","7eb06388"]}
+  }
+}

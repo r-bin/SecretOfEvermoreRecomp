@@ -1,0 +1,30 @@
+{
+  "says": "Dark fronts of the small town's houses: broad boards with few joints between two drainpipes, a row of brackets and a toothed ledge on top, a toothed foot",
+  "is": "ground",
+  "material": "wood",
+  "use": "wall",
+  "form": "wall",
+  "widget": "town house",
+  "with": ["podunk/corrugated-roof","podunk/arched-window","podunk/shop-window","podunk/panelled-door","podunk/pavement"],
+  "biomes": ["town"],
+  "rooms": "31 32",
+  "tiles": {
+    "00d8550b": {"says":"boards, the drainpipe with the joint where the neighbour's pipe runs into it","no":[3966],"game":"back layer, open","beside":["16921288","7562ec93"]},
+    "16921288": {"says":"boards, a drainpipe that bends over to the neighbour's","no":[3963],"game":"back layer, open","beside":["af69bfcb","00d8550b","93a39582","817d109c"]},
+    "2fdd9dc1": {"says":"toothed foot of the front, a low plinth below","no":[3903],"game":"back layer, open and shut","beside":["bf5b551f","e54d885d"]},
+    "556f11cd": {"says":"drainpipe, boards beside it","no":[3893],"game":"back layer, open","beside":["61a0053d","b529c48a"]},
+    "5a7fc66d": {"says":"boards and a drainpipe in the dark under the awning","no":[3928],"game":"back layer, open and shut","beside":["8b941ec1","d1950512","578ae10d","d265d574"]},
+    "61a0053d": {"says":"drainpipe where it crosses the toothed ledge, a bright knob on it","no":[3883],"game":"both layers, open","beside":["556f11cd"]},
+    "63794f3a": {"says":"row of small brackets in their own shade under the ledge","no":[3886],"game":"back layer, open","beside":["e2642ee0","f7864495"]},
+    "82a1646a": {"says":"row of brackets, below them the other upper corner of the cinema's name board","no":[3982],"game":"back layer, open","beside":["ba7d7a00","9d4fd57e"]},
+    "9a4598d7": {"says":"end of a front: drainpipe in a dark recess, boards beside it","no":[4040],"game":"back layer, open","beside":["526c27ab","3a3be74d","d232b885"]},
+    "9d4fd57e": {"says":"row of brackets, below them the upper edge of the cinema's name board","no":[3965],"game":"back layer, open","beside":["c2c3a6cc","b85cf3fe","bfb7cd18","82a1646a"]},
+    "af69bfcb": {"says":"toothed foot of the front, the spout of the drainpipe at its end","no":[3955],"game":"back layer, open","beside":["16921288"]},
+    "b18fec2e": {"says":"toothed dark ledge, its end or a piece without a highlight","use":"edge","no":[3901],"game":"back layer, open","beside":["b529c48a","81089f39"]},
+    "b529c48a": {"says":"head of the drainpipe with a bright knob, boards beside it","no":[3885],"game":"back layer, open","beside":["556f11cd","b18fec2e"]},
+    "bf5b551f": {"says":"foot of the front with the spout of the drainpipe","no":[3933],"game":"both layers, open","beside":["817d109c","2fdd9dc1","5a7fc66d"]},
+    "c2c3a6cc": {"says":"row of brackets, below them the upper corner of the cinema's name board","no":[3964],"game":"back layer, open","beside":["fbc09e72","9d4fd57e"]},
+    "e2642ee0": {"says":"toothed dark ledge below the roof","use":"edge","no":[3902],"game":"back layer, open","beside":["63794f3a","fbc733c1"]},
+    "f7864495": {"says":"plain boards, one joint across; also the head of the cinema","no":[3884],"game":"back layer, open","beside":["63794f3a","fb153947"]}
+  }
+}

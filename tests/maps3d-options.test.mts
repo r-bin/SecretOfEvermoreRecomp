@@ -28,16 +28,17 @@ for (const o of options) {
     } else assert.equal(o.default, 'true', o.id);
     assert.ok(page.includes(o.label), `docs/mods/maps3d.md names ${o.label}`);
 }
-/* 3D debugging: the same for its options, and one key for each of its ten switches, told on the page and in the launcher. */
+/* 3D debugging: the same for its options, and one key for each of its eleven switches, the last one right of 0, told on the page and in the launcher. */
 const debugAsked = [...code.matchAll(/\b(?:DebugOption|PartShow)\((?:s_debug\.\w+, )?"(\w+)"/g)].map(m => m[1]);
 assert.deepEqual([...new Set(debugAsked)].sort(), debug.map(o => o.id).sort());
 for (const o of debug) assert.ok(o.values.includes(o.default), `${o.id}: default ${o.default}`);
 const keys = code.match(/enum \{ (kKeySkeleton[^}]*), kDebugKeys \}/)![1].split(', '), told = manifest.match(/^description = "(Keys while you play\..*)"$/m)![1];
-assert.deepEqual([...code.match(/kKeys\[kDebugKeys\] = \{([^}]*)\}/)![1].matchAll(/SCANCODE_(\d)/g)].map(m => +m[1]), keys.map((_, n) => (n + 1) % 10));
+assert.deepEqual([...code.match(/kKeys\[kDebugKeys\] = \{([^}]*)\}/)![1].matchAll(/SCANCODE_(\w+)/g)].map(m => m[1]), keys.map((_, n) => n < 10 ? String((n + 1) % 10) : 'MINUS'));
 keys.forEach((key, n) => {
     const name = key.slice('kKey'.length).toLowerCase(), said = { grid: 'lines and surfaces', lamps: 'the Boy and the Dog glow' }[name] ?? name;
-    assert.ok(told.includes(`${(n + 1) % 10} ${said}`), `the launcher says what key ${(n + 1) % 10} does: ${said}`);
-    assert.match(page, new RegExp(`^\\| ${(n + 1) % 10} \\| .*${name === 'lamps' ? 'lamp' : name === 'grid' ? 'Lines' : name}`, 'mi'), `docs/mods/maps3d.md: key ${(n + 1) % 10}`);
+    const at = n < 10 ? `${(n + 1) % 10}` : 'Right of 0:', row = n < 10 ? at : 'the key right of 0[^|]*';
+    assert.ok(told.includes(`${at} ${said}`), `the launcher says what key ${at} does: ${said}`);
+    assert.match(page, new RegExp(`^\\| ${row} \\| .*${name === 'lamps' ? 'lamp' : name === 'grid' ? 'Lines' : name}`, 'mi'), `docs/mods/maps3d.md: key ${at}`);
 });
 const groups = new Map<string, number>();
 for (const o of options) if (o.group) groups.set(o.group, (groups.get(o.group) ?? 0) + 1);

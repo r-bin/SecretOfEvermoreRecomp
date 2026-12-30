@@ -1,0 +1,14 @@
+{
+  "says": "A dark body with shaggy black clothes, pale face and hands, that lies slanting in an open pit",
+  "is": "decoration",
+  "material": "flesh",
+  "use": "remains",
+  "form": "ball",
+  "with": ["woods/dug-pit"],
+  "biomes": ["forest"],
+  "rooms": "2f",
+  "tiles": {
+    "4a720e71": {"says":"its far end, a dark rounded hump","no":[3795],"game":"front layer, shut","beside":["5db29185"]},
+    "5db29185": {"says":"only the last dots of the hump","no":[3792],"game":"front layer, cut across","beside":["4a720e71"]}
+  }
+}

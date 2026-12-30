@@ -1,0 +1,25 @@
+{
+  "says": "A path of rough rounded stones, packed so close that hardly any earth shows; in caves too",
+  "is": "ground",
+  "material": "stone",
+  "use": "path",
+  "form": "level",
+  "with": ["woods/dark-earth","woods/garden-lawn"],
+  "biomes": ["cave","garden"],
+  "rooms": "13 4b 64 6c 76 7a",
+  "tiles": {
+    "0473bb33": {"says":"rough stones thinning out, dark earth in one corner","no":[5173],"game":"back layer, open"},
+    "2ab7dcc5": {"says":"rough stones in deep shade","no":[2153],"game":"back layer, open and shut","beside":["54286a34"]},
+    "2dca11a7": {"says":"rough stones in half shade","no":[6615],"game":"back layer, open and shut","beside":["e5cea0d2","54286a34"]},
+    "39467135": {"says":"rough stones, close together","no":[5176],"game":"back layer, open","beside":["e8b2f745","c9fa5a26","80fc4d6f","51131604"]},
+    "51131604": {"says":"last stones, dark earth beside them","use":"edge","no":[5177],"game":"back layer, open","beside":["67c53ec6","39467135"]},
+    "54286a34": {"says":"rough stones where the deep shade lightens","no":[2156],"game":"back layer, open and shut","beside":["2ab7dcc5","2dca11a7","e5cea0d2"]},
+    "67c53ec6": {"says":"rough stones, the outermost ones at one side","no":[5181],"game":"back layer, open","beside":["51131604","755db7e6","e8b2f745"]},
+    "755db7e6": {"says":"rough stones, close together","no":[5179],"game":"back layer, open","beside":["e8b2f745","d9c8507a","c9fa5a26","67c53ec6"]},
+    "80fc4d6f": {"says":"rough stones, close together","no":[5174],"game":"back layer, open","beside":["d9c8507a","e8b2f745","39467135"]},
+    "c9fa5a26": {"says":"rough stones, close together","no":[5180],"game":"back layer, open","beside":["39467135","755db7e6","d9c8507a"]},
+    "d9c8507a": {"says":"rough stones, close together","no":[5178],"game":"back layer, open","beside":["80fc4d6f","755db7e6","c9fa5a26"]},
+    "e5cea0d2": {"says":"rough stones where the shade ends in one corner","no":[2159],"game":"back layer, open and shut","beside":["2dca11a7","54286a34"]},
+    "e8b2f745": {"says":"rough stones, close together","no":[5175],"game":"back layer, open","beside":["755db7e6","39467135","80fc4d6f","67c53ec6"]}
+  }
+}

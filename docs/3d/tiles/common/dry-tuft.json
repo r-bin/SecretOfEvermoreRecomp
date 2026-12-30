@@ -1,0 +1,17 @@
+{
+  "says": "A tuft of stiff grass blades that spread out, as large as one tile, green or dry and red; one walks through it",
+  "is": "decoration",
+  "material": "grass",
+  "use": "undergrowth",
+  "form": "card",
+  "widget": "tuft of grass",
+  "with": ["common/great-tussock","desert/sand-floor"],
+  "biomes": ["forest","coast","desert"],
+  "rooms": "05 06 07 1b 2f 4f",
+  "tiles": {
+    "b2f4e1d0": {"says":"tuft on gravel, long blades bent to one side","no":[3771],"game":"both layers, open","beside":["f3b2db6a"]},
+    "b5f9e88f": {"says":"thin tuft with a few long blades","no":[663],"game":"front layer, open"},
+    "c371885d": {"says":"dense tuft, blades to both sides","no":[662],"game":"front layer, open"},
+    "f3b2db6a": {"says":"dense tuft on gravel, blades to all sides","no":[3770],"game":"back layer, open","beside":["b2f4e1d0"]}
+  }
+}

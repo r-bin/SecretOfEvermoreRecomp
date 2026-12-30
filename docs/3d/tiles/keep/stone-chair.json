@@ -1,0 +1,16 @@
+{
+  "says": "A chair of grey stone with a pointed pierced back, by the bookshelves",
+  "is": "decoration",
+  "material": "stone",
+  "use": "furniture",
+  "form": "box",
+  "widget": "stone chair",
+  "with": ["keep/stone-floor"],
+  "biomes": ["indoor"],
+  "rooms": "0e 11 6f 78",
+  "tiles": {
+    "255bd125": {"says":"foot of the chair, half of it, floor round it","no":[1953],"game":"front layer, cut across","beside":["da2fd149"]},
+    "319bca70": {"says":"pointed end of the pierced back, one half, open above","no":[1865],"game":"front layer, hides people, open and shut","beside":["da2fd149"]},
+    "da2fd149": {"says":"arm and the pierced back over the seat, one half","no":[1867],"game":"front layer, shut","beside":["319bca70","255bd125"]}
+  }
+}

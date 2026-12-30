@@ -1,0 +1,15 @@
+{
+  "says": "See-through dark shade that a pipe throws on the rock and crust beside it, a thin brown line where it ends",
+  "is": "decoration",
+  "material": "shadow",
+  "use": "shadow",
+  "form": "shade",
+  "with": ["works/half-pipe","works/closed-pipe"],
+  "biomes": ["volcano"],
+  "rooms": "3d",
+  "tiles": {
+    "02e1c465": {"says":"shade, its end below with a brown line","no":[4433],"game":"front layer, shut"},
+    "93324562": {"says":"shade, its corner, a brown line at the side and below","no":[4434],"game":"front layer, shut"},
+    "a09e09a5": {"says":"shade, its end at the side with a brown line","no":[4428],"game":"front layer, shut"}
+  }
+}

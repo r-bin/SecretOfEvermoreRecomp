@@ -1,0 +1,16 @@
+{
+  "says": "A hammock of grey net that sags between two posts, three tiles wide, a thick rope along its front edge",
+  "is": "decoration",
+  "material": "rope",
+  "use": "furniture",
+  "form": "hang",
+  "widget": "hammock",
+  "with": ["works/roped-post"],
+  "biomes": ["cave"],
+  "rooms": "30",
+  "tiles": {
+    "36289b97": {"says":"right end, gathered to the post","no":[3839],"game":"front layer, shut","beside":["d739bbe2"]},
+    "d739bbe2": {"says":"middle, the sagging net","no":[3838],"game":"front layer, shut","beside":["e4817709","36289b97"]},
+    "e4817709": {"says":"left end, gathered to the post","no":[3837],"game":"front layer, shut","beside":["d739bbe2"]}
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "says": "Three upright steel bottles side by side in a pale rack, round shining heads, three tiles high; they stand before an engine or hang under a cabin",
+  "is": "fixture",
+  "material": "metal",
+  "use": "container",
+  "form": "round",
+  "widget": "tube engine",
+  "with": ["station/tube-engine"],
+  "biomes": ["scaffold","indoor"],
+  "rooms": "44 47 48",
+  "tiles": {
+    "2759d245": {"says":"foot of an outer one, shining band, black gap","no":[4836],"game":"both layers, over people, shut","beside":["bb8d5c8a","a03c69bc"]},
+    "5ca74dad": {"says":"bodies, half of the middle one, the rack’s bar beside it","no":[5061],"game":"front layer, hides people, shut","beside":["bb8d5c8a","a03c69bc","783ff336"]},
+    "783ff336": {"says":"heads, half of the middle one and the edge of the next, pale plate behind","no":[4996],"game":"front layer, over people, shut","beside":["91384cd3","5ca74dad","78a466a0"]},
+    "91384cd3": {"says":"head of an outer one, whole, pale plate behind","no":[4997],"game":"front layer, over people, shut","beside":["783ff336","bb8d5c8a","c3d25a6c"]},
+    "a03c69bc": {"says":"feet, half of the middle one, shining band, black gap","no":[5063],"game":"front layer, over people, shut","beside":["5ca74dad","2759d245"]},
+    "bb8d5c8a": {"says":"body of an outer one, end of the rack; the way runs behind it","no":[5062],"game":"front layer, hides people, open and shut","beside":["5ca74dad","91384cd3","2759d245"]}
+  }
+}

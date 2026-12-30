@@ -1,0 +1,23 @@
+{
+  "says": "A fan of glowing white spikes like ribs spread out on the wall behind the great insect; one sees all of it only when the insect is gone",
+  "is": "ground",
+  "material": "light",
+  "use": "ornament",
+  "form": "wall",
+  "widget": "great insect",
+  "with": ["cave/great-insect","cave/spiny-pod","cave/black-wall"],
+  "biomes": ["cave"],
+  "rooms": "18",
+  "tiles": {
+    "0c2d9fc3": {"says":"spikes pointing down, yellowish in their middle","no":[2452],"game":"back layer, shut","beside":["dc4b3cdd","afc66e12","2c574ff9","8e36e35d"]},
+    "1028d70c": {"says":"outermost spikes above, dark gap between them","no":[2530],"game":"back layer, shut","beside":["50fd4356","2c574ff9","d3eb377b","8e36e35d"]},
+    "1aa78677": {"says":"last blunt spikes, yellowish","no":[2531],"game":"back layer, shut","beside":["5a257e52","d3eb377b","8e36e35d","76f02500"]},
+    "2c574ff9": {"says":"blinding white middle of the spikes","no":[2522],"game":"back layer, shut, only after a change","beside":["0c2d9fc3","229da1e6","32a289bc","1028d70c"]},
+    "32a289bc": {"says":"upper rim, first white tip out of violet dark","no":[2516],"game":"back layer, shut","beside":["50fd4356","2c574ff9"]},
+    "50fd4356": {"says":"upper rim, only a faint glow of the tips below","no":[2475],"game":"back layer, open and shut","beside":["4481738e","32a289bc","1028d70c"]},
+    "5e617f63": {"says":"unbroken white, notches between the lower spikes","no":[2445],"game":"back layer, shut"},
+    "8e36e35d": {"says":"spikes pointing down, the outermost bright one","no":[2532],"game":"back layer, shut","beside":["0c2d9fc3","930f5359","1028d70c","1aa78677"]},
+    "adc01340": {"says":"upper or lower tips, three spikes spreading in a fan","no":[2521],"game":"back layer, open and shut"},
+    "eeb81c6c": {"says":"outer spikes above, slanting","no":[2479],"game":"back layer, shut"}
+  }
+}

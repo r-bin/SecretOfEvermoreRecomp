@@ -1,0 +1,30 @@
+{
+  "says": "A thick upright metal pipe with riveted collars before a wall of the station, a bright band of light along it",
+  "is": "fixture",
+  "material": "metal",
+  "use": "pipe",
+  "form": "round",
+  "widget": "upright pipe",
+  "with": ["station/riveted-wall"],
+  "biomes": ["indoor","picture"],
+  "rooms": "00 14 42 43 44 46 47 49 4a 54 61 73 7e",
+  "tiles": {
+    "1568747b": {"says":"collar with a shining ring in the middle of the tile, where a bend begins below","no":[2225],"game":"front layer, people stand before it, open and shut","beside":["7eb06388","d766eac8"]},
+    "4330d08b": {"says":"end of the light, riveted collar below","no":[60],"game":"both layers, open and shut","beside":["9c88b248","90f3d41c"]},
+    "4fd400fc": {"says":"lower end with a riveted collar","no":[4730],"game":"front layer, shut"},
+    "559637dd": {"says":"round dark lower end above the floor","no":[68],"game":"both layers, open and shut","beside":["bda252d2"]},
+    "90f3d41c": {"says":"right below a riveted collar, pipe in the shade","no":[65],"game":"both layers, people stand before it, open and shut","beside":["4330d08b","bc64de0f","36facbc0"]},
+    "9c88b248": {"says":"pipe where the light is brightest","no":[55],"game":"both layers, people stand before it, open and shut","beside":["4330d08b","c90708ca"]},
+    "b1d7d409": {"says":"round upper end with a row of rivets","no":[51],"game":"front layer, people stand before it, shut","beside":["e472bcad"]},
+    "bc599177": {"says":"collar where an upright pipe goes over into a bend, open at both sides below","no":[4732],"game":"both layers, people stand before it, open and shut","beside":["984247f1","bfb1eea6"]},
+    "bc64de0f": {"says":"pipe in the shade, no collar, a dull stripe down its middle","no":[66],"game":"both layers, open and shut","beside":["bda252d2","90f3d41c"]},
+    "bda252d2": {"says":"pipe in the shade, a riveted collar with a shining ring near its lower end","no":[67],"game":"both layers, open and shut","beside":["bc64de0f","559637dd"]},
+    "c7298350": {"says":"pipe coming down from a bend, a riveted collar at its lower end","no":[2217],"game":"both layers, people stand before it, open and shut","beside":["452474b5","be374c36"]},
+    "c90708ca": {"says":"riveted collar, the light begins below it","no":[54],"game":"both layers, hides people here and there, open and shut","beside":["9c88b248","e472bcad","742da1c5"]},
+    "d00aba21": {"says":"pipe in the shade, the bright pointed end of a clamp at one side","no":[4729],"game":"both layers, open and shut"},
+    "d2f62ae4": {"says":"pipe in the shade right below a collar, bright teeth along the upper edge","no":[5074],"game":"both layers, over people, shut"},
+    "da688095": {"says":"pipe in the shade, no collar, dark at both sides","no":[2221],"game":"both layers, shut"},
+    "e472bcad": {"says":"pipe in the shade, no collar","no":[4792],"game":"both layers, shut","beside":["c90708ca","b1d7d409"]},
+    "ffcdb3b1": {"says":"pipe in the shade, no collar, speckled","no":[2223],"game":"both layers, open and shut","beside":["f5120643"]}
+  }
+}

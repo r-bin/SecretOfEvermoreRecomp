@@ -1,0 +1,23 @@
+{
+  "says": "The head of a huge monster as scenery on a stage, four tiles wide and four high: a bald grey skull, green eyes, a gaping jaw with tusks, claws and horns spread at both sides; mirrored in the middle",
+  "is": "decoration",
+  "material": "bone",
+  "use": "scenery",
+  "form": "card",
+  "widget": "scenery",
+  "with": ["keep/gathered-curtain","keep/curtain","keep/torn-cloth"],
+  "biomes": ["indoor"],
+  "rooms": "63 77",
+  "tiles": {
+    "00b8c4c0": {"says":"brow drawn down over one green eye, angry","no":[5983],"game":"back layer, open and shut"},
+    "1b0b7a9e": {"says":"bald grey skull, one half","no":[5979],"game":"back layer, open and shut","beside":["7d32f3e7"]},
+    "386ec2e7": {"says":"two pale horns spread to the side, the skull begins","no":[5978],"game":"back layer, shut"},
+    "3efd473e": {"says":"two pale horns spread to the side","no":[5982],"game":"back layer, open and shut","beside":["7d32f3e7"]},
+    "7d32f3e7": {"says":"brow and one green eye","no":[5984],"game":"back layer, open and shut","beside":["1b0b7a9e","d1859f1d","3efd473e"]},
+    "86028571": {"says":"cheek and the teeth of the jaw, the lower end","no":[5988],"game":"back layer, open and shut"},
+    "a86d1dec": {"says":"shoulder below the jaw, one half","no":[5992],"game":"back layer, shut","beside":["d1859f1d","db55cea3"]},
+    "d1859f1d": {"says":"one half of the gaping jaw with its teeth","no":[5989],"game":"back layer, open and shut","beside":["7d32f3e7","a86d1dec","db55cea3"]},
+    "db55cea3": {"says":"a pale claw at the side, darkness round it","no":[6607],"game":"back layer, shut, only after a change","beside":["a86d1dec","d1859f1d"]},
+    "e604021c": {"says":"claws at the side, dim, the cheek begins","no":[5987],"game":"back layer, open and shut"}
+  }
+}

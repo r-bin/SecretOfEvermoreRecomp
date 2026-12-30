@@ -1,0 +1,32 @@
+{
+  "says": "A path of small pale pebbles through the wood, its edge soft in the grass",
+  "is": "ground",
+  "material": "stone",
+  "use": "path",
+  "form": "level",
+  "with": ["woods/dark-undergrowth"],
+  "biomes": ["forest","swamp","scaffold"],
+  "rooms": "13 1f 20 21 22 37 40",
+  "tiles": {
+    "09a3eb63": {"says":"larger flat pebbles, a soft border at one side","no":[3165],"game":"back layer, open","beside":["3d7c7a04"]},
+    "0a2d08be": {"says":"edge at one side, straight","use":"edge","no":[2198],"game":"back layer, open","beside":["f239ee38"]},
+    "1ca7e1da": {"says":"plain pebbles","no":[2204],"game":"back layer, open","beside":["90cfbdca"]},
+    "1e687d31": {"says":"pebbles in level rows, grey, violet and reddish","no":[2151],"game":"back layer, open","beside":["3984a27a","d1392561"]},
+    "22252659": {"says":"pebbles, slightly on a slant","no":[2161],"game":"back layer, open","beside":["3984a27a"]},
+    "26e6f255": {"says":"edge of the path, grass above in a shallow bow","use":"edge","no":[2201],"game":"back layer, open"},
+    "3376e2cd": {"says":"pebbles, slightly on a slant","no":[3161],"game":"back layer, open"},
+    "3984a27a": {"says":"pebbles in level rows, grey, violet and reddish","no":[2152],"game":"back layer, open","beside":["1e687d31","6f9b2de3","95949b9b","22252659"]},
+    "68039ad8": {"says":"pebbles, a few brownish ones among them","no":[3160],"game":"back layer, open"},
+    "6f9b2de3": {"says":"pebbles in level rows, grey, violet and reddish","no":[2155],"game":"back layer, open","beside":["3984a27a","d1392561","c4c8622f"]},
+    "7af233ca": {"says":"edge at the other side, half grass","use":"edge","no":[2190],"game":"back layer, open"},
+    "95949b9b": {"says":"pebbles in level rows, grey, violet and reddish","no":[2157],"game":"back layer, open","beside":["c4c8622f","d40ef937","3984a27a","d1392561"]},
+    "a3b3901b": {"says":"edge on a slant, grass above, the other way","use":"edge","no":[3133],"game":"back layer, open","beside":["c16ad040"]},
+    "b454a1f3": {"says":"edge, grass below in a bow","use":"edge","no":[3134],"game":"back layer, open"},
+    "c16ad040": {"says":"edge on a slant, grass above","use":"edge","no":[3132],"game":"back layer, open","beside":["a3b3901b"]},
+    "c4c8622f": {"says":"pebbles in level rows, grey, violet and reddish","no":[2160],"game":"back layer, open","beside":["95949b9b","6f9b2de3"]},
+    "d1392561": {"says":"pebbles in level rows, grey, violet and reddish","no":[2154],"game":"back layer, open","beside":["6f9b2de3","1e687d31","95949b9b"]},
+    "d40ef937": {"says":"pebbles, a few brownish ones among them","no":[2158],"game":"back layer, open","beside":["95949b9b"]},
+    "e556e01c": {"says":"pebbles, darker towards one corner","no":[2203],"game":"back layer, open","beside":["bfc42570","3cb515d6"]},
+    "f239ee38": {"says":"edge at one side, bowed, soft violet border","use":"edge","no":[2192],"game":"back layer, open","beside":["0a2d08be"]}
+  }
+}

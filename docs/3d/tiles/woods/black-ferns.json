@@ -1,0 +1,20 @@
+{
+  "says": "Black ferns in the foreground, only their outline with a thin edge of light; they stand before everything",
+  "is": "canopy",
+  "material": "leaves",
+  "use": "canopy",
+  "form": "hang",
+  "widget": "fern",
+  "biomes": ["forest","indoor","picture","scaffold","town","swamp"],
+  "rooms": "22 37 39 40 46 53 6a",
+  "tiles": {
+    "060003ed": {"says":"frond, leaflets in dark stripes","no":[3203],"game":"front layer, hides people, open","beside":["f5c16178","e43854df"]},
+    "1d7a322a": {"says":"long bowed fronds, the top of the bow","no":[3199],"game":"front layer, hides people, open","beside":["b44872d1","1f063f2a"]},
+    "1e8fb4c0": {"says":"last tips of a frond","no":[3196],"game":"front layer, hides people, open","beside":["e43854df","f5c16178"]},
+    "1ea4176c": {"says":"long bowed fronds, lower ones, nearly level, open between them","no":[3204],"game":"front layer, hides people, open and shut","beside":["b44872d1","1f063f2a"]},
+    "1f063f2a": {"says":"root of the long fronds, where they run together, small gaps","no":[3205],"game":"front layer, hides people, open and shut","beside":["1ea4176c","1d7a322a"]},
+    "b44872d1": {"says":"long bowed fronds, their upper ends, falling outwards; rim of the black leaves people vanish under","no":[3198],"game":"front layer, hides people, open and shut","beside":["1ea4176c","1d7a322a"]},
+    "e43854df": {"says":"frond, lit middle rib","no":[3202],"game":"front layer, hides people, open","beside":["1e8fb4c0","060003ed"]},
+    "f5c16178": {"says":"frond with lit leaflets, upper part","no":[3197],"game":"front layer, hides people, open","beside":["060003ed","1e8fb4c0"]}
+  }
+}

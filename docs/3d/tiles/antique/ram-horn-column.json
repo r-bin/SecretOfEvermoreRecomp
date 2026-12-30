@@ -1,0 +1,32 @@
+{
+  "says": "A slender fluted column of pale stone, two tiles wide: a square slab on a capital with ram's horns, a stepped square plinth. In a colonnade some have a round foot only, and some are broken off",
+  "is": "fixture",
+  "material": "stone",
+  "use": "support",
+  "form": "round",
+  "widget": "ram's horn column",
+  "with": ["antique/colonnade-wall","nobilia/moat"],
+  "biomes": ["town","indoor","scaffold"],
+  "rooms": "08 0b 1c 29 2b 2d 37 55 56",
+  "tiles": {
+    "1e4422a0": {"says":"capital, one half: a curled ram's horn under the slab","no":[1153],"game":"front layer, hides people, open and shut","beside":["c44718ba","41bb274f"]},
+    "2a7e6eb2": {"says":"capital, one half: a curled ram's horn under the slab","no":[3644],"game":"front layer, hides people, open"},
+    "2c3912f2": {"says":"stepped square plinth, one half: the round foot of the shaft on it","form":"box","no":[1170],"game":"front layer, shut","beside":["63f653c0","f0cdf91e"]},
+    "3718e05d": {"says":"outer edge of the fluted shaft, open beside it","no":[5468],"game":"front layer, over people, shut","beside":["6cf3925d","85df6273"]},
+    "3f057ea3": {"says":"round foot of a shaft that stands without a plinth, one half","no":[3686],"game":"front layer, cut across"},
+    "41bb274f": {"says":"lowest leaves of the capital, the fluted shaft begins, one half","no":[1159],"game":"front layer, hides people, shut","beside":["1e4422a0","f0cdf91e"]},
+    "63313943": {"says":"square slab on top of the capital, seen from above, one half","form":"top","no":[2855],"game":"both layers, hides people, open"},
+    "63f653c0": {"says":"lowest strip of the plinth's front","form":"wall","no":[1173],"game":"front layer, cut across","beside":["2c3912f2"]},
+    "6cf3925d": {"says":"fluted shaft further down, one half","no":[1541],"game":"front layer, people stand before it, shut","beside":["3718e05d","85df6273"]},
+    "7d043d37": {"says":"stepped square plinth, pale edges, one half","form":"box","no":[1569],"game":"both layers, shut","beside":["85df6273"]},
+    "85df6273": {"says":"foot of the shaft: a round ring, the edge of the plinth beside it, one half","no":[1564],"game":"front layer, over people, shut","beside":["7d043d37","6cf3925d","3718e05d"]},
+    "8cdf3ec6": {"says":"fluted shaft right below the capital, one half","no":[3650],"game":"front layer, hides people, open and shut","beside":["9f17221e"]},
+    "8ec75de8": {"says":"broken upper end of a shaft, nearly straight, one half","no":[3697],"game":"front layer, hides people, open and shut","beside":["c5af6666"]},
+    "9f17221e": {"says":"lowest leaves of the capital, the shaft begins, one half","no":[3648],"game":"front layer, hides people, open and shut","beside":["8cdf3ec6"]},
+    "b5353593": {"says":"square slab on top of the capital, brown, darker at the back","form":"top","no":[4261],"game":"back layer, shut"},
+    "bb79855b": {"says":"ragged lowest end of a shaft that stands in fallen leaves","no":[3647],"game":"front layer, cut across"},
+    "c44718ba": {"says":"square slab on top of the capital, seen from above, cracked carving in a pale frame, one half","form":"top","no":[3604],"game":"front layer, hides people, open and shut","beside":["1e4422a0"]},
+    "c5af6666": {"says":"broken upper end of a shaft, slanting, one half","no":[3698],"game":"front layer, hides people, open and shut","beside":["8ec75de8"]},
+    "f0cdf91e": {"says":"fluted shaft with a ring round it, one half","no":[1164],"game":"front layer, hides people, open and shut","beside":["41bb274f","2c3912f2"]}
+  }
+}

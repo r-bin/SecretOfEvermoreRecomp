@@ -1,0 +1,17 @@
+{
+  "says": "The rough brown dark of the way behind an open gate",
+  "is": "ground",
+  "material": "earth",
+  "use": "path",
+  "form": "opening",
+  "widget": "gateway",
+  "with": ["nobilia/stone-arch","nobilia/portcullis"],
+  "biomes": ["indoor","town"],
+  "rooms": "12 1e 5d 79 7b 7c",
+  "tiles": {
+    "2a731b89": {"says":"brown patches, darker, under the arch and at its sides","no":[3051],"game":"back layer, open and shut"},
+    "5b8968b4": {"says":"brown patches, brighter","no":[3067],"game":"back layer, open and shut"},
+    "bd9ce53d": {"says":"dark cobbles behind a barred gate, a black line in front where the bars stand","material":"stone","use":"floor","form":"level","no":[1968],"game":"back layer, open and shut"},
+    "fc4196af": {"says":"crumbs where the way meets the floor, on the front layer","form":"level","no":[3050],"game":"front layer, open and shut"}
+  }
+}

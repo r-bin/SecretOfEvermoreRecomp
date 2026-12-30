@@ -1,0 +1,22 @@
+{
+  "says": "What the polished floor of the throne hall mirrors: pillars, columns, torches and arches upside down and see-through, fading towards the viewer",
+  "is": "decoration",
+  "material": "light",
+  "use": "reflection",
+  "form": "shade",
+  "with": ["nobilia/polished-floor","nobilia/banded-column","nobilia/stone-arch"],
+  "biomes": ["indoor"],
+  "rooms": "4d",
+  "tiles": {
+    "28695faa": {"says":"stones of an arch's shoulder","no":[5269],"game":"front layer, people stand before it, open","beside":["b4c53bbd","f00b635f"]},
+    "46f18618": {"says":"foot of a column, upside down","no":[5266],"game":"front layer, people stand before it, open","beside":["5ed23568"]},
+    "5e3ba164": {"says":"shaft of a column, fading out","no":[5274],"game":"front layer, people stand before it, open","beside":["f00b635f"]},
+    "5ed23568": {"says":"flame of a torch, upside down","no":[5299],"game":"front layer, people stand before it, open, moves","beside":["46f18618"]},
+    "b4c53bbd": {"says":"dark curve under an arch's shoulder","no":[5270],"game":"front layer, people stand before it, open","beside":["fe1f2245","28695faa"]},
+    "fd1bb2c5": {"says":"flame of a torch, upside down, a longer picture","no":[5300],"game":"front layer, people stand before it, open, moves"},
+    "fe1f2245": {"says":"dark edge under an arch, one even strip","no":[5271],"game":"front layer, people stand before it, open","beside":["b4c53bbd","1fb7ec19"]}
+  },
+  "frames": {
+    "20518985": "5ed23568"
+  }
+}

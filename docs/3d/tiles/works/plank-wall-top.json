@@ -1,0 +1,17 @@
+{
+  "says": "Top of a cabin's plank wall: beam ends set close like the rungs of a ladder, a light moulding along the inner side",
+  "is": "ground",
+  "material": "wood",
+  "use": "wall top",
+  "form": "top",
+  "with": ["works/plank-wall"],
+  "biomes": ["cave"],
+  "rooms": "30",
+  "tiles": {
+    "26ffd533": {"says":"side wall, beam ends running down, the moulding beside them","no":[3824],"game":"back layer, shut"},
+    "70b7b5bd": {"says":"beam ends, the moulding along them","no":[3823],"game":"back layer, shut","beside":["5eb2b467","e1ed72ed"]},
+    "a6ca6ec9": {"says":"corner, the moulding going round it","no":[3826],"game":"back layer, shut"},
+    "b6ccfd4b": {"says":"beam ends, the moulding along them, for the smaller cabin","no":[3827],"game":"back layer, shut","beside":["5eb2b467"]},
+    "e1ed72ed": {"says":"corner, the mouldings meeting","no":[3822],"game":"back layer, shut","beside":["70b7b5bd"]}
+  }
+}

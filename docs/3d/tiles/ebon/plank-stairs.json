@@ -1,0 +1,16 @@
+{
+  "says": "Straight wooden stairs before a door or a stage, two tiles wide, two treads to a tile, between two square posts",
+  "is": "ground",
+  "material": "wood",
+  "use": "stairs",
+  "form": "stairs",
+  "widget": "stairs",
+  "with": ["ebon/timber-frame","ebon/stage-floor"],
+  "biomes": ["indoor","town"],
+  "rooms": "62 7b 7c 7d",
+  "tiles": {
+    "417cd1a6": {"says":"two treads, right half","no":[5881],"game":"back layer, open, climbs","beside":["a22da6fe"]},
+    "a22da6fe": {"says":"two treads, left half","no":[5882],"game":"back layer, open, climbs","beside":["417cd1a6"]},
+    "c47bd9d9": {"says":"two treads in the shade, no light on their edges: the far end of stairs behind an arch, or the last ones before the dark","no":[6664],"game":"back layer, open"}
+  }
+}

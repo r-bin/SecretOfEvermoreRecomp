@@ -1,0 +1,19 @@
+{
+  "says": "A small horned monster with raised wings, black with fire on its edges, crouching on a short ribbed post; it stands on the trench's wall wherever that steps down",
+  "is": "fixture",
+  "material": "stone",
+  "use": "statue",
+  "form": "round",
+  "widget": "gargoyle on a post",
+  "with": ["nobilia/trench-wall"],
+  "biomes": ["town"],
+  "rooms": "1d",
+  "tiles": {
+    "22bca733": {"says":"wings spread upwards, horned head between them","no":[2983],"game":"front layer, over people, shut","beside":["f9839f20","7bc7b6e5","a1399f45"]},
+    "41e0afb8": {"says":"ribbed post, a glowing ring round its head","no":[2982],"game":"front layer, over people, shut","beside":["521d6ae3","f9839f20"]},
+    "521d6ae3": {"says":"block under the post, only its upper strip","use":"support","form":"wall","no":[2987],"game":"front layer, over people, shut","beside":["41e0afb8"]},
+    "7bc7b6e5": {"says":"outer tip of a wing, the rest of it beside","no":[2984],"game":"front layer, over people, shut","beside":["a1399f45","22bca733"]},
+    "a1399f45": {"says":"last two dots of the wing","no":[2989],"game":"front layer, over people, shut","beside":["7bc7b6e5","f9839f20","22bca733"]},
+    "f9839f20": {"says":"crouching body with its claws","no":[2988],"game":"front layer, over people, shut","beside":["41e0afb8","22bca733","a1399f45"]}
+  }
+}

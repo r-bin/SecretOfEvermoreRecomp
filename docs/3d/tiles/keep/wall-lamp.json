@@ -1,0 +1,20 @@
+{
+  "says": "A small gilt lamp on an arm, held away from a column",
+  "is": "decoration",
+  "material": "metal",
+  "use": "light",
+  "form": "card",
+  "widget": "lamp",
+  "with": ["keep/wall-columns"],
+  "biomes": ["indoor"],
+  "rooms": "0d 0e 0f 11 6e 6f 71 72 75 77 78",
+  "tiles": {
+    "008025ef": {"says":"the flame in its round glow; the holder is the graphic below","material":"fire","no":[1856],"game":"both layers, over people, open and shut, moves","beside":["630c3aa0"]},
+    "2e34f0a0": {"says":"gilt cup and the dark arm that holds it; the flame is the graphic above","no":[1823],"game":"front layer, hides people, open and shut"}
+  },
+  "frames": {
+    "05644e62": "008025ef",
+    "e5b1b007": "008025ef",
+    "f08e6d87": "008025ef"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "says": "A steep open stair of broad level planks, two tiles wide, from one storey of a scaffold up to the next; one sees through between the treads",
+  "is": "ground",
+  "material": "wood",
+  "use": "stairs",
+  "form": "stairs",
+  "widget": "open stair",
+  "with": ["works/plank-platform"],
+  "biomes": ["forest","scaffold"],
+  "rooms": "13 37",
+  "tiles": {
+    "92e340b6": {"says":"two narrower treads, right end, gaps between them","no":[2210],"game":"front layer, open, climbs","beside":["dabcb37e","bf7b3175"]},
+    "bf7b3175": {"says":"two narrower treads, left end, gaps between them","no":[2209],"game":"front layer, open, climbs","beside":["c5109875","92e340b6"]},
+    "c5109875": {"says":"broad tread, left end, the next one below","no":[2205],"game":"front layer, open, climbs","beside":["bf7b3175","dabcb37e"]},
+    "dabcb37e": {"says":"broad tread, right end, the next one below","no":[2206],"game":"front layer, open, climbs","beside":["92e340b6","c5109875"]}
+  }
+}

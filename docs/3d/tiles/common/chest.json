@@ -1,0 +1,18 @@
+{
+  "says": "A wooden chest with metal bands and a lock, two tiles wide",
+  "is": "decoration",
+  "material": "wood",
+  "use": "container",
+  "form": "box",
+  "widget": "chest",
+  "biomes": ["indoor","scaffold","garden"],
+  "rooms": "0e 0f 12 14 37 60 6f 71 72 76 77 79 7d",
+  "tiles": {
+    "0a085980": {"says":"open chest: rim of the lid thrown back, the dark inside below it","no":[1896],"game":"front layer, shut","beside":["ea3b9606","a7b537c5"]},
+    "0ab3e8dd": {"says":"closed chest: upper edge of the lid with a band, open above","no":[1895],"game":"front layer, shut","beside":["ad894e2a"]},
+    "1ac6022e": {"says":"closed chest in the shade: lid, bands and front","no":[6588],"game":"front layer, shut","beside":["d76a6dee"]},
+    "ad894e2a": {"says":"closed chest: lid, bands and front with half of the lock","no":[1897],"game":"front layer, shut","beside":["0ab3e8dd"]},
+    "d76a6dee": {"says":"closed chest in the shade: upper edge of the lid with a band, open above","no":[6587],"game":"front layer, shut","beside":["1ac6022e","2480f7a9"]},
+    "ea3b9606": {"says":"open chest: front with half of the lock","no":[1898],"game":"front layer, shut","beside":["0a085980","a7b537c5"]}
+  }
+}

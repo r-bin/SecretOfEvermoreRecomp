@@ -1,0 +1,18 @@
+{
+  "says": "A suit of dark armour with gilt edges, standing upright with its hands on a sword",
+  "is": "decoration",
+  "material": "metal",
+  "use": "statue",
+  "form": "round",
+  "widget": "suit of armour",
+  "biomes": ["indoor"],
+  "rooms": "0d 0e 0f 10 11 6e 71 78",
+  "tiles": {
+    "49543f65": {"says":"breast with a bent arm","no":[1830],"game":"front layer, hides people, open and shut","beside":["6a276b20","6b4a2a31","6a1ace59","615787c1"]},
+    "615787c1": {"says":"breast with a bent arm","no":[1831],"game":"front layer, open and shut","beside":["e9b0b636","49543f65","6a1ace59"]},
+    "6a1ace59": {"says":"half of the helmet with a red plume, and a shoulder","no":[1828],"game":"front layer, hides people, open and shut","beside":["49543f65","615787c1"]},
+    "6a276b20": {"says":"leg and foot, the sword's point between the feet","no":[1836],"game":"front layer, cut across","beside":["49543f65","e9b0b636"]},
+    "6b4a2a31": {"says":"half of the helmet without a plume, and a shoulder","no":[1827],"game":"front layer, open and shut","beside":["49543f65"]},
+    "e9b0b636": {"says":"leg and foot, the sword's point between the feet","no":[1837],"game":"front layer, open and shut","beside":["615787c1","6a276b20"]}
+  }
+}

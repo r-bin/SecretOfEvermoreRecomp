@@ -1,0 +1,24 @@
+{
+  "says": "Black iron bars with crossed arms and pointed ends that stand and hang in the fire of the trench, their edges glowing red; in the cellars they bar a lit wall",
+  "is": "fixture",
+  "material": "metal",
+  "use": "trap",
+  "form": "lattice",
+  "widget": "iron spikes",
+  "with": ["nobilia/trench-fire","nobilia/trench-wall"],
+  "biomes": ["town","indoor"],
+  "rooms": "1d 73",
+  "tiles": {
+    "092fa4f8": {"says":"upright bar on a broad foot, two crossbars","no":[2979],"game":"front layer, over people, shut"},
+    "2d2571c1": {"says":"crossbar with a point hanging down between two glowing bars","no":[2977],"game":"front layer, open and shut, moves","beside":["eb99b12c"]},
+    "2dcaef23": {"says":"glowing tip of a tall spike","no":[2991],"game":"front layer, over people, shut","beside":["b84983a4"]},
+    "3ecc3ee0": {"says":"low crossbar with a bent end","no":[2908],"game":"front layer, hides people, open and shut","beside":["d3f8cfd0","46c76a04"]},
+    "46c76a04": {"says":"short upright point on a rail","no":[2901],"game":"front layer, shut","beside":["3ecc3ee0"]},
+    "4e2ac48a": {"says":"upright point with a slanting arm","no":[2907],"game":"front layer, hides people, open and shut","beside":["d3f8cfd0","66ce23ef"]},
+    "66ce23ef": {"says":"short point at the end of a rail","no":[2909],"game":"front layer, over people, shut","beside":["a4cabeaa","4e2ac48a"]},
+    "b84983a4": {"says":"upright bar on a foot, a crossbar with two arms, glowing tip","no":[2993],"game":"front layer, over people, shut","beside":["e09ec890","2dcaef23"]},
+    "d3f8cfd0": {"says":"upright bar with two crossbars on a rail","no":[2986],"game":"front layer, over people, shut","beside":["e09ec890","4e2ac48a","3ecc3ee0"]},
+    "e09ec890": {"says":"lower end of a hanging spike, all aglow","no":[2985],"game":"front layer, over people, shut","beside":["d3f8cfd0","b84983a4"]},
+    "eb99b12c": {"says":"crossbar with a thick point hanging down, glowing bar above","no":[2978],"game":"front layer, open and shut, moves","beside":["2d2571c1"]}
+  }
+}

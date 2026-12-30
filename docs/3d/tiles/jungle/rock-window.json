@@ -1,0 +1,21 @@
+{
+  "says": "A round hole in a grey cliff, two by two tiles, like a window of the tunnel behind it; one sees people pass inside",
+  "is": "ground",
+  "material": "rock",
+  "use": "window",
+  "form": "opening",
+  "widget": "round window",
+  "with": ["jungle/grey-cliff"],
+  "biomes": ["jungle"],
+  "rooms": "69",
+  "tiles": {
+    "06293fdf": {"says":"dark inside with the lit sill, lower left","no":[5690],"game":"back layer, open","beside":["6cf97bf7","37b30612"]},
+    "0bc3c547": {"says":"upper right: rock and rim, open below, on the front layer","form":"cliff, opening","no":[5640],"game":"front layer, hides people, cut across","beside":["e4026dac","a34363fc"]},
+    "22065055": {"says":"upper right: rock and rim over the dark","form":"cliff, opening","no":[5688],"game":"back layer, cut across","beside":["6cf97bf7","37b30612"]},
+    "37b30612": {"says":"dark inside with the lit sill, lower right","no":[5691],"game":"back layer, open","beside":["22065055","06293fdf"]},
+    "6cf97bf7": {"says":"upper left: rock and rim over the dark","form":"cliff, opening","no":[5687],"game":"back layer, cut across","beside":["22065055","06293fdf"]},
+    "a34363fc": {"says":"lower right rim, on the front layer","no":[5647],"game":"front layer, open","beside":["0bc3c547","fcd2c20b"]},
+    "e4026dac": {"says":"upper left: rock and rim, open below, on the front layer","form":"cliff, opening","no":[5639],"game":"front layer, hides people, cut across","beside":["0bc3c547","fcd2c20b"]},
+    "fcd2c20b": {"says":"lower left rim, on the front layer","no":[5646],"game":"front layer, open","beside":["e4026dac","a34363fc"]}
+  }
+}

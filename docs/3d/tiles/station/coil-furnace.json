@@ -1,0 +1,19 @@
+{
+  "says": "A furnace as high as a man, two tiles wide: a fan and dark fins on top, a control plate, below it a thick glowing pipe laid in bends behind the open front",
+  "is": "fixture",
+  "material": "metal",
+  "use": "machine",
+  "form": "wall",
+  "widget": "furnace",
+  "with": ["station/flat-fan"],
+  "biomes": ["indoor"],
+  "rooms": "42 49",
+  "tiles": {
+    "57dec8db": {"says":"outer bend of the glowing pipe that stands out at the furnace's side","form":"pipe","no":[4737],"game":"front layer, open"},
+    "698509df": {"says":"glowing pipe, lower bends, right","no":[4728],"game":"back layer, shut","beside":["d5a5421f","a86dd994"]},
+    "a86dd994": {"says":"glowing pipe, lower bends, left","no":[4727],"game":"back layer, shut","beside":["fa049c5c","698509df"]},
+    "ce95fb31": {"says":"control plate, its left half with level ridges","no":[4719],"game":"both layers, over people, shut","beside":["fcd4d9ec","fa049c5c","f2280133"]},
+    "d5a5421f": {"says":"glowing pipe, upper bends, right","no":[4726],"game":"back layer, shut","beside":["fa049c5c","698509df","fcd4d9ec"]},
+    "fa049c5c": {"says":"glowing pipe, upper bends, left","no":[4725],"game":"back layer, shut","beside":["d5a5421f","a86dd994","ce95fb31"]}
+  }
+}

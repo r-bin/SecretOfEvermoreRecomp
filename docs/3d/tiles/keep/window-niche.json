@@ -1,0 +1,20 @@
+{
+  "says": "A narrow window deep in a slanting niche of the castle wall, daylight on its sides",
+  "is": "ground",
+  "material": "light",
+  "use": "window",
+  "form": "opening",
+  "widget": "window niche",
+  "with": ["keep/light-beam","keep/stone-wall"],
+  "biomes": ["indoor"],
+  "rooms": "0d 0f 11 14 6e 71 72 75 78",
+  "tiles": {
+    "21f5d715": {"says":"bright slit and the lit sides right below the round head","no":[1757],"game":"front layer, shut","beside":["5ba0a1c7"]},
+    "2479d0d5": {"says":"bright slit and the lit sides, middle","no":[6568],"game":"front layer, shut"},
+    "5ba0a1c7": {"says":"lower end of the bright slit and the lit sides of the niche","no":[1763],"game":"front layer, shut","beside":["21f5d715","5c50b172"]},
+    "5c50b172": {"says":"sill and wall right below the slit, blocks in the light","material":"stone","use":"wall","form":"wall","no":[1901],"game":"both layers, shut","beside":["5ba0a1c7"]},
+    "9dfa497d": {"says":"lower corner of the niche: its slanting sill, the ledge along the bottom","material":"stone","no":[1769],"game":"back layer, shut","beside":["c777d429","f19f7e45"]},
+    "c777d429": {"says":"side of the niche: blocks outside, the slanting inside lit in spots","material":"stone","no":[1762],"game":"back layer, shut","beside":["f43c29d2","9dfa497d","f19f7e45"]},
+    "f43c29d2": {"says":"round head of the niche: wedge stones, the lit inside in the corner","material":"stone","no":[1756],"game":"back layer, shut","beside":["c777d429","f19f7e45"]}
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "says": "A dark grey crystal, five tiles high and as thick as a trunk, with flat sides and a slanting bright tip, stuck upright in broken rock",
+  "is": "fixture",
+  "material": "crystal",
+  "use": "ornament",
+  "form": "round",
+  "widget": "crystal",
+  "with": ["volcano/cracked-rock-floor"],
+  "biomes": ["jungle"],
+  "rooms": "27",
+  "tiles": {
+    "54e3e2e5": {"says":"shaft, dark right side","no":[3508],"game":"front layer, hides people, open and shut","beside":["a0a933e3","5f8bb26e","e7318a4b"]},
+    "5da3802e": {"says":"tip, bright slanting face","no":[3509],"game":"front layer, hides people, open","beside":["9b818c10","b61b573c"]},
+    "5f8bb26e": {"says":"dark right side below the tip","no":[3516],"game":"front layer, hides people, open","beside":["9b818c10","54e3e2e5","b61b573c"]},
+    "9b818c10": {"says":"tip, dark side running up","no":[3510],"game":"front layer, hides people, open","beside":["5da3802e","5f8bb26e"]},
+    "a0a933e3": {"says":"broken stones round the foot, right, with splinters","material":"rock","use":"rubble","form":"ball","no":[3514],"game":"front layer, people stand before it, cut across","beside":["db3e2eaf","54e3e2e5"]},
+    "b1697d85": {"says":"shaft, front and left side","no":[3507],"game":"both layers, over people, open and shut"},
+    "b61b573c": {"says":"lower edge of the slanting face, left side begins","no":[3515],"game":"both layers, hides people, open","beside":["5da3802e","5f8bb26e"]},
+    "db3e2eaf": {"says":"broken stones round the foot, left","material":"rock","use":"rubble","form":"ball","no":[3513],"game":"front layer, people stand before it, cut across","beside":["a0a933e3","e7318a4b"]},
+    "e7318a4b": {"says":"thin gleam that runs over the shaft","no":[3540],"game":"front layer, over people, shut, moves","beside":["db3e2eaf","54e3e2e5"]}
+  },
+  "frames": {
+    "380aeb05": "e7318a4b",
+    "4830076c": "e7318a4b"
+  }
+}

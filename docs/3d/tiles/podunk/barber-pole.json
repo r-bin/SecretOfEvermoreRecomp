@@ -1,0 +1,25 @@
+{
+  "says": "The striped pole of a barber on its round foot, turning on the wall beside the door, two tiles high",
+  "is": "decoration",
+  "material": "glass",
+  "use": "sign",
+  "form": "round",
+  "widget": "barber's pole",
+  "with": ["podunk/light-brick-wall"],
+  "biomes": ["town"],
+  "rooms": "31",
+  "tiles": {
+    "449a89a4": {"says":"lower half: stripes, the broad round foot","no":[4075],"game":"back layer, open, moves","beside":["e4fee1c9","7b3a7fef","1f5184a6"]},
+    "e4fee1c9": {"says":"upper half: pointed cap, stripes, bricks behind","no":[4070],"game":"back layer, open, moves","beside":["3888f295","449a89a4","b8bc87f0","262323d3"]}
+  },
+  "frames": {
+    "0fa26c5a": "e4fee1c9",
+    "1add565c": "e4fee1c9",
+    "51af300a": "449a89a4",
+    "6a7309da": "e4fee1c9",
+    "73643be2": "449a89a4",
+    "7cc91e50": "449a89a4",
+    "ce166d12": "449a89a4",
+    "d2c181f6": "e4fee1c9"
+  }
+}

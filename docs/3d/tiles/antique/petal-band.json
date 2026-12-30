@@ -1,0 +1,13 @@
+{
+  "says": "A band of grey stone carved with a row of tall petals between two mouldings: the edge of paving above water, the foot of a temple wall, the foot of a podium",
+  "is": "ground",
+  "material": "stone",
+  "use": "wall",
+  "form": "wall",
+  "with": ["nobilia/moat","nobilia/carved-border","antique/colonnade-wall"],
+  "biomes": ["desert","town","forest","indoor"],
+  "rooms": "06 08 09 0b 1f 2b 4c 55 56 58",
+  "tiles": {
+    "ec2086b3": {"says":"the band, two petals and the halves beside them","no":[770,1023],"game":"back layer, shut","beside":["2bd56be8","8638813a","b6f48d53"]}
+  }
+}

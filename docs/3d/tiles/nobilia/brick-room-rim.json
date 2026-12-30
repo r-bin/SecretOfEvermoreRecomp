@@ -1,0 +1,16 @@
+{
+  "says": "The darkness round the cellar room with the ragged violet edge of its side walls",
+  "is": "ground",
+  "material": "nothing",
+  "use": "void",
+  "form": "hole",
+  "with": ["nobilia/brick-wall"],
+  "biomes": ["indoor"],
+  "rooms": "1e",
+  "tiles": {
+    "46ce337d": {"says":"darkness, the wall's edge upright along one side","no":[3047],"game":"front layer, hides people, shut"},
+    "52720fb1": {"says":"darkness, inner corner of the edge","no":[3052],"game":"front layer, hides people, open and shut","beside":["8e26c025","923ace94"]},
+    "8e26c025": {"says":"darkness, outer corner of the edge","no":[3064],"game":"front layer, over people, shut","beside":["923ace94","52720fb1"]},
+    "923ace94": {"says":"darkness, the wall's edge level along the bottom","no":[3053],"game":"front layer, hides people, open and shut","beside":["8e26c025","52720fb1"]}
+  }
+}

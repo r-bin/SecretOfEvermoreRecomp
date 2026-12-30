@@ -1,0 +1,15 @@
+{
+  "says": "A small upright post of three carved square blocks, a face on the upper one, in the middle of a way; it disappears when the way is opened",
+  "is": "fixture",
+  "material": "stone",
+  "use": "statue",
+  "form": "wall",
+  "widget": "carved post",
+  "with": ["antique/rising-gate"],
+  "biomes": ["indoor"],
+  "rooms": "24 28 29 2d",
+  "tiles": {
+    "287976ff": {"says":"lowest block with rows of small signs, the post's side and foot","no":[3293],"game":"front layer, shut","beside":["ada4ad4d"]},
+    "ada4ad4d": {"says":"upper block with the face, the next one begins","no":[3289],"game":"front layer, hides people, cut across","beside":["287976ff"]}
+  }
+}

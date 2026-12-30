@@ -1,0 +1,18 @@
+{
+  "says": "The walls of the cinema's entrance: a violet pier beside the door, and the side wall in deep shade behind the pillar",
+  "is": "ground",
+  "material": "plaster",
+  "use": "wall",
+  "form": "wall",
+  "widget": "cinema",
+  "with": ["podunk/padded-door","podunk/round-pillar"],
+  "biomes": ["town"],
+  "rooms": "31 32",
+  "tiles": {
+    "36446731": {"says":"side wall in deep shade, the slanting beam above","no":[3993],"game":"back layer, open","beside":["bb006dc8","9dc768ee","89ece9ac","8033547d"]},
+    "89a17205": {"says":"pier beside the door, lower part, on the front layer; it hides who goes in","no":[4085],"game":"front layer, hides people here and there, open","beside":["c1c679d2"]},
+    "89ece9ac": {"says":"side wall in deep shade, black towards the pillar","no":[4001],"game":"back layer, open","beside":["36446731","a20ae360","acdd137b","2892aeb5"]},
+    "acdd137b": {"says":"foot of the dark side wall, the last of the checkered floor before it","form":"wall, level","no":[4009],"game":"back layer, open","beside":["89ece9ac","f9be610c","9dcb715d","7d80deda"]},
+    "c1c679d2": {"says":"pier beside the door, upper part, on the front layer; it hides who goes in","no":[4082],"game":"front layer, hides people here and there, open","beside":["89a17205","2ad7d3d7"]}
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "says": "Hazy green land deep below a waterfall, seen from high above",
+  "is": "ground",
+  "material": "grass",
+  "use": "floor",
+  "form": "level",
+  "with": ["coast/waterfall","coast/far-river"],
+  "biomes": ["picture"],
+  "rooms": "53",
+  "tiles": {
+    "4e47f35b": {"says":"land with single dots of spray","no":[5416],"game":"back layer, over people, open","beside":["b3414149","a727c281"]},
+    "5187df35": {"says":"land vanishing in the spray of the fall","no":[5417],"game":"back layer, over people, open","beside":["c3ed3614","b3414149"]},
+    "5da8a318": {"says":"even land with pale ridges","no":[5393],"game":"back layer, over people, open","beside":["a2548cea","81756eed"]},
+    "81756eed": {"says":"even land with pale ridges","no":[5394],"game":"back layer, over people, open","beside":["a2548cea","5da8a318"]},
+    "a2548cea": {"says":"even land with pale ridges","no":[5397],"game":"back layer, over people, open","beside":["81756eed","5da8a318"]},
+    "a727c281": {"says":"land vanishing in the spray of the fall","no":[5424],"game":"back layer, over people, open","beside":["b3414149","afc68a28","be3abe08","20674c8e"]},
+    "afc68a28": {"says":"land with single dots of spray","no":[5423],"game":"back layer, over people, open","beside":["bc5390fe","a727c281"]},
+    "b3414149": {"says":"land vanishing in the spray of the fall","no":[5419],"game":"back layer, over people, open","beside":["a727c281","4e47f35b","5187df35","ad1876a7"]},
+    "bc5390fe": {"says":"land with more spray at the right","no":[5428],"game":"back layer, over people, open","beside":["afc68a28","20674c8e","84a6f8f1","b3cb0ffa"]}
+  }
+}

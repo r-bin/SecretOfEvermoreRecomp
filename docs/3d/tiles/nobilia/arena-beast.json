@@ -1,0 +1,20 @@
+{
+  "says": "A huge seated beast of stone at the head of the arena's stands, one half mirrored: a pointed crest, broad cheeks like a cat's, a dark chest, two clawed paws on a plinth",
+  "is": "fixture",
+  "material": "stone",
+  "use": "statue",
+  "form": "round",
+  "widget": "beast over the arena",
+  "with": ["nobilia/arena-gallery","nobilia/arena-stands"],
+  "biomes": ["town"],
+  "rooms": "1d",
+  "tiles": {
+    "1bd18e73": {"says":"one cheek with its rows of whisker dots, half of the mouth","no":[2999],"game":"front layer, over people, shut","beside":["cc3c5246","e7d85437","6de93e26","e6028f31"]},
+    "4c0a9bf5": {"says":"front of the plinth with its outer end, the first rows of the crowd below it","use":"support","form":"wall, bank","no":[3017],"game":"front layer, over people, shut","beside":["62a446c3","b7ea5349","cafe82cb"]},
+    "60616f22": {"says":"tip of the crest, open beside it","no":[2992],"game":"front layer, over people, shut","beside":["cc3c5246"]},
+    "62a446c3": {"says":"front of the plinth, one half, the first rows of the crowd below it","use":"support","form":"wall, bank","no":[3016],"game":"front layer, over people, shut","beside":["6ca0868c","4c0a9bf5","b7ea5349"]},
+    "b7ea5349": {"says":"one foreleg with its clawed paw","no":[3011],"game":"front layer, over people, shut","beside":["e7d85437","e124054a","02220d51","65423191"]},
+    "cc3c5246": {"says":"crest, ear and one brow","no":[2994],"game":"front layer, over people, shut","beside":["60616f22","1bd18e73","d59f7406"]},
+    "e7d85437": {"says":"one half of the dark chest and shoulder","no":[3005],"game":"front layer, over people, shut","beside":["1bd18e73","b7ea5349","ff4904c3","14923d65"]}
+  }
+}

@@ -2,7 +2,7 @@
 // closed, since nobody comes there, is no place to look at.
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { closed } from '../passages.mts';
+import { flood as walk, type Grid, type Level } from './planes.mts';
 import { places, reachable } from '../survey.mts';
 import { NODE, type Body } from './body.mts';
 
@@ -14,16 +14,11 @@ function doors(room: number): [number, number][] {
     return edges.filter(e => e.targetMap === room && e.tileX > 0).map(e => [e.tileX * 8, e.tileY * 8]);
 }
 
-/** The nodes of the picture he gets to. Walking onto a tile puts him on its plane, unless it is open to both (docs/renderer/terraces.md). */
+/** The room's cells as the game's rules for levels want them. */
+export const gridOf = (m: Body['map']): Grid => ({ cw: m.w / 4, ch: m.h / 4, words: m.words });
+/** The nodes of the picture he gets to, a bit for each plane he can be on there. */
 export function flood(m: Body['map'], from: [number, number][]): Uint8Array {
-    const { w, h, words } = m, cw = w / 4, on = new Uint8Array(w * h), todo: [number, number][] = [], word = (i: number): number => words[(Math.floor(i / w) >> 2) * cw + (i % w >> 2)];
-    const enter = (i: number, plane: number): void => {
-        const v = word(i);
-        if (closed(v, plane, (i % w & 3) * NODE + 2, (Math.floor(i / w) & 3) * NODE + 2)) return;
-        const now = v & 0x40 ? plane : v >> 4 & 3;
-        if (on[i] >> now & 1) return;
-        on[i] |= 1 << now, todo.push([i, now]);
-    };
+    const { w, h } = m, starts: [number, Level][] = [];
     for (const [x, y] of from) {
         // A door puts him beside the floor now and then, and he walks in: the nearest open spots.
         let best = 1e9;
@@ -34,19 +29,19 @@ export function flood(m: Body['map'], from: [number, number][]): Uint8Array {
             if (far < best) near.length = 0, best = far;
             near.push(at);
         }
-        for (const at of near) for (let p = 0; p < 4; p++) enter(at, p);
+        for (const at of near) for (let p = 0; p < 4; p++) starts.push([at, p]);
     }
-    for (let k = 0; k < todo.length; k++) { const [i, p] = todo[k], x = i % w; for (const o of [x ? i - 1 : -1, x + 1 < w ? i + 1 : -1, i - w, i + w]) if (o >= 0 && o < on.length) enter(o, p); }
-    return on;
+    return walk(gridOf(m), starts);
 }
 
 const kept = new WeakMap<Body, Uint8Array>();
+/** A bit for each plane somebody can be on, at each node. */
 export function gotTo(b: Body): Uint8Array {
     const old = kept.get(b);
     if (old) return old;
     const on = flood(b.map, [...doors(b.room), ...b.him[0] >= 0 ? [b.him] : []]), wide = (a: Uint8Array): number => a.reduce((n, v) => n + (v ? 1 : 0), 0), all = reachable(b.map);
     // No door known, or one that leads into a wall: then every large floor counts.
-    const got = wide(on) >= wide(all) * 0.05 ? on : all;
+    const got = wide(on) >= wide(all) * 0.05 ? on : all.map(v => v ? 15 : 0);
     kept.set(b, got);
     return got;
 }

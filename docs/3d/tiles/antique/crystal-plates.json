@@ -1,0 +1,21 @@
+{
+  "says": "A way of round plates of blue crystal, two by two tiles each, that float over an abyss; they are there only after a change, one walks from one to the next",
+  "is": "ground",
+  "material": "crystal",
+  "use": "bridge",
+  "form": "top",
+  "widget": "crystal way",
+  "with": ["cave/chasm-wall","antique/broken-edge"],
+  "biomes": ["forest","desert","indoor"],
+  "rooms": "05 06 24 29 2d",
+  "tiles": {
+    "1b8fbde6": {"says":"smaller plate, lower left, two points","no":[639],"game":"back layer, over people, open"},
+    "2e1119f9": {"says":"smaller plate, upper right","no":[633],"game":"back layer, over people, open"},
+    "8078934a": {"says":"larger plate with pointed corners, upper left","no":[622],"game":"back layer, over people, open"},
+    "ac543ea8": {"says":"larger plate, lower right","no":[628],"game":"back layer, over people, open"},
+    "bfc8a4bc": {"says":"smaller plate, upper left","no":[632],"game":"back layer, over people, open"},
+    "c5366c50": {"says":"smaller plate, lower right, one point","no":[640],"game":"back layer, over people, open"},
+    "dad9ac8a": {"says":"larger plate, upper right","no":[623],"game":"back layer, over people, open"},
+    "e3123b52": {"says":"larger plate, lower left, a splinter hanging from it","no":[627],"game":"back layer, over people, open"}
+  }
+}

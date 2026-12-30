@@ -1,0 +1,14 @@
+{
+  "says": "Where a clear blue lake grows shallow: the deep blue scatters into dots over the lighter water",
+  "is": "fixture",
+  "material": "water",
+  "use": "water",
+  "form": "water",
+  "with": ["coast/waterfall"],
+  "biomes": ["forest"],
+  "rooms": "6b",
+  "tiles": {
+    "582d5ffc": {"says":"dots of deep blue, dense at one side","no":[6426],"game":"front layer, over people, shut","beside":["9d796f19"]},
+    "9d796f19": {"says":"dots of deep blue, only a few along one side","no":[6428],"game":"front layer, over people, shut","beside":["582d5ffc"]}
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "says": "A gate of thin upright iron bars with spear points, held by crossbars, in an arch of a castle's wall",
+  "is": "fixture",
+  "material": "metal",
+  "use": "door",
+  "form": "lattice",
+  "widget": "barred gate",
+  "with": ["keep/door-arch"],
+  "biomes": ["indoor","town"],
+  "rooms": "2c 55 56 57 5d 5e 7c",
+  "tiles": {
+    "45380ff6": {"says":"dark groove in the floor into which the gate sinks, paving before and behind it","is":"ground","material":"stone","use":"floor","form":"level","no":[5481],"game":"back layer, cut across"},
+    "4a29d0e5": {"says":"two bars and a crossbar","no":[3727],"game":"front layer, hides people, open and shut","beside":["eb7c8dc5"]},
+    "529f243f": {"says":"spear points of two bars, the gate half sunk into the floor","no":[3722],"game":"front layer, hides people, open and shut"},
+    "e4b94db3": {"says":"spear points of two bars, one higher than the other","no":[3721],"game":"front layer, hides people, open and shut"},
+    "eb7c8dc5": {"says":"lowest ends of two bars, open below","no":[3723],"game":"front layer, people stand before it, cut across","beside":["6ebe8647","4a29d0e5"]}
+  }
+}

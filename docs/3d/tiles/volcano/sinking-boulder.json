@@ -1,0 +1,25 @@
+{
+  "says": "A round black boulder as large as two tiles that has fallen into the lava and glows from below; it sinks until only its crown shows, then the lava around it cools to black crust with cracks",
+  "is": "fixture",
+  "material": "rock",
+  "use": "rubble",
+  "form": "ball",
+  "widget": "boulder",
+  "with": ["volcano/lava","volcano/glowing-crust"],
+  "biomes": ["volcano"],
+  "rooms": "3b",
+  "tiles": {
+    "32d78999": {"says":"half sunk, lower right, bright lava at its rim","no":[4409],"game":"back layer, shut"},
+    "412739ed": {"says":"whole boulder, upper right, an edge glowing","no":[4396],"game":"front layer, shut"},
+    "70fef1b2": {"says":"half sunk, upper right","no":[4405],"game":"back layer, shut"},
+    "79c91dec": {"says":"whole boulder, lower right, glowing from below, bright lava at its rim","no":[4401],"game":"back layer, shut"},
+    "9d07f141": {"says":"cooled crust with glowing cracks, the crown of the boulder beginning below, right","is":"ground","use":"floor","form":"level","no":[4403],"game":"back layer, open and shut"},
+    "a0bd91d2": {"says":"half sunk, upper left","no":[4404],"game":"back layer, shut"},
+    "b116ec35": {"says":"whole boulder, lower left, glowing from below, bright lava at its rim","no":[4400],"game":"back layer, shut"},
+    "b18a88c5": {"says":"cooled crust with glowing cracks, the crown of the boulder beginning below, left","is":"ground","use":"floor","form":"level","no":[4402],"game":"back layer, open and shut"},
+    "cf401c13": {"says":"crown of the boulder level with the crust around it, left","is":"ground","use":"floor","form":"level","no":[4406],"game":"back layer, open and shut"},
+    "eb4f9d0f": {"says":"crown of the boulder level with the crust around it, right","is":"ground","use":"floor","form":"level","no":[4407],"game":"back layer, open and shut"},
+    "ef61bbdf": {"says":"half sunk, lower left, bright lava at its rim","no":[4408],"game":"back layer, shut"},
+    "f1996811": {"says":"whole boulder, upper left","no":[4395],"game":"front layer, shut"}
+  }
+}

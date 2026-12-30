@@ -1,0 +1,16 @@
+{
+  "says": "Thick round pillar at each side of a gate in the pyramid's mazes, one tile wide and three high: a fluted neck below the lintel, a dark brown swelling shaft, a square foot",
+  "is": "fixture",
+  "material": "stone",
+  "use": "support",
+  "form": "round",
+  "widget": "gate",
+  "with": ["antique/spiked-coping","keep/spear-gate","antique/bricked-gate"],
+  "biomes": ["indoor"],
+  "rooms": "55 56 57",
+  "tiles": {
+    "05ec4632": {"says":"swelling shaft","no":[5514],"game":"front layer, hides people, shut","beside":["3f6cee86","6ebe8647"]},
+    "3f6cee86": {"says":"fluted neck, the shaft begins","no":[5508],"game":"front layer, hides people, shut","beside":["05ec4632"]},
+    "6ebe8647": {"says":"rounded lower end of the shaft on its square foot","form":"round, box","no":[5522],"game":"front layer, shut","beside":["05ec4632","eb7c8dc5"]}
+  }
+}

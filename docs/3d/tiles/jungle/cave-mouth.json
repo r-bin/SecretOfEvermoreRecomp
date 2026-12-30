@@ -1,0 +1,28 @@
+{
+  "says": "The mouth of a cave in grey rock, four tiles wide: rounded posts of rock, a lintel, black-brown inside, level ground running in",
+  "is": "ground",
+  "material": "rock",
+  "use": "door",
+  "form": "opening",
+  "widget": "cave mouth",
+  "with": ["jungle/grey-cliff"],
+  "biomes": ["jungle","desert","swamp"],
+  "rooms": "41 59 67 69",
+  "tiles": {
+    "1f9a314e": {"says":"earth in the mouth, darker towards the inside, left","material":"earth","use":"floor","form":"level","no":[4715],"game":"back layer, open","beside":["9f6790d9","5176d276"]},
+    "220151de": {"says":"foot of the right post, rounded, on earth","form":"cliff, level","no":[4717],"game":"back layer, cut across","beside":["5176d276"]},
+    "23a564e5": {"says":"dark inside, further down where one walks in","no":[4710],"game":"back layer, cut across","beside":["b156f322","8c5328be","730c53d6"]},
+    "27065960": {"says":"lower end of the hanging fold of rock at the right post, rounded, on the front layer","form":"cliff","no":[5671],"game":"front layer, people stand before it, open and shut","beside":["c6c30601","dc60069c"]},
+    "4cb5ff83": {"says":"left post, upper part, lit rock","form":"cliff","no":[4704],"game":"both layers, shut","beside":["730c53d6","b156f322"]},
+    "5176d276": {"says":"earth in the mouth, darker towards the inside, right","material":"earth","use":"floor","form":"level","no":[4716],"game":"back layer, open","beside":["1f9a314e","220151de"]},
+    "730c53d6": {"says":"left post, lower part","form":"cliff","no":[4709],"game":"both layers, shut","beside":["4cb5ff83","23a564e5","d2b26c19"]},
+    "84dc92ce": {"says":"dark inside below the lintel, right","no":[4706],"game":"back layer, shut","beside":["b156f322","8c5328be","e7779f94"]},
+    "8c5328be": {"says":"dark inside, further down where one walks in","no":[4711],"game":"back layer, cut across","beside":["84dc92ce","23a564e5","dc60069c"]},
+    "9f6790d9": {"says":"foot of the left post on earth","form":"cliff, level","no":[4714],"game":"back layer, cut across","beside":["1f9a314e"]},
+    "b156f322": {"says":"dark inside below the lintel, left","no":[4705],"game":"back layer, shut","beside":["84dc92ce","23a564e5","4cb5ff83"]},
+    "c6c30601": {"says":"sill: pale rim of the floor, right end, on the front layer","use":"edge","form":"level","no":[5670],"game":"front layer, hides people here and there, open","beside":["ec5f927e","27065960"]},
+    "d2b26c19": {"says":"sill: foot of the left post over the floor, on the front layer","use":"edge","form":"level","no":[5666],"game":"front layer, people stand before it, cut across","beside":["ec5f927e","730c53d6"]},
+    "dc60069c": {"says":"right post, a hanging fold of rock","form":"cliff","no":[4712],"game":"both layers, shut","beside":["e7779f94","8c5328be","27065960"]},
+    "ec5f927e": {"says":"sill: pale rim of the floor, middle, on the front layer","use":"edge","form":"level","no":[5667],"game":"front layer, hides people here and there, open","beside":["d2b26c19","c6c30601"]}
+  }
+}

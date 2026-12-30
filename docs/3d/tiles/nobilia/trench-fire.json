@@ -1,0 +1,23 @@
+{
+  "says": "Fire that burns in the trench round the ring, up to four tiles high: orange tongues, a pale yellow heart, dark embers at its foot; in houses the same flames burn in a fireplace",
+  "is": "fixture",
+  "material": "fire",
+  "use": "light",
+  "form": "card",
+  "with": ["nobilia/trench-wall","nobilia/iron-spikes","keep/fireplace"],
+  "biomes": ["town"],
+  "rooms": "11 1d 78",
+  "tiles": {
+    "0de4e29c": {"says":"small low tongues before the bricks","no":[1963],"game":"back layer, shut, moves","beside":["db647d21","d0b05a5a","76e6ddc5"]},
+    "177931f5": {"says":"pale fire on one side, orange on the other","no":[2931],"game":"back layer, shut","beside":["e40a6ba1","518e71d1","464dcd1b","b98f940d"]},
+    "3aaba539": {"says":"foot of the fire: embers with pale gaps","no":[2937],"game":"back layer, shut","beside":["e40a6ba1","464dcd1b","177931f5"]},
+    "464dcd1b": {"says":"pale heart of the fire, orange at its lower edge","no":[2929],"game":"back layer, shut","beside":["b98f940d","3aaba539","789ee980","177931f5"]},
+    "518e71d1": {"says":"orange tongues at one side of the pale heart","no":[2939],"game":"back layer, shut","beside":["177931f5","1a5681a2","e40a6ba1"]},
+    "789ee980": {"says":"broad tongues, pale below, bricks in the gaps","no":[1956],"game":"back layer, shut","beside":["464dcd1b","76e6ddc5","8b9753c5"]},
+    "b98f940d": {"says":"pale heart of the fire, two orange dots below","no":[2930],"game":"back layer, shut","beside":["464dcd1b","e40a6ba1","c02592b1","177931f5"]},
+    "c02592b1": {"says":"pale heart of the fire, one orange tip above","no":[2925],"game":"back layer, shut","beside":["b98f940d"]},
+    "d0b05a5a": {"says":"pale heart of the fire, an orange corner","no":[2923],"game":"back layer, shut","beside":["0de4e29c"]},
+    "db647d21": {"says":"a narrow tall tongue before the bricks","no":[1962],"game":"back layer, shut, moves","beside":["0de4e29c","76e6ddc5"]},
+    "e40a6ba1": {"says":"foot of the fire: embers, dark red and orange","no":[2938],"game":"back layer, shut","beside":["177931f5","3aaba539","b98f940d","518e71d1"]}
+  }
+}

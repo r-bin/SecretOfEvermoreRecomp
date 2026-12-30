@@ -1,0 +1,19 @@
+{
+  "says": "Two thick pale posts, five tiles high, on both banks of a river, and the rope stretched between their heads high over path and water",
+  "is": "fixture",
+  "material": "wood",
+  "use": "support",
+  "form": "round",
+  "widget": "rope between two posts",
+  "with": ["desert/sand-floor","coast/blue-water"],
+  "biomes": ["forest"],
+  "rooms": "07",
+  "tiles": {
+    "098f9765": {"says":"the rope, straight; whoever walks below it is crossed by it","material":"rope","form":"hang","is":"canopy","no":[900],"game":"front layer, hides people, open and shut"},
+    "7e0e6e0e": {"says":"foot of the shaft, rounded","no":[891],"game":"front layer, shut","beside":["b1340036"]},
+    "aefc9658": {"says":"shaft with a ring of golden brown metal","no":[889],"game":"front layer, open and shut","beside":["b1340036"]},
+    "b1340036": {"says":"shaft, pale bark with small knots","no":[890],"game":"front layer, open and shut","beside":["aefc9658","c6290574","7e0e6e0e"]},
+    "c6290574": {"says":"head of the post, pale and cut off level, ragged bark below it","no":[888],"game":"front layer, shut","beside":["d8e670e3","b1340036"]},
+    "d8e670e3": {"says":"end of the rope, sagging down from the post","material":"rope","form":"hang","is":"canopy","no":[897],"game":"front layer, over people, shut","beside":["c6290574"]}
+  }
+}

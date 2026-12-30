@@ -1,0 +1,30 @@
+{
+  "says": "Short dull green grass of the dark wood, strewn with light tips and small flowers; clearings and strips along the path",
+  "is": "ground",
+  "material": "grass",
+  "use": "floor",
+  "form": "level",
+  "with": ["woods/pebble-path","woods/dark-undergrowth"],
+  "biomes": ["forest","scaffold","swamp"],
+  "rooms": "13 1f 20 21 22 37 40",
+  "tiles": {
+    "00526f7d": {"says":"a tip of the path from below","use":"edge","no":[2207],"game":"back layer, open"},
+    "0876733a": {"says":"a few violet flowers along the top","no":[3142],"game":"back layer, open and shut","beside":["82c3faa2"]},
+    "0a65c8c2": {"says":"two large white flowers","no":[3136],"game":"back layer, open"},
+    "24628ce5": {"says":"a few small violet flowers","no":[3140],"game":"back layer, open","beside":["8ac6f264","edd2661a"]},
+    "3cb515d6": {"says":"the path round one lower corner","use":"edge","no":[2191],"game":"back layer, open","beside":["e556e01c"]},
+    "3d7c7a04": {"says":"a rounded end of the path at one side","use":"edge","no":[3162],"game":"back layer, open","beside":["09a3eb63"]},
+    "5529e9f4": {"says":"the path along the lower edge","use":"edge","no":[2200],"game":"back layer, open","beside":["d5c64196"]},
+    "77983dd7": {"says":"a slanting row of violet flowers","no":[2175],"game":"back layer, open and shut","beside":["ccbe8919"]},
+    "82c3faa2": {"says":"a tuft of orange blades","no":[3141],"game":"back layer, open","beside":["0876733a"]},
+    "8ac6f264": {"says":"many small violet and white flowers","no":[3139],"game":"back layer, open","beside":["24628ce5","edd2661a"]},
+    "90cfbdca": {"says":"the path begins in a flat bow below","use":"edge","no":[2197],"game":"back layer, open and shut","beside":["1ca7e1da"]},
+    "b2675c6f": {"says":"the path at one side in a bow","use":"edge","no":[2208],"game":"back layer, open","beside":["f6d255f9"]},
+    "be81a0db": {"says":"many white and orange flowers","no":[3137],"game":"back layer, open and shut"},
+    "bfc42570": {"says":"the path rising in one lower corner","use":"edge","no":[2196],"game":"back layer, open","beside":["e556e01c"]},
+    "ccbe8919": {"says":"a row of violet flowers along the top","no":[3143],"game":"back layer, open and shut","beside":["77983dd7"]},
+    "d5c64196": {"says":"the path in one lower corner","use":"edge","no":[2199],"game":"back layer, open","beside":["5529e9f4"]},
+    "edd2661a": {"says":"plain, single light tips","no":[2168],"game":"back layer, open and shut","beside":["8ac6f264","24628ce5"]},
+    "f6d255f9": {"says":"the path at one side, its soft violet border","use":"edge","no":[2202],"game":"back layer, open","beside":["b2675c6f"]}
+  }
+}

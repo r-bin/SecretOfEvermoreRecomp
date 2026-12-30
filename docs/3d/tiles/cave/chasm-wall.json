@@ -1,0 +1,23 @@
+{
+  "says": "Rough rock with slanting ledges and streaks, the wall of a chasm, darker the deeper it goes",
+  "is": "ground",
+  "material": "rock",
+  "use": "wall",
+  "form": "cliff",
+  "biomes": ["forest","garden","desert","coast","cave","indoor","scaffold"],
+  "rooms": "05 06 19 1a 24 28 2c 4f 6b 76 7a",
+  "tiles": {
+    "07b1ddad": {"says":"last dark streaks, ending in spikes over the black","form":"cliff, hole","no":[730],"game":"both layers, open and shut","beside":["48adc278"]},
+    "2237837d": {"says":"brown rock with a light ledge, dark at its foot","no":[2642],"game":"back layer, shut","beside":["e902220b","46cf6f95"]},
+    "46cf6f95": {"says":"last brown streaks, ending in spikes over the black","form":"cliff, hole","no":[2647],"game":"back layer, shut","beside":["2237837d"]},
+    "48adc278": {"says":"dark upright streaks, denser","no":[722],"game":"back layer, open and shut","beside":["e73a2c82","07b1ddad","ddf6193a"]},
+    "618f5385": {"says":"a pale slab jutting out at the foot of a waterfall","no":[6414],"game":"back layer, over people, shut"},
+    "6ce736b6": {"says":"a slanting ledge","no":[704],"game":"back layer, open and shut","beside":["a12a54e7"]},
+    "72293f6f": {"says":"upright folds, turning dark","no":[715],"game":"back layer, open and shut","beside":["e73a2c82"]},
+    "9f9b7e29": {"says":"almost black, no drawing: the rock where no light reaches it, and dark ground behind a waterfall","use":"void","form":"hole","no":[6416],"game":"both layers, open and shut"},
+    "a12a54e7": {"says":"upright streaks","no":[707],"game":"back layer, open and shut","beside":["6ce736b6"]},
+    "ddf6193a": {"says":"dark upright streaks","no":[723,862],"game":"back layer, open and shut","beside":["48adc278"]},
+    "e73a2c82": {"says":"upright folds slanting to the right, turning dark","no":[714],"game":"both layers, open and shut","beside":["48adc278","72293f6f"]},
+    "e902220b": {"says":"last dark streaks, ending in longer spikes over the black","form":"cliff, hole","no":[868],"game":"back layer, shut","beside":["2237837d"]}
+  }
+}

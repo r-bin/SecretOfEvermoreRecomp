@@ -1,0 +1,28 @@
+{
+  "says": "A tussock of dark sedge standing in the water, its blades arching to all sides, brown cattails on thin stalks above it",
+  "is": "decoration",
+  "material": "leaves",
+  "use": "undergrowth",
+  "form": "card",
+  "widget": "reeds",
+  "with": ["swamp/water"],
+  "biomes": ["swamp"],
+  "rooms": "01 40 65 66",
+  "tiles": {
+    "037791d8": {"says":"narrow tussock one tile wide, upper half","no":[146],"game":"front layer, hides people, shut","beside":["bb8da8bb"]},
+    "11ecfc2d": {"says":"tussock, one half, its foot in the water","no":[140],"game":"front layer, over people, shut","beside":["a7a8ff9a","d4c1efd3"]},
+    "35e55404": {"says":"heads of two cattails, leaning outward","no":[141],"game":"front layer, hides people, shut","beside":["ba1889c9","64c9e6d6"]},
+    "47c0961d": {"says":"wide tussock, lower half, right, rings of water at its foot","no":[155],"game":"front layer, hides people, shut","beside":["dfe2dfde","d373ed65"]},
+    "64c9e6d6": {"says":"wide tussock, upper half, left, long arching blades","no":[148],"game":"front layer, hides people, shut","beside":["d373ed65","dfe2dfde","35e55404"]},
+    "83bc07c3": {"says":"heads of two cattails","no":[125],"game":"front layer, over people, shut","beside":["a7a8ff9a","8a75c6f3"]},
+    "84123a32": {"says":"small tussock, whole, rings of water at its foot","no":[147],"game":"front layer, over people, shut"},
+    "8a75c6f3": {"says":"head of one cattail, leaning","no":[124],"game":"front layer, over people, shut","beside":["83bc07c3","c886f122"]},
+    "a7a8ff9a": {"says":"tussock, one half, arching blades","no":[132],"game":"front layer, over people, shut","beside":["11ecfc2d","83bc07c3","c886f122"]},
+    "ba1889c9": {"says":"head of one cattail on a long slanting stalk","no":[142],"game":"front layer, hides people, shut","beside":["35e55404","dfe2dfde"]},
+    "bb8da8bb": {"says":"narrow tussock one tile wide, its thick foot in a ring of water","no":[153],"game":"front layer, hides people, shut","beside":["037791d8"]},
+    "c886f122": {"says":"tussock, upper outer corner, one arching blade, a bent stalk above","no":[131],"game":"front layer, over people, shut","beside":["d4c1efd3","a7a8ff9a","8a75c6f3"]},
+    "d373ed65": {"says":"wide tussock, lower half, left, rings of water at its foot","no":[154],"game":"front layer, hides people, shut","beside":["64c9e6d6","47c0961d"]},
+    "d4c1efd3": {"says":"tussock, lower outer corner, its foot in a ring of water","no":[139],"game":"front layer, over people, shut","beside":["c886f122","11ecfc2d"]},
+    "dfe2dfde": {"says":"wide tussock, upper half, right, long arching blades","no":[149],"game":"front layer, hides people, shut","beside":["47c0961d","64c9e6d6","ba1889c9"]}
+  }
+}

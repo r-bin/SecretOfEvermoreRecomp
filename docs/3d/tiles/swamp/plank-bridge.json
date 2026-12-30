@@ -1,0 +1,21 @@
+{
+  "says": "A bridge of rough poles on two long beams, tied with rope, high above water and paths; one walks on it, and people below pass under it",
+  "is": "ground",
+  "material": "wood",
+  "use": "bridge",
+  "form": "top",
+  "widget": "bridge",
+  "with": ["swamp/bridge-post","swamp/nest-platform","swamp/plank-stair","swamp/grass-floor"],
+  "biomes": ["swamp"],
+  "rooms": "01 40 65 66",
+  "tiles": {
+    "0570117e": {"says":"thick pole with a knot, the other beam","no":[126],"game":"front layer, people stand before it, open","beside":["e7d6a8d0","4e8d53a3","1a9ceb93"]},
+    "1a9ceb93": {"says":"slanting poles meeting in a knot, the other beam","no":[113],"game":"front layer, people stand before it, open","beside":["8f5c8b86","6b5a8cd8","0570117e"]},
+    "4e8d53a3": {"says":"thick pole at the beam","no":[119],"game":"front layer, people stand before it, open","beside":["a076a396","0570117e","8f5c8b86"]},
+    "6b5a8cd8": {"says":"slanting pole reaching the other beam","no":[112],"game":"front layer, people stand before it, open","beside":["1a9ceb93","f6670f87","e7d6a8d0"]},
+    "8f5c8b86": {"says":"slanting and straight pole, tied to the beam","no":[107],"game":"front layer, people stand before it, open","beside":["1a9ceb93","f6670f87","4e8d53a3"]},
+    "a076a396": {"says":"two straight poles, one tied to the beam","no":[120],"game":"front layer, people stand before it, open","beside":["4e8d53a3","e7d6a8d0","f6670f87"]},
+    "e7d6a8d0": {"says":"two straight poles, the other beam","no":[127],"game":"front layer, people stand before it, open","beside":["0570117e","a076a396","6b5a8cd8"]},
+    "f6670f87": {"says":"straight and slanting pole at the beam","no":[106],"game":"front layer, people stand before it, open","beside":["8f5c8b86","6b5a8cd8","a076a396"]}
+  }
+}

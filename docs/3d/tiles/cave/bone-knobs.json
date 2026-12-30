@@ -1,0 +1,16 @@
+{
+  "says": "Small round grey knobs on the floor of bone, singly or three together",
+  "is": "decoration",
+  "material": "bone",
+  "use": "ornament",
+  "form": "ball",
+  "with": ["cave/bone-floor"],
+  "biomes": ["cave","scaffold"],
+  "rooms": "16 18",
+  "tiles": {
+    "46465dd2": {"says":"three knobs together","no":[2278],"game":"front layer, people stand before it, open"},
+    "b96642cf": {"says":"one knob in the lower half of the tile","no":[2279],"game":"front layer, hides people here and there, open and shut"},
+    "dfc10b61": {"says":"one knob, only its upper part","no":[2446],"game":"front layer, people stand before it, open and shut"},
+    "e5dbea33": {"says":"one knob in the lower half of the tile, at one side","no":[2286],"game":"front layer, people stand before it, open"}
+  }
+}

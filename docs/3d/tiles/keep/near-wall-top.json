@@ -1,0 +1,16 @@
+{
+  "says": "Top of the southern wall, seen from inside the room: a pale edge where the floor ends, then darkness; it hides the feet of who stands there",
+  "is": "ground",
+  "material": "stone",
+  "use": "wall top",
+  "form": "top",
+  "with": ["keep/stone-floor","keep/dark-rim"],
+  "biomes": ["indoor","town"],
+  "rooms": "0d 0e 0f 11 14 39 5e 60 6e 6f 71 72 75 77 78",
+  "tiles": {
+    "1c2db0ad": {"says":"outer corner: a pale edge along the top and down one side, darkness inside","no":[2213],"game":"both layers, over people, shut"},
+    "327a5994": {"says":"straight pale edge, darkness below","no":[1741],"game":"both layers, hides people, open and shut"},
+    "77bff1e2": {"says":"edge that runs aslant, floor on one side, darkness on the other","no":[1787],"game":"front layer, hides people, open","beside":["aa1c69c5"]},
+    "aa1c69c5": {"says":"corner of the edge, nearly all darkness","no":[1789],"game":"both layers, hides people, open and shut","beside":["77bff1e2"]}
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "says": "A round dark pot, two by two tiles, with a shining domed lid held by two curved clasps; something green glows along the rim",
+  "is": "decoration",
+  "material": "metal",
+  "use": "container",
+  "form": "ball",
+  "widget": "green pot",
+  "biomes": ["cave"],
+  "rooms": "30 64",
+  "tiles": {
+    "1677dfe9": {"says":"dark belly below the green rim, left half, gravel behind","no":[3844],"game":"back layer, open and shut","beside":["2f1cbc57","c7b38c59"]},
+    "16bea531": {"says":"belly on stones, right half","no":[6007],"game":"front layer, over people, shut","beside":["32958a3c","1b2f5480"]},
+    "1b2f5480": {"says":"lid with its clasp, right half","no":[3832],"game":"front layer, people stand before it, open and shut","beside":["cae5d193","16bea531","bea6bd19"]},
+    "2f1cbc57": {"says":"lid with its clasp, left half, gravel behind","no":[3840],"game":"back layer, open and shut","beside":["417b8bb8","1677dfe9"]},
+    "32958a3c": {"says":"belly on stones, left half","no":[6006],"game":"front layer, people stand before it, cut across","beside":["16bea531","cae5d193"]},
+    "417b8bb8": {"says":"lid with its clasp, right half, gravel behind","no":[3841],"game":"back layer, open and shut","beside":["2f1cbc57","c7b38c59"]},
+    "b99d7114": {"says":"dark belly below the green rim, right half","no":[3835],"game":"front layer, open and shut","beside":["bea6bd19","cae5d193"]},
+    "bea6bd19": {"says":"dark belly below the green rim, left half","no":[3836],"game":"front layer, open and shut","beside":["b99d7114","1b2f5480"]},
+    "c7b38c59": {"says":"dark belly below the green rim, right half, gravel behind","no":[3845],"game":"back layer, shut","beside":["417b8bb8","1677dfe9"]},
+    "cae5d193": {"says":"lid with its clasp, left half","no":[3831],"game":"front layer, over people, shut","beside":["1b2f5480","32958a3c","b99d7114"]}
+  }
+}

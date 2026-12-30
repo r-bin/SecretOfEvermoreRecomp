@@ -1,0 +1,22 @@
+{
+  "says": "A band of pale carved stone along the front of the balcony over the colonnade and round the plinths in the pools: scrolls between two mouldings",
+  "is": "ground",
+  "material": "stone",
+  "use": "edge",
+  "form": "wall",
+  "widget": "balcony front",
+  "with": ["nobilia/white-brick-top","nobilia/ram-head-column","nobilia/court-wall"],
+  "biomes": ["town"],
+  "rooms": "1c",
+  "tiles": {
+    "14b9d61e": {"says":"a short row of small pale teeth in the dark under the balcony","no":[2824],"game":"front layer, hides people, shut"},
+    "15d9e108": {"says":"signboard over the way in, more carved letters","use":"letters","form":"hang","is":"canopy","no":[2833],"game":"back layer, over people, open","beside":["88cbd097","ba3892be"]},
+    "478da7a4": {"says":"scrolls between a pale and a dark moulding","no":[2827],"game":"back layer, shut","beside":["ea2b2941","63f98a60","ed22a3ae","1a6d4dde"]},
+    "5451c35b": {"says":"signboard over the way in, its last carved letters","use":"letters","form":"hang","is":"canopy","no":[2835],"game":"back layer, over people, open","beside":["ba3892be","a6a3d660"]},
+    "88cbd097": {"says":"signboard over the way in, its first carved letters","use":"letters","form":"hang","is":"canopy","no":[2832],"game":"back layer, over people, open","beside":["cd68f36b","15d9e108"]},
+    "a6a3d660": {"says":"framed end of the signboard, right of the letters","no":[2838],"game":"back layer, over people, shut","beside":["5451c35b"]},
+    "ba3892be": {"says":"signboard over the way in, more carved letters","use":"letters","form":"hang","is":"canopy","no":[2834],"game":"back layer, over people, open","beside":["15d9e108","5451c35b"]},
+    "cd68f36b": {"says":"framed end of the signboard, left of the letters","no":[2831],"game":"back layer, over people, shut","beside":["88cbd097"]},
+    "ed22a3ae": {"says":"the band with a dark round hole in it, like a spout","no":[2826],"game":"back layer, shut","beside":["63f98a60","478da7a4","c55703d4","1a6d4dde"]}
+  }
+}

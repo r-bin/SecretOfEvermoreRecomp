@@ -1,0 +1,16 @@
+{
+  "says": "A white goat with a burning candle tied to its brow like a single horn, shown on a stage, painted",
+  "is": "sprite",
+  "material": "hide",
+  "use": "animal",
+  "form": "card",
+  "widget": "goat",
+  "with": ["keep/gathered-curtain"],
+  "biomes": ["indoor"],
+  "rooms": "63",
+  "tiles": {
+    "11e8ef37": {"says":"red beard, breast and forelegs, its shadow on the floor","no":[5998],"game":"front layer, shut"},
+    "8fcc778e": {"says":"candle, head and the back of the neck","no":[5997],"game":"both layers, shut"},
+    "ac66370b": {"says":"only the tip of the candle","no":[5993],"game":"front layer, over people, shut"}
+  }
+}

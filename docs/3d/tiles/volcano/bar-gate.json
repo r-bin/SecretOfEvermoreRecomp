@@ -1,0 +1,15 @@
+{
+  "says": "A gate of flat rusty bars, two upright and three across, points below, in a cave mouth two tiles wide; it is pulled up into the rock when somebody steps on the plate",
+  "is": "fixture",
+  "material": "metal",
+  "use": "door",
+  "form": "lattice",
+  "widget": "portcullis",
+  "with": ["volcano/rock-arch","volcano/insect-plate"],
+  "biomes": ["volcano"],
+  "rooms": "3e",
+  "tiles": {
+    "2213f906": {"says":"lowest crossbar, the upright bar ending below it in a point","no":[4506],"game":"both layers, hides people, open and shut","beside":["2554f308"]},
+    "2554f308": {"says":"upright bar with a crossbar over it, a stud on the crossing, the dark seen between","no":[4505],"game":"both layers, hides people, open and shut","beside":["2213f906"]}
+  }
+}

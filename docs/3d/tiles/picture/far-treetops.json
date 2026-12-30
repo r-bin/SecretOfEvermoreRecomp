@@ -1,0 +1,18 @@
+{
+  "says": "Hazy blue tops of a distant wood, band behind band, far below a castle's terrace",
+  "is": "ground",
+  "material": "leaves",
+  "use": "picture",
+  "form": "far",
+  "with": ["picture/sky"],
+  "biomes": ["scaffold","town"],
+  "rooms": "37 39",
+  "tiles": {
+    "7e28f389": {"says":"first rounded tops in the haze, a high one in the middle","no":[4257],"game":"back layer, shut","beside":["e439c8a8","b7e9f99f","8a1b7525"]},
+    "8a1b7525": {"says":"blue sky above the wood, streaks of pale haze below","material":"air","no":[4255],"game":"back layer, open and shut","beside":["b7e9f99f","7e28f389"]},
+    "b7e9f99f": {"says":"blue sky above the wood, the first streaks of haze","material":"air","no":[4256],"game":"back layer, open and shut","beside":["8a1b7525","7e28f389"]},
+    "dc2495d8": {"says":"rounded upper edge of the nearer band","no":[4352],"game":"back layer, shut","beside":["e14c8c22"]},
+    "e14c8c22": {"says":"rounded upper edge of the nearer band, the other half","no":[4353],"game":"back layer, shut","beside":["dc2495d8"]},
+    "e439c8a8": {"says":"first rounded tops in the haze, lower","no":[4258],"game":"back layer, open and shut","beside":["7e28f389"]}
+  }
+}

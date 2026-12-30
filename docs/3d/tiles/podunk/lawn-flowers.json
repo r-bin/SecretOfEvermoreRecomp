@@ -1,0 +1,17 @@
+{
+  "says": "Small white flowers in the lawn that let go of their seeds; the specks drift off",
+  "is": "ground",
+  "material": "leaves",
+  "use": "undergrowth",
+  "form": "level",
+  "with": ["podunk/lawn"],
+  "biomes": ["town"],
+  "rooms": "02 03",
+  "tiles": {
+    "22d079da": {"says":"blossoms with a cloud of specks around them","no":[488],"game":"front layer, open"},
+    "25eb92e4": {"says":"drifting specks, spread out","no":[486],"game":"front layer, open"},
+    "d53b813d": {"says":"drifting specks, close together","no":[485],"game":"front layer, open"},
+    "d54db342": {"says":"three small blossoms in the grass","no":[298],"game":"front layer, hides people here and there, open"},
+    "ee6bbe71": {"says":"last few drifting specks","no":[487],"game":"front layer, open"}
+  }
+}

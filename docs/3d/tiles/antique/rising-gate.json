@@ -1,0 +1,19 @@
+{
+  "says": "Gate of upright stone slabs under a beam with a row of triangles; it sinks into the floor to open. The same drawing stands for good before a long wall of skulls",
+  "is": "fixture",
+  "material": "stone",
+  "use": "door",
+  "form": "card",
+  "widget": "rising gate",
+  "with": ["antique/temple-wall","antique/relief-slab"],
+  "biomes": ["indoor"],
+  "rooms": "23 28 29 2d",
+  "tiles": {
+    "29ec12e0": {"says":"middle of a slab with a cross line, open on both sides","no":[3548],"game":"front layer, open and shut","beside":["5533e9b0","610f4714"]},
+    "3f1c3f3d": {"says":"gate sunk into the floor: only its lit triangles and the rail show, one walks over it","use":"edge","form":"level","no":[3268],"game":"front layer, open"},
+    "5533e9b0": {"says":"lower middle of a slab with a cross line, open on both sides","no":[3265],"game":"front layer, hides people, open and shut","beside":["dbced79d","29ec12e0"]},
+    "610f4714": {"says":"upper end of a slab, open on both sides","no":[3264],"game":"front layer, hides people, open and shut","beside":["29ec12e0","6d90ed10"]},
+    "6d90ed10": {"says":"beam on top with a triangle","no":[3261],"game":"both layers, hides people, open and shut","beside":["610f4714"]},
+    "dbced79d": {"says":"foot of a slab on the lower rail","no":[3269],"game":"front layer, open and shut","beside":["5533e9b0","37abe159"]}
+  }
+}

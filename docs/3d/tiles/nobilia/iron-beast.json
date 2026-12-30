@@ -1,0 +1,20 @@
+{
+  "says": "An iron machine shaped as a beast's head: a broad flat hat, a glowing lamp in the brow, burning eyes",
+  "is": "fixture",
+  "material": "metal",
+  "use": "machine",
+  "form": "round",
+  "widget": "iron beast",
+  "with": ["nobilia/pit"],
+  "biomes": ["town"],
+  "rooms": "09",
+  "tiles": {
+    "06d984d1": {"says":"burning eye, outer corner","material":"light","use":"light","no":[1269],"game":"front layer, people stand before it, open"},
+    "1f66cf91": {"says":"lamp in the brow, upper quarter","material":"light","use":"light","form":"ball","no":[1260],"game":"front layer, people stand before it, open"},
+    "2c7a04b9": {"says":"burning eye, inner half and the red slit","material":"light","use":"light","no":[1270],"game":"front layer, people stand before it, open"},
+    "a0444ca5": {"says":"lamp in the brow, lower quarter","material":"light","use":"light","form":"ball","no":[1265],"game":"front layer, people stand before it, open"},
+    "b5c8da3b": {"says":"flat top of the hat, scratches on it","form":"top","no":[1319],"game":"front layer, people stand before it, open"},
+    "d32ce777": {"says":"outermost edge of the hat, a few dots","form":"top","no":[1317],"game":"front layer, hides people, open"},
+    "d957593e": {"says":"flat top of the hat, rounded end","form":"top","no":[1318],"game":"front layer, people stand before it, open"}
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "says": "A sash window with a frame of toothed stones and a round head in a dark house front; curtains behind it, later a cold reflection",
+  "is": "ground",
+  "material": "glass",
+  "use": "window",
+  "form": "wall",
+  "widget": "window",
+  "with": ["podunk/shop-front"],
+  "biomes": ["town"],
+  "rooms": "31 32",
+  "tiles": {
+    "0d39bfe9": {"says":"panes: dark lower half, on the front layer","no":[4158],"game":"front layer, people stand before it, open","beside":["daaebf34","aa125244","55c01a95","d2533581"]},
+    "35b4f271": {"says":"frame of stones with the sill; its panes lie on the front layer","material":"stone","no":[4100],"game":"back layer, open","beside":["5277f927","41f36490"]},
+    "3f4e4515": {"says":"panes: upper half with a bright glint, on the front layer","no":[4151],"game":"front layer, people stand before it, open","beside":["daaebf34","aa125244"]},
+    "41f36490": {"says":"frame of stones with the sill, other side, a crack in the wall; its panes lie on the front layer","material":"stone","no":[4101],"game":"back layer, open","beside":["611b5889","35b4f271"]},
+    "42a61a43": {"says":"curtained: upper half of the frame, one side","no":[3935],"game":"back layer, open","beside":["4d85b39b","457afb31","d232b885"]},
+    "457afb31": {"says":"curtained: lower half with the sill, one side","no":[3941],"game":"back layer, open","beside":["42a61a43","64d28429","29536bdb","0cc121e6"]},
+    "4d85b39b": {"says":"curtained: upper half of the frame, other side","no":[3936],"game":"back layer, open","beside":["42a61a43","64d28429","71a00145","d6be6797"]},
+    "5277f927": {"says":"frame of stones, upper half; its panes lie on the front layer","material":"stone","no":[4098],"game":"back layer, open","beside":["611b5889","35b4f271"]},
+    "611b5889": {"says":"frame of stones, other upper half; its panes lie on the front layer","material":"stone","no":[4099],"game":"back layer, open","beside":["5277f927","41f36490"]},
+    "64d28429": {"says":"curtained: lower half with the sill, other side","no":[3942],"game":"back layer, open","beside":["4d85b39b","457afb31","a1a4c8e7","51d0bb67"]},
+    "742d1d8b": {"says":"half open: upper half, other side","no":[3939],"game":"back layer, open","beside":["d6be6797","8130cd39","e05a7c58"]},
+    "8130cd39": {"says":"half open: lower half, other side","no":[3945],"game":"back layer, open","beside":["93a39582","742d1d8b","11febb8f"]},
+    "93a39582": {"says":"half open: lower half, one side, a crack in the wall beside it","no":[3944],"game":"back layer, open","beside":["8130cd39","d6be6797","16921288","64d28429"]},
+    "aa125244": {"says":"panes: dark lower half, other side, on the front layer","no":[4159],"game":"front layer, people stand before it, open","beside":["3f4e4515","0d39bfe9","3edb546a","905fb360"]},
+    "d6be6797": {"says":"half open: upper half, one side","no":[3938],"game":"back layer, open","beside":["742d1d8b","93a39582","4d85b39b"]},
+    "daaebf34": {"says":"panes: upper half with a pale reflection, on the front layer","no":[4150],"game":"front layer, people stand before it, open","beside":["3f4e4515","0d39bfe9"]}
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "says": "Shore of a cave river: dark earth that ends with a brown rim, straight, on a slant or in points, clear blue water beside it",
+  "is": "ground",
+  "material": "earth",
+  "use": "edge",
+  "form": "level",
+  "with": ["coast/blue-river","woods/dark-earth"],
+  "biomes": ["cave"],
+  "rooms": "2e 4b",
+  "tiles": {
+    "164c9ca0": {"says":"side of the shore with a bay","no":[5145],"game":"back layer, cut across","beside":["9f110082"]},
+    "28a80508": {"says":"upright shore, water in a thin wavy strip","no":[3752],"game":"back layer, cut across"},
+    "523d5c20": {"says":"shore with a shallow bay","no":[5164],"game":"back layer, cut across","beside":["e5f02096"]},
+    "590ca855": {"says":"steep slant of a point, water beside it","no":[5151],"game":"back layer, cut across"},
+    "7cb54a6e": {"says":"straight shore, small lobes along the water","no":[5150],"game":"back layer, cut across"},
+    "9f110082": {"says":"side of the shore on a slant","no":[5152],"game":"back layer, cut across","beside":["164c9ca0"]},
+    "be094515": {"says":"shore on a slant, earth in one corner","no":[5220],"game":"back layer, cut across, moves","beside":["07d9b5c1","2a3f5988"]},
+    "da4a7715": {"says":"corner of the shore, mostly water","no":[5165],"game":"back layer, cut across"},
+    "e5f02096": {"says":"flat point of the shore, mostly water, the river growing deep","no":[5223],"game":"back layer, cut across, moves","beside":["523d5c20"]}
+  },
+  "frames": {
+    "0166f69c": "e5f02096",
+    "19630cf9": "e5f02096",
+    "1eb29042": "be094515",
+    "4ab5f3a3": "be094515"
+  }
+}

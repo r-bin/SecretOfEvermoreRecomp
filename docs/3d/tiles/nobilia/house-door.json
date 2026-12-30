@@ -1,0 +1,34 @@
+{
+  "says": "The door of a town house: dark red planks with two pale iron bands under a round arch, two tiles wide and three high; it swings in and leaves a dim passage open",
+  "is": "ground",
+  "material": "wood",
+  "use": "door",
+  "form": "opening",
+  "widget": "house door",
+  "with": ["nobilia/house-front"],
+  "biomes": ["scaffold","town"],
+  "rooms": "08 0a 37",
+  "tiles": {
+    "014081ae": {"says":"shut, middle right, the first iron band above","no":[1251],"game":"back layer, shut, moves","beside":["98dd1e6c","ea504ee3","85041c77"]},
+    "14f863ff": {"says":"open: the leaf on edge, lower end, lighter floor of the passage","no":[1256],"game":"back layer, open and shut, moves"},
+    "2825a9c7": {"says":"open: dim passage, middle","material":"nothing","no":[1253],"game":"back layer, open, moves"},
+    "41fd64ac": {"says":"corner of the arch over the door, grey stone, open below","material":"stone","form":"hang","is":"canopy","no":[1061],"game":"front layer, hides people, open and shut","beside":["d1065e05"]},
+    "494651cc": {"says":"shut, lower left, the second iron band above","no":[1254],"game":"back layer, shut, moves","beside":["ea504ee3","85041c77"]},
+    "85041c77": {"says":"shut, middle left, the first iron band above","no":[1248],"game":"back layer, shut, moves","beside":["b60aa1ff","014081ae","494651cc"]},
+    "90524ff1": {"says":"open: deep dark of the passage, upper part","material":"nothing","no":[1247],"game":"back layer, open and shut, moves"},
+    "98dd1e6c": {"says":"shut, upper right, in the shade of the arch","no":[1245],"game":"back layer, shut, moves","beside":["014081ae","b60aa1ff"]},
+    "b60aa1ff": {"says":"shut, upper left, in the shade of the arch","no":[1242],"game":"back layer, shut, moves","beside":["85041c77","98dd1e6c"]},
+    "c95fe551": {"says":"open: the leaf on edge, middle, dim passage beside it","no":[1250],"game":"back layer, open and shut, moves"},
+    "cfac566f": {"says":"open: the leaf swung in, seen on edge, upper end","no":[1244],"game":"back layer, open and shut, moves"},
+    "d1065e05": {"says":"jamb of the door, a narrow grey strip; whoever goes in is hidden by it","material":"stone","form":"wall","no":[1067],"game":"front layer, hides people, open and shut","beside":["41fd64ac"]},
+    "ea504ee3": {"says":"shut, lower right, the second iron band above","no":[1257],"game":"back layer, shut, moves","beside":["014081ae","494651cc"]},
+    "fac3fb7c": {"says":"open: floor of the passage, a little light on it","material":"earth","use":"floor","form":"level","no":[1258],"game":"back layer, open, moves"}
+  },
+  "frames": {
+    "30e3f41b": "014081ae",
+    "63f98a1c": "b60aa1ff",
+    "a1b1e189": "494651cc",
+    "af9c9a45": "85041c77",
+    "dbe6b825": "98dd1e6c"
+  }
+}

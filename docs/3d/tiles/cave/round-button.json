@@ -1,0 +1,15 @@
+{
+  "says": "A low round block of greenish stone in the floor, one tile wide, before a barred opening; it goes down when one steps on it",
+  "is": "ground",
+  "material": "stone",
+  "use": "machine",
+  "form": "box",
+  "widget": "button",
+  "with": ["nobilia/portcullis"],
+  "biomes": ["cave"],
+  "rooms": "74",
+  "tiles": {
+    "329c9637": {"says":"the block up: round worn top, its dark front below","no":[6581],"game":"front layer, people stand before it, open"},
+    "9cb91794": {"says":"the block pressed down, only its rim round it","form":"level","no":[6580],"game":"front layer, open"}
+  }
+}

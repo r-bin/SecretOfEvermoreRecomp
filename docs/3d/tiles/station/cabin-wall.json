@@ -1,0 +1,26 @@
+{
+  "says": "Inner wall of a cabin on legs: smooth plates of blue-grey metal with rivets along their seams, slanting at the corners, a pale rolled rim on top and a pale post at its end",
+  "is": "ground",
+  "material": "metal",
+  "use": "wall",
+  "form": "wall",
+  "widget": "cabin on legs",
+  "with": ["station/cabin-front","station/plate-floor","station/iris-door"],
+  "biomes": ["scaffold"],
+  "rooms": "48 4a",
+  "tiles": {
+    "048b8300": {"says":"corner plate, upper row, rivets and seam at one side","no":[5007],"game":"back layer, shut","beside":["d1586524","73219a58","03c9937e"]},
+    "0debd5a1": {"says":"last tip of the slanting plate above the floor","no":[5015],"game":"front layer, cut across","beside":["295abf7e"]},
+    "11d3e56e": {"says":"corner plate, middle row, plain","no":[5010],"game":"back layer, shut","beside":["5cdc05c5","73219a58","d1586524"]},
+    "166dc595": {"says":"slanting corner plate, first tip of its rim, open above","use":"edge","no":[5002],"game":"front layer, shut","beside":["4099c1eb","3c1d1550"]},
+    "19218df9": {"says":"side wall seen edge on: only its narrow pale rim, the room open beside it","use":"edge","no":[5017],"game":"front layer, hides people, open and shut","beside":["587f5b8a","d4744fe8"]},
+    "295abf7e": {"says":"lower end of the slanting plate, cut off on a slant where the floor begins","no":[5014],"game":"front layer, cut across","beside":["0debd5a1"]},
+    "4099c1eb": {"says":"slanting corner plate, rim rising through the middle, open above","no":[5003],"game":"front layer, shut","beside":["166dc595","a16a1aee"]},
+    "5cdc05c5": {"says":"corner plate, middle row, a joint in the pale end post","no":[5009],"game":"back layer, shut","beside":["11d3e56e","d13279a0","b8d0ecc3"]},
+    "73219a58": {"says":"corner plate, middle row, rivets and seam at one side","no":[5011],"game":"back layer, shut","beside":["11d3e56e","048b8300"]},
+    "a16a1aee": {"says":"slanting corner plate, rim at its upper end, rivets at the seam","no":[5004],"game":"front layer, shut","beside":["4099c1eb"]},
+    "b8d0ecc3": {"says":"corner plate, upper row, the pale end post with its rounded head","no":[5005],"game":"back layer, shut","beside":["d1586524","5cdc05c5"]},
+    "d13279a0": {"says":"corner plate, lower row, foot of the pale end post, shade beside it","no":[5013],"game":"back layer, shut","beside":["5cdc05c5"]},
+    "d1586524": {"says":"corner plate, upper row, plain","no":[5006],"game":"back layer, shut","beside":["b8d0ecc3","048b8300","11d3e56e","b3435c9a"]}
+  }
+}

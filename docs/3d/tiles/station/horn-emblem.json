@@ -1,0 +1,15 @@
+{
+  "says": "An emblem of pale metal on the walls of the control room, two by two tiles: two horns bent towards each other on crossed feet",
+  "is": "decoration",
+  "material": "metal",
+  "use": "ornament",
+  "form": "wall",
+  "widget": "emblem",
+  "with": ["station/riveted-wall"],
+  "biomes": ["indoor"],
+  "rooms": "45",
+  "tiles": {
+    "335d5f9d": {"says":"one horn, its upper half","no":[4865],"game":"front layer, shut","beside":["51df04f7"]},
+    "51df04f7": {"says":"root of the horn and a foot","no":[4870],"game":"front layer, shut","beside":["335d5f9d"]}
+  }
+}

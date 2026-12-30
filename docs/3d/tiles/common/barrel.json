@@ -1,0 +1,16 @@
+{
+  "says": "A small upright barrel of grey-brown staves with a round lid, one tile wide and nearly two high; people sit on them too",
+  "is": "decoration",
+  "material": "wood",
+  "use": "container",
+  "form": "round",
+  "widget": "barrel",
+  "biomes": ["cave","indoor","town","scaffold","coast"],
+  "rooms": "0c 0f 14 30 32 37 47 5e 60 68 71 72 74 7b 7c 7d",
+  "tiles": {
+    "1fef3074": {"says":"front edge of the lid, staves and lower hoop","no":[3877],"game":"front layer, shut","beside":["c5578e10"]},
+    "25469c12": {"says":"upper half: lid with its hoop, something light on it","no":[1722],"game":"front layer, open and shut","beside":["4507b70c"]},
+    "4507b70c": {"says":"lower half: staves and hoops","no":[1727],"game":"both layers, open and shut","beside":["25469c12"]},
+    "c5578e10": {"says":"upper half of the lid, the floor behind it","no":[3874],"game":"front layer, cut across","beside":["1fef3074"]}
+  }
+}

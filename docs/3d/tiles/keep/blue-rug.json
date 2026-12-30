@@ -1,0 +1,17 @@
+{
+  "says": "A dark blue rug with a pale blue border on the floor of a house, partly in the shade of a table",
+  "is": "decoration",
+  "material": "cloth",
+  "use": "floor",
+  "form": "level",
+  "widget": "rug",
+  "with": ["keep/board-floor"],
+  "biomes": ["indoor"],
+  "rooms": "7d",
+  "tiles": {
+    "6f63594e": {"says":"edge with its border","no":[6660],"game":"back layer, open and shut","beside":["c70a9310","b1e1a519"]},
+    "b1e1a519": {"says":"inside, the light beginning aslant","no":[6657],"game":"back layer, open","beside":["ce4da33b","6f63594e"]},
+    "c70a9310": {"says":"corner of the border","no":[6659],"game":"back layer, open and shut","beside":["6f63594e"]},
+    "ce4da33b": {"says":"inside in the shade, plain weave","no":[6658],"game":"back layer, shut","beside":["b1e1a519"]}
+  }
+}

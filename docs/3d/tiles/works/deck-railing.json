@@ -1,0 +1,17 @@
+{
+  "says": "Railing of the wreck's deck: short posts of orange wood with a slanting strut between them, one looks through",
+  "is": "fixture",
+  "material": "wood",
+  "use": "railing",
+  "form": "lattice",
+  "widget": "railing",
+  "with": ["works/ship-deck","ebon/stage-floor","ebon/pennants"],
+  "biomes": ["coast","town"],
+  "rooms": "62 68",
+  "tiles": {
+    "6df9a9e4": {"says":"post, slanting strut and lower rail; hides the feet of who stands behind it; in a town the same piece is a bracket that carries a string of flags","no":[5883],"game":"front layer, hides people, cut across","beside":["05c87339","95c2bd25"]},
+    "8fc0c545": {"says":"the same in the shade: narrow dark rail along one side, the edge of a deck or of a stage","no":[5928],"game":"front layer, open and shut"},
+    "95c2bd25": {"says":"upright post or rail alone, along one side; in a town the posts on a stage and the axle of a wagon","no":[5935],"game":"front layer, open and shut","beside":["6df9a9e4"]},
+    "9777a186": {"says":"only the upper end of the last post","no":[6242],"game":"front layer, open"}
+  }
+}

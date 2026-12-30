@@ -1,0 +1,19 @@
+{
+  "says": "An oval grey-green pod, three tiles high, wound round with thorny tendrils, that sits in the middle of the white spikes once the great insect is gone",
+  "is": "fixture",
+  "material": "chitin",
+  "use": "remains",
+  "form": "ball",
+  "widget": "spiny pod",
+  "with": ["cave/white-spikes"],
+  "biomes": ["cave"],
+  "rooms": "18",
+  "tiles": {
+    "1c410e0f": {"says":"lower left, tendrils like legs","no":[2504],"game":"front layer, over people, shut"},
+    "64c0f887": {"says":"upper left, thorns sticking out","no":[2492],"game":"front layer, over people, shut"},
+    "6d93037b": {"says":"lower right, tendrils like legs","no":[2505],"game":"front layer, over people, shut"},
+    "c93140a5": {"says":"middle, right half, dark tendrils","no":[2499],"game":"front layer, over people, shut"},
+    "e9a5a7e5": {"says":"middle, left half, a pale spot between tendrils","no":[2498],"game":"front layer, over people, shut"},
+    "f67f87fb": {"says":"upper right, thorns sticking out","no":[2493],"game":"front layer, over people, shut"}
+  }
+}

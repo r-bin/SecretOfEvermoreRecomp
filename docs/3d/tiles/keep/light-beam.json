@@ -1,0 +1,22 @@
+{
+  "says": "Coloured daylight that falls from a window down the wall and on the floor; only light, one walks through it",
+  "is": "decoration",
+  "material": "light",
+  "use": "light",
+  "form": "shade",
+  "widget": "light beam",
+  "with": ["keep/coloured-window","keep/window-niche"],
+  "biomes": ["indoor"],
+  "rooms": "0c 0e 0f 45 6f 71 72 75",
+  "tiles": {
+    "2d1ffc76": {"says":"ragged lower end of the broad beam on the floor","no":[1888],"game":"back layer, over people, open"},
+    "6ec921e5": {"says":"middle of the broad beam","no":[1884],"game":"back layer, over people, open and shut"},
+    "9de840f9": {"says":"side of a broad beam that widens, one half","no":[1708],"game":"both layers, over people, shut","beside":["d6c59afd","fed5dd0d"]},
+    "ce05060f": {"says":"upper end of the broad beam","no":[1882],"game":"back layer, over people, shut"},
+    "d6c59afd": {"says":"end of a broad beam, its rim in a bow, one half; in the station upside down and green, over a lit window","no":[1715],"game":"both layers, open and shut","beside":["9de840f9"]},
+    "dadebf69": {"says":"white daylight in the upper half of a small round-arched window, one colour","no":[1694],"game":"back layer, over people, shut","beside":["fed5dd0d"]},
+    "f19f7e45": {"says":"faint narrow beam before the wall","no":[1910],"game":"back layer, over people, open and shut","beside":["c777d429","f43c29d2","9dfa497d","f4c4d425"]},
+    "f4c4d425": {"says":"bright narrow beam on the floor","no":[1909],"game":"back layer, over people, open","beside":["f19f7e45"]},
+    "fed5dd0d": {"says":"white daylight in the lower half of the window, spreading below it","no":[1701],"game":"back layer, over people, shut","beside":["dadebf69","9de840f9"]}
+  }
+}

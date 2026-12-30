@@ -1,0 +1,18 @@
+{
+  "says": "Loose straw strewn over the paving of the market, single stalks or a thin heap; one walks over it",
+  "is": "decoration",
+  "material": "straw",
+  "use": "ornament",
+  "form": "level",
+  "with": ["nobilia/cobbles"],
+  "biomes": ["town"],
+  "rooms": "0a 1c 4e 62",
+  "tiles": {
+    "074c9847": {"says":"thin heap, one upper corner","no":[1376],"game":"front layer, open","beside":["67b6815c","8b388eb1"]},
+    "1d154662": {"says":"a few crossed stalks","no":[1385],"game":"front layer, open and shut"},
+    "67b6815c": {"says":"thin heap, other upper corner","no":[1377],"game":"front layer, open","beside":["074c9847","ab3cf72b"]},
+    "8b388eb1": {"says":"thin heap, one lower corner","no":[1382],"game":"front layer, open","beside":["ab3cf72b","074c9847"]},
+    "ab3cf72b": {"says":"thin heap, other lower corner","no":[1383],"game":"front layer, open","beside":["67b6815c","8b388eb1"]},
+    "bbdeda87": {"says":"three single stalks","no":[1370],"game":"front layer, open"}
+  }
+}

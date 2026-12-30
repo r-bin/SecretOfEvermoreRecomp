@@ -1,0 +1,21 @@
+{
+  "says": "A tall shutter of level pale slats in a dark riveted frame, two tiles wide, its upper corners cut off",
+  "is": "ground",
+  "material": "metal",
+  "use": "window",
+  "form": "wall",
+  "widget": "shutter",
+  "with": ["station/riveted-wall","station/bolted-plate"],
+  "biomes": ["indoor","picture"],
+  "rooms": "43 46 49 4a 61 7e",
+  "tiles": {
+    "074703d7": {"says":"slats, right side of the frame, below the corner","no":[4906],"game":"both layers, open and shut","beside":["2be868cc","79b6445e","8f7f3ea1"]},
+    "0c8fd803": {"says":"slats, left side of the frame","no":[4908],"game":"back layer, shut","beside":["2be868cc","79b6445e","641f994b"]},
+    "2be868cc": {"says":"slats, left side of the frame, below the corner","no":[4905],"game":"back layer, shut","beside":["0c8fd803","074703d7","4f882857"]},
+    "3b226f8f": {"says":"last slats and the frame below, right","no":[4778],"game":"both layers, open and shut","beside":["641f994b","79b6445e"]},
+    "4f882857": {"says":"upper left corner of the frame, the slats begin","no":[4767],"game":"back layer, shut","beside":["8f7f3ea1","2be868cc"]},
+    "641f994b": {"says":"last slats and the frame below, left","no":[4777],"game":"back layer, open and shut","beside":["3b226f8f","0c8fd803"]},
+    "79b6445e": {"says":"slats, right side of the frame","no":[4909],"game":"both layers, open and shut","beside":["0c8fd803","074703d7","3b226f8f"]},
+    "8f7f3ea1": {"says":"upper right corner of the frame, the slats begin","no":[4768],"game":"both layers, shut","beside":["4f882857","074703d7"]}
+  }
+}

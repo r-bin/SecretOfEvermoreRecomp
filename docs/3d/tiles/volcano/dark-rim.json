@@ -1,0 +1,17 @@
+{
+  "says": "The darkness round a cave of scaled rock, with the soft dim edge where the rock is cut off; it lies over the rim of the floor and half hides who steps there",
+  "is": "ground",
+  "material": "nothing",
+  "use": "void",
+  "form": "hole",
+  "with": ["volcano/scaled-cliff"],
+  "biomes": ["indoor","cave","volcano"],
+  "rooms": "12 35 3b 3c 3e 3f 79",
+  "tiles": {
+    "0bd19d23": {"says":"darkness below, the dim edge of the rock along the top, rising to one side","no":[2036],"game":"front layer, hides people, open and shut","beside":["d0657c01"]},
+    "59b43627": {"says":"darkness, an upright strip of dim rock along one side","no":[2027],"game":"front layer, hides people, open and shut"},
+    "74fcb3d5": {"says":"darkness, a trace of the edge in one upper corner","no":[2037],"game":"both layers, hides people, open and shut","beside":["e6958972"]},
+    "d0657c01": {"says":"darkness below, the dim edge of the rock along the top","no":[2035],"game":"front layer, hides people, open and shut","beside":["0bd19d23"]},
+    "e6958972": {"says":"darkness in one corner, the dim edge of the rock round it in a curve","no":[2028],"game":"front layer, hides people, open and shut","beside":["74fcb3d5"]}
+  }
+}

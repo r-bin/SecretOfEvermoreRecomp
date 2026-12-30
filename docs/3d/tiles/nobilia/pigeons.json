@@ -1,0 +1,22 @@
+{
+  "says": "White pigeons on roofs, walls and trees, painted; they move",
+  "is": "sprite",
+  "material": "flesh",
+  "use": "animal",
+  "form": "card",
+  "widget": "pigeon",
+  "biomes": ["town"],
+  "rooms": "08",
+  "tiles": {
+    "0e3150de": {"says":"a pigeon pecks, its tail raised","no":[1234],"game":"front layer, hides people, open and shut, moves"},
+    "1b1cc123": {"says":"a pigeon looks the other way","no":[1236],"game":"front layer, hides people, open and shut, moves"},
+    "639cb6fb": {"says":"two pigeons, one below the other","no":[1232],"game":"front layer, hides people, open and shut, moves"},
+    "94abb128": {"says":"a pigeon looks up","no":[1213],"game":"front layer, hides people, open and shut, moves"}
+  },
+  "frames": {
+    "0bba6988": "94abb128",
+    "0c7c7e15": "0e3150de",
+    "192f5463": "639cb6fb",
+    "a9f70423": "1b1cc123"
+  }
+}

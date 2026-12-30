@@ -9,6 +9,7 @@ enough to say: this is a box with upright walls, this is a slope, this thing sta
 | 2 | **Collision**: the game's own tiles on the 3D floor (`src/soe_maps3d_collision.c`) | `SOE_MAPS3D_COLLISION=on` | `--collision on` |
 | 3 | **Decoration**: normal, marked, hidden (`src/soe_maps3d_parts.c`) | `SOE_MAPS3D_DECORATION` | `--decoration hidden` |
 | 4 | **Widgets**: the same | `SOE_MAPS3D_WIDGETS` | `--widgets hidden` |
+| right of 0 | **Canopy**, what hangs over our heads: normal, see-through, hidden | `SOE_MAPS3D_CANOPY` | `--canopy hidden` |
 | 5 | Lines and surfaces over the art, by what each is taken for ([colours](world.md)) | `SOE_MAPS3D_VIEW=grid`, `shape` | `--view grid` |
 
 **To judge a room's shape:** skeleton with collision, decoration and widgets hidden. What is left is floors and walls. Then bring the widgets back: each is a body of its own on red tiles.
@@ -28,7 +29,8 @@ Surfaces are coloured by how they lie, whatever they are made of:
 | olive | 6 to 25° | gently uneven ground |
 | grey | level | floor; darker where nobody can walk, **black** on top of a wall |
 | **orange** | any | a widget |
-| **purple**, dark green | any | decoration; what hangs over our heads |
+| **purple** | any | decoration |
+| **turquoise**, seen through | any | canopy: what hangs over our heads. The ground beneath it shows as if it were not there |
 
 On every larger wall stand **two numbers: its height in pixels and its angle** (`96 90`). The walls of one room have one height or a reason.
 
@@ -70,8 +72,13 @@ is a wrong shape or a wrong height.
 | Part | What | Examples |
 |---|---|---|
 | **bone** | floors, walls, rock, stairs: the shape a room is judged by | |
-| **decoration** | adorns the room and stops nobody. Optional: the room is right without it | flowers, hides on the floor, cracks, pennants, leaves overhead |
+| **decoration** | adorns the room and stops nobody. Optional: the room is right without it | flowers, hides on the floor, cracks, pennants |
 | **widget** | stands in the room and stops one; often it has states | gourds (closed, opened), huts, columns, torches, tables, chairs, painted people and animals |
+| **canopy** | hangs over our heads: one walks beneath it and is hidden | tree crowns, leaves, awnings, arches |
+
+What is canopy stands in [docs/3d/tiles/](../3d/tiles/README.md), graphic by graphic; a front layer that scrolls by itself is canopy as a whole. Nothing is guessed:
+that something hangs in the air says little, a house's roof does too. The inside of many crowns is painted on the **back** layer behind an empty front tile, and counts as well. A crown marked in part has a graphic there that is
+described wrong: `node tools/renderer/tiles.mts <room>@<x>,<y>` names it, `tiles.mts say <hash> is=canopy use=canopy form=hang` corrects it, then `index` and a build. `review.mts` counts what is missed and what is taken for canopy and is none (rule `canopy`).
 
 How it is told: whoever builds a body says what it is (`M3dModel.now`: a gourd is a widget, a flower is not). A bump in the ground's own net is taken by its surface class, and collision decides: does it
 stop somebody who comes from a floor beside it, it is a widget, else decoration. In the described rooms ([faces.md](faces.md)) small bodies that touch nothing else are asked the same. Where that is wrong the room's folder says better:

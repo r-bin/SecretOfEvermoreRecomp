@@ -1,0 +1,16 @@
+{
+  "says": "Roof of round clay tiles in rows, yellow and red-brown, sloping towards the viewer; it hides who walks behind the house",
+  "is": "ground",
+  "material": "clay",
+  "use": "roof",
+  "form": "bank",
+  "widget": "house",
+  "with": ["nobilia/house-front"],
+  "biomes": ["town"],
+  "rooms": "08 0a",
+  "tiles": {
+    "8dbc5013": {"says":"rows of tiles, the side edge of the roof","no":[1059],"game":"front layer, hides people, open and shut","beside":["aaed3a01"]},
+    "93354156": {"says":"ridge: bright yellow tiles, one red row below","no":[1081],"game":"front layer, hides people, open and shut","beside":["e51b4884"]},
+    "e51b4884": {"says":"rows of tiles, inside of the roof","no":[1060],"game":"front layer, hides people, open and shut","beside":["93354156"]}
+  }
+}

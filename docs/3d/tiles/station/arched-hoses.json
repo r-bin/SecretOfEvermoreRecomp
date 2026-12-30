@@ -1,0 +1,20 @@
+{
+  "says": "A bundle of ribbed hoses that bows out of an engine or a wall like a rib cage and runs down into the round head of a thick upright pipe",
+  "is": "fixture",
+  "material": "metal",
+  "use": "pipe",
+  "form": "pipe",
+  "widget": "hoses",
+  "with": ["station/tube-engine"],
+  "biomes": ["indoor","scaffold","picture"],
+  "rooms": "00 42 44 46 47 48 49 4a 54 61",
+  "tiles": {
+    "21084425": {"says":"the upright pipe, a dark ring round it","form":"round","no":[50],"game":"front layer, people stand before it, shut","beside":["e36928c5","9d4a15c0","5893eabe","cbc10ddc"]},
+    "61a29761": {"says":"three hoses, one above the other, bending down at the outer end","no":[43],"game":"front layer, hides people here and there, open and shut","beside":["e36928c5","bfd3de8b"]},
+    "9d4a15c0": {"says":"the upright pipe, its lower end: two dark rings, a rounded foot","form":"round","no":[52],"game":"both layers, people stand before it, shut","beside":["21084425","3cd1af82"]},
+    "afa16399": {"says":"hoses beginning at the engine, a dark oval hollow beside them","no":[4988],"game":"front layer, hides people, cut across","beside":["ddce6af5","bfd3de8b"]},
+    "bfd3de8b": {"says":"hoses side by side, their beginning at the engine","no":[4989],"game":"front layer, hides people, open and shut","beside":["e7f201ff","afa16399","61a29761"]},
+    "e36928c5": {"says":"ends of the hoses round the shining ball-shaped head of the pipe","form":"round","no":[47],"game":"front layer, people stand before it, open and shut","beside":["61a29761","21084425","e7f201ff"]},
+    "e7f201ff": {"says":"hoses crossing in a tangle, the pale plate of the engine behind","no":[4943],"game":"front layer, people stand before it, shut","beside":["ddce6af5","bfd3de8b","e36928c5","cbc10ddc"]}
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "says": "The dark rear wall of the temple's colonnade, small grey bricks in the shade",
+  "is": "ground",
+  "material": "brick",
+  "use": "wall",
+  "form": "wall",
+  "with": ["antique/petal-band","antique/ram-horn-column","jungle/vines"],
+  "biomes": ["town"],
+  "rooms": "2b",
+  "tiles": {
+    "03d4b2fb": {"says":"dark bricks, middle of the wall","no":[3704],"game":"back layer, shut","beside":["2bd56be8"]},
+    "2bd56be8": {"says":"lowest courses, a lighter broken row of stones along them","no":[3711],"game":"back layer, shut","beside":["ec2086b3","03d4b2fb"]},
+    "7856931f": {"says":"highest course, green and yellow moss hanging down over it","no":[3682],"game":"back layer, shut"}
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "says": "Wall of the arena's cellars: large bricks, some of them yellow, dark towards the top, reddish round the torches",
+  "is": "ground",
+  "material": "brick",
+  "use": "wall",
+  "form": "wall",
+  "with": ["nobilia/stone-arch","nobilia/brick-room-rim"],
+  "biomes": ["indoor"],
+  "rooms": "1e 73",
+  "tiles": {
+    "11fb30dd": {"says":"course with yellow bricks","no":[3062],"game":"back layer, shut","beside":["9e0022dc","b737594c","cb5b00e5"]},
+    "1e4700e2": {"says":"torchlight ends, the wall goes on in the dark; upper part","no":[3048],"game":"back layer, shut","beside":["63ee2aba"]},
+    "309f8d02": {"says":"highest course, only a few joints in the dark","no":[3074],"game":"both layers, shut","beside":["ed146242","b3cc1caf"]},
+    "477a7697": {"says":"dull reddish course","no":[3059],"game":"back layer, shut","beside":["b737594c","9e0022dc"]},
+    "5c291dd3": {"says":"only the pale joints between the bricks","no":[6579],"game":"both layers, open, moves"},
+    "5fdcb040": {"says":"dark course under the ceiling","no":[3077,6578],"game":"both layers, shut","beside":["b3cc1caf","ed146242","849b21d1"]},
+    "63ee2aba": {"says":"torchlight ends, the wall goes on in the dark; middle","no":[3057],"game":"back layer, shut","beside":["1e4700e2","cb5b00e5"]},
+    "849b21d1": {"says":"reddish bricks in torchlight","no":[3049],"game":"both layers, shut","beside":["5fdcb040"]},
+    "9e0022dc": {"says":"course with yellow bricks","no":[3063],"game":"back layer, shut","beside":["11fb30dd","477a7697","cb5b00e5"]},
+    "b3cc1caf": {"says":"dark course under the ceiling","no":[3076,6577],"game":"both layers, shut","beside":["5fdcb040","309f8d02"]},
+    "b737594c": {"says":"dull reddish course","no":[3058],"game":"back layer, shut","beside":["477a7697","11fb30dd"]},
+    "cb5b00e5": {"says":"torchlight ends, the wall goes on in the dark; lower part","no":[3061],"game":"back layer, shut","beside":["63ee2aba","11fb30dd","9e0022dc"]},
+    "ed146242": {"says":"highest course, only a few joints in the dark","no":[3075],"game":"both layers, shut","beside":["309f8d02","5fdcb040"]}
+  }
+}

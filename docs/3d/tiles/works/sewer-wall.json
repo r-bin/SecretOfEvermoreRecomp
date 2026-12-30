@@ -1,0 +1,30 @@
+{
+  "says": "South face of a masonry block, three tiles high and wider at the foot: two courses of large rough blocks, dull green between the pipes of the sewers, brown in the mazes of the pyramid",
+  "is": "ground",
+  "material": "stone",
+  "use": "wall",
+  "form": "wall",
+  "with": ["works/sewer-wall-top","works/sewer-wall-side","works/slime-spout","works/half-pipe"],
+  "biomes": ["indoor"],
+  "rooms": "12 55 56 57 58 79",
+  "tiles": {
+    "0458eecb": {"says":"upper course, its last block cut off by the slanting joint of the side face","no":[1993],"game":"back layer, shut","beside":["3b7428b3","e58bd899","db8cfd4b"]},
+    "10985863": {"says":"upper course, a block that ends in a dark edge beside a walled-up gate","no":[5583],"game":"back layer, shut","beside":["d34b13cb"]},
+    "1a7fd014": {"says":"lower course, end of a block with a dark gap at its foot","no":[1996],"game":"back layer, shut","beside":["ec6699e0","2ccac1c6","a18a13ba"]},
+    "1ac6865b": {"says":"upper course with a joint","no":[1984],"game":"back layer, shut","beside":["db8cfd4b","9a43da9e","432d1177"]},
+    "2ccac1c6": {"says":"lower course, middle of a block","no":[1997],"game":"back layer, shut","beside":["9a43da9e","1a7fd014","a18a13ba"]},
+    "396c8b5c": {"says":"corner of the block: the side face, its last upright strip","looks":"w","no":[2018],"game":"back layer, shut","beside":["e99041ed","8aa0205e"]},
+    "432d1177": {"says":"upper course, plain block","no":[5462],"game":"back layer, shut","beside":["f3b63e5b","1ac6865b","db8cfd4b"]},
+    "6bc2d21d": {"says":"corner of the block: foot, where the side face runs out","no":[2033],"game":"back layer, shut","beside":["e99041ed","c52ba61d"]},
+    "8aa0205e": {"says":"upper course, slanting joint to the side face","no":[2019],"game":"back layer, shut","beside":["d5439fea","396c8b5c"]},
+    "9a43da9e": {"says":"between the courses, the lower one begins","no":[1991],"game":"back layer, shut","beside":["2ccac1c6","1ac6865b","ec6699e0","f3b63e5b"]},
+    "a18a13ba": {"says":"lower course, end of a block with a dark gap at its foot","no":[1998],"game":"back layer, shut","beside":["f3b63e5b","2ccac1c6","1a7fd014"]},
+    "c52ba61d": {"says":"lower course, next to the corner","no":[2034],"game":"back layer, shut","beside":["d5439fea","6bc2d21d"]},
+    "d34b13cb": {"says":"between the courses, blocks that end in a dark edge beside a walled-up gate","no":[5584],"game":"back layer, shut","beside":["10985863","6396ac06"]},
+    "d5439fea": {"says":"between the courses, next to the corner","no":[2026],"game":"back layer, shut","beside":["c52ba61d","e99041ed","8aa0205e"]},
+    "db8cfd4b": {"says":"upper course, plain block","no":[1983,1985],"game":"back layer, shut","beside":["1ac6865b","9e236129","0458eecb","ec6699e0"]},
+    "e99041ed": {"says":"corner of the block: the side face tapers off before the south face","no":[2025],"game":"back layer, shut","beside":["6bc2d21d","d5439fea","396c8b5c"]},
+    "ec6699e0": {"says":"between the courses, the lower one begins","no":[1990],"game":"back layer, shut","beside":["1a7fd014","9a43da9e","db8cfd4b","f3b63e5b"]},
+    "f3b63e5b": {"says":"between the courses, the lower one begins","no":[1992],"game":"back layer, shut","beside":["a18a13ba","9a43da9e","432d1177","ec6699e0"]}
+  }
+}

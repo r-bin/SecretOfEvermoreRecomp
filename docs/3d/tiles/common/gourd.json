@@ -1,0 +1,25 @@
+{
+  "says": "A fat yellow gourd with ribs, on short green leaves like feet, two by two tiles; something is inside",
+  "is": "decoration",
+  "material": "food",
+  "use": "container",
+  "form": "ball",
+  "widget": "gourd",
+  "biomes": ["jungle","swamp","cave","indoor","volcano","desert"],
+  "rooms": "25 26 2e 34 35 38 3b 3e 41 51 59 5a 65 66 67 69",
+  "tiles": {
+    "02d74684": {"says":"upper right once it is opened, rim round a dark hole","no":[3757],"game":"front layer, open and shut"},
+    "0c9bdfbf": {"says":"upper right with earth behind","no":[3408],"game":"back layer, cut across","beside":["4994efa5","5e32df16"]},
+    "3eea4dd5": {"says":"opened: upper left, the round dark hole on top","no":[3405],"game":"back layer, cut across"},
+    "4994efa5": {"says":"upper left with earth behind","no":[3407],"game":"back layer, cut across","beside":["0c9bdfbf","4c996c50"]},
+    "4c996c50": {"says":"lower left, leaf feet and shade on earth","no":[3410,3453],"game":"back layer, cut across","beside":["5e32df16","fa402030","4994efa5"]},
+    "4d402eba": {"says":"opened: upper right, the round dark hole on top","no":[3406],"game":"back layer, cut across"},
+    "5e32df16": {"says":"lower right, leaf feet and shade on earth","no":[3454],"game":"back layer, cut across","beside":["4c996c50","0c9bdfbf"]},
+    "86eb9e91": {"says":"upper left once it is opened, rim round a dark hole","no":[3756],"game":"front layer, cut across"},
+    "a11ca84b": {"says":"lower right, leaf feet and shade","no":[3741,4521],"game":"front layer, cut across","beside":["e1e2e53d","b1fcaebd"]},
+    "b1fcaebd": {"says":"lower left, leaf feet and shade","no":[3740,4520],"game":"front layer, cut across","beside":["cceb0f4f","a11ca84b"]},
+    "cceb0f4f": {"says":"upper left, alone on the front layer","no":[3736],"game":"front layer, open and shut","beside":["e1e2e53d","b1fcaebd"]},
+    "e1e2e53d": {"says":"upper right with the stalk, alone on the front layer","no":[3737],"game":"front layer, open and shut","beside":["cceb0f4f","a11ca84b"]},
+    "fa402030": {"says":"lower right, a leaf foot at the side, shade on earth","no":[3411],"game":"back layer, open and shut, only after a change","beside":["4c996c50"]}
+  }
+}

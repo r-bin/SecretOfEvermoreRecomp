@@ -1,0 +1,19 @@
+{
+  "says": "Low steps of dark stone blocks, two to a tile, across the whole width of a hall or down between two walls",
+  "is": "ground",
+  "material": "stone",
+  "use": "stairs",
+  "form": "stairs",
+  "widget": "steps",
+  "with": ["antique/cobble-floor"],
+  "biomes": ["indoor"],
+  "rooms": "23 24 28 29 2a 2d 55 56",
+  "tiles": {
+    "2b2d2e55": {"says":"steps through a gap in a wall: upper row, lit end beside the wall","no":[5510],"game":"both layers, open","beside":["a89f0d68","653f58a7"]},
+    "3bdb9076": {"says":"two steps, joints set off, a chip out of the edge","no":[3254],"game":"back layer, open and shut","beside":["8bbf75a7"]},
+    "653f58a7": {"says":"steps through a gap in a wall, two tiles wide: upper row, shaded end beside the wall","no":[5509],"game":"both layers, open","beside":["7817f849","2b2d2e55"]},
+    "7817f849": {"says":"steps through a gap in a wall: next row, shaded end beside the wall","no":[5515],"game":"both layers, open","beside":["653f58a7","a89f0d68"]},
+    "8bbf75a7": {"says":"two steps, one joint to each","no":[3255],"game":"back layer, open","beside":["3bdb9076"]},
+    "a89f0d68": {"says":"steps through a gap in a wall: next row, lit end beside the wall","no":[5516],"game":"both layers, open","beside":["2b2d2e55","7817f849"]}
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "says": "A platform like a nest: sticks and poles heaped and tied round the trunk of a dead tree, high above the water; one walks on it, shreds and rope hang from its rim",
+  "is": "ground",
+  "material": "wood",
+  "use": "floor",
+  "form": "top",
+  "widget": "platform",
+  "with": ["swamp/hollow-stump","swamp/plank-bridge","swamp/plank-stair"],
+  "biomes": ["swamp"],
+  "rooms": "65",
+  "tiles": {
+    "12637b72": {"says":"outer corner at the back, ends of sticks","no":[6068],"game":"front layer, shut","beside":["da309748","1a2bcd49","535d3310"]},
+    "1a2bcd49": {"says":"outer side where a bridge begins","no":[6067],"game":"front layer, open","beside":["c488dd4c","12637b72","ae0b5c5a"]},
+    "41ab08e1": {"says":"loop of rope hanging from the rim","material":"rope","use":"ornament","form":"hang","no":[6084],"game":"front layer, over people, shut","beside":["ab627d3e","dd59b88b","0dc88ba3"]},
+    "535d3310": {"says":"outer side, end of a long pole","no":[6072],"game":"front layer, cut across","beside":["edf8269c","12637b72","ae0b5c5a"]},
+    "740c0c43": {"says":"under the rim, end of a stick and shreds","use":"ornament","form":"hang","no":[6074],"game":"front layer, over people, shut","beside":["c488dd4c","ab627d3e","edf8269c"]},
+    "85ecf51e": {"says":"front, tied sticks beside the trunk","no":[6076],"game":"front layer, people stand before it, open","beside":["ae0b5c5a","aade34c6","ab627d3e","c488dd4c"]},
+    "92c04f79": {"says":"under the rim, one stick and dark shreds","use":"ornament","form":"hang","no":[6079],"game":"front layer, over people, shut","beside":["edf8269c","ab627d3e","0dc88ba3","dd59b88b"]},
+    "aade34c6": {"says":"front, right before the trunk","no":[6077],"game":"front layer, people stand before it, cut across","beside":["85ecf51e","dc3c5315","b85288e1"]},
+    "ab627d3e": {"says":"front rim, sticks above, shreds below","form":"top, hang","no":[6080],"game":"front layer, people stand before it, cut across","beside":["85ecf51e","dc3c5315","41ab08e1","92c04f79"]},
+    "ae0b5c5a": {"says":"beside the trunk, sticks and the long pole","no":[6073],"game":"front layer, open","beside":["da309748","85ecf51e","1a2bcd49","535d3310"]},
+    "c488dd4c": {"says":"outer side at the front, below a bridge’s end","form":"top, hang","no":[6071],"game":"front layer, people stand before it, open","beside":["1a2bcd49","85ecf51e","740c0c43","92c04f79"]},
+    "da309748": {"says":"back, sticks and a light pole","no":[6069],"game":"front layer, cut across","beside":["12637b72","ae0b5c5a","33e2754b","a6a293b5"]},
+    "dc3c5315": {"says":"front, sticks laid across, above the ladder","no":[6081],"game":"front layer, people stand before it, open","beside":["aade34c6","ab627d3e"]},
+    "dd59b88b": {"says":"last shreds below the rim","use":"ornament","form":"hang","no":[6083],"game":"front layer, over people, shut","beside":["41ab08e1","92c04f79"]},
+    "edf8269c": {"says":"outer side at the front, shreds hanging from it","form":"top, hang","no":[6075],"game":"front layer, people stand before it, cut across","beside":["535d3310","92c04f79","85ecf51e","740c0c43"]}
+  }
+}

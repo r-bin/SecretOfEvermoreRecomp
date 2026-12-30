@@ -1,0 +1,21 @@
+{
+  "says": "A square drain in the ground before the end of a pipe, two by two tiles: rusty level slats in a frame, what pours out of the pipe falls into it; one walks over it",
+  "is": "ground",
+  "material": "metal",
+  "use": "floor",
+  "form": "level",
+  "widget": "drain",
+  "with": ["works/half-pipe","works/pipe-outfall","works/damp-stain"],
+  "biomes": ["volcano","cave"],
+  "rooms": "3e 74 7a",
+  "tiles": {
+    "199a180c": {"says":"lower half of the frame, the other side, slats worn thin; a glint runs along them","no":[4531],"game":"both layers, open, moves","beside":["c75ff55d","344a7da3"]},
+    "344a7da3": {"says":"upper half of the frame, the side under the fall, white glints along the slats","no":[4529],"game":"both layers, open, moves","beside":["e4a673c0","199a180c"]},
+    "c75ff55d": {"says":"lower half of the frame, one side, slats","no":[4524],"game":"both layers, open and shut","beside":["199a180c","e4a673c0"]},
+    "e4a673c0": {"says":"upper half of the frame, the side away from the fall, few glints","no":[4523],"game":"both layers, open and shut","beside":["c75ff55d","344a7da3"]}
+  },
+  "frames": {
+    "0209698c": "199a180c",
+    "076946c7": "344a7da3"
+  }
+}

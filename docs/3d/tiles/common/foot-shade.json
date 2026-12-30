@@ -1,0 +1,12 @@
+{
+  "says": "A narrow grey strip along the foot of a wall or a beam: the last of its shade on the floor",
+  "is": "decoration",
+  "material": "shadow",
+  "use": "shadow",
+  "form": "shade",
+  "biomes": ["town","indoor","scaffold"],
+  "rooms": "39 43 46 48 49 55",
+  "tiles": {
+    "b8840855": {"says":"strip along the upper edge, all the rest open","no":[4351],"game":"front layer, people stand before it, open and shut"}
+  }
+}

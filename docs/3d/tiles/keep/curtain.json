@@ -1,0 +1,25 @@
+{
+  "says": "Heavy red curtain in long folds, gathered at the side of a hall or a stage",
+  "is": "decoration",
+  "material": "cloth",
+  "use": "ornament",
+  "form": "card",
+  "widget": "curtain",
+  "biomes": ["indoor"],
+  "rooms": "0e 0f 10 11 4d 6f 71 77 78",
+  "tiles": {
+    "03f09cab": {"says":"tied curtain: folds that run together towards the knot, one half","no":[1885],"game":"front layer, over people, shut","beside":["71e6e535","a97f19e3"]},
+    "0e428ba5": {"says":"tied curtain: long even folds below the knot, one half","no":[1892],"game":"front layer, shut","beside":["a97f19e3","71d1629d"]},
+    "2480f7a9": {"says":"drawn curtain: outer edge, far to the side, nearly all open","no":[1946],"game":"both layers, over people, open and shut","beside":["94f1b9ad","a7b537c5","9894121f","d76a6dee"]},
+    "334de120": {"says":"drawn curtain: where it is held, the folds gather and fall again","no":[1949],"game":"both layers, open and shut","beside":["9894121f","a7b537c5"]},
+    "5bb51ec5": {"says":"drawn curtain: straight folds below where it is held","no":[1950],"game":"both layers, hides people, open and shut","beside":["0256dc45"]},
+    "71d1629d": {"says":"tied curtain: rounded lower hem, one half, open below","no":[1894],"game":"front layer, cut across","beside":["0e428ba5"]},
+    "71e6e535": {"says":"tied curtain: thin upper ends of the folds, fading into the dark","no":[1883],"game":"front layer, over people, shut","beside":["03f09cab"]},
+    "94f1b9ad": {"says":"drawn curtain: outer edge, the folds begin to slant","no":[1944],"game":"both layers, over people, open and shut","beside":["2480f7a9","d45e3489","a68c8181"]},
+    "9894121f": {"says":"drawn curtain: folds pulled to the side in a thin slanting strip, dark round it","no":[1947],"game":"both layers, open and shut","beside":["a68c8181","334de120","2480f7a9"]},
+    "a002afdd": {"says":"straight hanging folds","no":[1943],"game":"back layer, open and shut","beside":["a68c8181"]},
+    "a68c8181": {"says":"drawn curtain: broad folds that begin to slant, dark beside them","no":[1945],"game":"both layers, open and shut","beside":["9894121f","a002afdd","94f1b9ad"]},
+    "a97f19e3": {"says":"tied curtain: folds at the knot, narrow, one half; upside down they spread again below it","no":[1889],"game":"front layer, over people, shut","beside":["03f09cab","0e428ba5"]},
+    "d45e3489": {"says":"drawn curtain: its outer edge, straight folds, open beside it","no":[1942],"game":"both layers, over people, open and shut","beside":["94f1b9ad"]}
+  }
+}

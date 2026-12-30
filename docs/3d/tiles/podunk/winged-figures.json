@@ -1,0 +1,33 @@
+{
+  "says": "Tall winged figures of stone in long robes, arms raised to carry the storey above; they stand like columns between the tall windows",
+  "is": "fixture",
+  "material": "stone",
+  "use": "statue",
+  "form": "round",
+  "widget": "winged figure",
+  "with": ["podunk/mansion-tall-windows","podunk/mansion-cornice"],
+  "biomes": ["town"],
+  "rooms": "02 03 4a",
+  "tiles": {
+    "05c56d75": {"says":"robe, dark lower part","no":[354],"game":"front layer, people stand before it, open","beside":["23f68024","532bcccb"]},
+    "0e3e0e3c": {"says":"middle figure in shadow: raised arm before the dark wing","form":"card","no":[443],"game":"front layer, people stand before it, open","beside":["6dea390c","c01d3f25","98bfaf01","300836d9"]},
+    "1468cd5d": {"says":"feet and hem on the ledge","no":[367],"game":"front layer, people stand before it, open and shut","beside":["23f68024","b260119a"]},
+    "23f68024": {"says":"hem of the robe, widening, a glint on the foot","no":[360],"game":"front layer, people stand before it, open","beside":["05c56d75","1468cd5d","c0dbaeda"]},
+    "2f2c9ab2": {"says":"waist and hips, last tip of the wing","no":[317],"game":"front layer, people stand before it, open and shut","beside":["af62356a","f5a564d9","62df26fe"]},
+    "422235bc": {"says":"dark robe of the middle figure, the crown of a sitting figure's head before it","no":[313],"game":"front layer, people stand before it, open","beside":["5ac5e7a0","532bcccb"]},
+    "46c1fed1": {"says":"wing below the arm, upper part","form":"card","no":[315],"game":"front layer, people stand before it, open","beside":["f87f7f39","d8a5ccb3","98246123"]},
+    "532bcccb": {"says":"robe, long folds in some light","no":[349],"game":"front layer, people stand before it, open","beside":["fbc6c0a3","05c56d75","422235bc"]},
+    "62df26fe": {"says":"middle figure in shadow: half of the chest","no":[450],"game":"front layer, people stand before it, open","beside":["c01d3f25","98bfaf01","2f2c9ab2"]},
+    "6449b673": {"says":"wing with its tip broken off","form":"card","no":[481],"game":"front layer, people stand before it, open"},
+    "6dea390c": {"says":"wing beside the bracket, half in its shadow","form":"card","no":[385],"game":"front layer, people stand before it, open","beside":["3cb0a65f","0e3e0e3c","d8a5ccb3","98246123"]},
+    "9489b445": {"says":"robe, upper folds","no":[333],"game":"front layer, people stand before it, open","beside":["af62356a","fbc6c0a3"]},
+    "98246123": {"says":"ragged lower edge of a wing","form":"card","no":[323],"game":"front layer, people stand before it, open and shut","beside":["f5a564d9","46c1fed1","6dea390c","98bfaf01"]},
+    "98bfaf01": {"says":"middle figure in shadow: ragged lower edge of a wing","form":"card","no":[449],"game":"front layer, people stand before it, open","beside":["0e3e0e3c","62df26fe","98246123"]},
+    "af62356a": {"says":"thighs under the robe","no":[325],"game":"front layer, people stand before it, open","beside":["2f2c9ab2","9489b445"]},
+    "c01d3f25": {"says":"middle figure in shadow: half of the head, the arm","no":[444],"game":"front layer, people stand before it, open","beside":["0e3e0e3c","62df26fe","67235e7f"]},
+    "d8a5ccb3": {"says":"half of the bald head and the raised arm","no":[301],"game":"front layer, people stand before it, open","beside":["f5a564d9","46c1fed1","6dea390c"]},
+    "f5a564d9": {"says":"half of the chest, the wing behind it","no":[309],"game":"front layer, people stand before it, open","beside":["d8a5ccb3","98246123","2f2c9ab2"]},
+    "f87f7f39": {"says":"tip of a wing and the hand at its end, meeting the neighbour's","form":"card","no":[307],"game":"front layer, people stand before it, open","beside":["46c1fed1"]},
+    "fbc6c0a3": {"says":"robe, upper folds","no":[341],"game":"front layer, people stand before it, open","beside":["9489b445","532bcccb"]}
+  }
+}

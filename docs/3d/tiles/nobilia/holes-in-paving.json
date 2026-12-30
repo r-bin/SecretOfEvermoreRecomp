@@ -1,0 +1,16 @@
+{
+  "says": "Small black holes and cracks broken into old paving, laid over it on the front layer; one walks over them",
+  "is": "ground",
+  "material": "stone",
+  "use": "floor",
+  "form": "level",
+  "with": ["nobilia/cobbles"],
+  "biomes": ["town"],
+  "rooms": "08 09 5d",
+  "tiles": {
+    "2fc1d498": {"says":"one large hole, two small ones beside it","no":[1307],"game":"front layer, open and shut","beside":["45604691"]},
+    "45604691": {"says":"a middling hole and several small ones","no":[1190],"game":"front layer, open","beside":["f24951e2","2fc1d498","70ff75f6"]},
+    "70ff75f6": {"says":"few very small holes","no":[1202],"game":"front layer, open","beside":["f24951e2","45604691"]},
+    "f24951e2": {"says":"scattered small holes","no":[1192],"game":"front layer, open","beside":["70ff75f6","45604691"]}
+  }
+}

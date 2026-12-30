@@ -1,0 +1,17 @@
+{
+  "says": "Floor of an open stage: rough grey-brown boards laid across, black joints between them, three tiles above the yard",
+  "is": "ground",
+  "material": "wood",
+  "use": "floor",
+  "form": "top",
+  "widget": "stage",
+  "with": ["ebon/timber-frame","ebon/plank-stairs","ebon/pennants","works/deck-railing"],
+  "biomes": ["town"],
+  "rooms": "62",
+  "tiles": {
+    "182aba55": {"says":"rear edge of the boards, dark","no":[5942],"game":"back layer, cut across","beside":["dac52c64"]},
+    "22e637e0": {"says":"boards, long joints","no":[5947],"game":"back layer, open and shut","beside":["c5c2ee73","dac52c64"]},
+    "c5c2ee73": {"says":"boards, one joint broken","no":[5946],"game":"back layer, open","beside":["22e637e0"]},
+    "dac52c64": {"says":"rear edge of the boards, dark, short joints","no":[5941],"game":"back layer, cut across","beside":["182aba55","22e637e0"]}
+  }
+}

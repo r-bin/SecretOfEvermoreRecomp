@@ -1,0 +1,33 @@
+{
+  "says": "The hull of an old sailing ship seen from behind: a stern of dark level boards, curved in below, and bulging sides whose dark outline stands out against the rock",
+  "is": "ground",
+  "material": "wood",
+  "use": "wall",
+  "form": "hull",
+  "widget": "ship",
+  "with": ["works/plank-wall","works/hull-hole","works/ship-rudder","works/ship-deck","ebon/carved-oak-frame","works/lashed-poles"],
+  "biomes": ["coast"],
+  "rooms": "68",
+  "tiles": {
+    "11597e1a": {"says":"lower side of the hull, outline running far inwards, more rock than boards","no":[6270],"game":"back layer, over people, shut","beside":["8ba22a24"]},
+    "167f5e42": {"says":"lowest boards of the stern, outline on a slant below, open under it","no":[6274],"game":"front layer, over people, shut","beside":["ba4cad67","f95087fd","a7b537c5"]},
+    "1d8ad75a": {"says":"side of the hull, its outline on a slant, more rock than boards beside it","no":[6236],"game":"both layers, shut","beside":["4c566db0","7730f835"]},
+    "3f5151f8": {"says":"side of the hull, outline beginning to bend inwards, half rock","no":[6260],"game":"back layer, over people, shut","beside":["ebbcd481","59ff3d41"]},
+    "4c566db0": {"says":"side of the hull, steep outline, a strip of rock beside it","no":[6237],"game":"both layers, shut","beside":["1d8ad75a","bc992fa0"]},
+    "4e766ed0": {"says":"lowest boards beside the keel, outline nearly level, open under it","no":[6281],"game":"front layer, over people, shut","beside":["355afe44","f95087fd"]},
+    "5282bd8b": {"says":"stern boards at the side, a curved rib along the outline","no":[6271],"game":"front layer, over people, shut","beside":["ba4cad67","a7b537c5"]},
+    "53412d0a": {"says":"side of the hull in the deep shadow of the gallery, nearly black","no":[6257],"game":"back layer, shut","beside":["ebbcd481"]},
+    "575bd0ff": {"says":"side of the hull, steep outline, a strip of rock beside it","no":[6252],"game":"back layer, over people, shut","beside":["ebbcd481","7181d594"]},
+    "59ff3d41": {"says":"side of the hull, outline running inwards, boards on a slant, half rock","no":[6263],"game":"back layer, over people, shut","beside":["3f5151f8","7b31bf97","b13004cd"]},
+    "7181d594": {"says":"side of the hull, upright outline","no":[6249],"game":"back layer, shut","beside":["575bd0ff"]},
+    "7730f835": {"says":"only a corner of the outline, on the front layer","no":[6234],"game":"front layer, shut","beside":["1d8ad75a"]},
+    "7b31bf97": {"says":"boards on a slant, fading into the shadow of the gallery above","no":[6264],"game":"back layer, shut","beside":["59ff3d41","8ba22a24"]},
+    "8ba22a24": {"says":"side of the hull, boards on a slant, rock only in the lower corner","no":[6266],"game":"back layer, over people, shut","beside":["7b31bf97","11597e1a","b13004cd"]},
+    "9717e70c": {"says":"stern boards, one of them pale and worn, a crack running down","no":[6275],"game":"back layer, shut"},
+    "ba4cad67": {"says":"only a corner of the lowest boards with the outline, on the front layer","no":[6273],"game":"front layer, over people, shut","beside":["5282bd8b","167f5e42","97e04eb3"]},
+    "bc992fa0": {"says":"side of the hull between its outline and the edge of the deck","no":[6238],"game":"back layer, shut","beside":["4c566db0"]},
+    "c5dc9c80": {"says":"boards on a slant in the deep shadow of the gallery","no":[6261],"game":"front layer, over people, shut"},
+    "ebbcd481": {"says":"side of the hull, steep outline, a strip of rock beside it","no":[6256],"game":"back layer, over people, shut","beside":["575bd0ff","53412d0a","3f5151f8"]},
+    "f95087fd": {"says":"only a corner of the outline from below, on the front layer","no":[6280],"game":"front layer, shut","beside":["167f5e42","4e766ed0","97e04eb3"]}
+  }
+}

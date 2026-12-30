@@ -1,0 +1,17 @@
+{
+  "says": "A worn cloth with torn folds and small patches, its lower edge notched like a battlement, two by two tiles; it hangs high before a window or in rows over a stage",
+  "is": "decoration",
+  "material": "cloth",
+  "use": "ornament",
+  "form": "hang",
+  "widget": "banner",
+  "with": ["keep/patterned-banner"],
+  "biomes": ["indoor"],
+  "rooms": "4d 77",
+  "tiles": {
+    "156f0674": {"says":"lower half with a patch at the edge, two notches, open below","no":[5298],"game":"both layers, open and shut","beside":["c0e812db","83f89c7b","3c8f2529"]},
+    "21b22acb": {"says":"upper half, slanting folds, other side","no":[5295],"game":"both layers, open and shut","beside":["83f89c7b","c0e812db"]},
+    "83f89c7b": {"says":"upper half, slanting folds, one side","no":[5296],"game":"both layers, open and shut","beside":["21b22acb","156f0674"]},
+    "c0e812db": {"says":"lower half with a patch, two notches, open below","no":[5297],"game":"both layers, open and shut","beside":["156f0674","21b22acb"]}
+  }
+}

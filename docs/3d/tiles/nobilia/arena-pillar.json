@@ -1,0 +1,19 @@
+{
+  "says": "A thick round pillar at the edge of the ring, two tiles wide: a rough rounded head of grey rock, a ribbed dark red shaft that glows where the fire is near; one of them sinks into the ground",
+  "is": "fixture",
+  "material": "stone",
+  "use": "support",
+  "form": "round",
+  "widget": "pillar in the trench",
+  "with": ["nobilia/trench-fire","nobilia/arena-floor"],
+  "biomes": ["town"],
+  "rooms": "1d",
+  "tiles": {
+    "30a5b92d": {"says":"upper half of the rough head, open above","no":[2966],"game":"front layer, hides people, open and shut","beside":["8d248f3d"]},
+    "7dc49fa8": {"says":"foot of the dark shaft on the floor","no":[2969],"game":"back layer, over people, shut","beside":["d8332525"]},
+    "8d248f3d": {"says":"lower half of the rough head, the ribs begin","no":[2970],"game":"both layers, over people, shut","beside":["30a5b92d","d8332525"]},
+    "abc9615d": {"says":"short glowing pillar: lower half of the head, ribs begin","no":[2967],"game":"back layer, over people, cut across","beside":["ad28c5d8","01168c25"]},
+    "ad28c5d8": {"says":"short glowing pillar: bright ribs down to a glowing foot","no":[2976],"game":"back layer, shut","beside":["abc9615d"]},
+    "d8332525": {"says":"dark red ribbed shaft, small dark bolts in it","no":[2963],"game":"back layer, over people, shut","beside":["7dc49fa8","8d248f3d"]}
+  }
+}

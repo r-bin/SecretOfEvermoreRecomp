@@ -1,0 +1,22 @@
+{
+  "says": "People who sit at a long table for a meal, painted: one with a yellow padded hat and a blue hood, a bald old man with a white beard; the near ones are seen from behind, only their hats",
+  "is": "sprite",
+  "material": "cloth",
+  "use": "person",
+  "form": "card",
+  "widget": "guest",
+  "with": ["keep/laid-table","keep/padded-chair"],
+  "biomes": ["indoor"],
+  "rooms": "6f",
+  "tiles": {
+    "154aaacc": {"says":"old man's beard and coat, turned to the side","no":[6558],"game":"front layer, shut"},
+    "241d6fb0": {"says":"bald head with white hair, turned to the side","no":[6554],"game":"front layer, open"},
+    "2fd3791e": {"says":"face in a blue hood, turned to the side, arms","no":[6559],"game":"front layer, shut"},
+    "4e8a1f7b": {"says":"yellow hat and brow, from the front","no":[6545],"game":"front layer, open"},
+    "521eff2b": {"says":"bald head with white hair at the sides, from the front","no":[6544],"game":"front layer, open"},
+    "56702d57": {"says":"old man's face and white beard, blue coat, from the front","no":[6546],"game":"front layer, shut"},
+    "696f24d5": {"says":"yellow hat from behind, at the near side of the table","no":[6548],"game":"front layer, shut"},
+    "a563dc90": {"says":"yellow hat, turned to the side","no":[6556],"game":"front layer, open and shut"},
+    "c3fb21b7": {"says":"face in a blue hood, breast and hands, from the front","no":[6547],"game":"front layer, shut"}
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "says": "A hatch let into the floor, four by two tiles: a riveted plate with an oval of blades like a fan in its middle that turn aside; one walks over it, shut or open. Blue-grey, in some halls red",
+  "is": "ground",
+  "material": "metal",
+  "use": "floor",
+  "form": "level",
+  "widget": "floor hatch",
+  "with": ["station/plate-floor"],
+  "biomes": ["indoor","scaffold","picture"],
+  "rooms": "00 43 44 46 48 49 54 61 7e",
+  "tiles": {
+    "49f9dc82": {"says":"shut, lower half of the blades, left","no":[10],"game":"back layer, open","beside":["8ab49cbd","55b20f02","9cbc8105","fdc90427"]},
+    "4a9d3dcd": {"says":"open, lower rim of the dark hole, left","no":[14],"game":"both layers, open"},
+    "55b20f02": {"says":"shut, upper half of the blades, left","no":[2],"game":"back layer, open","beside":["60eb8b44","49f9dc82","8ce43376"]},
+    "60eb8b44": {"says":"shut, upper half of the blades, right","no":[3],"game":"back layer, open","beside":["55b20f02","8ab49cbd","8ce43376"]},
+    "73ec7472": {"says":"half open, upper half of the blades, right, a little of the dark hole","no":[5],"game":"both layers, open"},
+    "79eca56f": {"says":"half open, lower half of the blades, left, a little of the dark hole","no":[12],"game":"both layers, open"},
+    "8ab49cbd": {"says":"shut, lower half of the blades, right","no":[11],"game":"back layer, open","beside":["49f9dc82","60eb8b44","9cbc8105","fdc90427"]},
+    "8ce43376": {"says":"plate, upper corner with a short slanting ridge","no":[1],"game":"back layer, open and shut","beside":["9cbc8105","55b20f02","60eb8b44","d5cf8501"]},
+    "94077bb6": {"says":"half open, lower half of the blades, right, a little of the dark hole","no":[13],"game":"both layers, open"},
+    "9cbc8105": {"says":"plate, lower corner with a short slanting ridge","no":[9],"game":"both layers, open and shut","beside":["8ce43376","49f9dc82","8ab49cbd","d18babbc"]},
+    "9e142e2b": {"says":"open, upper rim of the dark hole, left","no":[6],"game":"both layers, open"},
+    "a0ddf568": {"says":"open, lower rim of the dark hole, right","no":[15],"game":"both layers, open"},
+    "d18babbc": {"says":"near rim of an empty hole, the plate's front edge; the same plate is the raised top of a planter","no":[16],"game":"both layers, open and shut","beside":["d5cf8501","9cbc8105"]},
+    "d5cf8501": {"says":"far rim of an empty hole, pale curved edge; the same plate is the raised top of a planter, a trunk standing in the hole","no":[8],"game":"back layer, open and shut","beside":["d18babbc","8ce43376"]},
+    "d875f5f9": {"says":"half open, upper half of the blades, left, a little of the dark hole","no":[4],"game":"both layers, open"},
+    "fa35f75a": {"says":"open, upper rim of the dark hole, right","no":[7],"game":"both layers, open"}
+  }
+}

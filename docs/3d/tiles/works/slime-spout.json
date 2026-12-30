@@ -1,0 +1,20 @@
+{
+  "says": "A round drain in the sewer's wall from which green slime runs down to the foot",
+  "is": "fixture",
+  "material": "slime",
+  "use": "water",
+  "form": "fall",
+  "widget": "slime spout",
+  "with": ["works/sewer-wall"],
+  "biomes": ["indoor"],
+  "rooms": "12 79",
+  "tiles": {
+    "3057e0ed": {"says":"grey rim of the drain with two red eyes inside, slime coming out","form":"opening, fall","no":[2150],"game":"front layer, over people, shut, moves"},
+    "32118b70": {"says":"thin level line of slime along the joint between two courses, beside a drain","no":[1965],"game":"front layer, shut","beside":["7af11652","6efceed8"]},
+    "38697911": {"says":"slime dripping from the edge beside a drain","no":[1970],"game":"front layer, shut","beside":["d8d1d5e3","7af11652"]},
+    "6efceed8": {"says":"slime over the edge between the courses, long threads","no":[1967],"game":"front layer, shut","beside":["d8d1d5e3","32118b70"]},
+    "7af11652": {"says":"slime over the edge between the courses, short drops","no":[1969],"game":"front layer, shut","beside":["32118b70","b7e7a215","38697911","d8d1d5e3"]},
+    "b7e7a215": {"says":"grey rim of the drain, slime coming out","form":"opening, fall","no":[1966],"game":"front layer, over people, shut, moves","beside":["7af11652"]},
+    "d8d1d5e3": {"says":"slime reaching the foot and spreading","no":[1971],"game":"front layer, shut","beside":["6efceed8","38697911","7af11652"]}
+  }
+}

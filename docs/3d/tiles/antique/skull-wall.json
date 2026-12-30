@@ -1,0 +1,18 @@
+{
+  "says": "A band of rough grey stones with skulls and ribs between them, in and at the foot of the temple's walls",
+  "is": "ground",
+  "material": "bone",
+  "use": "wall",
+  "form": "wall",
+  "widget": "skull wall",
+  "with": ["antique/temple-wall"],
+  "biomes": ["indoor","jungle","cave","forest"],
+  "rooms": "23 24 27 28 2a 2c 2d 2f 74",
+  "tiles": {
+    "17c507f7": {"says":"ragged rim of the band, a small skull in it, open below; upside down it is its upper rim","use":"edge","no":[3243],"game":"front layer, open and shut","beside":["8645dc80"]},
+    "6447ef2a": {"says":"a skull with dark eye holes among stones","no":[3242],"game":"both layers, open and shut","beside":["6a70c21c","d733c917"]},
+    "6a70c21c": {"says":"a small skull and stones","no":[3241],"game":"both layers, open and shut","beside":["d733c917","6447ef2a"]},
+    "8645dc80": {"says":"ragged rim of the band, only stones, open below","use":"edge","no":[3288],"game":"front layer, open and shut","beside":["17c507f7"]},
+    "d733c917": {"says":"ribs and half a skull among stones","no":[3240],"game":"both layers, open and shut","beside":["6a70c21c","6447ef2a"]}
+  }
+}

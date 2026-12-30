@@ -1,0 +1,17 @@
+{
+  "says": "Broad steps of rounded shining metal, two to a tile, their ends cut off on a slant; the same ribs clad the side of a console",
+  "is": "ground",
+  "material": "metal",
+  "use": "stairs",
+  "form": "stairs",
+  "widget": "steps",
+  "with": ["station/plate-floor","station/round-vent"],
+  "biomes": ["indoor","picture"],
+  "rooms": "00 42 43 45 46 47 49 4a 54 61 7e",
+  "tiles": {
+    "250c3fbd": {"says":"two steps, a bolt at one side","no":[4842],"game":"both layers, open","beside":["853dad38","36facbc0","49c6d387"]},
+    "49c6d387": {"says":"two steps, their slanting ends, dark below the lower one; as often upright ribs that reach out from a wall or a console","no":[49],"game":"front layer, open and shut","beside":["edd4d8ab","250c3fbd"]},
+    "853dad38": {"says":"two steps, a bolt in the middle","no":[46],"game":"both layers, open and shut","beside":["250c3fbd","edd4d8ab"]},
+    "edd4d8ab": {"says":"two steps, their slanting ends, open beside them","no":[45],"game":"front layer, open and shut","beside":["49c6d387","853dad38"]}
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "says": "A long counter of rough grey planks under an awning, goods on it",
+  "is": "decoration",
+  "material": "wood",
+  "use": "furniture",
+  "form": "top",
+  "widget": "counter",
+  "with": ["nobilia/awning"],
+  "biomes": ["town","forest"],
+  "rooms": "08 0a 1c 2e 2f 7b",
+  "tiles": {
+    "1f031046": {"says":"corner of the counter with the foot of the stall's side boards","form":"top, wall","no":[1469],"game":"both layers, shut","beside":["652b4bb0","9cd1a091"]},
+    "331965b8": {"says":"planks lying lengthwise, below them the dark front edge","form":"top, wall","no":[1096],"game":"both layers, open and shut"},
+    "38bffebe": {"says":"one end of the counter: planks, dark front edge","form":"top, wall","no":[1084],"game":"both layers, people stand before it, open and shut"},
+    "4245c7c5": {"says":"fringe of pale green leaves hanging down before the counter","material":"leaves","form":"wall","no":[1473],"game":"both layers, over people, shut","beside":["b0d7de0a"]},
+    "588bd61f": {"says":"violet cloth hanging down before the counter in folds","material":"cloth","form":"wall","no":[1474],"game":"front layer, over people, shut","beside":["9cd1a091"]},
+    "652b4bb0": {"says":"upright boards that close the side of a stall between counter and awning","use":"support","form":"wall","no":[1467],"game":"both layers, shut","beside":["1f031046"]},
+    "91854880": {"says":"end of the counter with the foot of a pole on it, dark front edge","form":"top, wall","no":[1468],"game":"both layers, open and shut"},
+    "9cd1a091": {"says":"violet cloth hanging down before the counter, one end, dark under the edge","material":"cloth","form":"wall","no":[1475],"game":"front layer, over people, shut","beside":["588bd61f","1f031046"]},
+    "b0d7de0a": {"says":"fringe of pale green leaves hanging down before the counter, one end","material":"leaves","form":"wall","no":[1472],"game":"front layer, over people, shut","beside":["4245c7c5"]},
+    "d993d368": {"says":"bare planks lying lengthwise; the pale awning covers them wholly","no":[3805],"game":"back layer, open"}
+  }
+}

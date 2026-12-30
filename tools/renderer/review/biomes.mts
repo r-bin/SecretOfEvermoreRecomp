@@ -12,7 +12,9 @@ export type Page = {
     /** Where the mod takes a piece of the room for the wrong part, and rules this room is not held to. */
     parts?: { is: 'bone' | 'decoration' | 'widget' | 'roof'; at?: Rect[]; why: string }[]; except?: { rule: string; why: string }[];
 };
-export type Room = { bones: Bones; findings: Finding[]; page: Page; has: (tag: string) => boolean };
+/** `changes`: how many states its objects can be brought into, `looked`: in how many it was measured (objects.mts); without them nobody asked. */
+export type More = { changes?: number; looked?: number };
+export type Room = { bones: Bones; findings: Finding[]; page: Page; has: (tag: string) => boolean; more: More };
 /** `ok`: null when nothing in the room can tell. `is`: what was measured, in words. `at`: where to look first. */
 export type Verdict = { rule: string; ok: boolean | null; is: string; at?: Rect[]; why?: string };
 /** `says`: how the room should be. `test`: measures it. Without one it is a question for the eye. */
@@ -48,7 +50,17 @@ export const RULES: Record<string, Rule> = {
     inclines: { says: 'Nature has mostly slopes: a bank, a thicket and a heap rise softly.', test: ({ bones }) => bones.area < AREA ? NONE : least(1 - bones.upright, 0.5, `${pc(1 - bones.upright)} of what climbs lies aslant`) },
     cliffs: { says: 'A cliff is a cliff: mostly upright, flat on top, equally high all along; it may lean, it is no ramp.', test: ({ bones }) => { const walls = bones.upright + bones.leans; return bones.area * walls < AREA ? { ok: false, is: 'no cliff in it' } : least(bones.upright / walls, 0.5, `${pc(bones.upright / walls)} of the steep faces are upright`); } },
     even: { says: 'A rock face is even: no crumpled paper, no saw teeth, no comb at the rim.', test: ({ findings }) => { const f = findings.filter(q => q.rule === 'crooked' && q.severity !== 'C'); return { ok: f.length < 3, is: `${f.length} crumpled places`, at: f.slice(0, 5).map(q => q.at) }; } },
-    canopy: { says: 'Leaves hang above people’s heads, on a layer of their own that moves on its own; below them the ground goes on.', test: ({ bones }) => least(bones.roof, 0.05, `${pc(bones.roof)} of the picture lies below leaves`) },
+    canopy: { says: 'Leaves hang above people’s heads, on a layer of their own that moves on its own; below them the ground goes on.', test: ({ bones, findings }) => {
+        const f = findings.filter(q => q.rule === 'canopy' && q.severity !== 'C'), is = `${pc(bones.roof)} of the picture lies below leaves`;
+        return f.length ? { ok: false, is: `${is}; in ${f.length} places they lie on the way beneath`, at: f.slice(0, 5).map(q => q.at) } : least(bones.roof, 0.05, is);
+    } },
+    carried: { says: 'Whoever walks is carried: on top of a bridge or a rock and below it, each on his own level, and nowhere does the floor jump.', test: ({ findings }) => {
+        const f = findings.filter(q => (q.rule === 'tunnel' || q.rule === 'way') && q.severity !== 'C'); return { ok: !f.length, is: f.length ? `${f.length} places where it does not` : 'nobody falls', at: f.slice(0, 5).map(q => q.at) };
+    } },
+    objects: { says: 'What a script or a hand changes, a gourd, a door, a bridge, a wall that breaks, leaves the room whole: in every state, at once and for whoever comes back.', test: ({ findings, more }) => {
+        const f = findings.filter(q => q.rule === 'object' && q.severity !== 'C');
+        return more.changes === undefined ? { ok: null, is: 'not looked at' } : !more.changes ? NONE : { ok: !f.length, is: `${f.length} faults in ${more.looked} of ${more.changes} states`, at: f.slice(0, 5).map(q => q.at) };
+    } },
     apart: { says: 'A widget is a body of its own: it touches the wall at most, it is not one piece with it.', test: ({ bones, page }) => {
         const doors = page.widgets.flatMap(w => w.wall ? w.at ?? [] : []), all = bones.widgets.reduce((n, t) => n + t.area, 0), stuck = bones.widgets.filter(t => t.area >= 200 && grown(t) && !doors.some(d => hit(d, t.at))), share = stuck.reduce((n, t) => n + t.area, 0) / (all || 1);
         return all < 1000 ? NONE : { ok: share <= 0.25, is: `${stuck.length} of ${bones.widgets.length} widgets, ${pc(share)} of their surface, are one piece with a wall (at most 25 %)`, at: share <= 0.25 ? [] : big(stuck) };
@@ -93,7 +105,8 @@ export const placedAt = (p: Page): Rect[] => p.widgets.flatMap(w => w.at ?? []);
 
 /** `built`: people made it, so a wall that is not upright is a fault (checks.mts). */
 export type Biome = { says: string; built: boolean; rules: string[] };
-const THINGS = ['apart', 'stands', 'there', 'thing'];
+/** Asked of every place somebody walks in. */
+const THINGS = ['carried', 'objects', 'apart', 'stands', 'there', 'thing'];
 export const BIOMES: Record<string, Biome> = {
     indoor: { says: 'A room somebody built: a hollow cuboid cut into stone, open at the top.', built: true, rules: ['closed', 'round', 'upright', 'square', 'height', 'floors', ...THINGS, 'doors', 'bare'] },
     cave: { says: 'A hollow in the rock: closed all round like a room, but round and uneven.', built: false, rules: ['closed', 'round', 'height', 'floors', 'even', ...THINGS, 'doors', 'bare'] },
@@ -153,12 +166,12 @@ export function rulesOf(p: Page): string[] {
     return Object.keys(RULES).filter(r => wanted.has(r) && !drops.has(r));
 }
 /** Every rule of the room that can be measured. What its page excuses is right, and says why. */
-export function judge(bones: Bones, findings: Finding[], page: Page): Verdict[] {
+export function judge(bones: Bones, findings: Finding[], page: Page, more: More = {}): Verdict[] {
     const has = (t: string): boolean => page.tags.includes(t) || (t === 'built outdoors' && page.biome !== 'indoor');
     return rulesOf(page).flatMap(rule => {
         const test = RULES[rule].test, sorry = page.except?.find(e => e.rule === rule);
         if (!test) return [];
-        const v = test({ bones, findings, page, has });
+        const v = test({ bones, findings, page, has, more });
         return [{ rule, ...v, ...sorry && v.ok === false ? { ok: true, why: sorry.why } : {} }];
     });
 }

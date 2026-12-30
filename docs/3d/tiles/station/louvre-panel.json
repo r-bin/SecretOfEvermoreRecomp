@@ -1,0 +1,20 @@
+{
+  "says": "Dark panels in the fronts of machines, consoles and planters, one tile each: narrow bars before a hollow with pipes in it",
+  "is": "ground",
+  "material": "metal",
+  "use": "machine",
+  "form": "wall",
+  "widget": "machine panel",
+  "with": ["station/coil-furnace","station/wall-screen"],
+  "biomes": ["indoor","picture"],
+  "rooms": "42 44 49 54 61",
+  "tiles": {
+    "346d9036": {"says":"large panel in a wall, upper right: bars over a hollow that widens like a hood","no":[5076],"game":"back layer, open and shut","beside":["fd735125","452a32b1"]},
+    "443ed930": {"says":"torn bent bars hanging before the dark","no":[5073],"game":"back layer, open and shut"},
+    "452a32b1": {"says":"large panel in a wall, lower right: two level bars, bolts in the corner","no":[5079],"game":"back layer, open and shut","beside":["de6fdd6a","346d9036"]},
+    "963d9e8d": {"says":"upright bars, rounded at their ends","no":[5077],"game":"back layer, shut","beside":["752f1342"]},
+    "de6fdd6a": {"says":"large panel in a wall, lower left: two level bars, bolts in the corner","no":[5078],"game":"back layer, open and shut","beside":["452a32b1","fd735125"]},
+    "f2280133": {"says":"three level bars before a pipe with a shining top","no":[4718],"game":"both layers, cut across","beside":["ce95fb31","fcd4d9ec","91b9ccd0","3338da1c"]},
+    "fd735125": {"says":"large panel of two by two tiles in a wall, upper left: bars over a hollow that widens like a hood","no":[5075],"game":"back layer, open and shut","beside":["346d9036","de6fdd6a"]}
+  }
+}

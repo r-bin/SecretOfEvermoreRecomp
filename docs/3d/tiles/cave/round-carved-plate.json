@@ -1,0 +1,35 @@
+{
+  "says": "A round plate of pale stone in the floor, three by three tiles, notched at both sides: signs carved along its upper rim, two linked rings in a frame in the middle",
+  "is": "ground",
+  "material": "stone",
+  "use": "floor",
+  "form": "level",
+  "widget": "carved plate",
+  "with": ["woods/stone-path","woods/dark-earth"],
+  "biomes": ["indoor","cave"],
+  "rooms": "49 4b 57 64",
+  "tiles": {
+    "23762de1": {"says":"upper middle, a carved triangle of three balls","no":[5183],"game":"back layer, open","beside":["eea68ea8","80367616","8a3beed7"]},
+    "23edd0bb": {"says":"right side with the notch","no":[5186],"game":"back layer, open","beside":["80367616","84d850d1","8a3beed7"]},
+    "24d7045b": {"says":"middle, the two linked rings with a bright spark between them","no":[5111],"game":"front layer, people stand before it, open, moves"},
+    "2b9766b6": {"says":"on the front layer: lower middle, rim and its thin shadow","no":[5099],"game":"front layer, open","beside":["e8bed249","b4986f7b","8a3beed7"]},
+    "2b9b7bae": {"says":"on the front layer: upper middle, a carved triangle of three balls","no":[5093],"game":"front layer, open","beside":["a370241d","cb17f81a","8a3beed7"]},
+    "2fd101ab": {"says":"lower middle, rim and its thin shadow","no":[5188],"game":"back layer, open","beside":["5b4fa290","84d850d1","8a3beed7"]},
+    "5b4fa290": {"says":"lower left, rim and its thin shadow","no":[5187],"game":"back layer, open","beside":["b2bdb49a","2fd101ab"]},
+    "60ce331a": {"says":"on the front layer: left side with the notch","no":[5095],"game":"both layers, open","beside":["e8bed249","a370241d","8a3beed7"]},
+    "80367616": {"says":"upper right, carved strokes like a comb","no":[5184],"game":"back layer, open","beside":["23762de1","23edd0bb"]},
+    "84d850d1": {"says":"lower right, rim and its thin shadow","no":[5189],"game":"back layer, open","beside":["23edd0bb","2fd101ab"]},
+    "8a3beed7": {"says":"middle, two linked rings in a frame","no":[5096],"game":"both layers, open, moves","beside":["23762de1","b2bdb49a","23edd0bb","2fd101ab"]},
+    "a206be48": {"says":"on the front layer: right side with the notch","no":[5097],"game":"both layers, open","beside":["b4986f7b","cb17f81a","8a3beed7"]},
+    "a370241d": {"says":"on the front layer: upper left, a carved wheel","no":[5092],"game":"front layer, open","beside":["2b9b7bae","60ce331a"]},
+    "b2bdb49a": {"says":"left side with the notch","no":[5185],"game":"back layer, open","beside":["eea68ea8","5b4fa290","8a3beed7"]},
+    "b4986f7b": {"says":"on the front layer: lower right, rim and its thin shadow","no":[5100],"game":"front layer, open","beside":["2b9766b6","a206be48"]},
+    "cb17f81a": {"says":"on the front layer: upper right, carved strokes like a comb","no":[5094],"game":"front layer, open","beside":["2b9b7bae","a206be48"]},
+    "e8bed249": {"says":"on the front layer: lower left, rim and its thin shadow","no":[5098],"game":"front layer, open","beside":["2b9766b6","60ce331a"]},
+    "eea68ea8": {"says":"upper left, a carved wheel","no":[5182],"game":"back layer, open","beside":["23762de1","b2bdb49a"]}
+  },
+  "frames": {
+    "b797f54d": "8a3beed7",
+    "ccd7663f": "8a3beed7"
+  }
+}

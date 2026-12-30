@@ -1,0 +1,13 @@
+{
+  "says": "A dark idol of stone made of animal heads on a black base, at the edge of a clearing",
+  "is": "fixture",
+  "material": "stone",
+  "use": "statue",
+  "form": "box",
+  "widget": "stone idol",
+  "biomes": ["jungle"],
+  "rooms": "36",
+  "tiles": {
+    "e4f4cac5": {"says":"narrow strip of the base's side, on the front layer","no":[4252],"game":"front layer, over people, shut"}
+  }
+}
