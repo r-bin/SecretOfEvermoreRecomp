@@ -2,7 +2,7 @@
   "says": "A field of bones above a chasm",
   "biome": "scaffold",
   "tags": ["pit","bones"],
-  "walls": [224,158],
+  "walls": [160],
   "floors": [160],
   "widgets": [],
   "decoration": [
@@ -11,6 +11,6 @@
     {"what":"teeth and ribs of the rims, all lying flat, level with their path"}
   ],
   "parts": [
-    {"is":"bone","why":"the way of bones with its rims and props is the room itself"}
+    {"is":"bone","why":"the way of bones with its rims and props is the room itself, and the two backbones one glides down are ways"}
   ]
 }

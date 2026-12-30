@@ -34,7 +34,7 @@ What a biome and a tag ask for: [biomes.md](../biomes.md). The room as one pictu
 | [`13`](13/README.md) | A clearing before the sewers | forest | cliffs stairs pipes night storeys | 46 | 0 48 |
 | [`14`](14/README.md) | A workshop above the roofs | indoor | hall stairs storeys pipes machines windows | 230 196 | 52 88 |
 | [`15`](15/README.md) | The makers’ test map | test | flat |  | 0 |
-| [`16`](16/README.md) | A field of bones above a chasm | scaffold | pit bones | 224 158 | 160 |
+| [`16`](16/README.md) | A field of bones above a chasm | scaffold | pit bones | 160 | 160 |
 | [`17`](17/README.md) | Bone galleries in three storeys | scaffold | storeys bones pit |  | 40 0 -40 |
 | [`18`](18/README.md) | The lair of the great insect | cave | boss bones pit | 174 238 | 0 |
 | [`19`](19/README.md) | A hedge maze on a rock | garden | maze cliffs bridge | 22 | 0 |

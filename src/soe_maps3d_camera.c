@@ -200,24 +200,29 @@ static float ViewLevel(const M3dFilm *f)
 }
 
 /* At the room's left and right borders the game's camera stops, and what is near the edge is drawn larger: the view goes on with the Boy horizontally
- * so he stays inside the picture. Vertical follow is intentionally omitted so walking up and down near south walls never shifts the camera angle. */
+ * so he stays inside the picture. Up and down it never goes on with him: walking near a south wall would shift the camera's angle. But at the southern border, where the way out of a room
+ * lies, his feet would be below the picture: there the picture itself is held higher, as one holds a photograph, by as much as they are missing. Nothing in it changes its place or size. */
 static void Follow(const M3dFilm *f, M3dCamera *c)
 {
-    enum { kSide = 24, kPast = 24, kFade = 40 };      /* pixels: his body beside the edge; from the picture's edge on he counts less, and no more */
-    static float over_x;
+    enum { kSide = 24, kPast = 24, kFade = 40, kFoot = 6, kMost = 56 };      /* pixels: his body beside the edge; from the picture's edge on he counts less, and no more */
+    static float over_x, over_y;
     static int room = -1, was_x, was_y;
-    float to_x = 0;
+    float to_x = 0, to_y = 0;
     if (c->distance > 0 && f->boy && f->seen) {
         const float x = f->x - c->x, v = f->y - c->z, half = c->half_w / c->scale;
         const float out = fmaxf(fmaxf(fabsf(x) - half, fabsf(v) - kLines / 2) - kPast, 0), counts = fmaxf(0, 1 - out / kFade);
         const float s = c->distance / (c->distance - fminf(v, c->distance / 2)), edge = fmaxf(half - kSide, fabsf(x));
         if (fabsf(x) * s > edge) to_x = (x - copysignf(edge / s, x)) * counts;
+        /* Where the game shows them, or as low as they may go. */
+        float foot_x, foot_y, depth;
+        M3dProject(c, f->x, f->floor, f->y + f->floor, &foot_x, &foot_y, &depth);
+        to_y = M3dClamp((foot_y - c->half_h) / c->scale - fmaxf(v, kLines / 2 - kFoot), 0, kMost) * counts;
     }
     const float way = (float)(abs(f->scroll_x - was_x) + abs(f->scroll_y - was_y));
     const float ease = room != f->room ? 1 : f->boy && f->seen ? 1 - powf(0.8f, (float)f->frames) : 1 - expf(-way / 40);
-    over_x += (to_x - over_x) * ease;
+    over_x += (to_x - over_x) * ease, over_y += (to_y - over_y) * ease;
     room = f->room, was_x = f->scroll_x, was_y = f->scroll_y;
-    c->x += over_x;
+    c->x += over_x, c->half_h -= over_y * c->scale;
 }
 
 M3dCamera M3dCameraOf(const M3dFilm *f)

@@ -22,6 +22,7 @@ One section per release, newest first; the release page shows it. `VERSION` name
 - **3D maps: flowers underfoot, leaves overhead.** The tiny flowers in the moss of the jungle, the swamp and the dark wood stand over the grass, stir in the wind and give way to whoever walks through them; trodden on, they lie flat for ten seconds or so, and a trail stays behind.
   The roof of leaves hangs lower, so a clearing stays open where 2D shows it (`0x41`, `0x38`, `0x5B`).
 - **3D maps: no shadow without a thing in the desert.** The temples in the north threw theirs onto open sand while the desert still went round, and clouds that nobody saw went over it (`0x1B`).
+- **3D maps: the way out in the south, and the slides.** Whoever walks out of a room at its lower edge stays in the picture, feet and all. On the two backbones one glides down in the bone field, the Boy slides on bone again instead of hanging in black (`0x16`).
 - **3D maps: pits and cliffs.** The pits of the bone yard have upright walls and one depth (`0x27`); in the jungle below it the rock stands, with a second step and two caves (`0x41`).
 - **3D maps: no black strips at the desert's western edge.** In a wide picture near the temples in the north every other row of sand was missing there (`0x1B`).
 - **3D maps: the swamp and the mire have depth.** Grass paths stand on banks above the water and climb to the bridges, stumps are hollow, and the scaly humps rise out of the swamp as closed round backs (`0x65` `0x66` `0x01`). In the mire and in the canyon rock faces, their hollows and rims stand,
