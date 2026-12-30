@@ -226,11 +226,12 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 - 2026-12-31, 00:40: `0x3D` clipping at the whole pipe repaired; `0x69` and `0x25` in. `0x34` `0x26` `0x5C` are as far as descriptions reach: the rest is C (gourds under leaves lie flat with them; the pictured dark on the floor of `0x34`; hidden bushes that still throw shadows).
 - 2026-12-31, 01:20: oasis and great skull in; described things of the desert stand in every turn of it, and `when` ties one to a map object. The six palms of `0x25` could use the same `rooms/palms.mts`.
 - 2026-12-31, 01:50: the arena's fire, lights and booths in. Open there: hidden fences still throw shadows; two spikes are missing once the right pillar is gone (a face with `when: [1, 2]`); is the middle pillar's broad shadow missed?
+- 2026-12-31, 02:30: gourds under leaves are whole, with and without the canopy (`0x26` `0x38` `0x41`). Open: with widgets hidden the southern gourd of `0x26` leaves a strip of dark earth with straight sides.
 
 ## Next
 
 1. Under way (each hands over `out/renderer/polish/f<n>-hand.md`): swamp `0x65` `0x66` `0x01`; rocks `0x59` `0x5B` `0x67`; pyramid, palace, gate court `0x06` `0x0B` `0x4C`; side and
    southern walls like the northern one, `0x3E` `0x3B` `0x3C` `0x3F` `0x1E` `0x3A` `0x08` `0x0C`, then the same for every room whose side walls lean.
-2. Repairs in C, one after the other where they share a file: gourds under leaves (`0x26` `0x38` `0x41`), `0x34`’s baked dark, hidden bushes that throw shadows (`0x5C`); then `0x1C` `0x07` `0x05` and what is left of `0x18` `0x41` `0x5A` `0x16`.
+2. Repairs in C, one after the other where they share a file: `0x34`’s baked dark, the bank behind the western hut of `0x25`; then what is left of `0x18` `0x41` `0x5A` `0x16`.
 3. Fresh reviewers for what was repaired, then act 2 on, by the reports in `out/renderer/polish/<room>.md`.
 4. Two repairs in C at once need two working copies: `out/renderer/polish/mktree.sh <name>` makes one with a build of its own.

@@ -246,6 +246,27 @@ static void Stand(int x0, int y0, int x1, int y1)
     s_flower[s_flowers].x0 = (int16_t)x0, s_flower[s_flowers].y0 = (int16_t)y0, s_flower[s_flowers].x1 = (int16_t)x1, s_flower[s_flowers++].y1 = (int16_t)y1;
 }
 
+/* What the ground of the lower sheet is below a gourd painted on it, as a word: two cells away in the row or the column, of these the one there is most of round it. Its own cells have
+ * its painted shadow beside it, and that filled in was a dark square with straight edges. 0xFFFF: nothing there is there more than twice. */
+static uint16_t GroundBeside(const M3dWorld *w, int at, int corner)
+{
+    enum { kRing = 2 };
+    const int cw = w->cells_w, x0 = corner % cw, y0 = corner / cw, x = at % cw, y = at / cw;
+    static const int8_t kTry[4][2] = { { -2, 0 }, { 2, 0 }, { 0, 2 }, { 0, -2 } };
+    int most = 2;
+    uint16_t best = 0xFFFF;
+    for (int k = 0; k < 4; k++) {
+        const int tx = x + kTry[k][0], ty = y + kTry[k][1];
+        if (tx < 0 || ty < 0 || tx >= cw || ty >= w->cells_h) continue;
+        const uint16_t word = w->bg2[ty * cw + tx];
+        int many = 0;
+        for (int gy = y0 - kRing; gy < y0 + 2 + kRing; gy++)
+            for (int gx = x0 - kRing; gx < x0 + 2 + kRing; gx++) many += gx >= 0 && gy >= 0 && gx < cw && gy < w->cells_h && w->bg2[gy * cw + gx] == word;
+        if (word && many > most) most = many, best = word;
+    }
+    return best;
+}
+
 static int Room(size_t cells)
 {
     if (cells > s_cells) {
@@ -278,7 +299,7 @@ void M3dPropsFind(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint
             for (int g = 0; g < 4; g++) {
                 if (is != kGourds[g] || k != g >> 1 || word & 0xC000 || c % cw + 1 >= cw || c + cw >= cells || s_gourds == kMaxGourds) continue;
                 if (k && !w->apart && Hidden(w, vram, tiles1, c)) continue;
-                for (int q = 0; q < 4; q++) { const int at = c + (q & 1) + (q >> 1) * cw; s_cell[k][at] = (uint8_t)GourdMask(vram, tiles, k ? w->bg2[at] : w->bg1[at], q, k, g & 1); }
+                for (int q = 0; q < 4; q++) { const int at = c + (q & 1) + (q >> 1) * cw; s_cell[k][at] = (uint8_t)GourdMask(vram, tiles, k ? w->bg2[at] : w->bg1[at], q, k, g & 1); if (k) s_leaf[at] = GroundBeside(w, at, c); }
                 s_gourd[s_gourds].x = c % cw * 16, s_gourd[s_gourds].y = c / cw * 16, s_gourd[s_gourds].body = kRoundBody, s_gourd[s_gourds].rows = kGourd, s_gourd[s_gourds++].ground = 0;
             }
             for (int v = 0; !k && v < kVesselKinds * kLooks; v++) {
@@ -414,6 +435,13 @@ int M3dVesselNode(const M3dWorld *w, int node)
     return 0;
 }
 
+/* A gourd of the lower sheet with leaves of the upper one over it. They hang there as they do beside it, and it is whole below them: with depth one looks a little under them. */
+int M3dGourdBelow(const M3dWorld *w, int node)
+{
+    const int cell = node / w->nodes_w / 4 * w->cells_w + node % w->nodes_w / 4;
+    return !w->apart && s_cell[1] && s_cell[1][cell] && !s_cell[0][cell] && w->tile1[cell] && w->tile1[cell]->stands == kHangs && M3dVesselNode(w, node);
+}
+
 int M3dPropsNode(const M3dWorld *w, int node)
 {
     const int x = node % w->nodes_w * kM3dNode, y = node / w->nodes_w * kM3dNode, vessel = M3dVesselNode(w, node);
@@ -459,7 +487,7 @@ void M3dPropsStand(M3dWorld *w)
         /* On BG2 the ground is painted with it: its upper half too stands before nothing but ground. */
         const int at = y0 / 16 * w->cells_w + x0 / 16;
         for (int y = s_cell[1][at] && !s_cell[0][at] ? y0 : y0 + kGourd / 2; y < y0 + s_gourd[n].rows; y += kM3dNode)
-            for (int x = x0; x < x0 + kGourd; x += kM3dNode) { const int i = y / kM3dNode * gw + x / kM3dNode; w->low[i] = w->high[i] = w->level[i] = ground; }
+            for (int x = x0; x < x0 + kGourd; x += kM3dNode) { const int i = y / kM3dNode * gw + x / kM3dNode; w->low[i] = w->level[i] = ground; if (!w->cover[i] || !M3dGourdBelow(w, i)) w->high[i] = ground; }
         /* To the light it is a round thing on its feet. */
         const float mx = (float)x0 + 16, mz = (float)y0 + 21 + ground;
         for (int z = (int)(mz - 9) / kM3dNode; z <= (int)(mz + 9) / kM3dNode; z++)
@@ -563,7 +591,7 @@ int M3dPropsDot(int cell, int x, int y, int *fill, int *word)
         if (Bit(m->shadow, x, y)) return kM3dPropShadow;
         if (!Bit(m->body, x, y)) continue;
         *fill = k || m->part == kPartInGround ? m->fill[(y & 15) * 16 + (x & 15)] : -1;
-        if (k && !m->part && s_leaf[cell] != 0xFFFF) *word = s_leaf[cell], *fill = (y & 15) * 16 + (x & 15);
+        if (k && m->part < kPartMushroom && s_leaf[cell] != 0xFFFF) *word = s_leaf[cell], *fill = (y & 15) * 16 + (x & 15);
         return k + 1;
     }
     return 0;

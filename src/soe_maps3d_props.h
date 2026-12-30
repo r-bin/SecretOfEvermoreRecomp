@@ -52,6 +52,7 @@ int M3dFlower(int any, float *x, float *row, float *ground);      /* one of them
 int M3dPropsFlowers(void);       /* how many flowers: where they grow there are beds of leaves, even under a roof of trees */
 /* A gourd's nodes: 0 none; 1 the wall may be behind it; 2 its foot, where the floor goes on. */
 int M3dVesselNode(const M3dWorld *w, int node);
+int M3dGourdBelow(const M3dWorld *w, int node);      /* a gourd of the lower sheet, below leaves that hang */
 int M3dPropsNode(const M3dWorld *w, int node);
 /* A ring of stones is round and low, and the soil painted around it is ground. Before the light's heights are taken. */
 void M3dPropsRings(M3dWorld *w);

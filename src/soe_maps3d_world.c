@@ -1695,7 +1695,7 @@ static int Measure(M3dWorld *w, int room, const uint16_t *vram, uint32_t tiles1,
             if (OnPlate(w, i)) w->walk[i] = 1;
             /* A gourd is no part of the room's sheets: the floor goes on at its foot. */
             const int block = M3dBlockNode(w, i), prop = M3dHedgeAt(cell) || M3dTreeAt(cell) ? 2 : block ? block : M3dPropsNode(w, i);
-            if (prop) w->cover[i] &= M3dHedgeBelow(cell), w->walk[i] |= prop == 2;
+            if (prop) { if (!M3dGourdBelow(w, i)) w->cover[i] &= M3dHedgeBelow(cell); w->walk[i] |= prop == 2; }
             const uint16_t c = cgram[drawn ? drawn : M3dWorldDot(vram, tiles2, w->bg2[cell], px, py)];
             const int bright = (c & 31) + (c >> 5 & 31) + (c >> 10 & 31);
             if (bright < 6) black++;
@@ -3311,7 +3311,7 @@ static void Paint(int band, int bands, void *data)
                 m->texture[1].argb[o] = fill < 0 ? 0 : M3dAs(colour[below < 0 ? M3dWorldDot(vram, tiles1, w->bg1[cell], fill & 15, fill >> 4) : M3dWorldDot(vram, tiles2, (uint16_t)below, rx, ry)], roof1);
                 continue;
             }
-            if (prop == 2 && (!over || w->apart)) {
+            if (prop == 2 && (!over || w->apart || M3dGourdBelow(w, ry / kM3dNode * w->nodes_w + rx / kM3dNode))) {
                 m->texture[3].argb[o] = M3dAs(ground, M3dPetalAt(cell, rx, ry) ? kM3dIsSmall : kM3dIsThing);
                 ground = colour[M3dWorldDot(vram, tiles2, below < 0 ? w->bg2[cell] : (uint16_t)below, fill & 15, fill >> 4)];
                 if (M3dPlantShades(cell)) ground = 0xFF000000u | ((ground >> 1 & 0x7F7F7F) + (ground >> 2 & 0x3F3F3F));

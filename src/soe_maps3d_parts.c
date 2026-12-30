@@ -369,7 +369,7 @@ static void Name(const M3dWorld *w, M3dModel *m)
             /* A crown that became a body of its own, or a face somebody made: what is painted on it says that it hangs. The front layer keeps its graphic where the body took the paint away (cover is 0). */
             if (mesh->texture == 3 || mesh->texture == 7) {
                 const int at = NodeAt(w, x, row);
-                if (at >= 0 && ((!w->apart && w->hung[CellOf(w, at)] & 1) || Hangs(w, w->cover[at] && !w->apart, at))) *part = kM3dRoofs;
+                if (at >= 0 && !(mesh->texture == 3 && M3dGourdBelow(w, at)) && ((!w->apart && w->hung[CellOf(w, at)] & 1) || Hangs(w, w->cover[at] && !w->apart, at))) *part = kM3dRoofs;
             }
             const int said = speaks ? Said(w->room, x, row) : 0;
             if (!said) continue;
