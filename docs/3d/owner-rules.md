@@ -95,6 +95,11 @@ What the owner asked of every room when the polish round began ([polish.md](poli
 | Walls the game never shows from the side (the volcano) have the pattern of the north wall | [terraces.md](../renderer/terraces.md) |
 | A house has no roof tiles on its side: without other information it looks the same all round | [world.md](../renderer/world.md) |
 | An awning leaves no copy of itself on the floor; the side bars of a stall are level with the bar in front | `0x0A` |
+| **A stall is a whole stall** (2026-12-30, `0x0A`): counters with their cloth on every open side (south, east, north, west where nothing closes it), also where the drawing shows only two of them; otherwise it looks like a hole. The poles carry the roof: straight, unbroken, from the ground up to the awning. The short ones are the **back row**, seen behind the counter and the trader | `0x0A` |
+| **A cage is a cuboid** with bars on all sides and on top, and its shadow is that of a cuboid of bars (2026-12-30) | `0x0A` |
+| **A roof is a roof:** the roofs at the southern edge have a slope or a height, no flat sheet on the ground (2026-12-30) | `0x0A` |
+| A door sits whole in its frame: posts and lintel unbroken around the leaf (2026-12-30, *very broken*) | `0x0A` |
+| The market's wagons are close to good (2026-12-30); no scrap of them may float beside them | `0x0A` |
 | The great bug in Bugmuck (`0x67`) pops out of the map and looks stunning; its legs are hollow, one walks in them sideways and under them only north and south | [giants.md](../renderer/giants.md) |
 | No decoration that floats or hangs in pieces: a thicket, a weed, a bone is one thing on the ground (`0x67`, 2026-12-26) | *What grows and lies about* in [faces.md](../renderer/faces.md) |
 | Bugmuck's upper level is a plateau 3 tiles above the ground; along the north wall lies a higher one nobody can walk on | [giants.md](../renderer/giants.md) |

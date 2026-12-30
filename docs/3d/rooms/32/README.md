@@ -4,7 +4,7 @@ The cinema and the last house of 0x31 many years later: boarded up and dirty. Be
 
 **Shape.** Houses as in 0x31; the pavement a body with a curb, the road below it.
 
-**Look out for.** The cinema is the same body as in 0x31. The fence stands between posts, one sees through it, and the goods behind it are bodies on real ground.
+**Look out for.** The cinema is the same body as in 0x31. The fence stands between posts, one sees through it, and the goods behind it are bodies on real ground. Meters and hydrant are cut out in slices, so they stand upright and are round.
 
 <!-- facts: written from room.json by tools/renderer/rooms/pages.mts -->
 | | |

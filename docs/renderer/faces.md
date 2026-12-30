@@ -9,6 +9,7 @@ A **face** is one piece of a real model: four corners in space, and the place of
 | Room | Modelled |
 |---|---|
 | `0x31` `0x32` the street | houses as cuboids whose ledges run round the corner, awnings as pieces of their own, pavement with a curb, the cinema's board, sign, booth and pillars |
+| `0x31` | the last house at each end of the street, whole with roof and flank |
 | `0x32` the lot beside the cinema | wire, posts and boards of the fence; behind it crates, kegs and barrels, all painted from the one whole crate, keg and barrel of the drawing (`moved`) |
 | `0x02` `0x03` the mansion's front | the stepped wall, buttresses, gate pillars, railing, and in `0x02` the gate, bar by bar |
 | `0x68` the ship before the cliff | all of it: hull, stern and rudder, cabin, railings, mast with spar and crow's nest, props and cradle |
@@ -17,6 +18,7 @@ A **face** is one piece of a real model: four corners in space, and the place of
 | `0x08` `0x0A` `0x0B` `0x3A` `0x4C` `0x4E` `0x62` the city wall | every slanting buttress as a slab square to its wall; the openings of the side gates with a jamb, a lintel and a floor; in `0x0B` the front wall with battlements and iron spikes |
 | `0x5D` the ruined court | all of its walls with battlements, rims and dark inner sides, both ways out, the two stone beasts (`relief`) |
 | `0x1C` the arena | the balcony over the northern side: it steps out over every pair of columns, with a carved frieze and a dark underside |
+| `0x17` the bone galleries | the bridges' legs, the giant insect's own legs at the ways out in the east and west, and the gate in the north, 40 deep: reliefs whose dots all keep their place in the picture |
 | `0x4C` before the temple | four jets of water, from their holes in the slanting walls down into the canal; those walls down to below the surface; the six statues, round, on their plinths, and the base each stands on in the water |
 | `0x0A` the market | five handcarts, the wicker cages, tubs, urns and pots, and the painted traders: see [Cutouts](#cutouts) |
 | `0x1C` the arena | the cart at its southern edge, with its load |

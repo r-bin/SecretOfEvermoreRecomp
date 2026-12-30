@@ -16,9 +16,6 @@
 { 0x16, kM3dWidget, 784, 368, 832, 992 },   /* rib */
 { 0x16, kM3dWidget, 64, 464, 112, 672 },
 { 0x17, kM3dBone, 0, -512, 8192, 8192 },   /* the way of bones with its rims and props is the room itself */
-{ 0x17, kM3dWidget, 336, 224, 368, 272 },   /* bone path that crosses above */
-{ 0x17, kM3dWidget, 144, 368, 320, 384 },
-{ 0x17, kM3dWidget, 144, 416, 320, 432 },
 { 0x1C, kM3dBone, 736, 288, 800, 452 },   /* walls between the stalls in the south */
 { 0x1C, kM3dBone, 156, 320, 272, 452 },
 { 0x1D, kM3dBone, 0, 816, 1104, 896 },   /* the rim of the trench in the south */

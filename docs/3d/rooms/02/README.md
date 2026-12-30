@@ -4,7 +4,7 @@ The tall front of a mansion in its good days, in the green of an old film: whole
 
 **Shape.** One building as a block, steps that go round the corner, a flat garden, a wall with taller posts at its ends.
 
-**Look out for.** The steps reach the entrance on one level. The balcony has a rail and a wall before it, and there is room below it. The gate is made of bars and throws their shadow.
+**Look out for.** The steps reach the entrance on one level. The balcony has a rail and a wall before it, and there is room below it. The gate is made of bars and throws their shadow. The figures are cut out in slices: as cards they threw a shadow as wide as their wings over the windows. The map ends in the middle of the corner's wall, which goes on beyond it.
 
 <!-- facts: written from room.json by tools/renderer/rooms/pages.mts -->
 | | |

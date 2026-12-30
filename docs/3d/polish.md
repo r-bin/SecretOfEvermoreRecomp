@@ -26,9 +26,9 @@ Handed to the owner on 2026-12-30; an answer goes into [owner-rules.md](owner-ru
 | | Where | Question | What waits for it |
 |---|---|---|---|
 | O1 | `0x38`, `0x33` | How high is a thicket? | **Answered 2026-12-30:** it pops out clearly, brown roots are its raised edge, big leaves like sprites ([owner-rules.md](owner-rules.md)). Repair open |
-| O2 | `0x17` | Is this a 10? | **Answered 2026-12-30:** 8 to 9; four things to the 10 (owner-rules). Repair open |
+| O2 | `0x17` | Is this a 10? | **Answered 2026-12-30:** 8 to 9; four things to the 10 (owner-rules). **Repaired 2026-12-30**, waits for a second look |
 | O3 | `0x3E`, `0x3D` | Pipes and their crossings | **Answered 2026-12-30:** crossings look awful: straight through instead of below; whole pipes hollow; the double pipe looks weird. Repair open |
-| O4 | `0x0A` `0x1D` `0x1E` `0x4C` `0x06` `0x0B` `0x1B` `0x4D` | Are the faults named on 2026-12-28 gone? | Too vague for the owner: asked again with pictures and one question each |
+| O4 | `0x0A` `0x1D` `0x1E` `0x4C` `0x06` `0x0B` `0x1B` `0x4D` | Are the faults named on 2026-12-28 gone? | Too vague for the owner: asked again with pictures and one question each. **`0x0A` answered 2026-12-30:** no: stalls open like holes, poles broken, a scrap floats beside a wagon, cages and southern roofs flat, a door broken ([owner-rules.md](owner-rules.md)). Repair open. The other seven rooms wait for an answer |
 | O5 | `0x33`, `0x25` | Widgets hidden: does the hut go too? | **Answered 2026-12-30:** yes, all of it, with its doorway’s dark and its shadow; what stays today belongs to the hut. Repair open |
 | O6 | `0x3F` | A southern wall as high as the northern would hide a strip of lava that 2D shows. The wall, or the lava? | the caves of the volcano |
 
@@ -43,10 +43,10 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 |---|---|---|---|---|---|---|
 | `0x15` | The makers’ test map | 0 / 0 | – | – | – | |
 | `0x61` | A still picture | – | – | 12-30, 4 / 5 by its builder | – | lab and towers told by other words than in the station |
-| `0x31` | The street of the first scene | 4 / 5; square carried apart | no, 3 / 3 | – | – | black corners beside the first and last house; bushes sink out of the picture; the cinema’s board is bleached |
-| `0x02` | The mansion’s front, years before | 14 / 12; square carried stands | no, 2 / 2 | – | – | the upper front half as bright as in 2D; the rail beside the cage; the house has no back |
-| `0x32` | The same street years later | 1 / 4; square stands | no, 3 / 4 | – | – | the head of the parking meter is drawn back to the wall |
-| `0x03` | The mansion’s front, years later | 12 / 12; upright square carried | no, 2 / 2 | – | – | the upper front a third as bright; the rail; bushes missing, thickets torn |
+| `0x31` | The street of the first scene | 4 / 5; square carried apart | no, 3 / 3 | 12-30 | – | bushes at the lower edge sink out of the picture (C: a crown's height per room); behind a hidden awning the wall is a hole (C) |
+| `0x02` | The mansion’s front, years before | 14 / 12; square carried stands | no, 2 / 2 | 12-30 | – | bushes at the lower edge |
+| `0x32` | The same street years later | 1 / 4; square stands | no, 3 / 4 | 12-30 | – | the topmost keg behind the fence lighter than in 2D |
+| `0x03` | The mansion’s front, years later | 12 / 12; upright square carried | no, 2 / 2 | 12-30 | – | three of five bushes at the lower edge |
 
 ### Act 1: the jungle, the volcano
 
@@ -63,7 +63,7 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 | `0x59` | The canyon with sand pits | 3 / 17; cliffs carried | no, 2 / 3 | – | – | the gourd’s rock at the entrance is torn; black shards hang loose |
 | `0x67` | The mire with the giant insect | 11 / 36; even carried | no, 3 / 4 | – | – | the giant insect’s flanks are torn into black bands |
 | `0x16` | A field of bones above a chasm | 10 / 63; closed carried apart | no, 3 / 3 | – | – | the deck ends before the way does at six holes: the camera dives, the Boy hangs in black |
-| `0x17` | Bone galleries in three storeys | 3 / 8; apart | 8 to 9 of 10 (owner) | – | – | teeth of the bridges flat, ways out at the sides, the gate in the north, legs with more body |
+| `0x17` | Bone galleries in three storeys | 3 / 8; apart | 8 to 9 of 10 (owner) | 12-30, all four points | – | the owner’s verdict; a dotted triangle of light in a spine’s shadow, 128..150,240..272 (C); 4060 of 4096 faces used |
 | `0x18` | The lair of the great insect | 0 / 2; round apart | no, 2 / 4 | – | – | the insect is a flat poster; the opening’s camera cuts off its eyes and feelers |
 | `0x5A` | A ledge above a river | 0 / 0; there | no, 3 / 4 | – | – | the front rock in the west is torn; the launch ring lies flat, `0x36` has a good one |
 | `0x41` | The jungle at the foot of a rock | 0 / 4; cliffs | no, 3 / 3 | – | – | leaves drift over the way out in the southwest and hide the gourd at 480,496; rock lies flat |
@@ -87,7 +87,7 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 |---|---|---|---|---|---|---|
 | `0x53` | A still picture | – | – | 12-30, 4 / 4 by its builder | – | the ferns hang low; the painted mirror of the cliff lies level |
 | `0x6A` | A still picture | – | – | 12-30, 4 / 4 by its builder | – | wide: a bank where 2D has a black bar |
-| `0x0A` | The market | 1 / 43; upright apart | – | – | – | |
+| `0x0A` | The market | 1 / 43; upright apart | no (owner) | – | – | six points of the owner of 2026-12-30: stalls, poles, wagon’s scrap, cages, door, southern roofs |
 | `0x08` | City square: a statue in a moat | 2 / 20; upright | – | – | – | |
 | `0x09` | The same square in a scene | 0 / 5 | – | – | – | |
 | `0x1E` | A brick holding room and a hidden chamber | 0 / 3; round | – | – | – | |
@@ -203,9 +203,10 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 - 2026-12-30: the four still pictures are 3D: a sky, a river with its cliff and trees, the title, the waterfall. Compared with 2D frame by frame in their scenes.
 - 2026-12-30: S4 in: replays 01 and 02 as before, plain and in 3D; `flat` at most 0.34 % in eight rooms. The near wall of a ravine shows a strip of lit rock where 2D is black: still to be darkened.
 - 2026-12-30: the bolt of the title is one line again: all sprites of that picture lie on one sheet (`Screen`).
+- 2026-12-30: act 0 repaired: high windows and the cinema’s board keep their painted light, the houses at the ends of the street are whole, the mansion’s rail is one piece and its house has a back. `0x17`: teeth flat, the giant insect’s legs at the side exits, a deep gate in the north, legs of the bridges with inlets.
 
 ## Next
 
 1. Repairs in C, one after the other where they share a file: S4; thickets (O1); pipes (O3); the caves’ southern wall; what a hidden thing takes along.
-2. Fixers: act 0 and `0x17` first, then the rest of act 1 by the reports in `out/renderer/polish/<room>.md`; then fresh reviewers.
+2. Fixers: the rest of act 1 (act 0 and `0x17` are repaired) by the reports in `out/renderer/polish/<room>.md`; then fresh reviewers.
 3. Two repairs in C at once need two working copies: `out/renderer/polish/mktree.sh <name>` makes one with a build of its own.

@@ -4,7 +4,7 @@ The same mansion as in 0x02, fallen into ruin: broken panes, plaster that has co
 
 **Shape.** As 0x02: one block, steps round the corner, a flat garden, a wall with posts.
 
-**Look out for.** Whatever holds for 0x02 holds here: both rooms are built from the same pieces and must not drift apart.
+**Look out for.** Whatever holds for 0x02 holds here: both rooms are built from the same pieces and must not drift apart. An animal and the Boy run in below the crowns at the western end of the street: those hang 24 high, enough for a head and low enough to stay in the picture. A thicket is one upright card.
 
 <!-- facts: written from room.json by tools/renderer/rooms/pages.mts -->
 | | |

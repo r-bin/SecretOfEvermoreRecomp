@@ -4,11 +4,9 @@
   "tags": ["storeys","bones","pit"],
   "walls": [],
   "floors": [40,0,-40],
-  "widgets": [
-    {"what":"bone path that crosses above","at":[[336,224,32,48],[144,368,176,16],[144,416,176,16]]}
-  ],
+  "widgets": [],
   "decoration": [
-    {"what":"drooping ribs"}
+    {"what":"ribs and teeth of the rims, all lying flat, level with their path"}
   ],
   "parts": [
     {"is":"bone","why":"the way of bones with its rims and props is the room itself"}

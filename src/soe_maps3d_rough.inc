@@ -1768,6 +1768,9 @@
 { 0x09, kRoughPost, 208, 128, 304, 160, 204 },   /* the head of the sphinx stands upright on its base: it was drawn out into a pillar */
 { 0x32, kRoughCard, 256, 32, 320, 64, 64, 1 << 7 },   /* the two crates on top of the fence: they lay back as slanting streaks */
 { 0x32, kRoughHeaven, 64, 32, 224, 80, 1 },   /* the cinema sign keeps its painted light: the lamps beside it bleached it to white */
+{ 0x31, kRoughHeaven, 480, 48, 640, 96, 1 },     /* the same board, years before */
+{ 0x02, kRoughHeaven, 160, 272, 416, 384, 0 },   /* the glass of the high windows keeps its painted light */
+{ 0x03, kRoughHeaven, 32, 272, 288, 384, 0 },    /* the same */
 { 0x23, kRoughHeaven, 480, 0, 496, 672, 0 },   /* the black outside in the east: lamps lit it, so it was a brown band */
 { 0x4E, kRoughBlock, 124, 524, 128, 528, 0 },   /* two broken carts, each one piece: they lay in three slices. The dots of ground leave the wall behind them as it is */
 { 0x4E, kRoughBlock, 52, 1020, 56, 1024, 0 },
