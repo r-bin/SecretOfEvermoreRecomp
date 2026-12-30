@@ -90,7 +90,7 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 | `0x0A` | The market | 1 / 43; upright apart | no (owner) | 12-30, all six points | – | the owner’s verdict; hidden, counters, posts, cages and carts stay (C: a face must be able to say that it is a widget) |
 | `0x08` | City square: a statue in a moat | 2 / 20; upright | – | – | – | |
 | `0x09` | The same square in a scene | 0 / 5 | – | – | – | |
-| `0x1E` | A brick holding room and a hidden chamber | 0 / 3; round | no (owner) | – | – | bench, western wall and its collision, armour, passage hides, gourd, all of 2026-12-30 |
+| `0x1E` | A brick holding room and a hidden chamber | 0 / 3; round | no (owner) | 12-30, seven of eight points | – | the owner’s verdict; hidden, the table and the jars at a wall stay (C: a face must be able to say that it is a widget); the low step in the south breaks *south* and *middle* on purpose |
 | `0x1D` | The arena | 5 / 22; apart | pillars good (owner) | – | – | fire trench in layers and as a light, only heads of the audience stand |
 | `0x4C` | The gate court with six stone beasts | 2 / 11; upright carried | – | – | – | |
 | `0x0B` | The palace’s front with two pools | 5 / 27; upright carried | – | – | – | |

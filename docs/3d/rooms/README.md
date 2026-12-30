@@ -42,7 +42,7 @@ What a biome and a tag ask for: [biomes.md](../biomes.md). The room as one pictu
 | [`1B`](1b/README.md) | The endless desert | desert | endless | 94 76 | 0 8 |
 | [`1C`](1c/README.md) | A court with a colonnade and a fountain | town | columns water | 76 92 128 | 0 |
 | [`1D`](1d/README.md) | The arena | town | pit columns boss | 298 40 | 0 |
-| [`1E`](1e/README.md) | A brick holding room and a hidden chamber | indoor | several | 112 | 0 |
+| [`1E`](1e/README.md) | A brick holding room and a hidden chamber | indoor | several | 80 | 0 |
 | [`1F`](1f/README.md) | A bridge over a gorge | forest | water cliffs bridge | 95 48 | 0 |
 | [`20`](20/README.md) | A clearing in the dark wood | forest | canopy | 94 46 | 0 |
 | [`21`](21/README.md) | A cave beside a waterfall | forest | cliffs water cave canopy | 142 | 0 |

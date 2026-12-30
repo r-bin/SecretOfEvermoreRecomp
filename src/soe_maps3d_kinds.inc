@@ -16,12 +16,6 @@
 { 0x1C, kM3dBone, 736, 288, 800, 452 },   /* walls between the stalls in the south */
 { 0x1C, kM3dBone, 156, 320, 272, 452 },
 { 0x1D, kM3dBone, 0, 816, 1104, 896 },   /* the rim of the trench in the south */
-{ 0x1E, kM3dBone, 64, 0, 80, 176 },   /* piers and faces of the brick */
-{ 0x1E, kM3dBone, 240, 0, 256, 176 },
-{ 0x1E, kM3dBone, 368, 16, 464, 208 },
-{ 0x1E, kM3dBone, 32, 64, 64, 224 },
-{ 0x1E, kM3dBone, 256, 64, 288, 208 },
-{ 0x1E, kM3dBone, 448, 144, 464, 272 },
 { 0x24, kM3dWidget, 784, 1216, 800, 1472 },   /* columns beside the upper ways */
 { 0x24, kM3dWidget, 480, 1296, 500, 1400 },
 { 0x31, kM3dWidget, 466, 48, 483, 108 },   /* nobody gets to them, so the collision cannot tell */

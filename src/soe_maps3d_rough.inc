@@ -1738,17 +1738,7 @@
 { 0x1D, kRoughShine, 176, 508, 208, 524, 136 },
 { 0x1D, kRoughShine, 304, 508, 336, 524, 136 },
 { 0x1D, kRoughShine, 368, 508, 400, 524, 136 },
-{ 0x1E, kRoughHall, 0, 0, 0, 0, 112 },   /* two rooms and a hidden way between them, stamped into brick */
-{ 0x1E, kRoughCard, 208, 80, 240, 96, 28 },   /* statues: as stone of the block they pushed the wall and its torch forward */
-{ 0x1E, kRoughCard, 208, 96, 240, 140, 0 },
-{ 0x1E, kRoughCard, 64, 96, 80, 128, 12 },
-{ 0x1E, kRoughCard, 256, 144, 288, 188, 0 },
-{ 0x1E, kRoughCard, 480, 80, 512, 124, 0 },
-{ 0x1E, kRoughCard, 80, 288, 96, 304, 0, 1 << 2 },   /* the flames in the southern niches of both rooms: they lay flat on the floor */
-{ 0x1E, kRoughCard, 224, 288, 240, 304, 0, 1 << 2 },
-{ 0x1E, kRoughCard, 496, 176, 512, 192, 0, 1 << 2 },
-{ 0x1E, kRoughCard, 544, 176, 560, 192, 0, 1 << 2 },
-{ 0x1E, kRoughCard, 592, 176, 608, 192, 0, 1 << 2 },
+{ 0x1E, kRoughHall, 96, 0, 224, 128, 80 },   /* only the northern door, which has two states; the rest of both rooms and the hidden way between them is described (shape.json) */
 { 0x09, kRoughCard, 96, 352, 144, 368, 0, 1 << 2 },   /* the rails of the two canal bridges, two each: their posts were bent like knees */
 { 0x09, kRoughCard, 96, 368, 144, 400, 0, 1 << 2 },
 { 0x09, kRoughCard, 368, 352, 416, 368, 0, 1 << 2 },

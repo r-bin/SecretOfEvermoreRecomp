@@ -15,6 +15,7 @@ One section per release, newest first; the release page shows it. `VERSION` name
 - **3D maps: the first scene and the bone galleries.** Tall windows and the cinema's sign are as bright as in 2D, and the houses at both ends of the street are whole (`0x31` `0x32` `0x02` `0x03`). In `0x17` all teeth of the bridges lie flat, the ways out at the
   sides run over legs of the giant insect, the bridges' own legs have depth, and a tall gate leads to its lair. In `0x16` the bone deck reaches to the ragged rims of the holes: the camera no longer dives after whoever steps on them.
 - **3D maps: the market and the great insect.** In `0x0A` every stall has counters on its open sides and straight posts up to its awning, cages are boxes one looks into, the houses in the south are whole houses with a sloping roof, and the doors are whole again.
+  In `0x1E` the holding room has a bench of brick blocks along its walls, side walls of brick, and whoever walks in the hidden passage is hidden as in 2D.
   In `0x18` the great insect is a body that stands before its wall, with every leg a leg of its own. In `0x5A` the rock in the west and the launch ring stand.
 - **3D maps: cliffs stand.** Outdoors a rock face rises as high as it is drawn instead of ending at 96 pixels with the rest lying on top like a carpet: seen best at the autumn camp by the river (`0x2F`). A cliff in the shade of a tree stays when
   decoration is hidden. Rock that fades to black is a ravine now and no wall: both sides of it lie on one level (`0x4F`, `0x05`).

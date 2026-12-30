@@ -23,7 +23,7 @@ A **face** is one piece of a real model: four corners in space, and the place of
 | `0x0A` the market | five handcarts, the wicker cages, tubs, urns and pots, and the painted traders: see [Cutouts](#cutouts) |
 | `0x1C` the arena | the cart at its southern edge, with its load |
 | `0x1D` the ring | four round pillars, and rows of living flames in the trench before the walls ([light.md](light.md)) |
-| `0x1E` the holding room | the brick sides of its wings with the passage inside, torches, the hidden half of the rear statue |
+| `0x1E` the holding room | all of it but the northern door: walls, bench, table, statues, jars, the step in the south, the hidden way with a top over it |
 | `0x19` the chess board | both railings of the western bridge |
 | `0x59` the canyon | every cliff, every rim, every side and the arch: see [Cliffs](#cliffs) |
 | `0x52` the volcano's top | the mountain round the pot as one `relief`: back wall, flanks, teeth, and the cells it hides painted with lava and rock |

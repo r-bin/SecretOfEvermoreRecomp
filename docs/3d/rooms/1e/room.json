@@ -2,19 +2,16 @@
   "says": "A brick holding room and a hidden chamber",
   "biome": "indoor",
   "tags": ["several"],
-  "walls": [112],
+  "walls": [80],
   "floors": [0],
   "widgets": [
     {"what":"barred door","at":[[128,28,52,70]],"states":["shut","open"],"wall":true},
-    {"what":"stone bench","at":[[112,176,96,32]]},
-    {"what":"big jar","at":[[480,78,64,50],[560,96,32,32],[608,96,32,32],[240,224,32,32]]},
-    {"what":"statue","at":[[208,80,32,60]]}
+    {"what":"low stone table","at":[[112,176,96,32]]},
+    {"what":"big jar","at":[[32,164,32,28],[512,100,32,28],[560,100,32,28],[608,100,32,28],[240,228,16,28],[512,164,32,12],[560,164,32,12],[608,164,32,12]]},
+    {"what":"statue","at":[[208,80,32,60],[64,96,16,44],[256,144,32,44],[480,80,32,44],[128,288,32,16]]}
   ],
   "decoration": [
     {"what":"torches"},
     {"what":"stone arch"}
-  ],
-  "parts": [
-    {"is":"bone","at":[[64,0,16,176],[240,0,16,176],[368,16,96,192],[32,64,32,160],[256,64,32,144],[448,144,16,128]],"why":"piers and faces of the brick"}
   ]
 }
