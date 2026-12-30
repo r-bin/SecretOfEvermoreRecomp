@@ -1,0 +1,185 @@
+# The polish round: every room to a 10
+
+Begun on 2026-12-30 at the owner's word: *polish the game to 10/10.* This page is the state of that round. **Stopped somewhere? Go on at *Next* below.** The rules: [owner-rules.md](owner-rules.md), *The finished
+room*. How agents share the work: [reviewing.md](reviewing.md), *Many rooms at once*.
+
+**Goal.** In play and in cutscenes the game looks and feels as in 2D, with light, depth and a slight parallax. Only walkable ground is flat. Walls stand where the collision begins, all of one height, black up to the
+ceiling outside. Every tile is tagged as what it is; decoration and widgets can be hidden without a trace. Tilted, a room still makes sense.
+
+**Order.** What all rooms share, then act 0 to act 4 in the order of the room tour (`src/soe_room_tour.c`). The two openings are looked at after every act.
+
+## Shared work
+
+| | What | State |
+|---|---|---|
+| S1 | Tags from the words in [tiles/](tiles/README.md) and not from a guess: a wall's foot and stairs were told as decoration | open |
+| S2 | New measures `part` and `border` in `review.mts` | open |
+| S3 | Decoration and widgets hidden: plain ground in its own paint, measured | open |
+| S4 | Rock faces and waterfalls that lie flat in 25 rooms ([bug 171](bugs.md)), painted wall sides on top of walls (172) | open |
+| S5 | The flat pictures `0x50` `0x53` `0x61` `0x6A` in 3D | open |
+| S6 | The [library](library/README.md) of widgets and decoration | open |
+
+## Rooms
+
+*Before* is the tool's count on 2026-12-30: faults A / B, broken rules of the biome. *Reviewed*, *repaired*, *works*: by an agent that did not repair it. A room **works** only when a fresh
+reviewer says so.
+
+### Act 0: Podunk
+
+| Room | What it is | Before | Reviewed | Repaired | Works | What is left |
+|---|---|---|---|---|---|---|
+| `0x15` | The makers’ test map | 0 / 0 | – | – | – | |
+| `0x61` | A still picture | – | – | – | – | |
+| `0x31` | The street of the first scene | 4 / 5; square carried apart | – | – | – | |
+| `0x02` | The mansion’s front, years later | 14 / 12; square carried stands | – | – | – | |
+| `0x32` | The same street years later | 1 / 4; square stands | – | – | – | |
+| `0x03` | The mansion’s front in its good days | 12 / 12; upright square carried | – | – | – | |
+
+### Act 1: the jungle, the volcano
+
+| Room | What it is | Before | Reviewed | Repaired | Works | What is left |
+|---|---|---|---|---|---|---|
+| `0x38` | The jungle’s maze of thickets | 2 / 14 | – | – | – | |
+| `0x33` | A hut in the jungle | 1 / 1 | – | – | – | |
+| `0x34` | Inside the hut | – | – | – | – | |
+| `0x5C` | The raptors’ clearing | 0 / 5 | – | – | – | |
+| `0x25` | The village | 13 / 32; cliffs even canopy | – | – | – | |
+| `0x51` | Inside nine huts | 12 / 39; there | – | – | – | |
+| `0x26` | A small clearing with three gourds | 0 / 1; canopy | – | – | – | |
+| `0x5B` | Where the jungle ends in sand | 3 / 6; cliffs carried | – | – | – | |
+| `0x59` | The canyon with sand pits | 3 / 17; cliffs carried | – | – | – | |
+| `0x67` | The mire with the giant insect | 11 / 36; even carried | – | – | – | |
+| `0x16` | A field of bones above a chasm | 10 / 63; closed carried apart | – | – | – | |
+| `0x17` | Bone galleries in three storeys | 3 / 8; apart | – | – | – | |
+| `0x18` | The lair of the great insect | 0 / 2; round apart | – | – | – | |
+| `0x5A` | A ledge above a river | 0 / 0; there | – | – | – | |
+| `0x41` | The jungle at the foot of a rock | 0 / 4; cliffs | – | – | – | |
+| `0x27` | The bone yard | 0 / 14; inclines even | – | – | – | |
+| `0x69` | The stepped rock temple in the jungle | 5 / 26; height cliffs even carried there | – | – | – | |
+| `0x52` | Snow mountains with a crater | 0 / 6; height | – | – | – | |
+| `0x50` | A still picture | – | – | – | – | |
+| `0x66` | Where the jungle ends in the swamp | 1 / 7; canopy | – | – | – | |
+| `0x65` | The swamp’s maze of paths | 1 / 9; carried there | – | – | – | |
+| `0x01` | Swamp: a hut on stilts and grass islets | 7 / 6; apart | – | – | – | |
+| `0x3C` | Caves of the volcano | 10 / 61; height | – | – | – | |
+| `0x3B` | The volcano’s lake of lava | 12 / 20; carried apart | – | – | – | |
+| `0x3D` | Green pipes above the lava | 26 / 57 | – | – | – | |
+| `0x3E` | Four caves with pipes | 5 / 25; cliffs apart | – | – | – | |
+| `0x3F` | The pipe creature’s cave | 0 / 1; apart | – | – | – | |
+| `0x36` | The first clearing, with a launch ring | 1 / 2 | – | – | – | |
+
+### Act 2: the sea, the city, the pyramid
+
+| Room | What it is | Before | Reviewed | Repaired | Works | What is left |
+|---|---|---|---|---|---|---|
+| `0x53` | A still picture | – | – | – | – | |
+| `0x6A` | A still picture | – | – | – | – | |
+| `0x0A` | The market | 1 / 43; upright apart | – | – | – | |
+| `0x08` | City square: a statue in a moat | 2 / 20; upright | – | – | – | |
+| `0x09` | The same square in a scene | 0 / 5 | – | – | – | |
+| `0x1E` | A brick holding room and a hidden chamber | 0 / 3; round | – | – | – | |
+| `0x1D` | The arena | 5 / 22; apart | – | – | – | |
+| `0x4C` | The gate court with six stone beasts | 2 / 11; upright carried | – | – | – | |
+| `0x0B` | The palace’s front with two pools | 5 / 27; upright carried | – | – | – | |
+| `0x4D` | The throne room | 17 / 20; upright square height carried | – | – | – | |
+| `0x3A` | A court with a launch ring | 0 / 2; upright | – | – | – | |
+| `0x0C` | An inn and a store, two houses on one map | 12 / 23; apart | – | – | – | |
+| `0x1C` | A court with a colonnade and a fountain | 4 / 21 | – | – | – | |
+| `0x1B` | The endless desert | 0 / 28; carried apart | – | – | – | |
+| `0x6B` | Autumn rocks and a waterfall, pieces of a scene | 1 / 23; cliffs | – | – | – | |
+| `0x05` | Autumn undergrowth between a cliff and the sea | 3 / 21; carried | – | – | – | |
+| `0x07` | A river between a wood and grey rock | 1 / 8; cliffs apart there | – | – | – | |
+| `0x4F` | A ledge above the beach | 4 / 14; even | – | – | – | |
+| `0x2E` | A cave with a stone face | 1 / 0; round height there | – | – | – | |
+| `0x68` | A ship before the cliff | 1 / 25; height carried | – | – | – | |
+| `0x30` | Three caves and two cabins | 3 / 30; round | – | – | – | |
+| `0x04` | A paved place above the sea, with a launch ring | 0 / 7; height | – | – | – | |
+| `0x2F` | A camp at a river in autumn | 3 / 33 | – | – | – | |
+| `0x06` | A great stepped pyramid in a lake | 5 / 18; height carried | – | – | – | |
+| `0x64` | A cave with four small pyramids | 0 / 7; round height there | – | – | – | |
+| `0x55` | Pyramid: the maze with the canal | 7 / 77; upright apart there | – | – | – | |
+| `0x56` | Pyramid: the maze with the sarcophagi | 4 / 80; upright apart | – | – | – | |
+| `0x57` | Pyramid: the maze with the round plates | 1 / 44; upright | – | – | – | |
+| `0x58` | Pyramid: the hall of the statues | 4 / 7; there | – | – | – | |
+| `0x2B` | The temple’s front | 6 / 23; carried | – | – | – | |
+| `0x29` | Temple ruins: a hall round a shaft | 5 / 34; height | – | – | – | |
+| `0x23` | Temple ruins: cells with torches | 1 / 16; height apart | – | – | – | |
+| `0x24` | Temple ruins: two halves above a chasm | 12 / 68; carried apart | – | – | – | |
+| `0x2C` | Temple ruins: the hall of four great columns | 2 / 8; height | – | – | – | |
+| `0x2D` | Temple ruins: the great maze | 17 / 77; height apart | – | – | – | |
+| `0x28` | Temple ruins: halls round a corridor | 10 / 30; there | – | – | – | |
+| `0x2A` | Temple ruins: a hall with four shrines | 4 / 41; upright height | – | – | – | |
+| `0x4B` | Caves along an underground river | 1 / 37; round apart there | – | – | – | |
+| `0x6D` | The bottom of the well | 0 / 4; carried apart | – | – | – | |
+| `0x35` | Five small caves | 1 / 12; round apart | – | – | – | |
+
+### Act 3: the castles
+
+| Room | What it is | Before | Reviewed | Repaired | Works | What is left |
+|---|---|---|---|---|---|---|
+| `0x12` | Sewers: red pipes over still water | 4 / 51; upright carried | – | – | – | |
+| `0x13` | A clearing before the sewers | 0 / 2; apart there | – | – | – | |
+| `0x40` | A crossing between cliffs | 0 / 5; apart | – | – | – | |
+| `0x37` | A tower of ropes and scrap in the sky | 8 / 43; relief apart | – | – | – | |
+| `0x20` | A clearing in the dark wood | 1 / 3 | – | – | – | |
+| `0x1F` | A bridge over a gorge | 0 / 17; cliffs stands | – | – | – | |
+| `0x22` | The wood as a kit of pieces | 6 / 42; even | – | – | – | |
+| `0x21` | A cave beside a waterfall | 1 / 4; canopy stands | – | – | – | |
+| `0x6C` | A garden with a well | 11 / 5; height apart | – | – | – | |
+| `0x76` | A castle garden on a cliff | 14 / 24 | – | – | – | |
+| `0x7B` | A town street on two levels | 21 / 72; upright square apart | – | – | – | |
+| `0x7C` | The town below the castle | 10 / 73; there | – | – | – | |
+| `0x7D` | Inside the town’s houses | 12 / 95 | – | – | – | |
+| `0x4E` | A long lane in the town | 12 / 34; upright apart there | – | – | – | |
+| `0x62` | The fair in a walled yard | 0 / 13; upright | – | – | – | |
+| `0x63` | Inside two wagons | 0 / 9; there | – | – | – | |
+| `0x19` | A hedge maze on a rock | 23 / 61; upright height | – | – | – | |
+| `0x1A` | A wooden stair tower at night | 14 / 76 | – | – | – | |
+| `0x74` | Caves below the castle | 6 / 15; round height apart there | – | – | – | |
+| `0x0D` | Castle: a stair shaft and a ruined hall | 5 / 26 | – | – | – | |
+| `0x0F` | Castle: a corridor with six pillars and its chambers | 10 / 42; round upright square height stands | – | – | – | |
+| `0x11` | Castle: the entrance hall on four levels | 4 / 13; round upright square height apart | – | – | – | |
+| `0x10` | Castle: the council hall | 0 / 2; square | – | – | – | |
+| `0x14` | A workshop above the roofs | 5 / 16; round there | – | – | – | |
+| `0x39` | A castle’s roof terrace with a clock tower | 4 / 14 | – | – | – | |
+| `0x0E` | Castle: the dining hall | 7 / 7; round | – | – | – | |
+| `0x5D` | The castle’s forecourt | 0 / 8 | – | – | – | |
+| `0x5E` | Castle: a hall on three floors | 7 / 14; round | – | – | – | |
+| `0x5F` | A black maze with invisible walls | 0 / 3 | – | – | – | |
+| `0x60` | A cellar | 1 / 4; round | – | – | – | |
+| `0x6E` | The bright castle: stair shaft and hall | 1 / 27; round upright square height carried | – | – | – | |
+| `0x6F` | The same castle hall in the dark | 1 / 22; round upright square height carried | – | – | – | |
+| `0x70` | A bridge between two castles | 8 / 44; apart | – | – | – | |
+| `0x71` | The bright castle: corridors and seventeen chambers | 15 / 87; square apart | – | – | – | |
+| `0x72` | The bright castle: two galleries | 11 / 24; round height apart there | – | – | – | |
+| `0x73` | A black maze of brick | 2 / 62; apart there | – | – | – | |
+| `0x75` | A stair along a tall wall | 6 / 22; round upright square | – | – | – | |
+| `0x79` | Sewers: pipes full of green slime | 7 / 42; upright | – | – | – | |
+| `0x7A` | A rock ledge in the dark | 0 / 3; round apart | – | – | – | |
+| `0x78` | The bright castle: the entrance hall | 7 / 11; height stands there | – | – | – | |
+| `0x77` | A theatre | 1 / 16; round height apart there | – | – | – | |
+
+### Act 4: the station
+
+| Room | What it is | Before | Reviewed | Repaired | Works | What is left |
+|---|---|---|---|---|---|---|
+| `0x46` | The laboratory | 7 / 19; height carried apart there | – | – | – | |
+| `0x48` | Under the dome: walkways on legs | 36 / 106; carried | – | – | – | |
+| `0x44` | Station: the dark greenhouse | 3 / 24; apart stands there | – | – | – | |
+| `0x00` | Station: a hall of floor hatches between two lifting beams | 3 / 19; apart there | – | – | – | |
+| `0x43` | Station: the console room | 3 / 5; apart | – | – | – | |
+| `0x45` | Station: the dark control room | 1 / 13; apart there | – | – | – | |
+| `0x47` | Station: a dark store | 4 / 12; apart there | – | – | – | |
+| `0x42` | Station: the furnace hall | 3 / 24; apart there | – | – | – | |
+| `0x54` | Station: two halls with podiums | 9 / 31; apart stands there | – | – | – | |
+| `0x7E` | Station: the hydroponics hall | 6 / 36; round upright there | – | – | – | |
+| `0x49` | Station: the scrap yard | 4 / 24; round carried | – | – | – | |
+| `0x4A` | Station: the arena of pipes | 0 / 3; round | – | – | – | |
+
+## Log
+
+- 2026-12-30: rules, personas, this page. Baseline: `out/renderer/review-before-polish`; openings: `out/renderer/scenes/polish0-attract`, `polish0-newgame`.
+
+## Next
+
+S1 and S2, then act 0.

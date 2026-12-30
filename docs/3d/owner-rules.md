@@ -24,6 +24,23 @@ ours. A new wish gets a line here in the same commit that carries it out.
 | 2D stays possible, with light and water | option *Depth*, [maps3d.md](../mods/maps3d.md) |
 | Fluent on the owner's Mac: widescreen, 3x, everything on | *Checks* in [maps3d.md](../mods/maps3d.md) |
 
+## The finished room (2026-12-30)
+
+What the owner asked of every room when the polish round began ([polish.md](polish.md) says how far it is). The sections below say how single things look.
+
+| Rule | Where |
+|---|---|
+| The game looks as before, with a slight 3D effect, a slight parallax and ray-traced light, in play and in every cutscene. **Whatever plays worse than in 2D is a fault**, however good its shape is | [reviewing.md](reviewing.md), *Beside the game's picture* |
+| Only the ground one walks on is flat, and it is always flat. **Everything else has some depth**: a wall, a bush, a stone, a sign, a crack in relief | `flat`, `tile` in `tools/renderer/review.mts` |
+| Every tile is tagged as what it is. A piece of a wall or of the stairs is no decoration, a decoration is no wall | `part` in [bones.md](../renderer/bones.md), *The parts of a room*; [tiles/](tiles/README.md) |
+| **Decoration and widgets are optional.** Hidden, they leave the plain ground they stood on. Of a tuft in the sand only the grass is the decoration: without it there is sand, and in 3D only the grass rises | the same; `lab.mts look <room> --decoration hidden` |
+| **A wall stands where the collision begins.** Nobody walks on the mesh of a wall; the southern wall begins where the way ends, no strip of floor and no gap between | rule `border` in `tools/renderer/review.mts` |
+| Indoors all walls are equally high and all floors equally high. A hut is a cylinder cut into a cuboid. **Outside the room everything is filled with black up to the ceiling** | [halls.md](../renderer/halls.md), [huts.md](../renderer/huts.md) |
+| Tilted, a room still makes sense: no holes, no shapes nobody can explain. It need not be perfect | `review.mts show <room> whole` |
+| No odd bodies: of each one asks what it *is* and whether its shape says so | the same |
+| The rooms that were left as flat pictures (`0x50` `0x53` `0x61` `0x6A`) become 3D, too | [polish.md](polish.md) |
+| Every widget and every decoration of the game is listed, with description, colour, form, height and the collision it should have. Who finds a new one adds it | [library/](library/README.md) |
+
 ## What a room is made of
 
 | Rule | Where |

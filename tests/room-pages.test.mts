@@ -9,6 +9,7 @@ import { bonesOf, closedBy, type Bones } from '../tools/renderer/review/bones.mt
 import { ROOMS, faults, follows, kinds, pages } from '../tools/renderer/rooms/pages.mts';
 import { canopy, table, withTable } from '../tools/renderer/tiles.mts';
 import * as book from '../tools/renderer/tiles/book.mts';
+import * as library from '../tools/renderer/library.mts';
 
 let failed = 0;
 function test(name: string, fn: () => void): void { try { fn(); console.log(`ok   ${name}`); } catch (e) { failed++; console.error(`FAIL ${name}\n     ${(e as Error).message}`); } }
@@ -130,5 +131,22 @@ test('codes of a sheet become drawings, each once and none forgotten', () => {
 test('what hangs is written for the game in rising order, as it looks it up', () => {
     const of = (tile: string, is: string) => [tile, { tile, is }] as [string, book.Entry], text = canopy(new Map([of('f0000000', 'canopy'), of('0000abcd', 'canopy'), of('00000001', 'ground')]));
     assert.deepEqual(text.match(/0x[0-9A-F]{8}/g), ['0x0000ABCD', '0xF0000000']);
+});
+
+/* ---- widgets and decoration: docs/3d/library ---- */
+test('the library names things there are, and its two pages are up to date (node tools/renderer/library.mts)', () => {
+    const { bad, files } = library.all();
+    assert.deepEqual(bad, []); assert.deepEqual(files.filter(([f, s]) => !existsSync(f) || readFileSync(f, 'utf8') !== s).map(([f]) => f), []);
+});
+test('what stops one is a widget, what one walks over adorns, and walls are in neither list', () => {
+    const of = (is: string, game: string, widget?: string) => library.kindOf({ is, ...(widget ? { widget } : {}), tiles: { a: { says: 'a piece', game } } } as never);
+    assert.equal(of('decoration', 'back layer, shut'), 'widget'); assert.equal(of('decoration', 'back layer, open'), 'decoration'); assert.equal(of('ground', 'back layer, shut'), null);
+    assert.equal(of('canopy', 'front layer, hides people, open'), 'decoration'); assert.equal(of('canopy', 'front layer, hides people, open', 'palm'), 'widget');
+});
+test('a slip in the library is told', () => {
+    const things = new Map(book.paths().slice(0, 1).map(id => [id, book.read(id)])), id = [...things.keys()][0], good = { name: 'Thing', colour: 'grey', size: [16, 16, 8], form: 'box', collision: 'solid', hidden: 'floor' } as library.Entry;
+    assert.deepEqual(library.faults('widget', { [id]: good }, things), []);
+    assert.equal(library.faults('widget', { [id]: { ...good, colour: '#aabbcc', collision: 'maybe' as 'solid', form: 'blob', size: [1, 2] as never } }, things).length, 4);
+    assert.equal(library.faults('widget', { 'moon/cheese': good }, things).length, 1);
 });
 process.exitCode = failed ? 1 : 0;

@@ -261,3 +261,10 @@ nothing to do with it. Found by a build with `-fsanitize=address`; then the line
 - **Look at one of each kind before you list a hundred.** The rule that holds a body against the words said "floor stands upright" in 21 rooms. Ten pictures showed three causes that were no faults: a statue before the floor, a railing one sees it
   through, a drawing used as a floor here and in a wall there. The rule measures a drawing's own dots now, and a drawing may have two forms. What is left are planters and ledges that really are painted on a wall.
 - **A change is judged by what it opens, not by what it touches.** Coils that sink in deep water "opened a way" where nobody wades: the cell was shut before and after.
+
+## The polish round (from 2026-12-30)
+
+- **A guess about what a thing *is* stays a guess, however good its threshold.** Wall, widget and decoration were told apart by bumps in the net and by collision; the foot of a wall and the lowest step of the mansion's stairs (`0x02`) came out as
+  decoration. The words for every graphic were there already: only the canopy asked for them.
+- **The first look at a cutscene is the 2D one.** The two openings had "nothing found" in the tool and still held a bush that is gone, a gate full of loose dots, a wall with a purple foot. Put 2D, 3D and skeleton beside each other and go through
+  the 2D picture thing by thing.

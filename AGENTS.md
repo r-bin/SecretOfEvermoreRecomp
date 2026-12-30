@@ -43,8 +43,8 @@ Skills are `.agents/skills/<name>/SKILL.md`, personas `.agents/agents/<name>.md`
 | a mod or its MesenCE twin | `mods` |
 | the 3D maps mod | `maps3d` |
 | describe a room for it | `rooms-3d`, personas `map-separator`, `map-3d-judge`, `map-modeller`; `docs/3d/rooms/` |
-| find and repair faults of 3D rooms | [docs/3d/reviewing.md](docs/3d/reviewing.md): personas `map-3d-reviewer`, `map-3d-fixer`, then a fresh one; `map-3d-tester` plays, its list: `docs/3d/bugs.md` |
-| what a tile is, what changes, who walks over whom | `docs/3d/` `tiles/`, `objects.md`, `tunnels.md` |
+| find and repair faults of 3D rooms | state [docs/3d/polish.md](docs/3d/polish.md), how [reviewing.md](docs/3d/reviewing.md): `map-3d-reviewer`, `map-3d-fixer`, a fresh one; `map-3d-tester` plays: `docs/3d/bugs.md` |
+| what a tile or widget is, what changes, who walks over whom | `docs/3d/` `tiles/`, `library/`, `objects.md`, `tunnels.md` |
 | a version | `release`; `release-manager` judges it |
 
 ## Where things are

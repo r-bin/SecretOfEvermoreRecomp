@@ -25,6 +25,8 @@ The game's own dots are the paint, read anew each frame; nothing of the art is s
 | [pipeline.md](pipeline.md) | The three agents, the tool, the files, when a room is done, how to go on after a break |
 | [tiles.md](tiles.md) | How the descriptions reach the running game: a table by tile graphic |
 | [tiles/](tiles/README.md) | **What every drawing is:** contents, material, use, the whole it belongs to, and how it has to stand in 3D: wall, half pipe, canopy. Asked with `tools/renderer/tiles.mts` |
+| [library/](library/README.md) | **Every widget and every decoration:** description, colour, form, size, the collision it should have, what is left when it is hidden |
+| [polish.md](polish.md) | **The round through all rooms**, begun 2026-12-30: which rooms work, what comes next |
 | [objects.md](objects.md) | **What changes in a room:** gates, bridges, walls that break. Every state is another room; how to look at them |
 | [tunnels.md](tunnels.md) | **Over and under:** what each tile says about levels, how a tunnel is found in the ROM, what the body needs there |
 | [reviewing.md](reviewing.md) | **Finding and repairing faults:** the tool that measures the drawn body, the reviewer, the fixer, and when a map works |

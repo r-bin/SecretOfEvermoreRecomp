@@ -68,9 +68,24 @@ A broken rule weighs as much as an A: it is about the room, a finding about a sp
 | Is it what the drawing is? | `tile`: a wall that lies, a floor that stands, a half pipe that is flat, against the words in [tiles/](tiles/README.md) | which of the two is wrong, the body or the words? Correct that one |
 | Do the shadows make sense? | `shadow` (light stopped where nothing stands), `unlit` | lead each shadow back to what throws it |
 | Is the same drawing the same thing everywhere? | `form`: what it is in most rooms, or what its name says | would somebody who saw it in the other room recognise it? |
+| Is each piece tagged as what it is? | `part`: a wall, a floor or stairs taken for decoration or a widget, or the other way round, against [tiles/](tiles/README.md) | look at the purple and the orange of the skeleton: would somebody call that a decoration? |
+| Does the wall stand where the way ends? | `border`: somebody walks on the mesh of a wall, or a strip lies between the end of the way and the wall's foot, in the south above all | the Boy pushed against each wall (`look <room>@x,y`), and `--collision on`: green up to the white line, red behind it |
+| Is only the walkable ground flat? | `flat`, `tile` | each flat thing on red ground: what is it, and how thick would it be? |
+| Is the room right without its decoration, and without its widgets? | the rule `bare` of the biome | `look <room> --decoration hidden --widgets hidden`: the ground each stood on, in its own paint. No hole, no plug of another colour, no shadow of a thing that is gone |
+| Is there black up to the ceiling outside an indoor room, and one height for its walls? | `middle`, `south`, `height` | `show <room> whole`: a room cut into a block of stone, a hut a cylinder cut into it |
 
 Severity: **A** one sees while playing, **B** one sees when looking at the place, **C** a remark, listed with `--all`. A rule is a question, not a verdict: `lean` is right for a roof, `way` for a room where nobody
 walks. Whoever says so writes it down with `meant`; whoever cannot give a reason repairs it.
+
+## Beside the game's picture
+
+**The room is there to be played, and the 2D game is what it is measured by** (owner, 2026-12-30). A shape may be right and the room still worse than before. Whoever reviews says of each place, 2D and 3D side by
+side: does one find the way as fast, see enemies, doors, gourds and people as well, read the picture as easily? A bush that covers the way, a wall that hides a door, a dark corner that was light, a camera that shows less
+of what lies ahead: faults, `A` when they cost the player something. Only then comes what 3D adds: depth, light, a little parallax. A room that adds nothing is a finding too: name the thing that should rise.
+
+**The two openings are the yardstick,** for everybody sees them first: power on and wait (`attract`: `0x18` `0x0A` `0x19` `0x1A` `0x10` `0x54`), and New Game (`0x31` `0x02` `0x32` `0x03` `0x46`).
+`scenes.mts record <scene> --pictures stills` puts 2D, 3D and skeleton side by side. New Game takes most of two minutes in one piece; as three calls at the same time, `--frames 1640-5860`, `5860-10820`, `10820-17600`,
+each with `SOE_LAB_JOBS=2` and an `--out` of its own, less than one.
 
 ## Three things a still picture hides
 
@@ -92,6 +107,16 @@ seven rooms out of ten is a question. Repairs belong where all rooms get them: `
 
 `0x59 A crooked at 640,276,48,61, seen from 546,250: the cliff's eastern end is crumpled between 22 and 96; it should stand upright, 48 high, like the piece west of it.`
 Room, severity, rule, place, where to stand, what is there in numbers, **what should be there**. "Looks odd" and "check the wall" are not findings.
+
+## Many rooms at once
+
+The round through all rooms ([polish.md](polish.md)) works so, and stops at any time without loss:
+
+- **Shared causes first.** What the tool finds in ten rooms is one repair in the C code or in a table, by one agent, before anybody looks at the ten.
+- **Reviewers run side by side,** two to four rooms each, one frozen lab for all of them (`SOE_LAB=<name>`; two never the same room), `SOE_LAB_JOBS=2`. A reviewer gives a report back and writes nothing into the docs.
+- **Fixers work in worktrees of their own,** each with rooms nobody else has, and never regenerate `src/soe_maps3d_shapes.inc` or `src/soe_maps3d_tiles.inc` for the commit: whoever puts the branches together does that once, for all.
+- **One hand writes the pages** ([polish.md](polish.md), [judged.md](judged.md), [bugs.md](bugs.md)): the one that sent the others.
+- **State on disk after each batch.** A row of the table, a commit, then the next batch. The disk is small: a lab of 350 MB goes when its batch is done, its pictures into the archive first.
 
 ## Traps
 

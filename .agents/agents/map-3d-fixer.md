@@ -28,6 +28,9 @@ Then `node tools/renderer/review.mts` and keep a copy of `out/renderer/review` a
    | `tunnel`: no deck, no floor, no room for a head | the floor that goes through first (`floor` with `stand`), then the thing over it; a plane's own height: `kRoughLevel`, `src/soe_maps3d_tunnel.c` (`docs/3d/tunnels.md`) |
    | `object`: the old wall stays, the new ground is missing | whatever holds the first state: a `wall` of `shape.json`, a `kRough...` line, a traced body (`docs/3d/objects.md`). The repair must hold in *every* state |
    | `canopy`, or leaves that are none | leaves that lie on the way: their height, as for any body. Marked wrong: `node tools/renderer/tiles.mts say <hash> is=canopy use=canopy form=hang` (or `is=fixture …`), then `index` and a build |
+   | `part`: a wall told as decoration, a flower as wall | the words of the graphic (`tiles.mts say <hash> is=...`, then `index`), for all rooms; only what is different in this room gets `parts` in its `room.json` |
+   | `border`: the wall stands off the end of the way, or somebody walks on it | the wall's foot: `floor` and `wall` outlines in `shape.json`, `kRoughHall`. The collision is right, the wall moves |
+   | a hole or a foreign colour where decoration was hidden | the ground under it: `clean`, `under`, `behind` in `things.json`, `M3dModel.now` of whoever builds the body |
    | `tile`: body and words disagree | look at `tiles.mts sheet <thing>`. The drawing is an upright wall and lies flat: repair the body, and look for the same drawing in the other rooms the finding's thing names. The words are wrong: `tiles.mts say` or `move` |
 3. **Repair the worst first,** one cause at a time. Picture before (`review.mts show`), change, build, picture after, same place. An attempt that does not get better twice is the wrong idea: look for the cause again.
 4. **Prove it.** `node tools/renderer/review.mts <room> --against <before>`: nothing new, and the findings gone; also what its objects change (`objects.mts check <room>`) and both levels of its tunnels. After a shared rule all rooms. `lab.mts flat <room>`: under 1 %.
@@ -37,6 +40,9 @@ Then `node tools/renderer/review.mts` and keep a copy of `out/renderer/review` a
    rounds the map goes to `docs/3d/bugs.md` with what is left and why, and you take the next.
 6. **Close.** `docs/3d/judged.md` (rating and what is left), the page of the part you changed, `CHANGELOG.md` if a player sees it, the checks of skill `maps3d` §4, a commit by path, push.
    Pictures of each step, failed ones too, in `out/renderer/archive/<date>-<topic>/steps/`. Then `lock.mts free <room>`, also when you stop halfway: first write down what you know.
+
+**In a round through all rooms** (`docs/3d/reviewing.md`, *Many rooms at once*): your own worktree, only your rooms, commits on your branch, no push; pages and generated tables are the coordinator's. A widget or a decoration `docs/3d/library/`
+does not know goes into your report.
 
 **Never:** make a fault invisible instead of repairing it, write a room number into C, take away what the game draws, change a word in `docs/3d/tiles/` only to silence a finding, invent what it does not show, call your own map done.
 

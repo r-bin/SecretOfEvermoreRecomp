@@ -9,7 +9,7 @@ stay flat sprites, and the game notices nothing of it. Imperfections are fine; a
 
 | Part | State | Page |
 |---|---|---|
-| Every room in 3D by a general rule and a line per room where it fails | 123 of 127 rooms; shapes are guesses. `0x50` `0x53` `0x61` `0x6A` stay flat: single pictures without a floor to build on | [world](../renderer/world.md) |
+| Every room in 3D by a general rule and a line per room where it fails | 123 of 127 rooms; shapes are guesses. `0x50` `0x53` `0x61` `0x6A` are flat still: single pictures without a floor to build on, wanted in 3D since 2026-12-30 | [world](../renderer/world.md) |
 | Rooms described by agents and by hand | 41 of 127 tell their things; 50 their space | below |
 | Light: flames, glowing and bubbling lava, spells, windows, act 4 weapons; ray-traced shadows | works | [light](../renderer/light.md) |
 | Shadows of clouds outdoors | works | [light](../renderer/light.md) |
@@ -40,6 +40,8 @@ stay flat sprites, and the game notices nothing of it. Imperfections are fine; a
 | Seen by us | still pictures from headless runs only; the owner plays it in a window | |
 
 ## Start here
+
+**Since 2026-12-30 the work goes room by room, act 0 to act 4: [polish.md](polish.md) says how far it is and what comes next.** What follows here is older.
 
 The owner's five notes of 2026-12-23 and those of 2026-12-24 are done: Magmar's pipes, awnings, level counters, stone on the sides of houses, tar, and
 the bug of `0x67`. **Left of them:** short dark lines beside the doors of the houses in `0x0A` (around 700,480). They show only with light on, and not from every place of
