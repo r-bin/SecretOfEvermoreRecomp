@@ -56,7 +56,7 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 | `0x33` | A hut in the jungle | 1 / 1 | no, 3 / 4 | 12-30 | – | **Owner, 12-30:** floor good; hidden, the thicket behind the hut goes too and leaves a straight edge. **Repaired 12-30**, waits for the owner |
 | `0x34` | Inside the hut | – | no, 3 / 4 | – | – | the northern wall 76 high, the others 32 |
 | `0x5C` | The raptors’ clearing | 0 / 5 | no, 3 / 4 | – | – | a weed becomes a wedge when the fight shuts the way out; thickets flat |
-| `0x25` | The village | 13 / 32; cliffs even canopy | no, 2 / 3 | 12-30 | – | the ledge of rock at 540..700,430..535 looks like plain ground; behind the western hut (280,380) the bank stands a tile too far south when huts are hidden |
+| `0x25` | The village | 13 / 32; cliffs even canopy | no, 2 / 3 | 12-30 | – | **12-31:** the ledge at 540..700,430..535 is a wall, dark rectangles above the rims are gone, palms stand by their trunks. Left: behind the western hut (280,380) the bank stands a tile too far south when huts are hidden |
 | `0x51` | Inside nine huts | 12 / 39; there | no, 2 / 2 | – | – | nine huts: straight northern front, black gap, slabs instead of a round wall |
 | `0x26` | A small clearing with three gourds | 0 / 1; canopy | no, 3 / 3 | – | – | leaves missing round the southern gourd, 96,208 |
 | `0x5B` | Where the jungle ends in sand | 3 / 6; cliffs carried | no, 3 / 4 | 12-30 | – | from 656,632 a corner of rock pokes through the leaves; two dark slivers in the pool, 785,426; words (C) |
@@ -68,7 +68,7 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 | `0x5A` | A ledge above a river | 0 / 0; there | no, 3 / 4 | 12-30 | – | the thickets still lie flat (as in `0x36`); the launch ring is told as one body with the cliff (C) |
 | `0x41` | The jungle at the foot of a rock | 0 / 4; cliffs | no, 3 / 3 | 12-30 | – | the program leaves 29 findings, most of them usual forms measured while this rock lay flat; leaves drift over the way out in the southwest |
 | `0x27` | The bone yard | 0 / 14; inclines even | no, 4 / 4 | 12-30 | – | **Owner, 12-30:** pits good; some bones float; the great skull is too flat, it needs a body with a flat top. A second block behind each crystal (C) |
-| `0x69` | The stepped rock temple in the jungle | 5 / 26; height cliffs even carried there | no, 4 / 5 | – | – | floors of terraces are told as decoration; hidden, slits stay |
+| `0x69` | The stepped rock temple in the jungle | 5 / 26; height cliffs even carried there | no, 4 / 5 | 12-31 | – | the path in the south winds round the bank, the wall at 436..552,844..896 stands; review 129 to 75. Left: cliffs 41 %, bug 6, object 5 |
 | `0x52` | Snow mountains with a crater | 0 / 6; height | yes, 4 / 5 | – | – | in the wide picture the neighbour mountain is cut into blocks |
 | `0x50` | A still picture | – | – | 12-30, 4 / 5 by its builder | – | heads up to 5 dots off |
 | `0x66` | Where the jungle ends in the swamp | 1 / 7; canopy | no, 2 / 4 | 12-30 | – | the shore lies at -12, the page names only 0; words and the thickets at the border (C) |
@@ -76,7 +76,7 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 | `0x01` | Swamp: a hut on stilts and grass islets | 7 / 6; apart | no, 3 / 5 | 12-30 | – | the hut leans back (the program’s round body); the hump at 176,224 lower at its front edge than drawn |
 | `0x3C` | Caves of the volcano | 10 / 61; height | no, 2 / 5 | 12-30 | – | walls on all sides, 94 high. Left: the ravine 1648..1760,736..1200 is a flat picture, the bays in its eastern sides are lumps |
 | `0x3B` | The volcano’s lake of lava | 12 / 20; carried apart | no, 4 / 5 | 12-30 in part | – | southern and side walls, 112 high. Left: three mouths of tunnels are paint on a wall; the southern way out drops; dark notches on the rim |
-| `0x3D` | Green pipes above the lava | 26 / 57 | no, 4 / 5 | 12-30 | – | crossings, hollow pipes (O3); second look of the owner repaired: ripples know their storey, the mirror image before a whole pipe is in one piece, the odd object is water that goes on. Waits for the owner |
+| `0x3D` | Green pipes above the lava | 26 / 57 | no, 4 / 5 | 12-30 | – | crossings, hollow pipes (O3); second look of the owner repaired: ripples know their storey, the mirror image before a whole pipe is in one piece, the odd object is water that goes on. Third look: perfect in play, a little clipping at the whole pipe; **repaired 12-31**: his edge is the ring of the pipe, and he sits in the water |
 | `0x3E` | Four caves with pipes | 5 / 25; cliffs apart | no, 3 / 5 | 12-30 | – | double pipes are two tubes (O3); southern and side walls, 64 high. Left: the side walls lean 14 degrees |
 | `0x3F` | The pipe creature’s cave | 0 / 1; apart | no, 4 / 5 | 12-30 | – | the floor shows the rounds of its pipes, southern wall 72 high, bursts lie on the creature. Left: small red slits at some joints, a black triangle beside the pipes at the way out |
 | `0x36` | The first clearing, with a launch ring | 1 / 2 | no, 3 / 5 | 12-30 | – | thickets and herbs stand by themselves now; the ring has no wall in the east; five lines of sparks to try without |
@@ -229,3 +229,4 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 1. Repairs in C, one after the other where they share a file: S4; thickets (O1); pipes (O3); the caves’ southern wall; what a hidden thing takes along.
 2. Fixers: the rest of act 1 (act 0 and `0x17` are repaired) by the reports in `out/renderer/polish/<room>.md`; then fresh reviewers.
 3. Two repairs in C at once need two working copies: `out/renderer/polish/mktree.sh <name>` makes one with a build of its own.
+- 2026-12-31, 00:40: `0x3D` clipping at the whole pipe repaired; `0x69` and `0x25` in. `0x34` `0x26` `0x5C` are as far as descriptions reach: the rest is C (gourds under leaves lie flat with them; the pictured dark on the floor of `0x34`; hidden bushes that still throw shadows).

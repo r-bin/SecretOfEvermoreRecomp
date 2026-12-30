@@ -23,6 +23,8 @@ One section per release, newest first; the release page shows it. `VERSION` name
   The roof of leaves hangs lower, so a clearing stays open where 2D shows it (`0x41`, `0x38`, `0x5B`).
 - **3D maps: no shadow without a thing in the desert.** The temples in the north threw theirs onto open sand while the desert still went round, and clouds that nobody saw went over it (`0x1B`).
 - **3D maps: the room's left and right edge in *Widescreen*.** The picture goes over into black upright and softly, where 2D has its black bars. Before, the jungle's leaves ended in a slanted black wedge, and rock and leaves stood there several times over.
+- **3D maps: whoever slides through the green pipes sits in the water,** and the end of a whole pipe hides him exactly where it stands: before, he slid out over its shell (`0x3D` `0x3E` `0x3F`).
+- **3D maps: the village and the stepped temple.** The rock ledge between the huts is a wall (`0x25`), and the path in the south of the temple winds round its bank without a tear (`0x69`).
 - **3D maps: flowers beside a hut stay when widgets are hidden** (`0x33`), and the throne room's floor grows bright from the arches inwards instead of at a hard line (`0x4D`).
 - **3D maps: the way out in the south, and the slides.** Whoever walks out of a room at its lower edge stays in the picture, feet and all. The southern roofs of the market and of the city stand as far into the picture as in 2D (`0x0A` `0x08`). On the two backbones one glides down in the bone field, the Boy slides on bone again instead of hanging in black (`0x16`).
 - **3D maps: pits and cliffs.** The pits of the bone yard have upright walls and one depth (`0x27`); in the jungle below it the rock stands, with a second step and two caves (`0x41`).

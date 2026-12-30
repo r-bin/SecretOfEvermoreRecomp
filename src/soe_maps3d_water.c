@@ -677,7 +677,7 @@ static uint32_t Figure(int x, int y, float gx, float gy, float *clear)
         const int own = ((sy + f->scroll_y) >> 4) * (s.w >> 4) + ((sx + f->scroll_x) >> 4);
         if (M3dGutterHides(own)) continue;       /* what the pipe hides of him, the water before it does not see either */
         const int middle = (q->x0 + q->x1) / 2 + f->scroll_x, border = middle < s.w - middle ? middle : s.w - middle;
-        *clear = M3dClamp((float)(border - 36) / 24, 0, 1) * M3dClamp((M3dGutterMouth((float)x, (float)y) - 8) / 16, 0, 1) * (runs ? M3dClamp(1.2f - below / kNear, 0, 1) : 1);
+        *clear = M3dClamp((float)(border - 36) / 24, 0, 1) * M3dClamp((M3dGutterMouth((float)x, (float)y, 0) - 8) / 16, 0, 1) * (runs ? M3dClamp(1.2f - below / kNear, 0, 1) : 1);
         return *clear > 0 ? f->colour[q->grey][f->dot[o]] : 0;
     }
     return 0;

@@ -202,9 +202,24 @@
 { 0x69, kRoughCliff, 0, 0, 0, 0, 48 },   /* a path that winds up a hill, and the temple on top in steps */
 { 0x69, kRoughLevel, 400, 1100, 0, 0, 0 },
 { 0x69, kRoughRamp, 224, 896, 256, 960, 48 },   /* the ladder */
-{ 0x69, kRoughRamp, 448, 900, 640, 1040, 48 },
+{ 0x69, kRoughRamp, 600, 1036, 612, 1072, 0 },   /* level ground at the foot of the bank in the east */
+{ 0x69, kRoughRamp, 584, 1072, 612, 1115, 0 },
+{ 0x69, kRoughRamp, 572, 1100, 584, 1115, 0 },
+{ 0x69, kRoughRamp, 448, 985, 456, 1028, 48 },   /* the path winds round the end of the bank in the west and down to the ground */
+{ 0x69, kRoughRamp, 456, 985, 464, 1037, 48 },
+{ 0x69, kRoughRamp, 464, 985, 472, 1047, 48 },
+{ 0x69, kRoughRamp, 472, 990, 480, 1058, 48 },
+{ 0x69, kRoughRamp, 480, 998, 488, 1064, 48 },
+{ 0x69, kRoughRamp, 488, 1003, 496, 1075, 48 },
+{ 0x69, kRoughRamp, 496, 1004, 504, 1083, 48 },
+{ 0x69, kRoughRamp, 504, 1005, 512, 1094, 48 },
+{ 0x69, kRoughRamp, 512, 1005, 520, 1100, 48 },
+{ 0x69, kRoughRamp, 520, 1006, 528, 1106, 48 },
+{ 0x69, kRoughRamp, 528, 1007, 612, 1115, 48 },
 { 0x69, kRoughRamp, 612, 646, 744, 704, 48 },
-{ 0x69, kRoughRamp, 160, 570, 288, 640, 48 },
+{ 0x69, kRoughRamp, 120, 586, 136, 640, 48 },
+{ 0x69, kRoughRamp, 136, 578, 152, 640, 48 },
+{ 0x69, kRoughRamp, 152, 570, 288, 640, 48 },
 { 0x69, kRoughLevel, 480, 650, 0, 0, 96 },
 { 0x69, kRoughLevel, 300, 536, 0, 0, 144 },
 { 0x69, kRoughLevel, 652, 1080, 0, 0, 0 },   /* the ground in the east, the clearings by the caves */

@@ -74,11 +74,12 @@ int M3dGutterInside(const M3dWorld *w, float x, float row)
     return 0;
 }
 
-float M3dGutterMouth(float x, float row)
+float M3dGutterMouth(float x, float row, int east)
 {
     float least = 1e6f;
     for (int k = 0; s.any && k < s.tubes; k++) {
         const Tube *t = &s.tube[k];
+        if (east && t->north) continue;
         const float along = t->north ? row : x, across = t->north ? x - t->x - kMidX : row - t->row - kMidZ, off = along < t->a ? t->a - along : along > t->b ? along - t->b : 0;
         if (off < least && fabsf(across) <= (t->north ? kHalfX : kHalfZ)) least = off;
     }
@@ -158,6 +159,44 @@ int M3dGutterEnd(const M3dWorld *w, int at, M3dPipeEnd *e)
 #define kWholeX 22.0f
 #define kWholeZ 16.0f
 #define kUp 17.0f
+
+/* In the water of one that runs east, half or whole: the way out of a whole one begins inside. */
+int M3dGutterEast(const M3dWorld *w, float x, float row)
+{
+    if (!s.any || x < 0 || row < 0 || x >= (float)w->w || row >= (float)w->h) return 0;
+    const Bed *b = &s.bed[(int)row / kCell * w->cells_w + (int)x / kCell];
+    return (b->is && b->wet && b->arms == (kEast | kWest)) || M3dGutterMouth(x, row, 1) <= 0;
+}
+
+/* The ring at the end of one that runs east, as the picture has it, from its southern flange up to its top. */
+void M3dGutterRing(const M3dCamera *c, float x, float row, M3dPipeRing *ring)
+{
+    enum { kNear = 28 };         /* as far as somebody is wide, and a little */
+    float least = kNear;
+    ring->way = 0;
+    for (int k = 0; s.any && k < s.tubes; k++) {
+        const Tube *t = &s.tube[k];
+        if (t->north || fabsf(row - t->row - kMidZ) > kHalfZ) continue;
+        for (int end = 0; end < 2; end++) {
+            const float at = end ? t->b : t->a, off = fabsf(x - at);
+            if (!(t->mouth & 1 << end) || off >= least) continue;
+            least = off, ring->way = end ? -1 : 1;
+            for (int i = 0; i < kM3dRingPoints; i++) {
+                const float turn = 1.5707963f * (float)i / (kM3dRingPoints - 1);
+                float depth;
+                M3dProject(c, at, t->h + kUp * sinf(turn), t->row + kMidZ + kWholeZ * cosf(turn) + t->h, &ring->x[i], &ring->y[i], &depth);
+            }
+        }
+    }
+}
+int M3dRingHides(const M3dPipeRing *ring, float x, float y)
+{
+    if (!ring->way) return 0;
+    int i = 0;
+    while (i < kM3dRingPoints - 2 && y < ring->y[i + 1]) i++;
+    const float part = M3dClamp((ring->y[i] - y) / fmaxf(0.01f, ring->y[i] - ring->y[i + 1]), 0, 1);
+    return (x - ring->x[i] - (ring->x[i + 1] - ring->x[i]) * part) * (float)ring->way > 0;
+}
 
 static int FindBeds(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2)
 {

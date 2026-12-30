@@ -38,6 +38,7 @@
   {"room":"4d","rule":"gone","at":[16,96,16,128],"why":"the curtain hangs in the foreground, before the hall: from the middle of the room it stands further out than it is painted, and here one sees the floor and the wall behind it, as the owner wants it"},
   {"room":"4d","rule":"gone","at":[560,96,16,128],"why":"the curtain hangs in the foreground, before the hall: from the middle of the room it stands further out than it is painted, and here one sees the floor and the wall behind it, as the owner wants it"},
   {"room":"5b","rule":"gone","at":[96,0,112,48],"why":"north of row 48 the drawing is empty and the game's camera stops there; the way out is said to go on, so that it does not end in black"},
+  {"room":"69","rule":"border","at":[432,912,96,20],"why":"a row of leaves is drawn before the foot of the root wall: they stand on this strip, the wall begins behind them as in the game"},
   {"room":"74","rule":"floor","at":[224,780,48,56],"why":"the way climbs unseen from the floor to the bed of the great pipe; without it the Boy leaps 24 dots into it"},
   {"room":"79","rule":"floor","at":[560,140,48,56],"why":"the way climbs unseen from the floor to the bed of the great pipe; without it the Boy leaps 24 dots into it"},
   {"room":"79","rule":"way","at":[560,130,48,24],"why":"beside the great pipe's mouth one steps over its flange; the game lets one walk in from the side there"}

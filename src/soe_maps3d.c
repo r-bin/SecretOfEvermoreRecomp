@@ -991,8 +991,9 @@ static void FindHole(void)
     s_hole.on = 1;
 }
 
-/* How deep everyone stands in water: they go in and come out step by step. */
-static float s_wades[kMaxOwners];
+/* How deep everyone stands in water: they go in and come out step by step. As a rule they go down where the picture has them, a little to the back of it. In a pipe that runs east that
+ * is the wall of it, so there they sink straight down into its water: s_sinks. */
+static float s_wades[kMaxOwners], s_sinks[kMaxOwners];
 static void Wade(void)
 {
     static int room = -1;
@@ -1000,7 +1001,9 @@ static void Wade(void)
         const Owner *o = &s_now.owners.o[i];
         const int here = i < s_now.owners.count && !o->shot && !o->z && Water() && s_shown == &s_world_model && Distance() > 0;
         const float to = here ? M3dWaterWade(&s_world, o->x, o->y, o->plane, i < 2) : 0;
+        const float sinks = here && M3dGutterEast(&s_world, o->x, o->y) ? to : 0;
         s_wades[i] = room != s_now.room || !here ? to : s_wades[i] + M3dClamp(to - s_wades[i], -1.5f * (float)Every(), 1.5f * (float)Every());
+        s_sinks[i] = room != s_now.room || !here ? sinks : s_sinks[i] + M3dClamp(sinks - s_sinks[i], -1.5f * (float)Every(), 1.5f * (float)Every());
     }
     room = s_now.room;
 }
@@ -1637,6 +1640,8 @@ static void DrawSprites(const M3dCamera *camera, int w, int h)
     const int n = s_drawn_scale, extra = (s_drawn_w - 256) / 2, deep = camera->distance > 0;
     const M3dRough *screen = deep ? Screen() : NULL;
     FindWhole(deep);
+    static M3dPipeRing ring[kMaxOwners];
+    for (int i = 0; i < s_now.owners.count; i++) if (deep && s_shown == &s_world_model) M3dGutterRing(camera, s_now.owners.o[i].x, s_now.owners.o[i].y, &ring[i]); else ring[i].way = 0;
     for (int sy = -kAbove; sy < kLines + kBelow; sy++)
         for (int sx = s_sprites.row[sy + kAbove].from; sx < s_sprites.row[sy + kAbove].to; sx++) {
             const int owner = s_sprites.owner[Dot(sx, sy)] - 1;
@@ -1663,13 +1668,14 @@ static void DrawSprites(const M3dCamera *camera, int w, int h)
             }
             /* Above the feet the dot stands upright there; below them (a shadow) it lies on the ground. */
             const float x = (float)(sx + s_now.scroll_x), row = (float)(sy + s_now.scroll_y), feet = s_now.owners.o[owner].y;
-            const float wades = s_wades[owner], level = LevelOf(&s_now.owners.o[owner]) - wades, hangs = s_hangs[owner], z0 = hangs > 0 ? hangs : fmaxf(row, feet) + level, z1 = hangs > 0 ? hangs : fmaxf(row + 1, feet) + level;
+            const float wades = s_wades[owner], level = LevelOf(&s_now.owners.o[owner]) - wades, hangs = s_hangs[owner], z0 = hangs > 0 ? hangs : fmaxf(row, feet) + level, z1 = hangs > 0 ? hangs : fmaxf(row + 1, feet) + level, sinks = s_sinks[owner];
             float x0, y0, x1, y1, unused, d;
             if (wades > 0 && row >= feet) continue;             /* no shadow lies on the water where one breaks it */
-            M3dProject(camera, x, z0 - row, z0, &x0, &y0, &d);
+            M3dProject(camera, x, z0 - row, z0 + sinks, &x0, &y0, &d);
             /* The right edge at the top edge's depth, so it is the next dot's left edge: else holes, a black grid. */
-            M3dProject(camera, x + 1, z0 - row, z0, &x1, &unused, &d);
-            M3dProject(camera, x, z1 - row - 1, z1, &unused, &y1, &d);
+            M3dProject(camera, x + 1, z0 - row, z0 + sinks, &x1, &unused, &d);
+            M3dProject(camera, x, z1 - row - 1, z1 + sinks, &unused, &y1, &d);
+            if (M3dRingHides(&ring[owner], (x0 + x1) / 2, (y0 + y1) / 2)) continue;
             const int id = s_sprites.shines[Dot(sx, sy)] || (owner < 2 && s_glows[s_sprites.dot[Dot(sx, sy)]]) ? kM3dGlowing : owner + 1;
             if (wades > 0 && row >= feet - wades) {             /* under water: what is left of it, and less further down */
                 const int cx = Round((x0 + x1) / 2), cy = Round((y0 + y1) / 2);

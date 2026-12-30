@@ -52,7 +52,12 @@ It is a shell round its whole length (`Whole`) with a ring at each open end, and
 that the metal is as thick as the painted ring. The owner's reason: *one can see the Boy passing*. The game paints a mouth black, so the inside borrows the paint of the half pipe that runs into it, less and
 less lit over 32 dots (`Dusk`), and ends in black 48 dots in. A disc of black right behind the ring, as it was before, cut off whoever stood in the mouth.
 
-The Boy inside is hidden by what the *game* says, not by the shell: his dots are drawn where 2D shows him, and the pipes' dots count as ground for him. So a mouth never cuts him, whatever the camera does.
+The Boy inside is hidden by what the *game* says, not by the shell: his dots are drawn where 2D shows him, and the pipes' dots count as ground for him. So a southern or northern mouth never cuts him, whatever the camera does.
+**An end in the east or west does** (`M3dGutterRing`): its near half stands nearer than he does and reaches further into the picture than the flat one says, up to eight dots away from the middle of the window. There
+he slid out *over* the shell. Now the ring as the picture has it, from its flange to its top, is his edge.
+
+**In the water of a pipe that runs east he sinks straight down** (`M3dGutterEast`, `s_sinks`). Elsewhere someone who wades goes down along the line of sight, so that his feet stay in their picture row: a little to the
+back. This trough is 24 dots wide, and nine dots to the back is its wall: he hung before it with his legs gone, and his head stood above the shell he slid into.
 The other way round as well: elsewhere someone the game hides is shown when he stands on something high, for with depth he is no longer behind what hid him. Where a whole pipe is painted that is wrong
 (`M3dGutterHides`): the legs of whoever left one northwards lay over its round back.
 

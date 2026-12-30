@@ -49,7 +49,7 @@ What a biome and a tag ask for: [biomes.md](../biomes.md). The room as one pictu
 | [`22`](22/README.md) | The wood as a kit of pieces | forest | maze canopy several | 150 119 83 | 0 |
 | [`23`](23/README.md) | Temple ruins: cells with torches | indoor | maze columns | 94 64 | 0 16 |
 | [`24`](24/README.md) | Temple ruins: two halves above a chasm | indoor | maze stairs storeys columns pit | 216 64 | 0 152 |
-| [`25`](25/README.md) | The village | jungle | canopy hut stairs storeys cliffs night | 128 80 48 | 0 32 48 80 |
+| [`25`](25/README.md) | The village | jungle | canopy hut stairs storeys cliffs night | 128 80 48 32 | 0 32 48 80 |
 | [`26`](26/README.md) | A small clearing with three gourds | jungle | canopy |  | 0 |
 | [`27`](27/README.md) | The bone yard | jungle | canopy pit bones |  | 0 |
 | [`28`](28/README.md) | Temple ruins: halls round a corridor | indoor | maze columns stairs | 112 | 0 |
