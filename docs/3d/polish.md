@@ -215,6 +215,8 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 - 2026-12-30: a torch reaches less far the more others hang near it (`0x1E`: 14 torches each lit the whole room, so nobody threw a shadow). 21 rooms with torches look different; the eight compared are all nearer to 2D now.
 - 2026-12-30: to correct in the review: `floating` counts from 0, so reeds in water at -16 are told as hanging (12 in `0x66`).
 - 2026-12-30, 23:30: the owner looked at the jungle and the swamp. Flowers: good, they rose too soon (now eight to twelve seconds). Swamp: eight points in [owner-rules.md](owner-rules.md), repaired in a working copy of its own (`f16`).
+- 2026-12-30, 23:50: the owner looked at the rocks (`0x59` `0x5B` `0x67`: poor, walls lean and have gaps; built anew by `f17`, who also looks for the fault of all rooms: the edge of a wall is not where the collision stops the Boy), and at `0x06` `0x0B` `0x4C` (`f18`).
+- 2026-12-30: `floating` in the review counts from 0; a change of it lies in `out/renderer/polish/r8-float.patch`.
 
 ## Next
 
