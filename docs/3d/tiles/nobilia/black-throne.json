@@ -1,9 +1,9 @@
 {
   "says": "A black throne, three tiles wide and four high: a tall back with ragged golden points, arms like clenched paws, a dark cloth on the seat",
-  "is": "decoration",
+  "is": "fixture",
   "material": "stone",
   "use": "furniture",
-  "form": "wall",
+  "form": "box",
   "widget": "throne",
   "with": ["nobilia/violet-carpet","nobilia/polished-floor"],
   "biomes": ["indoor"],

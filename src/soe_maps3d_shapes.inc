@@ -21526,7 +21526,7 @@ static const Described kDescribed[] = {
 { 0x7C, kWallOn, 9, 64721, 4, 64725, 2, { 235, 44, 0, 279, 0 } },
 };
 /* room, a cell of BG2 with a painted shadow, a cell with the same floor and none; cell + 0x8000: ground hidden behind a wall, and what it is; clean + 0x8000: only where a face takes a dot away */
-static const struct { uint8_t room; uint16_t cell, clean; } kClean[] = {
+static const Clean kClean[] = {
 { 0x02, 33477, 795 },
 { 0x02, 33505, 795 },
 { 0x02, 33533, 795 },

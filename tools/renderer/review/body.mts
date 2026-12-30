@@ -25,8 +25,8 @@ export type Map3 = Ways & { top: Float32Array; ground: Uint8Array; over: Uint8Ar
 
 export const SHEET = ['ground (BG2)', 'cover (BG1)', 'hut', 'things', 'sides', 'flat pieces', 'sides nobody painted', 'faces', 'pipes'];
 export const NODE = 4;
-/** kM3dBone and so on (src/soe_maps3d_model.h): the room itself, what adorns it, what stands in it, what hangs over it. */
-export const PART = { bone: 1, decoration: 2, widget: 3, roof: 4 } as const;
+/** kM3dBone and so on (src/soe_maps3d_model.h): the room itself, what adorns it, what stands in it, what hangs over it; a grey plug and plain paint where a hidden thing stood. */
+export const PART = { bone: 1, decoration: 2, widget: 3, roof: 4, plug: 5, laid: 6 } as const;
 
 export function parseBody(b: Buffer, world: Buffer): Body {
     if (b.length < 24 || b.toString('latin1', 0, 4) !== 'M3D3') throw new Error('no body');

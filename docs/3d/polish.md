@@ -12,12 +12,12 @@ ceiling outside. Every tile is tagged as what it is; decoration and widgets can 
 
 | | What | State |
 |---|---|---|
-| S1 | Tags from the words in [tiles/](tiles/README.md) and not from a guess: a wall's foot and stairs were told as decoration | open |
-| S2 | New measures `part` and `border` in `review.mts` | open |
-| S3 | Decoration and widgets hidden: plain ground in its own paint, measured | open |
+| S1 | Tags from the words in [tiles/](tiles/README.md) and not from a guess: a wall's foot and stairs were told as decoration | **done** 2026-12-30 ([bones.md](../renderer/bones.md), *The parts of a room*); the shape of all rooms is unchanged. Wrong words show as `part` |
+| S2 | New measures `part` and `border` in `review.mts` | **done** 2026-12-30 (`review/tiles.mts`, `review/border.mts`) |
+| S3 | Decoration and widgets hidden: plain ground in its own paint, measured | **done** 2026-12-30 (rule `bare`: a grey plug is told). Left: the bed below flowers in a thicket is drawn out ([bug 6](bugs.md)) |
 | S4 | Rock faces and waterfalls that lie flat in 25 rooms ([bug 171](bugs.md)), painted wall sides on top of walls (172) | open |
 | S5 | The flat pictures `0x50` `0x53` `0x61` `0x6A` in 3D | open |
-| S6 | The [library](library/README.md) of widgets and decoration | open |
+| S6 | The [library](library/README.md) of widgets and decoration | **first list done** 2026-12-30: 203 widgets, 103 kinds of decoration, each looked at in its room. What the rounds find comes on top |
 
 ## Rooms
 
@@ -31,9 +31,9 @@ reviewer says so.
 | `0x15` | The makers’ test map | 0 / 0 | – | – | – | |
 | `0x61` | A still picture | – | – | – | – | |
 | `0x31` | The street of the first scene | 4 / 5; square carried apart | – | – | – | |
-| `0x02` | The mansion’s front, years later | 14 / 12; square carried stands | – | – | – | |
+| `0x02` | The mansion’s front, years before | 14 / 12; square carried stands | – | – | – | |
 | `0x32` | The same street years later | 1 / 4; square stands | – | – | – | |
-| `0x03` | The mansion’s front in its good days | 12 / 12; upright square carried | – | – | – | |
+| `0x03` | The mansion’s front, years later | 12 / 12; upright square carried | – | – | – | |
 
 ### Act 1: the jungle, the volcano
 
@@ -179,7 +179,10 @@ reviewer says so.
 ## Log
 
 - 2026-12-30: rules, personas, this page. Baseline: `out/renderer/review-before-polish`; openings: `out/renderer/scenes/polish0-attract`, `polish0-newgame`.
+- 2026-12-30: S1, S2, S3 and the first library. Parts go by the words in tiles/; new measures `part`, `border`, `bare`. Words of `0x02` and `0x03` were swapped, of `0x56` wrong: corrected.
+
+- 2026-12-30: rooms can be tried without a build (`SOE_MAPS3D_SHAPES`), so that several fixers work at once.
 
 ## Next
 
-S1 and S2, then act 0.
+Reviewers walk act 0 and act 1 (reports: `out/renderer/polish/<room>.md`), beside them S4 and S5; then fixers, then fresh reviewers.

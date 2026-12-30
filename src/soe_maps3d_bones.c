@@ -259,7 +259,7 @@ static Role RoleOf(const M3dModel *m, const Edge *e, const Point *to)
         const int part = m->part[e->tri[k] / 3];
         float n[3];
         widgets += part == kM3dWidget, adorns += part == kM3dAdorns;
-        if (part != kM3dBone && part != kM3dPlug) continue;
+        if (part != kM3dBone && part != kM3dPlug && part != kM3dLaid) continue;
         bones++;
         if (AngleAt(m, e->tri[k], n) < 25) continue;
         up += to[k].y > 0.3f, down += to[k].y < -0.3f;

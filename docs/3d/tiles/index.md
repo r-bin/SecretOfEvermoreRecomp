@@ -26,7 +26,6 @@ Every thing of this folder, set by set. What the columns mean: [README.md](READM
 | [rooted-cliff](jungle/rooted-cliff.json) | A steep face of brown earth, covered all over by upright roots; terraces and hills of the jungle are cut from it | ground, earth, wall | cliff | 23 |
 | [rooty-bank](jungle/rooty-bank.json) | Brown earth combed by roots into long grooves: a low slope at the edge of a clearing or under a thicket | ground, earth, edge | bank | 11 |
 | [round-bush](jungle/round-bush.json) | A round bush of narrow dark leaves, three tiles wide and three high, that stands free in a clearing; what stands north of it is hidden | decoration, leaves, undergrowth | ball | 16 |
-| [stone-idol](jungle/stone-idol.json) | A dark idol of stone made of animal heads on a black base, at the edge of a clearing | fixture, stone, statue | box | 1 |
 | [stone-plate](jungle/stone-plate.json) | A flat plate of grey stone let into the ground, two tiles wide; some crack and shine when something happens | ground, stone, floor | level | 6 |
 | [thicket](jungle/thicket.json) | A thicket of broad yellow-green leaves and fronds on shut ground, a soft bank about two tiles high with flowers in it | ground, leaves, undergrowth | bank | 72 |
 | [vines](jungle/vines.json) | Thin green vines that climb over a face of rock, rooted earth or old brick | ground, leaves, ornament | wall | 10 |
@@ -124,7 +123,7 @@ Every thing of this folder, set by set. What the columns mean: [README.md](READM
 | [awning-poles](nobilia/awning-poles.json) | Rough grey branches and knotted posts, upright, leaning or forked, that carry the awnings of the market stalls | decoration, wood, support | card | 7 |
 | [banded-column](nobilia/banded-column.json) | A round fluted column, one tile wide, with thin rings where its drums meet, on a square foot; it stands before the pillars of the throne hall and in a tower of scrap | fixture, stone, support | round | 2 |
 | [bar-cage](nobilia/bar-cage.json) | A cage of thin bars, a cube seen over one corner, one can look through it from all sides | decoration, metal, container | lattice | 12 |
-| [black-throne](nobilia/black-throne.json) | A black throne, three tiles wide and four high: a tall back with ragged golden points, arms like clenched paws, a dark cloth on the seat | decoration, stone, furniture | wall | 7 |
+| [black-throne](nobilia/black-throne.json) | A black throne, three tiles wide and four high: a tall back with ragged golden points, arms like clenched paws, a dark cloth on the seat | fixture, stone, furniture | box | 7 |
 | [boulders](nobilia/boulders.json) | Knee-high boulders thrown out of the pit; one has to walk round them | decoration, rock, rubble | ball | 3 |
 | [brick-room-rim](nobilia/brick-room-rim.json) | The darkness round the cellar room with the ragged violet edge of its side walls | ground, nothing, void | hole | 4 |
 | [brick-wall](nobilia/brick-wall.json) | Wall of the arena's cellars: large bricks, some of them yellow, dark towards the top, reddish round the torches | ground, brick, wall | wall | 13 |
@@ -150,7 +149,7 @@ Every thing of this folder, set by set. What the columns mean: [README.md](READM
 | [house-door](nobilia/house-door.json) | The door of a town house: dark red planks with two pale iron bands under a round arch, two tiles wide and three high; it swings in and leaves a dim passage open | ground, wood, door | opening | 14 |
 | [house-front](nobilia/house-front.json) | Houses of the town from outside: grey speckled plaster under roofs of yellow tiles, windows with round arches | ground, plaster, wall | wall | 11 |
 | [iron-beast](nobilia/iron-beast.json) | An iron machine shaped as a beast's head: a broad flat hat, a glowing lamp in the brow, burning eyes | fixture, metal, machine | round | 7 |
-| [iron-spikes](nobilia/iron-spikes.json) | Black iron bars with crossed arms and pointed ends that stand and hang in the fire of the trench, their edges glowing red; in the cellars they bar a lit wall | fixture, metal, trap | lattice | 11 |
+| [iron-spikes](nobilia/iron-spikes.json) | Black iron bars with crossed arms and pointed ends that stand and hang in the fire of the trench, their edges glowing red; in the cellars they darken a paved passage behind a grating | fixture, metal, trap | lattice | 11 |
 | [jar-console](nobilia/jar-console.json) | A heavy stone ledge under the lit window, three tiles wide, carried by three round-bellied jars, each on a square foot | decoration, stone, furniture | round | 3 |
 | [market-wares](nobilia/market-wares.json) | Goods laid out on the counters of the market or beside them: trays of jewels, flasks, dishes, pails, fish, fruit, rolls of cloth | decoration, metal, goods | round | 12 |
 | [moat](nobilia/moat.json) | Dark blue still water of the moat with a net of small waves | fixture, water, water | water | 8 |
@@ -169,7 +168,7 @@ Every thing of this folder, set by set. What the columns mean: [README.md](READM
 | [ram-head-column](nobilia/ram-head-column.json) | A great round fluted column with a capital like a bearded face with ram's horns, on a square plinth, four tiles wide; it carries the balcony, people walk behind it | fixture, stone, support | round | 11 |
 | [robed-statue](nobilia/robed-statue.json) | A stone figure of a bald thinker in a long robe, one hand at his chin, twice as high as a man, on a plinth in the middle of a pool | fixture, stone, statue | round | 10 |
 | [round-tree](nobilia/round-tree.json) | A tree with a round clipped crown on a thin leaning trunk | fixture, bark, tree | round | 6 |
-| [seated-beast](nobilia/seated-beast.json) | A great seated beast of stone with a long muzzle and pointed ears, on a block of bricks with steps between its forelegs | fixture, stone, statue | round | 24 |
+| [seated-beast](nobilia/seated-beast.json) | A great seated beast of stone with a long muzzle and pointed ears, on a block of bricks with steps between its forelegs | fixture, stone, statue | round | 25 |
 | [seated-beast-bursting](nobilia/seated-beast-bursting.json) | The seated beast as it cracks and falls to pieces from the top down, fire behind it; black gaps are cracks | fixture, stone, statue | round | 54 |
 | [shaded-paving](nobilia/shaded-paving.json) | Paving before the seated beast, darkened by its shadow | ground, stone, floor | level | 5 |
 | [square-paving](nobilia/square-paving.json) | Paving of large pale slabs, brownish and grey, with fine joints; on squares and on bridges | ground, stone, floor | level | 25 |
@@ -204,7 +203,7 @@ Every thing of this folder, set by set. What the columns mean: [README.md](READM
 | [broken-paving](antique/broken-paving.json) | Where paving or the deck of a bridge ends in the open ground: cracked slabs, gaps, single pieces thinning out; one walks over them | ground, stone, floor | level | 4 |
 | [canal](antique/canal.json) | A canal of still dark blue water across the floor of a maze: the pale rim of the paving, a broken bright line where the water meets it, blue blocks of the wall seen down through the water, then only blackish blue | fixture, water, water | water | 9 |
 | [carved-plate](antique/carved-plate.json) | Plate of olive stone with a carved picture in a double frame, lying on the floor of temples and mazes, two by two tiles; some do something when one steps on them | ground, stone, floor | level | 10 |
-| [carved-post](antique/carved-post.json) | A small upright post of three carved square blocks, a face on the upper one, in the middle of a way; it disappears when the way is opened | fixture, stone, statue | wall | 2 |
+| [carved-post](antique/carved-post.json) | A small upright post of three carved square blocks, a face on the upper one, in the middle of a way; its other state is antique/idol-block, the same stone turned corner forward | fixture, stone, statue | wall | 2 |
 | [cobble-floor](antique/cobble-floor.json) | Dark cobbled floor of the temple halls, in places under smooth old plaster | ground, stone, floor | level | 13 |
 | [colonnade-wall](antique/colonnade-wall.json) | The dark rear wall of the temple's colonnade, small grey bricks in the shade | ground, brick, wall | wall | 3 |
 | [column](antique/column.json) | Tall column of the temple halls: a square slab on top, dark in its upper part, fluted and lit further down | fixture, stone, support | round | 10 |
@@ -214,7 +213,7 @@ Every thing of this folder, set by set. What the columns mean: [README.md](READM
 | [gate-pillar](antique/gate-pillar.json) | Thick round pillar at each side of a gate in the pyramid's mazes, one tile wide and three high: a fluted neck below the lintel, a dark brown swelling shaft, a square foot | fixture, stone, support | round | 3 |
 | [great-column](antique/great-column.json) | A great round column, three tiles wide and ten high: a black round top seen from above, a fluted shaft with golden light on it, torches held out near its foot, a foot of thick rings; people pass behind it | fixture, stone, support | round | 21 |
 | [idol-block](antique/idol-block.json) | Carved square block of stone as high as a child, standing corner forward, an eye on its slanting top | fixture, stone, statue | box | 2 |
-| [jar-bearer](antique/jar-bearer.json) | A pale statue of a woman in a long robe, twice as high as a man, who steadies a jar on her shoulder with one hand; she stands on a framed square base. Mirrored for the other side | fixture, stone, statue | round | 10 |
+| [jar-bearer](antique/jar-bearer.json) | A pale statue of a woman in a long robe, a folded wing at her back, twice as high as a man, who steadies a jar on her shoulder with one hand; she stands on a framed square base. Mirrored for the other side | fixture, stone, statue | round | 10 |
 | [long-necked-beast](antique/long-necked-beast.json) | A mossy stone beast with a small head on a long upright neck, lying in profile on a fluted plinth, three tiles wide and six high; one of them has lost its neck | fixture, stone, statue | card | 20 |
 | [moulded-beam](antique/moulded-beam.json) | A beam of grey stone, one tile high, small worn leaves carved between two mouldings: the lintel over the temple's door, the rim of its podiums, the block under a statue | ground, stone, wall | wall | 2 |
 | [niche-statue](antique/niche-statue.json) | A worn stone figure of a bearded man in a long robe, one tile wide and three high, on a pedestal before the temple's walls and in niches | fixture, stone, statue | round | 7 |
@@ -336,7 +335,7 @@ Every thing of this folder, set by set. What the columns mean: [README.md](READM
 | [light-beam](keep/light-beam.json) | Coloured daylight that falls from a window down the wall and on the floor; only light, one walks through it | decoration, light, light | shade | 9 |
 | [near-wall-top](keep/near-wall-top.json) | Top of the southern wall, seen from inside the room: a pale edge where the floor ends, then darkness; it hides the feet of who stands there | ground, stone, wall top | top | 4 |
 | [notched-wall-rim](keep/notched-wall-rim.json) | Top of the walls in the town’s houses: black, with a brown wooden rim round each room, notched like a row of small teeth | ground, wood, wall top | top | 4 |
-| [one-horned-goat](keep/one-horned-goat.json) | A white goat with a burning candle tied to its brow like a single horn, shown on a stage, painted | sprite, hide, animal | card | 3 |
+| [one-horned-goat](keep/one-horned-goat.json) | A white goat with a burning candle tied to its brow like a single horn, shown on a stage, painted; its hind part is nobilia/goat | sprite, hide, animal | card | 3 |
 | [overhead-beam](keep/overhead-beam.json) | A heavy oak beam across the whole room above the heads, a dark blue carved strip on top, pale metal clamps on it, a slanting end at each wall over a curled bracket; one walks beneath it and is hidden | canopy, wood, support | hang | 3 |
 | [padded-chair](keep/padded-chair.json) | A high-backed chair of dark wood with a red padded back and thick arms, one tile wide, by the tables and along the walls of a castle | decoration, wood, furniture | box | 4 |
 | [paned-window](keep/paned-window.json) | A window of six bright panes in a plain wooden frame, two tiles wide and two high, in the wall of a house | ground, glass, window | wall | 4 |
@@ -369,7 +368,7 @@ Every thing of this folder, set by set. What the columns mean: [README.md](READM
 | [wall-shield](keep/wall-shield.json) | A shield of dark metal, straight above and rounded below, hung on the wall between the windows | decoration, metal, ornament | wall | 1 |
 | [water-tub](keep/water-tub.json) | A small round tub of wooden staves with water in it, one tile large, seen a little from above | decoration, wood, container | round | 1 |
 | [window-niche](keep/window-niche.json) | A narrow window deep in a slanting niche of the castle wall, daylight on its sides | ground, light, window | opening | 7 |
-| [winged-beast](keep/winged-beast.json) | A crouching beast of stone with raised wings, seen from the front, six tiles high: it stands on the ground in a street, or sits on the wall over a gate | fixture, stone, statue | round | 12 |
+| [winged-beast](keep/winged-beast.json) | A crouching beast of stone with raised wings, seen from the front, seven tiles high: it stands on the ground in a street, or sits on the wall over a gate | fixture, stone, statue | round | 12 |
 
 ### works: scaffolds, sewers, chimneys, ships and their planks
 
@@ -543,7 +542,7 @@ Every thing of this folder, set by set. What the columns mean: [README.md](READM
 | [great-insect](cave/great-insect.json) | A giant red insect that sits before the wall, seen from the front: two bulging grey eyes, a mouth full of long teeth, a ribbed body and pairs of white claws that close over its open belly | sprite, chitin, animal | ball | 60 |
 | [great-insect-legs](cave/great-insect-legs.json) | The six legs of the great insect, three on each side: a black hollow thigh with thin pale edges, a strand of raw red sinew at the knee, a pale bony shin that spreads out over the floor; they stay when the insect is gone | fixture, chitin, remains | round | 33 |
 | [green-jaws](cave/green-jaws.json) | The end of a path of bone between two jaws of a green-black shell, seen from the side: the upper one rises behind the path, the lower one lies before it and hides who goes in; both studded with pale bulging plates | fixture, chitin, door | round | 14 |
-| [leafy-column](cave/leafy-column.json) | A round brown column standing free in a cave, four tiles high: a square block on top, a capital of leaves, a swelling shaft on a square foot | fixture, stone, support | round | 4 |
+| [leafy-column](cave/leafy-column.json) | A round brown column standing free in a cave, or carrying the porch of the pyramid, four tiles high: a square block on top, a capital of leaves, a swelling shaft on a square foot | fixture, stone, support | round | 4 |
 | [pale-claw](cave/pale-claw.json) | A bent pale bone that grows out of the great backbone on a black root and reaches in over the field: a shin, a sharp knee, a thick knob at its end; two to three tiles wide and high | fixture, bone, remains | round | 10 |
 | [ragged-rim](cave/ragged-rim.json) | Ragged rim of a shaft or cave in dark rock, with small ledges, darkness outside | ground, rock, edge | cliff | 5 |
 | [river-shore](cave/river-shore.json) | Shore of a cave river: dark earth that ends with a brown rim, straight, on a slant or in points, clear blue water beside it | ground, earth, edge | level | 9 |

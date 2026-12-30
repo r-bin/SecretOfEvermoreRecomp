@@ -80,11 +80,18 @@ What is canopy stands in [docs/3d/tiles/](../3d/tiles/README.md), graphic by gra
 that something hangs in the air says little, a house's roof does too. The inside of many crowns is painted on the **back** layer behind an empty front tile, and counts as well. A crown marked in part has a graphic there that is
 described wrong: `node tools/renderer/tiles.mts <room>@<x>,<y>` names it, `tiles.mts say <hash> is=canopy use=canopy form=hang` corrects it, then `index` and a build. `review.mts` counts what is missed and what is taken for canopy and is none (rule `canopy`).
 
-How it is told: whoever builds a body says what it is (`M3dModel.now`: a gourd is a widget, a flower is not). A bump in the ground's own net is taken by its surface class, and collision decides: does it
-stop somebody who comes from a floor beside it, it is a widget, else decoration. In the described rooms ([faces.md](faces.md)) small bodies that touch nothing else are asked the same. Where that is wrong the room's folder says better:
-`parts` in [docs/3d/rooms/](../3d/rooms/README.md)`<room>/room.json` (`node tools/renderer/rooms/pages.mts` writes `src/soe_maps3d_kinds.inc` from all of them).
+How it is told, in this order:
 
-Hidden, a part leaves plain floor where it was a bump in the net, or a grey plug where nothing was behind it: no magenta, that is for faults.
+1. **The room's folder**, where one looked and the rest was wrong: `parts` in [docs/3d/rooms/](../3d/rooms/README.md)`<room>/room.json` (`node tools/renderer/rooms/pages.mts` writes `src/soe_maps3d_kinds.inc` from all of them).
+2. **The body**: whoever builds one says what it is (`M3dModel.now`: a gourd is a widget, a flower is not).
+3. **The words of the graphic** in [docs/3d/tiles/](../3d/tiles/README.md) (`src/soe_maps3d_says.inc`, asked with `M3dSays`): a wall's foot is a wall, however its bump was built. Collision decides only whether something that adorns
+   stops one, and is a widget then. The faces of a described room ([faces.md](faces.md)) are told by what is painted on most of them.
+4. **A guess** by surface class and collision, for what nobody described. Until 2026-12-30 it was the rule for everything, and it took the foot of stairs and walls for decoration.
+
+A piece told wrong has wrong words: `tiles.mts <room>@<x>,<y>` names the graphic, `tiles.mts say` corrects it, then `index` and a build. `review.mts` measures it (rule `part`).
+
+**Hidden, a part leaves plain ground.** What was only paint there, a rug or a stain, goes, and the surface below it gets the paint of the nearest plain floor cell; paint on a wall gets that of the same row. What stood leaves the
+floor it stood on. Only without plain ground within 14 cells there is a grey plug (rule `bare`): no magenta, that is for faults. In a tuft's tile the sand round the blades goes too, so the whole cell is laid anew.
 
 ## What a five looks like here
 

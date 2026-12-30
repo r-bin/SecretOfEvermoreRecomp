@@ -10,7 +10,8 @@ import { flood } from '../tools/renderer/review/reach.mts';
 import { pointAt, see, side } from '../tools/renderer/review/see.mts';
 import { batches, broken, changesOf, statesOf, toggle, type Change, type Decoded } from '../tools/renderer/review/objects.mts';
 import { STEP, behind, closed as shutFor, crossings, enter, everywhere, flood as onPlanes, form, passes, type Crossing } from '../tools/renderer/review/planes.mts';
-import { asked, canopies, marked, otherwise, type Book } from '../tools/renderer/review/tiles.mts';
+import { borders } from '../tools/renderer/review/border.mts';
+import { asked, canopies, marked, mistagged, otherwise, plugs, type Book } from '../tools/renderer/review/tiles.mts';
 import { plumb, tunnels, type Measured } from '../tools/renderer/review/tunnels.mts';
 import type { Entry } from '../tools/renderer/tiles/book.mts';
 
@@ -47,7 +48,7 @@ class Room {
         for (const m of this.meshes) meshOf.fill(m.texture, m.first / 3, (m.first + m.count) / 3);
         const nodes = W / 4 * H / 4, sheet = { x: 0, y: -32, w: W, h: H + 64, dots }, zero = (): Float32Array => new Float32Array(nodes), cover = new Uint8Array(nodes), low = Float32Array.from(this.level, (v, i) => this.walk[i] ? v : 64);
         const cells = W / 16 * H / 16, none = (): Uint32Array => new Uint32Array(cells), bare = (): Uint16Array => new Uint16Array(cells);
-        return { room: 0xFF, outdoors: this.outdoors, meshes: this.meshes, textures: Array.from({ length: 8 }, () => sheet), at, triangles: n, meshOf, w: W, h: H, him: [160, 160],
+        return { part: new Uint8Array(n).fill(1), walls: [], glued: [], room: 0xFF, outdoors: this.outdoors, meshes: this.meshes, textures: Array.from({ length: 8 }, () => sheet), at, triangles: n, meshOf, w: W, h: H, him: [160, 160],
             map: { w: W / 4, h: H / 4, low, high: zero(), level: this.level, walk: this.walk, cover, floor: [this.level, this.level, this.level, this.level], words: this.words, top: this.top, ground: cover, over: cover, crown: zero() },
             cells: { w: W / 16, h: H / 16, hash: [none(), none()], word: [bare(), bare()] } };
     }
@@ -235,5 +236,32 @@ test('what the program takes for canopy is what the folder calls so', () => {
         return marked(b, book);
     };
     assert.equal(room(4).length, 0); assert.match(room(1)[0]?.says ?? '', /pieces of canopy are not taken for it/); assert.match(room(4, 8)[0]?.says ?? '', /something else are taken for canopy/); assert.equal(room(1, 8).length, 0);
+});
+test('a wall stands where the way ends: no strip before it, and nobody on its mesh', () => {
+    const at = (r: Room): string[] => { const b = r.body(); return borders(b, Uint8Array.from(b.map.walk)).filter(f => f.severity !== 'C').map(f => f.says); };
+    assert.deepEqual(at(Room.sound()), []);
+    const open = (): Room => new Room(true).level4(0, 16, 96, 304, 224, 0).front(0, 16, 304, 96, 0, 64).level4(0, 0, 32, 320, 96, 64), early = open(), far = Room.sound();
+    // The way ends 32 pixels before the northern wall.
+    for (let y = 24; y < 32; y++) for (let x = 4; x < 76; x++) far.walk[y * 80 + x] = 0;
+    assert.match(at(far).join(), /northern wall begins only 32 pixels further on, 288 long/);
+    // A rock whose face is painted over ground one walks on: the back layer never hides who stands there.
+    early.front(0, 100, 140, 170, 0, 40).level4(0, 100, 150, 140, 170, 40);
+    assert.match(at(early).join(), /one stands on the mesh of a wall/);
+    // Raised on the front layer he is behind it, and that is how it should be.
+    const hidden = open().front(1, 100, 140, 170, 0, 40).level4(1, 100, 150, 140, 170, 40);
+    assert.deepEqual(at(hidden), []);
+});
+test('a piece of the room told as decoration, and a thing told as the room', () => {
+    const book: Book = new Map([entry(9, { is: 'ground', form: 'wall', use: 'wall' }), entry(8, { is: 'decoration', form: 'card', use: 'plant' })]), room = (hash: number, part: number): string => {
+        const b = Room.sound().body();
+        b.cells.hash[0].fill(EMPTY), b.cells.hash[1].fill(hash), b.part.fill(part);
+        return mistagged(b, book).map(f => f.says).join();
+    };
+    assert.equal(room(9, 1), ''); assert.equal(room(8, 2), ''); assert.equal(room(8, 3), '', 'a flower that stops one is a widget');
+    assert.match(room(9, 2), /is the room, and 100 % of it is told as decoration/); assert.match(room(8, 1), /is a thing, and 100 % of it is told as the room/);
+});
+test('hidden things leave plain ground: a grey plug is told, paint is not', () => {
+    const room = (part: number): number => { const b = Room.sound().level4(0, 120, 130, 160, 170, 0.5).body(); b.part.fill(part, b.triangles - 2); return plugs(b).length; };
+    assert.equal(room(5), 1); assert.equal(room(6), 0); assert.equal(room(1), 0);
 });
 if (failed) { console.error(`${failed} failed`); process.exit(1); }

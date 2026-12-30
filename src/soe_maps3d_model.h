@@ -58,8 +58,8 @@ enum { kM3dFills = 2 };         /* for one_sided: seen from both sides, but only
 
 /* What a triangle is part of, for whoever judges a room's shape (docs/renderer/bones.md): nobody said; the room itself, its floors, walls and rock; what only
  * adorns it (a flower, a hide on the floor); what stands in it and is in the way (a gourd, a hut, a table); what hangs over our heads; the floor put in for one
- * that is hidden; and, only while it is built, a body whose place on the map decides between the two in the middle (M3dLoose). */
-enum { kM3dUnsaid, kM3dBone, kM3dAdorns, kM3dWidget, kM3dRoofs, kM3dPlug, kM3dPartKinds };
+ * that is hidden, a grey plug or, kM3dLaid, plain paint; and, only while it is built, a body whose place on the map decides between the two in the middle (M3dLoose). */
+enum { kM3dUnsaid, kM3dBone, kM3dAdorns, kM3dWidget, kM3dRoofs, kM3dPlug, kM3dLaid, kM3dPartKinds };
 enum { kM3dPlugColour = 0x4A4F5C };
 
 typedef struct M3dModel {

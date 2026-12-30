@@ -1,6 +1,6 @@
-# 03: The mansion’s front in its good days
+# 03: The mansion’s front, years later
 
-The same mansion as in 0x02, newly built and in daylight: whole windows, winged stone figures, the balcony with its cage of globes, wide steps, and a kept garden with a path of slabs, a hedge and a gate.
+The same mansion as in 0x02, fallen into ruin: broken panes, plaster that has come off, the winged stone figures, the balcony with its cage of globes, wide steps, a neglected garden, and a gate torn off its posts.
 
 **Shape.** As 0x02: one block, steps round the corner, a flat garden, a wall with posts.
 
@@ -13,5 +13,5 @@ The same mansion as in 0x02, newly built and in daylight: whole windows, winged 
 | Walls end at | 506, 350 |
 | Floors at | 0, 64 |
 | Widgets | winged stone figures between the windows<br>cage of glowing globes<br>garden gate (shut, open) |
-| Decoration | tree crowns whose trunks are hidden<br>flowers<br>slabs of the path |
+| Decoration | tree crowns whose trunks are hidden<br>flowers<br>slabs of the path<br>cracks, broken panes and fallen plaster |
 <!-- end of facts -->

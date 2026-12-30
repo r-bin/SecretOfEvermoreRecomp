@@ -1,5 +1,5 @@
 {
-  "says": "A small upright post of three carved square blocks, a face on the upper one, in the middle of a way; it disappears when the way is opened",
+  "says": "A small upright post of three carved square blocks, a face on the upper one, in the middle of a way; its other state is antique/idol-block, the same stone turned corner forward",
   "is": "fixture",
   "material": "stone",
   "use": "statue",

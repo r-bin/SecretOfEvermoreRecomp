@@ -1,5 +1,5 @@
 {
-  "says": "The mansion’s front, years later",
+  "says": "The mansion’s front, years before",
   "biome": "town",
   "tags": ["stairs","garden","night"],
   "walls": [516,350],
@@ -12,6 +12,6 @@
   "decoration": [
     {"what":"tree crowns whose trunks are hidden"},
     {"what":"flowers"},
-    {"what":"cracks and broken panes"}
+    {"what":"slabs of the path"}
   ]
 }

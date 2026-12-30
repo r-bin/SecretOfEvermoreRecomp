@@ -38,6 +38,19 @@ int M3dHangs(uint32_t graphic)
     return low < sizeof kCanopy / sizeof *kCanopy && kCanopy[low] == graphic && graphic != 0xFFFFFFFF;
 }
 
+/* What every other graphic is, for naming the parts of a room, sorted. */
+static const struct { uint32_t graphic; uint8_t says; } kSays[] = {
+#include "soe_maps3d_says.inc"
+    { 0xFFFFFFFF, kSaysNothing }
+};
+
+int M3dSays(uint32_t graphic)
+{
+    size_t low = 0, high = sizeof kSays / sizeof *kSays;
+    while (low < high) { const size_t mid = (low + high) / 2; if (kSays[mid].graphic < graphic) low = mid + 1; else high = mid; }
+    return low < sizeof kSays / sizeof *kSays && kSays[low].graphic == graphic ? kSays[low].says : kSaysNothing;
+}
+
 static const M3dRough kRough[] = {
 #include "soe_maps3d_rough.inc"
 };
@@ -102,12 +115,15 @@ static int ReadLines(const char *file)
     return n;
 }
 
+static void ReadSpace(const char *file);
 static void LinkLines(void)
 {
     static int done;
     if (done) return;
     const char *file = getenv("SOE_MAPS3D_ROUGH");
     for (int k = (file && *file ? ReadLines(file) : kLines) - 1; k >= 0; k--) s_after[k] = s_line[s_rough[k].room], s_line[s_rough[k].room] = (uint16_t)(k + 1);
+    const char *space = getenv("SOE_MAPS3D_SHAPES");
+    if (space && *space) ReadSpace(space);
     done = 1;
 }
 
@@ -132,11 +148,91 @@ enum { kFloorAt, kPoolAt, kWallOn, kRampAlong, kBankUp, kDomeOver, kConeOver, kE
  * `layers`: 1 BG1, 2 BG2, 4 a tree's crown, 8 painted on BG2 but no ground, 16 an animal or a person, 32 a roof someone stands on. A wall's further numbers: how deep the block behind it
  * is, how high at its back, 1 for a top nobody painted. */
 typedef struct Described { uint8_t room, kind, layers; uint32_t area; uint16_t areas; uint32_t foot; uint16_t feet; float v[6]; } Described;
+typedef struct Clean { uint8_t room; uint16_t cell, clean; } Clean;
 #include "soe_maps3d_shapes.inc"
+
+#define MANY(a) (sizeof (a) / sizeof *(a))
+/* The tables in use: the built in ones, or those of a file. */
+static struct { const int16_t *point; const Described *said; const Clean *clean; const uint8_t *sunny, *partly; const M3dFaceSaid *face; size_t saids, cleans, sunnies, partlies, faces; }
+    s_space = { kPoints, kDescribed, kClean, kSunny, kPartly, kFaces, MANY(kDescribed), MANY(kClean), MANY(kSunny), MANY(kPartly), MANY(kFaces) };
+
+/* The next numbers of a row, whatever brackets and commas lie between them; how many there were before the row ended. */
+static int Values(const char **at, float *v, int most)
+{
+    int n = 0;
+    while (n < most) {
+        char *end;
+        *at += strspn(*at, "{}, ");
+        const double value = **at == '0' && (*at)[1] == 'x' ? (double)strtol(*at, &end, 16) : strtod(*at, &end);
+        if (end == *at) break;
+        v[n++] = (float)value, *at = end;
+    }
+    return n;
+}
+
+/* SOE_MAPS3D_SHAPES=<file>: what `tools/renderer/rooms/shapes.mts --out <file>` wrote, instead of the built in soe_maps3d_shapes.inc: one tries a shape.json without building, and several people try theirs at once. */
+static void ReadSpace(const char *file)
+{
+    static const char *const kName[] = { "FloorAt", "PoolAt", "WallOn", "RampAlong", "BankUp", "DomeOver", "ConeOver", "Empty", "ThingOn", "PanelOn", "PlaneOn", "BackOn", "SideOn" };
+    static const char *const kTable[] = { "kPoints[", "kDescribed[", "kClean[", "kSunny[", "kPartly[", "kFaces[" };
+    _Static_assert(MANY(kName) == kSideOn + 1, "kName has the kinds of the enum, in its order");
+    FILE *f = fopen(file, "rb");
+    long size = 0;
+    if (!f || fseek(f, 0, SEEK_END) || (size = ftell(f)) <= 0 || fseek(f, 0, SEEK_SET)) { fprintf(stderr, "[maps3d] cannot read %s\n", file); if (f) fclose(f); return; }
+    char *text = malloc((size_t)size + 1);
+    size_t rows = 1, points = 0;
+    if (!text || fread(text, 1, (size_t)size, f) != (size_t)size) { fprintf(stderr, "[maps3d] cannot read %s\n", file); fclose(f), free(text); return; }
+    fclose(f), text[size] = 0;
+    for (long i = 0; i < size; i++) rows += text[i] == '\n';
+    /* Kept until the program ends, like the tables they stand for. */
+    int16_t *point = malloc((size_t)size * sizeof *point);
+    Described *said = calloc(rows, sizeof *said);
+    Clean *clean = calloc(rows, sizeof *clean);
+    M3dFaceSaid *face = calloc(rows, sizeof *face);
+    uint8_t *flags = calloc(2, 256);
+    if (!point || !said || !clean || !face || !flags) { free(text), free(point), free(said), free(clean), free(face), free(flags); return; }
+    size_t saids = 0, cleans = 0, faces = 0, flag[2] = { 0 };
+    int table = -1;
+    for (char *line = text, *next; line && *line; line = next) {
+        float v[24];
+        next = strchr(line, '\n');
+        if (next) *next++ = 0;
+        const char *at = line;
+        if (!strncmp(line, "static const", 12)) {
+            for (int k = 0; k < (int)MANY(kTable); k++) if (strstr(line, kTable[k])) table = k;
+            if (table != 3 && table != 4) continue;
+            at = strchr(line, '{');
+            for (int n = 0; at && n < 256 && Values(&at, v, 1); n++) flags[(table - 3) * 256 + n] = (uint8_t)v[0], flag[table - 3]++;
+        } else if (table == 0) {
+            for (int n; (n = Values(&at, v, 24)) > 0;) for (int k = 0; k < n; k++) point[points++] = (int16_t)v[k];
+        } else if (*line != '{') continue;
+        else if (table == 1 && Values(&at, v, 1) == 1) {
+            char name[24];
+            int kind = -1;
+            if (sscanf(at, ", k%23[A-Za-z]", name) != 1) continue;
+            for (int k = 0; k < (int)MANY(kName); k++) if (!strcmp(kName[k], name)) kind = k;
+            at = strchr(at, 'k') + 1 + strlen(name);
+            Described d = { .room = (uint8_t)v[0], .kind = (uint8_t)kind };
+            if (kind < 0 || Values(&at, v, 5) != 5) { fprintf(stderr, "[maps3d] %s: a row nobody understands: %s\n", file, line); continue; }
+            d.layers = (uint8_t)v[0], d.area = (uint32_t)v[1], d.areas = (uint16_t)v[2], d.foot = (uint32_t)v[3], d.feet = (uint16_t)v[4];
+            Values(&at, d.v, 6), said[saids++] = d;
+        } else if (table == 2 && Values(&at, v, 3) == 3) clean[cleans++] = (Clean){ (uint8_t)v[0], (uint16_t)v[1], (uint16_t)v[2] };
+        else if (table == 5 && Values(&at, v, 18) == 18) {
+            M3dFaceSaid *q = &face[faces++];
+            q->room = (uint8_t)v[0], q->how = (uint16_t)v[1];
+            for (int k = 0; k < 12; k++) q->at[k / 3][k % 3] = (int16_t)v[2 + k];
+            for (int k = 0; k < 4; k++) q->paint[k] = (int16_t)v[14 + k];
+        }
+    }
+    free(text);
+    s_space.point = point, s_space.said = said, s_space.saids = saids, s_space.clean = clean, s_space.cleans = cleans, s_space.face = face, s_space.faces = faces;
+    s_space.sunny = flags, s_space.sunnies = flag[0], s_space.partly = flags + 256, s_space.partlies = flag[1];
+    fprintf(stderr, "[maps3d] %s: %zu shapes, %zu points, %zu faces, %zu clean cells\n", file, saids, points / 2, faces, cleans);
+}
 
 static int Inside(const Described *d, float x, float y)
 {
-    const int16_t *p = kPoints + d->area * 2;
+    const int16_t *p = s_space.point + d->area * 2;
     int in = 0;
     for (int i = 0, j = d->areas - 1; i < d->areas; j = i++) {
         const float xi = p[i * 2], yi = p[i * 2 + 1], xj = p[j * 2], yj = p[j * 2 + 1];
@@ -148,7 +244,7 @@ static int Inside(const Described *d, float x, float y)
 /* 0 at the peak, 1 at the outline, along the line from the peak through the place. */
 static float Share(const Described *d, float x, float y)
 {
-    const int16_t *p = kPoints + d->area * 2;
+    const int16_t *p = s_space.point + d->area * 2;
     const float dx = x - d->v[0], dy = y - d->v[1];
     float best = INFINITY;
     for (int i = 0, j = d->areas - 1; i < d->areas; j = i++) {
@@ -176,7 +272,7 @@ static float HeightAt(const Described *d, float x, float y)
         return v[2] + (v[3] - v[2]) * (d->kind == kConeOver ? 1 - t : sqrtf(1 - t * t));
     }
     for (int i = 0; d->kind == kWallOn && i + 1 < d->feet; i++) {
-        const int16_t *p = kPoints + (d->foot + i) * 2;
+        const int16_t *p = s_space.point + (d->foot + i) * 2;
         if (x < p[0] || x >= p[2]) continue;
         const float up = (float)p[1] + (float)(p[3] - p[1]) * (x - (float)p[0]) / (float)(p[2] - p[0]) - y;
         if (up > 0 && up <= v[1]) return v[0] + up;
@@ -189,7 +285,7 @@ static void Reach(const M3dWorld *w, const Described *d, int box[4])
 {
     float x0 = 0, y0 = 0, x1 = (float)w->w, y1 = (float)w->h;
     const int points = d->areas ? d->areas : d->kind == kWallOn ? d->feet : 0;
-    const int16_t *p = kPoints + (d->areas ? d->area : d->foot) * 2;
+    const int16_t *p = s_space.point + (d->areas ? d->area : d->foot) * 2;
     for (int i = 0; i < points; i++) {
         const float x = p[i * 2], y = p[i * 2 + 1], up = d->areas ? 0 : d->v[1];
         x0 = i ? fminf(x0, x) : x, x1 = i ? fmaxf(x1, x) : x, y0 = i ? fminf(y0, y - up) : y - up, y1 = i ? fmaxf(y1, y) : y;
@@ -216,18 +312,20 @@ static void Beneath(M3dWorld *w)
 
 int M3dShapePartly(int room)
 {
-    for (size_t i = 0; i < sizeof kPartly; i++) if (kPartly[i] == room) return 1;
+    LinkLines();
+    for (size_t i = 0; i < s_space.partlies; i++) if (s_space.partly[i] == room) return 1;
     return 0;
 }
 
 int M3dShapeRoom(M3dWorld *w, int room)
 {
+    LinkLines();
     const int n = w->nodes_w * w->nodes_h;
     int any = 0;
     w->partly = 0;
     memset(w->meant, 0, (size_t)n), memset(w->beside, 0, (size_t)n * sizeof *w->beside);      /* also of a room nobody described: M3dHallBehind adds to them */
-    for (size_t k = 0; k < sizeof kDescribed / sizeof *kDescribed; k++) {
-        Described entry = kDescribed[k], *d = &entry;
+    for (size_t k = 0; k < s_space.saids; k++) {
+        Described entry = s_space.said[k], *d = &entry;
         if (d->room != room || d->kind == kBankUp || d->kind >= kPanelOn) continue;      /* a bank is what the general rule makes anyway */
         /* A BG1 that scrolls by itself (bushes before a street) lies over other places at every step: only BG2 has a shape. */
         if (w->apart && !((entry.layers &= 0xFE) & 2)) continue;
@@ -267,9 +365,9 @@ int M3dShapeRoom(M3dWorld *w, int room)
         }
     }
     if (any) Beneath(w);
-    for (size_t k = 0; any && k < sizeof kClean / sizeof *kClean; k++) {
-        const int c = kClean[k].cell & 0x7FFF, hidden = kClean[k].cell >> 15, to = kClean[k].clean & 0x7FFF, under = kClean[k].clean >> 15, x = c % w->cells_w * 4, y = c / w->cells_w * 4;
-        if (kClean[k].room != room || c >= w->cells_w * w->cells_h || to >= w->cells_w * w->cells_h) continue;
+    for (size_t k = 0; any && k < s_space.cleans; k++) {
+        const int c = s_space.clean[k].cell & 0x7FFF, hidden = s_space.clean[k].cell >> 15, to = s_space.clean[k].clean & 0x7FFF, under = s_space.clean[k].clean >> 15, x = c % w->cells_w * 4, y = c / w->cells_w * 4;
+        if (s_space.clean[k].room != room || c >= w->cells_w * w->cells_h || to >= w->cells_w * w->cells_h) continue;
         for (int i = 0; i < 16; i++) {
             const int node = (y + (i >> 2)) * w->nodes_w + x + (i & 3);
             if (under) w->beside[node] = (to / w->cells_w * 4 - y) * w->nodes_w + to % w->cells_w * 4 - x;      /* only where a face takes a dot away */
@@ -285,6 +383,7 @@ int M3dShapeRoom(M3dWorld *w, int room)
 
 void M3dShapePart(M3dWorld *w)
 {
+    LinkLines();
     for (int i = 0; w->partly && i < w->nodes_w * w->nodes_h; i++) {
         if (isnan(w->said[0][i])) continue;
         w->low[i] = w->said[0][i];
@@ -294,8 +393,9 @@ void M3dShapePart(M3dWorld *w)
 
 void M3dShapeStands(M3dWorld *w, int room)
 {
-    for (size_t k = 0; k < sizeof kDescribed / sizeof *kDescribed; k++) {
-        const Described *d = &kDescribed[k];
+    LinkLines();
+    for (size_t k = 0; k < s_space.saids; k++) {
+        const Described *d = &s_space.said[k];
         int box[4];
         if (d->room != room || !(d->layers & 32)) continue;
         Reach(w, d, box);
@@ -309,17 +409,19 @@ void M3dShapeStands(M3dWorld *w, int room)
 
 int M3dShapeAlive(int room, float x, float y)
 {
-    for (size_t k = 0; k < sizeof kDescribed / sizeof *kDescribed; k++)
-        if (kDescribed[k].room == room && kDescribed[k].kind == kThingOn && kDescribed[k].layers & 16 && Inside(&kDescribed[k], x, y)) return 1;
+    LinkLines();
+    for (size_t k = 0; k < s_space.saids; k++)
+        if (s_space.said[k].room == room && s_space.said[k].kind == kThingOn && s_space.said[k].layers & 16 && Inside(&s_space.said[k], x, y)) return 1;
     return 0;
 }
 
 int M3dShapeBlock(int room, int *next, M3dBlock *b)
 {
-    for (size_t k = (size_t)*next; k < sizeof kDescribed / sizeof *kDescribed; k++) {
-        const Described *d = &kDescribed[k];
+    LinkLines();
+    for (size_t k = (size_t)*next; k < s_space.saids; k++) {
+        const Described *d = &s_space.said[k];
         if (d->room != room || d->kind != kWallOn || d->v[2] <= 0 || d->feet < 2) continue;
-        const int16_t *p = kPoints + d->foot * 2, *q = p + (d->feet - 1) * 2;
+        const int16_t *p = s_space.point + d->foot * 2, *q = p + (d->feet - 1) * 2;
         *b = (M3dBlock){ p[0], q[0], p[1], d->v[0], d->v[1], d->v[2], d->v[3], d->v[4] > 0 };
         *next = (int)k + 1;
         return 1;
@@ -329,11 +431,12 @@ int M3dShapeBlock(int room, int *next, M3dBlock *b)
 
 int M3dShapePanel(int room, int *next, M3dPanel *p)
 {
-    for (size_t k = (size_t)*next; k < sizeof kDescribed / sizeof *kDescribed; k++) {
-        const Described *d = &kDescribed[k];
+    LinkLines();
+    for (size_t k = (size_t)*next; k < s_space.saids; k++) {
+        const Described *d = &s_space.said[k];
         const int alive = d->kind == kThingOn && d->layers & 16;
         if (d->room != room || !(alive || d->kind == kPanelOn || d->kind == kPlaneOn)) continue;
-        *p = (M3dPanel){ .layers = d->layers & 3, .points = d->areas, .point = kPoints + d->area * 2, .bow = alive ? 0 : d->feet, .alive = alive, .plane = d->kind == kPlaneOn };
+        *p = (M3dPanel){ .layers = d->layers & 3, .points = d->areas, .point = s_space.point + d->area * 2, .bow = alive ? 0 : d->feet, .alive = alive, .plane = d->kind == kPlaneOn };
         if (alive) p->at[1] = d->v[1], p->at[2] = d->v[0], p->up[1] = -1;
         else {
             const float dx = d->v[3] - d->v[0], dy = d->v[4] - d->v[1], n = (d->v[5] - d->v[2]) / (dx * dx + dy * dy);
@@ -347,9 +450,10 @@ int M3dShapePanel(int room, int *next, M3dPanel *p)
 
 int M3dShapeSolid(int room, int next[2], M3dSolid *p)
 {
-    for (size_t k = (size_t)next[0]; k < sizeof kDescribed / sizeof *kDescribed; k++, next[0]++, next[1] = 0) {
-        const Described *d = &kDescribed[k];
-        const int16_t *a = kPoints + d->area * 2, *f = kPoints + d->foot * 2;
+    LinkLines();
+    for (size_t k = (size_t)next[0]; k < s_space.saids; k++, next[0]++, next[1] = 0) {
+        const Described *d = &s_space.said[k];
+        const int16_t *a = s_space.point + d->area * 2, *f = s_space.point + d->foot * 2;
         const float *v = d->v;
         const int i = next[1];
         if (d->room != room) continue;
@@ -376,24 +480,27 @@ int M3dShapeSolid(int room, int next[2], M3dSolid *p)
 
 int M3dShapeSunny(int room)
 {
-    for (size_t i = 0; i < sizeof kSunny; i++) if (kSunny[i] == room) return 1;
+    LinkLines();
+    for (size_t i = 0; i < s_space.sunnies; i++) if (s_space.sunny[i] == room) return 1;
     return 0;
 }
 
 const M3dFaceSaid *M3dShapeFace(int room, int *next)
 {
-    for (size_t k = (size_t)*next; k < sizeof kFaces / sizeof *kFaces; k++)
-        if (kFaces[k].room == room && kFaces[k].how) { *next = (int)k + 1; return &kFaces[k]; }
+    LinkLines();
+    for (size_t k = (size_t)*next; k < s_space.faces; k++)
+        if (s_space.face[k].room == room && s_space.face[k].how) { *next = (int)k + 1; return &s_space.face[k]; }
     return NULL;
 }
 
 int M3dShapeBack(int room, int *next, float v[6])
 {
-    for (size_t k = (size_t)*next; k < sizeof kDescribed / sizeof *kDescribed; k++) {
-        if (kDescribed[k].room != room || kDescribed[k].kind < kBackOn) continue;
-        for (int i = 0; i < 6; i++) v[i] = kDescribed[k].v[i];
+    LinkLines();
+    for (size_t k = (size_t)*next; k < s_space.saids; k++) {
+        if (s_space.said[k].room != room || s_space.said[k].kind < kBackOn) continue;
+        for (int i = 0; i < 6; i++) v[i] = s_space.said[k].v[i];
         *next = (int)k + 1;
-        return kDescribed[k].kind - kBackOn + 1;
+        return s_space.said[k].kind - kBackOn + 1;
     }
     return 0;
 }

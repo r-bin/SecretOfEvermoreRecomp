@@ -7,7 +7,7 @@ import { BIOMES, RULES, TAGS, judge, questions, rulesOf, type Page } from '../to
 import { PART, type Body, type Wall } from '../tools/renderer/review/body.mts';
 import { bonesOf, closedBy, type Bones } from '../tools/renderer/review/bones.mts';
 import { ROOMS, faults, follows, kinds, pages } from '../tools/renderer/rooms/pages.mts';
-import { canopy, table, withTable } from '../tools/renderer/tiles.mts';
+import { canopy, says, table, withTable } from '../tools/renderer/tiles.mts';
 import * as book from '../tools/renderer/tiles/book.mts';
 import * as library from '../tools/renderer/library.mts';
 
@@ -110,6 +110,7 @@ test('the words for the drawings are known ones, each drawing is in one file, an
 test('the table and the list of canopy are up to date (node tools/renderer/tiles.mts index)', () => {
     assert.ok(LIST === withTable(LIST, table()), 'docs/3d/tiles/index.md');
     assert.ok(readFileSync(join(book.FOLDER, '../../../src/soe_maps3d_canopy.inc'), 'utf8') === canopy(book.entries()), 'src/soe_maps3d_canopy.inc');
+    assert.ok(readFileSync(join(book.FOLDER, '../../../src/soe_maps3d_says.inc'), 'utf8') === says(book.entries()), 'src/soe_maps3d_says.inc');
 });
 test('the page explains every form there is, and no other', () => {
     const rows = README.slice(README.indexOf('**Forms**'), README.indexOf('**Canopy**')).split('\n').filter(l => l.startsWith('| `')).flatMap(l => [...l.split('|')[1].matchAll(/`([^`]+)`/g)].map(m => m[1]));
@@ -127,6 +128,11 @@ test('codes of a sheet become drawings, each once and none forgotten', () => {
     assert.deepEqual(wrong, []); assert.deepEqual(things.get('common/wall')!.tiles, { '00000001': { says: 'a piece' }, '00000002': { says: 'a piece' } });
     assert.match(book.resolveCodes(thing({ A1: 'a piece' }), code).wrong.join(), /1 without words: A2/); assert.match(book.resolveCodes(thing({ 'A1-A2': 'a piece', A1: 'again' }), code).wrong.join(), /A1 is in/);
     assert.deepEqual(JSON.parse(book.print(things.get('common/wall')!)), things.get('common/wall'));
+});
+test('what a graphic is told as: walls and stairs are the room, a flower adorns, a gourd stands in it, and canopy has a list of its own', () => {
+    const as = (is: string, form: string, use: string): string | null => book.saysOf({ is, form, use } as book.Entry);
+    assert.deepEqual([as('ground', 'level', 'floor'), as('ground', 'wall', 'wall'), as('ground', 'stairs', 'stairs'), as('ground', 'top, wall', 'wall')], ['kSaysFloor', 'kSaysWall', 'kSaysRoom', 'kSaysRoom']);
+    assert.deepEqual([as('decoration', 'card', 'plant'), as('fixture', 'ball', 'container'), as('fixture', 'water', 'water'), as('canopy', 'hang', 'canopy')], ['kSaysAdorns', 'kSaysStands', 'kSaysRoom', null]);
 });
 test('what hangs is written for the game in rising order, as it looks it up', () => {
     const of = (tile: string, is: string) => [tile, { tile, is }] as [string, book.Entry], text = canopy(new Map([of('f0000000', 'canopy'), of('0000abcd', 'canopy'), of('00000001', 'ground')]));

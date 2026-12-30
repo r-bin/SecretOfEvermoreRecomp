@@ -36,6 +36,17 @@ export type Entry = Said & { tile: string; thing: string; file: ThingFile; own: 
 export const formsIn = (form: string): string[] => form.split(',').map(f => f.trim());
 const LOOKS = /^(n|s|e|w|ne|nw|se|sw)$/, NAME = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
+/** What the program takes a graphic for when it says what is wall, what adorns and what stands in the room (src/soe_maps3d_parts.c). Water, hedges, bridges and what one steps on are the room's own shape,
+ * whatever class they have; a painted shadow or a patch of light adorns. Decoration that stops one is a widget: the program asks the collision of the place. */
+export function saysOf(e: Pick<Entry, 'is' | 'form' | 'use'>): Says | null {
+    const f = formsIn(e.form), shade = f.every(k => k === 'shade');
+    if (e.is === 'canopy') return null;
+    if (shade || e.is === 'decoration') return 'kSaysAdorns';
+    if (e.is !== 'ground' && !f.some(k => k === 'water' || k === 'fall') && !['water', 'hedge', 'bridge', 'path', 'floor', 'stairs'].includes(e.use)) return 'kSaysStands';
+    return f.every(k => k === 'level') && (e.use === 'floor' || e.use === 'path') ? 'kSaysFloor' : f.every(k => k === 'wall' || k === 'cliff') ? 'kSaysWall' : 'kSaysRoom';
+}
+export type Says = 'kSaysFloor' | 'kSaysWall' | 'kSaysRoom' | 'kSaysAdorns' | 'kSaysStands';
+
 /** What is wrong with some words. */
 export function wrong(s: Partial<Said>, whole: boolean): string[] {
     const out: string[] = [], one = (key: keyof Said, list: readonly string[]): void => { const v = s[key]; if (v === undefined) { if (whole) out.push(`no "${key}"`); } else if (!list.includes(v)) out.push(`"${key}": ${JSON.stringify(v)} is none of ${list.join(', ')}`); };

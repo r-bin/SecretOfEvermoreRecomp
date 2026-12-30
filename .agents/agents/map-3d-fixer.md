@@ -41,7 +41,7 @@ Then `node tools/renderer/review.mts` and keep a copy of `out/renderer/review` a
 6. **Close.** `docs/3d/judged.md` (rating and what is left), the page of the part you changed, `CHANGELOG.md` if a player sees it, the checks of skill `maps3d` §4, a commit by path, push.
    Pictures of each step, failed ones too, in `out/renderer/archive/<date>-<topic>/steps/`. Then `lock.mts free <room>`, also when you stop halfway: first write down what you know.
 
-**In a round through all rooms** (`docs/3d/reviewing.md`, *Many rooms at once*): your own worktree, only your rooms, commits on your branch, no push; pages and generated tables are the coordinator's. A widget or a decoration `docs/3d/library/`
+**In a round through all rooms** (`docs/3d/reviewing.md`, *Many rooms at once*): only your rooms, no build, no C, no commit: your own tables by `SOE_MAPS3D_SHAPES` and `SOE_MAPS3D_ROUGH`. Pages and generated tables are the coordinator's. A widget or a decoration `docs/3d/library/`
 does not know goes into your report.
 
 **Never:** make a fault invisible instead of repairing it, write a room number into C, take away what the game draws, change a word in `docs/3d/tiles/` only to silence a finding, invent what it does not show, call your own map done.

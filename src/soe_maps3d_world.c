@@ -55,7 +55,7 @@ static void Release(M3dWorld *w)
     free(w->bg1); free(w->bg2); free(w->collision); free(w->ways); free(w->first); free(w->moving);
     free(w->level); free(w->ground); free(w->over);
     for (int p = 0; p < 4; p++) free(w->own[p]);
-    free(w->tile1); free(w->tile2); free(w->hung); free(w->said[0]); free(w->said[1]); free(w->meant); free(w->beside); free(w->pit); free(w->pit_over); free(w->solid); free(w->edged); free(w->relief); free(w->gloom); free(w->marks); free(w->grass); free(w->changed); free(w->rays); free(w->unlit); free(w->tinted); free(w->roofed); free(w->hutted); free(w->backing); free(w->plain); free(w->hut_bare);
+    free(w->tile1); free(w->tile2); free(w->hung); free(w->says[0]); free(w->says[1]); free(w->said[0]); free(w->said[1]); free(w->meant); free(w->beside); free(w->pit); free(w->pit_over); free(w->solid); free(w->edged); free(w->relief); free(w->gloom); free(w->marks); free(w->grass); free(w->changed); free(w->rays); free(w->unlit); free(w->tinted); free(w->roofed); free(w->hutted); free(w->backing); free(w->plain); free(w->hut_bare);
     free(w->walk); free(w->cover); free(w->low); free(w->high); free(w->top); free(w->top_down); free(w->crown); free(w->near_top);
     /* What the caller chose stays, or a room of another size is measured without its water and once more in the next frame. The count goes on: whoever keeps
      * something of a room asks whether it is still the same. */
@@ -78,11 +78,11 @@ static int Resize(M3dWorld *w, int cw, int ch)
     w->low = malloc(nodes * sizeof(float)), w->high = malloc(nodes * sizeof(float)), w->top = malloc(nodes * sizeof(float)), w->top_down = malloc(nodes * sizeof(float)), w->crown = calloc(nodes, sizeof(float));
     w->near_top = malloc(cells * sizeof(float));
     w->level = calloc(nodes, sizeof(float)), w->ground = calloc(nodes, 1), w->over = calloc(nodes, 1);
-    w->tile1 = calloc(cells, sizeof *w->tile1), w->tile2 = calloc(cells, sizeof *w->tile2), w->hung = calloc(cells, 1);
+    w->tile1 = calloc(cells, sizeof *w->tile1), w->tile2 = calloc(cells, sizeof *w->tile2), w->hung = calloc(cells, 1), w->says[0] = calloc(cells, 1), w->says[1] = calloc(cells, 1);
     w->said[0] = malloc(nodes * sizeof(float)), w->said[1] = malloc(nodes * sizeof(float));
     w->meant = malloc(nodes), w->beside = calloc(nodes, sizeof *w->beside);
     w->pit = calloc(nodes, 1), w->pit_over = calloc(nodes, 1), w->solid = calloc(nodes, sizeof *w->solid), w->edged = calloc(nodes, 1), w->relief = calloc(nodes, sizeof *w->relief), w->gloom = calloc(nodes, sizeof *w->gloom), w->marks = calloc(nodes, 1), w->grass = calloc(cells, 1), w->changed = calloc(cells, 1), w->rays = calloc(cells, 1), w->unlit = calloc(cells, sizeof *w->unlit), w->tinted = calloc(nodes, 1), w->roofed = calloc(cells, 1), w->hutted = calloc(cells, 1), w->backing = calloc(cells, 1), w->plain = calloc(nodes, 1), w->hut_bare = calloc(cells, sizeof *w->hut_bare);
-    if (w->pit && w->pit_over && w->solid && w->edged && w->relief && w->gloom && w->marks && w->tinted && w->grass && w->changed && w->rays && w->unlit && w->roofed && w->hutted && w->backing && w->plain && w->hut_bare && w->meant && w->beside && w->said[0] && w->said[1] && w->tile1 && w->tile2 && w->hung && w->level && w->ground && w->over && w->bg1 && w->bg2 && w->collision && w->ways && w->first && w->moving && w->walk && w->cover && w->low && w->high && w->top && w->top_down && w->crown && w->near_top) return 1;
+    if (w->pit && w->pit_over && w->solid && w->edged && w->relief && w->gloom && w->marks && w->tinted && w->grass && w->changed && w->rays && w->unlit && w->roofed && w->hutted && w->backing && w->plain && w->hut_bare && w->meant && w->beside && w->said[0] && w->said[1] && w->tile1 && w->tile2 && w->hung && w->says[0] && w->says[1] && w->level && w->ground && w->over && w->bg1 && w->bg2 && w->collision && w->ways && w->first && w->moving && w->walk && w->cover && w->low && w->high && w->top && w->top_down && w->crown && w->near_top) return 1;
     Release(w);
     return 0;
 }
@@ -218,7 +218,7 @@ static int Named(const uint16_t *vram)
 static void NameTiles(M3dWorld *w, int room, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2)
 {
     static const M3dTile *known[2][0x400];
-    static uint8_t looked[2][0x400], hangs[2][0x400];      /* hangs: 1 canopy, 2 draws nothing */
+    static uint8_t looked[2][0x400], hangs[2][0x400], says[2][0x400];      /* hangs: 1 canopy, 2 draws nothing */
     static const uint32_t kEmpty = 0xA7B537C5u;      /* the hash of 256 empty dots */
     static int in = -1;
     if (in != room) memset(known, 0, sizeof known), in = room;
@@ -230,13 +230,14 @@ static void NameTiles(M3dWorld *w, int room, const uint16_t *vram, uint32_t tile
             if (!looked[k][slot]) {
                 const uint32_t is = M3dGraphicHash(vram, k ? tiles2 : tiles1, word);
                 const M3dTile *t = M3dTileOf(is);
-                hangs[k][slot] = (uint8_t)(is == kEmpty ? 2 : M3dHangs(is) != 0);
+                hangs[k][slot] = (uint8_t)(is == kEmpty ? 2 : M3dHangs(is) != 0), says[k][slot] = (uint8_t)M3dSays(is);
                 if (!t) t = s_watch.named[((k ? tiles2 : tiles1) / 16 + slot) & 0x7FF];
                 if (t || !M3dMoves(k ? tiles2 : tiles1, word)) known[k][slot] = t;
                 looked[k][slot] = 1;
                 if (!known[k][slot] && s_unnamed_n < 64 && M3dMoves(k ? tiles2 : tiles1, word)) s_unnamed[s_unnamed_n].tiles = k ? tiles2 : tiles1, s_unnamed[s_unnamed_n++].word = word;
             }
             (k ? w->tile2 : w->tile1)[i] = k || !w->apart ? known[k][slot] : NULL;
+            w->says[!k][i] = says[k][slot];
         }
     /* A crown is painted on BG2 where nothing is before it, and its body takes the paint from there. */
     for (int i = 0; i < w->cells_w * w->cells_h; i++) {

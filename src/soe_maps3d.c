@@ -686,7 +686,7 @@ static int UpdateModel(void)
         fprintf(stderr, "[maps3d] room $%02X: measured in %.1f ms, %d cells painted, %d opened, the last at %d,%d\n", s_now.room, 1000.0 * (double)(SDL_GetPerformanceCounter() - start) / (double)SDL_GetPerformanceFrequency(),
                 s_world.why.painted, s_world.why.opened, s_world.why.at % s_world.cells_w * 16, s_world.why.at / s_world.cells_w * 16);
     s_lightable = world && light;
-    s_world.nodes = View() == kM3dBones;
+    s_world.nodes = View() == kM3dBones || Adorns() || Widgets() || Canopy();      /* a part ends where its nodes do, not where a long strip of level ground happens to end */
     s_world.view = View() == kM3dBones ? kM3dArt : View();      /* the bones are found in what is shown otherwise */
     if (s_world.view == kM3dArt && !((level || (every && M3dProfileOf(s_now.room) && M3dProfileOf(s_now.room)->outdoor)) && world) && UpdateHandmade()) return 1;
     if (!world || (!every && !level && s_world.view == kM3dArt)) {

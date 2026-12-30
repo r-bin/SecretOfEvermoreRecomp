@@ -1,5 +1,6 @@
 // The described space of every room (shape.json: floors, walls, ramps) for the running game: src/soe_maps3d_shapes.inc.
 //   node tools/renderer/rooms/shapes.mts --from <everscript>
+//   node tools/renderer/rooms/shapes.mts --from <everscript> --out <file>   for SOE_MAPS3D_SHAPES=<file>: tried without a build; several may do so at once, each with a file of their own
 // With it every upright thing of these rooms (things.json) with its own foot: the table of tiles knows only the usual one.
 // Outlines and heights only, as the game's table of tiles: no name, no text, no picture.
 import { createHash } from 'node:crypto';
@@ -11,7 +12,7 @@ import { buildModel, offsets, spotsOf } from './shape.mts';
 import type { Room } from './room.mts';
 import type { Model, Point, Rect, Shape, ShapeFile, Thing, ThingsFile } from './shape.mts';
 
-const ROOT = resolve(import.meta.dirname, '../../..'), OUT = join(ROOT, 'out/renderer/rooms'), TARGET = join(ROOT, 'src/soe_maps3d_shapes.inc');
+const ROOT = resolve(import.meta.dirname, '../../..'), OUT = join(ROOT, 'out/renderer/rooms'), TARGET = process.argv.includes('--out') ? resolve(process.argv[process.argv.indexOf('--out') + 1]) : join(ROOT, 'src/soe_maps3d_shapes.inc');
 const KIND: Record<Shape['kind'], string> = { floor: 'kFloorAt', liquid: 'kPoolAt', wall: 'kWallOn', ramp: 'kRampAlong', bank: 'kBankUp', dome: 'kDomeOver', cone: 'kConeOver', void: 'kEmpty' };
 const kColumn = 100;     // as in src/soe_maps3d_panel.c
 const points: number[] = [], lines: string[] = [], faces: string[] = [];
@@ -219,7 +220,7 @@ static const Described kDescribed[] = {
 ${lines.join('\n') || '{ 0 },'}
 };
 /* room, a cell of BG2 with a painted shadow, a cell with the same floor and none; cell + 0x8000: ground hidden behind a wall, and what it is; clean + 0x8000: only where a face takes a dot away */
-static const struct { uint8_t room; uint16_t cell, clean; } kClean[] = {
+static const Clean kClean[] = {
 ${clean.join('\n') || '{ 0 },'}
 };
 /* rooms whose drawing is dark all over and that have a sun (or a moon) all the same */

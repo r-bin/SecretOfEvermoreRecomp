@@ -3,7 +3,7 @@
 //   node tools/renderer/tiles.mts <room>@<x>,<y>[,<w>,<h>]   the graphics of a place, both layers
 //   node tools/renderer/tiles.mts find <word ...>         things and graphics whose words hold all of these
 //   node tools/renderer/tiles.mts check                   words, names, twice, missing (missing needs the ROM)
-//   node tools/renderer/tiles.mts index                   the table docs/3d/tiles/index.md and src/soe_maps3d_canopy.inc from the folder
+//   node tools/renderer/tiles.mts index                   the table docs/3d/tiles/index.md, src/soe_maps3d_canopy.inc and src/soe_maps3d_says.inc from the folder
 //   node tools/renderer/tiles.mts renew                   asks the map editor again for what it knows of each graphic in the folder
 //   node tools/renderer/tiles.mts say <hash ... | set/thing> is=canopy form=hang use=canopy [says="..."]   corrects the words of these graphics, or of a whole thing
 //   node tools/renderer/tiles.mts move <hash ... | set/thing> <set/thing>   puts graphics, or a whole thing, into another thing; then `renew` and `index`
@@ -15,11 +15,11 @@
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { openDecoder } from './decoder.mts';
-import { FOLDER, FORMS, SETS, entries, faults, formsIn, move, paths, read, resolveCodes, say, write, type Entry, type Said, type ThingFile, type Written } from './tiles/book.mts';
+import { FOLDER, FORMS, SETS, entries, faults, formsIn, move, paths, read, resolveCodes, say, write, type Entry, type Said, type ThingFile, type Written, saysOf } from './tiles/book.mts';
 import { CELL, askEditor, scenesOf, words, type Editor, type Fact, type Scene } from './tiles/facts.mts';
 import { draw, packages, pieces, seenAt, told, under, type Piece } from './tiles/sheets.mts';
 
-const ROOT = resolve(import.meta.dirname, '../..'), OUT = join(ROOT, 'out/renderer/tiles'), INC = join(ROOT, 'src/soe_maps3d_canopy.inc'), LIST = join(FOLDER, 'index.md');
+const ROOT = resolve(import.meta.dirname, '../..'), OUT = join(ROOT, 'out/renderer/tiles'), INC = join(ROOT, 'src/soe_maps3d_canopy.inc'), SAYS = join(ROOT, 'src/soe_maps3d_says.inc'), LIST = join(FOLDER, 'index.md');
 const hex = (n: number): string => n.toString(16).padStart(2, '0');
 
 let opened: Editor | null = null, painted: Scene[] | null = null;
@@ -179,10 +179,16 @@ export function canopy(book: Map<string, Entry>): string {
     return `/* Written by tools/renderer/tiles.mts from docs/3d/tiles/: graphics that hang over our heads, by the hash of their dots. */\n${Array.from({ length: Math.ceil(list.length / 12) }, (_, i) => list.slice(i * 12, i * 12 + 12).join(' ')).join('\n')}\n`;
 }
 
+export function says(book: Map<string, Entry>): string {
+    const list = [...book.values()].map(e => [e.tile, saysOf(e)]).filter((q): q is [string, string] => q[1] !== null).sort((a, b) => a[0] < b[0] ? -1 : 1).map(([t, k]) => `{ 0x${t.toUpperCase()}, ${k} },`);
+    return `/* Written by tools/renderer/tiles.mts from docs/3d/tiles/: what each graphic is, by the hash of its dots. Canopy has a list of its own. */\n${Array.from({ length: Math.ceil(list.length / 6) }, (_, i) => list.slice(i * 6, i * 6 + 6).join(' ')).join('\n')}\n`;
+}
+
 function check(): void {
     const bad = faults(), page = existsSync(LIST) ? readFileSync(LIST, 'utf8') : '';
     if (page !== withTable(page, table())) bad.push('index.md: the table is old (tiles.mts index)');
     if (existsSync(INC) && readFileSync(INC, 'utf8') !== canopy(entries())) bad.push('src/soe_maps3d_canopy.inc is old (tiles.mts index)');
+    if (!existsSync(SAYS) || readFileSync(SAYS, 'utf8') !== says(entries())) bad.push('src/soe_maps3d_says.inc is old (tiles.mts index)');
     const book = entries(), { facts } = editor(), missing = [...facts.values()].filter(f => f.colours && !book.has(f.tile)), strange = [...book.keys()].filter(t => !facts.has(t));
     if (missing.length) bad.push(`${missing.length} graphics have no words: ${missing.slice(0, 8).map(f => `${f.tile} (${roomsOf(f)})`).join(', ')}`);
     if (strange.length) bad.push(`${strange.length} are no graphics of this ROM: ${strange.slice(0, 8).join(' ')}`);
@@ -201,7 +207,7 @@ if (import.meta.main) {
     else if (command === 'move' && rest.length > 1) console.log(`${move(rest.at(-1)!, rest.slice(0, -1))} graphics`);
     else if (command === 'say' && rest.length > 1) { const w = rest.filter(a => a.includes('=')); console.log(`${say(rest.filter(a => !a.includes('=')), Object.fromEntries(w.map(a => [a.slice(0, a.indexOf('=')), a.slice(a.indexOf('=') + 1)])) as Partial<Said>)} graphics`); }
     else if (command === 'sheet' && rest.length) sheet(rest);
-    else if (command === 'index') { writeFileSync(LIST, withTable(readFileSync(LIST, 'utf8'), table())); writeFileSync(INC, canopy(entries())); console.log(`${paths().length} things`); }
+    else if (command === 'index') { writeFileSync(LIST, withTable(readFileSync(LIST, 'utf8'), table())); writeFileSync(INC, canopy(entries())); writeFileSync(SAYS, says(entries())); console.log(`${paths().length} things`); }
     else if (command && names.every(n => /^[0-9a-f]{8}$|@/i.test(n))) show(names);
     else { console.error('tiles.mts <hash ...> | <room>@<x>,<y> | find | check | index | renew | say | move | sheet | pack | take (see the head of this file)'); process.exit(2); }
 }

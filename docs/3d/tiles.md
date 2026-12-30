@@ -8,7 +8,7 @@ Why by graphic and not by room: rooms share drawings. One described room helps e
 place and holds no picture: a graphic is only a hash of its dots (`M3dGraphicHash`), looked up among the tiles the running game has in video memory.
 
 What a drawing *is*, for people and agents, in words and for every one of the game, stands in the folder [tiles/](tiles/README.md) under the same hashes. This table is what the program needs of it to build;
-from the folder it takes one thing more, the list of what hangs over our heads (`src/soe_maps3d_canopy.inc`).
+from the folder it takes two things more: what hangs over our heads (`src/soe_maps3d_canopy.inc`), and which part of a room each graphic is (`src/soe_maps3d_says.inc`).
 
 ## An entry
 

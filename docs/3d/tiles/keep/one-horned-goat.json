@@ -1,11 +1,11 @@
 {
-  "says": "A white goat with a burning candle tied to its brow like a single horn, shown on a stage, painted",
+  "says": "A white goat with a burning candle tied to its brow like a single horn, shown on a stage, painted; its hind part is nobilia/goat",
   "is": "sprite",
   "material": "hide",
   "use": "animal",
   "form": "card",
   "widget": "goat",
-  "with": ["keep/gathered-curtain"],
+  "with": ["keep/gathered-curtain","nobilia/goat"],
   "biomes": ["indoor"],
   "rooms": "63",
   "tiles": {

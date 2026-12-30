@@ -38,6 +38,9 @@ typedef struct M3dTile {
 extern const M3dTile kM3dShoreTile;      /* water and shore in one tile, found and not described */
 extern const M3dTile kM3dTarTile;        /* the same for tar: a liquid only where it has the tar's colour */
 const M3dTile *M3dTileOf(uint32_t graphic);   /* NULL: nobody did */
+/* What docs/3d/tiles/ says a graphic is: level floor, an upright wall, else a piece of the room; what adorns it; what stands in it. Nothing: canopy, or nobody said. */
+enum { kSaysNothing, kSaysFloor, kSaysWall, kSaysRoom, kSaysAdorns, kSaysStands };
+int M3dSays(uint32_t graphic);
 int M3dHangs(uint32_t graphic);                /* one walks beneath it and is hidden: leaves, a crown, an awning */
 
 struct M3dWorld;
@@ -202,6 +205,7 @@ typedef struct M3dWorld {
     struct { int y, shift[2]; } band[kM3dMaxBands];   /* from this row of the room on, BG1 and BG2 are this far ahead */
     uint8_t wet[128];            /* the colours of this room's water: what tells it from the shore in one tile (M3dWet) */
     const M3dTile **tile1, **tile2;   /* per cell: what is known of BG1's and BG2's graphic, or NULL */
+    uint8_t *says[2];            /* per cell: what BG2's and BG1's graphic is (M3dSays), for naming parts too */
     uint8_t *hung;               /* per cell: 1, BG1's graphic is canopy; 2, BG2's (M3dHangs). For naming parts; the shape goes by tile1 and tile2 */
     int again;                   /* measured before in this visit */
     int storeys;                 /* lines say how high its storeys lie: its gaps are the shafts between them (M3dLevels) */

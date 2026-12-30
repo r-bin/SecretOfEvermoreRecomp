@@ -30,6 +30,9 @@ the lab's states; with `EVERSCRIPT` set to a checkout with a door graph it knows
 | `review.mts is <room@x,y,w,h> <form> "<name>" "<what it is>"` | names the drawings there: from now on they have this form in every room |
 | `review.mts meant <room> <rule> <x,y,w,h> "<why>"` | looked at and right as it is. It is not told again, so the reason must convince somebody who was not there |
 
+`border` knows two faults: somebody stands on the mesh of a wall (what one sees at his feet belongs to a wall of the back layer, which never hides anybody), and a strip of floor between the end of the way and the wall (16 pixels
+and more, in the south 24: there one stops 8 before everything). Rooms only scripts walk through have no collision at their houses; there it is a remark.
+
 The program hands its triangles over through a pipe (`SOE_MAPS3D_MODEL=<file>`, at frame `SOE_MAPS3D_MODEL_FRAME`; 60 MB for a large room, nothing of it lands on the disk).
 **Two grids:** the map's nodes go by the rows of the *picture*, for that is what the game's collision knows; a plan goes by the *ground*. A floor 48 high lies 48 further south in the plan.
 Comparing the two without that shift gives nonsense in every room that has storeys.
@@ -114,7 +117,9 @@ The round through all rooms ([polish.md](polish.md)) works so, and stops at any 
 
 - **Shared causes first.** What the tool finds in ten rooms is one repair in the C code or in a table, by one agent, before anybody looks at the ten.
 - **Reviewers run side by side,** two to four rooms each, one frozen lab for all of them (`SOE_LAB=<name>`; two never the same room), `SOE_LAB_JOBS=2`. A reviewer gives a report back and writes nothing into the docs.
-- **Fixers work in worktrees of their own,** each with rooms nobody else has, and never regenerate `src/soe_maps3d_shapes.inc` or `src/soe_maps3d_tiles.inc` for the commit: whoever puts the branches together does that once, for all.
+- **Fixers of rooms need no build and no worktree.** Each has rooms nobody else has, edits their `shape.json` (or its generator), and tries them with tables of their own:
+  `rooms/shapes.mts --from <everscript> --out out/renderer/polish/<name>.inc`, a copy of `src/soe_maps3d_rough.inc`, and `SOE_MAPS3D_SHAPES=<the one> SOE_MAPS3D_ROUGH=<the other>` for `look`, `review.mts` and all other tools, with one frozen lab.
+  They never write `src/*.inc`: they hand back which lines of rough.inc their rooms need, and whoever sent them builds the tables once, for all. **One** agent at a time changes the C code.
 - **One hand writes the pages** ([polish.md](polish.md), [judged.md](judged.md), [bugs.md](bugs.md)): the one that sent the others.
 - **State on disk after each batch.** A row of the table, a commit, then the next batch. The disk is small: a lab of 350 MB goes when its batch is done, its pictures into the archive first.
 

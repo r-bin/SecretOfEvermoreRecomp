@@ -14,8 +14,8 @@ What a biome and a tag ask for: [biomes.md](../biomes.md). The room as one pictu
 |---|---|---|---|---|---|
 | [`00`](00/README.md) | Station: a hall of floor hatches between two lifting beams | indoor | hall beam | 96 | 0 |
 | [`01`](01/README.md) | Swamp: a hut on stilts and grass islets | swamp | water bridge hut |  | 0 |
-| [`02`](02/README.md) | The mansion’s front, years later | town | stairs garden night | 516 350 | 0 64 |
-| [`03`](03/README.md) | The mansion’s front in its good days | town | stairs garden | 506 350 | 0 64 |
+| [`02`](02/README.md) | The mansion’s front, years before | town | stairs garden night | 516 350 | 0 64 |
+| [`03`](03/README.md) | The mansion’s front, years later | town | stairs garden | 506 350 | 0 64 |
 | [`04`](04/README.md) | A paved place above the sea, with a launch ring | coast | cliffs water canopy ring | 128 95 | 0 |
 | [`05`](05/README.md) | Autumn undergrowth between a cliff and the sea | forest | cliffs water cave | 78 | 0 80 |
 | [`06`](06/README.md) | A great stepped pyramid in a lake | desert | water stairs storeys cliffs | 96 176 | 0 100 176 |

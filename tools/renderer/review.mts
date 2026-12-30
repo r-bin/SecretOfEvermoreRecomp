@@ -31,7 +31,8 @@ import { pageOf } from './rooms/pages.mts';
 import { png } from './shots.mts';
 import { gotTo, standing } from './review/reach.mts';
 import { tunnels, tunnelsOf } from './review/tunnels.mts';
-import { canopies, marked, otherwise, type Book } from './review/tiles.mts';
+import { borders } from './review/border.mts';
+import { canopies, marked, mistagged, otherwise, plugs, type Book } from './review/tiles.mts';
 import { entries } from './tiles/book.mts';
 import { objectsOf, statesOf, toggle, type Decoded } from './review/objects.mts';
 import { openDecoder, type Decoder } from './decoder.mts';
@@ -52,7 +53,7 @@ const book = (): Book => words ??= entries();
 export function measure(b: Body, flat: Body | null, built = true, step = 160, near?: Rect[]): Finding[] {
     const reached = gotTo(b), p = C.planOf(b, reached), t = C.triangles(b), pic = flat ? paint(flat, drawn, asDrawn(flat).s) : null;
     const dark = (x: number, row: number): boolean => { if (!pic) return false; const d = pic[Math.min(b.h - 1, Math.max(0, Math.floor(row))) * b.w + Math.min(b.w - 1, Math.max(0, Math.floor(x)))] ?? 0; return (d >> 16 & 255) + (d >> 8 & 255) + (d & 255) < 24; };
-    return [...C.leaning(b, p, t, built), ...C.middle(b, p, t), ...C.floors(b, p, reached), ...C.edges(b, p, reached), ...C.lying(b, p, t, dark), ...C.cards(b, p), ...C.floating(b),
+    return [...C.leaning(b, p, t, built), ...C.middle(b, p, t), ...C.floors(b, p, reached), ...C.edges(b, p, reached), ...borders(b, reached), ...C.lying(b, p, t, dark), ...C.cards(b, p), ...C.floating(b),
         ...tunnels(b, dark), ...canopies(b, book(), reached), ...C.walked(b, t, standing(b, reached, step).filter(q => !near || near.some(r => q.x > r[0] - 200 && q.x < r[0] + r[2] + 200 && q.y > r[1] - 120 && q.y < r[1] + r[3] + 160)), dark), ...flat ? C.sameAsGame(b, flat, (o, s) => paint(o, drawn, s)) : [], ...C.shadows(b, p)];
 }
 
@@ -85,8 +86,8 @@ async function one(room: string, objects = Number(process.env.SOE_REVIEW_OBJECTS
     if (!b) return null;
     const flat = await bodyOf(room, 60, { SOE_MAPS3D_DEPTH: '2d' }).catch(() => null), p = C.planOf(b, gotTo(b)), page = pageOf(room), findings = measure(b, flat, made(page)), as = objects ? decodedOf(room) : null;
     const seen = as ? await objectsOf(room, as, { body: b, findings }, (o, f, near) => measure(o, f, made(page), 160, near), objects, together) : null, more = seen ? { changes: seen.changes.length, looked: seen.changes.length - seen.left.length - seen.missed.length } : {};
-    const cells = formsOf(b);
-    findings.push(...seen?.findings ?? [], ...marked(b, book()), ...otherwise(b, cells, book(), new Set(read<Named[]>(NAMES, []).flatMap(n => n.tiles))));
+    const cells = formsOf(b), bare = await bodyOf(room, 60, { SOE_MAPS3D_DECORATION: 'hidden', SOE_MAPS3D_WIDGETS: 'hidden' }).catch(() => null);
+    findings.push(...seen?.findings ?? [], ...marked(b, book()), ...mistagged(b, book()), ...bare ? plugs(bare) : [], ...otherwise(b, cells, book(), new Set(read<Named[]>(NAMES, []).flatMap(n => n.tiles))));
     return { room, outdoors: b.outdoors, floor: p.floor, wall: p.wall, w: b.w, h: b.h, findings, meant: 0, ...more, tunnels: tunnelsOf(b).length, cells: { w: b.cells.w, h: b.cells.h }, forms: cells, ...page ? { biome: page.biome, tags: page.tags, rules: judge(bonesOf(b, gotTo(b), placedAt(page)), findings, page, more) } : {} };
 }
 

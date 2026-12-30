@@ -29,6 +29,7 @@
     "dc70c710": {"says":"ear and half of the brow","no":[1092],"game":"both layers, people stand before it, open and shut","beside":["4924685b","9393f7df","e038327e"]},
     "de3d057f": {"says":"claws over the block's edge, its shaded front below","form":"round, wall","no":[1133],"game":"both layers, people stand before it, open and shut, only after a change","beside":["bc5e9df2","ad641eac","0228d77f"]},
     "e038327e": {"says":"half of the face: eye, muzzle, stones of the mane","no":[1100],"game":"both layers, open and shut, only after a change","beside":["dc70c710","915ed3d2","ec9bb40f","8aaf6c7a"]},
+    "e4f4cac5": {"form":"box","says":"narrow strip of the base's side, on the front layer","no":[4252],"game":"front layer, over people, shut"},
     "ec9bb40f": {"says":"tip of the muzzle over the dark chest","no":[1108],"game":"both layers, people stand before it, open and shut","beside":["a45466c3","b8175637","e038327e"]},
     "ed3c4f4f": {"says":"lower end of the dark chest, bricks of the block beside it","no":[1118],"game":"both layers, people stand before it, open and shut","beside":["b8175637","fb3d6019","9a6cf8b7"]},
     "f10fefc1": {"says":"far corner of the block: bricks of its top, the dark side face begins","material":"brick","use":"support","form":"top, wall","no":[1090],"game":"front layer, hides people, open and shut","beside":["9393f7df","3bc39771"]},
