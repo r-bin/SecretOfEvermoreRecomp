@@ -30,6 +30,7 @@ Handed to the owner on 2026-12-30; an answer goes into [owner-rules.md](owner-ru
 | O3 | `0x3E`, `0x3D` | Round pipes, and at a crossing the lower one dives below the other | all rooms with pipes |
 | O4 | `0x0A` `0x1D` `0x1E` `0x4C` `0x06` `0x0B` `0x1B` `0x4D` | Are the faults named on 2026-12-28 gone? | whether these rooms only need polish |
 | O5 | `0x33`, `0x25` | Widgets hidden: does the hut go too, or does it stay like a house? | the parts of all huts |
+| O6 | `0x3F` | A southern wall as high as the northern would hide a strip of lava that 2D shows. The wall, or the lava? | the caves of the volcano |
 
 ## Rooms
 
@@ -65,20 +66,20 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 | `0x17` | Bone galleries in three storeys | 3 / 8; apart | – | – | – | |
 | `0x18` | The lair of the great insect | 0 / 2; round apart | – | – | – | |
 | `0x5A` | A ledge above a river | 0 / 0; there | – | – | – | |
-| `0x41` | The jungle at the foot of a rock | 0 / 4; cliffs | – | – | – | |
-| `0x27` | The bone yard | 0 / 14; inclines even | – | – | – | |
-| `0x69` | The stepped rock temple in the jungle | 5 / 26; height cliffs even carried there | – | – | – | |
-| `0x52` | Snow mountains with a crater | 0 / 6; height | – | – | – | |
+| `0x41` | The jungle at the foot of a rock | 0 / 4; cliffs | no, 3 / 3 | – | – | leaves drift over the way out in the southwest and hide the gourd at 480,496; rock lies flat |
+| `0x27` | The bone yard | 0 / 14; inclines even | no, 4 / 4 | – | – | the pits’ bottoms are told as widgets |
+| `0x69` | The stepped rock temple in the jungle | 5 / 26; height cliffs even carried there | no, 4 / 5 | – | – | floors of terraces are told as decoration; hidden, slits stay |
+| `0x52` | Snow mountains with a crater | 0 / 6; height | yes, 4 / 5 | – | – | in the wide picture the neighbour mountain is cut into blocks |
 | `0x50` | A still picture | – | – | – | – | |
-| `0x66` | Where the jungle ends in the swamp | 1 / 7; canopy | – | – | – | |
-| `0x65` | The swamp’s maze of paths | 1 / 9; carried there | – | – | – | |
-| `0x01` | Swamp: a hut on stilts and grass islets | 7 / 6; apart | – | – | – | |
-| `0x3C` | Caves of the volcano | 10 / 61; height | – | – | – | |
-| `0x3B` | The volcano’s lake of lava | 12 / 20; carried apart | – | – | – | |
-| `0x3D` | Green pipes above the lava | 26 / 57 | – | – | – | |
-| `0x3E` | Four caves with pipes | 5 / 25; cliffs apart | – | – | – | |
-| `0x3F` | The pipe creature’s cave | 0 / 1; apart | – | – | – | |
-| `0x36` | The first clearing, with a launch ring | 1 / 2 | – | – | – | |
+| `0x66` | Where the jungle ends in the swamp | 1 / 7; canopy | no, 2 / 4 | – | – | a gourd shows that the sedge hides in 2D, 272,128; bank and water on one level |
+| `0x65` | The swamp’s maze of paths | 1 / 9; carried there | no, 2 / 4 | – | – | paths at 0, bridges begin at 64 (784,222; 540,830); bank and water on one level |
+| `0x01` | Swamp: a hut on stilts and grass islets | 7 / 6; apart | no, 3 / 5 | – | – | the bridge to the hut falls to the water and climbs the bank |
+| `0x3C` | Caves of the volcano | 10 / 61; height | no, 2 / 5 | – | – | no southern wall; the lava’s trench lies flat; the floor stands up in two tunnels |
+| `0x3B` | The volcano’s lake of lava | 12 / 20; carried apart | no, 4 / 5 | – | – | three mouths of tunnels are paint on a wall; the southern way out drops; no southern wall |
+| `0x3D` | Green pipes above the lava | 26 / 57 | no, 4 / 5 | – | – | four crossings whose lower pipe runs north to south end open and black |
+| `0x3E` | Four caves with pipes | 5 / 25; cliffs apart | no, 3 / 5 | – | – | the black outside is told as a widget; no southern wall |
+| `0x3F` | The pipe creature’s cave | 0 / 1; apart | no, 4 / 5 | – | – | bursts on the creature tear its head open; no southern wall (O6) |
+| `0x36` | The first clearing, with a launch ring | 1 / 2 | no, 3 / 5 | – | – | thickets in the south and east flat |
 
 ### Act 2: the sea, the city, the pyramid
 
@@ -196,6 +197,7 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 - 2026-12-30: rooms can be tried without a build (`SOE_MAPS3D_SHAPES`), so that several fixers work at once.
 - 2026-12-30: the owner on `0x6B`: rock that fades to black is a ravine, both sides one level. Told to everybody at work; the rule for lying cliffs (S4) has to tell the two apart.
 - 2026-12-30: act 0 and seven rooms of the jungle reviewed: none works yet. What they share: thickets lie flat (O1), light too dark on tall fronts and too bright on lit signs, bushes at the lower edge sink out of the picture, plugs under hidden parts take a neighbour’s window.
+- 2026-12-30: thirteen more rooms (rocks, mire, volcano, pipes) reviewed: `0x52` works in the game’s frame, the others not. Shared: caves have no southern wall, side walls do not take the northern one’s pattern, bank and water on one level (`0x01` has it right), a widget takes its square of ground along.
 
 ## Next
 
