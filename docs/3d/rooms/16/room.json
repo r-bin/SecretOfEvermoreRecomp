@@ -4,13 +4,11 @@
   "tags": ["pit","bones"],
   "walls": [224,158],
   "floors": [160],
-  "widgets": [
-    {"what":"row of vertebrae","at":[[0,0,832,112]]},
-    {"what":"rib","at":[[784,368,48,624],[64,464,48,208]]}
-  ],
+  "widgets": [],
   "decoration": [
     {"what":"skulls"},
-    {"what":"cracks in the bone"}
+    {"what":"cracks in the bone"},
+    {"what":"teeth and ribs of the rims, all lying flat, level with their path"}
   ],
   "parts": [
     {"is":"bone","why":"the way of bones with its rims and props is the room itself"}

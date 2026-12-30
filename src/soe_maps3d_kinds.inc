@@ -12,9 +12,6 @@
 { 0x0B, kM3dBone, 1296, 62, 1360, 176 },
 { 0x0B, kM3dBone, 32, 528, 1344, 672 },
 { 0x16, kM3dBone, 0, -512, 8192, 8192 },   /* the way of bones with its rims and props is the room itself */
-{ 0x16, kM3dWidget, 0, 0, 832, 112 },   /* row of vertebrae */
-{ 0x16, kM3dWidget, 784, 368, 832, 992 },   /* rib */
-{ 0x16, kM3dWidget, 64, 464, 112, 672 },
 { 0x17, kM3dBone, 0, -512, 8192, 8192 },   /* the way of bones with its rims and props is the room itself */
 { 0x1C, kM3dBone, 736, 288, 800, 452 },   /* walls between the stalls in the south */
 { 0x1C, kM3dBone, 156, 320, 272, 452 },

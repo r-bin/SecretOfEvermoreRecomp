@@ -62,7 +62,7 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 | `0x5B` | Where the jungle ends in sand | 3 / 6; cliffs carried | no, 3 / 4 | – | – | the grey rock in the southeast lies flat, held down by lines of rough.inc; black past column 880 |
 | `0x59` | The canyon with sand pits | 3 / 17; cliffs carried | no, 2 / 3 | – | – | the gourd’s rock at the entrance is torn; black shards hang loose |
 | `0x67` | The mire with the giant insect | 11 / 36; even carried | no, 3 / 4 | – | – | the giant insect’s flanks are torn into black bands |
-| `0x16` | A field of bones above a chasm | 10 / 63; closed carried apart | no, 3 / 3 | – | – | the deck ends before the way does at six holes: the camera dives, the Boy hangs in black |
+| `0x16` | A field of bones above a chasm | 10 / 63; closed carried apart | no, 3 / 3 | 12-30 | – | hidden, claws and vertebrae should leave black (now they stay: grey plugs otherwise, with O5); the black shells beside the brown ground lean |
 | `0x17` | Bone galleries in three storeys | 3 / 8; apart | 8 to 9 of 10 (owner) | 12-30, all four points | – | the owner’s verdict; a dotted triangle of light in a spine’s shadow, 128..150,240..272 (C); 4060 of 4096 faces used |
 | `0x18` | The lair of the great insect | 0 / 2; round apart | no, 2 / 4 | – | – | the insect is a flat poster; the opening’s camera cuts off its eyes and feelers |
 | `0x5A` | A ledge above a river | 0 / 0; there | no, 3 / 4 | – | – | the front rock in the west is torn; the launch ring lies flat, `0x36` has a good one |
@@ -204,6 +204,7 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 - 2026-12-30: S4 in: replays 01 and 02 as before, plain and in 3D; `flat` at most 0.34 % in eight rooms. The near wall of a ravine shows a strip of lit rock where 2D is black: still to be darkened.
 - 2026-12-30: the bolt of the title is one line again: all sprites of that picture lie on one sheet (`Screen`).
 - 2026-12-30: act 0 repaired: high windows and the cinema’s board keep their painted light, the houses at the ends of the street are whole, the mansion’s rail is one piece and its house has a back. `0x17`: teeth flat, the giant insect’s legs at the side exits, a deep gate in the north, legs of the bridges with inlets.
+- 2026-12-30: `0x16`: the deck reaches under every cell one can walk on (rule `carried` kept, 40 wrong levels gone), teeth flat, legs in one piece, no squares of blue in the depth.
 
 ## Next
 

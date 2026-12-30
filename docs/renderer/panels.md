@@ -48,6 +48,8 @@ path cell by cell; every rib, tooth and rim hung between two depths. These four 
 4. **What hangs** below an edge (webs, fringes, the face of a bridge) is a `wall` whose foot is one row above its last row, and whose `base` is the bridge's height less the rows it hangs. One row nearer or
    further and a hairline of black shows between floor and fringe.
 5. **What stands** on an edge (claws, posts, animals) is a `panel` with its foot on that edge. Level with the floor they lay on it like a pattern. The teeth of the bone biome are the exception: all lie flat, level with their path (the owner, 2026-12-30).
+   **What one can walk on lies flat,** also when it is drawn as a fringe: the corners of a hole, the ends of a bulge. `0x16` had 73 such cells without a deck; the camera dived after the Boy at each (2026-12-30). And what hangs beside each other in a row
+   hangs from one edge, the lowest: else the halves of a leg hang at two depths with a slit between them.
 6. **What the raised pieces uncover** is cleaned: `clean` with `behind`, cell by cell, like one cell that is black. A room has 700 to 3,300 such cells, so a program writes them.
 7. **Cut a raised floor where the wall in front of it begins.** The floor of `0x16` ran on under its southern wall and swallowed it: `flat` showed 10.7 % instead of 0.67.
 
