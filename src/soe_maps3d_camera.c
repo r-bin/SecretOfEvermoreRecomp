@@ -204,6 +204,7 @@ static float Lower(const M3dCamera *c, float x, float y, float h)
 {
     float sx, sy, depth;
     M3dProject(c, x, h, y + h, &sx, &sy, &depth);
+    if (!(depth > c->distance / 4)) return 0;
     return (sy - c->half_h) / c->scale - M3dLeast(y - c->z, kLines / 2);
 }
 
@@ -220,7 +221,8 @@ static void Follow(const M3dFilm *f, M3dCamera *c)
     float to_x = 0, to_y = 0;
     if (c->distance > 0 && f->world && !M3dEndlessOf(f->room)) {
         const float left = (float)(f->world->h - f->scroll_y - kLines);
-        to_y = Lower(c, c->x, (float)f->world->h, c->level) * M3dSmoothstep(1 - left / kNear) * f->world->south;
+        /* Only near it: a row far in the south lies behind the camera, and has no place in the picture. */
+        if (left < kNear) to_y = Lower(c, c->x, (float)f->world->h, c->level) * M3dSmoothstep(1 - left / kNear) * f->world->south;
     }
     if (c->distance > 0 && f->boy && f->seen) {
         const float x = f->x - c->x, v = f->y - c->z, half = c->half_w / c->scale;
