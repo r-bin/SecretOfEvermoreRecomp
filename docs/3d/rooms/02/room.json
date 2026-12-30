@@ -1,0 +1,17 @@
+{
+  "says": "The mansion’s front, years later",
+  "biome": "town",
+  "tags": ["stairs","garden","night"],
+  "walls": [516,350],
+  "floors": [0,64],
+  "widgets": [
+    {"what":"winged stone figures between the windows"},
+    {"what":"cage of glowing globes"},
+    {"what":"garden gate","states":["shut","open"]}
+  ],
+  "decoration": [
+    {"what":"tree crowns whose trunks are hidden"},
+    {"what":"flowers"},
+    {"what":"cracks and broken panes"}
+  ]
+}

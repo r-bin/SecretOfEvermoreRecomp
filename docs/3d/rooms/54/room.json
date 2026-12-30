@@ -1,0 +1,15 @@
+{
+  "says": "Station: two halls with podiums",
+  "biome": "indoor",
+  "tags": ["hall","several","stairs","storeys","machines","pipes","beam"],
+  "walls": [72,98],
+  "floors": [0,28],
+  "widgets": [
+    {"what":"fan door","at":[[656,384,32,48],[656,576,32,48],[304,48,32,48],[464,48,32,48],[624,48,32,48]],"states":["shut","open"],"wall":true},
+    {"what":"door in all colours","at":[[368,528,36,50]],"wall":true},
+    {"what":"planter","at":[[128,112,20,32],[736,112,20,32],[176,560,20,32],[496,560,20,32]]}
+  ],
+  "decoration": [
+    {"what":"chequered carpet"}
+  ]
+}

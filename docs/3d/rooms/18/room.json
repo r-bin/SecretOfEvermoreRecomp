@@ -1,0 +1,13 @@
+{
+  "says": "The lair of the great insect",
+  "biome": "cave",
+  "tags": ["boss","bones","pit"],
+  "walls": [174,238],
+  "floors": [0],
+  "widgets": [
+    {"what":"great insect","at":[[0,20,384,250]]}
+  ],
+  "decoration": [
+    {"what":"patterns of the web"}
+  ]
+}

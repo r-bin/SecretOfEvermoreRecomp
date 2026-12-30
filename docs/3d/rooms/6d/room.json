@@ -1,0 +1,14 @@
+{
+  "says": "The bottom of the well",
+  "biome": "cave",
+  "tags": ["boss","water"],
+  "walls": [176],
+  "floors": [12],
+  "widgets": [
+    {"what":"creature with a shell","at":[[160,320,96,116]]}
+  ],
+  "decoration": [
+    {"what":"grating"},
+    {"what":"daylight on the rock"}
+  ]
+}

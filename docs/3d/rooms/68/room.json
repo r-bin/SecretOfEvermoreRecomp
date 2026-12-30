@@ -1,0 +1,17 @@
+{
+  "says": "A ship before the cliff",
+  "biome": "coast",
+  "tags": ["cliffs","water","storeys","bridge","ship"],
+  "walls": [482,211],
+  "floors": [0,100,196,332],
+  "widgets": [
+    {"what":"crow’s nest","at":[[321,-8,78,83]]},
+    {"what":"ropes with pulleys","at":[[230,0,82,160],[408,0,82,160]]},
+    {"what":"wooden door in the rock","at":[[112,32,80,92],[528,32,112,92],[672,288,64,90]],"wall":true},
+    {"what":"barrels and crates","at":[[640,112,80,64],[48,116,48,44],[688,372,64,60],[160,570,132,86],[412,576,104,80],[496,582,100,58]]}
+  ],
+  "decoration": [
+    {"what":"shells"},
+    {"what":"footprints"}
+  ]
+}

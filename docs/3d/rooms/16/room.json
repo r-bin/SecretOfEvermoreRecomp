@@ -1,0 +1,18 @@
+{
+  "says": "A field of bones above a chasm",
+  "biome": "scaffold",
+  "tags": ["pit","bones"],
+  "walls": [224,158],
+  "floors": [160],
+  "widgets": [
+    {"what":"row of vertebrae","at":[[0,0,832,112]]},
+    {"what":"rib","at":[[784,368,48,624],[64,464,48,208]]}
+  ],
+  "decoration": [
+    {"what":"skulls"},
+    {"what":"cracks in the bone"}
+  ],
+  "parts": [
+    {"is":"bone","why":"the way of bones with its rims and props is the room itself"}
+  ]
+}

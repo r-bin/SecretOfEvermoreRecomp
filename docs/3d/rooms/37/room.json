@@ -1,0 +1,15 @@
+{
+  "says": "A tower of ropes and scrap in the sky",
+  "biome": "scaffold",
+  "tags": ["storeys","tower","stairs"],
+  "walls": [],
+  "floors": [0],
+  "widgets": [
+    {"what":"gap in a plank","at":[[448,670,64,82]],"states":["open","closed"]}
+  ],
+  "decoration": [
+    {"what":"ropes"},
+    {"what":"sky"},
+    {"what":"far wood"}
+  ]
+}

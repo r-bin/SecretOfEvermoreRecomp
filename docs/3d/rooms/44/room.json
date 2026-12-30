@@ -1,0 +1,14 @@
+{
+  "says": "Station: the dark greenhouse",
+  "biome": "indoor",
+  "tags": ["maze","machines","pipes","beam","dark"],
+  "walls": [96,144],
+  "floors": [0],
+  "widgets": [
+    {"what":"round tree in a planter","at":[[449,339,78,77],[561,323,78,61],[241,595,78,77]]},
+    {"what":"ball in a stand","at":[[497,129,30,31]]}
+  ],
+  "decoration": [
+    {"what":"floor plates"}
+  ]
+}

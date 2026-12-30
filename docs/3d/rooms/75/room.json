@@ -1,0 +1,15 @@
+{
+  "says": "A stair along a tall wall",
+  "biome": "indoor",
+  "tags": ["stairs","storeys","pipes","windows"],
+  "walls": [256,160,96],
+  "floors": [0,76,160],
+  "widgets": [
+    {"what":"red pipe","at":[[176,272,48,160],[288,336,48,96]]},
+    {"what":"banister","at":[[112,144,16,112],[352,320,16,144],[416,320,16,144]]}
+  ],
+  "decoration": [
+    {"what":"torches"},
+    {"what":"light of the slits"}
+  ]
+}

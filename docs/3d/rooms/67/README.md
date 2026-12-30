@@ -1,0 +1,18 @@
+# 67: The mire with the giant insect
+
+Dark mud with brown paths, bones and thin plants, below a plateau of grey rock. The empty shell of a gigantic insect lies across the eastern half, and one walks into it.
+
+**Shape.** The mud is one level, the plateau 48 above it, a higher rock behind that along the north.
+
+**Look out for.** The insect stands out from the map; its legs are hollow. Cliffs are upright and equally high. Every thicket and bone is one thing on the ground.
+
+<!-- facts: written from room.json by tools/renderer/rooms/pages.mts -->
+| | |
+|---|---|
+| Biome | [swamp](../../biomes.md#swamp); cliffs, storeys, giant, bones |
+| Walls end at | 48, 96 |
+| Floors at | 0, 48 |
+| Widgets | giant insect at 690,100<br>thicket or bones ×7 at 176,176; 208,176; 400,224; 480,528 … |
+| Decoration | weeds<br>eggs |
+| Parts said by hand | bone: the higher rock<br>bone: the giant insect is a house one enters, legs and all |
+<!-- end of facts -->

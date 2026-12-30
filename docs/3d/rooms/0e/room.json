@@ -1,0 +1,18 @@
+{
+  "says": "Castle: the dining hall",
+  "biome": "indoor",
+  "tags": ["hall","stairs","windows"],
+  "walls": [160],
+  "floors": [0],
+  "widgets": [
+    {"what":"long table","at":[[192,240,160,79]]},
+    {"what":"chair","at":[[208,222,16,18],[240,222,16,18]]},
+    {"what":"curtain","at":[[144,16,52,197],[352,16,48,160]],"wall":true},
+    {"what":"candlestick","at":[[144,254,16,50]]},
+    {"what":"chest","at":[[432,96,32,32]]}
+  ],
+  "decoration": [
+    {"what":"red carpet"},
+    {"what":"coloured light of the windows"}
+  ]
+}

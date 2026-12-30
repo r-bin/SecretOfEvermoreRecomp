@@ -1,0 +1,17 @@
+{
+  "says": "Temple ruins: halls round a corridor",
+  "biome": "indoor",
+  "tags": ["maze","columns","stairs"],
+  "walls": [112],
+  "floors": [0],
+  "widgets": [
+    {"what":"fire bowl","at":[[512,624,48,76],[656,624,48,76]]},
+    {"what":"column","at":[[1120,480,20,96],[1184,480,20,96],[1072,688,20,112],[1152,844,20,84]]},
+    {"what":"column in the row","at":[[304,752,36,96],[352,752,20,96],[400,752,20,96],[448,752,20,96],[496,752,36,98],[544,752,20,98]]},
+    {"what":"column at the corridor","at":[[860,848,24,161],[960,848,20,284],[1276,941,20,356],[1072,972,16,196]]}
+  ],
+  "decoration": [
+    {"what":"torches"},
+    {"what":"cracks"}
+  ]
+}

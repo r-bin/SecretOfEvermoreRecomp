@@ -1,0 +1,15 @@
+{
+  "says": "A cave with a stone face",
+  "biome": "cave",
+  "tags": [],
+  "walls": [128],
+  "floors": [0],
+  "widgets": [
+    {"what":"gourd","at":[[176,96,32,32],[208,112,32,32]],"states":["full","looted"]},
+    {"what":"fire bowl of rock","at":[[68,95,60,45]]}
+  ],
+  "decoration": [
+    {"what":"stone face in the wall"},
+    {"what":"leaves on the ground"}
+  ]
+}

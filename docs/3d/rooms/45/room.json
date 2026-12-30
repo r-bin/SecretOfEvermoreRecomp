@@ -1,0 +1,15 @@
+{
+  "says": "Station: the dark control room",
+  "biome": "indoor",
+  "tags": ["hall","machines","beam","dark"],
+  "walls": [96],
+  "floors": [0],
+  "widgets": [
+    {"what":"command seat","at":[[160,176,64,65]]},
+    {"what":"green lamp","at":[[48,40,68,137],[288,96,48,32]]}
+  ],
+  "decoration": [
+    {"what":"screens"},
+    {"what":"laser gate","at":[[160,480,64,64]],"states":["on","off"]}
+  ]
+}

@@ -37,6 +37,7 @@ A batch costs about a quarter million tokens per room for all agents. Say so bef
 
 The owner drew these; the full list with places is [owner-rules.md](../../../docs/3d/owner-rules.md), the recipes with numbers are in the shape language.
 
+- **What the place is stands in its folder,** [docs/3d/rooms/](../../../docs/3d/rooms/README.md)`<room>`: read it first, write there what you learn (then `node tools/renderer/rooms/pages.mts`). Its biome brings the rules it must keep: [biomes.md](../../../docs/3d/biomes.md).
 - **The skeleton decides whether a room is a 5,** not the paint: [bones.md](../../../docs/renderer/bones.md), *What a five looks like here*.
 - **Indoors a room is a hollow box:** the southern wall is as high as the northern one, though 2D shows only a strip of it. `boxes.mts` measures it ([halls.md](../../../docs/renderer/halls.md)).
 - **Doors, arches, crossings and hidden ways keep their floor** from one side to the other: `stand` floors first, then what is over them. `passages.mts` finds the ones that do not.

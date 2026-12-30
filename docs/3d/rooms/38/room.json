@@ -1,0 +1,16 @@
+{
+  "says": "The jungle’s maze of thickets",
+  "biome": "jungle",
+  "tags": ["canopy","maze"],
+  "walls": [],
+  "floors": [0],
+  "widgets": [
+    {"what":"gourd","at":[[624,1008,32,32],[224,1024,32,32],[176,416,32,32],[160,240,32,32],[592,336,32,32],[752,592,32,32]],"states":["full","looted"]},
+    {"what":"palm","at":[[112,704,96,64],[0,720,64,96],[0,832,64,80]]}
+  ],
+  "decoration": [
+    {"what":"flowers"},
+    {"what":"leaves overhead"},
+    {"what":"tufts"}
+  ]
+}

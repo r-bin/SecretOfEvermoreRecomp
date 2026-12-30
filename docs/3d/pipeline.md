@@ -14,6 +14,7 @@
 | `map-3d-judge` | scores a room, names each fault with its place | whoever built a model sees what they meant, not what is there. It gets no reasons, only pictures |
 
 A finished room is reviewed and repaired by two others, `map-3d-reviewer` and `map-3d-fixer`, one map at a time: [reviewing.md](reviewing.md).
+What a room is, in words and with its biome, stands in its folder in [rooms/](rooms/README.md): every agent reads it first, and whoever learns something about the place writes it there.
 
 What a machine can do is no agent's work: finding repeated drawings, cutting out dots, filling, heights, the checks.
 

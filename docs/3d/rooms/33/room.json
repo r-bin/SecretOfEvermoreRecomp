@@ -1,0 +1,15 @@
+{
+  "says": "A hut in the jungle",
+  "biome": "jungle",
+  "tags": ["canopy","hut","night"],
+  "walls": [],
+  "floors": [0],
+  "widgets": [
+    {"what":"hut","at":[[88,72,128,118]]},
+    {"what":"palm","at":[[96,32,48,48]]}
+  ],
+  "decoration": [
+    {"what":"flowers"},
+    {"what":"leaves overhead"}
+  ]
+}

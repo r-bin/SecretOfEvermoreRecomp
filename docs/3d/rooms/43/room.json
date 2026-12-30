@@ -1,0 +1,15 @@
+{
+  "says": "Station: the console room",
+  "biome": "indoor",
+  "tags": ["hall","machines","beam"],
+  "walls": [96],
+  "floors": [0],
+  "widgets": [
+    {"what":"console","at":[[96,181,96,76],[240,181,96,76],[364,181,88,76]]},
+    {"what":"lifting beam","at":[[624,0,96,156]],"states":["on","off"]}
+  ],
+  "decoration": [
+    {"what":"screens in the wall"},
+    {"what":"holes in the floor","at":[[570,170,120,60]],"states":["shut","open"]}
+  ]
+}

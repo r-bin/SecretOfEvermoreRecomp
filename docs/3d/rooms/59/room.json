@@ -1,0 +1,16 @@
+{
+  "says": "The canyon with sand pits",
+  "biome": "desert",
+  "tags": ["cliffs","storeys","pit"],
+  "walls": [96,48],
+  "floors": [0,48],
+  "widgets": [
+    {"what":"skulls and stones","at":[[752,224,32,32],[328,364,32,16],[384,368,32,12],[340,404,88,24],[192,980,48,32],[336,1088,32,32]]}
+  ],
+  "decoration": [
+    {"what":"ripples in the sand"}
+  ],
+  "parts": [
+    {"is":"bone","at":[[656,80,276,116],[628,320,300,944],[0,416,64,388],[0,944,96,60]],"why":"plateaus of rock"}
+  ]
+}

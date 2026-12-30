@@ -1,0 +1,15 @@
+{
+  "says": "Temple ruins: the hall of four great columns",
+  "biome": "indoor",
+  "tags": ["hall","columns"],
+  "walls": [168],
+  "floors": [0],
+  "widgets": [
+    {"what":"great round column","at":[[88,48,48,169],[216,48,48,169],[88,224,48,169],[216,224,48,169]]},
+    {"what":"column at the northern wall","at":[[140,28,24,125],[192,32,20,121],[64,97,16,59],[272,97,16,59]]}
+  ],
+  "decoration": [
+    {"what":"rubble"},
+    {"what":"torches"}
+  ]
+}

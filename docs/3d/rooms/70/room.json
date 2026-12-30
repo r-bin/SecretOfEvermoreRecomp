@@ -1,0 +1,17 @@
+{
+  "says": "A bridge between two castles",
+  "biome": "town",
+  "tags": ["bridge","storeys","pit"],
+  "walls": [46,72,104],
+  "floors": [0,-144],
+  "widgets": [
+    {"what":"lamp on the bridge","at":[[112,268,32,12],[240,268,32,12]]}
+  ],
+  "decoration": [
+    {"what":"dark trees below"},
+    {"what":"red hatches"}
+  ],
+  "parts": [
+    {"is":"bone","at":[[-4,304,388,44],[752,304,320,44]],"why":"the parapets of both bridges"}
+  ]
+}

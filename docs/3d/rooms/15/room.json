@@ -1,0 +1,11 @@
+{
+  "says": "The makers’ test map",
+  "biome": "test",
+  "tags": ["flat"],
+  "walls": [],
+  "floors": [0],
+  "widgets": [],
+  "decoration": [
+    {"what":"yellow marks"}
+  ]
+}

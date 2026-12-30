@@ -1,0 +1,13 @@
+{
+  "says": "The pipe creature’s cave",
+  "biome": "volcano",
+  "tags": ["cave","boss","pipes","lava"],
+  "walls": [72],
+  "floors": [24],
+  "widgets": [
+    {"what":"pipe creature","at":[[112,40,160,170]]}
+  ],
+  "decoration": [
+    {"what":"bubbles"}
+  ]
+}

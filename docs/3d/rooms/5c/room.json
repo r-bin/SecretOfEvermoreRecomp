@@ -1,0 +1,16 @@
+{
+  "says": "The raptors’ clearing",
+  "biome": "jungle",
+  "tags": ["canopy","night","boss"],
+  "walls": [],
+  "floors": [0],
+  "widgets": [
+    {"what":"round bush","at":[[128,144,48,48],[304,160,48,48],[128,272,48,48],[304,288,48,48]]},
+    {"what":"palm","at":[[400,16,48,48],[0,64,48,48],[448,96,48,48],[32,128,48,48],[0,288,48,48],[448,288,48,48],[16,320,96,80],[384,352,48,48],[448,368,48,48]]}
+  ],
+  "decoration": [
+    {"what":"flowers"},
+    {"what":"roots"},
+    {"what":"leaves overhead"}
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "says": "Station: the hydroponics hall",
+  "biome": "indoor",
+  "tags": ["several","machines","beam","pipes"],
+  "walls": [64,80],
+  "floors": [0],
+  "widgets": [
+    {"what":"hanging machine","at":[[240,190,190,240],[470,190,190,240],[700,190,190,240]]},
+    {"what":"console","at":[[996,192,216,80]]},
+    {"what":"fan door","at":[[96,208,32,32]],"states":["shut","open"],"wall":true}
+  ],
+  "decoration": [
+    {"what":"laser gate","at":[[1264,336,32,32],[1440,336,32,32],[1440,224,32,32]],"states":["on","off"]},
+    {"what":"vents in the wall"}
+  ]
+}

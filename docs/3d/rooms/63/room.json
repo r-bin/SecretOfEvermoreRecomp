@@ -1,0 +1,16 @@
+{
+  "says": "Inside two wagons",
+  "biome": "indoor",
+  "tags": ["several","stairs"],
+  "walls": [64],
+  "floors": [0],
+  "widgets": [
+    {"what":"curtain","at":[[32,128,64,64],[144,128,64,64],[240,128,64,64],[336,128,64,64]],"states":["shut","open"],"wall":true},
+    {"what":"bed","at":[[592,94,80,34],[544,126,48,34]]},
+    {"what":"table","at":[[624,192,48,40]]},
+    {"what":"rack","at":[[544,192,32,80]]}
+  ],
+  "decoration": [
+    {"what":"light of the windows"}
+  ]
+}

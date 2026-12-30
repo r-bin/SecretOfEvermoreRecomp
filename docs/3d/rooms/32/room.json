@@ -1,0 +1,19 @@
+{
+  "says": "The same street years later",
+  "biome": "town",
+  "tags": ["scene"],
+  "walls": [132,96],
+  "floors": [4],
+  "widgets": [
+    {"what":"parking meter","at":[[243,128,9,26],[339,128,9,26],[435,128,9,26]]},
+    {"what":"hydrant","at":[[512,136,16,17]]},
+    {"what":"dustbin","at":[[398,117,18,28]]}
+  ],
+  "decoration": [
+    {"what":"posters and boards"},
+    {"what":"road marks"}
+  ],
+  "parts": [
+    {"is":"widget","at":[[243,128,9,26],[339,128,9,26],[435,128,9,26],[512,136,16,17],[398,117,18,28]],"why":"nobody gets to them, so the collision cannot tell"}
+  ]
+}

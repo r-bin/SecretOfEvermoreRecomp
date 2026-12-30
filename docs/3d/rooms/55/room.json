@@ -1,0 +1,19 @@
+{
+  "says": "Pyramid: the maze with the canal",
+  "biome": "indoor",
+  "tags": ["maze","columns","water"],
+  "walls": [48,80,96],
+  "floors": [0],
+  "widgets": [
+    {"what":"statue on a socket","at":[[16,208,84,96],[16,352,72,96],[1832,508,72,100],[16,640,72,96],[1832,652,72,100],[16,784,72,96],[1832,796,72,100]]},
+    {"what":"barred gate","at":[[400,590,48,50],[608,880,48,50],[880,880,48,50],[1024,576,32,32]],"states":["shut","open"],"wall":true}
+  ],
+  "decoration": [
+    {"what":"torches"},
+    {"what":"spiked chains"},
+    {"what":"floor plates"}
+  ],
+  "parts": [
+    {"is":"bone","at":[[0,0,1920,48],[8,1104,1040,32],[1448,1104,464,32],[8,144,472,32],[624,559,180,97],[188,671,344,85]],"why":"rims and faces of the brick walls"}
+  ]
+}

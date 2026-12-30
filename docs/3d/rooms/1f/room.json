@@ -1,0 +1,16 @@
+{
+  "says": "A bridge over a gorge",
+  "biome": "forest",
+  "tags": ["water","cliffs","bridge"],
+  "walls": [95,48],
+  "floors": [0],
+  "widgets": [
+    {"what":"block of rock","at":[[80,128,48,80],[144,128,48,80],[208,128,48,80],[80,240,48,80],[144,240,48,80],[208,240,48,80]]},
+    {"what":"bridge rail","at":[[372,208,120,16],[532,208,120,16]]}
+  ],
+  "decoration": [
+    {"what":"pale slab"},
+    {"what":"grass"},
+    {"what":"path"}
+  ]
+}

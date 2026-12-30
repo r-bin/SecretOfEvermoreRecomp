@@ -1,0 +1,16 @@
+{
+  "says": "Caves of the volcano",
+  "biome": "volcano",
+  "tags": ["cave","several","lava","maze"],
+  "walls": [78,94,62],
+  "floors": [0],
+  "widgets": [],
+  "decoration": [
+    {"what":"cracks"},
+    {"what":"bones"},
+    {"what":"glow of the lava"}
+  ],
+  "parts": [
+    {"is":"bone","why":"the edges of the ridges and of the crust are rock"}
+  ]
+}

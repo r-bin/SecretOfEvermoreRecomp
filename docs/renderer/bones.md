@@ -13,6 +13,9 @@ enough to say: this is a box with upright walls, this is a slope, this thing sta
 
 **To judge a room's shape:** skeleton with collision, decoration and widgets hidden. What is left is floors and walls. Then bring the widgets back: each is a body of its own on red tiles.
 
+**The whole room at once,** whatever its size: `node tools/renderer/rooms/card.mts <room>` puts the game's picture, the skeleton, the bare room with collision and the bare room from the southeast and the north
+beside each other, with its measures above (`out/renderer/rooms/<room>/card.png`). What the room *should* be says its folder, and which rules it is held to its biome: [biomes.md](../3d/biomes.md).
+
 ## The skeleton
 
 Surfaces are coloured by how they lie, whatever they are made of:
@@ -71,8 +74,8 @@ is a wrong shape or a wrong height.
 | **widget** | stands in the room and stops one; often it has states | gourds (closed, opened), huts, columns, torches, tables, chairs, painted people and animals |
 
 How it is told: whoever builds a body says what it is (`M3dModel.now`: a gourd is a widget, a flower is not). A bump in the ground's own net is taken by its surface class, and collision decides: does it
-stop somebody who comes from a floor beside it, it is a widget, else decoration. In the described rooms ([faces.md](faces.md)) small bodies that touch nothing else are asked the same. Where that is wrong, rectangles in
-`src/soe_maps3d_kinds.inc` say better, room by room.
+stop somebody who comes from a floor beside it, it is a widget, else decoration. In the described rooms ([faces.md](faces.md)) small bodies that touch nothing else are asked the same. Where that is wrong the room's folder says better:
+`parts` in [docs/3d/rooms/](../3d/rooms/README.md)`<room>/room.json` (`node tools/renderer/rooms/pages.mts` writes `src/soe_maps3d_kinds.inc` from all of them).
 
 Hidden, a part leaves plain floor where it was a bump in the net, or a grey plug where nothing was behind it: no magenta, that is for faults.
 

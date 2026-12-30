@@ -1,0 +1,16 @@
+{
+  "says": "A castle garden on a cliff",
+  "biome": "garden",
+  "tags": ["canopy","cliffs"],
+  "walls": [96,80,126],
+  "floors": [0],
+  "widgets": [
+    {"what":"red tree","at":[[320,272,176,192],[480,624,144,144]]},
+    {"what":"bench in a clearing","at":[[112,240,96,96],[64,512,96,80],[160,720,80,80],[336,928,96,80]]},
+    {"what":"castle gate","at":[[304,0,96,80]],"wall":true}
+  ],
+  "decoration": [
+    {"what":"bushes"},
+    {"what":"edges of the path"}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "says": "A castle’s roof terrace with a clock tower",
+  "biome": "town",
+  "tags": ["tower","bridge","ring","parallax"],
+  "walls": [404,338],
+  "floors": [0],
+  "widgets": [
+    {"what":"launch ring","at":[[288,544,56,32]],"states":["asleep","awake"]}
+  ],
+  "decoration": [
+    {"what":"clock face"},
+    {"what":"far tree tops"},
+    {"what":"sky"}
+  ]
+}

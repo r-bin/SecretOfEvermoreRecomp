@@ -1,0 +1,16 @@
+{
+  "says": "The bone yard",
+  "biome": "jungle",
+  "tags": ["canopy","pit","bones"],
+  "walls": [],
+  "floors": [0],
+  "widgets": [
+    {"what":"great skull with tusks","at":[[352,64,96,144]]},
+    {"what":"crystal","at":[[240,128,32,80],[512,160,32,64],[384,256,32,64]]},
+    {"what":"palm","at":[[652,432,56,48]]}
+  ],
+  "decoration": [
+    {"what":"bones on the ground"},
+    {"what":"cracks"}
+  ]
+}

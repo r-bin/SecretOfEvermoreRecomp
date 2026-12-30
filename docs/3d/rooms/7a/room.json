@@ -1,0 +1,13 @@
+{
+  "says": "A rock ledge in the dark",
+  "biome": "cave",
+  "tags": ["cliffs","storeys","pipes","night"],
+  "walls": [98,26,56],
+  "floors": [0,8,20,28],
+  "widgets": [
+    {"what":"fence at the slime","at":[[130,220,50,45]]}
+  ],
+  "decoration": [
+    {"what":"peaks behind the rock"}
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "says": "A court with a colonnade and a fountain",
+  "biome": "town",
+  "tags": ["columns","water"],
+  "walls": [76,92,128],
+  "floors": [0],
+  "widgets": [
+    {"what":"column","at":[[116,32,56,112],[852,32,56,112],[244,48,56,112],[340,48,56,112],[436,48,56,112],[532,48,56,112],[628,48,56,112],[724,48,56,112]]},
+    {"what":"statue on the fountain","at":[[480,200,64,64]]},
+    {"what":"column in a basin","at":[[96,192,32,88],[896,192,32,88]]},
+    {"what":"guard","at":[[496,64,32,48]]},
+    {"what":"trader","at":[[384,224,32,48]]},
+    {"what":"cart","at":[[484,381,64,67]]}
+  ],
+  "decoration": [
+    {"what":"paving"},
+    {"what":"weeds"}
+  ],
+  "parts": [
+    {"is":"bone","at":[[736,288,64,164],[156,320,116,132]],"why":"walls between the stalls in the south"}
+  ]
+}

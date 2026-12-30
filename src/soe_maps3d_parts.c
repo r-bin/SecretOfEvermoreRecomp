@@ -18,7 +18,7 @@
 
 #include "soe_maps3d_props.h"
 
-/* What a rectangle of the picture shows, room by room: written by tools/renderer/rooms/kinds.mts. */
+/* What a rectangle of the picture shows, room by room: written by tools/renderer/rooms/pages.mts from the rooms' folders. */
 typedef struct Kind { uint8_t room, part; int16_t x0, y0, x1, y1; } Kind;
 static const Kind kKinds[] = {
 #include "soe_maps3d_kinds.inc"
@@ -68,34 +68,40 @@ int M3dLoose(const M3dWorld *w, int x0, int y0, int x1, int y1)
 
 static int IsThing(int surface) { return surface == kM3dThing || surface == kM3dDecor || surface == kM3dCreature || surface == kM3dGlow || surface == kM3dFixture; }
 
-/* Nodes of one layer that hang together and are things, as one body each: widget where it is in somebody's way, a floor being beside it; else it only adorns. */
+/* Nodes of one layer that hang together and are things, as one body each: widget where it is in somebody's way, a floor being beside it; else it only adorns. What lies
+ * flat is paint: a hide, a stain. Water, a pit, the stone a hall is stamped into and a plateau are the room's own shape, whatever tiles they are painted with. */
 static void Bodies(const M3dWorld *w, int layer)
 {
+    enum { kNone, kFlat, kStands };
+    enum { kRug = 96 * 96 / (kM3dNode * kM3dNode) };      /* a flat piece larger than this, or one nobody walks on, is the ground itself; one that stands and is twice as large is a wall or a cliff */
     const int gw = w->nodes_w, n = gw * w->nodes_h;
     const uint8_t *is = layer ? w->over : w->ground;
+    const float *top = layer ? w->high : w->low;
     uint8_t *out = s.node[layer];
+#define KIND(i) ((layer && !w->cover[i]) || !IsThing(is[i]) || (w->halls && w->marks[i] & (kM3dStone | kM3dNowhere)) || top[i] - w->level[i] < -3 ? kNone : top[i] - w->level[i] > 3 ? kStands : is[i] == kM3dFixture ? kNone : kFlat)
     memset(out, 0, (size_t)n);
     for (int i = 0; i < n; i++) if ((!layer || w->cover[i]) && is[i] == kM3dCanopy) out[i] = kM3dRoofs;
     for (int first = 0; first < n; first++) {
-        if (out[first] || (layer && !w->cover[first]) || !IsThing(is[first])) continue;
-        int end = 0, solid = 0, free = 0;
-        float up = 0;
+        const int kind = KIND(first);
+        if (out[first] || kind == kNone) continue;
+        int end = 0, solid = 0, free = 0, wall = 0;
         s.todo[end++] = first, out[first] = kM3dPlug;
         for (int k = 0; k < end; k++) {
             const int i = s.todo[k], x = i % gw, beside[4] = { x ? i - 1 : -1, x + 1 < gw ? i + 1 : -1, i - gw, i + gw < n ? i + gw : -1 };
-            up = fmaxf(up, (layer ? w->high : w->low)[i] - w->level[i]);
             solid += Solid(w, (i / gw >> 2) * w->cells_w + (x >> 2));
             for (int b = 0; b < 4; b++) {
                 const int o = beside[b];
                 if (o < 0) continue;
-                if (!out[o] && (!layer || w->cover[o]) && IsThing(is[o])) out[o] = kM3dPlug, s.todo[end++] = o;
-                else if (b != 2 && w->walk[o] && !IsThing(is[o])) free++;      /* a floor behind it says little: a wall's rim has one too */
+                /* It goes on in a wall of the hall at the wall's own height: a piece of it. */
+                wall += w->halls && w->marks[o] & kM3dStone && top[i] - w->level[i] > 32 && fabsf(M3dHallTop(w, o) - top[i]) < 2;
+                if (!out[o] && KIND(o) == kind) out[o] = kM3dPlug, s.todo[end++] = o;
+                else if (b != 2 && w->walk[o] && KIND(o) == kNone) free++;      /* a floor behind it says little: a wall's rim has one too */
             }
         }
-        /* What lies flat on a floor one mostly walks on is painted there. */
-        const uint8_t part = free && (up < 3 ? solid * 3 > end * 2 : solid * 4 > end) ? kM3dWidget : kM3dAdorns;
+        const uint8_t part = kind == kFlat ? end > kRug || solid * 2 > end ? kM3dBone : kM3dAdorns : end > 2 * kRug || wall > 3 ? kM3dBone : free && solid * 4 > end ? kM3dWidget : kM3dAdorns;
         for (int k = 0; k < end; k++) out[s.todo[k]] = part;
     }
+#undef KIND
 }
 
 /* What a room's folder says of a place in the picture; 0: nothing. */
@@ -114,7 +120,7 @@ static int NodeAt(const M3dWorld *w, float x, float row)
 }
 
 /* The faces of a described room (soe_maps3d_faces.c) that touch, as one body each: small, and off the walls, it is a widget. */
-enum { kMostFaces = 4096 };
+enum { kMostFaces = 24576 };
 typedef struct Body { float x0, y0, z0, x1, y1, z1; int parent; } Body;
 static Body s_body[kMostFaces];
 static int Root(int i) { while (s_body[i].parent != i) i = s_body[i].parent = s_body[s_body[i].parent].parent; return i; }
@@ -190,12 +196,13 @@ static void Name(const M3dWorld *w, M3dModel *m)
                 const int sheet = mesh->texture == 1, at = NodeAt(w, x, row);
                 *part = kM3dBone;
                 if (mesh->texture < 2 && at >= 0 && s.node[sheet][at]) *part = s.node[sheet][at];
-                else if (mesh->texture > 1) {      /* the side of a thing: its upper corners lie on that thing's border */
+                else {      /* the side of a thing, or where the sheet climbs up to it: the upper corners lie on that thing's border */
                     const M3dVertex *top = v[0].y >= v[1].y && v[0].y >= v[2].y ? v : v[1].y >= v[2].y ? v + 1 : v + 2;
-                    for (int side = -1; side <= 1 && *part == kM3dBone; side += 2)
-                        for (int l = 1; l >= 0; l--) {
-                            const int on = NodeAt(w, top->x + (float)(2 * side), top->z - top->y - 1);
-                            if (on >= 0 && s.node[l][on] && (!l || w->cover[on]) && fabsf((l ? w->high : w->low)[on] - top->y) < 6) { *part = s.node[l][on]; break; }
+                    const float low = fminf(v[0].y, fminf(v[1].y, v[2].y));
+                    for (int side = -1; side <= 1 && top->y - low > 2 && *part == kM3dBone; side += 2)
+                        for (int k2 = 0; k2 < 4 && *part == kM3dBone; k2++) {
+                            const int l = k2 & 1, on = NodeAt(w, top->x + (float)(2 * side), top->z - top->y + (k2 & 2 ? 1 : -1));
+                            if (on >= 0 && s.node[l][on] && (!l || w->cover[on]) && fabsf((l ? w->high : w->low)[on] - top->y) < 6) *part = s.node[l][on];
                         }
                 }
             }

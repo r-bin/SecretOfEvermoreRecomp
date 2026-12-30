@@ -1,0 +1,13 @@
+{
+  "says": "A cellar",
+  "biome": "indoor",
+  "tags": ["stairs","storeys"],
+  "walls": [96,164,142],
+  "floors": [0,68],
+  "widgets": [
+    {"what":"chest","at":[[48,128,32,32],[96,128,32,32],[256,176,32,32]],"states":["shut","open"]},
+    {"what":"candle stand","at":[[80,112,16,48],[128,116,16,44]]},
+    {"what":"crates","at":[[32,176,32,68],[176,176,32,32],[96,204,80,36]]}
+  ],
+  "decoration": []
+}

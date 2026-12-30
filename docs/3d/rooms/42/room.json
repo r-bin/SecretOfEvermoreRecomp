@@ -1,0 +1,16 @@
+{
+  "says": "Station: the furnace hall",
+  "biome": "indoor",
+  "tags": ["hall","machines","pipes","beam"],
+  "walls": [68],
+  "floors": [4],
+  "widgets": [
+    {"what":"furnace","at":[[92,96,40,81],[156,96,40,81],[236,96,40,81],[304,96,60,24],[108,208,40,81],[172,208,40,81],[236,208,40,81],[92,320,40,81],[156,320,40,81],[220,320,40,81],[92,432,40,81],[156,432,40,81]]},
+    {"what":"great machine","at":[[470,100,150,120]]},
+    {"what":"console","at":[[220,448,88,66]]}
+  ],
+  "decoration": [
+    {"what":"vents in the wall"},
+    {"what":"floor plates"}
+  ]
+}

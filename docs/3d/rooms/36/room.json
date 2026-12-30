@@ -1,0 +1,16 @@
+{
+  "says": "The first clearing, with a launch ring",
+  "biome": "jungle",
+  "tags": ["canopy","ring"],
+  "walls": [],
+  "floors": [0],
+  "widgets": [
+    {"what":"launch ring","at":[[88,164,56,44]],"states":["asleep","awake"]},
+    {"what":"palm","at":[[16,112,48,48],[304,320,48,48]]}
+  ],
+  "decoration": [
+    {"what":"flowers"},
+    {"what":"roots"},
+    {"what":"leaves overhead"}
+  ]
+}

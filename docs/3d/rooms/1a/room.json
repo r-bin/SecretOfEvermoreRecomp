@@ -1,0 +1,15 @@
+{
+  "says": "A wooden stair tower at night",
+  "biome": "scaffold",
+  "tags": ["stairs","storeys","night","tower"],
+  "walls": [],
+  "floors": [0,192,248,376,432,488,624],
+  "widgets": [
+    {"what":"flight of stairs seen from the side","at":[[640,70,80,186],[208,116,80,186],[640,356,80,190],[208,406,80,186],[640,552,80,198],[208,692,80,188],[640,960,80,192]]},
+    {"what":"torch","at":[[288,68,16,28],[128,244,16,28],[272,596,16,28],[1008,740,16,28]]}
+  ],
+  "decoration": [],
+  "except": [
+    {"rule":"floors","why":"most of the way is stairs between the landings, and nobody gets down to 0"}
+  ]
+}

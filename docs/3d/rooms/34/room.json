@@ -1,0 +1,17 @@
+{
+  "says": "Inside the hut",
+  "biome": "indoor",
+  "tags": ["hut","cut-away"],
+  "walls": [76],
+  "floors": [0],
+  "widgets": [
+    {"what":"tree stump table","at":[[80,160,96,48]]},
+    {"what":"gourd","at":[[80,80,32,32]],"states":["full","looted"]},
+    {"what":"lidded pot","at":[[177,80,31,29]]},
+    {"what":"bowl of embers","at":[[208,144,32,25]]}
+  ],
+  "decoration": [
+    {"what":"hide on the floor"},
+    {"what":"light of the window"}
+  ]
+}

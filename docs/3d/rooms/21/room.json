@@ -1,0 +1,14 @@
+{
+  "says": "A cave beside a waterfall",
+  "biome": "forest",
+  "tags": ["cliffs","water","cave","canopy"],
+  "walls": [142],
+  "floors": [0],
+  "widgets": [
+    {"what":"rock at the shore","at":[[112,116,16,28],[128,180,16,12]]}
+  ],
+  "decoration": [
+    {"what":"black crowns"},
+    {"what":"path of round stones"}
+  ]
+}

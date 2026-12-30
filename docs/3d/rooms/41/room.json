@@ -1,0 +1,15 @@
+{
+  "says": "The jungle at the foot of a rock",
+  "biome": "jungle",
+  "tags": ["canopy","cliffs","night"],
+  "walls": [38],
+  "floors": [0],
+  "widgets": [
+    {"what":"gourd","at":[[480,496,32,32],[208,192,32,32]],"states":["full","looted"]},
+    {"what":"palm","at":[[464,144,48,48],[720,144,48,48],[112,160,48,48],[688,288,48,48],[480,496,32,32],[720,544,48,48],[544,560,48,48],[240,576,48,48],[624,576,48,48]]}
+  ],
+  "decoration": [
+    {"what":"flowers"},
+    {"what":"leaves overhead"}
+  ]
+}

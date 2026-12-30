@@ -1,0 +1,18 @@
+{
+  "says": "A ledge above a river",
+  "biome": "desert",
+  "tags": ["cliffs","water","storeys","ring"],
+  "walls": [48,104],
+  "floors": [48,104],
+  "widgets": [
+    {"what":"gourd","at":[[128,144,32,32],[160,160,32,32]],"states":["full","looted"]},
+    {"what":"launch ring","at":[[160,304,56,48]]}
+  ],
+  "decoration": [
+    {"what":"ferns"},
+    {"what":"ripples of the water"}
+  ],
+  "parts": [
+    {"is":"bone","at":[[0,0,64,88],[4,88,48,8],[0,208,32,32],[8,296,32,12],[12,308,32,12]],"why":"the higher rock and its rim"}
+  ]
+}

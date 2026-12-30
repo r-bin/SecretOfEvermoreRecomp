@@ -1,0 +1,14 @@
+{
+  "says": "Sewers: pipes full of green slime",
+  "biome": "indoor",
+  "tags": ["maze","pipes","water"],
+  "walls": [48],
+  "floors": [0,-8],
+  "widgets": [
+    {"what":"chest or crate","at":[[1632,160,32,32],[1696,160,32,32],[960,832,64,32],[256,1184,96,32],[1248,1312,32,32]]}
+  ],
+  "decoration": [
+    {"what":"slime down the walls"},
+    {"what":"weeds"}
+  ]
+}

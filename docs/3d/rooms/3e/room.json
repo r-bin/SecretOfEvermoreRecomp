@@ -1,0 +1,14 @@
+{
+  "says": "Four caves with pipes",
+  "biome": "volcano",
+  "tags": ["cave","several","pipes"],
+  "walls": [60],
+  "floors": [0,-8],
+  "widgets": [
+    {"what":"grating","at":[[1200,96,36,64]],"wall":true}
+  ],
+  "decoration": [
+    {"what":"earth heaps"},
+    {"what":"puddles"}
+  ]
+}

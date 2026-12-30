@@ -1,0 +1,18 @@
+{
+  "says": "The palace’s front with two pools",
+  "biome": "town",
+  "tags": ["water","columns","bridge"],
+  "walls": [158,304],
+  "floors": [0,16,-8],
+  "widgets": [
+    {"what":"column","at":[[384,208,32,104],[432,208,32,100],[560,208,32,100],[608,208,32,100],[736,208,32,100],[784,208,32,100],[912,208,32,100],[960,208,32,104]]},
+    {"what":"fountain","at":[[144,224,48,76],[1184,224,48,76]]}
+  ],
+  "decoration": [
+    {"what":"water plants in the pools"},
+    {"what":"golden crest along the roof"}
+  ],
+  "parts": [
+    {"is":"bone","at":[[16,62,64,114],[1296,62,64,114],[32,528,1312,144]],"why":"the court’s own walls"}
+  ]
+}

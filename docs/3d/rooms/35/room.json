@@ -1,0 +1,16 @@
+{
+  "says": "Five small caves",
+  "biome": "cave",
+  "tags": ["several","maze"],
+  "walls": [46],
+  "floors": [0],
+  "widgets": [
+    {"what":"hide on its frame","at":[[416,96,144,16]]}
+  ],
+  "decoration": [
+    {"what":"hides on the floor"},
+    {"what":"bones"},
+    {"what":"small plants"},
+    {"what":"fires"}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "says": "Snow mountains with a crater",
+  "biome": "picture",
+  "tags": ["scene","cliffs","lava","parallax"],
+  "walls": [60],
+  "floors": [0],
+  "widgets": [],
+  "decoration": [
+    {"what":"mist"},
+    {"what":"clouds"},
+    {"what":"lava in the crust"}
+  ]
+}

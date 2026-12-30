@@ -1,0 +1,14 @@
+{
+  "says": "Caves along an underground river",
+  "biome": "cave",
+  "tags": ["several","water","maze"],
+  "walls": [96],
+  "floors": [0],
+  "widgets": [
+    {"what":"stone","at":[[896,64,48,32]]}
+  ],
+  "decoration": [
+    {"what":"pebbles"},
+    {"what":"shore"}
+  ]
+}

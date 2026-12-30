@@ -1,0 +1,16 @@
+{
+  "says": "A cave with four small pyramids",
+  "biome": "cave",
+  "tags": ["boss","columns"],
+  "walls": [128,110],
+  "floors": [0],
+  "widgets": [
+    {"what":"small pyramid","at":[[81,130,31,31],[241,130,31,31],[97,162,31,31],[225,162,31,31]]},
+    {"what":"column","at":[[188,92,24,28],[160,104,16,24]]},
+    {"what":"green pot","at":[[272,158,32,32]]}
+  ],
+  "decoration": [
+    {"what":"carved plate in the floor"},
+    {"what":"rubble"}
+  ]
+}

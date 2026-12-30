@@ -17,11 +17,13 @@ node tools/renderer/lock.mts take <room>                                        
 
 One map, in this order. Write your answer to each question down before you go on.
 
-1. **What is it?** `node tools/renderer/review.mts show <room> whole`, open the picture. The first of the eight is the game's own. From that one alone: indoors or outdoors? Which things are solid in the real world
+1. **What is it?** Read `docs/3d/rooms/<room>/README.md`: what the place is, what to look out for. Then `node tools/renderer/rooms/card.mts <room>` and `node tools/renderer/review.mts show <room> whole`, open both.
+   From the game's own picture alone: indoors or outdoors? Which things are solid in the real world
    (houses, walls, wagons, podiums, stairs, thrones, statues, machines, pipes)? How many floors, which is higher? What hangs, and from what? This list is your measure.
 2. **Is each of them that thing?** The same picture, the other seven. A house is a cuboid from every side: upright walls, a level or evenly pitched roof, right angles seen from above. A wedge, a tilted slab, a front
    without a back, a fan of shards, needles: faults. Indoors the room is a hollow box cut into stone: floor or top of the wall, nothing between, the southern wall as high as the northern one, one level floor.
-3. **The numbers.** `node tools/renderer/review.mts <room>`. For each A and B: `review.mts show <room> <n ...>` (several at once), open, decide. A fault, or right as it is, and why.
+3. **The numbers.** `node tools/renderer/review.mts <room>`. First the rules of its biome (`docs/3d/biomes.md`): each one under BREAKS is a fault of the whole room, or an exception you can defend; answer each line of
+   *look yourself* with yes or no. Then for each A and B: `review.mts show <room> <n ...>` (several at once), open, decide. A fault, or right as it is, and why.
    Findings of one cause are one fault.
 4. **Walk it.** `node tools/renderer/tour.mts <room> --out <name>` (nine places) and two to four more where you doubt: every door, behind every wall and arch, beside every free-standing thing, 30 to 60 px off
    its middle: `node tools/renderer/lab.mts look <room@x,y ...>`. Does he stand on the floor, is he hidden where something is before him, does the way stay open?
@@ -37,7 +39,7 @@ One map, in this order. Write your answer to each question down before you go on
 0x59: does not work. Outdoors, three floors: 0, 48, 96.
 1. A crooked at 640,276,48,61, seen from 546,250. There: the cliff's eastern end is crumpled between 22 and 96. Should be: upright, 48 high, as west of it. Whole room: no.
 2. ...
-Right as it is: way 506,114,56,16 (the upper end of the stairs). Not looked at: ...
+Rules broken: cliffs. By eye: sand yes, doors yes. Right as it is: way 506,114,56,16 (the upper end of the stairs). Not looked at: ...
 ```
 
 *Whole room: yes* marks what a shared rule does wrong everywhere. Say what you did not look at. Then `node tools/renderer/lock.mts free <room>`: your part only, the fixer keeps theirs.

@@ -1,0 +1,19 @@
+{
+  "says": "Pyramid: the maze with the sarcophagi",
+  "biome": "indoor",
+  "tags": ["maze","columns"],
+  "walls": [48,64,80,112],
+  "floors": [0],
+  "widgets": [
+    {"what":"sarcophagus","at":[[200,579,112,49],[424,579,112,49],[200,675,112,49],[424,675,112,49],[200,771,112,49],[424,771,112,49]]},
+    {"what":"gate","at":[[624,288,32,48],[480,160,48,80]],"states":["walled up","open"],"wall":true}
+  ],
+  "decoration": [
+    {"what":"torches"},
+    {"what":"spiked chains"},
+    {"what":"floor plate that opens a gate"}
+  ],
+  "parts": [
+    {"is":"bone","at":[[0,16,1504,64],[8,864,608,32],[984,864,416,32],[1200,143,180,85],[992,143,176,85]],"why":"rims and faces of the brick walls"}
+  ]
+}

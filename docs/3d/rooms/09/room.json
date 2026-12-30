@@ -1,0 +1,16 @@
+{
+  "says": "The same square in a scene",
+  "biome": "town",
+  "tags": ["water","scene","flat"],
+  "walls": [],
+  "floors": [0],
+  "widgets": [
+    {"what":"great seated beast","at":[[235,165,110,160]]}
+  ],
+  "decoration": [
+    {"what":"rubble of the pit"}
+  ],
+  "parts": [
+    {"is":"widget","at":[[235,165,110,160]],"why":"nobody gets to it, so the collision cannot tell"}
+  ]
+}

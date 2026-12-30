@@ -1,0 +1,14 @@
+{
+  "says": "A small clearing with three gourds",
+  "biome": "jungle",
+  "tags": ["canopy"],
+  "walls": [],
+  "floors": [0],
+  "widgets": [
+    {"what":"gourd","at":[[128,80,32,32],[80,96,32,32],[96,208,32,32]],"states":["full","looted"]}
+  ],
+  "decoration": [
+    {"what":"yellow flowers"},
+    {"what":"leaves overhead"}
+  ]
+}

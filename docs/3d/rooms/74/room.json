@@ -1,0 +1,17 @@
+{
+  "says": "Caves below the castle",
+  "biome": "cave",
+  "tags": ["columns","pipes","dark","stairs"],
+  "walls": [96],
+  "floors": [0],
+  "widgets": [
+    {"what":"fluted pillar","at":[[96,500,48,300],[335,560,110,300],[670,500,48,300]]},
+    {"what":"barred opening","at":[[176,224,48,48],[224,448,80,48]],"states":["whole","broken"],"wall":true},
+    {"what":"mouth that pours water","at":[[464,272,16,48],[224,704,48,96]]}
+  ],
+  "decoration": [
+    {"what":"torches"},
+    {"what":"cracks"},
+    {"what":"mushrooms"}
+  ]
+}

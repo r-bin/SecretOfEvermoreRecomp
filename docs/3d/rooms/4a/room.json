@@ -1,0 +1,13 @@
+{
+  "says": "Station: the arena of pipes",
+  "biome": "indoor",
+  "tags": ["hall","machines","boss","pipes","dark"],
+  "walls": [94],
+  "floors": [0],
+  "widgets": [],
+  "decoration": [
+    {"what":"fan in the wall"},
+    {"what":"floor plates"},
+    {"what":"cables"}
+  ]
+}

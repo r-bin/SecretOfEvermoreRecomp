@@ -1,0 +1,15 @@
+{
+  "says": "Temple ruins: the great maze",
+  "biome": "indoor",
+  "tags": ["maze","columns","stairs","storeys","pit"],
+  "walls": [138,294],
+  "floors": [52,80],
+  "widgets": [
+    {"what":"great round column","at":[[552,800,48,169],[424,880,48,169],[680,880,48,169],[552,992,48,169]]}
+  ],
+  "decoration": [
+    {"what":"torches"},
+    {"what":"cracks"},
+    {"what":"statues in niches"}
+  ]
+}

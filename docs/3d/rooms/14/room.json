@@ -1,0 +1,18 @@
+{
+  "says": "A workshop above the roofs",
+  "biome": "indoor",
+  "tags": ["hall","stairs","storeys","pipes","machines","windows"],
+  "walls": [230,196],
+  "floors": [52,88],
+  "widgets": [
+    {"what":"machine on the northern wall","at":[[144,112,16,76],[336,112,32,112]]},
+    {"what":"bookcase","at":[[144,238,64,51]]},
+    {"what":"bookcase with a ladder","at":[[304,208,68,96]]},
+    {"what":"pipe of the machine","at":[[192,320,16,80]]},
+    {"what":"globe machine","at":[[224,452,64,60]]},
+    {"what":"crate","at":[[416,432,48,32]]}
+  ],
+  "decoration": [
+    {"what":"chequered carpet of light"}
+  ]
+}

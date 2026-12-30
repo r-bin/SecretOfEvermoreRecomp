@@ -1,0 +1,15 @@
+{
+  "says": "Station: the scrap yard",
+  "biome": "indoor",
+  "tags": ["hall","machines","beam","dark"],
+  "walls": [112],
+  "floors": [0],
+  "widgets": [
+    {"what":"heap of machinery","at":[[192,272,160,128],[624,304,192,160],[80,512,96,112],[176,528,16,96]]},
+    {"what":"robot on the scrap","at":[[528,606,32,50]]}
+  ],
+  "decoration": [
+    {"what":"gratings on the floor"},
+    {"what":"lamp light"}
+  ]
+}

@@ -25,6 +25,8 @@ The game's own dots are the paint, read anew each frame; nothing of the art is s
 | [pipeline.md](pipeline.md) | The three agents, the tool, the files, when a room is done, how to go on after a break |
 | [tiles.md](tiles.md) | How the descriptions reach the running game: a table by tile graphic |
 | [reviewing.md](reviewing.md) | **Finding and repairing faults:** the tool that measures the drawn body, the reviewer, the fixer, and when a map works |
+| [rooms/](rooms/README.md) | **One folder per room:** what the place is, in words; biome, tags, walls, floors and widgets as data |
+| [biomes.md](biomes.md) | What a room of its kind must be: the rules of each biome and tag, which of them the tool measures, and which rooms break them |
 | [locks.md](locks.md) | **Before you work on a map:** take it, so that nobody else does the same one; how several share one |
 | [owner-rules.md](owner-rules.md) | What the owner wants to see, and where each rule lives |
 | [bugs.md](bugs.md) | What a tester found wrong, room by room, and which rooms were tested |

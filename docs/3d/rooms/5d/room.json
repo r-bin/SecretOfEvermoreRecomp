@@ -1,0 +1,16 @@
+{
+  "says": "The castle’s forecourt",
+  "biome": "town",
+  "tags": ["columns"],
+  "walls": [96,80,144],
+  "floors": [0],
+  "widgets": [
+    {"what":"tree in a planter","at":[[16,288,96,112],[224,288,80,112],[32,432,80,80],[208,432,96,80]]},
+    {"what":"barred gate","at":[[128,80,64,64]],"states":["shut","open"],"wall":true}
+  ],
+  "decoration": [
+    {"what":"dead bushes"},
+    {"what":"rubble"},
+    {"what":"cracks"}
+  ]
+}

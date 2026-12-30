@@ -1,0 +1,16 @@
+{
+  "says": "The gate court with six stone beasts",
+  "biome": "town",
+  "tags": ["water","columns"],
+  "walls": [124,71],
+  "floors": [0,-12],
+  "widgets": [
+    {"what":"long-necked beast","at":[[80,336,56,64],[216,336,56,52],[80,448,56,64],[216,448,56,52]]},
+    {"what":"barred gate","at":[[124,32,104,96]],"states":["shut","open"],"wall":true},
+    {"what":"guard","at":[[112,144,28,47],[208,144,28,47]]}
+  ],
+  "decoration": [
+    {"what":"jets of water","at":[[32,336,48,32],[272,336,48,32],[32,448,48,32],[272,448,48,32]]},
+    {"what":"border of ornaments"}
+  ]
+}

@@ -24,11 +24,11 @@ export function side(cx: number, cy: number, cz: number, turn: number, down: num
     };
 }
 
-export function see(b: Body, look: Look, w: number, h: number, only?: (texture: number) => boolean): Seen {
+export function see(b: Body, look: Look, w: number, h: number, only?: (texture: number, triangle: number) => boolean): Seen {
     const n = b.triangles * 3, p = new Float32Array(n * 3), v = b.at, tri = new Int32Array(w * h).fill(-1), far = new Float32Array(w * h).fill(1e9);
     for (let i = 0; i < n; i++) look(v[i * 6], v[i * 6 + 1], v[i * 6 + 2], p, i * 3);
     for (let t = 0; t < b.triangles; t++) {
-        if (only && !only(b.meshOf[t])) continue;
+        if (only && !only(b.meshOf[t], t)) continue;
         const a = t * 9, x0 = p[a], y0 = p[a + 1], x1 = p[a + 3], y1 = p[a + 4], x2 = p[a + 6], y2 = p[a + 7];
         const left = Math.max(0, Math.ceil(Math.min(x0, x1, x2) - 0.5)), right = Math.min(w - 1, Math.floor(Math.max(x0, x1, x2) - 0.5)), top = Math.max(0, Math.ceil(Math.min(y0, y1, y2) - 0.5)), bottom = Math.min(h - 1, Math.floor(Math.max(y0, y1, y2) - 0.5));
         if (left > right || top > bottom) continue;

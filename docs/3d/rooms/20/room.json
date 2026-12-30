@@ -1,0 +1,15 @@
+{
+  "says": "A clearing in the dark wood",
+  "biome": "forest",
+  "tags": ["canopy"],
+  "walls": [94,46],
+  "floors": [0],
+  "widgets": [
+    {"what":"leaning tree at the western edge","at":[[0,64,32,64]]}
+  ],
+  "decoration": [
+    {"what":"stones in the undergrowth"},
+    {"what":"path of round stones"},
+    {"what":"flowers"}
+  ]
+}

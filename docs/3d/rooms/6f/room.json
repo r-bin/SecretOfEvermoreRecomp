@@ -1,0 +1,17 @@
+{
+  "says": "The same castle hall in the dark",
+  "biome": "indoor",
+  "tags": ["several","stairs","storeys","columns","dark"],
+  "walls": [298,133],
+  "floors": [0,48,128],
+  "widgets": [
+    {"what":"suit of armour","at":[[176,606,32,50],[240,606,32,50],[448,606,32,50],[512,606,32,50]]},
+    {"what":"great pillar","at":[[304,608,112,192]]},
+    {"what":"statue","at":[[80,126,32,50],[176,126,32,50]]}
+  ],
+  "decoration": [
+    {"what":"red carpet"},
+    {"what":"flags"},
+    {"what":"torches"}
+  ]
+}

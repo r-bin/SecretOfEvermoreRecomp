@@ -1,0 +1,15 @@
+{
+  "says": "Autumn rocks and a waterfall, pieces of a scene",
+  "biome": "forest",
+  "tags": ["several","water","cliffs","canopy"],
+  "walls": [37],
+  "floors": [0],
+  "widgets": [
+    {"what":"autumn tree","at":[[128,0,240,64],[60,16,180,160],[224,80,80,96],[0,96,84,80],[0,224,64,160],[304,336,112,112],[240,432,112,96]]},
+    {"what":"rock","at":[[96,224,32,48],[96,336,16,48],[16,414,16,50],[160,416,32,80]]}
+  ],
+  "decoration": [
+    {"what":"red plants"},
+    {"what":"dry grass"}
+  ]
+}

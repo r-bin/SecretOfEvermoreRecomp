@@ -44,7 +44,7 @@ Never write a room number into the C code to repair one room. The only two rooms
 | `src/soe_maps3d_panel.c` | flat pieces on a plane of their own: people, buttresses, statues, trees | [panels.md](../../../docs/renderer/panels.md) |
 | `src/soe_maps3d_hall.c` | rooms stamped into one block of stone | [halls.md](../../../docs/renderer/halls.md) |
 | `src/soe_maps3d_side.c` | the sides nobody painted: closes a block's net, paint round the corner, `Side` lines | [sides.md](../../../docs/renderer/sides.md) |
-| `src/soe_maps3d_bones.c` | the skeleton view, for debugging: the edges of the shape without its paint | [bones.md](../../../docs/renderer/bones.md) |
+| `src/soe_maps3d_bones.c`, `src/soe_maps3d_collision.c`, `src/soe_maps3d_parts.c` | debugging: skeleton, collision in 3D, what is wall, decoration, widget (`parts` in the rooms' folders) | [bones.md](../../../docs/renderer/bones.md) |
 | `src/soe_maps3d_smoke.c`, `src/soe_maps3d_water.c` | smoke over the fires; waves, mirror, bed | [smoke.md](../../../docs/renderer/smoke.md), [water.md](../../../docs/renderer/water.md) |
 | `src/soe_maps3d_weather.c` (sky, sun, kind of place per room), `src/soe_maps3d_air.c` (fog, beams, puddles), `src/soe_maps3d_snow.c` (where snow lies, prints), `src/soe_maps3d_motes.c` (rain, sparks, fireflies), `src/soe_maps3d_sand.c`, `src/soe_maps3d_fauna.c` | weather and air: off in the lab until a weather is named. `SOE_MAPS3D_WEATHER=storm`, `SOE_MAPS3D_SUN=night`, `SOE_MAPS3D_SEED=7` | [weather.md](../../../docs/renderer/weather.md) |
 | `src/soe_maps3d_flight.c` (camera, mesh), `_land`, `_grove`, `_town`, `_marks`, `_mason`, `_shade`, `_ground`, `_sea`, `_grain`, `_sky`, `_fire`, `_gale`, `_craft`, `_rooms`, `_cuts`, `_borrow`, `_skin`, `_homes`, `_beasts` | the flights over the world map, painted with the rooms' own pictures; `SOE_FLIGHTS=1` with `SOE_FLIGHTS_KEYS` starts one. **Compare every landmark with its room.** **Sprites stay the game's own**, no models of them | [flight.md](../../../docs/renderer/flight.md) |
@@ -75,7 +75,7 @@ node tools/renderer/lab.mts look 06@400,960 --view shape        # the heights as
 What one picture does not show, each under a minute: `tools/renderer/scenes.mts record` (does the camera zoom or jerk in a cutscene, does somebody vanish, does a wall jump: [camera.md](../../../docs/renderer/camera.md)),
 `tools/renderer/passages.mts` (does somebody walk over an arch), `tools/renderer/boxes.mts` (is an indoor room a box: [halls.md](../../../docs/renderer/halls.md)).
 **Before and after any change of shape:** `node tools/renderer/review.mts <room ...>`, then `--against <copy>` ([reviewing.md](../../../docs/3d/reviewing.md)). *What a five looks like*: [bones.md](../../../docs/renderer/bones.md).
-`node tools/renderer/rooms/facts.mts <room> --from <everscript>` says what a room is made of: palettes, floors, rims, currents, doors, where to look from.
+What a room should be: its folder in [docs/3d/rooms/](../../../docs/3d/rooms/README.md), the rules of its [biome](../../../docs/3d/biomes.md); `rooms/card.mts <room>` shows it whole. `node tools/renderer/rooms/facts.mts <room> --from <everscript>` says what a room is made of: palettes, floors, rims, currents, doors, where to look from.
 To test rooms: persona `map-3d-tester`; open faults: [bugs.md](../../../docs/3d/bugs.md).
 All switches are environment variables, listed in [the mod's page](../../../docs/mods/maps3d.md); the lab passes them on, e.g. `SOE_MAPS3D_LIGHT=off`.
 A run leaves its log, dumps and shots in `out/renderer/lab/runs/`.
@@ -89,7 +89,7 @@ A run leaves its log, dumps and shots in `out/renderer/lab/runs/`.
 | the time `look` prints | below 16.6 ms a frame, on a quiet machine. What makes it cheap, and how to compare: [speed.md](../../../docs/renderer/speed.md) |
 | `node tools/renderer/lab.mts sync` | four times exit 0: the game does not notice the mod. Up to eight minutes: once, in the background |
 | `node tools/renderer/scenes.mts record attract newgame`, after a change of the camera, of a shared rule or of a room in its scenes; without names every cutscene of the game ([list](../../../docs/3d/cutscenes.md)) | "nothing found" in every room, 40 seconds; all: two minutes, compare with the list |
-| `node tests/rooms-3d.test.mts`, `node tests/ai-context.test.mts` | exit 0 |
+| `node tests/rooms-3d.test.mts`, `node tests/room-pages.test.mts`, `node tests/ai-context.test.mts` | exit 0 |
 
 Then: the page of the changed part, a line in `CHANGELOG.md` when players see it, a dated row under *Checks*, the
 [progress page](../../../docs/3d/progress.md). Keep the pictures, failed ones too, in `out/renderer/archive/<date>-<topic>/steps/` (the owner's

@@ -1,0 +1,22 @@
+{
+  "says": "The throne room",
+  "biome": "indoor",
+  "tags": ["hall","stairs","columns","parallax"],
+  "walls": [140,120],
+  "floors": [0,24,36],
+  "widgets": [
+    {"what":"throne","at":[[368,70,48,80]]},
+    {"what":"clay pot on a stand","at":[[464,80,48,24]]}
+  ],
+  "decoration": [
+    {"what":"curtains"},
+    {"what":"carpet"},
+    {"what":"reflections on the floor"}
+  ],
+  "parts": [
+    {"is":"widget","at":[[368,70,48,80],[464,80,48,24]],"why":"nobody gets to them, so the collision cannot tell"}
+  ],
+  "except": [
+    {"rule":"stands","why":"a place for scenes: the map has no red tiles under the throne and the pots"}
+  ]
+}

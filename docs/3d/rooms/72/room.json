@@ -1,0 +1,15 @@
+{
+  "says": "The bright castle: two galleries",
+  "biome": "indoor",
+  "tags": ["several","hall","columns","windows"],
+  "walls": [178,160],
+  "floors": [0,12,20],
+  "widgets": [
+    {"what":"table","at":[[60,221,36,35],[880,221,36,36],[864,222,16,50],[60,496,36,32],[880,496,36,32],[860,684,24,40],[60,768,36,33],[880,768,36,33]]}
+  ],
+  "decoration": [
+    {"what":"red carpet"},
+    {"what":"plants"},
+    {"what":"window light"}
+  ]
+}

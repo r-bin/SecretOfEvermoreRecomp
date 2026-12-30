@@ -1,0 +1,15 @@
+{
+  "says": "A paved place above the sea, with a launch ring",
+  "biome": "coast",
+  "tags": ["cliffs","water","canopy","ring"],
+  "walls": [128,95],
+  "floors": [0],
+  "widgets": [
+    {"what":"launch ring","at":[[96,112,56,80]]},
+    {"what":"stone","at":[[224,128,32,28],[272,204,16,16]]}
+  ],
+  "decoration": [
+    {"what":"broken slabs of the paving"},
+    {"what":"streaks down the cliff"}
+  ]
+}

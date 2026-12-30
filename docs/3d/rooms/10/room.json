@@ -1,0 +1,15 @@
+{
+  "says": "Castle: the council hall",
+  "biome": "indoor",
+  "tags": ["hall","windows","scene"],
+  "walls": [158,175],
+  "floors": [0],
+  "widgets": [
+    {"what":"curtain","at":[[0,0,48,240],[320,0,64,240]],"wall":true},
+    {"what":"kneeling figures and candlesticks","at":[[48,206,112,34],[224,206,80,34]]},
+    {"what":"kneeling figure","at":[[176,206,32,34],[320,206,32,33]]}
+  ],
+  "decoration": [
+    {"what":"coloured light on the floor"}
+  ]
+}

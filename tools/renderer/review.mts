@@ -1,10 +1,12 @@
 // Reviews the 3D maps mod room by room, the way its owner looks at it (docs/3d/reviewing.md): is it a box, is the floor level, does something hang in the air, is it still the
 // game's picture, does it hold from every side, does the ground carry who walks there, has every shadow a body, has a drawing the same form everywhere. It measures the
-// body the program really draws and answers in sentences with a place. Needs `lab.mts build` (or SOE_LAB=<frozen>) and the lab's states.
+// body the program really draws and answers in sentences with a place. Then it holds the room to the rules of its biome and tags (docs/3d/biomes.md, docs/3d/rooms/<room>).
+// Needs `lab.mts build` (or SOE_LAB=<frozen>) and the lab's states.
 //
 //   node tools/renderer/review.mts                       # all rooms, two to three minutes, the worst first. Refreshes what is usual for each drawing
 //   node tools/renderer/review.mts <room ...>            # these, a few seconds each: every fault A and B        [--all]: C too        [--lines 8]: so many a rule
 //        [--against <folder>]: what is new and what is gone since that folder (a copy of out/renderer/review)
+//   node tools/renderer/review.mts rules                 # from the last review of each room: which rule of the biomes is broken where
 //   node tools/renderer/review.mts show <room> [n|x,y,w,h|whole ...]   # finding n of the last review, a place, or the whole room: 2D, 3D from where one stands, and four sides
 //   node tools/renderer/review.mts is <room@x,y,w,h> <level|upright|round|trough|slope|box> "<name>" "<what it is>"      # gives the drawings there a name and a form for the whole game
 //   node tools/renderer/review.mts meant <room> <rule> <x,y,w,h> "<why>"             # looked at, and right as it is: is not told again
@@ -14,19 +16,22 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { REPO } from '../compare/paths.mts';
 import { STATES } from './lab.mts';
+import { BIOMES, RULES, judge, placedAt, questions, type Page, type Verdict } from './review/biomes.mts';
 import { bodyOf, type Body } from './review/body.mts';
+import { bonesOf } from './review/bones.mts';
 import * as C from './review/checks.mts';
 import { kinds, odd, formsOf, table, usual, word, type Cell, type Kind, type Named, type Usual } from './review/forms.mts';
 import { asDrawn, type Finding, type Rect } from './review/checks.mts';
 import { drawn, paint, see, side, type Look } from './review/see.mts';
 import { canvas, frame as rim, text, type Rgb } from './rooms/draw.mts';
+import { pageOf } from './rooms/pages.mts';
 import { png } from './shots.mts';
 import { gotTo, standing } from './review/reach.mts';
 import { heed } from './lock.mts';
 
 const OUT = process.env.SOE_REVIEW_OUT ?? join(REPO, 'out/renderer/review'), NAMES = join(REPO, 'tools/renderer/review/forms.json'), TABLE = join(REPO, 'src/soe_maps3d_forms.inc'), MEANT = join(REPO, 'tools/renderer/review/meant.json'), USUAL = join(OUT, 'usual.json'), WORKERS = Math.min(4, Number(process.env.SOE_LAB_JOBS ?? 3));
 export type Meant = { room: string; rule: string; at: Rect; what?: string; why: string };
-export type Review = { room: string; outdoors: boolean; floor: number; wall: number; w: number; h: number; findings: Finding[]; meant: number; cells: { w: number; h: number }; forms?: Cell[] };
+export type Review = { room: string; outdoors: boolean; floor: number; wall: number; w: number; h: number; findings: Finding[]; meant: number; cells: { w: number; h: number }; forms?: Cell[]; biome?: string; tags?: string[]; rules?: Verdict[] };
 const read = <T,>(file: string, none: T): T => existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) as T : none, by = (f: Finding): number => 'ABC'.indexOf(f.severity) * 1e9 - f.size;
 
 /** Everything that is measured of one body. `flat`: the same room without depth, the game's own picture. */
@@ -37,26 +42,25 @@ export function measure(b: Body, flat: Body | null, built = true, step = 160): F
         ...C.walked(b, t, standing(b, reached, step), dark), ...flat ? C.sameAsGame(b, flat, (o, s) => paint(o, drawn, s)) : [], ...C.shadows(b, p)];
 }
 
-const PLACES = /kPlaceOf\[\]\s*=\s*((?:"[^"]*"\s*)+)/.exec(readFileSync(join(REPO, 'src/soe_maps3d_weather.c'), 'utf8'))![1].replace(/[^A-Za-z.]/g, '');
-/** Rooms where people have built what stands there: towns, houses, castles, stations. In a wood, a cave or a swamp a wall is rock and may be crooked. */
-export const made = (room: number): boolean => 'TVNGhds.'.includes(PLACES[room]);
+/** Has somebody built what stands there? In a wood, a cave or a swamp a wall is rock and may be crooked. */
+export const made = (p: Page | null): boolean => p ? BIOMES[p.biome].built : true;
 
 /** What somebody has looked at and found right: the same rule, and its middle in the place they named. */
 export const accepted = (room: string, f: Finding, meant: Meant[]): Meant | undefined =>
     meant.find(m => m.room === room && m.rule === f.rule && (!m.what || f.says.includes(m.what)) && f.at[0] + f.at[2] / 2 >= m.at[0] && f.at[0] + f.at[2] / 2 <= m.at[0] + m.at[2] && f.at[1] + f.at[3] / 2 >= m.at[1] && f.at[1] + f.at[3] / 2 <= m.at[1] + m.at[3]);
 
-/** How bad a room is: each kind of fault counts, the tenth of a kind hardly more than the third. */
-export function badness(findings: Finding[]): number {
+/** How bad a room is: each kind of fault counts, the tenth of a kind hardly more than the third, and each broken rule of its biome. */
+export function badness(findings: Finding[], rules: Verdict[] = []): number {
     const n = new Map<string, number>();
     for (const f of findings) n.set(f.rule + f.severity, (n.get(f.rule + f.severity) ?? 0) + 1);
-    return Math.round([...n].reduce((sum, [k, v]) => sum + Math.log2(1 + v) * (k.endsWith('A') ? 10 : k.endsWith('B') ? 3 : 0), 0));
+    return Math.round([...n].reduce((sum, [k, v]) => sum + Math.log2(1 + v) * (k.endsWith('A') ? 10 : k.endsWith('B') ? 3 : 0), 0)) + 10 * rules.filter(r => r.ok === false).length;
 }
 
 async function one(room: string): Promise<Review | null> {
     const b = await bodyOf(room).catch(() => bodyOf(room));
     if (!b) return null;
-    const flat = await bodyOf(room, 60, { SOE_MAPS3D_DEPTH: '2d' }).catch(() => null), p = C.planOf(b, gotTo(b));
-    return { room, outdoors: b.outdoors, floor: p.floor, wall: p.wall, w: b.w, h: b.h, findings: measure(b, flat, made(b.room)), meant: 0, cells: { w: b.cells.w, h: b.cells.h }, forms: formsOf(b) };
+    const flat = await bodyOf(room, 60, { SOE_MAPS3D_DEPTH: '2d' }).catch(() => null), p = C.planOf(b, gotTo(b)), page = pageOf(room), findings = measure(b, flat, made(page));
+    return { room, outdoors: b.outdoors, floor: p.floor, wall: p.wall, w: b.w, h: b.h, findings, meant: 0, cells: { w: b.cells.w, h: b.cells.h }, forms: formsOf(b), ...page ? { biome: page.biome, tags: page.tags, rules: judge(bonesOf(b, gotTo(b), placedAt(page)), findings, page) } : {} };
 }
 
 /** Some processes, each with its own rooms: the measuring is sums, one core each. */
@@ -103,21 +107,43 @@ async function review(argv: string[]): Promise<void> {
         if (old) {
             const like = (a: Finding, b: Finding): boolean => a.rule === b.rule && a.at[0] < b.at[0] + b.at[2] + 8 && b.at[0] < a.at[0] + a.at[2] + 8 && a.at[1] < b.at[1] + b.at[3] + 8 && b.at[1] < a.at[1] + a.at[3] + 8, bad = (l: Finding[]): Finding[] => l.filter(x => x.severity !== 'C');
             const fresh = bad(r.findings).filter(x => !old.findings.some(o => like(o, x))), gone = bad(old.findings).filter(o => !r.findings.some(x => like(o, x)));
-            if (fresh.length || gone.length) console.log(`${r.room}: ${badness(old.findings)} -> ${badness(r.findings)}`);
+            if (fresh.length || gone.length) console.log(`${r.room}: ${badness(old.findings, old.rules)} -> ${badness(r.findings, r.rules)}`);
             for (const x of fresh) console.log(`  new ${say(x, r.findings.indexOf(x) + 1)}`);
             for (const x of gone) console.log(`  gone${say(x, 0)}`);
+            for (const v of r.rules ?? []) { const before = old.rules?.find(o => o.rule === v.rule); if (before && before.ok !== v.ok) console.log(`  rule ${v.rule}: ${v.ok === false ? 'broken' : 'kept'} now, ${v.is}`); }
         }
     }
     if (opt.against) return;
-    list.sort((a, b) => badness(b.findings) - badness(a.findings));
+    list.sort((a, b) => badness(b.findings, b.rules) - badness(a.findings, a.rules));
     const most = Number(opt.lines ?? 6);
     for (const r of list) {
         const n = (s: string): number => r.findings.filter(f => f.severity === s).length;
-        console.log(`${r.room}  ${String(badness(r.findings)).padStart(3)}  ${r.outdoors ? 'under the sky' : 'indoors      '}  floor ${r.floor}${r.wall ? `, walls ${r.wall} high` : ''}  A ${n('A')}  B ${n('B')}  C ${n('C')}${r.meant ? `  (${r.meant} looked at and right)` : ''}`);
+        const broken = (r.rules ?? []).filter(v => v.ok === false);
+        console.log(`${r.room}  ${String(badness(r.findings, r.rules)).padStart(3)}  ${r.outdoors ? 'under the sky' : 'indoors      '}  floor ${r.floor}${r.wall ? `, walls ${r.wall} high` : ''}  A ${n('A')}  B ${n('B')}  C ${n('C')}${r.meant ? `  (${r.meant} looked at and right)` : ''}${broken.length ? `  breaks ${broken.map(v => v.rule).join(' ')}` : ''}`);
         if (!named.length) continue;
+        rules(r);
         const told = new Map<string, number>();
         r.findings.forEach((f, i) => { if (f.severity === 'C' && !opt.all) return; const k = (told.get(f.rule) ?? 0) + 1; told.set(f.rule, k); if (k <= most) console.log(say(f, i + 1)); });
         for (const [rule, k] of told) if (k > most) console.log(`          ${k - most} more of ${rule}: --lines ${k}`);
+    }
+}
+
+/** What the room's biome asks for: broken rules first, then those that hold, then what only an eye can tell. */
+function rules(r: Review): void {
+    const page = pageOf(r.room);
+    if (!page || !r.rules) { console.log(`  no folder docs/3d/rooms/${r.room}: what is this room, and which biome?`); return; }
+    console.log(`  ${page.says}. Biome ${page.biome}${page.tags.length ? `, ${page.tags.join(', ')}` : ''}`);
+    for (const v of r.rules.filter(q => q.ok === false)) console.log(`  BREAKS ${v.rule.padEnd(8)} ${RULES[v.rule].says}\n                  ${v.is}${v.at?.length ? `. Look at ${v.at.slice(0, 4).map(C.rectName).join('  ')}` : ''}`);
+    for (const v of r.rules.filter(q => q.why)) console.log(`  excused ${v.rule}: ${v.why}`);
+    console.log(`  holds: ${r.rules.filter(q => q.ok && !q.why).map(q => q.rule).join(' ')}${r.rules.some(q => q.ok === null) ? `   cannot be measured: ${r.rules.filter(q => q.ok === null).map(q => q.rule).join(' ')}` : ''}`);
+    console.log(`  look yourself: ${questions(page).map(q => `${q}. ${RULES[q].says}`).join('\n                 ')}`);
+}
+/** Which rule is broken where, over all rooms the last reviews know. */
+function broken(): void {
+    const all = readdirSync(OUT).filter(f => /^[0-9a-f]{2}\.json$/.test(f)).sort().map(f => read<Review | null>(join(OUT, f), null)!).filter(r => r.rules);
+    for (const rule of Object.keys(RULES)) {
+        const asked = all.filter(r => r.rules!.some(v => v.rule === rule && v.ok !== null)), bad = asked.filter(r => r.rules!.some(v => v.rule === rule && v.ok === false));
+        if (asked.length) console.log(`${rule.padEnd(8)} ${String(bad.length).padStart(3)} of ${String(asked.length).padStart(3)} rooms break it${bad.length ? `: ${bad.map(r => r.room).join(' ')}` : ''}`);
     }
 }
 
@@ -180,8 +206,9 @@ function right(room: string, rule: string, at: string, why: string): void {
 
 if (import.meta.url === `file://${process.argv[1]}`) {
     const [verb, ...rest] = process.argv.slice(2), id = (s: string): string => s.toLowerCase().replace(/^0x/, '');
-    if (verb !== 'worker') heed(['show', 'is', 'meant'].includes(verb) ? rest.slice(0, 1) : process.argv.slice(2));
+    if (verb !== 'worker' && verb !== 'rules') heed(['show', 'is', 'meant'].includes(verb) ? rest.slice(0, 1) : process.argv.slice(2));
     if (verb === 'worker') await worker();
+    else if (verb === 'rules') broken();
     else if (verb === 'show') await show(id(rest[0]), rest.slice(1));
     else if (verb === 'is') await named(id(rest[0]), rest[1], rest[2], rest[3]);
     else if (verb === 'meant') right(id(rest[0]), rest[1], rest[2], rest[3]);

@@ -35,6 +35,7 @@ typedef M3dPoint Point;
 typedef struct Line { Point a, b; uint8_t kind, role, strong; } Line;      /* strong: of a jump, how many pixels */
 typedef struct Edge { int a, b, next, count, tri[kMeet]; uint8_t is, grid; } Edge;      /* is: its Role */
 /* Triangles that go on in one plane. */
+/* thirteen floats, told to review/body.mts in this order */
 typedef struct Wall { float area, x, y, z, normal[3], low, high, west, east, north, south; int parent; } Wall;
 
 static const float kWeld = 2.5f;       /* corners of two sheets that lie this near above each other are one */
@@ -486,7 +487,7 @@ void M3dModelTell(const M3dModel *m, const M3dWorld *w, const uint16_t *vram, ui
 {
     FILE *f = fopen(file, "wb");
     if (!f) return;
-    const int32_t head[6] = { 0x3244334D, w->room, w->outdoors, m->meshes, m->textures, m->vertices };
+    const int32_t head[6] = { 0x3344334D, w->room, w->outdoors, m->meshes, m->textures, m->vertices };
     fwrite(head, sizeof head, 1, f);
     for (int i = 0; i < m->meshes; i++) { const int32_t v[4] = { m->mesh[i].texture, m->mesh[i].first, m->mesh[i].count, m->mesh[i].one_sided }; fwrite(v, sizeof v, 1, f); }
     for (int i = 0; i < m->textures; i++) { const int32_t v[4] = { m->texture[i].x, m->texture[i].y, m->texture[i].w, m->texture[i].h }; fwrite(v, sizeof v, 1, f); }
@@ -502,6 +503,14 @@ void M3dModelTell(const M3dModel *m, const M3dWorld *w, const uint16_t *vram, ui
     fwrite(w->crown, sizeof *w->crown, (size_t)(w->nodes_w * w->nodes_h), f);
     fwrite(him, sizeof *him, 2, f);
     fwrite(m->part, 1, (size_t)m->vertices / 3, f);
+    /* What the skeleton view found: its walls, and the lines along which a widget is one piece with one. */
+    M3dBonesFind(m, w, 0, ~(uint64_t)0);
+    int32_t many[2] = { 0, 0 };
+    for (int i = 0; i < s.walls; i++) many[0] += s.wall[i].parent == i && s.wall[i].area >= 24;
+    for (int i = 0; i < s.lines; i++) many[1] += s.line[i].kind == kLineGrown;
+    fwrite(many, sizeof many, 1, f);
+    for (int i = 0; i < s.walls; i++) if (s.wall[i].parent == i && s.wall[i].area >= 24) fwrite(&s.wall[i], sizeof(float), 13, f);
+    for (int i = 0; i < s.lines; i++) if (s.line[i].kind == kLineGrown) fwrite(&s.line[i], sizeof(Point), 2, f);
     fclose(f);
 }
 

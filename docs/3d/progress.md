@@ -1,6 +1,6 @@
 # 3D maps: progress
 
-The one page that says where the 3D work stands. What and why: [README.md](README.md). Updated with every batch; last on 2026-12-28.
+The one page that says where the 3D work stands. What and why: [README.md](README.md). Updated with every batch; last on 2026-12-30.
 
 **Goal:** Secret of Evermore looks as it always did, but its rooms have depth, light and water. The camera stays the game's own, characters
 stay flat sprites, and the game notices nothing of it. Imperfections are fine; a room that looks worse than in 2D is not.
@@ -20,6 +20,7 @@ stay flat sprites, and the game notices nothing of it. Imperfections are fine; a
 | Painted people flat like the Boy; statues, buttresses and trees from flat pieces; temples and mazes from exact blocks | people in every room; the rest in `0x08` `0x1C` `0x1D`; blocks in `0x2A` `0x2B` `0x2C` `0x55` `0x56` `0x57`; bridges and platforms over a dark depth in `0x16` `0x17` `0x1A` `0x48` | [panels](../renderer/panels.md) |
 | Halls, caves, castles, huts and stations stamped into stone | 39 rooms | [halls](../renderer/halls.md) |
 | Debugging views: skeleton with angles and heights, collision in 3D, decoration and widgets marked or hidden | work, keys 1 to 4 | [bones](../renderer/bones.md) |
+| A folder for every room with a description, its biome and tags; rules per biome which the reviewer measures; the whole room as one card | 127 folders, 13 biomes, 122 rooms measured on 2026-12-30: [which rooms break what](biomes.md#first-measure-2026-12-30) | [rooms](rooms/README.md), [biomes](biomes.md) |
 | Modelled pieces with sides of their own: houses, awnings, a gate with the shadow of its bars, a whole ship, show wagons, a stage, a statue, a ruined court, a balcony, the buttresses of the city wall, whole cliffs | `0x02` `0x03` `0x31` `0x32` `0x68`; `0x5D`; every cliff of `0x59` `0x5A` `0x67` and of the temple in `0x69`; parts of `0x08` `0x0A` `0x0B` `0x19` `0x1C` `0x3A` `0x4C` `0x4E` `0x62` | [faces](../renderer/faces.md) |
 | Half pipes, whole pipes and basins: one round form for the whole game, known by the drawing, every end joined | `0x3D` `0x3E` `0x12` `0x79` `0x74` `0x7A` `0x13`; eight crossings, each a closed pipe that dives below the other | [pipes](../renderer/pipes.md) |
 | Smoke over fire pits and hearths, simulated | works | [smoke](../renderer/smoke.md) |

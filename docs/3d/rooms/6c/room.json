@@ -1,0 +1,15 @@
+{
+  "says": "A garden with a well",
+  "biome": "garden",
+  "tags": ["canopy","water"],
+  "walls": [22,63],
+  "floors": [0],
+  "widgets": [
+    {"what":"stone well with its frame","at":[[160,356,140,88]]}
+  ],
+  "decoration": [
+    {"what":"edges of the grass"},
+    {"what":"path of round stones"},
+    {"what":"leaves in the south"}
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "says": "Swamp: a hut on stilts and grass islets",
+  "biome": "swamp",
+  "tags": ["water","bridge","hut"],
+  "walls": [],
+  "floors": [0],
+  "widgets": [
+    {"what":"hut on stilts","at":[[144,40,144,136]]},
+    {"what":"scaled hump in the water","at":[[288,100,44,28],[32,148,68,44],[308,160,44,48],[320,468,44,28],[96,512,44,48]]},
+    {"what":"swamp plant","at":[[416,144,32,28],[464,148,32,24],[32,400,64,36],[400,468,48,32],[256,496,64,52],[0,548,32,32],[268,628,56,52]]}
+  ],
+  "decoration": [
+    {"what":"floating leaves"},
+    {"what":"reeds on the banks"}
+  ]
+}

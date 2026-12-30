@@ -1,0 +1,15 @@
+{
+  "says": "A great stepped pyramid in a lake",
+  "biome": "desert",
+  "tags": ["water","stairs","storeys","cliffs"],
+  "walls": [96,176],
+  "floors": [0,100,176],
+  "widgets": [
+    {"what":"tiny pyramid","at":[[369,250,31,31],[465,250,31,31],[817,250,31,31],[913,250,31,31],[432,888,32,32],[176,1008,32,48],[128,1040,32,48],[224,1040,32,48]]}
+  ],
+  "decoration": [
+    {"what":"cracks"},
+    {"what":"pebbles"},
+    {"what":"bushes on the shore"}
+  ]
+}

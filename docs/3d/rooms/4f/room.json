@@ -1,0 +1,16 @@
+{
+  "says": "A ledge above the beach",
+  "biome": "coast",
+  "tags": ["cliffs","water","storeys","cave"],
+  "walls": [96,192],
+  "floors": [0,96],
+  "widgets": [
+    {"what":"nest bush","at":[[160,288,96,80]]},
+    {"what":"pot","at":[[432,320,32,32],[464,368,32,32]]},
+    {"what":"rock on the ledge","at":[[336,256,48,48],[384,316,44,56]]}
+  ],
+  "decoration": [
+    {"what":"blue flowers"},
+    {"what":"dry grass"}
+  ]
+}

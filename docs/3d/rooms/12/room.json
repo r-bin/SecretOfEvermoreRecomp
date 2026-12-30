@@ -1,0 +1,13 @@
+{
+  "says": "Sewers: red pipes over still water",
+  "biome": "indoor",
+  "tags": ["maze","pipes","water"],
+  "walls": [48],
+  "floors": [0,-12],
+  "widgets": [
+    {"what":"barricade of planks and rubble","at":[[896,320,48,64],[1600,496,48,64],[896,672,48,64],[1168,768,48,64],[1600,944,48,64],[896,1104,48,64]],"states":["whole","broken"]}
+  ],
+  "decoration": [
+    {"what":"slime down the walls"}
+  ]
+}

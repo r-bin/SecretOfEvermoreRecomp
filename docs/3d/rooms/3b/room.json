@@ -1,0 +1,17 @@
+{
+  "says": "The volcano’s lake of lava",
+  "biome": "volcano",
+  "tags": ["lava","cliffs","stairs","storeys"],
+  "walls": [112,48],
+  "floors": [0,48],
+  "widgets": [
+    {"what":"gourd","at":[[652,464,40,32]],"states":["full","looted"]}
+  ],
+  "decoration": [
+    {"what":"bubbles"},
+    {"what":"cracks in the crust"}
+  ],
+  "parts": [
+    {"is":"bone","why":"the edges of the ridges and of the crust are rock"}
+  ]
+}

@@ -19,6 +19,8 @@ the lab's states; with `EVERSCRIPT` set to a checkout with a door graph it knows
 | `review.mts` | all rooms, the worst first; renews what is *usual* for each drawing |
 | `review.mts <room ...>` | each fault of these: rule, place in the game's picture, the spot to see it from, numbers |
 | `review.mts <room ...> --against <folder>` | what a change repaired and what it broke; the folder is a copy of `out/renderer/review` from before |
+| `review.mts rules` | which rule of the biomes is broken in which rooms, after a run over all of them |
+| `rooms/card.mts <room>` | the whole room in one picture: 2D, skeleton, bare with collision, bare from aside; its measures above |
 | `review.mts show <room> whole` | the room from eight sides. **Look at this first:** what is a box, and what only looks like one, is plain at once |
 | `review.mts show <room> <n ...>` or `x,y,w,h` | finding n: the game's picture, the view of somebody who stands there, four sides |
 | `review.mts is <room@x,y,w,h> <form> "<name>" "<what it is>"` | names the drawings there: from now on they have this form in every room |
@@ -27,6 +29,21 @@ the lab's states; with `EVERSCRIPT` set to a checkout with a door graph it knows
 The program hands its triangles over through a pipe (`SOE_MAPS3D_MODEL=<file>`, at frame `SOE_MAPS3D_MODEL_FRAME`; 60 MB for a large room, nothing of it lands on the disk).
 **Two grids:** the map's nodes go by the rows of the *picture*, for that is what the game's collision knows; a plan goes by the *ground*. A floor 48 high lies 48 further south in the plan.
 Comparing the two without that shift gives nonsense in every room that has storeys.
+
+## First: what is it, and what must such a room be?
+
+Every room has a folder, [rooms/](rooms/README.md)`<room>`: what the place is, its shape, what to look out for. Its **biome** and **tags** bring rules ([biomes.md](biomes.md)): a room indoors is closed all round, its walls
+stand at 90° and end at one height; a wood rises in slopes; a gourd is a body of its own. `review.mts <room>` measures them on the bare bones and prints them first:
+
+```text
+58   44  indoors        floor 0, walls 96 high  A 4  B 5  C 4  breaks there
+  BREAKS there    Every widget its page names is there, as a body of its own.
+                  crouching statue with a fire bowl at 174,95: part of the wall; ...
+  holds: closed round upright square height floors apart stands
+  look yourself: bare. ...
+```
+
+A broken rule weighs as much as an A: it is about the room, a finding about a spot. *Look yourself* are the rules no number answers. A rule that is wrong for one room gets `except` in its `room.json`, with the reason.
 
 ## The owner's questions
 

@@ -1,0 +1,19 @@
+{
+  "says": "The arena",
+  "biome": "town",
+  "tags": ["pit","columns","boss"],
+  "walls": [298,40],
+  "floors": [0],
+  "widgets": [
+    {"what":"pillar in the trench","at":[[76,452,20,48],[416,452,20,48],[63,518,34,85],[239,518,34,69],[415,550,34,53]]},
+    {"what":"torch bowls","at":[[412,726,100,94]]}
+  ],
+  "decoration": [
+    {"what":"banners"},
+    {"what":"cracks in the ground"},
+    {"what":"heads of the crowd"}
+  ],
+  "parts": [
+    {"is":"bone","at":[[0,816,1104,80]],"why":"the rim of the trench in the south"}
+  ]
+}

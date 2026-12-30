@@ -1,0 +1,15 @@
+{
+  "says": "A hedge maze on a rock",
+  "biome": "garden",
+  "tags": ["maze","cliffs","bridge"],
+  "walls": [22],
+  "floors": [0],
+  "widgets": [
+    {"what":"chess statue","at":[[400,400,80,128],[720,496,80,136]]},
+    {"what":"violet tree","at":[[384,64,176,112],[608,64,144,112],[784,128,96,112],[176,144,96,112],[432,192,96,112],[1024,256,96,128],[192,656,64,96],[736,768,128,112],[560,896,128,112]]}
+  ],
+  "decoration": [
+    {"what":"chessboard"},
+    {"what":"tufts of grass"}
+  ]
+}

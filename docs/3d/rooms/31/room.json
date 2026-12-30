@@ -1,0 +1,21 @@
+{
+  "says": "The street of the first scene",
+  "biome": "town",
+  "tags": ["scene","night","canopy"],
+  "walls": [146,104,132],
+  "floors": [0],
+  "widgets": [
+    {"what":"street lamp","at":[[466,48,17,60],[638,48,17,60]]}
+  ],
+  "decoration": [
+    {"what":"lit board of the cinema"},
+    {"what":"awnings"},
+    {"what":"tree crowns"}
+  ],
+  "parts": [
+    {"is":"widget","at":[[466,48,17,60],[638,48,17,60]],"why":"nobody gets to them, so the collision cannot tell"}
+  ],
+  "except": [
+    {"rule":"stands","why":"a place for scenes: the map has no red tiles under its street lamps"}
+  ]
+}

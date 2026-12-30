@@ -10,9 +10,13 @@ import { parseWays, type Ways } from '../passages.mts';
 
 export type Mesh = { texture: number; first: number; count: number; oneSided: number };
 export type Texture = { x: number; y: number; w: number; h: number; dots: Uint32Array };      // 0xAARRGGBB, 0 empty; the alpha says what a dot is (src/soe_maps3d_model.h)
+/** Bones that go on in one plane and are not level, as the skeleton view has them: square pixels, middle, where it looks, from where to where. */
+export type Wall = { area: number; x: number; y: number; z: number; normal: [number, number, number]; low: number; high: number; west: number; east: number; north: number; south: number };
+/** An edge along which a widget and a wall are one piece. */
+export type Glued = { x: number; y: number; z: number; long: number };
 /** `at`: six floats a corner: x east, y up, z the ground row, the paint's u and v, light. Three corners a triangle. A point is painted at row z - y.
  *  `him`: where the Boy stands, in the game's rows (-1: nowhere). `part`: per triangle what it is part of, PART. */
-export type Body = { part: Uint8Array; room: number; outdoors: boolean; meshes: Mesh[]; textures: Texture[]; at: Float32Array; triangles: number; meshOf: Uint8Array; w: number; h: number; map: Map3; cells: Cells; him: [number, number] };
+export type Body = { part: Uint8Array; walls: Wall[]; glued: Glued[]; room: number; outdoors: boolean; meshes: Mesh[]; textures: Texture[]; at: Float32Array; triangles: number; meshOf: Uint8Array; w: number; h: number; map: Map3; cells: Cells; him: [number, number] };
 /** Which graphic (docs/3d/tiles.md) and which word of the map each cell shows, BG1 and BG2. */
 export type Cells = { w: number; h: number; hash: [Uint32Array, Uint32Array]; word: [Uint16Array, Uint16Array] };
 /** The map, a node every 4 dots: BG2's height, BG1's, the floor's, what stops the light, and what stops it with air below (a crown). */
@@ -24,7 +28,7 @@ export const NODE = 4;
 export const PART = { bone: 1, decoration: 2, widget: 3, roof: 4 } as const;
 
 export function parseBody(b: Buffer, world: Buffer): Body {
-    if (b.length < 24 || b.toString('latin1', 0, 4) !== 'M3D2') throw new Error('no body');
+    if (b.length < 24 || b.toString('latin1', 0, 4) !== 'M3D3') throw new Error('no body');
     const int = (i: number): number => b.readInt32LE(i * 4), meshes: Mesh[] = [], textures: Texture[] = [], nm = int(3), nt = int(4), nv = int(5);
     let at = 24;
     for (let i = 0; i < nm; i++, at += 16) meshes.push({ texture: b.readInt32LE(at), first: b.readInt32LE(at + 4), count: b.readInt32LE(at + 8), oneSided: b.readInt32LE(at + 12) });
@@ -40,7 +44,12 @@ export function parseBody(b: Buffer, world: Buffer): Body {
     const top = new Float32Array(world.buffer.slice(world.byteOffset + from, world.byteOffset + from + 4 * n) as ArrayBuffer);
     const crown = new Float32Array(b.buffer.slice(b.byteOffset + at + 8 + cw * ch * 16, b.byteOffset + at + 8 + cw * ch * 16 + 4 * n) as ArrayBuffer), map: Map3 = { ...ways, top, crown, ground: world.subarray(8 + 18 * n, 8 + 19 * n), over: world.subarray(8 + 19 * n, 8 + 20 * n) };
     const last = at + 8 + cw * ch * 16 + 4 * n, him: [number, number] = b.length >= last + 8 ? [b.readInt32LE(last), b.readInt32LE(last + 4)] : [-1, -1], part = Uint8Array.from(b.subarray(last + 8, last + 8 + nv / 3));
-    return { him, part, room: int(1), outdoors: !!int(2), meshes, textures, at: v, triangles: nv / 3, meshOf, w: ways.w * NODE, h: ways.h * NODE, map, cells };
+    let more = last + 8 + nv / 3;
+    const walls = b.length > more ? b.readInt32LE(more) : 0, grown = walls || b.length > more ? b.readInt32LE(more + 4) : 0, floats = (n: number): number[] => { const f = Array.from({ length: n }, (_, k) => b.readFloatLE(more + 4 * k)); more += 4 * n; return f; };
+    more += 8;
+    const wall = Array.from({ length: walls }, (): Wall => { const [area, x, y, z, nx, ny, nz, low, high, west, east, north, south] = floats(13); return { area, x, y, z, normal: [nx, ny, nz], low, high, west, east, north, south }; });
+    const glued = Array.from({ length: grown }, () => { const [x, y, z, x2, y2, z2] = floats(6); return { x: (x + x2) / 2, y: (y + y2) / 2, z: (z + z2) / 2, long: Math.hypot(x2 - x, y2 - y, z2 - z) }; });
+    return { him, walls: wall, glued, part, room: int(1), outdoors: !!int(2), meshes, textures, at: v, triangles: nv / 3, meshOf, w: ways.w * NODE, h: ways.h * NODE, map, cells };
 }
 
 /** All that comes through a pipe. It is opened for both ways, so nobody waits for the other end; `done` says that the program has ended. */

@@ -1,0 +1,15 @@
+{
+  "says": "The wood as a kit of pieces",
+  "biome": "forest",
+  "tags": ["maze","canopy","several"],
+  "walls": [150,119,83],
+  "floors": [0],
+  "widgets": [
+    {"what":"stone sign","at":[[128,62,32,66]]},
+    {"what":"shrub","at":[[496,110,32,82]]}
+  ],
+  "decoration": [
+    {"what":"path of round stones"},
+    {"what":"stones"}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "says": "Temple ruins: cells with torches",
+  "biome": "indoor",
+  "tags": ["maze","columns"],
+  "walls": [94,64],
+  "floors": [0,16],
+  "widgets": [
+    {"what":"column with a carved foot","at":[[128,392,48,170],[240,496,16,66]]},
+    {"what":"fire bowl","at":[[384,144,64,56]]}
+  ],
+  "decoration": [
+    {"what":"torches"},
+    {"what":"cracks"}
+  ]
+}

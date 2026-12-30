@@ -1,0 +1,18 @@
+{
+  "says": "Pyramid: the maze with the round plates",
+  "biome": "indoor",
+  "tags": ["maze","several"],
+  "walls": [48],
+  "floors": [0],
+  "widgets": [
+    {"what":"gate","at":[[1024,448,32,48],[848,560,32,48],[1024,560,32,48],[1184,560,32,48],[432,496,32,48],[1472,640,32,48]],"states":["shut","open"],"wall":true}
+  ],
+  "decoration": [
+    {"what":"torches"},
+    {"what":"spiked chains"},
+    {"what":"round floor plates"}
+  ],
+  "parts": [
+    {"is":"widget","at":[[1024,448,32,48],[848,560,32,48],[1024,560,32,48],[1184,560,32,48],[432,496,32,48],[1472,640,32,48]],"why":"a gate that stands open stops nobody"}
+  ]
+}

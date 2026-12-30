@@ -1,0 +1,19 @@
+{
+  "says": "The laboratory",
+  "biome": "indoor",
+  "tags": ["hall","machines","stairs","beam","several"],
+  "walls": [144,128],
+  "floors": [0,20],
+  "widgets": [
+    {"what":"great machine with a face","at":[[176,560,96,140]],"states":["asleep","awake"]},
+    {"what":"upright pipe","at":[[352,32,16,180],[400,32,16,176],[576,32,16,176],[624,32,16,177]]},
+    {"what":"lifting beam","at":[[684,560,40,112]]},
+    {"what":"console","at":[[384,640,20,48]]}
+  ],
+  "decoration": [
+    {"what":"floor hatch","at":[[384,240,64,32],[544,240,64,32]],"states":["shut","open"]}
+  ],
+  "parts": [
+    {"is":"bone","at":[[64,768,688,48]],"why":"the rim of the southern wall"}
+  ]
+}

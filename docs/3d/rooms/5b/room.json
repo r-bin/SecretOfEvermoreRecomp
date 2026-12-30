@@ -1,0 +1,15 @@
+{
+  "says": "Where the jungle ends in sand",
+  "biome": "jungle",
+  "tags": ["canopy","cliffs","storeys"],
+  "walls": [96,48],
+  "floors": [0,48],
+  "widgets": [
+    {"what":"palm","at":[[720,176,48,48],[48,368,48,48],[176,368,48,48],[352,496,48,48]]}
+  ],
+  "decoration": [
+    {"what":"tufts"},
+    {"what":"leaves overhead"},
+    {"what":"ripples in the sand"}
+  ]
+}

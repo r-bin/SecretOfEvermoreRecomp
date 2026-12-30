@@ -1,0 +1,17 @@
+{
+  "says": "An inn and a store, two houses on one map",
+  "biome": "indoor",
+  "tags": ["several","windows"],
+  "walls": [64],
+  "floors": [0],
+  "widgets": [
+    {"what":"stacked crates","at":[[640,48,64,80],[348,52,116,72]]},
+    {"what":"barrels","at":[[464,36,48,60],[544,64,36,56]]},
+    {"what":"crate","at":[[48,64,32,32],[224,132,64,44]]},
+    {"what":"counter","at":[[32,96,80,61],[16,392,80,53]]},
+    {"what":"bed","at":[[224,348,48,32],[128,352,48,32],[128,416,48,32],[224,416,48,32]]}
+  ],
+  "decoration": [
+    {"what":"patches of light on the floor"}
+  ]
+}

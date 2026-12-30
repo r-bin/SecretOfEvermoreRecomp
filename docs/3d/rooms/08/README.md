@@ -1,0 +1,18 @@
+# 08: City square: a statue in a moat
+
+A paved square with a raised platform in a moat. A great seated beast of stone looks down its steps from the north. Columns with ram heads line the northern edge, four round trees the east, houses the west, roofs the south.
+
+**Shape.** The square and the platform are level, the moat lies below them. The town wall in the east is a wall with buttresses.
+
+**Look out for.** The statue stands on a solid block. Trees are one thing, trunk and crown. Buttresses belong to the wall. The bridges over the moat have an underside.
+
+<!-- facts: written from room.json by tools/renderer/rooms/pages.mts -->
+| | |
+|---|---|
+| Biome | [town](../../biomes.md#town); water, columns, storeys |
+| Walls end at | 96, 74, 44 |
+| Floors at | 0 |
+| Widgets | column with a ram head ×7 at 80,0; 128,0; 176,0; 496,0 …<br>great seated beast at 320,240<br>guard ×4 at 304,16; 272,320; 400,320; 368,688<br>round tree ×3 at 592,226; 592,498; 592,674 |
+| Decoration | shadows of trees |
+| Parts said by hand | bone: buttresses of the town wall |
+<!-- end of facts -->

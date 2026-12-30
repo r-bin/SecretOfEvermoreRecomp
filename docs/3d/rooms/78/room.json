@@ -1,0 +1,19 @@
+{
+  "says": "The bright castle: the entrance hall",
+  "biome": "indoor",
+  "tags": ["hall","stairs","storeys","windows","columns"],
+  "walls": [312,202,238],
+  "floors": [0,44,80,152],
+  "widgets": [
+    {"what":"curtain","at":[[80,94,32,94],[144,94,32,94],[320,94,32,94],[384,94,32,94]]},
+    {"what":"bookshelf","at":[[224,96,52,66]]},
+    {"what":"fireplace","at":[[224,384,20,20],[256,384,20,20]]},
+    {"what":"candlestick","at":[[288,400,16,44]]},
+    {"what":"suit of armour","at":[[192,462,32,50],[272,462,32,50]]}
+  ],
+  "decoration": [
+    {"what":"red carpet"},
+    {"what":"flags"},
+    {"what":"torches"}
+  ]
+}

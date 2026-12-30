@@ -1,0 +1,20 @@
+{
+  "says": "The fair in a walled yard",
+  "biome": "town",
+  "tags": ["stairs","storeys"],
+  "walls": [95,185,47],
+  "floors": [0,48],
+  "widgets": [
+    {"what":"wooden post","at":[[224,121,17,93],[241,121,7,93],[132,288,12,32],[596,288,12,32]]},
+    {"what":"wagon","at":[[95,30,110,200],[320,30,180,190],[530,30,110,200]]},
+    {"what":"stage","at":[[205,350,200,150]]}
+  ],
+  "decoration": [
+    {"what":"pennants"},
+    {"what":"straw"},
+    {"what":"shields at the gate"}
+  ],
+  "parts": [
+    {"is":"bone","at":[[736,-4,64,616],[0,0,64,580],[32,14,64,200],[704,14,64,114],[480,366,108,246],[576,366,64,114],[704,366,64,114]],"why":"the yard’s own walls"}
+  ]
+}

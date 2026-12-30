@@ -1,0 +1,17 @@
+{
+  "says": "Castle: a stair shaft and a ruined hall",
+  "biome": "indoor",
+  "tags": ["several","stairs","storeys","columns"],
+  "walls": [224,128,96],
+  "floors": [0,64,92,128],
+  "widgets": [
+    {"what":"suit of armour","at":[[112,606,32,50],[384,606,32,50],[448,606,32,50]]},
+    {"what":"heap of rubble","at":[[208,608,128,192]]},
+    {"what":"great pillar","at":[[64,672,48,176],[480,672,48,176]]}
+  ],
+  "decoration": [
+    {"what":"red carpets"},
+    {"what":"flags"},
+    {"what":"torches"}
+  ]
+}

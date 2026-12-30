@@ -1,0 +1,19 @@
+{
+  "says": "City square: a statue in a moat",
+  "biome": "town",
+  "tags": ["water","columns","storeys"],
+  "walls": [96,74,44],
+  "floors": [0],
+  "widgets": [
+    {"what":"column with a ram head","at":[[80,0,32,68],[128,0,32,68],[176,0,32,68],[496,0,32,68],[544,0,32,68],[592,0,32,68],[640,0,32,68]]},
+    {"what":"great seated beast","at":[[320,240,64,128]]},
+    {"what":"guard","at":[[304,16,32,48],[272,320,32,48],[400,320,32,48],[368,688,32,48]]},
+    {"what":"round tree","at":[[592,226,96,110],[592,498,96,110],[592,674,96,110]]}
+  ],
+  "decoration": [
+    {"what":"shadows of trees"}
+  ],
+  "parts": [
+    {"is":"bone","at":[[688,14,64,114],[688,240,64,112],[688,480,64,112],[688,734,64,114]],"why":"buttresses of the town wall"}
+  ]
+}

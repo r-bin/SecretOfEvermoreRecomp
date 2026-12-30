@@ -1,0 +1,19 @@
+{
+  "says": "The mire with the giant insect",
+  "biome": "swamp",
+  "tags": ["cliffs","storeys","giant","bones"],
+  "walls": [48,96],
+  "floors": [0,48],
+  "widgets": [
+    {"what":"giant insect","at":[[690,100,340,900]]},
+    {"what":"thicket or bones","at":[[176,176,32,48],[208,176,32,64],[400,224,48,80],[480,528,32,48],[496,736,48,48],[192,752,48,48],[1008,1056,32,48]]}
+  ],
+  "decoration": [
+    {"what":"weeds"},
+    {"what":"eggs"}
+  ],
+  "parts": [
+    {"is":"bone","at":[[0,0,96,296],[296,4,400,32],[712,4,212,8],[276,48,124,32],[0,352,64,144],[-4,516,80,244]],"why":"the higher rock"},
+    {"is":"bone","at":[[600,100,776,900]],"why":"the giant insect is a house one enters, legs and all"}
+  ]
+}

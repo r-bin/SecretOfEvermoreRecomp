@@ -1,0 +1,14 @@
+{
+  "says": "A black maze of brick",
+  "biome": "indoor",
+  "tags": ["maze","dark"],
+  "walls": [40],
+  "floors": [0],
+  "widgets": [
+    {"what":"torn pipe","at":[[1264,200,100,112]]}
+  ],
+  "decoration": [
+    {"what":"gratings"},
+    {"what":"steam"}
+  ]
+}

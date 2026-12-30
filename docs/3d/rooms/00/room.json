@@ -1,0 +1,15 @@
+{
+  "says": "Station: a hall of floor hatches between two lifting beams",
+  "biome": "indoor",
+  "tags": ["hall","beam"],
+  "walls": [96],
+  "floors": [0],
+  "widgets": [
+    {"what":"lifting beam","at":[[432,0,36,112]],"states":["on","off"]},
+    {"what":"pipes beside the south-western beam","at":[[64,988,16,20],[144,988,16,20]]},
+    {"what":"globe on a stand","at":[[352,96,32,32]]}
+  ],
+  "decoration": [
+    {"what":"floor hatch","at":[[256,464,32,32],[256,528,32,32],[256,592,32,32],[256,656,32,32]],"states":["shut","open"]}
+  ]
+}

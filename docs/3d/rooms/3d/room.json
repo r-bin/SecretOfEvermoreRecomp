@@ -1,0 +1,12 @@
+{
+  "says": "Green pipes above the lava",
+  "biome": "volcano",
+  "tags": ["pipes","maze","lava"],
+  "walls": [48,65],
+  "floors": [40,48],
+  "widgets": [],
+  "decoration": [
+    {"what":"water in the pipes"},
+    {"what":"cracks"}
+  ]
+}

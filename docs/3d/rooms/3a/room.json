@@ -1,0 +1,16 @@
+{
+  "says": "A court with a launch ring",
+  "biome": "town",
+  "tags": ["ring"],
+  "walls": [92],
+  "floors": [0],
+  "widgets": [
+    {"what":"launch ring","at":[[336,108,56,52]],"states":["asleep","awake"]}
+  ],
+  "decoration": [
+    {"what":"ornaments of the floor"}
+  ],
+  "parts": [
+    {"is":"bone","at":[[368,-2,64,114],[0,0,32,352]],"why":"the side walls’ upper ends"}
+  ]
+}

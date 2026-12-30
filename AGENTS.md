@@ -42,7 +42,7 @@ Skills are `.agents/skills/<name>/SKILL.md`, personas `.agents/agents/<name>.md`
 | run a routine as reconstructed C | `c-bindings` (also a persona, for a batch) |
 | a mod or its MesenCE twin | `mods` |
 | the 3D maps mod: geometry, light, water, speed | `maps3d` |
-| describe a room for it | `rooms-3d`, with the personas `map-separator`, `map-3d-judge`, `map-modeller`; background in `docs/3d/` |
+| describe a room for it | `rooms-3d`, with the personas `map-separator`, `map-3d-judge`, `map-modeller`; each room: `docs/3d/rooms/` |
 | find what looks wrong in 3D rooms, repair it | [docs/3d/reviewing.md](docs/3d/reviewing.md): personas `map-3d-reviewer`, `map-3d-fixer`, then a fresh one; `map-3d-tester` plays, its list: `docs/3d/bugs.md` |
 | a version | `release`; the persona `release-manager` judges it |
 

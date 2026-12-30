@@ -1,0 +1,12 @@
+{
+  "says": "A black maze with invisible walls",
+  "biome": "indoor",
+  "tags": ["flat","dark","maze"],
+  "walls": [],
+  "floors": [0],
+  "widgets": [],
+  "decoration": [
+    {"what":"patches of brick"},
+    {"what":"spiked plates"}
+  ]
+}

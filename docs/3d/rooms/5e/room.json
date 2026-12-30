@@ -1,0 +1,18 @@
+{
+  "says": "Castle: a hall on three floors",
+  "biome": "indoor",
+  "tags": ["hall","stairs","storeys","pit"],
+  "walls": [222,174],
+  "floors": [36,72,80],
+  "widgets": [
+    {"what":"chairs and candles","at":[[124,96,100,48]]},
+    {"what":"rail at the shaft","at":[[160,544,16,16],[124,624,104,32]]}
+  ],
+  "decoration": [
+    {"what":"red carpet"},
+    {"what":"torches"}
+  ],
+  "parts": [
+    {"is":"bone","at":[[0,432,32,400],[336,432,16,96],[320,528,32,304]],"why":"the hall’s side walls"}
+  ]
+}

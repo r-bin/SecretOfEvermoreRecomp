@@ -1,0 +1,16 @@
+{
+  "says": "Station: a dark store",
+  "biome": "indoor",
+  "tags": ["hall","machines","beam","dark"],
+  "walls": [96],
+  "floors": [0],
+  "widgets": [
+    {"what":"long shelf","at":[[336,400,480,48]]},
+    {"what":"vehicle","at":[[704,288,160,80]]},
+    {"what":"robot","at":[[425,150,80,50],[615,150,80,50]]},
+    {"what":"lifting beam","at":[[96,0,64,192]]}
+  ],
+  "decoration": [
+    {"what":"floor plates"}
+  ]
+}

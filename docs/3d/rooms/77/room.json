@@ -1,0 +1,22 @@
+{
+  "says": "A theatre",
+  "biome": "indoor",
+  "tags": ["hall","stairs","columns","dark"],
+  "walls": [112,56],
+  "floors": [0,48],
+  "widgets": [
+    {"what":"curtain and candlestick","at":[[128,32,68,144],[296,32,56,144]]},
+    {"what":"scenery on the stage","at":[[176,-4,132,116]]},
+    {"what":"box","at":[[368,128,20,36],[48,144,64,40]]},
+    {"what":"post of the stair","at":[[192,220,16,24],[272,220,16,24]]},
+    {"what":"barrel","at":[[336,206,32,34]]}
+  ],
+  "decoration": [
+    {"what":"purple runner"},
+    {"what":"cloths"},
+    {"what":"chequered floor"}
+  ],
+  "except": [
+    {"rule":"floors","why":"the game lets nobody walk up to the stage at 48, so the tool finds no way to it"}
+  ]
+}

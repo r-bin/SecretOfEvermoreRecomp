@@ -1,0 +1,16 @@
+{
+  "says": "Bone galleries in three storeys",
+  "biome": "scaffold",
+  "tags": ["storeys","bones","pit"],
+  "walls": [],
+  "floors": [40,0,-40],
+  "widgets": [
+    {"what":"bone path that crosses above","at":[[336,224,32,48],[144,368,176,16],[144,416,176,16]]}
+  ],
+  "decoration": [
+    {"what":"drooping ribs"}
+  ],
+  "parts": [
+    {"is":"bone","why":"the way of bones with its rims and props is the room itself"}
+  ]
+}
