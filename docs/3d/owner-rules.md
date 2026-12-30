@@ -125,6 +125,14 @@ What the owner asked of every room when the polish round began ([polish.md](poli
 | The makers' test map `0x15` is flat; its yellow marks shine and do not smoke | `Sparks` in [world §4](../renderer/world.md) |
 | The pyramid is a stepped pyramid with plateaus; its cracks are paint. The light yellow ground before it is flat; the tiny pyramids are real ones | `0x06`, [props.md](../renderer/props.md) |
 | The arena `0x1D` has a trench with burning fire round the fighting ground, no bump; its pillars are cylinders; the heads in the front rows are flat planes | `0x1D`, panels |
+| **The arena's fire has depth** (2026-12-30, `0x1D`): the trench goes down, one fence close to the ring and one far at the back, the flames a layer of their own between the two. The fire is a very bright light: fence, pillar and Boy throw shadows from it. The pillars are good | `0x1D`, [light.md](../renderer/light.md) |
+| Of the audience in the south only the heads stand up like sprites, not their seats (2026-12-30) | `0x1D` |
+| **The holding room** (2026-12-30, `0x1E`): the bright bricks are a bench of blocks, each 1 x 1 x 1 tile; 1 x 1 x 3 and 1 x 1 x 1 together make an L. The corners in the southwest and southeast have that bench too | `0x1E` |
+| `0x1E`: the western wall has a wall's pattern, no drawn-out beams; mesh and collision are the same line, and no wall stands before the Boy where 2D shows him | `0x1E` |
+| `0x1E`: the armour in the south stands on the ground, also when it can then hardly be seen; the same in the hidden room. Its gourd is a widget | `0x1E` |
+| **A hidden passage hides whoever walks in it, as in 2D.** Its entrance may be hinted at in the wall, as an opening (2026-12-30, `0x1E`) | `0x1E`, [tunnels.md](tunnels.md) |
+| **The throne room** (2026-12-30, `0x4D`): the banners hang inside, before the windows, not outside. The white houses go on behind the windows, so that one never looks past them (above all in the west). No painted reflection on the floor: the floor itself reflects | `0x4D`, [water.md](../renderer/water.md) |
+| `0x4D`: the red cloth at the left and right border is a curtain in the foreground, not the side of the room (2026-12-30) | `0x4D` |
 | Pillars are bodies, what decorates them is a flat plane before them | `0x1C`, `0x2B`, panels |
 | Walls look alike from all sides | `0x0C` |
 | The ravine `0x4F` is deep and steep; the holes in `0x2F` are cuts of 90°; its dry grass stands up flat | [terraces.md](../renderer/terraces.md), [props.md](../renderer/props.md) |

@@ -69,6 +69,7 @@ G1's states come from the no-input run, so a row only other play reaches is unpr
 | Which bindings break a replay | `node tools/compare/bindings-proof.mts bisect <rom> [--replay 02-new-game-to-flowers] [--names a,b]` |
 | Each row's C against the ROM's code from recorded and random entry states | `node tools/compare/probes/bind-check.mts <rom> [name ...] [--max N] [--fuzz N]` |
 | Mutation controls (the C's WRAM writes dropped, A flipped: must be caught) | `node tools/compare/bindings-proof.mts mutate <rom> [--replay ...]` |
+| Whether the game survives varied input (a yield at any instruction), with or without mods | `node tools/compare/probes/soak.mts <exe> <rom> <save state> [--seeds 1,2,3] [--mods <state.toml>]` |
 | Where one row parts the run, without MesenCE: the first NMI, its clock and the bytes | `node tools/compare/probes/bindings-part.mts <rom> <replay.mmo> none <name> [--to <nmi>]` |
 | A build other than `build/` (the small pack needs no regen: minutes, not 20) | `--exe out/build-small/SecretOfEvermoreSNESRecomp` for `bindings-proof`, `run-stats`, `bindings-part` |
 | Real entry states for G1 and bind-check from a replay in sync (menus, fights: the no-input run has none; `--from <frame>`: the state in which a replay parts) | `node tools/compare/probes/capture-states.mts <rom> <replay.mmo> --entries <file> --out <everscript>/out/c-to-rom/states` |

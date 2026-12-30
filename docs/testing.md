@@ -53,6 +53,16 @@ The `recorded` tests need no MesenCE: `tests/recorded/<replay>.crc` holds MesenC
 `SOE_HLE_MUTATE=1` corrupts the C bindings' results: a control that the test does fail on a wrong game. One control per
 binding, and the bisect of a set of bindings that breaks a replay: `tools/compare/bindings-proof.mts` (skill `c-bindings`).
 
+## Random walks
+
+```sh
+node tools/compare/probes/soak.mts <game executable> <rom> <save state> --seeds 1,2,3 [--mods <state.toml>]     # about 30 s a walk
+```
+
+A replay plays the same input at the same clock every time. A fault that needs a slice to end at one certain instruction (the desert that froze,
+[bugs-and-todos.md](bugs-and-todos.md) §2) shows only when the input varies. Each walk is repeatable by its seed; after a change to `call_rom` or the
+returns in `src/soe_bindings.c`, walk in a few rooms.
+
 ## Each bound routine against the ROM's code
 
 ```sh

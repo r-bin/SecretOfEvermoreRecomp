@@ -4,6 +4,7 @@ One section per release, newest first; the release page shows it. `VERSION` name
 
 ## 0.1.1
 
+- **The game no longer freezes while a script calculates.** Rarely, all characters stopped for good while the picture went on; seen in the desert (`0x1B`) with *Whole room alive* on.
 - **3D maps: the title, the river and the waterfall have depth.** The last four pictures that were shown flat (`0x50` `0x53` `0x61` `0x6A`) are in 3D: pipes and towers on the title, a cliff with trees before the river, rocks and an arch over the fall.
 - **3D maps: bridges and tunnels, and rooms that change.** Whoever walks below a bridge or a rock keeps his own floor and no longer leaps onto the roof for a step; a dot of him shows only where something really stands before him.
   When a wall breaks, a gate opens or a rock sinks, the ground takes the wall's place at once instead of leaving a hump, and a room looks the same for whoever comes back to it: a paved court no longer stands in folds,

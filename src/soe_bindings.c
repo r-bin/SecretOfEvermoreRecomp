@@ -212,6 +212,12 @@ static RecompReturn leave_rts(CpuState *cpu) {
         return interp_bridge_lle_yield_unwind(cpu, (uint32_t)cpu->PB << 16 | rpc);
     return RECOMP_RETURN_NORMAL;
 }
+/* A byte of the ROM, -1 where the address is none of it. */
+static int rom_byte(uint8_t bank, uint16_t addr) {
+    if (!(bank & 0x40) && !(addr & 0x8000)) return -1;
+    if ((bank & 0x3F) >= 0x30) return -1;
+    return g_rom[(uint32_t)(bank & 0x3F) << 16 | addr];
+}
 #ifdef SOE_RECONSTRUCTED_C
 /* The generic helper returns RECOMP_RETURN_NORMAL to the host code that called it, which is right only when the frame
  * its RTL/RTS pops is that call's: pushed by a JSL/JSR to this routine (the bytes before the return address), or the
@@ -223,14 +229,14 @@ static RecompReturn leave_rts(CpuState *cpu) {
 static uint32_t s_tail_s = ~0u;
 enum { TAIL_NEST = 24 };
 static unsigned s_tail_depth;           /* tails run as C inside one another */
-static bool return_paired(const CpuState *cpu, uint16_t s0, bool rtl, uint16_t entry) {
+static bool return_paired(uint8_t pb, uint16_t s0, bool rtl, uint16_t entry) {
     if (s0 == s_tail_s) return true;
     const uint16_t ret = (uint16_t)(g_ram[(uint16_t)(s0 + 1)] | g_ram[(uint16_t)(s0 + 2)] << 8);   /* the call's last byte */
-    const uint32_t bank = rtl ? (uint32_t)g_ram[(uint16_t)(s0 + 3)] << 16 : (uint32_t)cpu->PB << 16;
-    const uint32_t op = bank | (uint16_t)(ret - (rtl ? 3 : 2));
-    const uint8_t code = soe_bus_rom8(op);
-    const uint16_t target = (uint16_t)(soe_bus_rom8((op + 1) & 0xFFFFFFu) | soe_bus_rom8((op + 2) & 0xFFFFFFu) << 8);
-    if (rtl ? code == 0x22 && target == entry : (code == 0x20 && target == entry) || code == 0xFC) return true;
+    const uint8_t bank = rtl ? g_ram[(uint16_t)(s0 + 3)] : pb;
+    const uint16_t op = (uint16_t)(ret - (rtl ? 3 : 2));
+    const int code = rom_byte(bank, op);   /* operands may lie here instead of a return address: any three bytes */
+    const bool here = rom_byte(bank, (uint16_t)(op + 1)) == (entry & 0xFF) && rom_byte(bank, (uint16_t)(op + 2)) == entry >> 8;
+    if (rtl ? code == 0x22 && here : (code == 0x20 && here) || code == 0xFC) return true;
     uint16_t es; uint8_t hrv; int tail;   /* the compiled frame right under this helper's wrapper */
     if (g_recomp_stack_top >= 2 && cpu_entry_frame(g_recomp_stack_top - 2, &es, &hrv, &tail)) return es == s0;
     return true;                          /* under the interpreter: leave_rtl's own checks, as before */
@@ -293,11 +299,6 @@ static bool fits_more(uint64_t master) {
  * Otherwise the slot stays empty, as before. Which tier runs an instruction does not change the run.
  */
 extern const char *g_recomp_stack[];   /* common_cpu_infra.c: the recomp stack's names */
-static int rom_byte(uint8_t bank, uint16_t addr) {
-    if (!(bank & 0x40) && !(addr & 0x8000)) return -1;
-    if ((bank & 0x3F) >= 0x30) return -1;
-    return g_rom[(uint32_t)(bank & 0x3F) << 16 | addr];
-}
 /* The return frame at entry_s + 1 is the one a JSL (JSR) to this routine left, and the caller said so. */
 static bool called_here(const CpuState *cpu, uint16_t entry_s, uint32_t entry24) {
     const uint8_t hrv = cpu->host_return_valid;
@@ -1630,7 +1631,7 @@ static uint32_t leaf_bound(int which, uint32_t bound) {
 /* seg_start, seg_max: the C's longest stretch on the master clock between its entry, its calls and its return, I/O
  * included. That is what `bound` must cover: the admission covers the stretch to the first call, and after each call
  * the C goes on only when its bound fits again. */
-typedef struct { jmp_buf jb; CpuState *cpu; int which; uint32_t bound; RecompReturn ret; bool in_call, rtl; uint64_t seg_start, seg_max; const soe_regs_t *regs; } CRun;
+typedef struct { jmp_buf jb; CpuState *cpu; int which; uint32_t bound; RecompReturn ret; bool in_call, rtl; uint16_t entry; uint8_t pb; uint64_t seg_start, seg_max; const soe_regs_t *regs; } CRun;
 static void segment_end(CRun *run) {
     const uint64_t seg = run->cpu->master_cycles - run->seg_start;
     if (seg > run->seg_max) run->seg_max = seg;
@@ -1700,10 +1701,13 @@ static void call_rom(uint32_t target, soe_regs r) {
     /* A tail to a bound routine, on the frame this routine was entered with: its C runs now and returns for this one, instead of
      * the ROM code from there on (an entity's behaviour, reached by JMP (abs,x); 2026-12-24). A decoder whose handlers jump on to the
      * next one ($8C:CA33, a tail per symbol) would nest on the host's stack without end: past TAIL_NEST the scheduler takes it up at
-     * the target, where that row's C starts afresh. */
+     * the target, where that row's C starts afresh. Only where that frame holds a return address: a sub-op of the script evaluator
+     * ($8C:EA43) is itself jumped to, with two operands (4 bytes) on top of its caller's frame. Run as a call there, the target pulled
+     * them and returned past everybody: the scheduler gave the slice up and the game froze (the desert, 2026-12-30). */
     unsigned back_frame;
     const uint32_t to24 = ((uint32_t)cpu->PB << 16 & 0xC00000u) | (target & 0x3FFFFFu);
-    if (frame == 0 && !(s_tail_depth >= TAIL_NEST && interp_bridge_in_lle_scheduler()) && soe_cost_tail_frame(&back_frame) && cpu_dispatch_has_entry(cpu, to24)) {
+    if (frame == 0 && !(s_tail_depth >= TAIL_NEST && interp_bridge_in_lle_scheduler()) && soe_cost_tail_frame(&back_frame)
+        && (back_frame || return_paired(run->pb, cpu->S, run->rtl, run->entry)) && cpu_dispatch_has_entry(cpu, to24)) {
         if (!back_frame) back_frame = run->rtl ? 3 : 2;
         const uint32_t outer_tail = s_tail_s;
         const uint8_t pb = cpu->PB;
@@ -2035,7 +2039,7 @@ static RecompReturn hle_leaf(CpuState *cpu, int which, const Leaf *leaf, void (*
     if (why < 0 && on && !admit) s_bind[which].why[5]++;
     if (g_soe_bind_check == 2 && !g_soe_bind_check_admitted) g_soe_bind_check_admitted = admit ? 1 : 2 + (why < 0 ? 5 : why);
     if (admit) {
-        CRun run = { .cpu = cpu, .which = which, .bound = l->bound, .rtl = l->rtl };
+        CRun run = { .cpu = cpu, .which = which, .bound = l->bound, .rtl = l->rtl, .entry = l->entry, .pb = cpu->PB };
         const uint8_t entry_pb = cpu->PB;         /* a call from another bank's C leaves cpu->PB there */
         const uint16_t entry_s = cpu->S;          /* a call leaves cpu->S where the C's pushes put it: S at the RTL is this */
         CRun *outer = s_run;
@@ -2067,7 +2071,7 @@ static RecompReturn hle_leaf(CpuState *cpu, int which, const Leaf *leaf, void (*
             t.moved_s |= t.s != entry_s || (op == 0x6B) != l->rtl;
         }
         if (t.moved_s) leave_by_rom_return(&run, &r, "return on a moved stack");   /* does not return */
-        if (!t.done && !return_paired(cpu, entry_s, l->rtl, l->entry)) leave_by_rom_return(&run, &r, "return not to its host caller");
+        if (!t.done && !return_paired(entry_pb, entry_s, l->rtl, l->entry)) leave_by_rom_return(&run, &r, "return not to its host caller");
         soe_cost_end(&t);
         s_run = outer;
         if (s_bind[which].mutate) {               /* keep the stack page below S: what the asm's pushes leave there */
