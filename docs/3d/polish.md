@@ -19,10 +19,22 @@ ceiling outside. Every tile is tagged as what it is; decoration and widgets can 
 | S5 | The flat pictures `0x50` `0x53` `0x61` `0x6A` in 3D | open |
 | S6 | The [library](library/README.md) of widgets and decoration | **first list done** 2026-12-30: 203 widgets, 103 kinds of decoration, each looked at in its room. What the rounds find comes on top |
 
+## The owner's eyes
+
+Handed to the owner on 2026-12-30; an answer goes into [owner-rules.md](owner-rules.md) and is struck off here.
+
+| | Where | Question | What waits for it |
+|---|---|---|---|
+| O1 | `0x38`, `0x33` | How high is a thicket? Today at most 10 dots, because bigger ones once bulged; the finished room wants everything raised | `kBed`, `kBedMost`; `0x38` `0x33` `0x5C` `0x26` `0x36` |
+| O2 | `0x17` | Is this a 10? The only 5 the repairers ever gave | the measure for all other rooms |
+| O3 | `0x3E`, `0x3D` | Round pipes, and at a crossing the lower one dives below the other | all rooms with pipes |
+| O4 | `0x0A` `0x1D` `0x1E` `0x4C` `0x06` `0x0B` `0x1B` `0x4D` | Are the faults named on 2026-12-28 gone? | whether these rooms only need polish |
+| O5 | `0x33`, `0x25` | Widgets hidden: does the hut go too, or does it stay like a house? | the parts of all huts |
+
 ## Rooms
 
 *Before* is the tool's count on 2026-12-30: faults A / B, broken rules of the biome. *Reviewed*, *repaired*, *works*: by an agent that did not repair it. A room **works** only when a fresh
-reviewer says so.
+reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 
 ### Act 0: Podunk
 
@@ -30,22 +42,22 @@ reviewer says so.
 |---|---|---|---|---|---|---|
 | `0x15` | The makers’ test map | 0 / 0 | – | – | – | |
 | `0x61` | A still picture | – | – | – | – | |
-| `0x31` | The street of the first scene | 4 / 5; square carried apart | – | – | – | |
-| `0x02` | The mansion’s front, years before | 14 / 12; square carried stands | – | – | – | |
-| `0x32` | The same street years later | 1 / 4; square stands | – | – | – | |
-| `0x03` | The mansion’s front, years later | 12 / 12; upright square carried | – | – | – | |
+| `0x31` | The street of the first scene | 4 / 5; square carried apart | no, 3 / 3 | – | – | black corners beside the first and last house; bushes sink out of the picture; the cinema’s board is bleached |
+| `0x02` | The mansion’s front, years before | 14 / 12; square carried stands | no, 2 / 2 | – | – | the upper front half as bright as in 2D; the rail beside the cage; the house has no back |
+| `0x32` | The same street years later | 1 / 4; square stands | no, 3 / 4 | – | – | the head of the parking meter is drawn back to the wall |
+| `0x03` | The mansion’s front, years later | 12 / 12; upright square carried | no, 2 / 2 | – | – | the upper front a third as bright; the rail; bushes missing, thickets torn |
 
 ### Act 1: the jungle, the volcano
 
 | Room | What it is | Before | Reviewed | Repaired | Works | What is left |
 |---|---|---|---|---|---|---|
-| `0x38` | The jungle’s maze of thickets | 2 / 14 | – | – | – | |
-| `0x33` | A hut in the jungle | 1 / 1 | – | – | – | |
-| `0x34` | Inside the hut | – | – | – | – | |
-| `0x5C` | The raptors’ clearing | 0 / 5 | – | – | – | |
-| `0x25` | The village | 13 / 32; cliffs even canopy | – | – | – | |
-| `0x51` | Inside nine huts | 12 / 39; there | – | – | – | |
-| `0x26` | A small clearing with three gourds | 0 / 1; canopy | – | – | – | |
+| `0x38` | The jungle’s maze of thickets | 2 / 14 | no, 2 / 4 | – | – | thickets and rooty banks nearly flat; weeds flat; crowns of palms |
+| `0x33` | A hut in the jungle | 1 / 1 | no, 3 / 4 | – | – | hidden widgets leave the hut’s door; stripes under the flowers; thickets flat |
+| `0x34` | Inside the hut | – | no, 3 / 4 | – | – | the northern wall 76 high, the others 32 |
+| `0x5C` | The raptors’ clearing | 0 / 5 | no, 3 / 4 | – | – | a weed becomes a wedge when the fight shuts the way out; thickets flat |
+| `0x25` | The village | 13 / 32; cliffs even canopy | no, 2 / 3 | – | – | the ledge of rock at 540..700,430..535 looks like plain ground |
+| `0x51` | Inside nine huts | 12 / 39; there | no, 2 / 2 | – | – | nine huts: straight northern front, black gap, slabs instead of a round wall |
+| `0x26` | A small clearing with three gourds | 0 / 1; canopy | no, 3 / 3 | – | – | leaves missing round the southern gourd, 96,208 |
 | `0x5B` | Where the jungle ends in sand | 3 / 6; cliffs carried | – | – | – | |
 | `0x59` | The canyon with sand pits | 3 / 17; cliffs carried | – | – | – | |
 | `0x67` | The mire with the giant insect | 11 / 36; even carried | – | – | – | |
@@ -183,6 +195,7 @@ reviewer says so.
 
 - 2026-12-30: rooms can be tried without a build (`SOE_MAPS3D_SHAPES`), so that several fixers work at once.
 - 2026-12-30: the owner on `0x6B`: rock that fades to black is a ravine, both sides one level. Told to everybody at work; the rule for lying cliffs (S4) has to tell the two apart.
+- 2026-12-30: act 0 and seven rooms of the jungle reviewed: none works yet. What they share: thickets lie flat (O1), light too dark on tall fronts and too bright on lit signs, bushes at the lower edge sink out of the picture, plugs under hidden parts take a neighbour’s window.
 
 ## Next
 
