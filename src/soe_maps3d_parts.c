@@ -273,6 +273,7 @@ static void Name(const M3dWorld *w, M3dModel *m)
                 *part = kM3dBone;
                 if (sheet && w->apart) *part = kM3dRoofs;      /* leaves that scroll by themselves hang over all of it, whatever their graphics are elsewhere */
                 else if (mesh->texture < 2 && at >= 0 && s.node[sheet][at]) *part = s.node[sheet][at];
+                else if (mesh->texture < 2 && at >= 0 && w->outdoors && !w->described && w->says[sheet][CellOf(w, at)] == kSaysWall && (!sheet || w->cover[at])) ;      /* a cliff in the shade of something: the shade alone adorns */
                 else {      /* the side of a thing, or where the sheet climbs up to it: the upper corners lie on that thing's border. A wall behind a crown is none of its sides */
                     const M3dVertex *top = v[0].y >= v[1].y && v[0].y >= v[2].y ? v : v[1].y >= v[2].y ? v + 1 : v + 2;
                     const float low = fminf(v[0].y, fminf(v[1].y, v[2].y));

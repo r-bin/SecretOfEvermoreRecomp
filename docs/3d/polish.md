@@ -15,7 +15,7 @@ ceiling outside. Every tile is tagged as what it is; decoration and widgets can 
 | S1 | Tags from the words in [tiles/](tiles/README.md) and not from a guess: a wall's foot and stairs were told as decoration | **done** 2026-12-30 ([bones.md](../renderer/bones.md), *The parts of a room*); the shape of all rooms is unchanged. Wrong words show as `part` |
 | S2 | New measures `part` and `border` in `review.mts` | **done** 2026-12-30 (`review/tiles.mts`, `review/border.mts`) |
 | S3 | Decoration and widgets hidden: plain ground in its own paint, measured | **done** 2026-12-30 (rule `bare`: a grey plug is told). Left: the bed below flowers in a thicket is drawn out ([bug 6](bugs.md)) |
-| S4 | Rock faces and waterfalls that lie flat in 25 rooms ([bug 171](bugs.md)), painted wall sides on top of walls (172) | open |
+| S4 | Rock faces and waterfalls that lie flat in 25 rooms ([bug 171](bugs.md)), painted wall sides on top of walls (172) | **the general part done** 2026-12-30: outdoors, rock rises as high as it is drawn (`0x2F`, `0x04`), rock that fades to black falls (`0x4F`, `0x05`; new rule `ravine`). Left: rooms whose own lines hold the rock flat (`0x07` `0x13` `0x19` `0x1F` `0x40` `0x65` `0x76` `0x6B`): each needs its fixer |
 | S5 | The flat pictures `0x50` `0x53` `0x61` `0x6A` in 3D | **done** 2026-12-30: faces by hand, `flat` 0.00 % in all four; small things left in the tables |
 | S6 | The [library](library/README.md) of widgets and decoration | **first list done** 2026-12-30: 203 widgets, 103 kinds of decoration, each looked at in its room. What the rounds find comes on top |
 
@@ -28,8 +28,8 @@ Handed to the owner on 2026-12-30; an answer goes into [owner-rules.md](owner-ru
 | O1 | `0x38`, `0x33` | How high is a thicket? | **Answered 2026-12-30:** it pops out clearly, brown roots are its raised edge, big leaves like sprites ([owner-rules.md](owner-rules.md)). Repair open |
 | O2 | `0x17` | Is this a 10? | **Answered 2026-12-30:** 8 to 9; four things to the 10 (owner-rules). Repair open |
 | O3 | `0x3E`, `0x3D` | Pipes and their crossings | **Answered 2026-12-30:** crossings look awful: straight through instead of below; whole pipes hollow; the double pipe looks weird. Repair open |
-| O4 | `0x0A` `0x1D` `0x1E` `0x4C` `0x06` `0x0B` `0x1B` `0x4D` | Are the faults named on 2026-12-28 gone? | whether these rooms only need polish |
-| O5 | `0x33`, `0x25` | Widgets hidden: does the hut go too, or does it stay like a house? | the parts of all huts |
+| O4 | `0x0A` `0x1D` `0x1E` `0x4C` `0x06` `0x0B` `0x1B` `0x4D` | Are the faults named on 2026-12-28 gone? | Too vague for the owner: asked again with pictures and one question each |
+| O5 | `0x33`, `0x25` | Widgets hidden: does the hut go too? | **Answered 2026-12-30:** yes, all of it, with its doorway’s dark and its shadow; what stays today belongs to the hut. Repair open |
 | O6 | `0x3F` | A southern wall as high as the northern would hide a strip of lava that 2D shows. The wall, or the lava? | the caves of the volcano |
 
 ## Rooms
@@ -195,12 +195,13 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 - 2026-12-30: S1, S2, S3 and the first library. Parts go by the words in tiles/; new measures `part`, `border`, `bare`. Words of `0x02` and `0x03` were swapped, of `0x56` wrong: corrected.
 
 - 2026-12-30: rooms can be tried without a build (`SOE_MAPS3D_SHAPES`), so that several fixers work at once.
-- 2026-12-30: the owner on `0x6B`: rock that fades to black is a ravine, both sides one level. Told to everybody at work; the rule for lying cliffs (S4) has to tell the two apart.
+- 2026-12-30: the owner on `0x4F`: rock that fades to black is a ravine, both sides one level. Told to everybody at work; the rule for lying cliffs (S4) has to tell the two apart.
 - 2026-12-30: act 0 and seven rooms of the jungle reviewed: none works yet. What they share: thickets lie flat (O1), light too dark on tall fronts and too bright on lit signs, bushes at the lower edge sink out of the picture, plugs under hidden parts take a neighbour’s window.
 - 2026-12-30: thirteen more rooms (rocks, mire, volcano, pipes) reviewed: `0x52` works in the game’s frame, the others not. Shared: caves have no southern wall, side walls do not take the northern one’s pattern, bank and water on one level (`0x01` has it right), a widget takes its square of ground along.
 - 2026-12-30: act 1 is reviewed but for its flat picture. The owner on `0x38`, `0x17`, `0x3D` and `0x3E`: see O1 to O3.
 - 2026-12-30: `lab.mts build` had left the reconstructed C as old as the lab: `0x17` aborted at 440,545, repaired in the game since 12-28. It joins now.
 - 2026-12-30: the four still pictures are 3D: a sky, a river with its cliff and trees, the title, the waterfall. Compared with 2D frame by frame in their scenes.
+- 2026-12-30: S4 in: replays 01 and 02 as before, plain and in 3D; `flat` at most 0.34 % in eight rooms. The near wall of a ravine shows a strip of lit rock where 2D is black: still to be darkened.
 
 ## Next
 

@@ -317,6 +317,13 @@ int M3dShapePartly(int room)
     return 0;
 }
 
+int M3dShapeKnown(int room)
+{
+    LinkLines();
+    for (size_t k = 0; k < s_space.saids; k++) if (s_space.said[k].room == room) return 1;
+    return 0;
+}
+
 int M3dShapeRoom(M3dWorld *w, int room)
 {
     LinkLines();

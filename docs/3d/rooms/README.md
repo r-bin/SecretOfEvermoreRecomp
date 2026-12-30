@@ -17,7 +17,7 @@ What a biome and a tag ask for: [biomes.md](../biomes.md). The room as one pictu
 | [`02`](02/README.md) | The mansion’s front, years before | town | stairs garden night | 516 350 | 0 64 |
 | [`03`](03/README.md) | The mansion’s front, years later | town | stairs garden | 506 350 | 0 64 |
 | [`04`](04/README.md) | A paved place above the sea, with a launch ring | coast | cliffs water canopy ring | 128 95 | 0 |
-| [`05`](05/README.md) | Autumn undergrowth between a cliff and the sea | forest | cliffs water cave | 78 | 0 80 |
+| [`05`](05/README.md) | Autumn undergrowth between a ravine and the sea | forest | pit water |  | 0 |
 | [`06`](06/README.md) | A great stepped pyramid in a lake | desert | water stairs storeys cliffs | 96 176 | 0 100 176 |
 | [`07`](07/README.md) | A river between a wood and grey rock | forest | water cliffs bridge | 48 | 0 |
 | [`08`](08/README.md) | City square: a statue in a moat | town | water columns storeys | 96 74 44 | 0 |

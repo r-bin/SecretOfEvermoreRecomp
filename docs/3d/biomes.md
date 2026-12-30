@@ -173,9 +173,9 @@ The makers’ own test. Nature.
 | stairs | floors joined by stairs or ramps | `stairs` |  | 34 |
 | storeys | two floors or more, one above or beside the other | `storeys` `floors` |  | 34 |
 | tower | far higher than wide |  |  | 4 |
-| cliffs | rock faces | `cliffs` `height` `relief` | `inclines` | 25 |
-| cave | a cave in it, or caves only |  |  | 6 |
-| pit | holes, a shaft or a chasm | `pit` |  | 11 |
+| cliffs | rock faces | `cliffs` `height` `relief` | `inclines` | 24 |
+| cave | a cave in it, or caves only |  |  | 5 |
+| pit | holes, a shaft or a chasm | `pit` |  | 12 |
 | canopy | leaves or crowns overhead | `canopy` |  | 19 |
 | parallax | something far away that moves slower | `parallax` |  | 5 |
 | endless | the map starts over at its borders | `endless` | `relief` | 1 |

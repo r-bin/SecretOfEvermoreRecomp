@@ -11,6 +11,7 @@ import { pointAt, see, side } from '../tools/renderer/review/see.mts';
 import { batches, broken, changesOf, statesOf, toggle, type Change, type Decoded } from '../tools/renderer/review/objects.mts';
 import { STEP, behind, closed as shutFor, crossings, enter, everywhere, flood as onPlanes, form, passes, type Crossing } from '../tools/renderer/review/planes.mts';
 import { borders } from '../tools/renderer/review/border.mts';
+import { ravines } from '../tools/renderer/review/ravine.mts';
 import { asked, canopies, marked, mistagged, otherwise, plugs, type Book } from '../tools/renderer/review/tiles.mts';
 import { plumb, tunnels, type Measured } from '../tools/renderer/review/tunnels.mts';
 import type { Entry } from '../tools/renderer/tiles/book.mts';
@@ -216,6 +217,26 @@ test('a wall that lies is told, in one finding for all of its cells; one that st
     const two = otherwise(b, lies.filter(c => c.x !== 48), book); assert.equal(two.length, 1); assert.match(two[0].says, /5 of 5 .*in 1 more places: 64,0/); assert.equal(two[0].severity, 'C');
     assert.equal(otherwise(b, lies, new Map([entry(1, { form: 'bank' })]))[0].severity, 'C', 'a bank is drawn in many ways'); assert.equal(otherwise(b, lies.map(c => ({ ...c, form: [0, 1, 0, 0] as Cell['form'] })), new Map([entry(1, { form: 'round' })])).length, 0, 'a statue may be a flat piece that stands');
     assert.equal(otherwise(b, lies.map(c => ({ ...c, form: [0, 1, 0, 0] as Cell['form'] })), book).length, 0); assert.equal(otherwise(b, lies, book, new Set(['00000001'])).length, 0);
+});
+test('a face that looks east stands where it climbs sideways, and lies where it is as high as the top beside it', () => {
+    const cells = (form: Cell['form']): Cell[] => [0, 16, 32, 48, 64, 80].map(x => ({ x, y: 0, layer: 0, tile: '00000001', form })), b = { cells: { w: 8, h: 1 } }, told = (form: Cell['form'], looks?: Entry['looks']): number => otherwise(b, cells(form), new Map([entry(1, { looks })])).length;
+    assert.deepEqual([told([1, 0, 0, 1], 'w'), told([1, 0, 0, 0], 'w'), told([1, 0, 0, 1])], [0, 1, 1]);
+});
+test('rock that fades to black is a ravine: it falls, and the ground on both sides is one level', () => {
+    const book: Book = new Map([entry(9, { is: 'ground', form: 'cliff', use: 'wall', material: 'rock' })]);
+    // The rock is painted from row 96 to 160, black down to 172, then lit ground.
+    const pic = (foot: number): Uint32Array => Uint32Array.from({ length: W * H }, (_, i) => { const y = Math.floor(i / W), v = y < 96 || y >= 172 ? 90 : y < 160 ? Math.round(70 + (foot - 70) * (y - 96) / 64) : foot; return (0xFF000000 | v << 16 | v << 8 | v) >>> 0; });
+    const room = (r: Room, foot = 4): Finding[] => {
+        const b = r.body();
+        b.cells.hash[0].fill(EMPTY), b.cells.hash[1].fill(1);
+        for (let y = 6; y < 10; y++) for (let x = 0; x < b.cells.w; x++) b.cells.hash[1][y * b.cells.w + x] = 9;
+        return ravines(b, pic(foot), book);
+    };
+    const wall = (): Room => new Room(true).level4(0, 0, 0, W, 160, 64).front(0, 0, W, 160, 0, 64).level4(0, 0, 160, W, H, 0), falls = (): Room => new Room(true).level4(0, 0, 0, W, 96, 0).front(0, 0, W, 96, -64, 0).level4(0, 0, 160, W, H, 0);
+    const [f, ...more] = room(wall());
+    assert.equal(more.length, 0); assert.deepEqual([f?.rule, f?.severity, f?.at[0], f?.at[2]], ['ravine', 'A', 0, W]); assert.match(f.says, /stands 6\d above the ground beside it/);
+    assert.equal(room(falls()).length, 0, 'the far side of a ravine');
+    assert.equal(room(wall(), 60).length, 0, 'a cliff that ends on lit ground rises');
 });
 test('leaves over a way hang a head above it, or they are told', () => {
     const book: Book = new Map([entry(9, { is: 'canopy', form: 'hang' })]), room = (high: number, drifts = false): Finding[] => {

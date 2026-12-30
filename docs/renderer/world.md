@@ -42,8 +42,9 @@ the Boy stands on.
 | Class | Shape |
 |---|---|
 | Floor, stairs, liquid, decoration | on its level |
-| Blocked, outdoors, but the same tile is walked on in three or more places | level: a beach that ends at the sea is no wall. Beside water the colours of walked ground are enough (`Trodden`) |
+| Blocked, outdoors, but the same tile is walked on in three or more places | level: a beach that ends at the sea is no wall. Beside water the colours of walked ground are enough (`Trodden`). What [docs/3d/tiles/](../3d/tiles/README.md) calls a wall or a cliff is never ground, unless somebody described the room |
 | Blocked, on BG2 | a wall seen from the south rises 1 px per px from its foot, up to 96 px (leaves: 40). Its other sides are steep: 3 px per px indoors, 1.5 on rocks outdoors, 1 on leaves. Between a high floor and a low one south of it: the wall that carries the high one |
+| The same outdoors where the graphic says cliff or wall (`CliffAt`) | as high as it is drawn, up to 512 px: a cliff's rows are its height. Cut at 96 its upper part lay on it like a carpet (`0x2F`). So a cliff ends on lit ground. Rock that fades to black has no foot one could see: it falls, by a line (`Edge`, `Gap`: [terraces.md](terraces.md)), and both sides are one level. The review's rule `ravine` tells rock that fades and rises |
 | Large black areas (`FindBehind`) | outdoors as high as the wall in front of them. Indoors level: raised they show nothing more and hide the floor behind them |
 | The rim where a floor ends towards us or beside us, then black (`OpenFront`) | level with the floor. A rim's cells hold the colour of the black (`M3dRims`); a post, a candlestick or a chest on the edge has none of it and stands |
 | A wall that ends over the black (`StandOverBlack`) | stands there, as on a floor |
@@ -123,7 +124,7 @@ cheaper than a real description. Such a line never changes a room that has a sha
 
 | Kind | Meaning |
 |---|---|
-| `Tall` | walls go up to that many pixels instead of 96 |
+| `Tall` | walls go up to that many pixels instead of 96, cliffs outdoors too |
 | `Drop` | what blocks the way is a hole: it falls that deep below the floor's edge |
 | `Flat` | level ground at that height, whatever blocks the way. With `colours`: only where BG1 has these palettes (the gutters of `0x79`, floors between the blocks of a `Hall`) |
 | `Low` | it lies that far below the floor: a swamp. With `colours`: only what has these palettes, a pit with upright edges ([terraces.md](terraces.md)) |

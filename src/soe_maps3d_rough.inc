@@ -592,21 +592,13 @@
 { 0x4F, kRoughLevel, 320, 10, 0, 0, 96 },
 { 0x4F, kRoughLevel, 300, 230, 0, 0, 96 },
 { 0x4F, kRoughLevel, 300, 610, 0, 0, 0 },
-{ 0x4F, kRoughLevel, 460, 370, 0, 0, 112 },   /* the eastern ledge: its cliff down to the beach is drawn 110 rows tall. At 144 it hung over and broke down in steps */
+{ 0x4F, kRoughLevel, 460, 370, 0, 0, 96 },   /* the ledge with the two pots is as high as the terrace; a ravine lies between them (kRoughGap below) */
 { 0x4F, kRoughFlat, 200, 144, 440, 192, 96 },
 { 0x4F, kRoughFlat, 144, 256, 288, 400, 96 },
 { 0x4F, kRoughSide, 8, 56, 72, 120, 0 },
 { 0x4F, kRoughFlat, 272, 272, 312, 304, 96 },   /* under a flower */
-{ 0x4F, kRoughFlat, 416, 272, 456, 280, 100 },   /* the ridge between ledge and terrace climbs from the terrace: as one step it had a back nobody painted */
-{ 0x4F, kRoughFlat, 416, 280, 456, 288, 104 },
-{ 0x4F, kRoughFlat, 400, 288, 456, 304, 108 },
-{ 0x4F, kRoughFlat, 400, 304, 456, 320, 112 },
 { 0x4F, kRoughFlat, 384, 256, 416, 288, 96 },   /* a dry bush at the foot of the ledge */
 { 0x4F, kRoughFlat, 408, 200, 432, 224, 96 },
-{ 0x4F, kRoughFlat, 416, 392, 528, 404, 108 },   /* its southern rim, rock and floor, sinks to the height the cliff has */
-{ 0x4F, kRoughFlat, 416, 404, 528, 416, 104 },
-{ 0x4F, kRoughFlat, 416, 416, 528, 428, 100 },
-{ 0x4F, kRoughFlat, 416, 428, 528, 440, 96 },
 { 0x6B, kRoughTree, 16, 0, 112, 58, 0, 1 << 2 },   /* crowns over the ravine */
 { 0x6B, kRoughTree, 160, 50, 232, 126, 0, 1 << 2 },
 { 0x6B, kRoughTree, 224, 80, 304, 170, 0, 1 << 2 },
@@ -1641,9 +1633,7 @@
 { 0x10, kRoughCard, 48, 208, 80, 256, 0, 1 << 3 },   /* and the hooded men between them who had no line yet */
 { 0x10, kRoughCard, 128, 208, 160, 256, 0, 1 << 3 },
 { 0x10, kRoughCard, 320, 208, 352, 256, 0, 1 << 3 },
-{ 0x05, kRoughFlat, 288, 0, 448, 144, 80 },   /* the way in lies on top of the cliff, */
-{ 0x05, kRoughFlat, 240, 0, 288, 144, 80 },
-{ 0x05, kRoughFace, 240, 144, 448, 224 },   /* and the cliff is one front (144..224 matches z=80 with zero rim step) */
+{ 0x05, kRoughFlat, 0, 0, 768, 144, 0 },   /* the ground behind the ravine is as high as the one before it */
 { 0x05, kRoughFlat, 272, 224, 304, 288, 0 },   /* the gap in the low wall and the pebbles before it */
 { 0x07, kRoughFlat, 448, 512, 480, 544, 0 },   /* stones of the bank beside the bridge */
 { 0x07, kRoughFlat, 352, 224, 384, 240, 0 },   /* the thin edge of the great rock over the sand */
@@ -1660,10 +1650,7 @@
 { 0x05, kRoughTree, 80, 208, 176, 312, 0, 1 << 4 },   /* the trees in the north-west over the undergrowth, */
 { 0x05, kRoughTree, 0, 176, 80, 312, 0, 1 << 4 },
 { 0x05, kRoughTube, 0, 144, 80, 208, 18, 1 << 4 },   /* the crown before the cliff: as a pipe it leaves the cliff behind it whole, a tree made it flat */
-{ 0x05, kRoughFlat, 0, 0, 240, 144, 80 },   /* the ledge west of the way in lies on top of the cliff like that, */
-{ 0x05, kRoughFace, 0, 144, 240, 224 },   /* and the cliff goes on below it */
-{ 0x05, kRoughFlat, 448, 0, 768, 144, 80 },   /* the east cliff continues cleanly at the same height and rim */
-{ 0x05, kRoughFace, 448, 144, 768, 224 },
+{ 0x05, kRoughEdge, 0, 144, 768, 144, 250 },   /* the rock fades to black: the far side of a ravine, no cliff with a plateau on top */
 /* ---- f ---- */
 { 0x60, kRoughFlat, 32, 240, 288, 272, 0 },   /* what lies south of the cellar's floor is level with it: the rim stood as a row of blocks */
 { 0x64, kRoughFlat, 0, 224, 336, 288, 0 },   /* the rim in the south: it stood as a stair with black holes and floor behind it */
@@ -1918,3 +1905,10 @@
 { 0x71, kRoughFlat, 16, 816, 48, 848, 26 },
 { 0x71, kRoughBlock, 1504, 928, 1600, 976, 16 },
 { 0x71, kRoughFace, 1504, 816, 1600, 928, 0 },
+{ 0x4F, kRoughGap, 384, 296, 392, 384, 80 },   /* the ravine goes on west of the two pots: narrow, dark, both sides on one level */
+{ 0x4F, kRoughGap, 392, 288, 400, 392, 80 },
+{ 0x4F, kRoughGap, 400, 284, 416, 412, 80 },
+{ 0x4F, kRoughGap, 416, 280, 424, 340, 80 },
+{ 0x4F, kRoughGap, 424, 276, 432, 324, 80 },
+{ 0x4F, kRoughGap, 432, 272, 440, 312, 80 },
+{ 0x4F, kRoughGap, 440, 264, 448, 304, 80 },

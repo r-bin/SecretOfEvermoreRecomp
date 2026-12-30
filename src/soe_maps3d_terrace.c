@@ -392,36 +392,56 @@ void M3dGaps(M3dWorld *w, int room, uint8_t *hangs)
     }
 }
 
-/* A cliff that falls from a rim drawn by lines, each a piece of it from west to east, down into the dark. The ground on our side of the dark is level again. */
+/* The row where the dark below a rim ends in column x, and whether one sees any dark there: `first` is the rim's row. */
+static int DarkEnds(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, int x, int first, int *full)
+{
+    int dark = 0;
+    *full = 0;
+    for (int y = first; y < w->nodes_h; y++) {
+        const int cell = (y >> 2) * w->cells_w + (x >> 2);
+        int none = 0;
+        for (int k = 0; k < 16; k++) { const int px = (x & 3) * 4 + (k & 3), py = (y & 3) * 4 + (k >> 2); none += !M3dWorldDot(vram, tiles1, w->bg1[cell], px, py) && !M3dWorldDot(vram, tiles2, w->bg2[cell], px, py); }
+        if (*full && none < 16) return y - 1;
+        if (dark && !none) return y;
+        dark |= none > 0;
+        *full |= none == 16;
+    }
+    return w->nodes_h;
+}
+
+/* Rock that fades to black falls: from a rim drawn by lines, each a piece of it from west to east, down into the dark. The ground on our side of the dark is level again, and as high.
+ * Where a crown or grass hides the dark, it ends as in the nearest column of the line that shows it. */
 void M3dRavine(M3dWorld *w, int room, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, uint8_t *hangs)
 {
+    static int ends[0x1000], seen[0x1000];      /* columns of the line */
     int next = 0;
     for (const M3dRough *l; (l = M3dRoughOf(room, &next));) {
         if (l->kind != kRoughEdge) continue;
-        for (int x = l->x0 / kM3dNode; x < l->x1 / kM3dNode && x < w->nodes_w; x++) {
-            const float rim = (float)l->y0 + (float)(l->y1 - l->y0) * (float)(x * kM3dNode + 2 - l->x0) / (float)(l->x1 - l->x0);
-            int dark = 0, full = 0, edge = (int)rim / kM3dNode * w->nodes_w + x, y0 = (int)rim / kM3dNode, y_end = w->nodes_h;
-            while (edge >= w->nodes_w && !w->walk[edge]) edge -= w->nodes_w;      /* it falls from the floor behind it, which goes on up to the rim */
-            const float top = w->level[w->walk[edge] ? edge : (int)rim / kM3dNode * w->nodes_w + x];
-            for (int i = edge + w->nodes_w; i < y0 * w->nodes_w; i += w->nodes_w) w->low[i] = w->high[i] = top, hangs[i] = 0;
-            for (int y = y0; y < w->nodes_h; y++) {
-                const int cell = (y >> 2) * w->cells_w + (x >> 2);
-                int none = 0;
-                for (int k = 0; k < 16; k++) { const int px = (x & 3) * 4 + (k & 3), py = (y & 3) * 4 + (k >> 2); none += !M3dWorldDot(vram, tiles1, w->bg1[cell], px, py) && !M3dWorldDot(vram, tiles2, w->bg2[cell], px, py); }
-                if (full && none < 16) { y_end = y - 1; break; }
-                if (dark && !none) { y_end = y; break; }
-                dark |= none > 0;
-                full |= none == 16;
+        const int from = l->x0 / kM3dNode, to = l->x1 / kM3dNode < w->nodes_w ? l->x1 / kM3dNode : w->nodes_w, n = to - from;
+#define RIM(x) ((float)l->y0 + (float)(l->y1 - l->y0) * (float)((x) * kM3dNode + 2 - l->x0) / (float)(l->x1 - l->x0))
+        for (int k = 0; k < n && k < 0x1000; k++) ends[k] = DarkEnds(w, vram, tiles1, tiles2, from + k, (int)RIM(from + k) / kM3dNode, &seen[k]);
+        for (int x = from; x < to && x - from < 0x1000; x++) {
+            const float rim = RIM(x);
+            const int y0 = (int)rim / kM3dNode;
+            int edge = y0 * w->nodes_w + x, near = x - from;
+            for (int d = 1; !seen[near] && d < n; d++) {
+                if (x - from >= d && seen[x - from - d]) near = x - from - d;
+                else if (x - from + d < n && seen[x - from + d]) near = x - from + d;
             }
+            const int y_end = ends[near];
+            while (edge >= w->nodes_w && !w->walk[edge]) edge -= w->nodes_w;      /* it falls from the floor behind it, which goes on up to the rim */
+            const float top = w->level[w->walk[edge] ? edge : y0 * w->nodes_w + x];
+            for (int i = edge + w->nodes_w; i < y0 * w->nodes_w; i += w->nodes_w) w->low[i] = w->high[i] = top, hangs[i] = 0;
             for (int y = y0; y < y_end; y++) {
                 const int i = y * w->nodes_w + x;
                 w->low[i] = w->high[i] = top - M3dClamp((float)(y * kM3dNode + 2) - rim, 0, l->v), hangs[i] = 0;
             }
-            if (full && y_end < w->nodes_h && y_end >= y0) {
+            if (seen[near] && y_end < w->nodes_h && y_end >= y0) {
                 const int i = y_end * w->nodes_w + x;
                 w->low[i] = w->high[i] = top, hangs[i] = 0;
             }
         }
+#undef RIM
     }
 }
 

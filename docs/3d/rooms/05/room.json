@@ -1,9 +1,9 @@
 {
-  "says": "Autumn undergrowth between a cliff and the sea",
+  "says": "Autumn undergrowth between a ravine and the sea",
   "biome": "forest",
-  "tags": ["cliffs","water","cave"],
-  "walls": [78],
-  "floors": [0,80],
+  "tags": ["pit","water"],
+  "walls": [],
+  "floors": [0],
   "widgets": [
     {"what":"autumn tree","at":[[544,0,128,96],[0,144,176,176],[640,176,128,144],[560,192,80,96],[416,256,128,128],[640,288,128,160],[0,400,96,128],[144,416,128,128],[704,416,64,128],[368,592,128,128],[0,656,112,176],[608,688,160,192],[112,704,96,112]]},
     {"what":"pot","at":[[592,368,32,32]]}

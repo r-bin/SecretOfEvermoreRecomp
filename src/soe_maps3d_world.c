@@ -757,6 +757,15 @@ static void StandOverBlack(M3dWorld *w, const uint8_t *behind)
     for (int i = 0; !w->outdoors && i < gw * (w->nodes_h - 1); i++) if (!w->walk[i] && !behind[i] && behind[i + gw]) w->low[i] = kM3dNode;
 }
 
+/* A cliff outdoors is as high as it is drawn, where nobody described the rock; one that no way leads up to is a wall like others. It ends on lit ground: rock that fades
+ * to black falls, and a line says so (kRoughEdge). */
+#define kHighestCliff 512.0f
+static int CliffAt(const M3dWorld *w, int i)
+{
+    const int c = (i / w->nodes_w >> 2) * w->cells_w + (i % w->nodes_w >> 2);
+    return w->outdoors && !w->partly && w->says[0][c] == kSaysWall;
+}
+
 /* The heights of BG2 in a room nobody described. Seen from the south a wall stands upright: a pixel up per pixel of the picture, as high
  * as its kind may be. From the other sides nobody drew it, there it is steep. Outdoors black
  * behind it goes on as high as its top; indoors black lies level. */
@@ -786,7 +795,7 @@ static int RiseUpright(M3dWorld *w, const Rough *r, const uint8_t *rim, uint8_t 
         Ways(w, w->low, behind, post, 0, 0, 0);
         for (int i = 0; i < n; i++) {
             if (Falls(r, i) && !w->walk[i]) { memcpy(&w->level[i], &todo[i], sizeof(float)); continue; }
-            const float cap = r->kind[i] == kRoughTall + 1 ? r->v[i] : w->ground[i] == kM3dFoliage ? kWall : kFront;
+            const float cap = r->kind[i] == kRoughTall + 1 ? r->v[i] : w->ground[i] == kM3dFoliage ? kWall : CliffAt(w, i) && w->low[i] < kHighestCliff ? kHighestCliff : kFront;
             if (!behind[i]) w->low[i] = fminf(w->low[i], cap);
         }
         /* Indoors black lies level: raised it would show nothing more and hide the floor behind it. */
@@ -1259,12 +1268,14 @@ static int Seen(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32
 }
 
 /* Ground one walks on elsewhere in the room is level where the way is blocked too: a beach that ends at the sea is no wall.
- * Black says nothing, nor does what BG1 covers. Beside water the ground's colours are enough, whatever tile draws them. */
-static void Trodden(M3dWorld *w, const uint8_t *liquid, const uint16_t *cgram, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2)
+ * Black says nothing, nor does what BG1 covers. Beside water the ground's colours are enough, whatever tile draws them. What is drawn as a
+ * cliff is none, wherever the way leads over such a tile; where somebody described the room, he said what is cliff. */
+static void Trodden(M3dWorld *w, int room, const uint8_t *liquid, const uint16_t *cgram, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2)
 {
     const int gw = w->nodes_w, cw = w->cells_w, n = cw * w->cells_h;
     static uint8_t free_here[0x10000];
     int ground[128] = { 0 }, all = 0;
+    const int known = M3dShapeKnown(room);
     if (!w->outdoors || w->apart) return;
     memset(free_here, 0, sizeof free_here);
     for (int pass = 0; pass < 2; pass++)
@@ -1288,7 +1299,7 @@ static void Trodden(M3dWorld *w, const uint8_t *liquid, const uint16_t *cgram, c
                 }
             }
             uint8_t *seen = &free_here[w->bg2[c] & 0xDFFF];
-            const int level = bare >= 60 || (!cover && dark <= 4 && *seen >= 3);
+            const int level = (known || w->says[0][c] != kSaysWall) && (bare >= 60 || (!cover && dark <= 4 && *seen >= 3));
             if (liquid[c]) continue;
             if (!pass) { if (!cover && dark <= 4 && walk == 16 && *seen < 255) ++*seen; }
             else if (walk < 16 && level)
@@ -1606,7 +1617,7 @@ static int Measure(M3dWorld *w, int room, const uint16_t *vram, uint32_t tiles1,
     /* A night is drawn dark where one walks. Black round the drawing is no night: hedges and rocks threw no shadow for it. */
     w->sunny = w->outdoors && (black * 12 < gw * gh || light > seen * kDay || M3dShapeSunny(room));
     if (cliff) memcpy(under, w->walk, (size_t)(gw * gh));
-    Trodden(w, liquid, cgram, vram, tiles1, tiles2);
+    Trodden(w, room, liquid, cgram, vram, tiles1, tiles2);
     if (cliff) OnlyReached(w, under), memset(under, 0, (size_t)(gw * gh));
     /* Nobody walks here (a scene to look at): nothing says what is low, so nothing rises. */
     int stand = 0;

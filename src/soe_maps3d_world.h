@@ -48,6 +48,7 @@ struct M3dWorld;
  * said; and the level of the floors one stands on. 0: the room is not described. */
 int M3dShapeRoom(struct M3dWorld *w, int room);
 int M3dShapePartly(int room);
+int M3dShapeKnown(int room);                       /* somebody described the room, or a part of it */
 void M3dShapePart(struct M3dWorld *w);             /* a room of the general rules with some described rock in it: that rock, once they are through */
 /* A wall that is the front of a block (a podium, a house): its ends, the picture row and the height of its foot, how high and how
  * deep it is, how high at the back, and whether its top is unpainted. The next one after *next (start at 0), or 0. */

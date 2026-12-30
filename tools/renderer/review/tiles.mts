@@ -20,8 +20,9 @@ export function asked(form: string): (keyof typeof kinds) | null {
 
 /** Of these nobody asks for more than they are worth: a fern and a bank of leaves are drawn in many ways. */
 const LOOSE = new Set(['card', 'bank', 'level', 'top']);
-/** Does a cell pass for that? A statue and a trunk may be flat pieces that stand; what lies is none. */
-const passes = (want: keyof typeof kinds, f: Cell['form']): boolean => kinds[want](f) || (want === 'round' && (kinds.upright(f) || kinds.box(f)));
+/** Does a cell pass for that? A statue and a trunk may be flat pieces that stand; what lies is none. A face that looks east or west never gets higher from row to row, only from dot to dot:
+ *  it stands where it climbs sideways, from the floor to the wall's ridge. */
+const passes = (want: keyof typeof kinds, f: Cell['form'], looks?: string): boolean => kinds[want](f) || (want === 'round' && (kinds.upright(f) || kinds.box(f))) || (want === 'upright' && (looks === 'w' || looks === 'e') && f[3] >= 0.5);
 
 /** Things that do not have the form their graphics are described with, one finding each, at its largest place. `known`: graphics another check answers for already (forms.json). */
 export function otherwise(b: { cells: { w: number; h: number } }, cells: Cell[], book: Book, known = new Set<string>()): Finding[] {
@@ -30,7 +31,7 @@ export function otherwise(b: { cells: { w: number; h: number } }, cells: Cell[],
         const e = book.get(c.tile), want = e && !known.has(c.tile) ? asked(e.form) : null;
         if (!e || !want) continue;
         all.set(`${e.thing} ${want}`, (all.get(`${e.thing} ${want}`) ?? 0) + 1);
-        if (!passes(want, c.form)) at.set(c.y / CELL * w + c.x / CELL, { e, c, want });
+        if (!passes(want, c.form, e.looks)) at.set(c.y / CELL * w + c.x / CELL, { e, c, want });
     }
     const alike = (a: number, o: number): boolean => at.get(a)!.e.thing === at.get(o)!.e.thing && at.get(a)!.want === at.get(o)!.want;
     for (const patch of patches(w, b.cells.h, i => at.has(i), alike)) { const { e, want } = at.get(patch[0])!, key = `${e.thing} ${want}`; told.set(key, [...told.get(key) ?? [], patch]); }

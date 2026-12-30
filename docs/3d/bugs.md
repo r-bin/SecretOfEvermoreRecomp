@@ -508,7 +508,7 @@ Found during Wave 3 of the 127-room walk audit (`2026-12-28`).
 - **Likely cause:** the body is traced once, by colour; it is not traced again when tiles change
 
 ### 167. The rock wall that breaks leaves its rubble in the air  (B)
-- **Where:** `0x05` object 4, state 1, round 520,600: three pieces hang 28 above the ground. Object 2, state 1, at 394..450,134: no floor, it leaps 0 to 80 (without the object too)
+- **Where:** `0x05` object 4, state 1, round 520,600: three pieces hang 28 above the ground. Object 2, state 1, at 394..450,134 leapt 0 to 80: gone since the ground behind the ravine is level (2026-12-30)
 - **Proof:** `review.mts show 05 500,560,80,80 --objects 4=1`
 - **Likely cause:** the pieces are described at the wall's height; the ground behind the wall never was
 
@@ -525,16 +525,18 @@ Found during Wave 3 of the 127-room walk audit (`2026-12-28`).
 - **Proof:** `tunnels.mts <room>`, then `lab.mts look <room>@x,y,1` and `,2`
 
 ### 171. Rock faces and cliffs lie flat on the ground, painted like a carpet  (A)
-- **Where:** all of the rock: `0x05` 0,0,304,144; `0x07` 336,176,256,336; `0x13` 208,0,160,64; `0x19` 1040,560,144,304; `0x2B` 928,416,176,112; `0x2F` 928,0,112,336; `0x40` 0,416,160,256; `0x41` 112,64,144,64; `0x4F` 0,0,224,512; `0x65` 576,256,192,48; `0x69` 304,288,48,48; `0x6B` 304,272,224,272 with its waterfall 608,32,128,512; `0x74` 608,336,160,32; `0x76` 560,336,96,144; `0x7A` 0,0,256,304. In lava: `0x12` 192,128,512,96; `0x79` 464,0,656,112; `0x35` 448,32,192,192; `0x3B` 176,0,304,176; `0x3C` 1104,0,144,256. Smaller ones in `0x1F` `0x21` `0x28` `0x2C` `0x30` `0x64` `0x6D`
+- **Repaired where a rule can say it:** outdoors, in rooms nobody described, a cliff is as high as it is drawn and is no ground, whatever tile it shares with a path ([world.md](../renderer/world.md) §3). `0x2F` 178 lying cells of 427, now 36; `0x04` 23, now 2
+- **Rock that fades to black falls** (the owner's rule: a ravine, both sides on one level), and the review's rule `ravine` tells where it rises. Looked for in all rooms: `0x4F` 176..448,48..148 falls, both floors at 96; `0x06` 1140,896, the edges of `0x19`, `0x74` and `0x76` 608,352 fall or lie, none rises. `0x05` 0,144,768,80 rises: a wall with a ledge 80 high. `0x7A` 96,284 rises 36. The wedge in `0x4F` 384..448,264..412, west of the two pots, is a ridge up to a ledge at 112, and should be a narrow ravine between two floors at 96
+- **Where it still lies:** lines hold the rock down, and lines win. `0x07` and `0x13` (`Cliff` 48), `0x19` (`Drop` 72: what is drawn below that lies), `0x1F` (`Flat` over both banks), `0x40` (`Flat` 16), `0x6B` west (`Low`, `Flat`), `0x76` (`Flat` over the eastern cliff), `0x7A` (`Hall` with `Flat`), `0x65` (`Low`), `0x3B` `0x3C` `0x74`. In `0x2B` `0x2C` `0x69` the description does. The fall of `0x6B` 608,32,128,512: collision is open there, nothing tells the program that it is a wall. In its west the black rock and the small fall 224..348,140..304 should drop into a pit; `Gap` lines take only the back layer down, and the spray stays in the air. `0x41` 224,64,96,48: a second step of rock under leaves; the rule was tried, and the thicket before it rose too. The tops of rock in the halls `0x12` `0x79` `0x28` `0x6D` are the tops of their blocks
 - **2D shows / 3D shows:** a rock face, its streaks running down / the same picture on level ground; from the side the room has no rim, and the fall in `0x6B` is a blue road
-- **Proof:** the rule `tile`: `coast/streaked-rock`, `coast/rock-crest`, `volcano/scaled-cliff`, `cave/chasm-wall`, `jungle/grey-cliff`, `swamp/rock-bank`, `coast/waterfall` are cliffs in [tiles/](tiles/README.md), 80 to 100 % of their cells lie level here; `review.mts show 6b 592,0,176,160`, `review.mts show 05 0,0,304,144`
-- **Likely cause:** the rock is shut and nobody walks on top of it, so nothing says how high it is, and what has no height lies. The graphic says it: a cliff's rows are its height
+- **Proof:** the rule `tile`: `coast/streaked-rock`, `coast/rock-crest`, `volcano/scaled-cliff`, `cave/chasm-wall`, `jungle/grey-cliff`, `swamp/rock-bank`, `coast/waterfall` are cliffs in [tiles/](tiles/README.md); `review.mts show 6b 592,0,176,160`, `review.mts show 05 160,60,400,230`
+- **What did not work:** taking the lines away without new ones (`0x1F` `0x40`), a higher `Cliff` (`0x07` `0x13`), a deeper `Drop` (`0x19` `0x76`): each tore more than it raised. They need a description
 
 ### 172. The painted side faces of the great halls' walls lie on top of them  (B)
-- **Where:** `0x12` 1648,304,32,992; `0x55` 144,272,64,768; `0x56` 64,352,16,144; `0x57` 736,48,64,384; `0x58` 176,480; `0x79` 112,304,32,992, and at 30 to 130 more places of each
-- **2D shows / 3D shows:** the wall seen from above with both of its sides, big slabs in a slant / the slabs form a wide roof with a ridge, and the true sides have streaks or nothing
-- **Proof:** the rule `tile`: `works/sewer-wall-side`, 97 to 100 % of its cells; `review.mts show 55 144,272,64,96`
-- **Likely cause:** a wall that runs north to south shows its sides in the picture, and the mod takes them for its top. They belong on the sides (`M3dSide`), the ridge between them is the top
+- **Where:** `0x12` 1648,304,32,992; `0x58` 176,480; `0x79` 112,304,32,992, and at 70 more places of each. **No fault** in `0x55` `0x56` `0x57`: there the face climbs from the floor to the ridge, as the picture has it. A face that looks east gets no higher from row to row, and the rule `tile` took it for level; it looks at `looks` now
+- **2D shows / 3D shows:** the wall seen from above with both of its sides, big slabs in a slant / the slabs lie on the top, 24 wide; below them the true sides stand at 90° where the way ends, in the masonry of the wall's front
+- **Proof:** the rule `tile`: `works/sewer-wall-side`, 97 to 100 % of its cells; `review.mts show 12 600,100,200,160`
+- **Likely cause:** a wall that runs north to south shows its sides in the picture. Slanting the band down to the floor keeps the picture and gives up the upright side; standing it up leaves a top nobody painted. That is a choice for the owner, no repair
 
 ### 173. Leaves and arches lie on the way they should hang over  (B)
 - **Where:** `0x13` 96,224,176,128 (65 cells, black crowns on the ground); `0x71` 352,192 and 16 more: the arches over the southern doors, also `0x0F` 208,128 and 11 more, `0x72` 96,544, `0x75` 48,240; `0x67` 944,80,96,64; `0x25` 864,688 and 24 more; `0x26` 96,80; `0x02` 432,560; `0x03` 0,432; `0x3D` 384,368; `0x4E` 240,496; `0x66` 176,0; `0x0E` 240,432; `0x3B` 752,688

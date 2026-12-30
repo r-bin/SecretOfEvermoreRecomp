@@ -32,6 +32,7 @@ import { png } from './shots.mts';
 import { gotTo, standing } from './review/reach.mts';
 import { tunnels, tunnelsOf } from './review/tunnels.mts';
 import { borders } from './review/border.mts';
+import { ravines } from './review/ravine.mts';
 import { canopies, marked, mistagged, otherwise, plugs, type Book } from './review/tiles.mts';
 import { entries } from './tiles/book.mts';
 import { objectsOf, statesOf, toggle, type Decoded } from './review/objects.mts';
@@ -54,7 +55,7 @@ export function measure(b: Body, flat: Body | null, built = true, step = 160, ne
     const reached = gotTo(b), p = C.planOf(b, reached), t = C.triangles(b), pic = flat ? paint(flat, drawn, asDrawn(flat).s) : null;
     const dark = (x: number, row: number): boolean => { if (!pic) return false; const d = pic[Math.min(b.h - 1, Math.max(0, Math.floor(row))) * b.w + Math.min(b.w - 1, Math.max(0, Math.floor(x)))] ?? 0; return (d >> 16 & 255) + (d >> 8 & 255) + (d & 255) < 24; };
     return [...C.leaning(b, p, t, built), ...C.middle(b, p, t), ...C.floors(b, p, reached), ...C.edges(b, p, reached), ...borders(b, reached), ...C.lying(b, p, t, dark), ...C.cards(b, p), ...C.floating(b),
-        ...tunnels(b, dark), ...canopies(b, book(), reached), ...C.walked(b, t, standing(b, reached, step).filter(q => !near || near.some(r => q.x > r[0] - 200 && q.x < r[0] + r[2] + 200 && q.y > r[1] - 120 && q.y < r[1] + r[3] + 160)), dark), ...flat ? C.sameAsGame(b, flat, (o, s) => paint(o, drawn, s)) : [], ...C.shadows(b, p)];
+        ...tunnels(b, dark), ...canopies(b, book(), reached), ...pic ? ravines(b, pic, book()) : [], ...C.walked(b, t, standing(b, reached, step).filter(q => !near || near.some(r => q.x > r[0] - 200 && q.x < r[0] + r[2] + 200 && q.y > r[1] - 120 && q.y < r[1] + r[3] + 160)), dark), ...flat ? C.sameAsGame(b, flat, (o, s) => paint(o, drawn, s)) : [], ...C.shadows(b, p)];
 }
 
 /** Has somebody built what stands there? In a wood, a cave or a swamp a wall is rock and may be crooked. */
