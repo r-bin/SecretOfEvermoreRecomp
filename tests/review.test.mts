@@ -4,7 +4,7 @@ import assert from 'node:assert';
 import { readFileSync } from 'node:fs';
 import { accepted, badness, measure } from '../tools/renderer/review.mts';
 import type { Body } from '../tools/renderer/review/body.mts';
-import type { Finding } from '../tools/renderer/review/checks.mts';
+import { floating, type Finding } from '../tools/renderer/review/checks.mts';
 import { EMPTY, formsOf, odd, table, usual, word, type Cell, type Named } from '../tools/renderer/review/forms.mts';
 import { flood } from '../tools/renderer/review/reach.mts';
 import { pointAt, see, side } from '../tools/renderer/review/see.mts';
@@ -12,7 +12,7 @@ import { batches, broken, changesOf, statesOf, toggle, type Change, type Decoded
 import { STEP, behind, closed as shutFor, crossings, enter, everywhere, flood as onPlanes, form, passes, type Crossing } from '../tools/renderer/review/planes.mts';
 import { borders } from '../tools/renderer/review/border.mts';
 import { ravines } from '../tools/renderer/review/ravine.mts';
-import { asked, canopies, marked, mistagged, otherwise, plugs, type Book } from '../tools/renderer/review/tiles.mts';
+import { asked, canopies, marked, mistagged, otherwise, plugs, thickets, type Book } from '../tools/renderer/review/tiles.mts';
 import { plumb, tunnels, type Measured } from '../tools/renderer/review/tunnels.mts';
 import type { Entry } from '../tools/renderer/tiles/book.mts';
 
@@ -197,6 +197,12 @@ test('a state that leaves the old wall standing on the new way is told, one that
 
 /* ---- what a drawing is: docs/3d/tiles ---- */
 const entry = (tile: number, e: Partial<Entry>): [string, Entry] => { const t = tile.toString(16).padStart(8, '0'); return [t, { tile: t, thing: 'common/thing', says: '', is: 'fixture', material: 'stone', use: 'wall', form: 'wall', ...e } as Entry]; };
+test('a frond that bows out of its own thicket does not hang; over anything else it does', () => {
+    const b = Room.sound().front(3, 100, 124, 160, 24, 44).body(), book: Book = new Map([entry(5, { is: 'ground', use: 'undergrowth', material: 'leaves', form: 'bank' })]), told = (): number => floating(b, thickets(b, book)).length;
+    assert.equal(told(), 1);
+    b.cells.hash[1].fill(5);
+    assert.equal(told(), 0);
+});
 test('what a drawing should look like can be measured, or nothing is said', () => {
     assert.deepEqual(['wall', 'top', 'half pipe', 'top, wall', 'top, level', 'stairs', 'wall, opening', 'round'].map(asked), ['upright', 'level', 'trough', 'box', 'level', null, null, 'round']);
 });

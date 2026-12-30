@@ -36,6 +36,11 @@ enum { kBank7F = 0x10000, kCellsW = 0x08EE, kCellsH = 0x08F0, kPriority = 0x2000
 #define kWood 18.0f              /* how high they are there */
 #define kBed 0.2f                /* a bed of leaves: hardly at all, over kBedMost no more */
 #define kBedMost 10.0f
+#define kRootBank 0.6f           /* the roots at a thicket's foot, where one walks over them; where nobody does they stand upright */
+#define kRootMost 20.0f
+#define kRim 18.0f               /* a thicket is so high at once, upright seen from the south; from there on it rises like a cushion (kCushion) up to kThicket */
+#define kCushion 0.2f
+#define kThicket 30.0f
 #define kTallThing 48.0f         /* a known tile of a pillar, a wall, a tree */
 #define kCrown 72.0f
 #define kCanopy 44.0f
@@ -944,29 +949,76 @@ int M3dLeafy(const uint16_t *vram, uint32_t tiles, uint16_t word, const uint16_t
     return dots && (green + petals) * 10 >= dots * 7 && green * 5 >= dots;
 }
 
+/* How much higher a thicket's next node lies: `up` pixels above its edge, `high` above the ground. */
+static float Cushion(float up, float high) { return high >= kThicket ? 0 : up < kRim ? kM3dNode : kCushion * kM3dNode; }
+
+/* The earth combed by roots at a thicket's foot is the flank of the mound it grows on, and rises towards the leaves. The game lets one walk over most of it: so the
+ * floor rises, and whoever stands there with it. `thick`: the nodes of leaves. */
+static void Roots(M3dWorld *w, const uint8_t *thick, float *up, float *leaf)
+{
+    const int gw = w->nodes_w, gh = w->nodes_h, n = gw * gh;
+#define ROOT(i) (w->says[0][((i) / gw >> 2) * w->cells_w + ((i) % gw >> 2)] == kSaysRoots && !thick[i])
+    for (int i = 0; i < n; i++) {
+        const int c = (i / gw >> 2) * w->cells_w + (i % gw >> 2), root = ROOT(i) && !w->hutted[c] && !(w->described && !isnan(w->said[0][i])) && fabsf(w->low[i] - w->level[i]) < kTear
+            && (!w->cover[i] || w->says[1][c] == kSaysLeaves);       /* under a ladder or a bridge they stay: they came through it */
+        up[i] = root ? 1e6f : 0, leaf[i] = thick[i] ? 0 : 1e6f;
+    }
+#define NEAR(k) { const int a = (k); up[i] = fminf(up[i], up[a] + (w->walk[i] ? kRootBank : 1) * kM3dNode), leaf[i] = fminf(leaf[i], leaf[a] + (w->walk[i] ? kRootBank : 1) * kM3dNode); }
+    for (int pass = 0; pass < 4; pass++)
+        for (int k = 0; k < n; k++) {
+            const int i = pass & 1 ? n - 1 - k : k, x = i % gw;
+            if (up[i] <= 0) continue;
+            if (x) NEAR(i - 1)
+            if (x + 1 < gw) NEAR(i + 1)
+            if (i >= gw) NEAR(i - gw)
+            if (i + gw < n) NEAR(i + gw)
+        }
+#undef NEAR
+    for (int i = 0; i < n; i++) {
+        up[i] = up[i] > 0 ? fmaxf(0, fminf(up[i], kRootMost - leaf[i])) : 0;
+        if (up[i] <= 0) continue;
+        w->low[i] = w->level[i] + up[i];
+        if (w->walk[i]) w->level[i] = w->low[i];
+        if (!w->cover[i]) w->high[i] = w->low[i];
+    }
+#undef ROOT
+}
+
 /* A bed of leaves and flowers is one soft mound. Tile by tile it was not: one of its drawings was known as a plant 30 pixels high, its neighbour as
- * ground, and what lay between them was pulled apart into sails. From the ground around it it rises a little, and it has no steps. `plants`: among terraces its height is known already, and which cells it has. */
+ * ground, and what lay between them was pulled apart into sails. From the ground around it it rises a little, and it has no steps. A thicket, which docs/3d/tiles/ knows
+ * by its words, rises much more: at once behind its edge, then slowly, so a patch of one tile stays low and a broad one is a cushion.
+ * `plants`: among terraces which cells it has is known already, and how high they are: a thicket is that much higher. */
 static void Beds(M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, const uint16_t *cgram, uint8_t *hangs, const uint8_t *plants)
 {
     const int gw = w->nodes_w, gh = w->nodes_h, n = gw * gh, cw = w->cells_w;
-    uint8_t *bed = calloc((size_t)n, 1), *leafy = calloc((size_t)(cw * w->cells_h), 1);
-    float *h = malloc((size_t)n * sizeof *h), *from = malloc((size_t)n * sizeof *from);
-    if (bed && leafy && h && from) {
-        for (int c = 0; c < cw * w->cells_h; c++) leafy[c] = (uint8_t)((!w->apart && M3dLeafy(vram, tiles1, w->bg1[c], cgram)) | M3dLeafy(vram, tiles2, w->bg2[c], cgram) << 1);
+    uint8_t *bed = calloc((size_t)n, 1), *leafy = calloc((size_t)(cw * w->cells_h), 1), *thick = calloc((size_t)n, 1);
+    float *h = malloc((size_t)n * sizeof *h), *from = malloc((size_t)n * sizeof *from), *foot = malloc((size_t)n * sizeof *foot);       /* from: the height of its edge; foot: of the ground there, below the roots */
+    if (bed && leafy && thick && h && from && foot) {
+        for (int c = 0; c < cw * w->cells_h; c++) leafy[c] = (uint8_t)((!w->apart && M3dLeafy(vram, tiles1, w->bg1[c], cgram)) | (M3dLeafy(vram, tiles2, w->bg2[c], cgram) || w->says[0][c] == kSaysLeaves) << 1);
         for (int i = 0; i < n; i++) {
             const int c = (i / gw >> 2) * cw + (i % gw >> 2);
             /* What is no bed: a described shape, a hut, and what the ground alone does not show. */
             bed[i] = leafy[c] & 2 && !w->walk[i] && !w->hutted[c] && !(w->described && (!isnan(w->said[0][i]) || w->meant[i] & 2)) && !(w->tile2[c] && w->tile2[c]->stands >= kHangs);
-            h[i] = from[i] = w->low[i];
             if (plants) bed[i] &= plants[c];
-            else if (bed[i]) h[i] = 1e6f;
+            thick[i] = bed[i] && w->says[0][c] == kSaysLeaves;
         }
-#define NEAR(dx, dy, d) if (x + (dx) >= 0 && x + (dx) < gw && y + (dy) >= 0 && y + (dy) < gh) { const int k = (y + (dy)) * gw + x + (dx); const float v = h[k] + ((h[k] - from[k]) < kBedMost ? (d) : 0); if (h[k] < 1e5f && v < h[i]) h[i] = v, from[i] = from[k]; }
-        for (int pass = 0; !plants && pass < 2; pass++) {
-            for (int y = 0; y < gh; y++) for (int x = 0; x < gw; x++) { const int i = y * gw + x; if (bed[i]) { NEAR(-1, 0, kBed * 4) NEAR(0, -1, kBed * 4) NEAR(-1, -1, kBed * 5.5f) NEAR(1, -1, kBed * 5.5f) } }
-            for (int y = gh - 1; y >= 0; y--) for (int x = gw - 1; x >= 0; x--) { const int i = y * gw + x; if (bed[i]) { NEAR(1, 0, kBed * 4) NEAR(0, 1, kBed * 4) NEAR(1, 1, kBed * 5.5f) NEAR(-1, 1, kBed * 5.5f) } }
+        Roots(w, thick, h, from);
+        for (int i = 0; i < n; i++) {
+            if (plants) foot[i] = 0, from[i] = h[i];
+            else foot[i] = w->low[i] - h[i], h[i] = from[i] = w->low[i];
+            if (plants ? thick[i] : bed[i]) h[i] = 1e6f;
         }
+        /* Among terraces a cliff behind it is no edge, and it rises above the slope that is known. */
+#define EDGE(k) (!plants || thick[k] || h[k] > 0 || ((w->walk[k] || bed[k]) && fabsf(w->low[k] - w->low[i]) < kRim))
+#define NEAR(dx, dy) if (x + (dx) >= 0 && x + (dx) < gw && y + (dy) >= 0 && y + (dy) < gh) { const int k = (y + (dy)) * gw + x + (dx); const float up = h[k] - from[k], v = h[k] + (thick[i] ? Cushion(up, h[k] - foot[k]) : up < kBedMost ? kBed * kM3dNode : 0); if (h[k] < 1e5f && v < h[i] && EDGE(k)) h[i] = v, from[i] = from[k], foot[i] = foot[k]; }
+        for (int pass = 0; pass < 4; pass++)
+            for (int k = 0; k < n; k++) { const int i = pass & 1 ? n - 1 - k : k, x = i % gw, y = i / gw; if (plants ? thick[i] : bed[i]) { NEAR(-1, 0) NEAR(0, -1) NEAR(1, 0) NEAR(0, 1) } }
 #undef NEAR
+#undef EDGE
+        for (int i = n - 1; plants && i >= 0; i--) {
+            const float up = thick[i] && h[i] < 1e5f ? h[i] : 0;
+            h[i] = i + gw < n && up > 0 ? fmaxf(w->low[i], fminf(w->low[i] + up, h[i + gw] + kM3dNode)) : w->low[i];      /* upright at most: on a slope it would hang over who stands south of it */
+        }
         for (int pass = 0; pass < 6; pass++) {
             memcpy(from, h, (size_t)n * sizeof *h);
             for (int y = 1; y < gh - 1; y++)
@@ -974,7 +1026,7 @@ static void Beds(M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32_t ti
                     const int i = y * gw + x, near[4] = { i - 1, i + 1, i - gw, i + gw };
                     float sum = from[i];
                     int all = 1;
-                    if (!bed[i]) continue;
+                    if (!bed[i] || (thick[i] && pass > 2)) continue;
                     for (int k = 0; k < 4; k++) if (bed[near[k]] && from[near[k]] < 1e5f) sum += from[near[k]], all++;
                     h[i] = sum / (float)all;
                 }
@@ -998,11 +1050,14 @@ static void Beds(M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32_t ti
                     const M3dTile *one = w->tile1[c];
                     if (bed[i] || !w->cover[i] || !(leafy[c] & 1) || hangs[i] == kM3dHangs || (one && (one->is == kM3dCanopy || one->is == kM3dFixture))) continue;
                     if (w->described && !isnan(w->said[1][i])) continue;
-                    if (bed[i - 1] || bed[i + 1] || bed[i - gw] || bed[i + gw]) w->high[i] = w->low[i], hangs[i] = 0, bed[i] = 2, more = 1;
+                    if (!bed[i - 1] && !bed[i + 1] && !bed[i - gw] && !bed[i + gw]) continue;
+                    /* The tips of a thicket's far edge go on as high as it is, or they would lie on the ground behind it, a gap away. */
+                    const int by = bed[i + gw] == 3 || thick[i + gw] ? i + gw : bed[i - 1] == 3 ? i - 1 : bed[i + 1] == 3 ? i + 1 : -1;
+                    w->high[i] = by < 0 ? w->low[i] : fmaxf(w->low[i], w->high[by]), hangs[i] = 0, bed[i] = by < 0 ? 2 : 3, more = 1;
                 }
         }
     }
-    free(bed), free(leafy), free(h), free(from);
+    free(bed), free(leafy), free(thick), free(h), free(from), free(foot);
 }
 
 /* A wood round a clearing: a bright band of leaves, and behind it the dark of the wood. It is one bank that rises from the edge of the open ground and
@@ -1637,6 +1692,14 @@ static int Measure(M3dWorld *w, int room, const uint16_t *vram, uint32_t tiles1,
     for (int i = 0; i < gw * gh; i++) if (rough.kind[i] == kRoughFlat + 1) w->level[i] = rough.v[i], rough.v[i] = 0;
     for (int i = 0; !w->terraces && i < gw * gh; i++) under[i] = (uint8_t)M3dFlightRail(w, i);
     for (int i = 0; !w->terraces && i < gw * gh; i++) if (under[i]) w->walk[i] = sunk[i] = 1, rough.kind[i] = kRoughFlat + 1, rough.v[i] = 0, under[i] = 0;
+    /* A weed is no wall, also where the game shuts a way with it: it stands on the earth it is painted on, and the earth beside it stays earth. */
+    for (int i = 0; w->outdoors && !w->terraces && !w->described && i < gw * gh; i++) {
+        const int x = i % gw >> 2, y = i / gw >> 2, c = y * cw + x;
+        int weed = w->walk[i] ? 0 : M3dWeedAt(c);
+        if (w->walk[i] || (!weed && (w->says[0][c] != kSaysFloor || (w->says[1][c] != kSaysFloor && w->cover[i])))) continue;
+        for (int k = 0; !weed && k < 9; k++) weed = x + k % 3 >= 1 && x + k % 3 <= cw && y + k / 3 >= 1 && y + k / 3 <= w->cells_h && M3dWeedAt((y + k / 3 - 1) * cw + x + k % 3 - 1);
+        if (weed) w->walk[i] = sunk[i] = 1, rough.kind[i] = kRoughFlat + 1, rough.v[i] = 0;
+    }
     for (int i = 0; w->pits && i < gw * gh; i++) if (w->pit[i]) w->walk[i] = 1;
     GroundHuts(w, under);
     M3dClassify(w, liquid, vram, tiles1, tiles2, cgram);
@@ -1673,6 +1736,8 @@ static int Measure(M3dWorld *w, int room, const uint16_t *vram, uint32_t tiles1,
     /* What goes on under a roof or under leaves (a trunk, a wall, a plant) never comes through them. */
     for (int i = 0; !w->apart && i < gw * gh; i++) if (w->cover[i] && (!w->described || w->terraces || !isnan(w->said[1][i])) && w->low[i] > w->high[i]) w->low[i] = w->high[i];
     for (int i = 0; i < gw * gh; i++) if (under[i] || front[i] || rough.kind[i] == kRoughSparks + 1) w->low[i] = w->high[i] = w->level[i], hangs[i] = 0;
+    /* Such a line forgets what other rooms know of a tile. That it is a thicket is no guess, so it rises like one. */
+    for (int i = 0; i < gw * gh; i++) if (sunk[i] && rough.kind[i] == kRoughSparks + 1 && w->says[0][(i / gw >> 2) * cw + (i % gw >> 2)] == kSaysLeaves) w->walk[i] = 0;
     if ((w->outdoors || M3dPropsFlowers()) && !w->veil) Beds(w, vram, tiles1, tiles2, cgram, hangs, cliff ? leaves : NULL);
     if (w->outdoors && !w->veil && !w->apart && !w->described && !cliff) Woods(w, vram, tiles1, tiles2, cgram, hangs);
     if (painted) M3dPaintSheets(w, room, paint, vram, tiles1, tiles2, cgram), memset(hangs, 0, (size_t)(gw * gh));
@@ -3036,7 +3101,8 @@ static void Paint(int band, int bands, void *data)
                 m->texture[0].argb[o] = M3dAs(block == 2 || (block == 4 && glow) ? seen : colour[fill], kM3dIsThing), m->texture[1].argb[o] = 0;
                 continue;
             }
-            const int prop = M3dPropsDot(cell, rx, ry, &fill);
+            int below;
+            const int prop = M3dPropsDot(cell, rx, ry, &fill, &below);
             if (prop == kM3dPropShadow && over) { m->texture[0].argb[o] = M3dAs(cover, kM3dIsGround), m->texture[1].argb[o] = 0; continue; }
             if (prop && prop != kM3dPropShadow && M3dPropsBare(cell)) {
                 const uint32_t bare = colour[M3dWorldDot(vram, tiles2, w->bg2[cell + 1], rx, ry)];
@@ -3047,13 +3113,15 @@ static void Paint(int band, int bands, void *data)
             if (prop == 1 && over) {
                 m->texture[3].argb[o] = M3dAs(cover, kM3dIsThing);
                 m->texture[0].argb[o] = M3dAs(two ? ground : 0xFF000000u, roof2);
-                m->texture[1].argb[o] = fill < 0 ? 0 : M3dAs(colour[M3dWorldDot(vram, tiles1, w->bg1[cell], fill & 15, fill >> 4)], roof1);
+                m->texture[1].argb[o] = fill < 0 ? 0 : M3dAs(colour[below < 0 ? M3dWorldDot(vram, tiles1, w->bg1[cell], fill & 15, fill >> 4) : M3dWorldDot(vram, tiles2, (uint16_t)below, rx, ry)], roof1);
                 continue;
             }
             if (prop == 2 && (!over || w->apart)) {
                 m->texture[3].argb[o] = M3dAs(ground, kM3dIsThing);
-                ground = colour[M3dWorldDot(vram, tiles2, w->bg2[cell], fill & 15, fill >> 4)];
+                ground = colour[M3dWorldDot(vram, tiles2, below < 0 ? w->bg2[cell] : (uint16_t)below, fill & 15, fill >> 4)];
+                if (M3dPlantShades(cell)) ground = 0xFF000000u | ((ground >> 1 & 0x7F7F7F) + (ground >> 2 & 0x3F3F3F));
             }
+            if (!prop && over && below >= 0 && !M3dPlantAt(cell)) ground = colour[M3dWorldDot(vram, tiles2, (uint16_t)below, rx, ry)];
             if (over && !two && w->halls && !w->flat && w->moving[cell]) ground = cover;      /* round a torch's flame BG2 is empty, the floor is on BG1 */
             /* The last dots of a step or a rim, in a square too empty for the upper sheet to have it: they lie on the lower one, or its black shows. */
             else if (over && w->halls && !w->flat && !prop && !w->cover[ry / kM3dNode * w->nodes_w + rx / kM3dNode] && !M3dHedgeAt(cell) && !M3dTreeAt(cell) && !M3dBlockNode(w, ry / kM3dNode * w->nodes_w + rx / kM3dNode)) ground = cover;

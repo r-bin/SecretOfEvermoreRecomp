@@ -2,7 +2,7 @@
 // somebody's judgement of a drawing, the numbers are of this body: where they disagree, one of the two is wrong.
 import type { Body } from './body.mts';
 import { NODE, PART } from './body.mts';
-import { asDrawn, patches, type Finding, type Rect } from './checks.mts';
+import { asDrawn, patches, type Finding, type Leaves, type Rect } from './checks.mts';
 import { EMPTY, kinds, word, type Cell } from './forms.mts';
 import { HEAD, plumb } from './tunnels.mts';
 import { FORMS, formsIn, saysOf, type Entry } from '../tiles/book.mts';
@@ -41,6 +41,12 @@ export function otherwise(b: { cells: { w: number; h: number } }, cells: Cell[],
         return { rule: 'tile', at: r, ground: r, size: n * CELL * CELL, from: 0, to: 0, severity: strict && n >= 6 && n * 4 >= all.get(key)! ? 'B' : 'C',
             says: `${n} of ${all.get(key)} cells of ${e.thing} (${formsIn(e.form).join(' over ')}: ${FORMS[first].says}): here it ${word(c.form)}${list.length > 1 ? `; in ${list.length - 1} more places: ${list.slice(1, 6).map(p => around(p, w).slice(0, 2).join(',')).join(' ')}` : ''}` } as Finding;
     });
+}
+
+/** Where BG2 is leaves of a thicket. */
+export function thickets(b: { cells: Body['cells'] }, book: Book): Leaves {
+    const { w, h, hash } = b.cells, is = Uint8Array.from(hash[1], n => { const e = book.get(n.toString(16).padStart(8, '0')); return e && saysOf(e) === 'kSaysLeaves' ? 1 : 0; });
+    return (x, y) => x >= 0 && y >= 0 && x < w * CELL && y < h * CELL && is[(y >> 4) * w + (x >> 4)] === 1;
 }
 
 /** Canopy somebody walks beneath: it has to hang, a head's height over him. Lying on the path it is what one steps on, and it hides the ground from everybody who looks for a way. */

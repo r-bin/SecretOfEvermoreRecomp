@@ -8,7 +8,8 @@ The mod [3D maps](../mods/maps3d.md) takes them out of the sheets and lets them 
 |---|---|---|
 | Gourd, closed or opened | the same body everywhere: an upright round front: the drawing's own outline, 8 pixels deep, its belly right over its foot, so it hides nobody who stands before it. It stops light as a round body | the floor goes on; its painted shadow stays on the floor |
 | The big round bush the raptors hide in (`0x5C`) | a dome of leaves, 18 pixels deep: its front comes down to its foot, its edge lies at its middle, so whoever stands before it is never inside it | the ground of BG2 |
-| The crown of a great fern, wherever the jungle grows | its bright fronds round the middle, taken out of the bed: they rise 24 pixels, bow and hang down at their tips | the dark between them, and leaves filled in from the same tile |
+| The crown of a great fern, a fan of light leaves, a dark fern, a bush of broad leaves | see [Leaves that stand out](#leaves-that-stand-out) | whole leaves of the thicket, in its shade; on open ground earth |
+| Weeds one can cut or walk through | the same: a card of 13 pixels, a tall one of 26 | earth, or what BG2 has there |
 | The great crystals of `0x27` | a prism with six sides cut to a point; the two sides nobody drew get the dots of their edge, darker | the ground of BG2; where BG2 has the crystal too, the next tile's |
 | Urns with two handles, wide pots with a lid, the metal bowls of act 4 | round like gourds, the same body wherever one stands. Each look of a kind (closed, open) is named in `kVessels`: a look nobody named is a piece of ground, and rock and floor beside it moved when it was opened | the floor goes on; behind an altar only the upper half shows |
 | Chests | a front, a flat lid as deep as it is drawn; the open lid stands on the back edge | the floor and the wall go on |
@@ -18,7 +19,7 @@ The mod [3D maps](../mods/maps3d.md) takes them out of the sheets and lets them 
 | The dunes of `0x1B`, drawn on BG2 | the sand itself rises to their crest, 11 pixels at most: long and gentle on one side, short and steep on the other | – |
 | The great round column with two flames, in `0x29` `0x2A` `0x2C` `0x2D` | seven rings, each an ellipse as wide and deep as drawn, under a round black lid (`Column`). Its back gets the front's dots, darker; a foot no picture shows, behind the next column's top, gets those of the shaft. Its flames burn before it and it throws a shadow | what lies to its left goes on behind it |
 | A tuft of dry grass (`0x2F`) | an upright cutout | sand |
-| Flower | an upright cutout, as characters are: petals and the dark dots between them | leaves, filled in from the same tile |
+| Flower | an upright cutout, as characters are: petals and the dark dots between them. It stands on the highest leaves it is painted on | in a thicket a whole tile of leaves, the one there is most of near it; else leaves filled in from the same tile |
 | Mushroom | an upright cutout. In the jungle it comes out of the grass, grows and goes back: the game redraws the tile, so each frame asks again which dots stand | grass |
 | The face that peeks out of a hole in a cliff, in `0x25` and `0x5B` | an upright cutout, only while it is there | the hole's dark |
 | Clipped hedge (`0x19` `0x76`) | a solid block with rounded shoulders, 1.7 times as high as drawn, or one would look over it (the owner's wish; seen flat it is as drawn). Its sides nobody drew are its own leaves, dark (`src/soe_maps3d_hedge.c`) | lawn; a tree's crown stays above it |
@@ -31,8 +32,21 @@ every colour the flowers come in; the purple ones start one entry lower.
 **What is a mushroom, what is the face?** The mushroom uses colours the grass tile does not; between its edges each row is all mushroom. In the hole everything
 that is not the hole's two darks is the face. By the game's own animation list it is there for about a ninth of the time.
 
-**A bed of leaves is one low mound** (`Beds` in `src/soe_maps3d_world.c`): leaves rise gently from their edge to at most 10 pixels. Before, each row
-of leaves rose like a wall of its own: the bulges and sails in the village and the jungle. This runs outdoors, and wherever these flowers grow.
+**A thicket is a cushion on a bank** (`Beds`, `Roots`, `Cushion` in `src/soe_maps3d_world.c`). It is the wall of the jungle, and as a mat 10 pixels high it did not look like one. Guessed tile by tile it had been worse:
+bulges three tiles high on one tile of ground, and sails between them. What it looks like follows from how it is drawn:
+
+- **The brown ripples at its foot are the flank of a bank** (`jungle/rooty-bank`). They rise towards the leaves, 0.6 for each pixel where one can walk, 20 at most, and the leaves begin on top. The game lets one walk over most of them:
+  the floor rises there and carries whoever stands on it. Under a ladder or a bridge they stay as they are, or they come through it.
+- **The leaves rise at once behind their edge, and then slowly**: upright for 18 pixels, then 1 in 5, up to 30 above the ground. So the height goes with the width: a patch of one tile stays low, a broad thicket is a cushion.
+  Nothing overhangs: the southern side is upright at most, for whatever stands south of it (flowers, the Boy) would be hidden.
+- **Which tiles are a thicket is no guess**: [docs/3d/tiles/](../3d/tiles/README.md) says it (`use` undergrowth, `material` leaves; the ripples: `use` edge, `form` bank), and `saysOf` in `tools/renderer/tiles/book.mts` hands it to the program as `kSaysLeaves` and
+  `kSaysRoots`. So a new drawing is a line there. Leaves nobody described are the soft mound of 10 pixels they were.
+- Among terraces (`0x25`, `0x69`) a thicket is that much higher than the slope between two floors it grows on, measured from its own edge only.
+- Below a sheet of leaves that scrolls by itself (`0x38`) it ends at 24, so there is room for flowers.
+- Leaves of BG1 on it, and the tips of its far edge, lie at its height. A `Sparks` line forgets what other rooms know of a tile, but not that it is a thicket (`0x36`).
+- A tile of floor in the middle of it, wholly under a rock of BG1, is a slip of the artist nobody could see. The rock stands up, so the leaves beside it go on there (`Lost`, `0x40`).
+
+This runs outdoors, and wherever these flowers grow.
 
 **The wood round a clearing is one bank** (`Woods`, same file). There a bright band of leaves ends in the dark of the wood. Guessed cell by cell it was a hill in steps, up to 96 pixels, with its paint
 hanging in blades (`0x27`: 19,781 jumps, now 572). Now it rises gently from the open ground to 18 pixels where the dark begins. Leaves on BG1 lie on that bank, one whole drawing at a time, unless a
@@ -75,6 +89,20 @@ colours are undergrowth, the others the grass one walks on. In `0x1F` all of the
 **Who lives in the well** (`0x6D`, `src/soe_maps3d_boss.c`). The boss is a drawing on BG1. It stands upright on its lowest row, and each of its parts (`Body`: shell, neck, claws, head) swells out by
 itself, bright paint a little more. The parts share one trunk that runs from the middle of one to the middle of the next, so no water shows between them. Behind its back the sheet is cut. The `Grate` lies level, 12 pixels above the water, and who walks there walks on it.
 
+## Leaves that stand out
+
+`src/soe_maps3d_plants.c`. However high a thicket is, a great fern painted into it is a pattern on a mat, and so is a weed on the ground. So their leaves are taken out of the sheet and stand over it, like the characters made of their
+own paint: from their foot they rise steeply, then bow, as a leaf does (`Lift`). A kind (`kKinds`) says which tiles it has, where its foot is and how far it rises: the crown of a great fern 24, a bush of broad leaves 20, the dark fern 17,
+a fan of light leaves 15.
+
+- **What is a leaf?** The leaves behind a fern have its colours, in the same palette. What is brighter than the gaps between its fronds and lies in an ellipse is its own. Dot by dot that gave specks; so a dot counts when most of the nine round it do, and crumbs of less than
+  ten dots go.
+- **What is below it** is a whole tile: the one that shows nothing but leaves and is most frequent near it (`Near`), at three quarters of its brightness below the big ones, for they stand in their own shade. Dots drawn out of the tile's own rows were the stripes under flowers.
+- **A weed** is one tile (`kWeeds`): alone on BG1, painted into BG2's ground, or painted on BG1 together with a piece of earth, which stays. It is no wall, also where the game shuts a way
+  with it: the earth it is on stays level (after the raptors in `0x5C` one weed at the exit had become a wedge 70 pixels high).
+- They stand on the highest ground below them, keep light off like a body, and stay below a sheet of leaves over the room.
+- They are decoration, or a widget where they block the way: hidden (keys 3 and 4) they leave whole leaves or plain earth.
+
 ## Loose stones
 
 **Why.** Pebbles are drawings on BG1 with air around them. A sheet is lifted by the tile, so a scatter of stones rose in a slope, hung in the air and threw a long shadow far from itself: the owner saw a desert whose
@@ -92,4 +120,5 @@ whole (its tiles also build the round pillars of `0x1F`) and have open ground on
 - `0x76`: the purple crowns that grow together into a wood still tear.
 
 - `0x36`: a small dark green rectangle at the right edge of the paved ground.
-- Other small plants are not in the list and stay on the sheets. A new one is a hash in `src/soe_maps3d_props.c` and a look at it in the game.
+- Other small plants are not in the list and stay on the sheets. A new one is a hash in `src/soe_maps3d_plants.c` and a look at it in the game. The fans at the front of `0x07` are drawn on BG1 there and stay in the sheet.
+- `0x25`: in the small hedge at 292,304 a strip of the cliff's earth, 4 pixels high, shows between the tips and the leaves before it: the cliff's face takes the tips, and the thicket begins higher than it ends.

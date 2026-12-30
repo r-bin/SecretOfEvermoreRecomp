@@ -39,7 +39,7 @@ extern const M3dTile kM3dShoreTile;      /* water and shore in one tile, found a
 extern const M3dTile kM3dTarTile;        /* the same for tar: a liquid only where it has the tar's colour */
 const M3dTile *M3dTileOf(uint32_t graphic);   /* NULL: nobody did */
 /* What docs/3d/tiles/ says a graphic is: level floor, an upright wall, else a piece of the room; what adorns it; what stands in it. Nothing: canopy, or nobody said. */
-enum { kSaysNothing, kSaysFloor, kSaysWall, kSaysRoom, kSaysAdorns, kSaysStands };
+enum { kSaysNothing, kSaysFloor, kSaysWall, kSaysRoom, kSaysLeaves /* of a thicket */, kSaysRoots /* the bank at its foot */, kSaysAdorns, kSaysStands };
 int M3dSays(uint32_t graphic);
 int M3dHangs(uint32_t graphic);                /* one walks beneath it and is hidden: leaves, a crown, an awning */
 

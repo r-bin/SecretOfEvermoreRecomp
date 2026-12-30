@@ -60,7 +60,7 @@ A broken rule weighs as much as an A: it is about the room, a finding about a sp
 | What should be a cuboid: palace, house, wagon, crate, wall, podium? | `crooked` (a wall in crumbs), `lean` (an even slope) | `show whole`: does each building look like one from the southeast *and* the west? A wedge that is even is only found by eye |
 | Indoors: a hollow box cut into stone, two heights and nothing between? | `middle`, `south` | what stands between is furniture, or a fault |
 | Is the floor level, all of it the same? | `floor`, `way` (it jumps under who walks) | stairs, galleries and pits are exceptions; name them |
-| Does something hang in the air? | `float`: dot by dot, is there ground under its foot | a crown has a trunk, a lamp a wall, a bridge two ends |
+| Does something hang in the air? | `float`: dot by dot, is there ground under its foot. A frond that bows out of its own thicket is none, and what [tiles/](tiles/README.md) calls a thicket is no rock and no wall: it is left out of `crooked` and `middle` too | a crown has a trunk, a lamp a wall, a bridge two ends |
 | Should this have a body? | `flat` (one cannot walk there, and it lies in the floor), `card` (large, alone, thin as paper) | a throne, a statue, a machine: yes. People and animals: no, they are flat on purpose |
 | Is it still the game's picture? | `gone` (other colour or missing), `covered` | the 2D picture beside it: same mood, same things, nothing invented |
 | Does it hold from every side? | `smear` (paint drawn out), `hole` | the four sides: shards, fans, streaks, needles |

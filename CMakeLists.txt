@@ -96,7 +96,7 @@ add_executable(SecretOfEvermoreSNESRecomp
     src/soe_maps3d_lava.c
     src/soe_maps3d_endless.c
     src/soe_maps3d_stones.c
-    src/soe_maps3d_props.c
+    src/soe_maps3d_props.c src/soe_maps3d_plants.c
     src/soe_maps3d_gutter.c src/soe_maps3d_basin.c src/soe_maps3d_hedge.c
     src/soe_maps3d_block.c
     src/soe_maps3d_wood.c
@@ -125,7 +125,7 @@ add_executable(SecretOfEvermoreSNESRecomp
 # eight at a time; GCC does so only when no trap and no errno can come of it.
 if(NOT MSVC)
     set_source_files_properties(src/soe_maps3d.c src/soe_maps3d_scene.c src/soe_maps3d_raster.c src/soe_maps3d_world.c src/soe_maps3d_class.c
-        src/soe_maps3d_light.c src/soe_maps3d_water.c src/soe_maps3d_lava.c src/soe_maps3d_endless.c src/soe_maps3d_stones.c src/soe_maps3d_body.c src/soe_maps3d_props.c src/soe_maps3d_gutter.c src/soe_maps3d_basin.c src/soe_maps3d_hedge.c src/soe_maps3d_block.c src/soe_maps3d_wood.c src/soe_maps3d_boss.c src/soe_maps3d_panel.c src/soe_maps3d_faces.c src/soe_maps3d_smoke.c src/soe_maps3d_bones.c src/soe_maps3d_parts.c src/soe_maps3d_collision.c src/soe_maps3d_beam.c src/soe_maps3d_rays.c src/soe_maps3d_slit.c src/soe_maps3d_rod.c src/soe_maps3d_hall.c src/soe_maps3d_side.c src/soe_maps3d_terrace.c src/soe_maps3d_hidden.c src/soe_maps3d_tunnel.c src/soe_maps3d_objects.c
+        src/soe_maps3d_light.c src/soe_maps3d_water.c src/soe_maps3d_lava.c src/soe_maps3d_endless.c src/soe_maps3d_stones.c src/soe_maps3d_body.c src/soe_maps3d_props.c src/soe_maps3d_plants.c src/soe_maps3d_gutter.c src/soe_maps3d_basin.c src/soe_maps3d_hedge.c src/soe_maps3d_block.c src/soe_maps3d_wood.c src/soe_maps3d_boss.c src/soe_maps3d_panel.c src/soe_maps3d_faces.c src/soe_maps3d_smoke.c src/soe_maps3d_bones.c src/soe_maps3d_parts.c src/soe_maps3d_collision.c src/soe_maps3d_beam.c src/soe_maps3d_rays.c src/soe_maps3d_slit.c src/soe_maps3d_rod.c src/soe_maps3d_hall.c src/soe_maps3d_side.c src/soe_maps3d_terrace.c src/soe_maps3d_hidden.c src/soe_maps3d_tunnel.c src/soe_maps3d_objects.c
         src/soe_maps3d_tiles.c src/soe_maps3d_tree.c src/soe_maps3d_interior.c src/soe_maps3d_outdoor.c src/soe_maps3d_profiles.c
         src/soe_maps3d_weather.c src/soe_maps3d_air.c src/soe_maps3d_motes.c src/soe_maps3d_fauna.c src/soe_maps3d_sand.c src/soe_maps3d_snow.c src/soe_maps3d_relief.c src/soe_maps3d_camera.c
         src/soe_maps3d_flight.c src/soe_maps3d_land.c src/soe_maps3d_marks.c src/soe_maps3d_ground.c src/soe_maps3d_sky.c src/soe_maps3d_fire.c src/soe_maps3d_craft.c src/soe_maps3d_grain.c src/soe_maps3d_shade.c src/soe_maps3d_grove.c src/soe_maps3d_sea.c src/soe_maps3d_gale.c src/soe_maps3d_mason.c src/soe_maps3d_town.c src/soe_maps3d_borrow.c src/soe_maps3d_beasts.c src/soe_maps3d_homes.c src/soe_maps3d_skin.c src/soe_maps3d_cuts.c src/soe_maps3d_rooms.c src/soe_maps3d_bodies.c src/soe_maps3d_flora.c src/soe_maps3d_figures.c src/soe_maps3d_stand.c src/soe_maps3d_peaks.c src/soe_maps3d_bog.c src/soe_maps3d_fall.c src/soe_maps3d_nobilia.c PROPERTIES COMPILE_OPTIONS "-O2;-fno-math-errno;-fno-trapping-math")

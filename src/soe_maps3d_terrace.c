@@ -3,7 +3,7 @@
  * has no stairs there. Lines of soe_maps3d_rough.inc say where a ramp is, how high a floor lies and how tall the cliffs are; which
  * ground belongs to which floor follows from where one can walk.
  */
-#include "soe_maps3d_world.h"
+#include "soe_maps3d_props.h"
 
 #include <math.h>
 #include <stdlib.h>
@@ -716,7 +716,7 @@ void M3dGrassBumps(M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32_t 
         const int x = i % gw, y = i / gw, cell = (y >> 2) * w->cells_w + (x >> 2);
         if (!w->grass[cell]) continue;
         int leaves = 0;
-        for (int k = 0; k < 16; k++) {
+        for (int k = 0; !M3dPlantAt(cell) && k < 16; k++) {
             const int px = (x & 3) * 4 + (k & 3), py = (y & 3) * 4 + (k >> 2);
             int dot = w->apart ? 0 : M3dWorldDot(vram, tiles1, w->bg1[cell], px, py);
             if (!dot) dot = M3dWorldDot(vram, tiles2, w->bg2[cell], px, py);

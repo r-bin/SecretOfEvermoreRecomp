@@ -143,6 +143,10 @@ const place = (r: Rect): string => `${r[0]}..${r[0] + r[2]},${r[1]}..${r[1] + r[
 /** Does the game's picture show this node at all? What lies past its edge is the mirrored strip the mod adds. */
 const inside = (b: Body, p: Plan, i: number): boolean => { const row = Math.floor(i / p.w) * NODE - p.top[i]; return row >= 0 && row < b.h; };
 
+/** Is the ground painted as leaves of a thicket at this dot of the map? */
+export type Leaves = (x: number, y: number) => boolean;
+const thicket = (p: Plan, patch: number[], leaves: Leaves): boolean => patch.filter(i => leaves(i % p.w * NODE, Math.floor(i / p.w) * NODE)).length * 2 > patch.length;
+
 /** How many of the nodes lie on a large flat piece: neighbours that go on in the same plane. A wall with a batter, a roof, a pyramid's side: nearly all. A crumpled one: few. */
 export function plane(p: Plan, patch: number[]): number {
     const own = new Set(patch), slope = (i: number): [number, number] | null => own.has(i + 1) && own.has(i + p.w) ? [p.top[i + 1] - p.top[i], p.top[i + p.w] - p.top[i]] : null;
@@ -152,10 +156,10 @@ export function plane(p: Plan, patch: number[]): number {
 }
 
 /** Walls that are slopes: what one cannot walk on and is neither level nor upright. An even slope can be meant (a side wall between two outlines, a roof); one that is crumpled is
- *  a fault wherever people built something. `built`: they did here; else it is rock, and only much of it is told. */
-export function leaning(b: Body, p: Plan, t: Tri, built: boolean): Finding[] {
+ *  a fault wherever people built something. `built`: they did here; else it is rock, and only much of it is told. `leaves`: a thicket is soft and no wall at all. */
+export function leaning(b: Body, p: Plan, t: Tri, built: boolean, leaves: Leaves = () => false): Finding[] {
     const slant = (i: number): boolean => { const k = p.tri[i]; return !p.walk[i] && k >= 0 && t.up[k] > 0.2 && t.up[k] < 0.94 && t.high[k] - t.low[k] > 1 && inside(b, p, i); };
-    return patches(p.w, p.h, slant).map(patch => ({ patch, box: boxOf(p, patch) })).filter(({ patch, box }) => patch.length >= (built ? 12 : 60) && box.high - box.low >= 12).map(({ patch, box }) => {
+    return patches(p.w, p.h, slant).map(patch => ({ patch, box: boxOf(p, patch) })).filter(({ patch, box }) => patch.length >= (built ? 12 : 60) && box.high - box.low >= 12 && !thicket(p, patch, leaves)).map(({ patch, box }) => {
         const size = patch.length * NODE * NODE, even = plane(p, patch), crooked = even < 0.7, side = box.ground[3] >= 3 * box.ground[2], part = `${Math.round(even * 100)} % of it lies in even planes`;
         return { rule: crooked ? 'crooked' : 'lean', at: box.at, ground: box.ground, size, from: box.low, to: box.high, severity: !built ? crooked && size >= 3000 ? 'B' : 'C' : crooked ? size >= 800 ? 'A' : 'B' : side ? 'C' : 'B',
             says: crooked ? `a ${built ? 'wall or body' : 'rock'} is crumpled: it rises from ${box.low} to ${box.high}, and only ${part}` : side ? `a side wall that leans, from ${box.low} to ${box.high}, evenly: right where the game paints it as a slanting strip` : `an even slope from ${box.low} to ${box.high}: right for a roof or a wall with a batter, wrong for the side of a box` };
@@ -163,10 +167,10 @@ export function leaning(b: Body, p: Plan, t: Tri, built: boolean): Finding[] {
 }
 
 /** Indoors a room is a hollow box: each place is floor or top of the wall. What lies between and is larger than a piece of furniture is a fault. */
-export function middle(b: Body, p: Plan, t: Tri): Finding[] {
+export function middle(b: Body, p: Plan, t: Tri, leaves: Leaves = () => false): Finding[] {
     if (p.wall < WALL || b.outdoors) return [];
     const is = (i: number): boolean => { const up = p.top[i] - p.near[i]; return !p.walk[i] && up > 10 && up < p.wall - 12 && p.tri[i] >= 0 && t.up[p.tri[i]] >= 0.94 && inside(b, p, i); };
-    return patches(p.w, p.h, is).map(patch => ({ patch, box: boxOf(p, patch) })).filter(({ patch, box }) => patch.length >= 64 && Math.max(box.ground[2], box.ground[3]) >= 64).map(({ patch, box }) => ({
+    return patches(p.w, p.h, is).map(patch => ({ patch, box: boxOf(p, patch) })).filter(({ patch, box }) => patch.length >= 64 && Math.max(box.ground[2], box.ground[3]) >= 64 && !thicket(p, patch, leaves)).map(({ patch, box }) => ({
         rule: 'middle', at: box.at, ground: box.ground, size: patch.length * NODE * NODE, from: box.low, to: box.high, severity: patch.length >= 200 ? 'A' : 'B',
         says: `neither floor nor top of the wall: ${box.low} to ${box.high} high, where the floor beside it is ${r5(p.near[patch[0]])} and the walls are ${p.wall} high` }));
 }
@@ -204,7 +208,7 @@ export function lying(b: Body, p: Plan, t: Tri, dark: (x: number, row: number) =
 
 /** Every drawn piece that is no ground, dot by dot: is there something under its foot? Pieces near each other are told as one. A piece whose rim goes on beside it at the same height
  *  (a lamp on a wall, a sign on a post) hangs there and does not float. */
-export function floating(b: Body): Finding[] {
+export function floating(b: Body, leaves: Leaves = () => false): Finding[] {
     const w = b.w, h = b.h, { s, low } = asDrawn(b), HALF = 2, gw = Math.ceil(w / HALF), gh = Math.ceil(h / HALF) + 200, v = b.at;
     const ground = see(b, above(HALF), gw, gh, k => k !== 1 && k !== 3 && k !== 5);
     const loose = (i: number): boolean => { const t = s.tri[i]; return t >= 0 && [1, 3, 5].includes(b.meshOf[t]) && low[i] > 2; }, seen = new Uint8Array(w * h);
@@ -233,6 +237,7 @@ export function floating(b: Body): Finding[] {
         }
         e.dots = todo.length;
         if (e.dots < 10 || !feet) continue;
+        if (todo.filter(i => leaves(i % w, Math.floor(i / w))).length * 2 > todo.length) { stand.push(e); continue; }       // a frond over its own bed: it bows out of it
         if (e.gap < 5 || held >= rim * 0.12) stand.push(e); else found.push(e);
     }
     // Blossoms of one plant, letters of one sign: parts of the same upright picture as something that stands beside them.

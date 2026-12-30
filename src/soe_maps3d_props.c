@@ -10,7 +10,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-enum { kMaxMasks = 200, kMaxFerns = 128, kMaxGourds = 64, kMaxFlowers = 2048, kMaxHearths = 24, kMaxBushes = 16, kMaxCrystals = 8, kGourd = 32, kBush = 48, kPetal = 9 /* in every palette the leaves come first */ };
+enum { kMaxMasks = 200, kMaxGourds = 64, kMaxFlowers = 2048, kMaxHearths = 24, kMaxBushes = 16, kMaxCrystals = 8, kGourd = 32, kBush = 48, kPetal = 9 /* in every palette the leaves come first */ };
 
 /* The gourd's outline without its painted shadow, measured in the drawing: a bit per dot, the leftmost highest. */
 static const uint32_t kOutline[kGourd] = {
@@ -50,9 +50,6 @@ static const uint32_t kBushy = 0x3C7A564D;
 /* That of a crystal as tall as a house, two tiles wide and four or five tall, in a palette of its own. Where BG2 has its inside too, the ground below it
  * is that of the next tile to the right. */
 static const uint32_t kCrystal = 0x5DA3802E;
-/* The crown of a great fern on BG2, three tiles by three: the middle one of its upper row, then the tiles of each row. */
-static const uint32_t kFern = 0x88014E26, kFronds[3][6] = { { 0xA8A9E7C2, 0x88014E26, 0x21FDF2B2 }, { 0xCAFF7658, 0xE1D72FCE, 0x6A2CE012 },
-    { 0x16A96E18, 0xFE8F4980, 0x58F9A207, 0x12D7B9DB, 0x7EBCB475, 0x5B5629E1 } };
 /* Leaf tiles with flowers on them, all on BG2. */
 static const uint32_t kFlowers[5] = { 0x8066C6EF, 0xAFEE4285, 0x92215D98, 0x241F0254, 0xFB73B28B };
 /* Tufts of grass and small bushes, a tile each; then those painted together with the ground: their dots are the second half of the palette from 10 on. */
@@ -66,7 +63,7 @@ static const uint32_t kRing = 0xA64DCE59, kCold[4] = { 0xB44644B9, 0xC33B815D, 0
 static const uint32_t kMushroom[4] = { 0xEDC89A26, 0xCC81EF98, 0x392CE08A, 0x3DA042DC };
 static const uint32_t kFace[2][3] = { { 0xE277C7D9, 0x10B0452B, 0x2D118FB4 }, { 0x0D51FDF0, 0xA9623D61, 0x4E6FD215 } };
 static const uint8_t kHole[2][16] = { { 16, 16, 16, 16, 16, 16, 12, 11, 10, 10, 10, 10, 10, 10, 10, 10 }, { 10, 12, 13, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16 } };
-enum { kPartMushroom = 20, kPartFace /* and below it */, kPartBush = 30, kPartFern = 40 /* and the eight cells after it */, kPartTuft = 50, kPartInGround, kPartStone = 60, kMushroomFoot = 12 /* rows */ };
+enum { kPartMushroom = 20, kPartFace /* and below it */, kPartBush = 30, kPartTuft = 50, kPartInGround, kPartStone = 60, kMushroomFoot = 12 /* rows */ };
 
 /* What of a cell is taken out: the dots of one word, the way the cell shows it. */
 typedef struct Mask { uint16_t word, body[16], shadow[16]; uint8_t fill[256]; int part; uint8_t rects, rect[4][4]; uint32_t seen; } Mask;
@@ -75,6 +72,7 @@ static int s_masks;
 static uint8_t *s_cell[2];       /* per cell, BG1 and BG2: mask + 1 */
 static uint8_t *s_bare;          /* per cell: BG2 has no ground here, the next cell's fits */
 static uint8_t *s_pit;           /* per cell: a part of a cold pit's inside + 1 */
+static uint16_t *s_leaf;         /* per cell with a flower: a word of nothing but leaves, 0xFFFF none */
 static size_t s_cells;
 static struct { int x, y; float ground; Body body; int rows /* painted ones */; } s_gourd[kMaxGourds];       /* gourds and vessels */
 static struct { int x, y; float ground; } s_bush[kMaxBushes];
@@ -85,8 +83,7 @@ static int s_columns;
 static struct { int x, y, tall; float ground; } s_crystal[kMaxCrystals];
 static struct { int16_t x0, y0, x1, y1; float ground; } s_flower[kMaxFlowers];
 static M3dHearth s_hearth[kMaxHearths];
-static struct { int x, y; float ground[13][13]; } s_fern[kMaxFerns];
-static int s_ferns, s_gourds, s_bushes, s_crystals, s_flowers, s_blossoms, s_hearths;
+static int s_gourds, s_bushes, s_crystals, s_flowers, s_blossoms, s_hearths;
 
 int M3dIsGourd(uint32_t graphic) { return graphic == kGourds[0] || graphic == kGourds[1]; }
 
@@ -151,22 +148,6 @@ static int TuftMask(const uint16_t *vram, uint32_t tiles, uint16_t word, int ins
     Mask *m = &s_mask[n - 1];
     for (int i = 0; i < 256; i++) if ((M3dWorldDot(vram, tiles, word, i & 15, i >> 4) & 15) >= (inside ? kBlade : 1)) m->body[i >> 4] |= (uint16_t)(1 << (15 - (i & 15)));
     if (inside) Fill(m);
-    return n;
-}
-
-/* The fronds of a crown: its bright leaves round the middle. The dark between them stays below. */
-static int FernMask(const uint16_t *vram, uint32_t tiles, uint16_t word, int part)
-{
-    enum { kDark = 6 };
-    const int n = NewMask(word, kPartFern + part);
-    if (n <= 0) return -n;
-    Mask *m = &s_mask[n - 1];
-    for (int i = 0; i < 256; i++) {
-        const int x = i & 15, y = i >> 4, dot = M3dWorldDot(vram, tiles, word, x, y) & 15;
-        const float a = ((float)(part % 3 * 16 + x) - 24) / 25, b = ((float)(part / 3 * 16 + y) - 22) / 23;
-        if (dot && dot < kDark && a * a + b * b < 1) m->body[y] |= (uint16_t)(1 << (15 - x));
-    }
-    Fill(m);
     return n;
 }
 
@@ -252,6 +233,13 @@ static int LiveMask(const uint16_t *vram, uint32_t tiles, uint16_t word, int par
     return abs(n);
 }
 
+/* A gourd below weeds that are painted on earth on BG1: until somebody cuts them nobody sees it. */
+static int Hidden(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, int cell)
+{
+    for (int i = 0; i < kGourd * kGourd; i += 5) if (!M3dWorldDot(vram, tiles1, w->bg1[cell + i / kGourd / 16 * w->cells_w + i % kGourd / 16], i % kGourd & 15, i / kGourd & 15)) return 0;
+    return 1;
+}
+
 static void Stand(int x0, int y0, int x1, int y1)
 {
     if (s_flowers == kMaxFlowers) return;
@@ -261,9 +249,9 @@ static void Stand(int x0, int y0, int x1, int y1)
 static int Room(size_t cells)
 {
     if (cells > s_cells) {
-        free(s_cell[0]), free(s_cell[1]), free(s_pit), free(s_bare);
-        s_cell[0] = malloc(cells), s_cell[1] = malloc(cells), s_pit = malloc(cells), s_bare = malloc(cells);
-        s_cells = s_cell[0] && s_cell[1] && s_pit && s_bare ? cells : 0;
+        free(s_cell[0]), free(s_cell[1]), free(s_pit), free(s_bare), free(s_leaf);
+        s_cell[0] = malloc(cells), s_cell[1] = malloc(cells), s_pit = malloc(cells), s_bare = malloc(cells), s_leaf = malloc(cells * sizeof *s_leaf);
+        s_cells = s_cell[0] && s_cell[1] && s_pit && s_bare && s_leaf ? cells : 0;
     }
     return s_cells != 0;
 }
@@ -275,11 +263,11 @@ void M3dPropsFind(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint
     const int cw = w->cells_w, cells = cw * w->cells_h;
     memset(looked, 0, sizeof looked);
     s_pyramids = s_columns = 0;
-    s_masks = s_ferns = s_gourds = s_bushes = s_crystals = s_flowers = s_blossoms = s_hearths = 0;
+    s_masks = s_gourds = s_bushes = s_crystals = s_flowers = s_blossoms = s_hearths = 0;
     if (!Room((size_t)cells)) return;
     memset(s_cell[0], 0, (size_t)cells), memset(s_cell[1], 0, (size_t)cells), memset(s_pit, 0, (size_t)cells), memset(s_bare, 0, (size_t)cells);
     M3dStonesBegin(w);
-    if (w->veil) return;
+    if (w->veil) { M3dPlantsFind(w, vram, tiles1, tiles2, s_cell[0]); return; }
     for (int c = 0; c < cells; c++)
         for (int k = w->apart; k < 2; k++) {      /* a BG1 that scrolls by itself is no part of the ground */
             const uint16_t word = k ? w->bg2[c] : w->bg1[c], slot = word & 0x3FF;
@@ -288,6 +276,7 @@ void M3dPropsFind(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint
             const uint32_t is = hash[k][slot];
             for (int g = 0; g < 4; g++) {
                 if (is != kGourds[g] || k != g >> 1 || word & 0xC000 || c % cw + 1 >= cw || c + cw >= cells || s_gourds == kMaxGourds) continue;
+                if (k && !w->apart && Hidden(w, vram, tiles1, c)) continue;
                 for (int q = 0; q < 4; q++) { const int at = c + (q & 1) + (q >> 1) * cw; s_cell[k][at] = (uint8_t)GourdMask(vram, tiles, k ? w->bg2[at] : w->bg1[at], q, k, g & 1); }
                 s_gourd[s_gourds].x = c % cw * 16, s_gourd[s_gourds].y = c / cw * 16, s_gourd[s_gourds].body = kRoundBody, s_gourd[s_gourds].rows = kGourd, s_gourd[s_gourds++].ground = 0;
             }
@@ -323,15 +312,6 @@ void M3dPropsFind(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint
                     }
                 s_crystal[s_crystals].x = c % cw * 16, s_crystal[s_crystals].y = c / cw * 16, s_crystal[s_crystals++].tall = rows * 16;
             }
-            if (k && is == kFern && !(word & 0x8000) && c % cw && c % cw + 1 < cw && c + 2 * cw < cells && s_ferns < kMaxFerns) {
-                for (int q = 0; q < 9; q++) {
-                    const int at = c - 1 + q % 3 + q / 3 * cw;
-                    int known = 0;
-                    for (int t = 0; t < 6; t++) known |= M3dGraphicHash(vram, tiles, w->bg2[at]) == kFronds[q / 3][t];
-                    if (known && !s_cell[1][at]) s_cell[1][at] = (uint8_t)FernMask(vram, tiles, w->bg2[at], q);
-                }
-                s_fern[s_ferns].x = (c % cw - 1) * 16, s_fern[s_ferns++].y = c / cw * 16;
-            }
             for (int f = 0; k && f < 5; f++) {
                 if (is != kFlowers[f]) continue;
                 const int n = FlowerMask(vram, tiles, word);
@@ -361,6 +341,8 @@ void M3dPropsFind(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint
         }
     M3dStonesFind(w, vram, tiles1);
     for (int c = 0; c < cells; c++) if (M3dStonesHave(c)) s_cell[0][c] = (uint8_t)BushMask(vram, tiles1, w->bg1[c], kPartStone - kPartBush);
+    M3dPlantsFind(w, vram, tiles1, tiles2, s_cell[0]);
+    for (int c = 0; c < cells; c++) if (s_cell[1][c] && !s_mask[s_cell[1][c] - 1].part) s_leaf[c] = (uint16_t)M3dLeavesNear(w, vram, tiles2, c);
     for (int i = 0; i < s_hearths; i++) {
         const int c = (int)(s_hearth[i].row / 16 - 1) * cw + (int)s_hearth[i].x / 16;
         if (c >= 0 && c < cells && (s_pit[c] || (c && s_pit[c - 1]))) s_hearth[i].burns = 0;
@@ -547,11 +529,13 @@ void M3dPropsStand(M3dWorld *w)
             }
         w->tallest = fmaxf(w->tallest, top);
     }
-    for (int n = 0; n < s_ferns; n++)
-        for (int i = 0; i < 169; i++) s_fern[n].ground[i / 13][i % 13] = GroundAt(w, s_fern[n].x + i % 13 * 4, s_fern[n].y + i / 13 * 4);
+    M3dPlantsStand(w);
     for (int n = 0; n < s_flowers; n++) {
-        const float ground = GroundAt(w, (s_flower[n].x0 + s_flower[n].x1) / 2, s_flower[n].y1);
-        s_flower[n].ground = w->apart ? fminf(ground, 20) : ground;       /* below the sheet of leaves over such a room */
+        /* Where its bed is steep it stands before all of what it is painted on, or that would hide it. */
+        const int x = (s_flower[n].x0 + s_flower[n].x1) / 2, y1 = s_flower[n].y1;
+        float ground = GroundAt(w, x, y1);
+        for (int y = s_flower[n].y0; y < y1; y += kM3dNode) ground = fmaxf(ground, GroundAt(w, x, y) - (float)(y1 - y));
+        s_flower[n].ground = w->apart ? fminf(ground, w->high[0] - 3 - (float)(s_flower[n].y1 - s_flower[n].y0)) : ground;       /* below the sheet of leaves over such a room */
     }
     for (int n = 0; n < s_hearths; n++) s_hearth[n].ground = M3dWorldLevel(w, (int)s_hearth[n].x, (int)s_hearth[n].row);
 }
@@ -560,14 +544,18 @@ int M3dHearths(const M3dHearth **out) { *out = s_hearth; return s_hearths; }
 
 /* ---- painting ---- */
 
-int M3dPropsDot(int cell, int x, int y, int *fill)
+int M3dPropsDot(int cell, int x, int y, int *fill, int *word)
 {
+    const int plant = M3dPlantDot(cell, x, y);
+    *word = M3dPlantBelow(cell);
+    if (plant) return *fill = plant == 1 && *word < 0 ? -1 : (y & 15) * 16 + (x & 15), plant;       /* where one grows no other thing stands */
     for (int k = 0; k < 2; k++) {
         if (!s_cell[k] || !s_cell[k][cell]) continue;
         const Mask *m = &s_mask[s_cell[k][cell] - 1];
         if (Bit(m->shadow, x, y)) return kM3dPropShadow;
         if (!Bit(m->body, x, y)) continue;
         *fill = k || m->part == kPartInGround ? m->fill[(y & 15) * 16 + (x & 15)] : -1;
+        if (k && !m->part && s_leaf[cell] != 0xFFFF) *word = s_leaf[cell], *fill = (y & 15) * 16 + (x & 15);
         return k + 1;
     }
     return 0;
@@ -628,19 +616,6 @@ static M3dVertex BushPoint(int n, int px, int py)
     const float a = ((float)px - 24) / 25, b = py < 30 ? ((float)py - 30) / 31 : 0, in = 1 - a * a - b * b, up = kBushFoot - (float)py, round = in > 0 ? sqrtf(in) : 0;
     const float back = fminf(kBushDeep * (1 - round), up), x = (float)(s_bush[n].x + px), y = (float)s_bush[n].y, ground = s_bush[n].ground;
     return (M3dVertex){ x, ground + up - back, y + kBushFoot + ground - back, x, y + (float)py, 0.8f + 0.2f * round };
-}
-
-/* A crown of fronds: they rise from the bed, bow, and hang down at their tips. */
-static M3dVertex FernPoint(int n, int i, int j)
-{
-    const float a = ((float)i * 4 - 24) / 25, b = ((float)j * 4 - 22) / 23, far = fminf(1, a * a + b * b), up = s_fern[n].ground[j][i] + 3 + 21 * (1 - far);
-    const float x = (float)(s_fern[n].x + i * 4), y = (float)(s_fern[n].y + j * 4);
-    return (M3dVertex){ x, up, y + up, x, y, 0.8f + 0.25f * (1 - far) };
-}
-
-static void Fern(M3dModel *m, int n)
-{
-    for (int j = 0; j < 12; j++) for (int i = 0; i < 12; i++) M3dQuad(m, FernPoint(n, i, j), FernPoint(n, i + 1, j), FernPoint(n, i + 1, j + 1), FernPoint(n, i, j + 1));
 }
 
 /* A crystal: a prism with six sides, whose front one lies between these two columns, cut to a point above the row of its shoulder. The two sides that
@@ -780,8 +755,7 @@ void M3dPropsModel(const M3dWorld *w, M3dModel *m, int texture)
         if (s_pyramid[n].x < x1 && s_pyramid[n].x + kPyramid > w->x && s_pyramid[n].y < y1 && s_pyramid[n].y + kPyramid > w->y) m->now = kM3dWidget, Pyramid(m, n);
     for (int n = 0; n < s_columns; n++)
         if (s_column[n].x < x1 && s_column[n].x + 64 > w->x && s_column[n].y < y1 && s_column[n].y + kColumnTall > w->y) m->now = kM3dWidget, Column(m, n);
-    for (int n = 0; n < s_ferns; n++)
-        if (s_fern[n].x < x1 && s_fern[n].x + 48 > w->x && s_fern[n].y < y1 && s_fern[n].y + 48 > w->y) m->now = M3dLoose(w, s_fern[n].x, s_fern[n].y, s_fern[n].x + 48, s_fern[n].y + 48), Fern(m, n);
+    M3dPlantsModel(w, m);
     for (int n = 0; n < s_crystals; n++)
         if (s_crystal[n].x < x1 && s_crystal[n].x + 32 > w->x && s_crystal[n].y < y1 && s_crystal[n].y + s_crystal[n].tall > w->y) m->now = kM3dWidget, Crystal(m, n);
     m->now = kM3dWidget, M3dStonesModel(w, m);

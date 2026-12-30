@@ -53,7 +53,7 @@ the Boy stands on.
 | BG1 in the ground's own colours beside a path (`Rim`) | level: the ragged edge of the path, no ledge |
 | Indoors, blocked ground that BG2 paints like walked floor (`M3dLaid`) | floor, under a chest or a barrel: the thing stands on it. Before, the floor rose to a wedge there |
 | Indoors, a BG1 drawing that ends on the floor and reaches over the wall behind (`StandOnFloor`) | upright before the wall, up to 96 px; a candlestick's arms stand with its stem |
-| Leaves on the ground (`Beds`) | one soft mound, at most 10 px. Gourds, flowers and fire pits: [props.md](props.md) |
+| Leaves on the ground (`Beds`) | a thicket is a cushion up to 30 px on the bank of roots at its foot; other leaves one soft mound, at most 10 px. Ferns, weeds, gourds, flowers and fire pits stand on their own: [props.md](props.md) |
 | Leaves that end in the dark of a wood (`Woods`) | one gentle bank up to 18 px: [props.md](props.md) |
 | Grass one can cut | ground whose leaves rise up to 4 px: [terraces.md](terraces.md) |
 | Painted animals and people | one upright flat card each: [panels.md](panels.md) |
@@ -132,7 +132,7 @@ cheaper than a real description. Such a line never changes a room that has a sha
 | `Hall` | rooms cut into one block of stone this deep: upright sides, hidden passages inside the wall ([halls.md](halls.md)) |
 | `Slab` | in a hall a floor that floats: no sides, and the floor below goes on under it from its southern edge, in its shadow. How high: a `Flat` line or its stairs say so ([halls.md](halls.md)) |
 | `Sky` | everything beyond the floors is far below, and floors have one level: towers drawn from the front |
-| `Sparks` | everything lies level, whatever blocks the way, and bright yellow marks shine: the makers' test map |
+| `Sparks` | everything lies level, whatever blocks the way, and bright yellow marks shine: the makers' test map. With a rectangle only that place, and no marks; a thicket in it rises all the same |
 | `Window` | panes with daylight behind them; `v`: how far its beam goes into the room on each pixel down, in hundredths, 1000 more for clear air ([light.md](light.md)) |
 | `Slit` | a castle's slit: the box of its niche, from the upper end of the opening to the front edge of the sill; the opening is in the middle, four dots wide; `colours`: how many rows the sill has; `v` as for a window ([light.md](light.md)) |
 | `Lit` | no place but a floor tile that is painted lit below windows: its BG2 word (graphic, palette << 10), the word of the plain tile, and between which rows of the room (0, 0: everywhere) ([light.md](light.md)) |

@@ -1573,8 +1573,6 @@
 { 0x35, kRoughFace, 1632, 72, 1648, 120, 0 },
 { 0x35, kRoughFace, 1648, 88, 1664, 136, 0 },
 { 0x36, kRoughFlat, 240, 256, 288, 320, 0 },   /* the paved ground: a narrow board stood on it */
-{ 0x36, kRoughFlat, 48, 316, 160, 400, 0 },   /* the leaves in the south */
-{ 0x36, kRoughFlat, 208, 316, 400, 400, 0 },
 { 0x36, kRoughSparks, 48, 316, 160, 400, 0 },   /* the same leaves once more: tiles known from other rooms beat the lines above, and the bright leaves were drawn out into striped fans */
 { 0x36, kRoughSparks, 208, 316, 400, 400, 0 },
 { 0x36, kRoughSparks, 48, 272, 96, 316, 0 },

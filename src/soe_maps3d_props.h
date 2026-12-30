@@ -20,6 +20,18 @@ void M3dStonesStand(M3dWorld *w);
 int M3dStonesNode(const M3dWorld *w, int node);
 void M3dStonesModel(const M3dWorld *w, M3dModel *m);
 
+/* Leaves that stand out of what they are painted into (soe_maps3d_plants.c): ferns, fans, weeds. M3dPlantDot: 0, or the layer the dot is taken from, 2 the ground's; M3dPlantBelow and
+ * M3dLeavesNear: the word that goes on below them, and one near this cell with nothing but leaves on it; -1: none. */
+void M3dPlantsFind(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, const uint8_t *taken /* per cell: something else stands there */);
+int M3dPlantAt(int cell);
+int M3dPlantShades(int cell);     /* it is wide enough to keep the light from what lies below it */
+int M3dPlantDot(int cell, int x, int y);
+int M3dPlantBelow(int cell);
+int M3dWeedAt(int cell);                      /* a weed on earth, whichever layer has the two */
+int M3dLeavesNear(const M3dWorld *w, const uint16_t *vram, uint32_t tiles2, int cell);
+void M3dPlantsStand(M3dWorld *w);
+void M3dPlantsModel(const M3dWorld *w, M3dModel *m);
+
 /* What a body of its own over this piece of the picture is to whoever judges the room (soe_maps3d_parts.c): kM3dWidget where the game's collision is in the way, else kM3dAdorns. */
 int M3dLoose(const M3dWorld *w, int x0, int y0, int x1, int y1);
 
@@ -36,9 +48,9 @@ void M3dPropsRings(M3dWorld *w);
 /* Once the ground is measured: they stand on it, and stop light. */
 void M3dPropsStand(M3dWorld *w);
 /* What a dot of a cell is: 0 no prop's; else the layer it is taken from, and in *fill the dot of the same cell to show there instead (-1: what
- * lies under it). A gourd's painted shadow stays on the ground: kM3dPropShadow. */
+ * lies under it); *word: whose dot, -1 the cell's own. A gourd's painted shadow stays on the ground: kM3dPropShadow. */
 enum { kM3dPropShadow = 4 };
-int M3dPropsDot(int cell, int x, int y, int *fill);
+int M3dPropsDot(int cell, int x, int y, int *fill, int *word);
 /* Is this dot of the room one of a great round column of the halls? *under: the dot of the ground behind it. */
 int M3dPropsColumn(const M3dWorld *w, const uint16_t *vram, uint32_t tiles2, int x, int y, int over, int *under);
 /* A flame drawn there that hangs on such a column: how high. */

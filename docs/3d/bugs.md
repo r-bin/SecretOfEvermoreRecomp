@@ -37,12 +37,14 @@ An entry:
 - **2D shows / 3D shows:** flower in the leaves / upright purple or dark lines from the petals upwards
 - **Proof:** sheets z1, 25-c; same with light off
 - **Likely cause:** the bed under a cut-out flower is filled by pulling colours down from the row above, petal colours included
+- **State:** repaired in thickets on 2026-12-30: a whole tile of leaves goes on below the flower ([props.md](../renderer/props.md)). Look again at `0x4F`, whose flowers stand on sand
 
 ### 7. Low leaves at the southern edge are pulled into long diagonal smears  (B)
 - **Where:** `0x36` 80,320 and 240,340 (stand at 184,256); `0x36` 300 to 360,330 (stand at 184,356)
 - **2D shows / 3D shows:** separate leaves / leaf dots stretched three to five times, slanting
 - **Proof:** sheets 36-a-p, z1
 - **Likely cause:** the edge of the bed falls to the ground within one cell and one sheet spans it
+- **State:** the leaves rise there since 2026-12-30 and are not drawn out any more; not yet seen by a tester
 
 ### 9. Dark leaves in the foreground cover things and people that 2D leaves free  (B)
 - **Where:** `0x41` gourd at 492,519 gone from 632,444, the Dog at 268,520 more than half hidden from 288,520, the Boy at 224,236 half hidden; `0x05` crowns lean over the sand at 400,636
