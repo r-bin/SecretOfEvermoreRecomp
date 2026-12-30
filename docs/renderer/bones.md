@@ -101,7 +101,8 @@ the tiles this room has in such a place, and the room is measured again. So heig
 
 1. **Which cells:** those the named parts cover, on each layer for itself, and what is one with them. What BG2 has below them was often never made to be seen (a black square under a doorway): it counts only where it goes on from the ground beside.
 2. **Which ground:** that of the nearest cell beside the thing, floor, liquid, wall, or a piece of something larger. Sideways is nearer than up and down, for what stands before a wall is wall in its rows and floor at its feet.
-3. **Which tile:** of that kind the one that lies beside such neighbours elsewhere in the room, nearest first, from the border inwards. A herb or a skull painted together with its ground gets the floor its own dots agree with.
+   **What touches the thing on both sides goes on behind it** (`Behind`): a thicket, a cliff, a wall, down to a straight line between the two places where it ends beside the thing (owner, 2026-12-30: the leaves behind the hut of `0x33` are not part of the hut). Ground one could walk on behind it stays ground.
+3. **Which tile:** of that kind the one that lies beside such neighbours elsewhere in the room, nearest first, from the border inwards; the more often it was laid already, the less (one flower stood there six times). A herb or a skull painted together with its ground gets the floor its own dots agree with.
 4. **The floors keep their heights.** A line that names a floor, a slope or a cliff holds although a thing stands on its point; a line that names the thing itself (how high its porch is) does not.
 
 A place that comes out wrong has, nearly always, a graphic with wrong words beside it. Only where nothing of the room fits is there a grey plug. `review.mts` measures all of it (rule `bare`, [reviewing.md](../3d/reviewing.md)).

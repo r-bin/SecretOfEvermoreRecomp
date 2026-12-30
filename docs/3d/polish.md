@@ -53,7 +53,7 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 | Room | What it is | Before | Reviewed | Repaired | Works | What is left |
 |---|---|---|---|---|---|---|
 | `0x38` | The jungle’s maze of thickets | 2 / 14 | no, 2 / 4 | – | – | thickets and rooty banks nearly flat; weeds flat; crowns of palms |
-| `0x33` | A hut in the jungle | 1 / 1 | no, 3 / 4 | 12-30 | – | **Owner, 12-30:** floor good; hidden, the thicket behind the hut goes too and leaves a straight edge |
+| `0x33` | A hut in the jungle | 1 / 1 | no, 3 / 4 | 12-30 | – | **Owner, 12-30:** floor good; hidden, the thicket behind the hut goes too and leaves a straight edge. **Repaired 12-30**, waits for the owner |
 | `0x34` | Inside the hut | – | no, 3 / 4 | – | – | the northern wall 76 high, the others 32 |
 | `0x5C` | The raptors’ clearing | 0 / 5 | no, 3 / 4 | – | – | a weed becomes a wedge when the fight shuts the way out; thickets flat |
 | `0x25` | The village | 13 / 32; cliffs even canopy | no, 2 / 3 | 12-30 | – | the ledge of rock at 540..700,430..535 looks like plain ground; behind the western hut (280,380) the bank stands a tile too far south when huts are hidden |
@@ -94,7 +94,7 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 | `0x1D` | The arena | 5 / 22; apart | pillars good (owner) | 12-30, all points of the owner | – | **Third look (owner, 12-30):** the fire has corners and hangs on the back wall, it belongs into the middle of the trench; as many lights as fire; the covered boxes in the audience stand out too little. A pillar broken by a script differs by some 370 dots |
 | `0x4C` | The gate court with six stone beasts | 2 / 11; upright carried | – | – | – | |
 | `0x0B` | The palace’s front with two pools | 5 / 27; upright carried | – | – | – | |
-| `0x4D` | The throne room | 17 / 20; upright square height carried | no (owner) | 12-30 | – | **Third look (owner, 12-30):** the mirror image is poor (streaks), and a column’s is longer than the wall’s. The lower floor does not mirror |
+| `0x4D` | The throne room | 17 / 20; upright square height carried | no (owner) | 12-30 | – | **Third look (owner, 12-30):** the mirror image is poor (streaks), and a column’s is longer than the wall’s. **Repaired 12-30**: the hall is drawn once more upside down; waits for the owner. The lower floor does not mirror |
 | `0x3A` | A court with a launch ring | 0 / 2; upright | – | – | – | |
 | `0x0C` | An inn and a store, two houses on one map | 12 / 23; apart | – | – | – | |
 | `0x1C` | A court with a colonnade and a fountain | 4 / 21 | – | – | – | |
@@ -214,6 +214,7 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 - 2026-12-30, 22:45: the owner looked at `4D` `33` `1B` `1D` `27`: rules in [owner-rules.md](owner-rules.md), faults in the tables above.
 - 2026-12-30: a torch reaches less far the more others hang near it (`0x1E`: 14 torches each lit the whole room, so nobody threw a shadow). 21 rooms with torches look different; the eight compared are all nearer to 2D now.
 - 2026-12-30: to correct in the review: `floating` counts from 0, so reeds in water at -16 are told as hanging (12 in `0x66`).
+- 2026-12-30, 23:30: the owner looked at the jungle and the swamp. Flowers: good, they rose too soon (now eight to twelve seconds). Swamp: eight points in [owner-rules.md](owner-rules.md), repaired in a working copy of its own (`f16`).
 
 ## Next
 

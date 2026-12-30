@@ -149,7 +149,7 @@ void M3dPetalsTouch(int who, float x, float row, int here)
 /* Each frame: who is near, what the wind does. The corners in the model move, nothing is built anew. */
 void M3dPetalsMove(const M3dWorld *w, M3dModel *m)
 {
-    enum { kUnder = 7, kBeside = 13, kRest = 110 /* frames */ };
+    enum { kUnder = 7, kBeside = 13, kRest = 480 /* frames */, kLonger = 240 /* some of them so much */ };
     const float t = (float)(s_tick++ % 100000) / 60;
     for (Petal *p = s_petal; !w->flat && p < s_petal + s_petals; p++) {
         if (p->at < 0 || p->at + 6 > m->vertices) continue;
@@ -161,9 +161,9 @@ void M3dPetalsMove(const M3dWorld *w, M3dModel *m)
             if (far < kUnder) trod = 1, lean = 1.5f * (s_walker[i].dx < 0 ? -1.0f : 1.0f);
             else if (far < kBeside) lean = (dx < 0 ? -2.2f : 2.2f) * (kBeside - far) / (kBeside - kUnder);
         }
-        if (trod > 0) p->rest = kRest, p->away = lean; else if (p->rest) p->rest--;
+        if (trod > 0) p->rest = (uint16_t)(kRest + (p->x * 37 + p->y * 53) % kLonger), p->away = lean; else if (p->rest) p->rest--;
         const float down = p->rest ? 1.0f : 0.0f, to = p->rest ? p->away : lean;
-        p->down += (down - p->down) * (down > p->down ? 0.45f : 0.045f), p->lean += (to - p->lean) * 0.2f;
+        p->down += (down - p->down) * (down > p->down ? 0.45f : 0.012f), p->lean += (to - p->lean) * 0.2f;
         /* A gust runs over the meadow from the west; between two gusts they hardly stir. */
         const float gust = 0.5f + 0.5f * sinf(t * 0.7f - x * 0.012f - row * 0.004f), wind = (0.25f + 1.1f * gust * gust) * sinf(t * 3.1f - x * 0.05f + row * 0.09f);
         const int vertices = m->vertices, meshes = m->meshes, count = m->mesh[meshes - 1].count;

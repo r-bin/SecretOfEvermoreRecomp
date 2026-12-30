@@ -120,14 +120,14 @@ owner wanted the paint gone and a floor that really mirrors: still, faint, witho
 
 The floor has to be level there; steps and what stands on it are left out by themselves.
 
-**How it works** (`src/soe_maps3d_mirror.c`). The camera looks down at 45 degrees on things that face it, so whatever the floor gives back is in the finished picture already. From each dot of the floor the look is
-followed on under it, turned upside down, through the picture's depth, until it meets something; that dot is added. So walls, pillars, torches with their light, things and people are in it at the right place, and
-none of them had to be told. From 88 pixels of height on the image fades, at 108 it is gone: the whole arch is in the floor, as in the game's paint (owner, 2026-12-30).
-What the look passes *behind* is no hit: it goes under an arch, and the stones above it are then nearer than it is. Counted as met they were combs under every curve (`kThin`, `past`).
+**How it works** (`src/soe_maps3d_mirror.c`, `DrawUnder` in `src/soe_maps3d.c`). What a level floor gives back is the room seen from under it. So the rows of the picture that floor is in are drawn a second time, with
+`M3dCamera.mirrors`: each corner as far below the floor as it is above it, and what faces away faces us. The people go in the same way, dot by dot, and the finished second picture is laid into the floor. It is as sharp as the first one
+and nothing in it has to be told. (Until 2026-12-30 it was searched for in the finished picture, dot by dot, by depth: torn rows, combs under every arch, a scrambled Boy. The owner: *the quality is very poor*.)
 
-- **What lies past the picture's edge** (the top of a wall whose foot one sees) comes from a second drawing at the game's own size with a rim round it, as bright as the lit picture is at that edge. It is drawn again only
-  while the camera moves, else every fourth frame.
-- **What faces us counts.** Side walls and the tops of things gave smears and combs.
-- **Cost:** 1.6 ms at 1344 x 672 dots on a quiet laptop, and as much again while the camera moves. Rooms without such a line pay nothing.
+- **Its light** comes from the first picture: for each block of 8 x 8 game pixels, how much brighter or darker that shows the same places than their paint is. What it does not show (the top of a wall) has the light of what is seen next to it.
+- **It ends in one line.** The image of the room fades from 72 to 86 pixels south of the floor's northern edge, whatever stands before the wall: a column whose foot stands 14 further south is 14 taller and its image was 28 longer than the
+  wall's, but the game paints both alike (owner). People are not cut there.
+- **The day.** Where the look goes out through a window or into the open, the floor gives the day back in its own colour (`kDay`): the bright fields between the painted arches of 2D.
+- **Cost:** one more drawing of about a third of the rows; no difference in `0x4D` that stands out from the noise. Rooms without such a line pay nothing.
 
-**Limits.** What a thing in the foreground hides is missing in the floor behind that thing, too (beside the curtains of `0x4D`). With the game's own flat picture (`none`) nothing mirrors, and the painted image stays.
+**Limits.** With the game's own flat picture (`none`) nothing mirrors, and the painted image stays.

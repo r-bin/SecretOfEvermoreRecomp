@@ -110,7 +110,7 @@ a fan of light leaves 15.
 `src/soe_maps3d_petals.c`. In the moss of the jungle, the grass of the swamp and the dark wood stand flowers of three to nine dots. The game paints them into the ground. Here each is a thing of its own (owner, 2026-12-30): its dots are cut out
 of the tile, by the few of the sixteen colours that are flowers (`kKinds`), and stand as a small head four pixels over the grass, turned to the sky; below it the nearest dot of grass goes on. A new kind is a hash and its colours.
 
-- **They answer.** Whoever walks past within 13 pixels pushes them aside; whoever treads on one (7 pixels) presses it flat, darker, and it rises again two seconds later. A light gust runs over the meadow from the west. Only corners in the model move, nothing is built anew.
+- **They answer.** Whoever walks past within 13 pixels pushes them aside; whoever treads on one (7 pixels) presses it flat, darker, and it lies there for eight to twelve seconds, each for its own time, and then rises slowly within four: a trail through the meadow stays for a while (owner, 2026-12-30: after two seconds was too soon). A light gust runs over the meadow from the west. Only corners in the model move, nothing is built anew.
 - **They take the light of the ground.** A normal is measured between dots two apart, and of a thing four dots wide that is nothing but its edges: lit like that they were half as bright as painted. So such dots have a class of their own (`kM3dIsSmall`).
 - They are decoration: key 3 marks them or takes them away, and plain grass stays. In flat 2D they stand still where they are painted.
 - Not taken: the white flowers of Podunk's lawn, which the game moves itself.

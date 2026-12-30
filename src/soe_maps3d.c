@@ -1685,6 +1685,43 @@ static void DrawSprites(const M3dCamera *camera, int w, int h)
         }
 }
 
+/* A floor that mirrors: the room and the people on it once more, upside down under it (soe_maps3d_mirror.c). A dot of somebody has the colour the picture gave it, light and all. */
+static void SpritesUnder(const M3dUnder *u, const M3dCamera *camera, int w, int h)
+{
+    for (int sy = -kAbove; sy < kLines + kBelow; sy++) for (int sx = s_sprites.row[sy + kAbove].from; sx < s_sprites.row[sy + kAbove].to; sx++) {
+        const int owner = s_sprites.owner[Dot(sx, sy)] - 1, dot = s_sprites.dot[Dot(sx, sy)];
+        if (owner < 0 || !dot || !(s_whole[owner] || SpriteColour(sx, sy))) continue;
+        const float x = (float)(sx + s_now.scroll_x), row = (float)(sy + s_now.scroll_y), feet = s_now.owners.o[owner].y;
+        if (row >= feet || s_wades[owner] > 0) continue;        /* his shadow is none of him */
+        const float z = s_hangs[owner] > 0 ? s_hangs[owner] : feet + LevelOf(&s_now.owners.o[owner]);
+        float x0, y0, x1, y1, d, unused;
+        M3dProject(camera, x + 0.5f, z - row - 0.5f, z, &x0, &y0, &d);
+        const int ix = (int)floorf(x0), iy = (int)floorf(y0);
+        const size_t at = ix < 0 || iy < 0 || ix >= w || iy >= h ? 0 : (size_t)iy * (size_t)w + (size_t)ix;
+        uint32_t colour = Colour(s_now.cgram[dot]);
+        if (s_sprites.grey[owner + 1]) colour = Greyed(colour);
+        if (at && s_id[at] && s_depth[at] < d + 1) colour = s_window[at];
+        colour = (colour & 0xFFFFFF) | (uint32_t)kM3dMirrorsSomebody << 24;
+        M3dProject(&u->camera, x, z - row, z, &x0, &y1, &d);
+        M3dProject(&u->camera, x + 1, z - row, z, &x1, &unused, &d);
+        M3dProject(&u->camera, x, z - row - 1, z, &unused, &y0, &d);
+        for (int y = Round(y0) > u->from ? Round(y0) : u->from; y < Round(y1) && y < u->to; y++) for (int i = Round(x0) > 0 ? Round(x0) : 0; i < Round(x1) && i < w; i++) {
+            const size_t o = (size_t)y * (size_t)w + (size_t)i;
+            if (d < u->depth[o]) u->px[o] = colour, u->depth[o] = d;
+        }
+    }
+}
+
+static void DrawUnder(const M3dCamera *camera, int lit, int w, int h)
+{
+    M3dUnder *u = M3dMirrorLook(&s_world, s_shown, camera, w, h);
+    if (!u) return;
+    M3dWorldPaint(&s_world, &s_world_model, s_now.vram, s_now.tiles1, s_now.tiles2, &s_now.colours);
+    M3dDrawRows(lit, 0, u->px, u->depth, u->from, u->to);
+    SpritesUnder(u, camera, w, h);
+    M3dMirrorLay(&s_world, camera, s_window, s_depth, s_id, w, h, s_drawn_scale);
+}
+
 /* How much of the Boy one sees, in dots of the game: what the game shows of him, what is left of him here, and how high he and the ground under
  * him lie. tools/renderer/survey.mts reads it. */
 static void LogSeen(unsigned number, int w, int h)
@@ -2018,7 +2055,7 @@ void SoeMaps3dEndFrame(uint8_t *field, unsigned number)
     Took(kTimeSprites);
     if (s_lightable && painted) LightUp(&camera, w, h);
     const int deep = distance > 0 && (s_shown == &s_model || s_world.terraces);
-    if (s_shown == &s_world_model && !s_world.flat && painted) M3dMirrorDraw(&s_world, s_shown, &camera, deep, s_window, s_depth, s_id, w, h, s_drawn_scale);
+    if (s_shown == &s_world_model && !s_world.flat && painted) DrawUnder(&camera, deep, w, h);
     size_t dots = (size_t)w * (size_t)h;
     M3dParallel(Opaque, &dots);
     if (s_world.smoke && painted && s_world.room == s_now.room) DrawSmoke(&camera, w, h);

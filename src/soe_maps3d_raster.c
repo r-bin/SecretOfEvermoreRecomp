@@ -87,6 +87,7 @@ void M3dQuad(M3dModel *m, M3dVertex a, M3dVertex b, M3dVertex c, M3dVertex d)
 
 void M3dProject(const M3dCamera *c, float x, float y, float z, float *sx, float *sy, float *depth)
 {
+    if (c->mirrors) y = 2 * c->under - y;
     const float toward = y + z - 2 * c->level - c->z;
     const float s = c->distance > 0 ? c->scale * c->distance / (c->distance - toward) : c->scale;
     *sx = c->half_w + s * (x - c->x);
@@ -243,7 +244,7 @@ typedef struct Picture {
     const M3dCamera *camera;
     Dot *dot;                    /* the projected vertices */
     Rows *group;                 /* which rows each group of them reaches */
-    int lit, w, h;
+    int lit, w, h, from, to;     /* the rows from..to - 1 are drawn */
     uint32_t back, *out;
     float *depth;
 } Picture;
@@ -269,11 +270,24 @@ static void ProjectBand(int band, int bands, void *data)
     }
 }
 
+/* A triangle in the mirror: the floor itself and what lies deeper is not in it, and its other side faces us. */
+static int Turned(const M3dVertex *v, const Dot *d, float under, M3dVertex *turned, Dot *dots)
+{
+    if (v[0].y <= under && v[1].y <= under && v[2].y <= under) return 0;
+    for (int i = 0; i < 3; i++) turned[i] = v[2 - i], dots[i] = d[2 - i];
+    return 1;
+}
+
 static void DrawBand(int band, int bands, void *data)
 {
     const Picture *p = data;
     const M3dModel *m = p->model;
-    const int w = p->w, top = p->h * band / bands, bottom = p->h * (band + 1) / bands;
+    const int w = p->w, high = p->to - p->from, top = p->from + high * band / bands, bottom = p->from + high * (band + 1) / bands;
+    if (top >= bottom) return;
+    const int mirrors = p->camera->mirrors;
+    const float under = p->camera->under + 0.5f;
+    M3dVertex turned[3];
+    Dot dots[3];
     for (size_t i = (size_t)top * (size_t)w; i < (size_t)bottom * (size_t)w; i++) p->out[i] = p->back, p->depth[i] = 1e9f;
     /* What is hidden comes later and in one colour, and only where nothing lies behind it: a window taken out of its wall is no hole. What one looks through comes last. */
     enum { kSolid, kFill, kGlass, kPasses };
@@ -285,7 +299,13 @@ static void DrawBand(int band, int bands, void *data)
                 if (k % kGroup == 0 && (p->group[k / kGroup].bottom < (float)top || p->group[k / kGroup].top > (float)bottom)) { k += kGroup - 3; continue; }
                 const int part = m->part[k / 3];
                 if ((m->hidden >> part & 1 ? kFill : m->glass >> part & 1 ? kGlass : kSolid) != pass) continue;
-                Triangle(&m->vertex[k], &p->dot[k], &m->texture[mesh->texture], pass == kFill ? kM3dFills : mesh->one_sided, pass == kGlass, p->lit || mesh->lit,
+                const M3dVertex *v = &m->vertex[k];
+                const Dot *d = &p->dot[k];
+                if (mirrors) {
+                    if (!Turned(v, d, under, turned, dots)) continue;
+                    v = turned, d = dots;
+                }
+                Triangle(v, d, &m->texture[mesh->texture], pass == kFill ? kM3dFills : mesh->one_sided, pass == kGlass, p->lit || mesh->lit,
                          pass == kFill ? 0xFF000000u | kM3dPlugColour : m->tone ? m->tone[k / 3] : 0, p->out, p->depth, w, top, bottom);
             }
         }
@@ -333,8 +353,10 @@ void M3dSeen(int texture, uint8_t *cell, int cells_w, int cells_h)
     }
 }
 
-void M3dDraw(int lit, uint32_t back, uint32_t *out, float *depth)
+void M3dDrawRows(int lit, uint32_t back, uint32_t *out, float *depth, int from, int to)
 {
-    s_picture.lit = lit, s_picture.back = back, s_picture.out = out, s_picture.depth = depth;
+    s_picture.lit = lit, s_picture.back = back, s_picture.out = out, s_picture.depth = depth, s_picture.from = from, s_picture.to = to;
     if (s_picture.model) M3dParallel(DrawBand, &s_picture);
 }
+
+void M3dDraw(int lit, uint32_t back, uint32_t *out, float *depth) { M3dDrawRows(lit, back, out, depth, 0, s_picture.h); }

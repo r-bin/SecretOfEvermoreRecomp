@@ -23,7 +23,7 @@ enum { kGone1 = 1, kGone2 = 2, kLaid1 = 4, kLaid2 = 8 };
 enum { kNoGround, kFloorTile, kWetTile, kWallTile, kPieceTile, kVoidTile, kGrounds };
 
 typedef struct Cell { uint16_t word[2], way; } Cell;      /* BG1, BG2; what one may do there */
-typedef struct Tile { uint16_t word, way; uint8_t is, open; int many; float near; int by[4][kGrounds] /* what kind of ground lies on each side of it, how often */; } Tile;
+typedef struct Tile { uint16_t word, way; uint8_t is, open; int many, laid; float near; int by[4][kGrounds] /* what kind of ground lies on each side of it, how often */; } Tile;
 
 static struct {
     int room, cells, wide, active, found;      /* found: how often, so that whoever remembers something knows it is old */
@@ -159,6 +159,48 @@ static void Near(const Job *j, int c)
         }
 }
 
+/* What touches the thing from cell x of row y outwards; kNoGround: nobody knows. */
+static int Touches(const Job *j, int x, int y, int step)
+{
+    for (int k = 0; k < 4 && x >= 0 && x < j->cw; k++, x += step) if (!j->unknown[y * j->cw + x] && !j->mute[y * j->cw + x]) return j->ground[y * j->cw + x];
+    return kNoGround;
+}
+
+/* A thicket, a cliff, a wall that ends at a hut on its left and on its right goes on behind it: from the place where it ends on one side straight over to where it ends on the other. Ground
+ * one could walk on behind the thing stays ground. */
+static void Behind(const Job *j, uint8_t *kind)
+{
+    const int n = j->cw * j->ch;
+    int *todo = malloc((size_t)n * sizeof *todo), *row = malloc((size_t)j->ch * 2 * sizeof *row);
+    uint8_t *done = calloc((size_t)n, 1);
+    for (int first = 0; todo && row && done && first < n; first++) {
+        if (!j->unknown[first] || done[first]) continue;
+        int end = 0, top = first / j->cw, last = top, ends[2] = { -1, -1 };
+        for (int y = 0; y < j->ch; y++) row[2 * y] = j->cw, row[2 * y + 1] = -1;
+        todo[end++] = first, done[first] = 1;
+        for (int k = 0; k < end; k++) {
+            const int x = todo[k] % j->cw, y = todo[k] / j->cw;
+            if (x < row[2 * y]) row[2 * y] = x;
+            if (x > row[2 * y + 1]) row[2 * y + 1] = x;
+            if (y > last) last = y;
+            for (int d = 0; d < 4; d++) { const int o = Beside(j, todo[k], d); if (o >= 0 && j->unknown[o] && !done[o]) done[o] = 1, todo[end++] = o; }
+        }
+        for (int side = 0; side < 2; side++) for (int y = top; y <= last; y++) {
+            const int is = Touches(j, row[2 * y + side], y, side ? 1 : -1);
+            if (is == kPieceTile || is == kWallTile) ends[side] = y; else if (is == kFloorTile || is == kWetTile) break;
+        }
+        if (ends[0] < 0 || ends[1] < 0) continue;
+        for (int k = 0; k < end; k++) {
+            const int x = todo[k] % j->cw, y = todo[k] / j->cw, x0 = row[2 * y], x1 = row[2 * y + 1], a = Touches(j, x0, y, -1), b = Touches(j, x1, y, 1), way = j->w->ways[todo[k]];
+            const float at = x1 > x0 ? (float)(x - x0) / (float)(x1 - x0) : 0.5f;
+            if ((float)y > (float)ends[0] + (float)(ends[1] - ends[0]) * at || !(way & 15) || way & 0x2000) continue;
+            const int is = at < 0.5f ? a : b, other = at < 0.5f ? b : a;
+            kind[todo[k]] = (uint8_t)(is == kPieceTile || is == kWallTile ? is : other == kPieceTile || other == kWallTile ? other : kind[todo[k]]);
+        }
+    }
+    free(todo), free(row), free(done);
+}
+
 static void Lay(Job *j, const uint8_t *stands)
 {
     enum { kOnce = 6 };
@@ -166,6 +208,10 @@ static void Lay(Job *j, const uint8_t *stands)
     uint8_t *kind = calloc((size_t)n, 1), *now = calloc((size_t)n, 1);
     int left = 0;
     for (int c = 0; kind && now && c < n; c++) if (j->unknown[c]) j->word[c] = 0xFFFF, kind[c] = (uint8_t)KindOf(j, c, stands[c]), left += kind[c] != kNoGround;
+    if (kind && now) {
+        Behind(j, kind), left = 0;
+        for (int c = 0; c < n; c++) left += kind[c] != kNoGround;
+    }
     /* From the thing's border inwards, each cell with what its known neighbours ask for. The earth at its foot goes on up to the leaves behind it, so what lies beside its own kind comes first. */
     while (kind && now && left > 0) {
         int laid = 0, most = 0;
@@ -187,10 +233,11 @@ static void Lay(Job *j, const uint8_t *stands)
                 if (s_tile[i].is != kind[c] || (!(s_tile[i].near > 0) && kind[c] != kPieceTile)) continue;
                 float suits = Suits(j, c, i, &never);
                 if (kind[c] == kWallTile && !*PairAt(0, s_tile[i].word, s_tile[i].word)) suits -= kOnce;      /* a wall goes on with the stone that goes on beside itself, not with somebody's window */
+                suits -= logf(1 + 2 * (float)s_tile[i].laid / (float)s_tile[i].many);      /* a flower the artist put somewhere twice does not stand here six times */
                 if (suits > suited) suited = suits, best = i;
             }
             left--, laid++;
-            if (best < 0) kind[c] = 0; else j->word[c] = s_tile[best].word;
+            if (best < 0) kind[c] = 0; else j->word[c] = s_tile[best].word, s_tile[best].laid++;
         }
         if (!laid) break;
     }

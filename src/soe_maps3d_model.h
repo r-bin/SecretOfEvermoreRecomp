@@ -112,8 +112,9 @@ void M3dQuad(M3dModel *m, M3dVertex a, M3dVertex b, M3dVertex c, M3dVertex d);
 void M3dRefreshTextures(M3dModel *m, const uint32_t *pictures);
 
 /* The game's framing with depth: a fixed 45 degree camera whose picture is stretched so ground and height keep their full
- * size. distance in map pixels; 0 is the game's own projection. level: the floor that is seen at the picture's own size. */
-typedef struct M3dCamera { float x, z, distance, scale, half_w, half_h, level; } M3dCamera;
+ * size. distance in map pixels; 0 is the game's own projection. level: the floor that is seen at the picture's own size.
+ * mirrors: sees what stands on the floor at height `under` upside down, as if it hung below it, and nothing else (soe_maps3d_mirror.c). */
+typedef struct M3dCamera { float x, z, distance, scale, half_w, half_h, level; int mirrors; float under; } M3dCamera;
 void M3dProject(const M3dCamera *c, float x, float y, float z, float *sx, float *sy, float *depth);
 /* Runs work(0..bands-1) on this thread and up to seven helpers; back when all are done. */
 typedef void M3dBand(int band, int bands, void *data);
@@ -124,6 +125,7 @@ void M3dParallel(M3dBand *work, void *data);
 int M3dLookAt(const M3dModel *m, const M3dCamera *c, int w, int h);
 void M3dSeen(int texture, uint8_t *cell, int cells_w, int cells_h);
 void M3dDraw(int lit, uint32_t back, uint32_t *out, float *depth);
+void M3dDrawRows(int lit, uint32_t back, uint32_t *out, float *depth, int from, int to);      /* only these rows of it; the others stay as they are */
 
 /* ---- shapes ---- */
 
