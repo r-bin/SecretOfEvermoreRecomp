@@ -21,7 +21,7 @@ One map, in this order. Write your answer to each question down before you go on
 
 1. **What is it?** Read `docs/3d/rooms/<room>/README.md`: what the place is, what to look out for. Then `node tools/renderer/rooms/card.mts <room>` and `node tools/renderer/review.mts show <room> whole`, open both.
    From the game's own picture alone: indoors or outdoors? Which things are solid in the real world
-   (houses, walls, wagons, podiums, stairs, thrones, statues, machines, pipes)? How many floors, which is higher? What hangs, and from what? This list is your measure.
+   (houses, walls, wagons, podiums, stairs, thrones, statues, machines, pipes)? How many floors, which is higher? **Rock that fades to black going down is a ravine: it falls, and both its sides are one level;** rock that ends on lit ground rises. What hangs, and from what? This list is your measure.
 2. **Is each of them that thing?** The same picture, the other seven. A house is a cuboid from every side: upright walls, a level or evenly pitched roof, right angles seen from above. A wedge, a tilted slab, a front
    without a back, a fan of shards, needles: faults. Indoors the room is a hollow box cut into stone: floor or top of the wall, nothing between, the southern wall as high as the northern one, one level floor.
 3. **The numbers.** `node tools/renderer/review.mts <room>`. First the rules of its biome (`docs/3d/biomes.md`): each one under BREAKS is a fault of the whole room, or an exception you can defend; answer each line of

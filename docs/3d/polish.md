@@ -182,6 +182,7 @@ reviewer says so.
 - 2026-12-30: S1, S2, S3 and the first library. Parts go by the words in tiles/; new measures `part`, `border`, `bare`. Words of `0x02` and `0x03` were swapped, of `0x56` wrong: corrected.
 
 - 2026-12-30: rooms can be tried without a build (`SOE_MAPS3D_SHAPES`), so that several fixers work at once.
+- 2026-12-30: the owner on `0x6B`: rock that fades to black is a ravine, both sides one level. Told to everybody at work; the rule for lying cliffs (S4) has to tell the two apart.
 
 ## Next
 

@@ -21,6 +21,7 @@ Then `node tools/renderer/review.mts` and keep a copy of `out/renderer/review` a
    |---|---|
    | a building, throne, machine that is no solid thing | `faces` in the room's `shape.json`, best written by a small program beside it: `docs/renderer/faces.md`, *A regular building* |
    | a wall in crumbs, a floor that jumps, a low southern wall | `shape.json` (`wall`, `floor`, `stand`, `lift`), or a line in `src/soe_maps3d_rough.inc` |
+   | a ravine or a pit raised as a wall (its paint fades to black at the foot) | both sides one level, the face falls into the dark: `kRoughEdge`, `M3dRavine` (`docs/renderer/terraces.md`) |
    | something in the air | its foot: `things.json`, or the rule that cut it loose (`src/soe_maps3d_stones.c`, `src/soe_maps3d_props.c`) |
    | streaks on a side | paint for it: `Side`, `paint`, `moved` (`docs/renderer/sides.md`, `docs/renderer/faces.md`) |
    | a shadow without a body | the height nobody sees: `w->top`, a `lift` that throws |

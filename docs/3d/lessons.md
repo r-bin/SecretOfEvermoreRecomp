@@ -226,6 +226,7 @@ nothing to do with it. Found by a build with `-fsanitize=address`; then the line
 - **Skip transparent BG2 void (`0xa800`) when filling behind halls.** `Empty2()` in `M3dHallBehind()` (`src/soe_maps3d_hall.c`) removed all 1,096 pitch-black floor cutout pixels behind `0x42`'s heaters.
 - **Fold hidden lower shafts on stacked columns.** `ColumnLimit()` + `ColumnFold()` + guarded `kPastShaft` in `src/soe_maps3d_props.c` stopped orange flame curtains from stretching down `0x2A`'s columns.
 - **Do not return 0 from `M3dFacesTall()` when only `kFaceUnseen` faces exist.** Returning `0` dropped `gone` cuts in `src/soe_maps3d_faces.c` (`0x7C`).
+- **The words of a drawing do not say whether rock rises or falls.** `coast/streaked-rock` is a cliff in one room and the far side of a ravine in `0x6B`, where a rule for lying cliffs raised it to a wall with a plateau behind it. The paint tells: darker row by row down to black is a ravine, both sides on one level (owner, 2026-12-30).
 - **Stop ravines on pure-black void, never on mixed rim nodes.** In `M3dRavine()` (`src/soe_maps3d_terrace.c`), stopping at `dark && !none` pulls mixed grass+abyss rim nodes (`none` in `1..15`) down into sawtooth brown teeth, while covering the gap with `kRoughBlock` (`0x4F`) cuts a razor-straight black bar and pale grey shelf. Pre-scanning for pure-black void (`none == 16`) with a `dark && !none` fallback stops one pure-black node north of the scalloped rim.
 
 ### Room modelling and `rough.inc`

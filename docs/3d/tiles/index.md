@@ -575,7 +575,7 @@ Every thing of this folder, set by set. What the columns mean: [README.md](READM
 | [river-foam](coast/river-foam.json) | A blue river just before it falls: foam drawn out into long white streaks | fixture, water, water | water | 11 |
 | [rock-crest](coast/rock-crest.json) | Pointed pale tips along the upper rim of a cliff that falls away to the viewer: they rise from the face below and cover the feet of whoever walks close behind them | ground, rock, edge | cliff | 12 |
 | [sand-shore](coast/sand-shore.json) | Shore of a lake or river where sand ends: a darker even strip along the rim, clear bright water right beside it | ground, sand, edge | level | 6 |
-| [streaked-rock](coast/streaked-rock.json) | Rock with fine upright streaks and a ragged edge, on the shore of a lake, over a gorge or as a stone in a river | ground, rock, wall | cliff | 29 |
+| [streaked-rock](coast/streaked-rock.json) | Rock with fine upright streaks and a ragged edge, on the shore of a lake, as a stone in a river, or, fading to black, the far side of a ravine that falls away | ground, rock, wall | cliff | 29 |
 | [waterfall](coast/waterfall.json) | A waterfall: water going over the brink, falling, and a cloud of fine dots of spray that runs down before it; the foot is churned white | fixture, water, water | fall | 59 |
 
 ### common: what every world uses: gourds, pots, chests, torches, shadows
