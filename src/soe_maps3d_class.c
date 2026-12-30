@@ -484,6 +484,38 @@ static int Rim(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, const u
     return near >= 16;
 }
 
+/* Where its cells meet only at a corner, a free thing is several, each on its own feet. Of two tufts of grass, one up and to the left of the
+ * other, the upper one stood high in the air otherwise, and its shadow lay far away. */
+static void Apart(M3dWorld *w, uint8_t *hangs, const int *node, int nodes)
+{
+    enum { kMost = 12 };         /* cells: a free thing has no more */
+    const int gw = w->nodes_w, cw = w->cells_w;
+    int cell[kMost], part[kMost], low[kMost], cells = 0;
+    uint8_t *of = malloc((size_t)nodes);
+    for (int k = 0; of && k < nodes; k++) {
+        const int c = node[k] / gw / 4 * cw + node[k] % gw / 4;
+        int at = 0;
+        while (at < cells && cell[at] != c) at++;
+        if (at == kMost) { free(of); return; }
+        if (at == cells) cell[cells] = c, part[cells] = cells, cells++;
+        of[k] = (uint8_t)at;
+    }
+    for (int turn = 0; turn < cells; turn++)
+        for (int a = 0; a < cells; a++)
+            for (int b = 0; b < cells; b++) if (abs(cell[a] % cw - cell[b] % cw) + abs(cell[a] / cw - cell[b] / cw) == 1 && part[b] < part[a]) part[a] = part[b];
+    int parts = 0;
+    for (int a = 0; a < cells; a++) parts += part[a] == a, low[a] = 0;
+    for (int k = 0; of && parts > 1 && k < nodes; k++) low[part[of[k]]] = node[k] > low[part[of[k]]] ? node[k] : low[part[of[k]]];
+    for (int k = 0; of && parts > 1 && k < nodes; k++) {
+        const int foot = low[part[of[k]]];
+        int one = 0;
+        for (int a = 0; a < cells; a++) one += part[a] == part[of[k]];
+        w->high[node[k]] = w->level[foot + gw] + (float)((foot / gw + 1 - node[k] / gw) * kM3dNode);
+        if (one == 1) hangs[node[k]] = kM3dSmall;
+    }
+    free(of);
+}
+
 /* Cover looks at BG1 node by node. A whole drawing says more: a small one that stands free on the floor is a plant, a sign, a post, and
  * stands upright on its lowest row; a flat patch is no canopy because some of its tiles have priority. Rooms nobody described. */
 void M3dPieces(M3dWorld *w, uint8_t *hangs, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, int rims)
@@ -518,6 +550,7 @@ void M3dPieces(M3dWorld *w, uint8_t *hangs, const uint16_t *vram, uint32_t tiles
                 const int i = todo[k];
                 w->high[i] = low ? w->level[i] : ground + (float)((y1 + 1 - i / gw) * kM3dNode), hangs[i] = small ? kM3dSmall : kM3dFree;
             }
+            if (!low && !small) Apart(w, hangs, todo, end);
         } else if (rims && hung && prior * 2 < free_)
             for (int k = 0; k < end; k++) if (hangs[todo[k]] == kM3dHangs) w->high[todo[k]] = w->level[todo[k]], hangs[todo[k]] = 0;
     }
