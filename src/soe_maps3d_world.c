@@ -1553,6 +1553,7 @@ static int Measure(M3dWorld *w, int room, const uint16_t *vram, uint32_t tiles1,
     if (!liquid || !hangs || !ledge || !rough.kind || !rough.v || !sunk || !under || !front || !rim || !laid || !leaves || !paint) { free(paint); free(leaves); free(laid); free(rim); free(front); free(under); free(liquid); free(hangs); free(ledge); free(rough.kind); free(rough.v); free(sunk); return 0; }
     ReadRough(w, room, &rough, 0);
     FindBorder(w, vram, tiles1, tiles2);
+    if (M3dEndlessOf(room)) w->west = 4;        /* the desert's first column is empty in every other row: the game's camera never gets there */
     for (int i = 0; i < cw * w->cells_h; i++) {
         const int one = w->apart ? 0 : M3dMoves(tiles1, w->bg1[i]), two = M3dMoves(tiles2, w->bg2[i]);
         w->moving[i] = (uint8_t)(one > two ? one : two);

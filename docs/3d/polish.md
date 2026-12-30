@@ -207,6 +207,7 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 - 2026-12-30: `0x16`: the deck reaches under every cell one can walk on (rule `carried` kept, 40 wrong levels gone), teeth flat, legs in one piece, no squares of blue in the depth.
 - 2026-12-30: mod *Whole sprites* (off by default): the rest of whoever the 4:3 border cuts, and in grey who is inactive; checked dot by dot against the game’s own over both openings. Without any mod: a figure is shown whole or hidden by something that really stands before it.
 - 2026-12-30: rocks and swamp in: `0x59` `0x5B` `0x67` stand (rims, hollows, cracks, feelers, thickets in one piece); `0x65` `0x66` `0x01` have banks between water and grass, paths that climb to the bridges, hollow stumps, humps as closed half barrels. `flat` at most 0.02 %. All six wait for a fresh reviewer.
+- 2026-12-30: `0x1B`: the map's first column is empty in every other row (the game's camera never shows it), and a wide view made black strips of it. The ground goes on from the second column now. The oasis with its well stands in every turn, as in the game.
 - 2026-12-30: to correct in the review: `floating` counts from 0, so reeds in water at -16 are told as hanging (12 in `0x66`).
 
 ## Next

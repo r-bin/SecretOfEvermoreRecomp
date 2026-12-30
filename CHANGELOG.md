@@ -21,6 +21,7 @@ One section per release, newest first; the release page shows it. `VERSION` name
 - **3D maps: the desert's false shadows are gone.** A tuft of dry grass beside another one threw a shadow far away from itself (`0x1B`, `0x05`).
 - **3D maps: flowers underfoot, leaves overhead.** The tiny flowers in the moss of the jungle, the swamp and the dark wood stand over the grass, stir in the wind and give way to whoever walks through them; trodden on, they lie flat for a while.
   The roof of leaves hangs lower, so a clearing stays open where 2D shows it (`0x41`, `0x38`, `0x5B`).
+- **3D maps: no black strips at the desert's western edge.** In a wide picture near the temples in the north every other row of sand was missing there (`0x1B`).
 - **3D maps: the swamp and the mire have depth.** Grass paths stand on banks above the water and climb to the bridges, stumps are hollow, and the scaly humps rise out of the swamp as closed round backs (`0x65` `0x66` `0x01`). In the mire and in the canyon rock faces, their hollows and rims stand,
   thorn thickets are in one piece, and one stands on the giant insect’s legs instead of in them (`0x67` `0x59` `0x5B`).
 - **3D maps: the arena's fire has depth.** The trench round the ring goes down between brick walls; one fence stands close to the ring and one far at the back, and the flames burn in rows between them. The fire is the brightest light of the room: fence, pillars,
