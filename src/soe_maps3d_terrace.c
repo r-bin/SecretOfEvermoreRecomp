@@ -14,7 +14,8 @@ enum { kOver = 10 /* nodes: so far a cliff's top goes on behind its edge */, kPa
 #define kLeaves 0.2f             /* bushes at a cliff's foot belong to the floor */
 #define kBump 4.0f                /* a tuft of grass, where it is all leaves */
 #define kUnknown 1e6f
-#define kPipe 4.0f                /* a pipe's middle lies so far above, its edge so far below its own height */
+enum { kPipe = kM3dPipeRound };
+#define kBulge 4.0f
 #define kSwell 3.2f               /* a thing's middle comes forward by this times the root of the way to its outline */
 
 float M3dCliffs(int room)
@@ -468,9 +469,14 @@ static void Dug(M3dWorld *w, int room, const M3dRough *l)
 }
 
 /* What each node is painted as, by the room's lines. Node for node, so all threads take a part of it. */
-typedef struct Paints { M3dWorld *w; const uint16_t *vram; uint32_t tiles1, tiles2; uint8_t *paint; const M3dRough *line[kMostLines]; int lines, cliffs; } Paints;
+typedef struct Paints { M3dWorld *w; const uint16_t *vram, *cgram; uint32_t tiles1, tiles2; uint8_t *paint; const M3dRough *line[kMostLines]; int lines, cliffs; } Paints;
+/* A `Low` line of 1 between cliffs: what BG1 paints in its colours is the floor's own rim. */
+#define kPlainFloor(l, cliffs) ((cliffs) && (l)->kind == kRoughLow && (l)->v == 1)
+enum { kNight = 6 };             /* steps of 31 in all three colours together: black */
+
 static void PaintNodes(int band, int bands, void *data)
 {
+    enum { kFront = 0x2000 };
     const Paints *p = data;
     M3dWorld *w = p->w;
     uint8_t *paint = p->paint;
@@ -479,8 +485,16 @@ static void PaintNodes(int band, int bands, void *data)
         const int x = i % gw, y = i / gw, cell = (y >> 2) * w->cells_w + (x >> 2), px = (x & 3) * 4, py = (y & 3) * 4;
         /* The shade's near edge belongs to the metal that throws it: its wall begins there. At the far edge the last dot is one of the edge. */
         const int last = M3dWorldDot(p->vram, p->tiles1, w->bg1[cell], px + 3, py + 3), far = last != w->shade && M3dWorldShade(w, last);
-        int one = 0, two = 0, solid = 0;
-        for (int k = 0; k < 16; k++) { const int dot = M3dWorldDot(p->vram, p->tiles1, w->bg1[cell], px + (k & 3), py + (k >> 2)); solid |= (dot != 0) << k, one += dot && dot != w->shade && !(far && M3dWorldShade(w, dot)), two += M3dWorldDot(p->vram, p->tiles2, w->bg2[cell], px + (k & 3), py + (k >> 2)) != 0; }
+        int one = 0, two = 0, solid = 0, lit = 0;
+        /* Smoke the game shines through what stands before it: BG1 without priority behind BG2 with it. It is a colour on that body, none of its own: the head of 0x3F's creature broke
+         * open wherever a burst hit it. */
+        const int through = w->bg2[cell] & kFront && !(w->bg1[cell] & kFront);
+        for (int k = 0; k < 16; k++) {
+            const int below = M3dWorldDot(p->vram, p->tiles2, w->bg2[cell], px + (k & 3), py + (k >> 2));
+            const int dot = through && below ? 0 : M3dWorldDot(p->vram, p->tiles1, w->bg1[cell], px + (k & 3), py + (k >> 2));
+            const uint16_t c = p->cgram[below];
+            solid |= (dot != 0) << k, one += dot && dot != w->shade && !(far && M3dWorldShade(w, dot)), two += below != 0, lit += below && (c & 31) + (c >> 5 & 31) + (c >> 10 & 31) > kNight;
+        }
         const int under = two ? 1 << (w->bg2[cell] >> 10 & 7) : 0, seen = one ? 1 << (w->bg1[cell] >> 10 & 7) : under;
         w->solid[i] = (uint16_t)(one && !(under & seen) ? solid : 0xFFFF);
         for (int k = 0; k < p->lines; k++) {
@@ -490,16 +504,18 @@ static void PaintNodes(int band, int bands, void *data)
             /* Before ground of the same colours a thing is only what BG1 draws of it: the lava goes on behind Magmar's feet. */
             const int before = l->kind == kRoughThing && (paint[i] & 15) == kPaintGround;
             if (before && !one) continue;
-            if (!before && (!l->colours || l->colours & under)) paint[i] = (uint8_t)((paint[i] & 0xF0) | is);
+            const int ends = kPlainFloor(l, p->cliffs) && l->colours && !lit;      /* black that BG2 has there is where that floor ends */
+            if (ends && !one) continue;
+            if (!before && !ends && (!l->colours || l->colours & under)) paint[i] = (uint8_t)((paint[i] & 0xF0) | is);
             if (!l->colours || l->colours & seen) {
                 paint[i] = (uint8_t)((paint[i] & 15) | is << 4);
-                if (!p->cliffs && l->v > 0) w->pit[i] = (uint8_t)l->v;
+                if (p->cliffs ? l->kind == kRoughLow && l->v > 1 : l->v > 0) w->pit[i] = (uint8_t)l->v;      /* 1 between cliffs says something else */
             }
         }
     }
 }
 
-int M3dPaints(M3dWorld *w, int room, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, uint8_t *paint)
+int M3dPaints(M3dWorld *w, int room, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, const uint16_t *cgram, uint8_t *paint)
 {
     const int gw = w->nodes_w, n = gw * w->nodes_h, cliffs = M3dCliffs(room) > 0;
     int next = 0, any = 0, hall = 0;
@@ -508,17 +524,19 @@ int M3dPaints(M3dWorld *w, int room, const uint16_t *vram, uint32_t tiles1, uint
     memset(paint, 0, (size_t)n), memset(w->pit, 0, (size_t)n), memset(w->pit_over, 0, (size_t)n), w->pits = w->pipes = w->shade = w->thick = w->beneath = 0;
     for (const M3dRough *l; (l = M3dRoughOf(room, &next));) any |= !hall && l->colours && (l->kind == kRoughLow || l->kind == kRoughRock || l->kind == kRoughThing || l->kind == kRoughPipe), w->pipes |= l->kind == kRoughPipe, w->shade = l->kind == kRoughShade ? l->v : w->shade, w->thick = l->kind == kRoughRock ? l->v : w->thick, w->beneath |= l->kind == kRoughPlane;
     static Paints p;
-    p.w = w, p.vram = vram, p.tiles1 = tiles1, p.tiles2 = tiles2, p.paint = paint, p.cliffs = cliffs;
+    p.w = w, p.vram = vram, p.cgram = cgram, p.tiles1 = tiles1, p.tiles2 = tiles2, p.paint = paint, p.cliffs = cliffs;
     int lines = 0;
     next = 0;
     for (const M3dRough *l; lines < kMostLines && (l = M3dRoughOf(room, &next));) if (l->kind == kRoughLow || l->kind == kRoughRock || l->kind == kRoughThing || l->kind == kRoughPipe) p.line[lines++] = l;      /* those that say what a node is */
     p.lines = lines;
     if (any) M3dParallel(PaintNodes, &p);
-    for (int i = 0; any && !cliffs && i < n && !w->pits; i++) w->pits = w->pit[i] > 0;
+    for (int i = 0; any && i < n && !w->pits; i++) w->pits = w->pit[i] > 0;
     /* The black mouth of a tunnel has the colours of the ground, but BG1 draws it, on the wall: so does the arch in the cells above it. */
     for (int i = gw; any && cliffs && i < n; i++) {
         if (paint[i] >> 4 != kPaintGround || paint[i - gw] >> 4 != kPaintWall) continue;
-        int mouth = 0;
+        int mouth = 0, plain = 0;
+        for (int k = 0; k < lines; k++) plain |= kPlainFloor(p.line[k], cliffs) && Covers(w, p.line[k], i % gw, i / gw);
+        if (plain) continue;         /* the line says so: what BG1 paints there is the floor's own rim, and a notch in the wall is a bay */
         for (int at = i; at < n && at <= i + 4 * gw && !mouth; at += 4 * gw) {
             const int cell = (at / gw >> 2) * w->cells_w + (at % gw >> 2), set = 1 << (w->bg1[cell] >> 10 & 7);
             int dots = 0;
@@ -622,6 +640,49 @@ static void Feet(const M3dWorld *w, int room, const uint8_t *paint, float *foot)
     }
 }
 
+/* Pipes one walks on lie side by side, and what is painted between two of them is the red of the lava below. Per dot how far it is to there or to where they end, in fifths of a
+ * dot; up to a pipe's middle. */
+static uint8_t *Grooves(const M3dWorld *w, const uint8_t *paint, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, const uint16_t *cgram)
+{
+    const int wide = w->nodes_w * kM3dNode, tall = w->nodes_h * kM3dNode;
+    uint8_t *far = malloc((size_t)wide * (size_t)tall);
+    for (int y = 0; far && y < tall; y++)
+        for (int x = 0; x < wide; x++) {
+            const int is = paint[y / kM3dNode * w->nodes_w + x / kM3dNode] >> 4, cell = (y >> 4) * w->cells_w + (x >> 4);
+            uint8_t *to = &far[(size_t)y * (size_t)wide + (size_t)x];
+            *to = is == kPaintGround ? 0 : 5 * kPipe;
+            if (is != kPaintPipe) continue;
+            int dot = M3dWorldDot(vram, tiles1, w->bg1[cell], x & 15, y & 15);
+            if (!dot) dot = M3dWorldDot(vram, tiles2, w->bg2[cell], x & 15, y & 15);
+            const int c = cgram[dot & 127];
+            if ((c & 31) > (c >> 5 & 31)) *to = 0;
+        }
+    for (int turn = 0; far && turn < 2; turn++)
+        for (int k = 0, n = wide * tall; k < n; k++) {
+            const int i = turn ? n - 1 - k : k, x = i % wide, y = i / wide, s = turn ? 1 : -1, inx = x + s >= 0 && x + s < wide, iny = y + s >= 0 && y + s < tall;
+            int least = far[i];
+            if (inx && far[i + s] + 5 < least) least = far[i + s] + 5;
+            if (iny && far[i + s * wide] + 5 < least) least = far[i + s * wide] + 5;
+            if (inx && iny && far[i + s * wide + s] + 7 < least) least = far[i + s * wide + s] + 7;
+            if (iny && x - s >= 0 && x - s < wide && far[i + s * wide - s] + 7 < least) least = far[i + s * wide - s] + 7;
+            far[i] = (uint8_t)least;
+        }
+    return far;
+}
+
+/* How high the pipe is that one sees at a dot, over its grooves. A half round: what lies south of its top is drawn as far up as it is high, and hides the slope north of it. */
+static float PipeAt(const uint8_t *far, int wide, int tall, int x, int y)
+{
+    if (!far[y * wide + x]) return 0;
+    for (float up = kPipe; up > 0; up -= 0.5f) {
+        const int row = y + (int)(up + 0.5f);
+        if (row >= tall) continue;
+        const float off = 1 - fminf(1, (float)far[row * wide + x] / (5 * kPipe - 5));
+        if (kPipe * sqrtf(1 - off * off) >= up) return up;
+    }
+    return 0;
+}
+
 /* What is round is painted round: the light runs from its dark edge to the bright line along its middle. So the paint says the form. A thing swells
  * besides, the more the farther a place is from its outline. */
 static void Round(M3dWorld *w, const uint8_t *paint, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, const uint16_t *cgram)
@@ -630,6 +691,7 @@ static void Round(M3dWorld *w, const uint8_t *paint, const uint16_t *vram, uint3
     float most[8] = { 1, 1, 1, 1, 1, 1, 1, 1 };
     for (int c = 0; c < 128; c++) most[c >> 4] = fmaxf(most[c >> 4], (float)(cgram[c] >> 5 & 31));
     float *far = malloc((size_t)n * sizeof *far);
+    uint8_t *groove = w->pipes ? Grooves(w, paint, vram, tiles1, tiles2, cgram) : NULL;
     for (int i = 0; far && i < n; i++) far[i] = paint[i] >> 4 == kPaintThing ? 1e4f : 0;
     for (int turn = 0; far && turn < 2; turn++)
         for (int k = 0; k < n; k++) {
@@ -653,6 +715,18 @@ static void Round(M3dWorld *w, const uint8_t *paint, const uint16_t *vram, uint3
         }
         w->relief[i] = 0;
         if (!is) continue;
+        if (is == kPaintPipe) {
+            float sum = 0;
+            int deep = 0, dots = 0;
+            for (int k = 0; groove && k < 4; k++) {
+                const int px = gx * kM3dNode - (k & 1), py = gy * kM3dNode - (k >> 1);
+                if (px < 0 || py < 0) continue;
+                const float up = PipeAt(groove, gw * kM3dNode, gh * kM3dNode, px, py);
+                sum += up, deep += up <= 0, dots++;
+            }
+            w->relief[i] = dots && deep < 2 ? sum / (float)dots : 0;
+            continue;
+        }
         for (int k = 0; k < 16; k++) {
             const int px = gx * kM3dNode - 2 + (k & 3), py = gy * kM3dNode - 2 + (k >> 2), cell = (py >> 4) * w->cells_w + (px >> 4);
             if (px < 0 || py < 0) continue;
@@ -661,9 +735,16 @@ static void Round(M3dWorld *w, const uint8_t *paint, const uint16_t *vram, uint3
             light += (float)(cgram[dot] >> 5 & 31) / most[dot >> 4 & 7], all++;
         }
         const float dark = all ? 1 - fminf(1, light / (float)all) : 1, bulge = sqrtf(1 - dark * dark);
-        w->relief[i] = is == kPaintPipe ? 2 * kPipe * bulge : kSwell * sqrtf(in) + kPipe * bulge * fminf(1, in / 8);
+        w->relief[i] = kSwell * sqrtf(in) + kBulge * bulge * fminf(1, in / 8);
     }
-    free(far);
+    /* One corner that lies deep alone is where two outlines of the drawing cross, no groove: that goes on somewhere. */
+    for (int i = gw; groove && i < n - gw; i++) {
+        const int x = i % gw;
+        if (!x || x + 1 == gw || paint[i] >> 4 != kPaintPipe) continue;
+        const float least = fminf(fminf(w->relief[i - 1], w->relief[i + 1]), fminf(w->relief[i - gw], w->relief[i + gw]));
+        w->relief[i] = fmaxf(w->relief[i], least);
+    }
+    free(far), free(groove);
 }
 
 /* Every wall stands upright on what lies south of it: a pixel up per pixel of the picture, and no slope at its sides. It ends at the rock above it,

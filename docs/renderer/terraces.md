@@ -64,16 +64,17 @@ own. A line whose last number `colours` is set (bit 0: palette 0) speaks only of
 | Line | Says |
 |---|---|
 | `kRoughLow` with 0 | this is level ground: lava, crust, pipes |
+| `kRoughLow` with 1, in a room with cliffs | the same, and what BG1 paints in these colours is that ground's own rim: no wall, no mouth of a tunnel, no notch. Black that BG2 has there is where the ground ends (`kPlainFloor`). `0x3C` |
 | `kRoughRock` | this is the top of a rock, as high as the cliffs; ramps and `kRoughLevel` rectangles say where it is not |
 | `kRoughTall` | walls of these colours may go up so far: the wall at the back |
 | `kRoughThing` | this stands upright by itself, its foot in the row the number names: Magmar |
-| `kRoughPipe` | pipes one walks on: round, their middle so high over the ground, which goes on below them |
+| `kRoughPipe` | pipes one walks on: round, their middle so high over the ground, which goes on below them ([pipes.md](pipes.md#a-floor-of-pipes)) |
 | `kRoughFoot` | the part of a `Thing` in this rectangle has its foot in this row; what lies between two such parts bends from one to the other: Magmar's legs |
 | `kRoughRampNorthWest`, `kRoughRampNorthEast` | a path that climbs from the rectangle's opposite corner to the north-western or north-eastern one |
 | `kRoughPlane` | who is on this collision plane walks so high, whatever rock lies over them; on a ramp only where the tile is open to both planes. Colours 0: who is on no plane (a script carries him) |
 | `kRoughShade` | what BG1 paints in this one colour is a shadow on the ground. It is left out while the light throws its own |
 | `kRoughRock` with a number | what is raised is only so thick: gutters, not walls. The ground goes on below (`Below`) |
-| `kRoughLow` with more than 0, in a room without cliffs | a pit with upright edges, so deep: the lava pools of `0x3C`, full to 4 pixels below the rim |
+| `kRoughLow` with more than 0, with cliffs more than 1 | a pit with upright edges, so deep: the lava pools of `0x3C`, full to 4 pixels below the rim |
 
 | `kRoughPit` | a pit so deep whose northern wall is painted, in any room: BG2 has the wall and the floor in these colours, BG1 the rim over them. The wall stands on the rim's line, column by column (`WallDepth`); its western and eastern sides get the same paint (`PitWalls`). Whether a side is needed is asked where the ground lies above that piece of floor, one pit's depth further north in the drawing: asked in the same row, diagonal rims grew spikes |
 | `kRoughCut` | a hole someone dug: an outline turned by 45 degrees between its northern and its southern corner, so deep, with walls of 90° (`M3dDug`). `0x2F` |
@@ -84,6 +85,9 @@ All other colours are wall: upright from the ground south of it, up to the rock 
 Such a room has edges of 90°: its sheets are cut where neighbours differ by more than 10 pixels, the rock gets dark sides (`Sides`), and the ground goes
 on behind it (`Under`), or one would look past its edge into nothing. `node tools/renderer/rooms/facts.mts <room>` lists a room's palettes.
 
+Where BG2 is drawn before BG1 (its cell has the priority bit, BG1's has not), what BG1 paints there is only a light on what stands before it and says nothing
+about its material: the bursts on the creature of `0x3F`. Read as rock or ground they tore its head open (`through` in `PaintNodes`).
+
 What is round is painted round, so the paint gives the form of pipes and things: dark is their edge, the brightest line their middle (`Round`).
 Walls that run north and south show the front of the largest wall in the room, mirrored (`FindFace`, `FaceSides`): the game never shows them.
 
@@ -93,6 +97,15 @@ lamp he carries through a tunnel lights nothing above it (`M3dLight.roof`). How 
 black tiles of BG1, or walkable ground between two walls where a character is drawn behind BG1. As floor they were black shafts between brown fronts.
 
 A front painted too short for its rock is filled up with rock to the ground (`FaceSides`).
+
+**The southern wall** (2026-12-30; the owner: walls always have their authentic size). `0x3B` `0x3C` `0x3F` had none: the black south of the floor was told as ground (`Low`), so a painted rim lay flat before a floor that
+broke off. That rim is the *top* of the southern wall, as in a hall. So it is a `Rock` line in the wall's colours, as high as the wall at the back (a `kRoughLevel` rectangle where the room's cliffs are lower than that wall),
+and everything beyond it is black at that height. Row = ground row - height, so the flat picture does not change, and nobody is hidden: a wall 72 high stands 72 rows further south than its paint.
+
+- **What is seen now was never painted:** the ground between the old rim and the foot of the wall. It goes on from where BG2 itself ends (`Under`): rows folded there and back, of the same palette only, or a row of lava lay on the crust.
+- **Side walls** are painted as a thin line, 4 to 12 wide, with black beside it. That is a wall's top as well: it stands up to 60 and has two upright sides (`Strip`, `StripSides`). Its top takes the paint of what lies outside
+  (`Outside`), found as the room's commonest plain colour (`kM3dOutsideNode`): in `0x3F` that is a dim brown, not black.
+- A way out in the south stays as low as its floor: a `Rock` line of its own before the others (`0x3B` 976..1024).
 
 **A side follows the painted rim** (`Rim`, 2026-12-25). The artists drew a slope in steps of a few dots, and the net has a knot every four: each step's side stood behind the rim like the tooth of a
 saw, brown against the lava. Now a side runs along the last dots that are painted rock (`solid`, 16 bits a node), row by row across the nodes and evened out over ten rows each way; where the rim ends it stays

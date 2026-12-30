@@ -74,11 +74,11 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 | `0x66` | Where the jungle ends in the swamp | 1 / 7; canopy | no, 2 / 4 | 12-30 | – | the shore lies at -12, the page names only 0; words and the thickets at the border (C) |
 | `0x65` | The swamp’s maze of paths | 1 / 9; carried there | no, 2 / 4 | 12-30 | – | the two great trees at the western edge lie flat; rock below high paths a third darker than 2D (C) |
 | `0x01` | Swamp: a hut on stilts and grass islets | 7 / 6; apart | no, 3 / 5 | 12-30 | – | the hut leans back (the program’s round body); the hump at 176,224 lower at its front edge than drawn |
-| `0x3C` | Caves of the volcano | 10 / 61; height | no, 2 / 5 | – | – | no southern wall; the lava’s trench lies flat; the floor stands up in two tunnels |
-| `0x3B` | The volcano’s lake of lava | 12 / 20; carried apart | no, 4 / 5 | – | – | three mouths of tunnels are paint on a wall; the southern way out drops; no southern wall |
-| `0x3D` | Green pipes above the lava | 26 / 57 | no, 4 / 5 | 12-30 | – | crossings, hollow pipes (O3); left: the grates that open in the half pipes lie up the far wall |
-| `0x3E` | Four caves with pipes | 5 / 25; cliffs apart | no, 3 / 5 | 12-30 in part | – | double pipes are two tubes (O3); left: the black outside is told as a widget; no southern wall |
-| `0x3F` | The pipe creature’s cave | 0 / 1; apart | no, 4 / 5 | – | – | bursts on the creature tear its head open; no southern wall (O6) |
+| `0x3C` | Caves of the volcano | 10 / 61; height | no, 2 / 5 | 12-30 | – | walls on all sides, 94 high. Left: the ravine 1648..1760,736..1200 is a flat picture, the bays in its eastern sides are lumps |
+| `0x3B` | The volcano’s lake of lava | 12 / 20; carried apart | no, 4 / 5 | 12-30 in part | – | southern and side walls, 112 high. Left: three mouths of tunnels are paint on a wall; the southern way out drops; dark notches on the rim |
+| `0x3D` | Green pipes above the lava | 26 / 57 | no, 4 / 5 | 12-30 | – | crossings, hollow pipes (O3); second look of the owner repaired: ripples know their storey, the mirror image before a whole pipe is in one piece, the odd object is water that goes on. Waits for the owner |
+| `0x3E` | Four caves with pipes | 5 / 25; cliffs apart | no, 3 / 5 | 12-30 | – | double pipes are two tubes (O3); southern and side walls, 64 high. Left: the side walls lean 14 degrees |
+| `0x3F` | The pipe creature’s cave | 0 / 1; apart | no, 4 / 5 | 12-30 | – | the floor shows the rounds of its pipes, southern wall 72 high, bursts lie on the creature. Left: small red slits at some joints, a black triangle beside the pipes at the way out |
 | `0x36` | The first clearing, with a launch ring | 1 / 2 | no, 3 / 5 | 12-30 | – | thickets and herbs stand by themselves now; the ring has no wall in the east; five lines of sparks to try without |
 
 ### Act 2: the sea, the city, the pyramid

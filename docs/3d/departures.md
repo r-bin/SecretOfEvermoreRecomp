@@ -22,6 +22,9 @@ wished by the owner on 2026-12-30. Who adds something that 2D does not show writ
 | `0x1D` | The bricks of the trench behind fire and fence | Added | the hidden part of a wall that is drawn |
 | `0x3D` `0x3E` | Where a whole pipe and a half pipe cross without room for both, the whole one goes straight on through the other, and nothing of it shows inside | Replaced | owner: the cheat looks better than the bend |
 | `0x3D` `0x3E` | Whole pipes are hollow, and whoever is inside is seen at their ends | Replaced | owner; 2D paints the opening black |
+| `0x3D` | Once object 2 has turned the way at 400,384 the water of the half pipe runs on over the crossing. The game forgets five cells there and shows a bright strip with orange squares | Replaced | a gap in the game's data; the other eight crossings keep their water. The flat picture still shows it |
+| `0x3B` `0x3C` `0x3E` `0x3F` | Southern and side walls as high as the wall at the back; before the southern one the floor, its pipes and the lava go on to the wall's foot | Added | owner: walls have their authentic size |
+| `0x3F` | The pipes of the floor are round, with dark grooves between them | Replaced | owner; one walks on their tops, which lie level |
 | `0x17` | The ways out at the sides lie on legs of the giant insect, a gate stands before its lair | Replaced | owner; the drawing hints at both |
 | `0x31` `0x32` | The houses at both ends of the street go on | Added | the picture ends in the middle of a house |
 | Jungle, swamp, dark wood | The tiny flowers in the grass stir in the wind, make way and lie flat for a while when trodden on | Added | owner: decoration that answers |

@@ -58,6 +58,32 @@ static int In(const uint32_t *list, int n, uint32_t graphic)
 int M3dGutterNode(int node) { return s.any && node < s.nodes ? s.node[node] : 0; }
 int M3dGuttersAny(void) { return s.any; }
 int M3dGutterHides(int cell) { return s.any && cell < s.cells && (s.bed[cell].whole || s.bed[cell].below) && !s.bed[cell].out; }
+int M3dGutterInside(const M3dWorld *w, float x, float row)
+{
+    static const uint8_t kGoes[8] = { kNorth, 0, kEast, 0, 0, kWest, 0, kSouth };
+    if (!s.any || x < 0 || row < 0 || x >= (float)w->w || row >= (float)w->h) return 0;
+    const int cell = (int)row / kCell * w->cells_w + (int)x / kCell, word = w->ways ? w->ways[cell] : w->collision[cell], goes = word & 0x2000 && (word & 15) >= 8 ? kGoes[(word & 15) - 8] : 0;
+    for (int k = 0; k < s.tubes; k++) {
+        const Tube *t = &s.tube[k];
+        const float along = t->north ? row : x, across = t->north ? x - t->x - kMidX : row - t->row - kMidZ;
+        if (along < t->a || along > t->b || fabsf(across) > (t->north ? kHalfX : kHalfZ)) continue;
+        /* In the bed of one it goes through both ways lie on one cell. The game opens one at a time: the one the current runs along now. */
+        if (s.bed[cell].is && !(goes & (t->north ? kNorth | kSouth : kEast | kWest))) continue;
+        return s.bed[t->bed[0] >= 0 ? t->bed[0] : t->bed[1]].wet ? 2 : 1;
+    }
+    return 0;
+}
+
+float M3dGutterMouth(float x, float row)
+{
+    float least = 1e6f;
+    for (int k = 0; s.any && k < s.tubes; k++) {
+        const Tube *t = &s.tube[k];
+        const float along = t->north ? row : x, across = t->north ? x - t->x - kMidX : row - t->row - kMidZ, off = along < t->a ? t->a - along : along > t->b ? along - t->b : 0;
+        if (off < least && fabsf(across) <= (t->north ? kHalfX : kHalfZ)) least = off;
+    }
+    return least;
+}
 int M3dGutterIn(int node) { return s.any && node < s.nodes && s.deep[node] >= 0; }
 
 static float Round(float t, float deep) { return t >= 1 ? 0 : deep * sqrtf(1 - t * t); }

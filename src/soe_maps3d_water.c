@@ -10,6 +10,7 @@
  * Where the game's current carries whoever stands in the water, it streams: long ripples and foam run along at the current's own speed.
  */
 #include "soe_maps3d_faces.h"
+#include "soe_maps3d_props.h"
 #include "soe_maps3d_water.h"
 #include "soe_maps3d_weather.h"
 
@@ -265,11 +266,25 @@ int M3dWaterDrop(float x, float row, float hard)
 /* He stands on a body before the water (a pyramid's step): it is only painted where he is. */
 static int OnBody(const M3dWorld *w, int node) { return w->faced && w->level[node] > w->low[node] + 8; }
 
-void M3dWaterTouch(const M3dWorld *w, int who, float x, float row)
+/* On which storey someone is: -1 below what lies there (in a whole pipe, in a tunnel), 1 above it, 0 on it. Another one than his own lies only where the game lets
+ * two ways cross. */
+static int Storey(const M3dWorld *w, float x, float row, int plane)
+{
+    enum { kApart = 12 };
+    if (x < 0 || row < 0 || x >= (float)w->w || row >= (float)w->h) return 0;
+    if (M3dGutterInside(w, x, row)) return -1;
+    if (!(w->collision[((int)row >> 4) * w->cells_w + ((int)x >> 4)] & 0x40)) return 0;
+    const int node = (int)row / kM3dNode * w->nodes_w + (int)x / kM3dNode;
+    const float floor = M3dWorldLevelOn(w, (int)x, (int)row, plane);
+    return floor < w->low[node] - kApart ? -1 : floor > fmaxf(w->low[node], w->level[node]) + kApart;      /* a sunken pool's floor is not above it */
+}
+int M3dWaterOver(const M3dWorld *w, float x, float row, int plane) { return s.any && s.w == w->w && s.h == w->h && Storey(w, x, row, plane) < 0; }
+
+void M3dWaterTouch(const M3dWorld *w, int who, float x, float row, int plane)
 {
     if (!s.any || who < 0 || who >= kM3dMaxWaders) return;
     const int px = (int)x, py = (int)row, in = px >= 0 && py >= 0 && px < s.w && py < s.h && s.w == w->w && s.h == w->h && s.pool[py * s.w + px] &&
-        !s.sunk[py * s.w + px] && !w->cover[(py / kM3dNode) * w->nodes_w + px / kM3dNode] && M3dWorldStands(w, px, py) && !OnBody(w, (py / kM3dNode) * w->nodes_w + px / kM3dNode);
+        !s.sunk[py * s.w + px] && !w->cover[(py / kM3dNode) * w->nodes_w + px / kM3dNode] && M3dWorldStands(w, px, py) && !OnBody(w, (py / kM3dNode) * w->nodes_w + px / kM3dNode) && !Storey(w, x, row, plane);
     const float dx = x - s.wader[who].x, dy = row - s.wader[who].y, far = dx * dx + dy * dy;
     if (in && s.wader[who].known && far > 0 && far < 32 * 32) {
         /* The water piles up before them and falls in behind: at their speed that is a bow wave. And a splash now and then. */
@@ -293,11 +308,13 @@ static int OnDeck(const M3dWorld *w, int gx, int gy)
     return covered >= kMuch;
 }
 
-float M3dWaterWade(const M3dWorld *w, float x, float row, int sure)
+float M3dWaterWade(const M3dWorld *w, float x, float row, int plane, int sure)
 {
     enum { kWade = 9 };          /* to the knees */
     const int px = (int)x, py = (int)row;
-    if (!s.any || px < 0 || py < 0 || px >= s.w || py >= s.h || s.w != w->w || s.h != w->h || !s.pool[py * s.w + px]) return 0;
+    if (!s.any || px < 0 || py < 0 || px >= s.w || py >= s.h || s.w != w->w || s.h != w->h) return 0;
+    if (M3dGutterInside(w, x, row) == 2) return kWade;       /* the water he is in runs on in there */
+    if (!s.pool[py * s.w + px] || Storey(w, x, row, plane)) return 0;
     const int node = (py / kM3dNode) * w->nodes_w + px / kM3dNode;
     return OnBody(w, node) || (w->cover[node] && w->high[node] > w->low[node] + 2) || OnDeck(w, px / kM3dNode, py / kM3dNode) || !(sure || M3dWorldStands(w, px, py)) ? 0 : kWade;
 }
@@ -635,12 +652,16 @@ void M3dWaterFigures(const M3dFigures *f) { s_figures = f; }
 
 /* The dot of someone who is mirrored at a map pixel of the water: as far below its surface as they reach above it. The rim of
  * a sunken pool hides the first rows. `clear`: past the room's border its picture goes on mirrored, and a second Boy hung in the water there: near
- * the border he fades. */
+ * the border he fades. So he does at the mouth of a whole pipe: its inside goes on with the paint of the water before it, and had pieces of him one behind the other. A current tears
+ * every picture: it shows him close to his feet only, and moved by a few pixels, not by as many as calm water with a long slope would. */
 static uint32_t Figure(int x, int y, float gx, float gy, float *clear)
 {
     const M3dFigures *f = s_figures;
     const int i = y * s.w + x, sunk = s.sunk[i];
+    enum { kNear = 30 };
+    static const float kShiver = 2;
     if (!f) return 0;
+    const int runs = s.run && (s.run[2 * i] || s.run[2 * i + 1]);
     const int hidden = s.shore[i] && y - s.shore[i] < sunk;
     for (int k = 0; k < f->count; k++) {
         const M3dFigure *q = &f->figure[k];
@@ -648,13 +669,15 @@ static uint32_t Figure(int x, int y, float gx, float gy, float *clear)
         const float below = (float)y - q->feet + (q->wades > 0 ? q->wades : -2 * (float)sunk);
         if (q->wades > 0 ? below < q->wades : hidden) continue;
         if (below < -12 || below > (float)(q->y1 - q->y0) + 24) continue;
-        const float reach = 14 + 0.6f * fmaxf(0, below) + (q->wades > 0 ? 0 : (float)sunk);
-        const int sx = x + (int)floorf(gx * reach + 0.5f) - f->scroll_x, sy = (int)floorf(q->feet - below - gy * reach) - f->scroll_y;
+        const float reach = 14 + 0.6f * fmaxf(0, below) + (q->wades > 0 ? 0 : (float)sunk), most = runs ? kShiver : 1e6f;
+        const int sx = x + (int)floorf(M3dClamp(gx * reach, -most, most) + 0.5f) - f->scroll_x, sy = (int)floorf(q->feet - below - M3dClamp(gy * reach, -most, most)) - f->scroll_y;
         if (sx < q->x0 || sx > q->x1 || sy < q->y0 || sy > q->y1 || (float)(sy + f->scroll_y) >= q->feet) continue;
         const int o = sy * f->pitch + sx;
         if (f->owner[o] != q->id || !f->dot[o]) continue;
+        const int own = ((sy + f->scroll_y) >> 4) * (s.w >> 4) + ((sx + f->scroll_x) >> 4);
+        if (M3dGutterHides(own)) continue;       /* what the pipe hides of him, the water before it does not see either */
         const int middle = (q->x0 + q->x1) / 2 + f->scroll_x, border = middle < s.w - middle ? middle : s.w - middle;
-        *clear = M3dClamp((float)(border - 36) / 24, 0, 1);
+        *clear = M3dClamp((float)(border - 36) / 24, 0, 1) * M3dClamp((M3dGutterMouth((float)x, (float)y) - 8) / 16, 0, 1) * (runs ? M3dClamp(1.2f - below / kNear, 0, 1) : 1);
         return *clear > 0 ? f->colour[q->grey][f->dot[o]] : 0;
     }
     return 0;

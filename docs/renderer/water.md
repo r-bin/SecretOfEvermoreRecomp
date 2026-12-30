@@ -99,12 +99,22 @@ softened, mirrors hardly anything and is dull (`M3dWaterShine`). The palette cha
 
 **Who stands on a body before water does not wade.** A terrace of the pyramid is painted over the river's rows; somebody more than 8 above the water, in a room with faces, is dry (`OnBody`).
 
+**Water knows storeys** (`Storey`, 2026-12-30). Whoever walks through a whole pipe or a tunnel makes no ripples on the water that lies over that way, has no mirror image in it and no wet legs from it. Who walks high above it makes no ripples
+either. Rings used to run along a half pipe while the Boy passed below it. Asked are the pipe he is in (`M3dGutterInside`) and, where a cell is open to both planes, the floor of his own plane: 12 away from the water's is another
+storey. In a whole pipe with water he wades all the same, unseen, or he would climb out of it at its end.
+
 **A lone tile of water** on BG1, still and with no water beside it, is none (`LoneWater`): the corner of a pipe in `0x12` has the graphic of a water tile of another room, and mirrored the Dog.
 
 **A lily brings a square of water with it.** On BG1 its tile is full: round the leaf lies the water's colour once more, in the lily's own palette. Without waves, light and mist it was a dull square. The dot
 of such a tile that has exactly the colour of the water below is looked through, by the paint and by the pool alike (`FindBacking`, `w->backing`).
 
 **Who stands near the border** loses his mirror image over the last 60 pixels (`Figure`): past the border the picture goes on mirrored, and a second Boy hung in the water there.
+
+**Before a whole pipe** the mirror image needs three rules more. Without them a column of orange and blue shreds ran out of the mouth before the Boy did:
+
+- What the pipe hides of him the water does not show either.
+- Over the last 24 pixels before the mouth the image fades: the pipe's inside goes on with the paint of these rows, folded there and back, and had pieces of him one behind the other.
+- **A current tears every image.** On calm water a slope moves it by many pixels; on the short waves of a stream that left stripes. There it moves by 2 at most and shows him only as far as 27 below his feet, fading.
 
 ## 6. A floor that mirrors
 

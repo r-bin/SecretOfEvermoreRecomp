@@ -259,13 +259,21 @@
 { 0x69, kRoughGrass, 0, 0, 0, 0, 29 },
 /* The volcano: its colours tell lava, crust and pipes (ground) from walls and from the grey rock one walks on. Palettes as bits. */
 { 0x3B, kRoughCliff, 0, 0, 0, 0, 48, 0 },
+{ 0x3B, kRoughRock, 0, 1088, 480, 1456, 0, 0 },   /* the southern wall's top, */
+{ 0x3B, kRoughRock, 480, 1184, 896, 1456, 0, 0 },
+{ 0x3B, kRoughRock, 1072, 1216, 1280, 1456, 0, 0 },
+{ 0x3B, kRoughRock, 896, 1296, 976, 1456, 0, 0 },
+{ 0x3B, kRoughRock, 1024, 1296, 1072, 1456, 0, 0 },
 { 0x3B, kRoughLow, 0, 0, 0, 0, 0, 1 << 1 | 1 << 3 },   /* lava, its crust, the way out */
 { 0x3B, kRoughRock, 0, 0, 0, 0, 0, 1 << 4 },
-{ 0x3B, kRoughLow, 0, 1088, 480, 1456, 0, 0 },   /* the black in front */
-{ 0x3B, kRoughLow, 480, 1184, 896, 1456, 0, 0 },
-{ 0x3B, kRoughLow, 1072, 1184, 1280, 1456, 0, 0 },
-{ 0x3B, kRoughLow, 896, 1296, 976, 1456, 0, 1 << 2 | 1 << 3 },
-{ 0x3B, kRoughLow, 1024, 1296, 1072, 1456, 0, 1 << 2 | 1 << 3 },
+{ 0x3B, kRoughRock, 976, 1344, 1024, 1456, 0, 0 },   /* the other way out gets dark at its end, but goes on as high */
+{ 0x3B, kRoughLevel, 0, 1088, 480, 1456, 112, 0 },   /* as high as the one in the back */
+{ 0x3B, kRoughLevel, 480, 1184, 896, 1456, 112, 0 },
+{ 0x3B, kRoughLevel, 1072, 1216, 1280, 1456, 112, 0 },
+{ 0x3B, kRoughLevel, 896, 1296, 976, 1456, 112, 0 },
+{ 0x3B, kRoughLevel, 1024, 1296, 1072, 1456, 112, 0 },
+{ 0x3B, kRoughTall, 0, 208, 32, 1136, 112, 1 << 2 },   /* and the walls at the sides */
+{ 0x3B, kRoughTall, 1264, 340, 1280, 1232, 112, 1 << 2 },
 { 0x3B, kRoughTall, 0, 0, 1280, 208, 112, 1 << 2 },   /* the wall in the back */
 { 0x3B, kRoughTall, 1200, 0, 1280, 340, 112, 1 << 2 },
 { 0x3B, kRoughPlane, 0, 0, 0, 0, 0, 2 },   /* who walks on the crust, also through the tunnels */
@@ -281,7 +289,7 @@
 { 0x3B, kRoughRock, 928, 0, 960, 64, 0, 1 << 1 },   /* the way out in the north lies as high as the plateau before it: it was a shaft with a smeared pillar in it */
 { 0x3F, kRoughCliff, 0, 0, 0, 0, 72, 0 },
 { 0x3F, kRoughLow, 0, 0, 0, 0, 0, 1 << 2 },   /* lava and crust */
-{ 0x3F, kRoughLow, 0, 480, 384, 592, 0, 0 },   /* the black in front */
+{ 0x3F, kRoughRock, 0, 480, 384, 592, 0, 1 << 3 },   /* the southern wall's top */
 { 0x3F, kRoughPipe, 0, 240, 384, 592, 24, 1 << 1 },   /* the grid of pipes one walks on, over the lava */
 { 0x3F, kRoughThing, 80, 0, 304, 240, 184, 1 << 1 },   /* Magmar */
 { 0x3F, kRoughThing, 116, 200, 132, 236, 236, 1 << 2 },   /* the black shafts of his feet */
@@ -295,75 +303,32 @@
 { 0x3F, kRoughFoot, 240, 200, 276, 240, 236, 0 },
 { 0x3F, kRoughPipe, 182, 160, 202, 240, 24, 1 << 1 },   /* the way up to him */
 /* Small pits of lava, full to four pixels below their edge. */
-{ 0x3C, kRoughLow, 0, 0, 0, 0, 4, 1 << 7 },
-{ 0x3C, kRoughFlat, 1632, 656, 1712, 704, 0 },   /* the crack where the lava of the northern channel goes under the floor */
-{ 0x3C, kRoughFlat, 1648, 736, 1760, 1200, 0 },   /* the ravine south of it: its painted walls tore the floor */
-{ 0x3C, kRoughFlat, 1632, 960, 1648, 1136, 0 },   /* the tips of its rim */
-{ 0x3C, kRoughFlat, 0, 0, 0, 0, 0, 1 << 2 | 1 << 4 | 1 << 5 },   /* the edges of the darker floors, painted on BG1: they stood up as boxes and teeth */
-{ 0x3C, kRoughFlat, 1744, 232, 1792, 320, 0 },   /* a side rim that was torn */
-{ 0x3C, kRoughFlat, 1440, 992, 1472, 1056, 0 },   /* the rim beside the small lava pool */
-{ 0x3C, kRoughFace, 1728, 592, 1744, 696, 0 },   /* the walls of the eastern cave: one front for each step of their foot. They stood in two rows, with floor and a black wedge between */
-{ 0x3C, kRoughFace, 1744, 616, 1792, 704, 0 },
-{ 0x3C, kRoughFace, 1792, 624, 1840, 720, 0 },
-{ 0x3C, kRoughFace, 1840, 608, 1856, 696, 0 },
-{ 0x3C, kRoughFace, 1856, 616, 1952, 704, 0 },
-{ 0x3C, kRoughFace, 1952, 632, 1984, 720, 0 },
-{ 0x3C, kRoughFace, 1488, 632, 1536, 720, 0 },
-{ 0x3C, kRoughFace, 1536, 624, 1568, 708, 0 },
-{ 0x3C, kRoughFace, 1568, 624, 1600, 720, 0 },
-{ 0x3C, kRoughFace, 1600, 616, 1616, 712, 0 },
-{ 0x3C, kRoughFace, 1616, 600, 1632, 696, 0 },
-{ 0x3C, kRoughFlat, 1808, 720, 1984, 880, 0 },   /* its southern rim before the dark: shreds of it stood up */
-{ 0x3C, kRoughFlat, 1488, 724, 1600, 744, 0 },
-{ 0x3C, kRoughFlat, 1552, 744, 1600, 868, 0 },
-{ 0x3C, kRoughFace, 128, 104, 144, 168, 0 },   /* the same in the other caves, wherever BG1's lower half of a wall stood before BG2's upper one */
-{ 0x3C, kRoughFace, 176, 120, 192, 200, 0 },
-{ 0x3C, kRoughFace, 192, 128, 224, 208, 0 },
-{ 0x3C, kRoughFace, 224, 120, 240, 184, 0 },
-{ 0x3C, kRoughFace, 240, 88, 256, 152, 0 },
-{ 0x3C, kRoughFace, 304, 132, 320, 216, 0 },
-{ 0x3C, kRoughFace, 480, 168, 496, 248, 0 },
-{ 0x3C, kRoughFace, 496, 148, 512, 224, 0 },
-{ 0x3C, kRoughFace, 544, 104, 560, 176, 0 },
-{ 0x3C, kRoughFace, 560, 88, 576, 152, 0 },
-{ 0x3C, kRoughFace, 592, 88, 624, 152, 0 },
-{ 0x3C, kRoughFace, 656, 56, 672, 120, 0 },
-{ 0x3C, kRoughFace, 704, 88, 720, 168, 0 },
-{ 0x3C, kRoughFace, 720, 120, 752, 200, 0 },
-{ 0x3C, kRoughFace, 752, 136, 768, 204, 0 },
-{ 0x3C, kRoughFace, 768, 136, 784, 212, 0 },
-{ 0x3C, kRoughFace, 1344, 200, 1360, 272, 0 },
-{ 0x3C, kRoughFace, 1584, 184, 1600, 264, 0 },
-{ 0x3C, kRoughFace, 1696, 104, 1712, 200, 0 },
-{ 0x3C, kRoughFace, 1712, 136, 1728, 216, 0 },
-{ 0x3C, kRoughFace, 1920, 232, 1936, 304, 0 },
-{ 0x3C, kRoughFace, 96, 648, 112, 744, 0 },
-{ 0x3C, kRoughFace, 112, 616, 128, 712, 0 },
-{ 0x3C, kRoughFace, 128, 596, 144, 656, 0 },
-{ 0x3C, kRoughFace, 240, 548, 256, 600, 0 },
-{ 0x3C, kRoughFace, 272, 584, 288, 664, 0 },
-{ 0x3C, kRoughFace, 288, 616, 304, 680, 0 },
-{ 0x3C, kRoughFace, 336, 664, 352, 744, 0 },
-{ 0x3C, kRoughFace, 352, 696, 368, 776, 0 },
-{ 0x3C, kRoughFace, 528, 648, 544, 744, 0 },
-{ 0x3C, kRoughFace, 624, 572, 640, 624, 0 },
-{ 0x3C, kRoughFace, 640, 536, 656, 616, 0 },
-{ 0x3C, kRoughFace, 656, 552, 672, 648, 0 },
-{ 0x3C, kRoughFace, 672, 584, 688, 656, 0 },
-{ 0x3C, kRoughFace, 688, 568, 704, 648, 0 },
-{ 0x3C, kRoughFace, 704, 552, 720, 632, 0 },
-{ 0x3C, kRoughFace, 720, 520, 736, 600, 0 },
-{ 0x3C, kRoughFace, 1632, 568, 1648, 664, 0 },
-{ 0x3C, kRoughFace, 1648, 604, 1664, 656, 0 },
-{ 0x3C, kRoughFace, 128, 1112, 144, 1176, 0 },
-{ 0x3C, kRoughFace, 176, 1128, 192, 1208, 0 },
-{ 0x3C, kRoughFace, 192, 1140, 224, 1216, 0 },
-{ 0x3C, kRoughFace, 224, 1140, 240, 1192, 0 },
-{ 0x3C, kRoughFace, 304, 1140, 320, 1224, 0 },
-{ 0x3C, kRoughFace, 1440, 932, 1456, 992, 0 },
-{ 0x3C, kRoughFace, 1472, 920, 1488, 984, 0 },
-{ 0x3C, kRoughFace, 1520, 920, 1536, 1016, 0 },
-{ 0x3C, kRoughFace, 1536, 948, 1552, 1024, 0 },
+{ 0x3C, kRoughCliff, 0, 0, 0, 0, 94, 0 },   /* caves in one block of rock: whatever is no floor is as high as the northern walls, and black on top */
+{ 0x3C, kRoughLow, 0, 0, 0, 0, 1, 1 << 2 | 1 << 3 | 1 << 4 | 1 << 5 | 1 << 6 | 1 << 7 },   /* the floors, their darker edges, lava */
+{ 0x3C, kRoughLow, 0, 0, 0, 0, 4, 1 << 7 },   /* its pools */
+{ 0x3C, kRoughLow, 1632, 656, 1712, 704, 1, 0 },   /* the crack where the lava of the northern channel goes under the floor */
+{ 0x3C, kRoughLow, 1648, 736, 1760, 1200, 1, 0 },   /* the ravine south of it, a picture of one */
+{ 0x3C, kRoughLow, 1632, 928, 1648, 1136, 1, 0 },   /* the bays in its western side */
+{ 0x3C, kRoughLow, 1040, 448, 1072, 512, 1, 0 },   /* two ways out go on in the dark, on the floor: as rock he stood before it, much too near */
+{ 0x3C, kRoughLow, 1248, 448, 1280, 512, 1, 0 },
+{ 0x3C, kRoughCard, 544, 240, 576, 272, 0, 1 << 6 },   /* bones */
+{ 0x3C, kRoughCard, 240, 256, 272, 288, 0, 1 << 6 },
+{ 0x3C, kRoughCard, 1024, 256, 1056, 288, 0, 1 << 6 },
+{ 0x3C, kRoughCard, 128, 288, 158, 320, 0, 1 << 6 },
+{ 0x3C, kRoughCard, 784, 624, 816, 656, 0, 1 << 6 },
+{ 0x3C, kRoughCard, 736, 704, 768, 736, 0, 1 << 6 },
+{ 0x3C, kRoughCard, 1664, 928, 1696, 960, 0, 1 << 6 },
+{ 0x3C, kRoughCard, 112, 1264, 144, 1296, 0, 1 << 6 },
+{ 0x3C, kRoughThing, 1616, 256, 1648, 288, 285, 1 << 2 },   /* cones of mud */
+{ 0x3C, kRoughThing, 208, 288, 240, 320, 317, 1 << 2 },
+{ 0x3C, kRoughThing, 1840, 288, 1872, 320, 317, 1 << 2 },
+{ 0x3C, kRoughThing, 1872, 272, 1904, 304, 301, 1 << 2 },
+{ 0x3C, kRoughThing, 1232, 736, 1264, 768, 765, 1 << 2 },
+{ 0x3C, kRoughThing, 1248, 768, 1280, 800, 797, 1 << 2 },
+{ 0x3C, kRoughThing, 160, 768, 192, 800, 797, 1 << 2 },
+{ 0x3C, kRoughThing, 1488, 976, 1520, 1008, 1005, 1 << 2 },
+{ 0x3C, kRoughThing, 640, 1232, 672, 1264, 1261, 1 << 2 },
+{ 0x3C, kRoughThing, 672, 1216, 704, 1248, 1245, 1 << 2 },
 /* Gutters and tanks on one level over lava rock, and round pipes that dive under them where two cross. */
 { 0x7A, kRoughFlat, 16, 144, 112, 192, 26, 0 },   /* gutters: rim and water level with the floor */
 { 0x7A, kRoughFlat, 160, 272, 192, 320, 0, 0 },

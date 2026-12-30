@@ -102,6 +102,9 @@ enum { kM3dPipe = 1, kM3dPipeUnder, kM3dPipeOver, kM3dBasin /* like Over: a basi
 int M3dGutterNode(int node);
 int M3dGutterIn(int node);        /* it lies there, though something else may be painted over it */
 int M3dGutterHides(int cell);     /* a whole pipe is painted there: whoever is in it or behind it is hidden by it here too */
+/* Whoever stands there is inside a whole pipe: 1, with water in it 2. Not who goes along the half pipe on top of it. */
+int M3dGutterInside(const M3dWorld *w, float x, float row);
+float M3dGutterMouth(float x, float row);      /* pixels to the nearest end of a whole pipe that this place lies in line with; 0: inside one; many: none */
 /* How far below its flange a pipe ends there that has air below it, at a dot of the picture; -1: no such pipe. */
 float M3dGutterBelow(const M3dWorld *w, float x, float row);
 /* The open ends of them, one after the other: *at is 0 first, and 0 after the last. The middle of its bed there, the way it goes, how high its flange is and how far below its water. */

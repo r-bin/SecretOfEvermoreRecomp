@@ -10,6 +10,7 @@
 #include <math.h>
 #include "soe_maps3d_model.h"
 
+enum { kM3dPipeRound = 8 };      /* so far below the middle of a pipe one walks on, which the feet stand on, lies the groove beside it: half as deep as it is wide */
 enum { kM3dNode = 4, kM3dMaxEmitters = 512, kM3dMaxBands = 6 };
 
 /* How much of a cell's graphic changes. A flame draws itself anew (33 dots of 256 and more in every room of the game), a
@@ -141,7 +142,7 @@ enum { kM3dRaysOver = 1, kM3dRaysUnder = 2, kM3dRaysEither = 3 };
 enum { kEmitFlame, kEmitLiquid, kEmitStill, kEmitWindow, kEmitSpark, kEmitPane, kEmitWell, kEmitShine, kEmitBeam };   /* still: a fire that is painted once and never moves; pane, well: a window and an opening in the ceiling a room line names */
 typedef struct M3dEmitter { int id, x0, y0, x1, y1, kind, v, sill, half; } M3dEmitter;   /* room pixels, exclusive; v: of a shine or a window, its line's; sill, half: of a slit, the rows of its sill and half the width of its niche */
 
-enum { kM3dPlainColour = 1, kM3dPlainBlack = 2, kM3dPlain = 3, kM3dBlackNode = 4 };      /* the whole cell is one colour, or black; the node itself is black */
+enum { kM3dPlainColour = 1, kM3dPlainBlack = 2, kM3dPlain = 3, kM3dBlackNode = 4, kM3dOutsideNode = 8 };      /* the whole cell is one colour, or black; the node itself is black; it has the colour of what lies outside (rooms of painted cliffs) */
 typedef struct M3dWorld {
     int room, cells_w, cells_h, w, h, nodes_w, nodes_h;
     uint32_t hash;
@@ -306,7 +307,7 @@ void M3dPosts(M3dWorld *w, int room, uint8_t *hangs);
 void M3dTerraceRims(M3dWorld *w, const uint8_t *leaves);
 /* What a room's colours say (lines with `colours`): per node what BG2 paints, and in the high half what one sees: one of these. 0: no such lines. */
 enum { kPaintWall, kPaintGround, kPaintRock, kPaintThing, kPaintPipe };
-int M3dPaints(M3dWorld *w, int room, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, uint8_t *paint);
+int M3dPaints(M3dWorld *w, int room, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, const uint16_t *cgram, uint8_t *paint);
 void M3dPaintLevels(M3dWorld *w, int room, uint8_t *paint);      /* the floors' heights, instead of M3dTerraces */
 void M3dPaintSheets(M3dWorld *w, int room, const uint8_t *paint, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, const uint16_t *cgram);      /* the heights of both layers, at the end */
 /* The dark wood: round trunks, and undergrowth with volume (soe_maps3d_wood.c). */

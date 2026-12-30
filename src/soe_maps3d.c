@@ -702,7 +702,7 @@ static int UpdateModel(void)
     s_world.bands = s_now.bands;
     for (int i = 0; i < s_now.bands; i++) s_world.band[i].y = s_now.band[i].line + s_now.scroll_y, memcpy(s_world.band[i].shift, s_now.band[i].shift, sizeof s_world.band[i].shift);
     for (int i = 0; s_world.water && i < s_now.owners.count && i < kM3dMaxWaders; i++)
-        if (!s_now.owners.o[i].z) M3dWaterTouch(&s_world, i, s_now.owners.o[i].x, s_now.owners.o[i].y);
+        if (!s_now.owners.o[i].z) M3dWaterTouch(&s_world, i, s_now.owners.o[i].x, s_now.owners.o[i].y, s_now.owners.o[i].plane);
     for (int i = 0; i < kM3dMaxWaders; i++) M3dPetalsTouch(i, i < s_now.owners.count ? s_now.owners.o[i].x : 0, i < s_now.owners.count ? s_now.owners.o[i].y : 0, i < s_now.owners.count && !s_now.owners.o[i].z);
     /* The light needs the heights of a hand-made room too: they are what stops its rays. */
     /* Without depth the picture's own sheets are exact and a body is not. */
@@ -999,7 +999,7 @@ static void Wade(void)
     for (int i = 0; i < kMaxOwners; i++) {
         const Owner *o = &s_now.owners.o[i];
         const int here = i < s_now.owners.count && !o->shot && !o->z && Water() && s_shown == &s_world_model && Distance() > 0;
-        const float to = here ? M3dWaterWade(&s_world, o->x, o->y, i < 2) : 0;
+        const float to = here ? M3dWaterWade(&s_world, o->x, o->y, o->plane, i < 2) : 0;
         s_wades[i] = room != s_now.room || !here ? to : s_wades[i] + M3dClamp(to - s_wades[i], -1.5f * (float)Every(), 1.5f * (float)Every());
     }
     room = s_now.room;
@@ -1013,7 +1013,7 @@ static void FindFigures(void)
     f.owner = s_sprites.owner + Dot(0, 0), f.dot = s_sprites.dot + Dot(0, 0), f.pitch = kPitch;
     for (int i = 0x80; i < 0x100; i++) f.colour[0][i] = Colour(s_now.cgram[i]), f.colour[1][i] = Greyed(f.colour[0][i]);
     for (int i = 0; i < s_now.owners.count && f.count < kM3dMaxWaders; i++)
-        if (!s_now.owners.o[i].shot && Has(i + 1))
+        if (!s_now.owners.o[i].shot && Has(i + 1) && !M3dWaterOver(&s_world, s_now.owners.o[i].x, s_now.owners.o[i].y, s_now.owners.o[i].plane))
             f.figure[f.count++] = (M3dFigure){ i + 1, s_sprites.box[i + 1].x0, s_sprites.box[i + 1].y0, s_sprites.box[i + 1].x1, s_sprites.box[i + 1].y1, s_now.owners.o[i].y, s_wades[i], s_sprites.grey[i + 1] };
     M3dWaterFigures(&f);
 }

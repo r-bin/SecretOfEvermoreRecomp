@@ -56,6 +56,10 @@ The Boy inside is hidden by what the *game* says, not by the shell: his dots are
 The other way round as well: elsewhere someone the game hides is shown when he stands on something high, for with depth he is no longer behind what hid him. Where a whole pipe is painted that is wrong
 (`M3dGutterHides`): the legs of whoever left one northwards lay over its round back.
 
+**Who is inside is asked for once, for everybody** (`M3dGutterInside`): inside a whole pipe, and with water in it or not. Where it goes through a half pipe, both ways lie on one cell; the game opens one at a
+time and lays its current along that one, so the collision word tells which is meant. The water asks this for ripples, wet legs and mirror images ([water.md](water.md)). `M3dGutterMouth` says how far a place is
+from the end of a whole pipe in whose line it lies: the inside borrows its paint from there, so nothing may be painted there that must not be seen twice.
+
 **Two side by side** (`0x3E`, three times) lie 32 dots apart, so a whole pipe is 16 wide to each side of its middle: they touch and leave no gap. The game paints the southern one over the lower part of the
 northern one. Read by its row, that part got the other one's top: a flat strip with a black line. So there (`Twin`) the northern one repeats what lies above, in the shade, and between them is no flange.
 
@@ -80,6 +84,10 @@ it, and goes on behind it (`Tube.cut`); the half pipe stays whole. Three things 
   flange on BG1.
 - **Whoever wades through** is hidden inside the whole pipe and seen in the half pipe, by the game's own rule.
 
+**Water a script forgot** (`Gap` in `src/soe_maps3d_world.c`). Object 2 of `0x3D` turns the way at one of the nine crossings, and writes "no tile" (all bits set) into five cells of BG2 where the half pipe has its
+water. The game then shows whatever lies at the end of its tiles: a bright strip with five orange squares, black holes in ours. The other eight crossings keep their water. So where "no tile" is a gap of at most
+eight cells in a line of one and the same tile, that tile goes on. A field of such cells is meant and stays (`0x09`), and so does the flat picture, which shows what the game shows.
+
 Looking for the other end steps over the flange of the pipe it goes through: there the whole one is painted on BG2, and stopping at it left two stubs and a flat slab between them (`FindTubes`).
 
 ## Out of a wall
@@ -95,6 +103,16 @@ A pipe with others joined to it belongs to a net and comes out of no wall: one i
 
 The game knows only rows of the picture. The near side of a pipe that runs east is hidden behind its flange, so between two rows lies its whole depth: whoever walked out sprang up 12 dots. In a bed the way
 therefore climbs early, four dots a node, to whatever one may walk on beside it (`Ramps`); it is a little above the metal there and never below it.
+
+## A floor of pipes
+
+The floor of `0x3F` is a grid of pipes one walks on (`kRoughPipe`, [terraces.md](terraces.md)). They are round: **their tops are the floor**, and the groove between two of them lies 8 lower (`kM3dPipeRound`), half as deep as a
+pipe is wide. The feet, the shadows and the camera know only the floor, so nobody bobs who walks across; the metal alone goes down beside him.
+
+- **Where a groove is, the paint says** (`Grooves`): between two pipes the red of the lava below shows, and each dot's way to the nearest such dot is its place on the round. The nodes are 4 wide and the drawing is not,
+  so a node takes the mean of its four dots (`PipeAt`); a single deep corner is where two outlines cross, and no groove.
+- **Little light falls into a groove** (`kGroove`, 0.45 of it). The round alone moved the paint by two dots, and from where one stands that showed as nothing.
+- 4 up and 4 down, as it was first, looked flat, and the feet stood in the metal.
 
 ## The dark in a mouth
 
