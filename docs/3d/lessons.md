@@ -274,3 +274,5 @@ nothing to do with it. Found by a build with `-fsanitize=address`; then the line
   decoration. The words for every graphic were there already: only the canopy asked for them.
 - **The first look at a cutscene is the 2D one.** The two openings had "nothing found" in the tool and still held a bush that is gone, a gate full of loose dots, a wall with a purple foot. Put 2D, 3D and skeleton beside each other and go through
   the 2D picture thing by thing.
+- **After a change that touches every picture look at places in the middle of tall rooms, not only at the place it was made for** (2026-12-30). The shift at the southern border was right at ten borders and turned every tall room black elsewhere: it asked for the place of a row behind the camera.
+  `tools/renderer/dark.mts` asks that now.

@@ -425,7 +425,8 @@ void M3dPartsGone(const M3dWorld *w, const M3dModel *m, unsigned off, const uint
             if (thing1 && !w->apart) gone[cell] |= 1;
             else if (thing2) gone[cell] |= 2;
             else if (from == 1 || from == 2) gone[cell] |= (uint8_t)from;      /* a flame has moments when it is not there */
-            else gone[cell] |= (uint8_t)(drawn1[cell] && (itself || !(w->hung[cell] & 1)) ? 1 : 2);      /* an awning is no crown over somebody's head once its stall is gone */
+            else if (drawn1[cell] && (itself || !(w->hung[cell] & 1))) gone[cell] |= 1;      /* an awning is no crown over somebody's head once its stall is gone */
+            else if (two < kSaysFloor || two > kSaysRoots) gone[cell] |= 2;      /* what is told as the room's own only lies behind it: the leaves round a hut's roof, with their flowers */
         }
         if (faced && gone[cell]) gone[cell] |= kM3dGoneFace;
         stands[cell] = widgets > 0;

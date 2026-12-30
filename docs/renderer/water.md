@@ -137,7 +137,7 @@ and nothing in it has to be told. (Until 2026-12-30 it was searched for in the f
 - **Its light** comes from the first picture: for each block of 8 x 8 game pixels, how much brighter or darker that shows the same places than their paint is. What it does not show (the top of a wall) has the light of what is seen next to it.
 - **It ends in one line.** The image of the room fades from 72 to 86 pixels south of the floor's northern edge, whatever stands before the wall: a column whose foot stands 14 further south is 14 taller and its image was 28 longer than the
   wall's, but the game paints both alike (owner). People are not cut there.
-- **The day.** Where the look goes out through a window or into the open, the floor gives the day back in its own colour (`kDay`): the bright fields between the painted arches of 2D.
+- **The day.** Where the look goes out through a window or into the open, the floor gives the day back in its own colour (`kDay`): the bright fields between the painted arches of 2D. It grows from the wall's foot inwards (`kDawn`, 44 px): outside the arches lies a painted dusk, and a floor bright at once had a hard edge there (owner, 2026-12-30). What stands there is mirrored down to its feet all the same.
 - **Cost:** one more drawing of about a third of the rows; no difference in `0x4D` that stands out from the noise. Rooms without such a line pay nothing.
 
 **Limits.** With the game's own flat picture (`none`) nothing mirrors, and the painted image stays.

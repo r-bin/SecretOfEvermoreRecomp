@@ -220,6 +220,7 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 - 2026-12-30, 23:30: the owner looked at the jungle and the swamp. Flowers: good, they rose too soon (now eight to twelve seconds). Swamp: eight points in [owner-rules.md](owner-rules.md), repaired in a working copy of its own (`f16`).
 - 2026-12-30, 23:50: the owner looked at the rocks (`0x59` `0x5B` `0x67`: poor, walls lean and have gaps; built anew by `f17`, who also looks for the fault of all rooms: the edge of a wall is not where the collision stops the Boy), and at `0x06` `0x0B` `0x4C` (`f18`).
 - 2026-12-30, 23:40: the owner looked again. `0x41` flowers: yes. `0x3D`: perfect in play, a little clipping at the whole pipe. `0x33`: close to perfect, but key 4 still takes flowers away. `0x4D`: painted shadow outside beside bright mirror inside looks odd. `0x1E`: tiles float in the upper corner beside a torch.
+  **Repaired the same night:** `0x33` (leaves and flowers beside the roof stay) and `0x4D` (the daylight in the floor grows from the arches inwards).
   `0x3F`: south-eastern and south-western corner of the wall look odd. `0x3E` `0x3B` `0x3C`: a ramp where the eastern wall should be, and side walls in streaks, **in many rooms**: they shall look like the northern wall ([owner-rules.md](owner-rules.md)).
 - 2026-12-30: `floating` in the review counts from 0; a change of it lies in `out/renderer/polish/r8-float.patch`.
 

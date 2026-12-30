@@ -13,6 +13,7 @@
 
 enum { kMost = 8 /* lines a room */, kSide = 40, kClear = 72, kReach = 86 /* so far from the wall's foot the image of the room fades, and is gone: the whole arch is in it */ };
 #define kDay 2.0f                /* so much brighter is the floor, at full strength, where it gives back the sky */
+#define kDawn 44.0f              /* over so many pixels from the wall's foot it grows to that: outside the arches lies a painted dusk, and a floor bright at once had a hard edge there */
 #define kLevel 1.5f              /* so far from the floor's height a dot is still the floor */
 
 static struct { int room, lines, plain; M3dRough line[kMost]; } s = { .room = -1 };
@@ -180,7 +181,8 @@ static void Band(int band, int bands, void *data)
         uint32_t out = was & 0xFF000000u;
         /* The look goes out into the open, or through a window at what lies there: it gives the day back, in the floor's own colour. */
         const int open = !seen || seen >> 24 == kM3dIsDay || s_under.depth[o] > q->depth[o] + 2 * (kReach + 16);
-        for (int k = 0; k < 3; k++) if (open) out |= (uint32_t)M3dLeast((float)(was >> k * 8 & 255) * (1 + kDay * much), 255) << k * 8;
+        const float day = kDay * much * M3dSmoothstep((row - (float)l->y0) / kDawn);
+        for (int k = 0; k < 3; k++) if (open) out |= (uint32_t)M3dLeast((float)(was >> k * 8 & 255) * (1 + day), 255) << k * 8;
         else out |= (uint32_t)M3dLeast((float)(was >> k * 8 & 255) + (float)(seen >> k * 8 & 255) * light[k] * much, 255) << k * 8;
         q->px[o] = out;
     }
