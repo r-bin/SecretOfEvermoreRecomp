@@ -492,13 +492,15 @@ static void Labels(int cam_x, int cam_y)
     s_labels.count = kept;
 }
 
+int SoeCombatRngOn(void) { return Enabled(); }
+
 /* ---- hotkey ----------------------------------------------------------------------------------- */
 
 /* Key 9, on the press: short, detailed, off, around. */
 static void Hotkey(void)
 {
     const uint8_t *keyboard = snesrecomp_sdl_get_keyboard_state();
-    const unsigned keys = keyboard && keyboard[SDL_SCANCODE_9];
+    const unsigned keys = keyboard && keyboard[SDL_SCANCODE_9] && !keyboard[SDL_SCANCODE_LSHIFT] && !keyboard[SDL_SCANCODE_RSHIFT];      /* Shift: 3D debugging */
     if (keys && !s_prev_keys) {
         static const char *const kNames[3] = { "Combat RNG: off", "Combat RNG: short", "Combat RNG: detailed" };
         const int mode = s_hotkey_mode >= 0 ? s_hotkey_mode : ConfiguredMode();

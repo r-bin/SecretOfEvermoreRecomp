@@ -217,7 +217,7 @@ int SoeCollisionSolid(int code, int px, int py)
 }
 
 /* maps/collision.ts passability for the Boy: the geometry a cell has seen from `plane`. */
-static int Passability(int cw, int plane)
+int SoeCollisionFrom(int cw, int plane)
 {
     const int bits = (plane & 3) << 4;
     if ((cw & 0x0100) && ((cw >> 8) & 0xf) == 7) return 0x0f;
@@ -431,7 +431,7 @@ static void Collision(int cam_x, int cam_y, int boy_plane)
             for (int sx = 0; sx < w; sx++) {
                 const int wx = sx + x_min + cam_x, wy = sy + cam_y;
                 const int cw = CellWord(wx >> 4, wy >> 4);
-                s_mask[sy * w + sx] = cw < 0 ? 2 : SoeCollisionSolid(Passability(cw, p), wx & 15, wy & 15);
+                s_mask[sy * w + sx] = cw < 0 ? 2 : SoeCollisionSolid(SoeCollisionFrom(cw, p), wx & 15, wy & 15);
             }
         Contour(1);
         /* The Boy's plane: walls tinted where no line of it lies (overlay-shapes.ts drawContours). */

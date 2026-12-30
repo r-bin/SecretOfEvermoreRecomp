@@ -18,5 +18,7 @@ void SoeDebugEndFrame(const uint8_t *field, unsigned number);
 int SoeDebugOn(void);
 /* Is pixel (px, py) of a 16x16 cell solid under this collision geometry (a collision word's low nibble)? */
 int SoeCollisionSolid(int code, int px, int py);
+/* The geometry a cell with this collision word has for the Boy, who is on this plane. */
+int SoeCollisionFrom(int cw, int plane);
 
 #endif

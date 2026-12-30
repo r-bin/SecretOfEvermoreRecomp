@@ -17,6 +17,8 @@ typedef struct CpuState CpuState;
 void SoeCombatRngOnRandom(const CpuState *cpu);
 void SoeCombatRngOnAnimStart(const CpuState *cpu);
 
+/* It is switched on: key 9 is its own. */
+int SoeCombatRngOn(void);
 /* From the host's prepare_frame, once the frame width is known. */
 void SoeCombatRngPrepareFrame(int frame_w);
 /* From end_sim_frame, after the debug overlay and before the HUD mod draws its HUD back. */
