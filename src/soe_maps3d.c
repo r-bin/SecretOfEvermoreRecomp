@@ -49,6 +49,7 @@
 #include "soe_maps3d_flight.h"
 #include "soe_maps3d_smoke.h"
 #include "soe_maps3d_model.h"
+#include "soe_maps3d_props.h"
 #include "soe_maps3d_water.h"
 #include "soe_maps3d_weather.h"
 #include "soe_maps3d_world.h"
@@ -1475,11 +1476,12 @@ static void DrawSprites(const M3dCamera *camera, int w, int h)
             const int owner = s_sprites.owner[sy][sx] - 1;
             uint32_t colour = s_sprites.dot[sy][sx] ? SpriteColour(sx, sy) : 0;
             /* The game's layers hide someone where the picture is flat. With depth, things stand elsewhere in the picture: there what is
-             * seen decides (FillBehind). Only what the game puts under both layers altogether stays hidden. */
+             * seen decides (FillBehind). Only what the game puts under both layers altogether stays hidden, and whom it hides in a pipe. */
             const int shown = colour != 0;
             if (!colour && s_sprites.dot[sy][sx] && owner >= 0 && s_stands[owner].met && deep && s_sprites.priority[sy][sx] >= 2) {
                 const float x = (float)(sx + s_now.scroll_x), row = (float)(sy + s_now.scroll_y), level = LevelOf(&s_now.owners.o[owner]);
-                if (s_shown != &s_world_model || M3dWorldTop(&s_world, x, row) > level + 6 || Raised((int)x, (int)row) > level + 6)
+                const int cell = x < 0 || row < 0 || x >= s_world.w || row >= s_world.h ? -1 : (int)row / 16 * s_world.cells_w + (int)x / 16;
+                if (s_shown != &s_world_model || (!(cell >= 0 && M3dGutterHides(cell)) && (M3dWorldTop(&s_world, x, row) > level + 6 || Raised((int)x, (int)row) > level + 6)))
                     colour = Colour(s_now.cgram[s_sprites.dot[sy][sx]]);
             }
             if (!colour) continue;
@@ -1833,6 +1835,7 @@ void SoeMaps3dEndFrame(uint8_t *field, unsigned number)
     M3dCamera camera = M3dCameraOf(&film);
     s_level = camera.level;
     if (Left(number)) { M3dTrackLeft(number, &film); return; }
+    if (s_shown == &s_world_model) M3dGuttersAim(&s_world_model, &camera);
     if (!M3dLookAt(s_shown, &camera, w, h)) return;
     if (Bare() > 1 && number % Bare()) { Track(number, &film, &camera, 0, 0); return; }
     if (s_shown == &s_world_model) {

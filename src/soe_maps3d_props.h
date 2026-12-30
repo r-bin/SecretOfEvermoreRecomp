@@ -73,17 +73,19 @@ void M3dGutters(M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32_t til
 void M3dGuttersStand(M3dWorld *w);
 void M3dGuttersPaint(const M3dWorld *w, M3dModel *m, int texture, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, const M3dColours *c, const uint8_t *need, const uint8_t *seen);
 void M3dGuttersModel(const M3dWorld *w, M3dModel *m, int texture);
+void M3dGuttersAim(M3dModel *m, const M3dCamera *c);      /* once per frame, before the model is looked at: where one goes through another its end follows the eye */
 int M3dGuttersAny(void);
 /* It lies in the floor, and the sheets have a hole there; only the ground's has one, for BG1 paints what is over it; the ground goes on below it. */
 enum { kM3dPipe = 1, kM3dPipeUnder, kM3dPipeOver, kM3dBasin /* like Over: a basin they run into */ };
 int M3dGutterNode(int node);
 int M3dGutterIn(int node);        /* it lies there, though something else may be painted over it */
+int M3dGutterHides(int cell);     /* a whole pipe is painted there: whoever is in it or behind it is hidden by it here too */
 /* How far below its flange a pipe ends there that has air below it, at a dot of the picture; -1: no such pipe. */
 float M3dGutterBelow(const M3dWorld *w, float x, float row);
 /* The open ends of them, one after the other: *at is 0 first, and 0 after the last. The middle of its bed there, the way it goes, how high its flange is and how far below its water. */
 typedef struct M3dPipeEnd { float x, row, h, water; int dx, dz, wet; } M3dPipeEnd;
 int M3dGutterEnd(const M3dWorld *w, int at, M3dPipeEnd *e);
-enum { kM3dPipeDark = 16 };      /* below the pipes' own sheet a square of black, for the depth of their mouths: the light asks for the paint, never for how dark a corner is */
+enum { kM3dPipeDark = 16 };      /* below the pipes' own sheet a square of black, for the far end of what one sees inside of one */
 void M3dPipeFall(M3dModel *m, const M3dPipeEnd *e, float ground);      /* the water that falls from it, down to there */
 /* The basins they run into (soe_maps3d_basin.c); called by the half pipes alone. */
 int M3dBasinsFind(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1);

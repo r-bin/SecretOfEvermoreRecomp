@@ -5,8 +5,8 @@
  * block down to the ground. The graphics say what is a pipe, and which of its tiles are its bed (soe_maps3d_forms.inc), so no room is named here. The beds that touch
  * are its middle line; every piece of it (straight, bend, crossing, end) is put together from the two profiles, that of a pipe going north and that of one going east.
  *
- * Where one dives below another it is a whole pipe: a second half screwed on top of the first. It goes from one open end to the next one that faces it, and bends
- * down below what crosses it: nothing ends in the air, for it carries water.
+ * Where the game lets one pass below another it is a whole pipe: a second half screwed on top of the first, hollow, from one open end to the next one that faces it. There
+ * is no room for both. It goes straight on through the half pipe, which is a cheat: it ends at that one's outside and begins again behind it, and in the trough is nothing of it.
  */
 #include "soe_maps3d_props.h"
 
@@ -27,15 +27,19 @@ enum { kCell = 16, kWide = 48, kMidX = 24, kMidZ = 20, kSouthEdge = 36, kFlange 
 enum { kNorth = 1, kEast = 2, kSouth = 4, kWest = 8 };       /* where it goes on */
 enum { kDrop = 20, kLeast = 2 };             /* so far above the ground it has air below; fewer beds in a row are something else: the great pipe one comes out of */
 
-typedef struct Bed { uint8_t is, arms, open, wet, high, whole, below, basin, falls, lip, out, behind, twice; float h; int from; } Bed;      /* is: a bed; open: its ends without a rim; high: there is air below it; from: the cell whose ground goes on below, or -1; whole: no bed, a whole pipe's; below: a bed below the top of one's northern mouth, painted like the one behind it; basin, falls: a basin's paint, the water that falls into it */
+typedef struct Bed { uint8_t is, arms, open, wet, high, whole, below, basin, falls, lip, out, behind, twice; short clean; float h, wall; int from; } Bed;      /* is: a bed; open: its ends without a rim; high: there is air below it; from: the cell whose ground goes on below, or -1; whole: no bed, a whole pipe's; below: a bed below the top of one's northern mouth, painted like the one behind it; basin, falls: a basin's paint, the water that falls into it; clean: from this row of the room on its paint is no longer the dark of a mouth, or 0; wall: where the wall stands that it comes out of */
 enum { kMaxTubes = 24, kMaxCuts = 3, kPast = 96 /* so far they go on past the room's edge: as the ground does */ };
-/* A whole pipe: does it go north; the corner of its three cells; from where to where along it, in dots of the room; the pipes it dives below; its open ends, 1 the northern or western, 2 the other; is there air below it. */
-typedef struct Tube { int north, cuts, mouth, high, x0, y0, x1, y1; float x, row, a, b, h, edge, out, cut[kMaxCuts][2]; } Tube;
+/* Another one that lies along it and touches it, from there to there. One that lies south of it is painted over it. */
+typedef struct Twin { float from, to; } Twin;
+/* A whole pipe: does it go north; the corner of its three cells; from where to where along it, in dots of the room; the pipes it goes through; its open ends, 1 the northern or western, 2 the other; is there
+ * air below it; first: where its triangles begin in the model, or -1; bed: the half pipe's last piece before each open end; by: who lies along its northern and its southern side. */
+typedef struct Tube { int north, cuts, mouth, high, x0, y0, x1, y1, first, bed[2]; float x, row, a, b, h, edge, out, cut[kMaxCuts][2]; Twin by[2]; } Tube;
 static struct {
     Bed *bed;
     uint8_t *layer, *node;       /* per cell: the sheet that has its paint, 1 or 2; per node: a M3dGutterNode */
     float *deep;                 /* per node: how far below the flange, or -1 */
-    int cells, nodes, any, tubes, metal;      /* metal: the palette they are painted with */
+    int cells, nodes, any, tubes, metal, water;      /* metal, water: the palettes they are painted with, or -1 */
+    struct { float x, y, z; int known; } eye;      /* from where one looks at them */
     Tube tube[kMaxTubes];
 } s;
 
@@ -53,6 +57,7 @@ static int In(const uint32_t *list, int n, uint32_t graphic)
 
 int M3dGutterNode(int node) { return s.any && node < s.nodes ? s.node[node] : 0; }
 int M3dGuttersAny(void) { return s.any; }
+int M3dGutterHides(int cell) { return s.any && cell < s.cells && (s.bed[cell].whole || s.bed[cell].below) && !s.bed[cell].out; }
 int M3dGutterIn(int node) { return s.any && node < s.nodes && s.deep[node] >= 0; }
 
 static float Round(float t, float deep) { return t >= 1 ? 0 : deep * sqrtf(1 - t * t); }
@@ -123,23 +128,10 @@ int M3dGutterEnd(const M3dWorld *w, int at, M3dPipeEnd *e)
     return 0;
 }
 
-/* The upper half of a whole pipe is as wide as its flange is drawn. How far it goes down below another one: that one's lower half rests on it, and it on the ground. */
+/* The upper half of a whole pipe is as wide as its flange is drawn: of two that lie side by side, two cells apart, each touches the other. */
 #define kWholeX 22.0f
-#define kWholeZ 15.0f
+#define kWholeZ 16.0f
 #define kUp 17.0f
-#define kDive 32.0f
-static float Dip(const Tube *t, float at)
-{
-    enum { kRamp = 30, kUnder = 12 /* the other one is round below: so far in from its edge there is room */ };
-    float most = 0;
-    for (int k = 0; k < t->cuts; k++) {
-        const float from = t->cut[k][0] + kUnder, to = t->cut[k][1] - kUnder, far = at < from ? from - at : at > to ? at - to : 0;
-        /* At its ends it is level with the half pipes it goes on from. */
-        const float room = at < from ? k ? kRamp : from - t->a : k + 1 < t->cuts ? kRamp : t->b - to;
-        most = fmaxf(most, 1 - M3dSmoothstep(far / fminf(kRamp, fmaxf(1, room))));
-    }
-    return kDive * most;
-}
 
 static int FindBeds(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2)
 {
@@ -185,26 +177,50 @@ static int FindBeds(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, ui
     return any;
 }
 
-/* Under a pipe BG2 has what the artist needed there or forgot: metal of other pipes, one plain colour. From the side one sees it lie on the ground, which goes on
- * instead: the nearest cell of it that no pipe covers, or -1 where the ground is painted (any: also then). */
-static int Leftover(const M3dWorld *w, const uint16_t *vram, uint32_t tiles2, int c, int any)
+/* Can one stand on what BG2 has there: no metal, no water, no plain colour, and of 64 dots so many holes at most: the edge of a floor has some. */
+static int IsGround(const M3dWorld *w, const uint16_t *vram, uint32_t tiles2, int c, int holes)
 {
-    enum { kPalette = 7 << 10, kFar = 12 };
-    const int cw = w->cells_w, ch = w->cells_h, gw = w->nodes_w, cx = c % cw, cy = c / cw;
-    float high = any ? s.bed[c].h : 0;
-    /* as high as the pipe that covers it, whichever part of the cell that is */
-    for (int y = cy * 4 - 4; !any && y < cy * 4 + 8; y++) for (int x = cx * 4 - 4; x < cx * 4 + 8; x++) if (x >= 0 && y >= 0 && x < gw && y < w->nodes_h) high = fmaxf(high, w->level[y * gw + x]);
-    float h, ground;
+    enum { kPalette = 7 << 10 };
+    const uint16_t word = w->bg2[c], first = M3dWorldDot(vram, tiles2, word, 0, 0);
     int plain = 1;
-    for (int k = 1; k < 64 && plain; k++) plain = M3dWorldDot(vram, tiles2, w->bg2[c], (k & 7) * 2, (k >> 3) * 2) == M3dWorldDot(vram, tiles2, w->bg2[c], 0, 0);
-    if (!any && !s.bed[c].whole && !plain && (w->bg2[c] & kPalette) != s.metal) return -1;      /* (below a whole pipe the water goes on, unseen) */
-    for (int far = 1; far < kFar; far++)
+    for (int k = 0; k < 64 && holes >= 0; k++) { const uint16_t dot = M3dWorldDot(vram, tiles2, word, (k & 7) * 2, (k >> 3) * 2); holes -= !dot, plain &= dot == first; }
+    return holes >= 0 && !plain && (word & kPalette) != s.metal && (word & kPalette) != s.water;
+}
+
+/* Has BG1 a gap there, at least a row of dots wide: one sees what BG2 has. */
+static int Open(const uint16_t *vram, uint32_t tiles1, uint16_t word)
+{
+    int n = 0;
+    for (int k = 0; k < kCell * kCell && n < kCell; k++) n += !M3dWorldDot(vram, tiles1, word, k & 15, k >> 4);
+    return n >= kCell;
+}
+
+/* Under a pipe BG2 has what the artist needed there or forgot: metal of other pipes, one plain colour, lava in the middle of the crust. From the side one sees it, so the ground
+ * beside it goes on there: the nearest cell of it that no pipe covers, or -1 where what is painted fits one that is shown as near. any: a pipe's own cell, always. */
+static int Leftover(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, int c, int any)
+{
+    enum { kPalette = 7 << 10, kFar = 12, kLevel = 8, kHoles = 12 };
+    const int cw = w->cells_w, ch = w->cells_h, gw = w->nodes_w, cx = c % cw, cy = c / cw, good = !any && IsGround(w, vram, tiles2, c, kHoles);
+    if (!any && !s.bed[c].whole && (w->bg2[c] & kPalette) == s.water) return -1;
+    float high = any ? s.bed[c].h : -1e6f, h, ground;
+    int hangs = any, found = -1;
+    /* as high as the pipe that covers it, whichever part of the cell that is */
+    for (int k = 0; k < 9 && !any; k++) {
+        const int x = cx + k % 3 - 1, y = cy + k / 3 - 1, o = y * cw + x;
+        if (x >= 0 && y >= 0 && x < cw && y < ch && (s.bed[o].is || s.bed[o].whole || s.bed[o].basin)) high = fmaxf(high, s.bed[o].h), hangs |= s.bed[o].high || s.bed[o].basin;
+    }
+    /* One in the floor hides what is painted there in the game's picture and here. And of what the game shows, a row is enough: it is meant so. */
+    if (good && (!hangs || Open(vram, tiles1, w->bg1[c]))) return -1;
+    for (int far = 1; far < kFar && found < 0; far++)
         for (int k = 0; k < 4; k++) {
             const int x = cx + (k == 0 ? -far : k == 1 ? far : 0), y = cy + (k == 2 ? -far : k == 3 ? far : 0), o = y * cw + x, n = (y * 4 + 2) * gw + x * 4 + 2;
-            if (x < 0 || y < 0 || x >= cw || y >= ch || s.layer[o] || s.bed[o].whole || M3dBasinNode(0, (float)(x * kCell + 8), (float)(y * kCell + 8), &h, &ground) || (w->bg2[o] & kPalette) == s.metal || w->low[n] > high - kDrop) continue;
-            return o;
+            if (x < 0 || y < 0 || x >= cw || y >= ch || s.layer[o] || s.bed[o].whole || M3dBasinNode(0, (float)(x * kCell + 8), (float)(y * kCell + 8), &h, &ground) || !IsGround(w, vram, tiles2, o, 0)) continue;
+            /* The ground of one that hangs lies below it, that of one in the floor beside it, and there rock is none. */
+            if (hangs ? w->low[n] > high - kDrop : fabsf(w->low[n] - high) > kLevel || w->marks[n] & kM3dStone) continue;
+            if (good && !((w->bg2[o] ^ w->bg2[c]) & kPalette)) return -1;
+            if (found < 0) found = o;
         }
-    return -1;
+    return found;
 }
 
 static int Drawn(const uint16_t *vram, uint32_t tiles, uint16_t word)
@@ -225,7 +241,7 @@ static int WaterIn(const M3dWorld *w, const uint16_t *vram, uint32_t tiles2)
 /* Is there a drop below it? Then its ground is that of the nearest flange's cell. */
 static void FindGround(const M3dWorld *w, const uint16_t *vram, uint32_t tiles2)
 {
-    const int cw = w->cells_w, ch = w->cells_h, gw = w->nodes_w, water = WaterIn(w, vram, tiles2);
+    const int cw = w->cells_w, ch = w->cells_h, gw = w->nodes_w, water = s.water = WaterIn(w, vram, tiles2);
     for (int c = 0; c < cw * ch; c++) {
         Bed *b = &s.bed[c];
         b->from = -1;
@@ -295,6 +311,10 @@ static void FromWalls(M3dWorld *w)
         if (!s.bed[c].lip || !s.bed[last].is) continue;
         while (first >= cw && s.bed[first - cw].is) first -= cw;
         if (first < cw || !s.bed[first - cw].whole) continue;
+        /* Others join it on its way to a basin: it belongs to a net of pipes and to no wall. */
+        int joined = 0;
+        for (int o = first; o <= last; o += cw) joined |= s.bed[o].arms & (kEast | kWest);
+        if (joined) continue;
         int top = first - cw;
         while (top >= cw && cx && cx + 1 < cw && (IsWhole(top - cw) || IsWhole(top - cw - 1) || IsWhole(top - cw + 1))) top -= cw;
         /* The wall goes on as it is beside the pipe, on the side it is taller. */
@@ -322,7 +342,7 @@ static void FromWalls(M3dWorld *w)
                     if (w->edged) w->edged[i] = 0;
                 }
             }
-        for (int o = first; o <= last; o += cw) s.bed[o].h = base + high, s.bed[o].high = 1, s.bed[o].arms = kNorth | kSouth, s.bed[o].open = (uint8_t)((o == first ? kNorth : 0) | (o == last ? kSouth : 0));
+        for (int o = first; o <= last; o += cw) s.bed[o].h = base + high, s.bed[o].wall = (float)(foot * kM3dNode) + base, s.bed[o].high = 1, s.bed[o].arms = kNorth | kSouth, s.bed[o].open = (uint8_t)((o == first ? kNorth : 0) | (o == last ? kSouth : 0));
     }
 }
 
@@ -374,9 +394,20 @@ static void FindTubes(const M3dWorld *w)
             const int from = (north ? cy : cx) * kCell, to = end >= 0 ? (north ? end / cw * kCell + 12 : end % cw * kCell) : out ? (k == 1 ? w->w + kPast : k == 2 ? w->h + kPast : -kPast) : (north ? last / cw : last % cw) * kCell + (k == 1 || k == 2 ? kCell : 0);
             if (k == 1 || k == 2) t.a = (float)(from + kCell), t.b = (float)to;
             else t.out = s.bed[c].out ? kOut : 0, t.a = (float)to, t.b = (float)(from + (north ? 12 : 0)) + t.out;      /* its open end is the southern or the eastern one */
-            t.mouth = (end >= 0 ? 3 : k == 1 || k == 2 ? 1 : 2);
+            t.mouth = (end >= 0 ? 3 : k == 1 || k == 2 ? 1 : 2), t.first = -1;
+            t.bed[k == 1 || k == 2 ? 0 : 1] = c, t.bed[k == 1 || k == 2 ? 1 : 0] = end;
+            /* The game paints a southern mouth black, and what comes out of it dark for a cell: from there on its paint is good. */
+            const int out_of = !north ? -1 : k == 0 ? c : end, one = out_of >= 0 ? Beside(cw, ch, out_of, 2) : -1, two = one >= 0 ? Beside(cw, ch, one, 2) : -1;
+            if (one >= 0 && s.bed[one].is) s.bed[out_of].clean = s.bed[one].clean = (short)(one / cw * kCell + (two >= 0 && Straight(s.bed[two].arms) && !Covered(cw, ch, two) ? kCell : kCell / 2));
             t.x0 = north ? (int)t.x : (int)t.a, t.x1 = north ? (int)t.x + kWide : (int)t.b, t.y0 = north ? (int)t.a - kCell : (int)t.row - kCell, t.y1 = north ? (int)t.b : (int)t.row + kWide;
             s.tube[s.tubes++] = t;
+        }
+    for (int k = 0; k < s.tubes; k++)
+        for (int o = 0; o < s.tubes; o++) {
+            enum { kRing = 5 /* its ring stands out so far */ };
+            Tube *a = &s.tube[k], *b = &s.tube[o];
+            const Twin both = { fmaxf(a->a, b->a - kRing), fminf(a->b, b->b + kRing) };
+            if (!a->north && !b->north && b->row - a->row == 2 * kCell && both.to > both.from) a->by[1] = b->by[0] = both;
         }
 }
 
@@ -475,18 +506,21 @@ void M3dGutters(M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32_t til
         s.bed[c].whole = t != NULL;
         for (int k = 0; t && k < 16; k++) {
             const int i = (c / cw * 4 + (k >> 2)) * gw + c % cw * 4 + (k & 3);
-            const float at = (float)(t->north ? y - 6 + (k >> 2) * 4 : x - 6 + (k & 3) * 4), ground = Ground(w, i);
+            const float ground = Ground(w, i);
             if (s.node[i]) continue;
             if (s.bed[c].out) { s.node[i] = kM3dPipeOver; continue; }
             if (w->edged) w->edged[i] = 0;
-            w->level[i] = t->h - Dip(t, at) - kFull, w->low[i] = w->high[i] = t->high ? ground : t->h, w->cover[i] = 0, s.node[i] = kM3dPipeOver;
+            w->level[i] = t->h - kFull, w->low[i] = w->high[i] = t->high ? ground : t->h, w->cover[i] = 0;
+            /* It is hollow: one that lies in the floor has no floor in it. */
+            const float side = (float)(t->north ? x - 6 + (k & 3) * 4 : y - 6 + (k >> 2) * 4) - (t->north ? t->x + kMidX : t->row + kMidZ), at = (float)(t->north ? y - 6 + (k >> 2) * 4 : x - 6 + (k & 3) * 4);
+            s.node[i] = !t->high && at > t->a && at < t->b && fabsf(side) < (t->north ? kHalfX : kHalfZ) ? kM3dPipe : kM3dPipeOver;
         }
-        if (t) s.layer[c] = 1;
+        if (t) s.layer[c] = 1, s.bed[c].high = (uint8_t)t->high, s.bed[c].h = t->h;
     }
     for (int c = 0; c < cw * ch; c++) {
         Bed *b = &s.bed[c];
         if (b->out || (b->is ? !b->high : !b->basin && !b->whole && s.layer[c] != 1)) continue;
-        const int from = Leftover(w, vram, tiles2, c, b->is || (b->basin && M3dBasinAt((float)(c % cw * kCell + 8), (float)(c / cw * kCell + 8))));
+        const int from = Leftover(w, vram, tiles1, tiles2, c, b->is || (b->basin && M3dBasinAt((float)(c % cw * kCell + 8), (float)(c / cw * kCell + 8))));
         if (from >= 0 || !b->is) b->from = from;
     }
     for (int at = 0; (at = M3dGutterEnd(w, at, &e)) != 0;)
@@ -520,6 +554,13 @@ void M3dGutters(M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32_t til
     Ramps(w);
 }
 
+/* There it goes through another one, and nothing of it is left. */
+static int Through(const Tube *t, float at)
+{
+    for (int k = 0; k < t->cuts; k++) if (at > t->cut[k][0] && at < t->cut[k][1]) return 1;
+    return 0;
+}
+
 /* It stops light, but for what falls into it. */
 void M3dGuttersStand(M3dWorld *w)
 {
@@ -530,9 +571,9 @@ void M3dGuttersStand(M3dWorld *w)
         for (int y = t->y0 >> 2; y < t->y1 >> 2; y++)
             for (int x = t->x0 >> 2; x < t->x1 >> 2; x++) {
                 const float at = (float)(t->north ? y : x) * kM3dNode + 2, side = (float)(t->north ? x : y) * kM3dNode + 2 - (t->north ? t->x + kMidX : t->row + kMidZ);
-                const float top = t->h - Dip(t, at) + Round(fabsf(side) / (t->north ? kWholeX : kWholeZ), kUp);
+                const float top = t->h + Round(fabsf(side) / (t->north ? kWholeX : kWholeZ), kUp);
                 const int z = y + (int)t->h / kM3dNode;
-                if (x < 0 || y < 0 || x >= gw || z >= w->nodes_h || at < t->a || at > t->b || fabsf(side) > (t->north ? kWholeX : kWholeZ)) continue;
+                if (x < 0 || y < 0 || x >= gw || z >= w->nodes_h || at < t->a || at > t->b || fabsf(side) > (t->north ? kWholeX : kWholeZ) || Through(t, at)) continue;
                 w->top[z * gw + x] = fmaxf(w->top[z * gw + x], top), w->top_down[z * gw + x] = fmaxf(w->top_down[z * gw + x], top), w->tallest = fmaxf(w->tallest, top);
             }
     }
@@ -600,7 +641,8 @@ void M3dGuttersPaint(const M3dWorld *w, M3dModel *m, int texture, const uint16_t
                     continue;
                 }
                 if (s.bed[cell].whole) *dot = own1 ? M3dAs(Colour(c, own1), kM3dIsGround) : 0;
-                else if (need[cell]) *dot = M3dAs(own1 ? Colour(c, own1) : node == kM3dPipeOver && !wet ? 0 : *under, kM3dIsGround);
+                else if (need[cell] && !own1 && s.bed[cell].behind) *dot = M3dAs(Colour(c, M3dWorldDot(vram, tiles2, w->bg2[cell], x, y)), kM3dIsGround);      /* the whole pipe below this one's flange */
+                else if (need[cell]) *dot = M3dAs(own1 ? Colour(c, own1) : node == kM3dPipeOver && !wet && (w->bg2[cell] & 7 << 10) != s.metal ? 0 : *under, kM3dIsGround);      /* the sides of a mouth are on BG2 */
                 /* The moving water is painted anew every frame, over what we left there. */
                 else if (own1 == 0 && *under != fill) *dot = M3dAs(*under, kM3dIsGround);
                 /* A flange painted on the top of the block before it: the stone goes on there. */
@@ -616,7 +658,9 @@ void M3dGuttersPaint(const M3dWorld *w, M3dModel *m, int texture, const uint16_t
 
 /* ---- its body ---- */
 
-typedef struct Piece { const M3dWorld *w; M3dModel *m; const Bed *b; int c; float x, row, water, past_x, past_z, dim; } Piece;      /* water: from its middle to its edge, of the half width; 0: dry; past: drawn once more so far past the room's edge, dim */
+/* water: from its middle to its edge, of the half width; 0: dry; past: drawn once more so far past the room's edge, dim, its paint turned round (back) so that it goes on; into: it goes on
+ * that way inside a whole pipe, which begins at `mouth`. */
+typedef struct Piece { const M3dWorld *w; M3dModel *m; const Bed *b; int c; float x, row, water, past_x, past_z, dim, mouth, wall; int into, back; } Piece;
 
 static float Folded(float t, float width) { const float r = fmodf(t, 2 * width); return r < width ? r : 2 * width - r; }
 
@@ -644,12 +688,35 @@ static void Inside(const Piece *p, float x, float z, float deep, int north, int 
     else *v = fminf((dz < 0 ? z : 2 * kMidZ - z) + deep, 2 * kCell - 0.1f);
 }
 
+/* How much light is left so far inside a whole pipe. One looks two dozen dots in, then the vault hides the rest. */
+static float Dusk(float in) { return in <= 0 ? 1 : fmaxf(0.1f, 1 - 0.9f * M3dSmoothstep(in / 32)); }
+
+/* The inside of a whole pipe: as wide as the trough that goes on in it, and its metal is as thick at the flange as the ring is drawn. */
+#define kInX 13.0f
+#define kInZ 14.0f
+
+/* One that comes out of a wall has no room for its inside: the wall stands close behind its ring. So what lies deeper is pushed towards the eye, onto a plane before the wall, and looks
+ * the same from there: a dot nearer, a dot higher. What the vault hides ends at the vault. up: over the flange; side: from its middle. */
+static void BeforeWall(float wall, float side, float *up, float *z)
+{
+    enum { kBefore = 4 };
+    const float beyond = wall > 0 ? wall + kBefore - *z : 0, part = side / kHalfX;
+    if (beyond <= 0) return;
+    *up = fminf(*up + beyond, kInX * sqrtf(fmaxf(0, 1 - part * part))), *z = wall + kBefore - 0.01f * beyond;
+}
+
 static M3dVertex At(const Piece *p, float x, float z, float deep, float u, float v, float light)
 {
     const M3dWorld *w = p->w;
-    const int south = p->c + w->cells_w;
+    const int south = p->c + w->cells_w, north = p->into & (kNorth | kSouth);
     if (p->b->below || (v >= 2 * kCell && south < w->cells_w * w->cells_h && s.bed[south].below)) v -= kCell;
-    return (M3dVertex){ p->x + x + p->past_x, p->b->h - deep, p->row + z + p->past_z + p->b->h, M3dClamp(p->x + u, 0, (float)w->w), M3dClamp(p->row + v, 0, (float)w->h), light * (1 - p->dim) };
+    if (p->back) { if (north) v = kWide - v; else u = kWide - u; }
+    if (deep > 0 && p->row + v < p->b->clean) v = p->b->clean - p->row + Folded(p->b->clean - p->row - v, p->b->clean % kCell ? kCell / 2 : kCell);
+    const float here = north ? p->row + z + p->past_z : p->x + x + p->past_x;
+    if (p->into) light *= Dusk(p->into == kNorth || p->into == kWest ? p->mouth - here : here - p->mouth);
+    float up = -deep, at = p->row + z + p->past_z + p->b->h;
+    BeforeWall(p->wall, x - kMidX, &up, &at);
+    return (M3dVertex){ p->x + x + p->past_x, p->b->h + up, at, M3dClamp(p->x + u, 0, (float)w->w), M3dClamp(p->row + v, 0, (float)w->h), light * (1 - p->dim) };
 }
 
 static void Corner3(const Piece *p, const float x[3], const float z[3], int below)
@@ -699,6 +766,7 @@ static void Surface(const Piece *p, const Place *r, int below)
     int nz = along == 1 ? 2 : Lines(p, below, kHalfZ + more, r->z0 - kMidZ, kSouthEdge - kMidZ, z);
     if (along == 2) x[0] = r->x0 - kMidX, x[1] = r->x1 - kMidX;
     if (along == 1) z[0] = r->z0 - kMidZ, z[1] = r->z1 - kMidZ;
+    if (along == 1 && p->b->clean) z[2] = z[1], z[1] = (z[0] + z[1]) / 2, nz = 3;      /* where its paint turns round */
     if (!along && r->z1 > kSouthEdge) z[nz++] = r->z1 - kMidZ;
     for (int j = 0; j + 1 < nz; j++)
         for (int i = 0; i + 1 < nx; i++) {
@@ -796,82 +864,156 @@ static void End(const Piece *p, int way)
     }
 }
 
-/* Where the paint of a whole pipe lies along it. Below the other one it has none: that beside it, mirrored. */
-static float Along(const Tube *t, float at, float up)
+/* Where the paint of a whole pipe lies along it. Past the room's edge its own last dots there and back, never those of the half pipe it came from. */
+static float Along(const Tube *t, float v)
 {
-    if (t->out > 0) at = t->a + (at - t->a) * (t->b - t->out - t->a) / (t->b - t->a);
-    enum { kFold = 14, kFront = 7 /* the other one's southern flange is painted so far past its edge */ };
-    for (int k = 0; k < t->cuts; k++) {
-        const float from = t->cut[k][0], to = t->cut[k][1] + (t->north ? kFront : 0);
-        if (at < from && at - up < from) return at - up;
-        if (at < from) return from - 0.5f;
-        if (at < to) return at - from < to - at ? from - 0.5f - Folded(at - from, kFold) : to + 0.5f + Folded(to - at, kFold);
-        if (at - up < to && at - up > from) return to + 0.5f;
-    }
-    /* Past the room's edge its own last dots there and back, never those of the half pipe it came from. */
     enum { kRing = 18 };
-    const float v = at - up;
     if (v < 0) return Folded(-v, fmaxf(4, t->b - kRing));
     return v < t->edge ? v : t->edge - 0.5f - Folded(v - t->edge, fmaxf(4, t->edge - t->a - kRing));
 }
 
-/* A point of it. angle: 0 its eastern or southern flange, a half turn over the top the other one, more: from below. */
-static M3dVertex Skin(const Tube *t, float at, float angle)
+/* From one end of it to where it goes through another one, or on from there. mid: the middle of the pipe it goes through, at either end, or 0. */
+typedef struct Stretch { float a, b, mid[2]; } Stretch;
+static Stretch Part(const Tube *t, int k)
 {
-    const float side = cosf(angle), up = sinf(angle), high = t->h - Dip(t, at), light = (up >= 0 ? 1 : 0.6f + 0.34f * up) * (1 - fmaxf(0, fmaxf(-at, at - t->edge)) / kPast);
-    const float half = up >= 0 ? t->north ? kWholeX : kWholeZ : (t->north ? kHalfX : kHalfZ) + kThick, y = high + up * (up >= 0 ? kUp : kDeep + kThick);
-    if (t->north) {
-        const float v = Along(t, at, up >= 0 ? up * kHalfX : 0);
-        return (M3dVertex){ t->x + kMidX + half * side, y, at + t->h, t->x + kMidX + 22.4f * side, v, light };
-    }
-    /* Drawn from its side: its back edge fifteen dots above the flange behind it, its front down to the flange before it. */
-    const float turn = angle * 4 / 3.14159265f, v = up < 0 ? 31.5f - 7 * -up : turn < 3 ? 31.5f - 45 * turn / 3 : -13.5f + 14 * (turn - 3);
-    return (M3dVertex){ at, y, t->row + kMidZ + half * side + t->h, Along(t, at, 0), t->row + v, light };
+    const float mid = t->north ? kMidZ : kMidX;
+    return (Stretch){ k ? t->cut[k - 1][1] : t->a, k < t->cuts ? t->cut[k][0] : t->b, { k ? t->cut[k - 1][0] + mid : 0, k < t->cuts ? t->cut[k][0] + mid : 0 } };
+}
+
+/* Where it ends at the one it goes through. Its upper half stands higher than that one's flange: cut off straight it would lie over the water south of it, and north of it show a hole.
+ * So it is cut along the line on which one looks past the edge of the flange: seen from there it goes straight on below it, as in the game's picture, wherever the camera is. Its
+ * lower half ends at the round outside of the trough. */
+static float CutAt(const Tube *t, float edge, float mid, float angle)
+{
+    const float up = sinf(angle);
+    if (up < -0.01f) return mid + (edge < mid ? -1 : 1) * ((t->north ? kHalfZ : kHalfX) + kThick) * fabsf(cosf(angle));
+    const float over = fmaxf(60, s.eye.y - t->h), aside = !s.eye.known ? t->north : M3dClamp((t->north ? s.eye.z - t->h - edge : s.eye.x - edge) / over, -2, 2);
+    return edge + aside * up * kUp;
+}
+
+/* A point of it, `part` of the way along a stretch. angle: 0 its eastern or southern flange, a half turn over the top the other one, more: from below. covered: the pipe beside it is
+ * painted over it here (Twin), so what is missing is what lies above it once more, in the shade as the lower half of the others is. */
+static M3dVertex Skin(const Tube *t, const Stretch *r, float part, float angle, int covered)
+{
+    const float side = cosf(angle), up = sinf(angle), from = r->mid[0] ? CutAt(t, r->a, r->mid[0], angle) : r->a, to = r->mid[1] ? CutAt(t, r->b, r->mid[1], angle) : r->b, at = from + (to - from) * part;
+    const int over = up > -0.01f;
+    const float light = (over ? 1 : 0.6f + 0.34f * up) * (1 - fmaxf(0, fmaxf(-at, at - t->edge)) / kPast);
+    const float half = over ? t->north ? kWholeX : kWholeZ : (t->north ? kHalfX : kHalfZ) + kThick, y = t->h + up * (over ? kUp : kDeep + kThick);
+    /* Its paint goes from edge to edge, however far the cut leans. South of the other one the game paints that one's front first. */
+    enum { kFront = 8, kMiddle = 14 };
+    const float shift = over && t->north ? up * kHalfX : 0, first = r->mid[0] ? r->a + (t->north ? kFront : 0) + 0.5f : r->a - shift, last = r->mid[1] ? r->b - 0.5f : r->b - (r->b == t->b ? t->out : 0) - shift;
+    const float along = Along(t, first + (last - first) * part);
+    if (t->north) return (M3dVertex){ t->x + kMidX + half * side, y, at + t->h, t->x + kMidX + 22.4f * side, along, light };
+    /* Drawn from its side: its back edge above the flange behind it, below the dark line round the drawing, its front down to the flange before it. */
+    const float turn = angle * 4 / 3.14159265f;
+    float v = !over ? 31.5f - 7 * -up : turn < 3 ? 31.5f - 44 * turn / 3 : -12.5f + 13 * (turn - 3);
+    const float hidden = covered ? fmaxf(0, v - kMiddle) : 0;
+    if (covered) v = kMiddle - hidden * 0.7f;
+    return (M3dVertex){ at, y, t->row + kMidZ + half * side + t->h, along, t->row + v, light * (1 - 0.38f * fminf(1, hidden / 7) - 0.015f * hidden) };
 }
 
 static void Whole(M3dModel *m, const Tube *t)
 {
-    enum { kRound = 20, kStep = 5 };
+    enum { kRound = 20, kStep = 6, kHidden = 3 /* so many of its twenty strips the other one's drawing covers, and all below */ };
     const float kTurn = 2 * 3.14159265f;
-    const int n = (int)ceilf((t->b - t->a) / kStep);
-    for (int i = 0; i < n; i++) {
-        const float a = t->a + (t->b - t->a) * (float)i / (float)n, b = t->a + (t->b - t->a) * (float)(i + 1) / (float)n;
-        for (int k = 0; k < kRound; k++) M3dQuad(m, Skin(t, a, kTurn * (float)k / kRound), Skin(t, b, kTurn * (float)k / kRound), Skin(t, b, kTurn * (float)(k + 1) / kRound), Skin(t, a, kTurn * (float)(k + 1) / kRound));
-        /* The flange the two halves are screwed together with. */
-        for (int side = -1; side < 2; side += 2) {
-            const float in = t->north ? kHalfX : kHalfZ, out = t->north ? kMidX : side < 0 ? kMidZ : kSouthEdge - kMidZ;
-            for (int low = 0; low < 2; low++) {
-                M3dVertex q[4];
-                for (int k = 0; k < 4; k++) {
-                    const float at = k & 1 ? b : a, o = (float)side * (k & 2 ? out : in), y = t->h - Dip(t, at) - (low ? kThick : 0), paint = Along(t, at, 0);
-                    q[k] = t->north ? (M3dVertex){ t->x + kMidX + o, y, at + t->h, t->x + (side < 0 ? 2 : 46), paint, low ? 0.35f : 0.8f }
-                                    : (M3dVertex){ at, y, t->row + kMidZ + o + t->h, paint, t->row + (k & 2 ? 37.5f : 33), low ? 0.35f : 1 };
+    for (int c = 0; c <= t->cuts; c++) {
+        const Stretch r = Part(t, c);
+        const int n = (int)ceilf((r.b - r.a) / kStep);
+        for (int i = 0; i < n; i++) {
+            const float a = (float)i / (float)n, b = (float)(i + 1) / (float)n, mid = r.a + (r.b - r.a) * (a + b) / 2;
+            for (int k = 0; k < kRound; k++) {
+                const int covered = mid > t->by[1].from && mid < t->by[1].to && (k < kHidden || k >= kRound / 2);
+                M3dQuad(m, Skin(t, &r, a, kTurn * (float)k / kRound, covered), Skin(t, &r, b, kTurn * (float)k / kRound, covered), Skin(t, &r, b, kTurn * (float)(k + 1) / kRound, covered), Skin(t, &r, a, kTurn * (float)(k + 1) / kRound, covered));
+            }
+            /* The flange the two halves are screwed together with. Where another pipe touches it there is none. */
+            for (int side = 0; side < 2; side++) {
+                if (mid > t->by[side].from && mid < t->by[side].to) continue;
+                const float in = t->north ? kHalfX : kHalfZ, out = t->north || !side ? t->north ? kMidX : kMidZ : kSouthEdge - kMidZ + 1.5f, way = side ? 1 : -1;
+                for (int low = 0; low < 2; low++) {
+                    M3dVertex q[4];
+                    for (int k = 0; k < 4; k++) {
+                        const float at = r.a + (r.b - r.a) * (k & 1 ? b : a), o = way * (k & 2 ? out : in), y = t->h - (low ? kThick : 0), paint = Along(t, at);
+                        q[k] = t->north ? (M3dVertex){ t->x + kMidX + o, y, at + t->h, t->x + (side ? 46 : 2), paint, low ? 0.35f : 0.8f }
+                                        : (M3dVertex){ at, y, t->row + kMidZ + o + t->h, paint, t->row + (k & 2 ? 37.5f : 33), low ? 0.35f : 1 };
+                    }
+                    M3dQuad(m, q[0], q[1], q[3], q[2]);
                 }
-                M3dQuad(m, q[0], q[1], q[3], q[2]);
             }
         }
     }
 }
 
-/* What one sees of its open end: the ring, and in it the dark. Below the flange it is as wide as the trough that runs into it, and dark down to its bottom: no gap for
- * the water. Into its southern end one looks from above: the half pipe runs on to where the dark begins. */
-static void Mouth(const M3dWorld *w, M3dModel *m, const Tube *t, float at, int south)
+void M3dGuttersAim(M3dModel *m, const M3dCamera *c)
 {
-    enum { kRound = 10, kIn = 12 };
-    const float bu = (float)w->x + kM3dPipeDark / 2, bv = (float)(w->y + w->view_h) + kM3dPipeDark / 2, kHalfTurn = 3.14159265f, kRim = 0.8f, high = t->h - Dip(t, at), wide = t->north ? kWholeX : kWholeZ, mid = t->north ? t->x + kMidX : t->row + kMidZ;
-    const float in = t->north ? 1 : at == t->a ? 1.0f : -1.0f, back = south ? at - (t->out > 0 ? t->out - 3 : kIn) : at;
-    M3dVertex ring[2][kRound + 1], dark[2][kRound + 1];
+    const int end = m->vertices, count = m->meshes ? m->mesh[m->meshes - 1].count : 0, now = m->now;
+    if (!s.any || c->distance <= 0 || !end) return;
+    s.eye.known = 1, s.eye.x = c->x, s.eye.y = c->level + c->distance / 2, s.eye.z = c->z + s.eye.y;
+    for (int k = 0; k < s.tubes; k++) {
+        const Tube *t = &s.tube[k];
+        if (!t->cuts || t->first < 0 || t->first >= end) continue;
+        m->vertices = t->first, m->now = m->part[t->first / 3];
+        Whole(m, t);
+    }
+    m->vertices = end, m->mesh[m->meshes - 1].count = count, m->now = (uint8_t)now;
+}
+
+/* The ring at its open end. */
+static void Ring(M3dModel *m, const Tube *t, float at)
+{
+    enum { kRound = 10 };
+    const float kHalfTurn = 3.14159265f, wide = t->north ? kWholeX : kWholeZ, mid = t->north ? t->x + kMidX : t->row + kMidZ, in = at == t->a ? 1.0f : -1.0f;
+    M3dVertex ring[2][kRound + 1];
     for (int k = 0; k <= kRound; k++) {
-        const float side = cosf(kHalfTurn * (float)k / kRound), up = sinf(kHalfTurn * (float)k / kRound);
+        const float side = cosf(kHalfTurn * (float)k / kRound), up = fmaxf(0, sinf(kHalfTurn * (float)k / kRound));
         for (int r = 0; r < 2; r++) {
-            const float o = side * wide * (r ? kRim : 1), y = up * kUp * (r ? kRim : 1), low = side * (t->north ? kHalfX : kHalfZ);
-            M3dVertex *q = &ring[r][k], *d = &dark[r][k];
-            *q = t->north ? (M3dVertex){ mid + o, high + y, at + t->h, mid + o * 22.4f / wide, at - t->out - y * kHalfX / kUp, 1 } : (M3dVertex){ at, high + y, mid + o + t->h, at + in, t->row + (r == 0 ? 6 : 10), 0.8f };
-            *d = r ? (M3dVertex){ mid + low, high - up * kDeep, back + t->h, bu, bv, 1 } : (M3dVertex){ mid + side * wide, high + up * kUp, back + t->h, bu, bv, 1 };
-            if (!t->north) *d = r ? (M3dVertex){ at, high - up * kDeep, mid + low + t->h, bu, bv, 1 } : (M3dVertex){ at, high + up * kUp * kRim, mid + side * wide * kRim + t->h, bu, bv, 1 };
+            const float o = side * (r ? t->north ? kHalfX : kHalfZ : wide), y = up * (r ? t->north ? kInX : kInZ : kUp);
+            ring[r][k] = t->north ? (M3dVertex){ mid + o, t->h + y, at + t->h, mid + o * 22.4f / wide, at - t->out - y * kHalfX / kUp, 1 } : (M3dVertex){ at, t->h + y, mid + o + t->h, at + in, t->row + (r == 0 ? 6 : 10), 0.8f };
         }
     }
-    for (int k = 0; k < kRound; k++) M3dQuad(m, ring[0][k], ring[0][k + 1], ring[1][k + 1], ring[1][k]), M3dQuad(m, dark[0][k], dark[0][k + 1], dark[1][k + 1], dark[1][k]);
+    for (int k = 0; k < kRound; k++) M3dQuad(m, ring[0][k], ring[0][k + 1], ring[1][k + 1], ring[1][k]);
+}
+
+/* It is hollow: behind its ring the trough goes on with its water, a vault over it, less and less lit, and only where nobody looks any more it is dark. p: the half pipe's last piece before it. */
+static void Hollow(const Piece *p, const Tube *t, int second)
+{
+    enum { kRound = 20, kFar = 48, kStep = 8 };
+    const float bu = (float)p->w->x + kM3dPipeDark / 2, bv = (float)(p->w->y + p->w->view_h) + kM3dPipeDark / 2, kTurn = 2 * 3.14159265f;
+    const float end = second ? t->b : t->a, way = second ? -1 : 1, to = t->cuts ? second ? t->cut[t->cuts - 1][1] : t->cut[0][0] : t->mouth == 3 ? (t->a + t->b) / 2 : second ? t->a : t->b, all = fabsf(to - end), far = fminf(kFar, all);
+    /* What it goes through may cut its shell off on a slant (CutAt): the inside ends below that. */
+    const float slant = !t->cuts ? 0 : t->north ? second ? 1.6f : 0 : 1;
+    const float half = t->north ? kHalfX : kHalfZ, tall = t->north ? kInX : kInZ, mid = t->north ? t->x + kMidX : t->row + kMidZ;
+    Bed bed = *p->b;
+    bed.arms = t->north ? kNorth | kSouth : kEast | kWest, bed.below = 0;
+    Piece in = *p;
+    const Place r = Reach(bed.arms);
+    in.b = &bed;
+    for (int n = 1; (float)((n - 1) * kCell) < far; n++) {
+        in.past_x = t->north ? 0 : way * (float)(n * kCell), in.past_z = t->north ? way * (float)(n * kCell) : 0, in.back = n & 1;
+        Surface(&in, &r, 0);
+    }
+    const float clean = t->north ? fmaxf(p->row + kCell, bed.clean) + 1 : p->x + kCell + 1;
+    for (float d = 0; d < far; d += kStep)
+        for (int k = 0; k < kRound / 2; k++) {
+            M3dVertex q[4];
+            for (int i = 0; i < 4; i++) {
+                const float angle = kTurn * (float)(k + (i == 1 || i == 2)) / kRound, up = fmaxf(0, sinf(angle)), side = cosf(angle), deep = fminf(fminf(far, all - up * kUp * slant), d + (i > 1 ? kStep : 0)), at = end + way * deep, along = clean + Folded(deep, kCell - 2), light = Dusk(deep + fabsf(p->mouth - end)) * (1 - 0.3f * up);
+                float high = up * tall, z = at + t->h;
+                BeforeWall(in.wall, side * half, &high, &z);
+                q[i] = t->north ? (M3dVertex){ mid + side * half, t->h + high, z, t->x + (side < 0 ? 8 + 7.9f * up : kWide - 8 - 7.9f * up), along, light }
+                                : (M3dVertex){ at, t->h + up * tall, mid + side * half + t->h, along, t->row + 8 + 7.9f * up, light };
+            }
+            M3dQuad(p->m, q[0], q[1], q[2], q[3]);
+        }
+    M3dVertex dark[3];
+    for (int k = 0; k < kRound; k++) {
+        for (int i = 0; i < 3; i++) {
+            const float angle = kTurn * (float)(k + i) / kRound, side = i < 2 ? cosf(angle) * half : 0, up = i < 2 ? sinf(angle) : 0, y = t->h + up * (up > 0 ? tall : kDeep), at = end + way * fminf(far, all - fmaxf(0, up) * kUp * slant);
+            float high = y - t->h, z = at + t->h;
+            BeforeWall(in.wall, side, &high, &z);
+            dark[i] = t->north ? (M3dVertex){ mid + side, t->h + high, z, bu, bv, 1 } : (M3dVertex){ at, y, mid + side + t->h, bu, bv, 1 };
+        }
+        M3dTriangle(p->m, dark[0], dark[1], dark[2]);
+    }
 }
 
 /* Beyond this end the rock or the wall begins, higher than its flange. */
@@ -886,16 +1028,20 @@ static int IntoWall(const M3dWorld *w, int c, int k)
 
 void M3dGuttersModel(const M3dWorld *w, M3dModel *m, int texture)
 {
+    enum { kPours = 10 /* so much earlier it is dark in one that pours out of a wall: the game shows its water before black, and paints nothing else of its inside */ };
     const int cw = w->cells_w, ch = w->cells_h;
     if (!s.any || w->flat) return;
     M3dBeginMesh(m, texture, 0);
-    m->now = kM3dBone;
+    if (m->failed) return;
+    m->now = kM3dBone, m->mesh[m->meshes - 1].lit = 1, s.eye.known = 0;
     for (int k = 0; k < s.tubes; k++) {
-        const Tube *t = &s.tube[k];
+        Tube *t = &s.tube[k];
+        t->first = -1;
         if (t->x1 <= w->x || t->y1 <= w->y || t->x0 >= w->x + w->view_w || t->y0 >= w->y + w->view_h) continue;
+        t->first = m->vertices;
         Whole(m, t);
-        if (t->mouth & 1) Mouth(w, m, t, t->a, 0);
-        if (t->mouth & 2) Mouth(w, m, t, t->b, t->north);
+        if (t->mouth & 1) Ring(m, t, t->a);
+        if (t->mouth & 2) Ring(m, t, t->b);
     }
     for (int c = 0; c < cw * ch; c++) {
         const Bed *b = &s.bed[c];
@@ -903,6 +1049,12 @@ void M3dGuttersModel(const M3dWorld *w, M3dModel *m, int texture)
         if (!b->is || Covered(cw, ch, c) || x + kWide <= w->x || y + kWide <= w->y || x >= w->x + w->view_w || y >= w->y + w->view_h) continue;
         Piece p = { .w = w, .m = m, .b = b, .c = c, .x = (float)x, .row = (float)y, .water = b->wet ? sqrtf(1 - kFull * kFull / (kDeep * kDeep)) : 0 };
         const Place r = Reach(b->arms);
+        const Tube *whole = NULL;
+        for (int k = 0; b->open && k < s.tubes; k++) for (int n = 0; n < 2; n++) if (s.tube[k].mouth & 1 << n && s.tube[k].bed[n] == c)
+            whole = &s.tube[k], p.mouth = n ? whole->b : whole->a, p.into = whole->north ? n ? kNorth : kSouth : n ? kWest : kEast, p.wall = whole->out > 0 ? b->wall : 0;
+        const int second = whole && p.mouth == whole->b;
+        if (p.wall > 0 && b->wet) p.mouth += kPours;
+        if (whole) Hollow(&p, whole, second);
         /* It goes on past the room's edge for as long as the ground does. */
         int out = -1;
         for (int k = 0; k < 4; k++) if (b->open & 1 << k && Beside(cw, ch, c, k) < 0) out = k;

@@ -27,8 +27,8 @@ Handed to the owner on 2026-12-30; an answer goes into [owner-rules.md](owner-ru
 |---|---|---|---|
 | O1 | `0x38`, `0x33` | How high is a thicket? | **Answered 2026-12-30:** it pops out clearly, brown roots are its raised edge, big leaves like sprites ([owner-rules.md](owner-rules.md)). Repair open |
 | O2 | `0x17` | Is this a 10? | **Answered 2026-12-30:** 8 to 9; four things to the 10 (owner-rules). **Repaired 2026-12-30**, waits for a second look |
-| O3 | `0x3E`, `0x3D` | Pipes and their crossings | **Answered 2026-12-30:** crossings look awful: straight through instead of below; whole pipes hollow; the double pipe looks weird. Repair open |
-| O4 | `0x0A` `0x1D` `0x1E` `0x4C` `0x06` `0x0B` `0x1B` `0x4D` | Are the faults named on 2026-12-28 gone? | Too vague for the owner: asked again with pictures and one question each. **`0x0A` answered 2026-12-30:** no: stalls open like holes, poles broken, a scrap floats beside a wagon, cages and southern roofs flat, a door broken ([owner-rules.md](owner-rules.md)). Repair open. The other seven rooms wait for an answer |
+| O3 | `0x3E`, `0x3D` | Pipes and their crossings | **Answered 2026-12-30:** crossings look awful: straight through instead of below; whole pipes hollow; the double pipe looks weird. **Repaired the same day** ([pipes.md](../renderer/pipes.md)): waits for the owner's second look |
+| O4 | `0x0A` `0x1D` `0x1E` `0x4C` `0x06` `0x0B` `0x1B` `0x4D` | Are the faults named on 2026-12-28 gone? | Too vague for the owner: asked again with pictures and one question each. **`0x0A` answered 2026-12-30:** no: stalls open like holes, poles broken, a scrap floats beside a wagon, cages and southern roofs flat, a door broken ([owner-rules.md](owner-rules.md)). Repair open. **`0x1E`, `0x1D`, `0x4D` answered 2026-12-30:** points in owner-rules, repair open. `0x1B`: the game froze there; repaired the same day, it was the script evaluator and not the 3D maps ([bugs-and-todos.md](../bugs-and-todos.md) §2): the room itself still waits for an answer. `0x4C` `0x0B` `0x06` wait for an answer |
 | O5 | `0x33`, `0x25` | Widgets hidden: does the hut go too? | **Answered 2026-12-30:** yes, all of it, with its doorway’s dark and its shadow; what stays today belongs to the hut. Repair open |
 | O6 | `0x3F` | A southern wall as high as the northern would hide a strip of lava that 2D shows. The wall, or the lava? | the caves of the volcano |
 
@@ -76,8 +76,8 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 | `0x01` | Swamp: a hut on stilts and grass islets | 7 / 6; apart | no, 3 / 5 | – | – | the bridge to the hut falls to the water and climbs the bank |
 | `0x3C` | Caves of the volcano | 10 / 61; height | no, 2 / 5 | – | – | no southern wall; the lava’s trench lies flat; the floor stands up in two tunnels |
 | `0x3B` | The volcano’s lake of lava | 12 / 20; carried apart | no, 4 / 5 | – | – | three mouths of tunnels are paint on a wall; the southern way out drops; no southern wall |
-| `0x3D` | Green pipes above the lava | 26 / 57 | no, 4 / 5 | – | – | four crossings whose lower pipe runs north to south end open and black |
-| `0x3E` | Four caves with pipes | 5 / 25; cliffs apart | no, 3 / 5 | – | – | the black outside is told as a widget; no southern wall |
+| `0x3D` | Green pipes above the lava | 26 / 57 | no, 4 / 5 | 12-30 | – | crossings, hollow pipes (O3); left: the grates that open in the half pipes lie up the far wall |
+| `0x3E` | Four caves with pipes | 5 / 25; cliffs apart | no, 3 / 5 | 12-30 in part | – | double pipes are two tubes (O3); left: the black outside is told as a widget; no southern wall |
 | `0x3F` | The pipe creature’s cave | 0 / 1; apart | no, 4 / 5 | – | – | bursts on the creature tear its head open; no southern wall (O6) |
 | `0x36` | The first clearing, with a launch ring | 1 / 2 | no, 3 / 5 | – | – | thickets in the south and east flat |
 
@@ -90,15 +90,15 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 | `0x0A` | The market | 1 / 43; upright apart | no (owner) | – | – | six points of the owner of 2026-12-30: stalls, poles, wagon’s scrap, cages, door, southern roofs |
 | `0x08` | City square: a statue in a moat | 2 / 20; upright | – | – | – | |
 | `0x09` | The same square in a scene | 0 / 5 | – | – | – | |
-| `0x1E` | A brick holding room and a hidden chamber | 0 / 3; round | – | – | – | |
-| `0x1D` | The arena | 5 / 22; apart | – | – | – | |
+| `0x1E` | A brick holding room and a hidden chamber | 0 / 3; round | no (owner) | – | – | bench, western wall and its collision, armour, passage hides, gourd, all of 2026-12-30 |
+| `0x1D` | The arena | 5 / 22; apart | pillars good (owner) | – | – | fire trench in layers and as a light, only heads of the audience stand |
 | `0x4C` | The gate court with six stone beasts | 2 / 11; upright carried | – | – | – | |
 | `0x0B` | The palace’s front with two pools | 5 / 27; upright carried | – | – | – | |
-| `0x4D` | The throne room | 17 / 20; upright square height carried | – | – | – | |
+| `0x4D` | The throne room | 17 / 20; upright square height carried | no (owner) | – | – | banners inside, houses go on, a floor that reflects, curtains in the foreground |
 | `0x3A` | A court with a launch ring | 0 / 2; upright | – | – | – | |
 | `0x0C` | An inn and a store, two houses on one map | 12 / 23; apart | – | – | – | |
 | `0x1C` | A court with a colonnade and a fountain | 4 / 21 | – | – | – | |
-| `0x1B` | The endless desert | 0 / 28; carried apart | – | – | – | |
+| `0x1B` | The endless desert | 0 / 28; carried apart | – | – | – | the freeze is repaired; the room is not judged yet |
 | `0x6B` | Autumn rocks and a waterfall, pieces of a scene | 1 / 23; cliffs | – | – | – | |
 | `0x05` | Autumn undergrowth between a cliff and the sea | 3 / 21; carried | – | – | – | |
 | `0x07` | A river between a wood and grey rock | 1 / 8; cliffs apart there | – | – | – | |

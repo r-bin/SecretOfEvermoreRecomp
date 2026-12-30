@@ -55,7 +55,7 @@ void M3dRefreshTextures(M3dModel *m, const uint32_t *pictures)
 void M3dBeginMesh(M3dModel *m, int texture, int one_sided)
 {
     if (texture < 0 || m->meshes >= kM3dMaxMeshes) { m->failed = 1; return; }
-    m->mesh[m->meshes++] = (M3dMesh){ texture, m->vertices, 0, one_sided };
+    m->mesh[m->meshes++] = (M3dMesh){ texture, m->vertices, 0, one_sided, 0 };
     m->now = kM3dUnsaid;
 }
 
@@ -285,7 +285,7 @@ static void DrawBand(int band, int bands, void *data)
                 if (k % kGroup == 0 && (p->group[k / kGroup].bottom < (float)top || p->group[k / kGroup].top > (float)bottom)) { k += kGroup - 3; continue; }
                 const int part = m->part[k / 3];
                 if ((m->hidden >> part & 1 ? kFill : m->glass >> part & 1 ? kGlass : kSolid) != pass) continue;
-                Triangle(&m->vertex[k], &p->dot[k], &m->texture[mesh->texture], pass == kFill ? kM3dFills : mesh->one_sided, pass == kGlass, p->lit,
+                Triangle(&m->vertex[k], &p->dot[k], &m->texture[mesh->texture], pass == kFill ? kM3dFills : mesh->one_sided, pass == kGlass, p->lit || mesh->lit,
                          pass == kFill ? 0xFF000000u | kM3dPlugColour : m->tone ? m->tone[k / 3] : 0, p->out, p->depth, w, top, bottom);
             }
         }

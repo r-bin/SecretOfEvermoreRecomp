@@ -42,8 +42,9 @@ One section per release, newest first; the release page shows it. `VERSION` name
 - New mod *Flights* (off by default): M starts the next of the game's eleven flights, Shift+M the one before, from anywhere and also in the middle of one.
 - 3D maps, rooms: in the market carts, tubs, cages and traders are whole things now, and nobody's hair or a stone hangs over a head. The arena's pillars are round and complete, and behind them burns a real fire: rows of flames that light
   the whole ring. The holding room has proper brick walls with its hidden way inside them. In the fountain court the snake statues have a body and hide whoever stands behind them, the walls reach down into the water, and steps lead to it.
-- 3D maps, pipes: the green and rusty half pipes are round troughs as thin as sheet metal in every room, with their riveted rims, and nowhere is there a gap: they join each other, run into closed pipes with dark mouths, dive below
-  what crosses them, pour into deep basins, or go on into the rock. Whoever walks in one stands in its bed.
+- 3D maps, pipes: the green and rusty half pipes are round troughs as thin as sheet metal in every room, with their riveted rims, and nowhere is there a gap: they join each other, run into closed pipes,
+  pour into deep basins, or go on into the rock. Whoever walks in one stands in its bed. Closed pipes are hollow: one sees into them, and whoever wades out. Where two cross, the closed one runs straight on,
+  as in the game's picture, and two that lie side by side are two round tubes.
 - 3D maps, the desert south of Nobilia: it keeps its depth however far one walks, without a black border or a jump where the game starts it over. Stones, skulls and rocks lie on the sand as bodies instead of hanging in the air,
   there and in seven other places, and the dunes rise.
 - 3D maps, great buildings: the pyramid has the shape of a pyramid, with stairs cut into its slopes, porches, barred gates and cracks. The palace is upright on every side. In the throne room the throne is a body, and behind the arches

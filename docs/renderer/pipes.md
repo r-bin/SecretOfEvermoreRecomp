@@ -40,27 +40,56 @@ In dots, from the corner of its three by three cells. One that runs east is draw
 - **Paint** is the game's own dots, read where the shape says they lie (row = ground row - height). The bed's far side is steep and gets few rows; that is the game's perspective, not a fault.
 - **Water** is on BG2 and the metal over it half transparent (colour math), so a wet bed has both. Water is told by its priority: BG2 with it, over BG1 without (`WaterIn`).
   Whatever else lies on BG2 behind a pipe is the floor: taken for water, it ran out of `0x12`'s great pipe as a sheet of paving.
-- **Ground below** a hanging pipe was never painted, or shows water: it is taken from the nearest cell of the same ground (`Leftover`).
+- **Ground below** a pipe was often never painted: BG2 has water there, metal of another pipe, one black colour, or a square of lava in the middle of the crust, for in the game nobody sees it. From the
+  side one does. So what is no ground is taken from the nearest shown cell (`Leftover`): below a pipe that hangs from ground lower than it, beside one in the floor from the floor, never from rock. What is
+  ground stays as the artist painted it, his shadows too; only below one that hangs, and where the game shows nothing of it, it must also have the colours of the nearest shown ground, for there lay the
+  squares of lava.
+- **The sides of a mouth** are on BG2, before the water that runs in, and BG1 has nothing there. They are metal, not the ground below.
+
+## A whole pipe is a tube
+
+It is a shell round its whole length (`Whole`) with a ring at each open end, and it is **hollow** (`Hollow`): behind the ring the trough goes on with its water, with a vault over it as wide as the trough, so
+that the metal is as thick as the painted ring. The owner's reason: *one can see the Boy passing*. The game paints a mouth black, so the inside borrows the paint of the half pipe that runs into it, less and
+less lit over 32 dots (`Dusk`), and ends in black 48 dots in. A disc of black right behind the ring, as it was before, cut off whoever stood in the mouth.
+
+The Boy inside is hidden by what the *game* says, not by the shell: his dots are drawn where 2D shows him, and the pipes' dots count as ground for him. So a mouth never cuts him, whatever the camera does.
+The other way round as well: elsewhere someone the game hides is shown when he stands on something high, for with depth he is no longer behind what hid him. Where a whole pipe is painted that is wrong
+(`M3dGutterHides`): the legs of whoever left one northwards lay over its round back.
+
+**Two side by side** (`0x3E`, three times) lie 32 dots apart, so a whole pipe is 16 wide to each side of its middle: they touch and leave no gap. The game paints the southern one over the lower part of the
+northern one. Read by its row, that part got the other one's top: a flat strip with a black line. So there (`Twin`) the northern one repeats what lies above, in the shade, and between them is no flange.
 
 ## Every end is joined to something
 
 | End | What happens |
 |---|---|
-| a whole pipe begins | the half pipe runs into its ring; the ring is dark behind |
+| a whole pipe begins | the half pipe runs into its ring, and on inside it |
 | a basin | its rim is open there, and water falls from the end |
 | the room's edge | it runs on 96 dots, with its own last paint folded there and back |
 | rock or wall higher than the flange | it goes on two cells into it, dimming |
 | broken off in the floor | a closed end |
 
-**Where two cross** (nobody had a good answer; this is what engineers build, an inverted siphon): the lower one is a closed whole pipe. It bends down before the other, passes below it with 12 dots of air, and comes
-up again behind it. So neither has a gap, and the water could really flow. The game draws the lower one as if both were at one height, so beside a crossing its picture and ours differ by the bend.
-The search for the other end steps over the flange of the upper pipe: there the lower one is painted on BG2, and stopping at it left two stubs and a flat slab between them (`FindTubes`).
+**Where two cross** there is no room for a real answer: both are painted at one height, and a whole pipe below the half pipe would have to bend. It did (an inverted siphon, 2026-12-28), and the owner
+called it awful: the bend is nowhere in the game's picture. His rule: *cheat, and go straight through the half pipe*. So the whole pipe runs on at its own height as far as the half pipe, is not there inside
+it, and goes on behind it (`Tube.cut`); the half pipe stays whole. Three things make it look right:
+
+- **The cut leans** (`CutAt`). A whole pipe rises 17 above the flange it meets. Cut off upright it would lie over the water on one side and show a hole on the other. So its upper half ends on the
+  plane through the eye and the flange's edge: from there it goes straight on below the flange, as painted. The eye moves, so these few triangles are made anew for each picture (`M3dGuttersAim`).
+  The lower half ends at the trough's round outside.
+- **The paint** goes from edge to edge however far the cut leans. South of the half pipe the game first paints that one's front, 8 dots, which are skipped. North of it the whole pipe is on BG2, below the
+  flange on BG1.
+- **Whoever wades through** is hidden inside the whole pipe and seen in the half pipe, by the game's own rule.
+
+Looking for the other end steps over the flange of the pipe it goes through: there the whole one is painted on BG2, and stopping at it left two stubs and a flat slab between them (`FindTubes`).
 
 ## Out of a wall
 
 The great pipes of `0x12`, `0x79` and `0x74` come out of a wall, and one can walk into some of them. The whole half is painted on the wall and over its top, a short trough goes on before it, and a rounded lip ends it
 (`FromWalls`, known by the `lip` tile). The wall behind is made whole from the cells beside it. The pipe hangs 32 to 48 above the floor: as high as its painting reaches down the wall. A wet one pours
 (`M3dPipeFall`). Whoever walks in climbs a short invisible way to its bed instead of leaping 24 dots.
+Its ring stands so close before the wall that there is no room for its inside: one looked through the ring at stone. So whatever lies behind the wall is pushed towards the eye onto a plane 4 before it, a dot
+nearer for each dot higher, which looks the same from the south (`BeforeWall`). A wet one is dark 10 dots sooner, for the game shows its water before black there.
+A pipe with others joined to it belongs to a net and comes out of no wall: one in `0x3D` that runs into a basin has the same lip, and was raised to 80, with a wall of water at its junction.
 
 ## Walking in one
 
@@ -69,8 +98,12 @@ therefore climbs early, four dots a node, to whatever one may walk on beside it 
 
 ## The dark in a mouth
 
-A disc of real black closes the depth of every mouth. Its paint is a black square below the pipes' own sheet (`kM3dPipeDark`), because the light asks for the paint only: a disc of rust with a dark corner value was
-black in the review's pictures and bright rust in the game. The sheet covers a window that moves over large rooms; what an older window left is cleared, or fine lines of old paint show in a black fade.
+Every tube ends in real black, 48 dots in, or before that at a crossing or halfway to its other mouth. Its paint is a black square below the pipes' own sheet (`kM3dPipeDark`), because the light asks for
+the paint only: a disc of rust with a dark corner value was black in the review's pictures and bright rust in the game. The sheet covers a window that moves over large rooms; what an older window left is
+cleared, or fine lines of old paint show in a black fade. The vertices carry the dusk before it, and the pipes' mesh says so (`M3dMesh.lit`): elsewhere indoors these values are left to the lamps.
+
+The first cell south of a mouth is painted dark in the game, as the shade of a pipe that was drawn as a black hole. With a hollow pipe it is a black bar across the water, so that piece reads its paint from
+where the dark ends (`Bed.clean`).
 
 ## Basins
 

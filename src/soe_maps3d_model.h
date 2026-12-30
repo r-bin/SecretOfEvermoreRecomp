@@ -53,7 +53,7 @@ static inline uint32_t M3dAs(uint32_t argb, int is) { return argb ? (argb & 0xFF
 static inline int M3dIsBody(uint32_t dot) { return dot >> 24 == kM3dIsThing || dot >> 24 == kM3dIsDay; }
 
 typedef struct M3dVertex { float x, y, z, u, v, light; } M3dVertex;
-typedef struct M3dMesh { int texture, first, count, one_sided; } M3dMesh;
+typedef struct M3dMesh { int texture, first, count, one_sided, lit; } M3dMesh;      /* lit: its corners' light counts in every room, not only where the whole model's does */
 enum { kM3dFills = 2 };         /* for one_sided: seen from both sides, but only where nothing else was drawn; such a mesh comes last */
 
 /* What a triangle is part of, for whoever judges a room's shape (docs/renderer/bones.md): nobody said; the room itself, its floors, walls and rock; what only
