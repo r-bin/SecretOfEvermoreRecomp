@@ -133,6 +133,8 @@ static void Floor(M3dModel *m, const M3dScene *s, const Shell *sh, const M3dProf
         const int rows = (int)fmaxf(1, ceilf((f0 - b0) / 4));
         for (int k = 0; k < rows; k++) {
             const float a = (float)k / (float)rows, b = (float)(k + 1) / (float)rows, x0 = (float)x, x1 = x0 + 1;
+            const int y = (int)(b0 + (f0 - b0) * (a + b) / 2), part = y >= 0 && y < s->h ? s->part_of[(y >> 4) * s->cells_w + (x >> 4)] - 1 : -1;
+            m->now = part >= 0 && s->part[part].kind == kPartFlat && s->dots1[y * s->w + x] ? kM3dAdorns : kM3dBone;
             M3dQuad(m, FloorPoint(sh, feet, n_feet, x0, b0 + (f0 - b0) * a), FloorPoint(sh, feet, n_feet, x1, b1 + (f1 - b1) * a),
                     FloorPoint(sh, feet, n_feet, x1, b1 + (f1 - b1) * b), FloorPoint(sh, feet, n_feet, x0, b0 + (f0 - b0) * b));
         }
@@ -293,6 +295,7 @@ static Foot Turned(M3dModel *m, const M3dScene *s, int part, const M3dShape *sha
 
     const Body b = { middle, (float)base + 0.5f, shape->squash };
     M3dBeginMesh(m, PartTexture(m, s, part), 0);
+    m->now = kM3dWidget;
     for (int k = 0; k < kBodyTurn; k++) {
         for (int h = 0; h + 1 < n; h++)
             M3dQuad(m, BodyPoint(&b, (float)h, radius[h], k), BodyPoint(&b, (float)h, radius[h], k + 1),
@@ -313,6 +316,7 @@ static Foot Card(M3dModel *m, const M3dScene *s, int part)
     const M3dPart *q = &s->part[part];
     const float z = (float)(q->y1 + 1), x0 = (float)q->x0, x1 = (float)(q->x1 + 1);
     M3dBeginMesh(m, PartTexture(m, s, part), 0);
+    m->now = kM3dWidget;
     if (M3dIsGourd(q->graphic)) { M3dGourd(m, (float)(q->x0 & ~15), (float)(q->y0 & ~15), 0); return (Foot){ (x0 + x1) / 2, z - 6, (x1 - x0) / 2, 8 }; }
     for (float y = 0; y < z - (float)q->y0; y += 8) {
         const float up = fminf(y + 8, z - (float)q->y0);

@@ -131,6 +131,7 @@ typedef M3dVertex SheetPoint(const Ground *g, const M3dProfile *p, float x, floa
 static void Sheet(M3dModel *m, const M3dScene *s, const Ground *g, const M3dProfile *p, int texture, SheetPoint *at, const uint8_t *drawn)
 {
     M3dBeginMesh(m, texture, 0);
+    m->now = drawn ? kM3dRoofs : kM3dBone;
     for (int v = 0; v < s->h; v += kGrid)
         for (int x = 0; x < s->w; x += kGrid) {
             int any = !drawn;
@@ -218,6 +219,7 @@ void M3dHut(M3dModel *m, int texture, float x, float y, float ground, float u, f
 {
     const HutPlace p = { x, y, ground, u, v };
     M3dBeginMesh(m, texture, 1);
+    m->now = kM3dWidget;
     for (int k = 0; k < kTurn; k++)
         for (int i = 0; i + 1 < kHutLines; i++) {
             const float r0 = kHutLine[i].r, r1 = kHutLine[i + 1].r, y0 = kHutLine[i].row, y1 = kHutLine[i + 1].row;

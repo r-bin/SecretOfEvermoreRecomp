@@ -8,6 +8,7 @@
 //   node tools/renderer/lab.mts empty <room[@x,y] ...>        # the same without the room's own script: teleport, fade in, nobody there.
 //        For rooms no door leads into, or whose script leads on. What the script would set (palette, objects) is missing
 //   node tools/renderer/lab.mts look <room[@x,y] ...> [--out name] [--frame 280] [--cols 3] [--view grid|shape|bones] [--script file]
+//        [--collision on] [--decoration normal|marked|hidden] [--widgets normal|marked|hidden]: docs/renderer/bones.md. Bones also prints faults and walls
 //   node tools/renderer/lab.mts flat <room[@x,y] ...>        # the flat picture against a run without the mod
 //   node tools/renderer/lab.mts sync                         # the recorded replays, each plain and with widescreen + 3D
 //   node tools/renderer/lab.mts play                         # checked: copies the lab's program to build/, as ...-3d
@@ -286,17 +287,23 @@ async function empty(places: string[], frames: number): Promise<void> {
 /** Where nobody said it: the plane of the place itself. */
 const onPlane = (p: ReturnType<typeof place>): ReturnType<typeof place> => p.x === undefined ? p : { ...p, plane: p.plane ?? planeAt(p.room, p.x, p.y!) };
 
+/** `--view`, `--collision`, `--decoration`, `--widgets` as the mod's own switches. */
+const shown = (opt: Record<string, string>): Record<string, string> => Object.fromEntries(['view', 'collision', 'decoration', 'widgets'].filter(k => opt[k]).map(k => [`SOE_MAPS3D_${k.toUpperCase()}`, opt[k]]));
+
 async function look(places: string[], opt: Record<string, string>): Promise<void> {
     const at = places.map(place), frame = +(opt.frame ?? 280), pics: { width: number; data: Buffer }[] = [];
     await each(at.map((p, n) => ({ p, n })), async ({ p, n }) => {
-        const dir = await run({ name: `look-${p.name}`, state: join(STATES, `${p.room}.sav`), frame, script: opt.script ? readFileSync(opt.script, 'utf8') : standScript(onPlane(p), frame), env: opt.view ? { SOE_MAPS3D_VIEW: opt.view } : {} });
+        const dir = await run({ name: `look-${p.name}`, state: join(STATES, `${p.room}.sav`), frame, script: opt.script ? readFileSync(opt.script, 'utf8') : standScript(onPlane(p), frame), env: shown(opt) });
         const shot = readdirSync(join(dir, 'shot')).find(f => f.startsWith(`${frame}-window-`));
         if (!shot) throw new Error(`${p.name}: the mod drew nothing at frame ${frame}, see ${join(dir, 'run.log')}`);
         pics[n] = { width: +shot.match(/-(\d+)\.bgrx/)![1], data: readFileSync(join(dir, 'shot', shot)) };
         console.log(`${p.name}: ${readFileSync(join(dir, 'run.log'), 'utf8').match(/[\d.]+ ms a frame, worst [\d.]+/g)?.at(-1) ?? 'no time'}`);
     });
     // The skeleton view says what is wrong with the net: docs/renderer/bones.md.
-    for (const p of opt.view === 'bones' ? at : []) console.log(readFileSync(join(WORK, 'runs', `look-${p.name}`, 'run.log'), 'utf8').match(/room \$.. faults: .*/g)?.at(-1) ?? `${p.name}: no faults measured`);
+    for (const p of opt.view === 'bones' ? at : []) {
+        const log = readFileSync(join(WORK, 'runs', `look-${p.name}`, 'run.log'), 'utf8'), last = (what: RegExp): string | undefined => log.match(what)?.at(-1);
+        console.log([last(/room \$.. faults: .*/g) ?? `${p.name}: no faults measured`, last(/room \$.. walls: .*/g)].filter(Boolean).join('\n'));
+    }
     const file = join(WORK, `${opt.out ?? 'look'}.png`), seen = at.filter((_, n) => pics[n]);
     if (!seen.length) return;
     sheet(file, pics.filter(Boolean), +(opt.cols ?? 3));

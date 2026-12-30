@@ -10,6 +10,9 @@ ours. A new wish gets a line here in the same commit that carries it out.
 | The camera is the game's own: same place, same framing, never turned | `src/soe_maps3d.c` |
 | It zooms only where the game's camera climbs or the Boy does, never because the room's shape changes below it; scenes run as smoothly as in 2D, camera and characters (2026-12-27) | [camera.md](../renderer/camera.md) |
 | Whether a room is a 5 is decided in the skeleton view (2026-12-27) | *What a five looks like here* in [bones.md](../renderer/bones.md) |
+| One still picture must be enough to say whether the walls are right: angles, where they start and end, what is decoration and what is a widget. Each of these can be marked or taken away by a key; collision, the most important reference, lies over the room in 3D, dashed where something covers it (2026-12-30) | keys 1 to 4, [bones.md](../renderer/bones.md) |
+| Rooms on a cuboid plan have walls of 90° and nothing else; nature has mostly slopes (2026-12-30) | the same |
+| **Decoration** is optional, the room must be right without it. A **widget** stands in the room, has collision and often states, and never grows into a wall (2026-12-30) | *The parts of a room*, the same |
 | It must feel identical to the 2D game: form, size and look of a thing are the drawing's, only with depth. Collision alone is 1:1 | [huts.md](../renderer/huts.md) |
 | What stands in front **in 3D** hides a character; what covers them in the flat picture does not count. The Boy and the Dog shimmer through it where the game shows them, but only while hardly anything of them is left to see: a statue covers them fully (2026-12-28) | *Who hides whom* in [world.md](../renderer/world.md) |
 | Nobody is cut off at the side of a hut's inside, in every hut: black that lies on the floor is no mask | `FillBehind`, `Paint` |

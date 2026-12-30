@@ -7,8 +7,8 @@ import { join, resolve } from 'node:path';
 const root = resolve(import.meta.dirname, '..'), read = (path: string): string => readFileSync(join(root, path), 'utf8');
 const code = read('src/soe_maps3d.c'), manifest = read('mods/preloaded/packages/soe.enhancement.maps3d/1.0.0/manifest.toml'), page = read('docs/mods/maps3d.md');
 const field = (text: string, name: string): string => text.match(new RegExp(`^${name} = "?(.*?)"?$`, 'm'))?.[1] ?? '';
-const options = manifest.split(/^\[\[(?:option|plugin|feature|target)\]\]$/m).filter(b => field(b, 'label')).map(b => ({ id: field(b, 'id'), feature: field(b, 'feature'), type: field(b, 'type'),
-    label: field(b, 'label'), group: field(b, 'group'), default: field(b, 'default'), values: [...b.matchAll(/^value = "(.*?)"$/gm)].map(m => m[1]) })).filter(o => o.feature === 'maps3d');
+const every = manifest.split(/^\[\[(?:option|plugin|feature|target)\]\]$/m).filter(b => field(b, 'label')).map(b => ({ id: field(b, 'id'), feature: field(b, 'feature'), type: field(b, 'type'),
+    label: field(b, 'label'), group: field(b, 'group'), default: field(b, 'default'), values: [...b.matchAll(/^value = "(.*?)"$/gm)].map(m => m[1]) })), options = every.filter(o => o.feature === 'maps3d'), debug = every.filter(o => o.feature === 'debug');
 assert.ok(options.length > 20);
 
 /** `Option("light", ...)`, `Yes("rain", ...)`, `Choice("sun", ...)`: every one has its checkbox or list, and the other way round. */
@@ -28,7 +28,18 @@ for (const o of options) {
     } else assert.equal(o.default, 'true', o.id);
     assert.ok(page.includes(o.label), `docs/mods/maps3d.md names ${o.label}`);
 }
+/* 3D debugging: the same for its options, and one key for each of its ten switches, told on the page and in the launcher. */
+const debugAsked = [...code.matchAll(/\b(?:DebugOption|PartShow)\((?:s_debug\.\w+, )?"(\w+)"/g)].map(m => m[1]);
+assert.deepEqual([...new Set(debugAsked)].sort(), debug.map(o => o.id).sort());
+for (const o of debug) assert.ok(o.values.includes(o.default), `${o.id}: default ${o.default}`);
+const keys = code.match(/enum \{ (kKeySkeleton[^}]*), kDebugKeys \}/)![1].split(', '), told = manifest.match(/^description = "(Keys while you play\..*)"$/m)![1];
+assert.deepEqual([...code.match(/kKeys\[kDebugKeys\] = \{([^}]*)\}/)![1].matchAll(/SCANCODE_(\d)/g)].map(m => +m[1]), keys.map((_, n) => (n + 1) % 10));
+keys.forEach((key, n) => {
+    const name = key.slice('kKey'.length).toLowerCase(), said = { grid: 'lines and surfaces', lamps: 'the Boy and the Dog glow' }[name] ?? name;
+    assert.ok(told.includes(`${(n + 1) % 10} ${said}`), `the launcher says what key ${(n + 1) % 10} does: ${said}`);
+    assert.match(page, new RegExp(`^\\| ${(n + 1) % 10} \\| .*${name === 'lamps' ? 'lamp' : name === 'grid' ? 'Lines' : name}`, 'mi'), `docs/mods/maps3d.md: key ${(n + 1) % 10}`);
+});
 const groups = new Map<string, number>();
 for (const o of options) if (o.group) groups.set(o.group, (groups.get(o.group) ?? 0) + 1);
 assert.deepEqual([...groups.keys()], ['Weather', 'Environment']);
-console.log(`ok   ${options.length} options, ${[...groups].map(([g, n]) => `${n} ${g}`).join(', ')}`);
+console.log(`ok   ${options.length} options, ${debug.length} for debugging, ${keys.length} keys, ${[...groups].map(([g, n]) => `${n} ${g}`).join(', ')}`);

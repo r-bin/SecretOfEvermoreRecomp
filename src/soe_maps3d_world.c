@@ -3145,7 +3145,7 @@ int M3dWorldModel(M3dWorld *w, M3dModel *m, const uint16_t *vram, uint32_t tiles
     memset(s_paint.seen, 1, s_paint.cells);
     PaintSeen(w, m, vram, tiles1, tiles2, c);
     s_paint.whole = 1;
-    m->vertices = m->meshes = 0, s_side.n = 0, M3dSideBegin();
+    m->vertices = m->meshes = m->named = 0, s_side.n = 0, M3dSideBegin();
     M3dFacesModel(w, m, 7);
     /* The cover first: where both lie at one height the first drawn stays. */
     if (w->apart && !w->veil) Overhead(w, m, 1);

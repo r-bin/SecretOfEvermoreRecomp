@@ -56,9 +56,20 @@ typedef struct M3dVertex { float x, y, z, u, v, light; } M3dVertex;
 typedef struct M3dMesh { int texture, first, count, one_sided; } M3dMesh;
 enum { kM3dFills = 2 };         /* for one_sided: seen from both sides, but only where nothing else was drawn; such a mesh comes last */
 
+/* What a triangle is part of, for whoever judges a room's shape (docs/renderer/bones.md): nobody said; the room itself, its floors, walls and rock; what only
+ * adorns it (a flower, a hide on the floor); what stands in it and is in the way (a gourd, a hut, a table); what hangs over our heads; the floor put in for one
+ * that is hidden; and, only while it is built, a body whose place on the map decides between the two in the middle (M3dLoose). */
+enum { kM3dUnsaid, kM3dBone, kM3dAdorns, kM3dWidget, kM3dRoofs, kM3dPlug, kM3dPartKinds };
+enum { kM3dPlugColour = 0x4A4F5C };
+
 typedef struct M3dModel {
     M3dVertex *vertex;           /* three per triangle */
     int vertices, capacity, failed;
+    uint8_t *part;               /* per triangle: kM3dBone ... */
+    uint8_t now;                 /* what the next ones are; a new mesh starts at kM3dUnsaid */
+    int named, named_meshes;     /* that many vertices and meshes have a part, the rest is floor put in; 0: the model is new */
+    unsigned hidden;             /* kinds that are not drawn, as bits */
+    const uint32_t *tone;        /* per triangle a colour over its paint, how strong in the high byte; NULL: nobody wants one (soe_maps3d_parts.c) */
     M3dMesh mesh[kM3dMaxMeshes];
     M3dTexture texture[kM3dMaxMeshes];
     int meshes, textures;

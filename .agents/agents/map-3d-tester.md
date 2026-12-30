@@ -68,8 +68,8 @@ Every room must be audited across all seven categories — do not skip one just 
      At most six a sheet. Perspective shows sides, holes, and shadows only from beside.
    - Special rooms (`docs/3d/lessons.md`): scene-locked states may have `*-scene` counterparts (`02-scene`, `03-scene`, `32-scene`) or multi-hut `51h1`;
      fast-exit `0x6F` needs `--wait 60`; tall or wide rooms need `--frame 300` (`0x37`, `0x71`, `0x73`) or `--frame 420` (`0x2D`).
-   - **Never judge a room by its paint alone:** paint hides a broken net. In `--view bones` (key 1 in the game, [bones](../../docs/renderer/bones.md)),
-     striped magenta = a hole, thick magenta = a tear, yellow, orange, red = a jump of 10, 24, 48 px. For each place it names, decide: meant (a cliff's
+   - **Never judge a room by its paint alone:** paint hides a broken net. In `--view bones` (key 1 in the game, [bones](../../docs/renderer/bones.md)) blue = upright, red = leaning,
+     amber = a slope, pink = a widget grown into a wall, striped magenta = a hole, thick magenta = a tear, short thick yellow to red = a jump of 10, 24, 48 px. `--collision on --decoration hidden --widgets hidden` leaves the bare room. For each place it names, decide: meant (a cliff's
      edge, black outside the room) or a fault, and say which in a word.
    - **Something is taken away** (a gourd, pot or chest looted, a bush cut): compare the skeleton before and after. Only that thing may vanish; if a line of
      the ground or a wall moves, the thing was part of the map, a fault. Things of one kind must have the same body everywhere.

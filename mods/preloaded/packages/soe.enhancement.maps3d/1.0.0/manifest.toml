@@ -23,7 +23,7 @@ presentation_only = true
 [[feature]]
 id = "debug"
 name = "3D debugging"
-description = "Keys while you play: 1 grid (off, lines, coloured surfaces, skeleton), 2 the Boy and the Dog glow as lamps, 3 light (off, soft, dramatic), 4 flat or 3D, 5 weather, 6 sun. With the debug overlay on, hold Shift: it uses the same keys. The options say how it starts."
+description = "Keys while you play. The room's shape: 1 skeleton, 2 collision, 3 decoration (normal, marked, hidden), 4 widgets (the same), 5 lines and surfaces over the art, 6 flat or 3D. Its light: 7 the Boy and the Dog glow as lamps, 8 light, 9 weather, 0 sun. With the debug overlay on, hold Shift: it uses the same keys; so does the combat RNG mod with 9. The options say how it starts."
 group = "Display"
 default_enabled = false
 presentation_only = true
@@ -336,8 +336,8 @@ id = "soe.maps3d"
 [[option]]
 feature = "debug"
 id = "view"
-label = "Grid (key 1)"
-description = "Lines draws the mesh over the art, coloured by what the mod takes each surface for. Surfaces fills them: blue floor, yellow stairs, cyan liquid, green bush, red wall, orange thing, purple decoration, light green hanging, pink creature, white glowing. Skeleton leaves the art out and draws only the edges of the shape in these colours, hidden ones dashed, holes magenta, sudden jumps in height yellow to red. Crosses are lights."
+label = "View (keys 1 and 5)"
+description = "Skeleton leaves the art out: walls are coloured by their angle (blue upright, red leaning, amber a slope), with height and angle written on them, widgets orange, decoration purple, holes magenta. Lines draws the mesh over the art, coloured by what the mod takes each surface for; Surfaces fills them: blue floor, yellow stairs, cyan liquid, green bush, red wall, orange thing, purple decoration, light green hanging, pink creature, white glowing. Crosses are lights."
 type = "choice"
 default = "grid"
 [[option.choice]]
@@ -355,8 +355,62 @@ label = "Skeleton"
 
 [[option]]
 feature = "debug"
+id = "collision"
+label = "Collision (key 2)"
+description = "The game's own tiles on the 3D floor: green where one can walk, red where not, with a border between them. Dashed where a wall, a roof or a thing covers it."
+type = "choice"
+default = "off"
+[[option.choice]]
+value = "off"
+label = "Off"
+[[option.choice]]
+value = "on"
+label = "On"
+
+[[option]]
+feature = "debug"
+id = "decoration"
+label = "Decoration (key 3)"
+description = "What only adorns the room and stops nobody: flowers, hides on the floor, leaves overhead. Marked paints it purple, leaves green."
+type = "choice"
+default = "auto"
+[[option.choice]]
+value = "auto"
+label = "Marked in the skeleton"
+[[option.choice]]
+value = "normal"
+label = "Normal"
+[[option.choice]]
+value = "marked"
+label = "Marked"
+[[option.choice]]
+value = "hidden"
+label = "Hidden"
+
+[[option]]
+feature = "debug"
+id = "widgets"
+label = "Widgets (key 4)"
+description = "What stands in the room and stops one: gourds, huts, columns, torches, tables, painted people and animals. Marked paints it orange."
+type = "choice"
+default = "auto"
+[[option.choice]]
+value = "auto"
+label = "Marked in the skeleton"
+[[option.choice]]
+value = "normal"
+label = "Normal"
+[[option.choice]]
+value = "marked"
+label = "Marked"
+[[option.choice]]
+value = "hidden"
+label = "Hidden"
+
+[[option]]
+feature = "debug"
 id = "lamps"
-label = "Boy and Dog glow (key 2)"
+label = "Boy and Dog glow (key 7)"
 description = "The Boy carries a warm lamp, the Dog a blue one: walk around to see how light and shadows fall."
 type = "choice"
 default = "off"

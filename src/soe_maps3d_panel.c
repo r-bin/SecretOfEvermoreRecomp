@@ -5,6 +5,7 @@
  * slanted edge steps. A panel has the outline's own corners and one plane, so its edges are straight and it cannot bend.
  */
 #include "soe_maps3d_panel.h"
+#include "soe_maps3d_props.h"
 
 #include <math.h>
 #include <stdlib.h>
@@ -203,6 +204,7 @@ void M3dPanelsModel(const M3dWorld *w, M3dModel *m, int texture, int plane)
         if (s_panel[n].plane != plane) continue;
         Bounds(&s_panel[n], b);
         if (b[0] >= w->x + w->view_w || b[2] <= w->x || b[1] >= w->y + w->view_h || b[3] <= w->y) continue;
+        m->now = plane ? kM3dBone : s_panel[n].alive ? kM3dWidget : M3dLoose(w, b[0], b[1], b[2], b[3]);
         if (plane && w->slits && !w->flat && Upright(&s_panel[n], b)) M3dSlitFace(w, m, b[0], b[1], b[2], b[3], s_panel[n].at[1] + s_panel[n].at[2]);
         else Cut(m, &s_panel[n], b);
     }

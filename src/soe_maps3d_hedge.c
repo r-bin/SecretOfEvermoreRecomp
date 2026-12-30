@@ -133,6 +133,7 @@ static M3dVertex Leaf(const M3dWorld *w, int x, int y, float ground)
 void M3dHedgesModel(const M3dWorld *w, M3dModel *m)
 {
     const int cw = w->cells_w;
+    m->now = kM3dBone;           /* a hedge is a wall */
     for (int cy = (w->y - 32 > 0 ? w->y - 32 : 0) >> 4; s_any && cy < w->cells_h && cy * 16 < w->y + w->view_h; cy++)
         for (int cx = (w->x > 0 ? w->x : 0) >> 4; cx < cw && cx * 16 < w->x + w->view_w; cx++) {
             const int c = cy * cw + cx, x = cx * 16, y = cy * 16;

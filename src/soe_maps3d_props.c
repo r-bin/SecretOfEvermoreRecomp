@@ -771,19 +771,21 @@ void M3dPropsModel(const M3dWorld *w, M3dModel *m, int texture)
     for (int n = 0; n < s_gourds; n++)
         if (s_gourd[n].x < x1 && s_gourd[n].x + kGourd > w->x && s_gourd[n].y < y1 && s_gourd[n].y + kGourd > w->y) {
             const float x = (float)s_gourd[n].x, y = (float)s_gourd[n].y, ground = s_gourd[n].ground;
+            m->now = kM3dWidget;
             if (s_gourd[n].body == kChestBody) Chest(m, x, y, ground); else Round(m, x, y, ground, s_gourd[n].rows);
         }
     for (int n = 0; n < s_bushes; n++)
-        if (s_bush[n].x < x1 && s_bush[n].x + kBush > w->x && s_bush[n].y < y1 && s_bush[n].y + kBush > w->y) Bush(m, n);
+        if (s_bush[n].x < x1 && s_bush[n].x + kBush > w->x && s_bush[n].y < y1 && s_bush[n].y + kBush > w->y) m->now = M3dLoose(w, s_bush[n].x, s_bush[n].y, s_bush[n].x + kBush, s_bush[n].y + kBush), Bush(m, n);
     for (int n = 0; n < s_pyramids; n++)
-        if (s_pyramid[n].x < x1 && s_pyramid[n].x + kPyramid > w->x && s_pyramid[n].y < y1 && s_pyramid[n].y + kPyramid > w->y) Pyramid(m, n);
+        if (s_pyramid[n].x < x1 && s_pyramid[n].x + kPyramid > w->x && s_pyramid[n].y < y1 && s_pyramid[n].y + kPyramid > w->y) m->now = kM3dWidget, Pyramid(m, n);
     for (int n = 0; n < s_columns; n++)
-        if (s_column[n].x < x1 && s_column[n].x + 64 > w->x && s_column[n].y < y1 && s_column[n].y + kColumnTall > w->y) Column(m, n);
+        if (s_column[n].x < x1 && s_column[n].x + 64 > w->x && s_column[n].y < y1 && s_column[n].y + kColumnTall > w->y) m->now = kM3dWidget, Column(m, n);
     for (int n = 0; n < s_ferns; n++)
-        if (s_fern[n].x < x1 && s_fern[n].x + 48 > w->x && s_fern[n].y < y1 && s_fern[n].y + 48 > w->y) Fern(m, n);
+        if (s_fern[n].x < x1 && s_fern[n].x + 48 > w->x && s_fern[n].y < y1 && s_fern[n].y + 48 > w->y) m->now = M3dLoose(w, s_fern[n].x, s_fern[n].y, s_fern[n].x + 48, s_fern[n].y + 48), Fern(m, n);
     for (int n = 0; n < s_crystals; n++)
-        if (s_crystal[n].x < x1 && s_crystal[n].x + 32 > w->x && s_crystal[n].y < y1 && s_crystal[n].y + s_crystal[n].tall > w->y) Crystal(m, n);
-    M3dStonesModel(w, m);
+        if (s_crystal[n].x < x1 && s_crystal[n].x + 32 > w->x && s_crystal[n].y < y1 && s_crystal[n].y + s_crystal[n].tall > w->y) m->now = kM3dWidget, Crystal(m, n);
+    m->now = kM3dWidget, M3dStonesModel(w, m);
+    m->now = kM3dAdorns;
     for (int n = 0; n < s_flowers; n++) {
         const float u0 = s_flower[n].x0, u1 = s_flower[n].x1, v0 = s_flower[n].y0, v1 = s_flower[n].y1, h = s_flower[n].ground, z = v1 + h + 1, tall = v1 - v0 + 1;
         if (u0 >= (float)x1 || u1 <= (float)w->x || v0 >= (float)y1 || v1 <= (float)w->y) continue;

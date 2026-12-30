@@ -173,6 +173,7 @@ void M3dTreesModel(const M3dWorld *w, M3dModel *m)
         const Tree *t = &s_tree[n];
         if (t->x0 >= w->x + w->view_w || t->x1 <= w->x || t->y0 >= w->y + w->view_h || t->y1 <= w->y) continue;
         const float z = (float)t->y1 + t->ground;
+        m->now = t->wood ? kM3dBone : kM3dWidget;      /* a wood is a wall */
         /* The leaves right over it, of whatever tree, once more: seen from the side no ground shows between two rows, no crown is cut. */
         for (int y = (t->y0 - t->over) & -kCell; y < t->y1; y += kCell)
             for (int x = t->x0 & -kCell; x < t->x1; x += kCell) {

@@ -1,21 +1,80 @@
-# The skeleton view
+# The skeleton view, collision, and the parts of a room
 
-A debugging view of the mod [3D maps](../mods/maps3d.md): the room as its lines instead of its paint, on dark ground (`src/soe_maps3d_bones.c`).
-It shows what the mod *thinks* the shape is, without the drawing that makes one see depth where there is none. Key 1 of *3D debugging* until it says
-"skeleton", the option *Grid* = Skeleton, or `SOE_MAPS3D_VIEW=bones`; in the lab `look <room> --view bones`.
+Debugging views of the mod [3D maps](../mods/maps3d.md). They show what the mod *thinks* the shape is, without the drawing that makes one see depth where there is none. One still picture must be
+enough to say: this is a box with upright walls, this is a slope, this thing stands free, that one has grown into the wall. They can be combined, each has a key of *3D debugging*, a switch and an option of the lab:
+
+| Key | Shows | Switch | `lab.mts look <room>` |
+|---|---|---|---|
+| 1 | **Skeleton**: the room without its paint (`src/soe_maps3d_bones.c`) | `SOE_MAPS3D_VIEW=bones` | `--view bones` |
+| 2 | **Collision**: the game's own tiles on the 3D floor (`src/soe_maps3d_collision.c`) | `SOE_MAPS3D_COLLISION=on` | `--collision on` |
+| 3 | **Decoration**: normal, marked, hidden (`src/soe_maps3d_parts.c`) | `SOE_MAPS3D_DECORATION` | `--decoration hidden` |
+| 4 | **Widgets**: the same | `SOE_MAPS3D_WIDGETS` | `--widgets hidden` |
+| 5 | Lines and surfaces over the art, by what each is taken for ([colours](world.md)) | `SOE_MAPS3D_VIEW=grid`, `shape` | `--view grid` |
+
+**To judge a room's shape:** skeleton with collision, decoration and widgets hidden. What is left is floors and walls. Then bring the widgets back: each is a body of its own on red tiles.
+
+## The skeleton
+
+Surfaces are coloured by how they lie, whatever they are made of:
+
+| Colour | Angle to the ground | Means |
+|---|---|---|
+| **blue** | 84 to 90° | an upright wall |
+| **red** | 65 to 84° | a wall that leans: in a built room a fault |
+| **amber** | 25 to 65° | a slope: a bank or stairs; as a wall of a built room a fault |
+| olive | 6 to 25° | gently uneven ground |
+| grey | level | floor; darker where nobody can walk, **black** on top of a wall |
+| **orange** | any | a widget |
+| **purple**, dark green | any | decoration; what hangs over our heads |
+
+On every larger wall stand **two numbers: its height in pixels and its angle** (`96 90`). The walls of one room have one height or a reason.
 
 | Line | Means |
 |---|---|
-| bright, coloured | a fold, a rim, the foot of a wall, or the outline of a round body; the colour is the surface's, as in the view *Surfaces* ([colours](world.md)) |
-| the same, dashed and dim | it lies behind something |
-| thin, bent | height: one line per tile (16 pixels) a surface climbs |
-| thin, straight grid | the cells on level ground, every fourth one brighter |
+| white | the **foot** of a wall: where the room's floor ends |
+| yellow | its **rim** |
+| cyan | a **corner** between two walls. A box has them, and they are straight |
+| grey | another fold |
+| orange, purple, green, thinner | the outline of a widget, of decoration, of a roof of leaves |
+| **pink** | **glued**: a widget and a wall are one piece here, nothing separates them |
+| dashed and dim | it lies behind something |
+| thin | one line per tile (16 pixels) a surface climbs; the cells on level ground, every fourth one brighter |
 | **striped magenta area** | a hole: nothing was drawn there, one looks through the mesh or past it |
 | **thick magenta** | a tear: the ground's net ends here inside the room and nothing joins it |
-| **yellow, orange, red** (from 10, 24, 48 pixels) | a jump: neighbouring corners lie that far apart in height and the paint between them is smeared to over three times its length |
-| crosses | lights |
+| **yellow to red, short and thick** (from 10, 24, 48 pixels) | a jump: neighbouring corners lie that far apart in height and the paint between them is smeared to over three times its length |
+| crosses (only in the views of key 5) | lights |
 
-Characters, HUD and dialogue stay as they are, and the room still hides a character as it does in the painted view. No light, water waves, smoke or beams.
+Characters, HUD and dialogue stay as they are, and the room still hides a character as it does in the painted view. No light, water waves, smoke or beams. What the colours mean stands at the lower edge.
+
+## Collision
+
+The one thing about a room we know for certain. Over the skeleton and over the painted room:
+
+| Shows | Means |
+|---|---|
+| green, red dots on a floor | the Boy can walk there, or not; half and slanting tiles are cut as the game cuts them |
+| squares in the same colours | the tiles, 16 x 16; faint where nobody comes near |
+| the line between green and red | the border, one per collision plane in the map editor's colours: 0 blue, 1 red, 2 green, 3 purple |
+| cyan with an arrow | a tile that carries one away, and where to |
+| purple; white, dashed | a tile seen through from another plane; a gate that holds only some |
+| **dashed** | a wall, a roof or a thing covers it |
+
+What it must agree with: a wall's foot (white) runs along the border, a widget stands on red, all green is floor and hangs together. Green on top of a wall, or a red floor as wide as a room,
+is a wrong shape or a wrong height.
+
+## The parts of a room
+
+| Part | What | Examples |
+|---|---|---|
+| **bone** | floors, walls, rock, stairs: the shape a room is judged by | |
+| **decoration** | adorns the room and stops nobody. Optional: the room is right without it | flowers, hides on the floor, cracks, pennants, leaves overhead |
+| **widget** | stands in the room and stops one; often it has states | gourds (closed, opened), huts, columns, torches, tables, chairs, painted people and animals |
+
+How it is told: whoever builds a body says what it is (`M3dModel.now`: a gourd is a widget, a flower is not). A bump in the ground's own net is taken by its surface class, and collision decides: does it
+stop somebody who comes from a floor beside it, it is a widget, else decoration. In the described rooms ([faces.md](faces.md)) small bodies that touch nothing else are asked the same. Where that is wrong, rectangles in
+`src/soe_maps3d_kinds.inc` say better, room by room.
+
+Hidden, a part leaves plain floor where it was a bump in the net, or a grey plug where nothing was behind it: no magenta, that is for faults.
 
 ## What a five looks like here
 
@@ -23,7 +82,9 @@ Characters, HUD and dialogue stay as they are, and the room still hides a charac
 
 | The skeleton of a 5 | A fault |
 |---|---|
-| Indoors: a box. A floor, walls on all four sides, **the southern one as high as the northern** ([halls.md](halls.md)) | a kerb in the south, a side wall that is a slope, a wall that ends nowhere |
+| Indoors: a box. All walls **blue**, one height on all of them, cyan corners. A floor, walls on all four sides, **the southern one as high as the northern** ([halls.md](halls.md)) | red or amber walls, a kerb in the south, a wall that ends nowhere |
+| Outdoors: banks are slopes, cliffs upright, and it is **not flat** where the drawing shows a cliff | one grey plane with walls painted on it |
+| A widget is orange all round and has a foot of its own | pink lines: it is part of the wall. Orange that runs up a wall |
 | Every body is closed: house, pillar, crate, stairs have a front, a top and sides that meet in corners | an open sheet, a fan of lines, saw teeth, waves on a wall that is painted straight |
 | Doors, arches and hidden ways are openings one looks into; the floor goes through them on one level | a floor that ends before the door, a step or a roof one stands on in the middle of a way |
 | Level ground is a plain grid | lines on it that belong to nothing: a hump, throwing a shadow nobody can explain |
@@ -53,6 +114,10 @@ The model is 20,000 to 60,000 small triangles in sheets that know nothing of eac
 in the dark of the higher one's last dot. It is drawn only where nothing else was (`kM3dFills`): a side somebody built, or a floor that goes on behind, stays what one sees. As a real side it was worse than
 the hole: it hid the floors that halls show under their walls. 7,485 tears in 46 rooms became 265 in four (`0x3B` `0x59` `0x3F` `0x67`); the rest lies where a sheet ends on purpose or on the mirrored border.
 
+5. **Roles.** Where the surfaces of an edge go says what it is: down from a floor's height to a wall is a foot, the wall's upper end a rim, two upright walls a corner.
+6. **Walls.** Upright and slanting triangles that go on in one plane are one wall; its numbers stand in its middle, the largest walls first. `look <room> --view bones` also prints, for the whole room, how much
+   of all walls is upright, leaning or a slope, and the commonest heights.
+
 Drawing: the painted picture is made first, for its depth and for what hides whom, then its colours are thrown away and the lines are drawn against that depth.
 
 ## Every room, measured
@@ -78,4 +143,6 @@ a negative number (`0x3F`, also `0x67` and `0x59`) lies in the mirrored strip th
 - A line can have a gap where the surface beside it bends just about 37°.
 - The black round the floor of a hand-made hut is meant, so holes are not looked for there.
 - A jump can be meant: a cliff nobody described has no paint for its side.
+- A thing that is only painted on a wall (a pipe, a shelf) is told as grown into it.
+- Collision is drawn on the floor one stands on; under a bridge it takes the plane of its own tile.
 - Huts `0x33` and `0x34` show the shape that is played, the hand-made one; the views *Lines* and *Surfaces* show the general rule's.

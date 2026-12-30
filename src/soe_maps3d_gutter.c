@@ -889,6 +889,7 @@ void M3dGuttersModel(const M3dWorld *w, M3dModel *m, int texture)
     const int cw = w->cells_w, ch = w->cells_h;
     if (!s.any || w->flat) return;
     M3dBeginMesh(m, texture, 0);
+    m->now = kM3dBone;
     for (int k = 0; k < s.tubes; k++) {
         const Tube *t = &s.tube[k];
         if (t->x1 <= w->x || t->y1 <= w->y || t->x0 >= w->x + w->view_w || t->y0 >= w->y + w->view_h) continue;

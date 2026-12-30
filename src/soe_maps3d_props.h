@@ -20,6 +20,9 @@ void M3dStonesStand(M3dWorld *w);
 int M3dStonesNode(const M3dWorld *w, int node);
 void M3dStonesModel(const M3dWorld *w, M3dModel *m);
 
+/* What a body of its own over this piece of the picture is to whoever judges the room (soe_maps3d_parts.c): kM3dWidget where the game's collision is in the way, else kM3dAdorns. */
+int M3dLoose(const M3dWorld *w, int x0, int y0, int x1, int y1);
+
 void M3dPropsFind(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2);
 /* Once per frame, before painting: what the game redrew of the live ones, a mushroom that grows, a face in a hole. */
 void M3dPropsLook(const uint16_t *vram, uint32_t tiles2);

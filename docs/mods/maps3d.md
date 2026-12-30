@@ -47,14 +47,18 @@ exactly as without it. How a picture becomes a shape: [renderer/world.md](../ren
 
 | Key | Does | Starts as (option) |
 |---|---|---|
-| 1 | Grid: off, lines over the art, coloured surfaces ([colours](../renderer/world.md)), [skeleton](../renderer/bones.md): only the edges of the shape, hidden ones dashed, with holes in magenta and violent jumps in yellow to red; crosses mark the lights | Lines |
-| 2 | The Boy carries a warm lamp and the Dog a blue one: walk around to see light and shadows fall | Off |
-| 3 | Light: off, soft, dramatic | the Light option |
-| 4 | Rooms flat or 3D | the Depth option |
-| 5 | Weather: the next one | the Weather option |
-| 6 | Sun: the next one | the Sun option |
+| 1 | [Skeleton](../renderer/bones.md): the room without paint, walls coloured by their angle with height and angle on them, holes in magenta | Lines (option *View*) |
+| 2 | [Collision](../renderer/bones.md): the game's tiles on the 3D floor, green to walk on, red not; dashed where something covers them | Off |
+| 3 | Decoration: normal, marked, hidden (flowers, hides on the floor, leaves overhead) | marked in the skeleton |
+| 4 | Widgets: the same (gourds, huts, columns, torches, tables, painted people and animals) | marked in the skeleton |
+| 5 | Lines over the art, coloured surfaces ([colours](../renderer/world.md)), off; crosses mark the lights | Lines |
+| 6 | Rooms flat or 3D | the Depth option |
+| 7 | The Boy carries a warm lamp and the Dog a blue one: walk around to see light and shadows fall | Off |
+| 8 | Light: off, soft, dramatic | the Light option |
+| 9 | Weather: the next one | the Weather option |
+| 0 | Sun: the next one | the Sun option |
 
-The debug overlay uses the number keys too: while it is on, hold **Shift** for these. With the lines or surfaces on, the huts show the general shape,
+Two other mods use number keys: while the debug overlay is on, hold **Shift** for these; while the combat RNG is on, hold it for 9. With the lines or surfaces on, the huts show the general shape,
 not their hand-made one.
 
 Characters, HUD, dialogue and menus stay flat pictures. The camera never turns.
@@ -91,7 +95,7 @@ a frame, `present_frame` returns 0 and the host takes its normal path.
 
 Writes no guest state. Switches: `SOE_MAPS3D=0|1` (off, or on without the launcher),
 `SOE_MAPS3D_LIGHT=off|soft|dramatic`, `SOE_MAPS3D_WEATHER=off|changing|clear|cloudy|rain|storm|snow`, `SOE_MAPS3D_SUN=drawn|day|morning|noon|evening|night`, `SOE_MAPS3D_THUNDER=off|gentle|full`,
-`SOE_MAPS3D_SANDSTORM=off|sometimes|always`, `SOE_MAPS3D_SEED=<n>` (the same weather each time), `SOE_MAPS3D_<ID>=0|1` for each on/off option (`WATER`, `CLOUDS`, `FOG` ...), `SOE_MAPS3D_ROOMS=every|handmade`, `SOE_MAPS3D_FLIGHTS=3d|plane|off` (`plane`: the bare map through our camera, to check it), `SOE_MAPS3D_DEPTH=2d|subtle|normal|strong`, `SOE_MAPS3D_DEBUG=1` (the keys), `SOE_MAPS3D_VIEW=game|grid|shape|bones`, `SOE_MAPS3D_LAMPS=on`, `SOE_MAPS3D_KEYS=<frame>:<key>,...` (presses
+`SOE_MAPS3D_SANDSTORM=off|sometimes|always`, `SOE_MAPS3D_SEED=<n>` (the same weather each time), `SOE_MAPS3D_<ID>=0|1` for each on/off option (`WATER`, `CLOUDS`, `FOG` ...), `SOE_MAPS3D_ROOMS=every|handmade`, `SOE_MAPS3D_FLIGHTS=3d|plane|off` (`plane`: the bare map through our camera, to check it), `SOE_MAPS3D_DEPTH=2d|subtle|normal|strong`, `SOE_MAPS3D_DEBUG=1` (the keys), `SOE_MAPS3D_VIEW=game|grid|shape|bones`, `SOE_MAPS3D_COLLISION=on`, `SOE_MAPS3D_DECORATION=normal|marked|hidden`, `SOE_MAPS3D_WIDGETS=normal|marked|hidden`, `SOE_MAPS3D_LAMPS=on`, `SOE_MAPS3D_KEYS=<frame>:<key>,...` (presses
 keys in a run without a keyboard), `SOE_MAPS3D_SCALE=1..4` (dots per game pixel), `SOE_MAPS3D_LOG=1` (builds,
 time per frame, lights; `2`: lights every frame), `SOE_MAPS3D_BARE=<n>` (for the track: no light, and only every n-th frame drawn; camera and heights are written down in all of them), `SOE_MAPS3D_WHOLE=1` (the whole room as one model, slow: for `tools/renderer/survey.mts`), `SOE_MAPS3D_ROUGH=<file>` (the rooms' lines from a copy of `src/soe_maps3d_rough.inc`: try one without building), `SOE_MAPS3D_SHOT=<dir>` with `SOE_MAPS3D_SHOT_FRAMES=<n,...>` (the game's picture, ours, the window's; `SOE_MAPS3D_SHOT_KINDS=game,window` only these), `SOE_MAPS3D_TRACK=<file>` (a line for every frame: the camera, and everybody in the picture) with `SOE_MAPS3D_FRAMES=<a-b,...>` (draw only these; both for `tools/renderer/scenes.mts`, [camera](../renderer/camera.md)), `SOE_MAPS3D_MODEL=<file>` with `SOE_MAPS3D_MODEL_FRAME=<n>` (the triangles, sheets and heights of that frame, into a pipe: for `tools/renderer/review.mts`, [reviewing](../3d/reviewing.md)).
 `2d` (or `flat`) with `SOE_MAPS3D_LIGHT=off` is the game's own projection, unlit: the check that nothing is misplaced.
@@ -226,3 +230,5 @@ Not checked: a real window (all runs were headless), a long dialogue, a longer f
 | 2026-12-27 | The flights, third version, painted from the rooms: every landmark by eye beside its room, from three to six sides; twelve wide views, storm, snow and evening among them; 24 and 16 steps straight on, looking for trees that appear; two flights in the game itself; rooms `06` `08` `19` `38` `5d` `68` against the pushed build; sanitizers in four scenes; time; `lab.mts sync` | no tree appears; the rooms differ no more than two runs of one program; sanitizers silent; 10 to 12.5 → 4.5 to 6 ms a picture; 4 of 4. Not looked at: real play by hand |
 | 2026-12-28 | The flights, bodies instead of cards, and the landmarks the owner named: each beside its room, from several sides; day, morning, evening, night, rain, storm, snow; the paint of fixed places on three mountains while the camera nears, climbs and circles; 40 steps straight on at three places; all eleven flights in the game itself in widescreen, one of them steered; north of the arena from above; sanitizers in 25 scenes; `ctest` without replay 02 | paint depends on the place alone (the rest is noise of the measuring); nothing appears more than before; one NaN found by the sanitizer and gone; 17 of 17 tests pass; 7 to 12 ms a picture, over the jungle a third more processor cycles than before |
 | 2026-12-29 | Mansion (`0x02`/`0x03`), huts (`0x34`/`0x51`), village (`0x25`), and shared canopy/light/indoor-depth fixes: by eye in `whole`, `tour` and targeted views; independent 5-reviewer scan + post-fix reviewer on `0x25` (Conditional Pass); `review.mts --against`, `flat`, `passages`, `boxes`, `scenes record newgame`, `survey --against`, `heights --compare`, `rooms-3d.test.mts`, `ai-context.test.mts`, `ctest` | `0x02` `67 -> 70` (1 minor B smear), `0x03` `64 -> 59`, `0x51` `89 -> 87` (low south `1448 -> 108`), `0x25` `156 -> 125` (0 V1 steps, 2 lip steps at `570,542`); `flat` `0.00` to `0.15 %` (`0x20`/`0x0A` `0.00 %`); `survey` `5 (5)` tears in 2 rooms (`0x02`/`0x03`/`0x25`/`0x51` all `0` tears, `0x25` jumps `2834 -> 1858`); `heights --compare` changed only `02`/`03`/`25`/`51`; `newgame` `02`/`03`/`31`/`32` nothing found (`0x46` small camera `0.83` at frame `16848-16920`); unit tests 27/27; `ctest` 20/20 |
+| 2026-12-30 | Debugging views (skeleton, collision, decoration, widgets): all ten keys by `SOE_MAPS3D_KEYS`, twelve rooms by eye; `2d` with light off against the game's picture in six rooms | each key does what the table says; 0.00 to 0.80 % of the pixels differ. The physical keys were not pressed by us |
+| 2026-12-30 | The same build with the views off against the one before, `0x25` `0x0A` `0x58`, two runs each; `lab.mts sync` | 6.5, 5.4, 5.4 against 6.5, 5.3, 5.3 ms a frame; replays 01 and 02 in step, plain and with widescreen and 3D |

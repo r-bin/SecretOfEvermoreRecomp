@@ -434,6 +434,7 @@ void M3dBlocksModel(const M3dWorld *w, M3dModel *m)
         const int high = abs(b->h);
         const float g = b->ground, top = g + (float)high;
         if (!Seen(w, b)) continue;
+        m->now = b->h < 0 || b->wall || b->colours ? kM3dBone : kM3dWidget;      /* a floor, a wall with a door in it; or a table */
         Face(m, b, b->y0, b->y1 - high, 1, top, 0, 1);
         if (!b->colours && w->slits && !w->flat) M3dSlitFace(w, m, b->x0, b->y1 - high, b->x1, b->y1, (float)b->y1 + g);
         else if (!b->colours) Face(m, b, b->y1 - high, b->y1, 0, g, (float)b->y1 + g, 1);
@@ -449,6 +450,7 @@ void M3dBlocksModel(const M3dWorld *w, M3dModel *m)
     int doors = 0;
     for (int n = 0; n < s_blocks; n++) doors += s_block[n].colours != 0;
     if (s_cards || doors) M3dBeginMesh(m, 3, 0);
+    m->now = kM3dBone;
     for (int n = 0; n < s_blocks && doors; n++) {
         const Rect *b = &s_block[n];
         const int high = abs(b->h);
@@ -459,6 +461,7 @@ void M3dBlocksModel(const M3dWorld *w, M3dModel *m)
         const Rect *c = &s_card[n];
         if (!Seen(w, c)) continue;
         const float base = c->ground + (float)c->h, z = (float)c->y1 + base;
+        m->now = c->wall ? kM3dBone : M3dLoose(w, c->x0, c->y0, c->x1, c->y1);
         if (c->tube) { Tube(m, c, base, z); continue; }
         Face(m, c, c->y0, c->y1, 0, base, z, 1);
         for (int d = 1; d <= kThick && c->h <= 8 && !c->wall && !c->light && !w->flat; d++) Face(m, c, c->y0, c->y1, 0, base, z - (float)d, d == kThick ? 0.7f : 0.45f);

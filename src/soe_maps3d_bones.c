@@ -6,11 +6,13 @@
  *   edges      an edge is a line of the shape where a surface that meets it does not go on past it, with the same corners or with
  *              others (Goes): a fold, a rim, the foot of a wall; or where a round body turns away from the camera: its outline
  *   chains     such edges in a row become a few straight lines: the nodes' little steps go, a diagonal is one line
+ *   roles      the foot of a wall, its rim, a corner: told apart by where the surfaces that meet there go
+ *   walls      triangles that go on in one plane are one wall: its height and its angle stand on it in numbers
  *   rings      where a surface that climbs crosses a multiple of a tile's height
  *   grid       the cells' borders on everything one could walk on
  *
  *   faults     what is wrong with the net itself: a tear in the ground, and a jump, where neighbouring corners are pulled so far apart in
- *              height that the paint between them is smeared
+ *              height that the paint between them is smeared; and a widget that has grown into a wall
  *
  * What lies behind something is drawn too, dashed and dim, as in a construction drawing.
  */
@@ -21,11 +23,19 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "snes_overlay_draw.h"
+#include "soe_maps3d_light.h"
+#include "soe_maps3d_parts.h"
+
 enum { kCell = 16, kMeet = 4 /* triangles remembered per edge */ };
-typedef enum { kLineGrid, kLineRing, kLineBone, kLineJump, kLineTear } LineKind;
-typedef struct Point { float x, y, z; } Point;
-typedef struct Line { Point a, b; uint8_t kind, surface, strong; } Line;      /* strong: of a jump, how many pixels */
-typedef struct Edge { int a, b, next, count, tri[kMeet]; uint8_t is, grid; } Edge;      /* is: a line of the shape, by the surface it belongs to */
+typedef enum { kLineGrid, kLineRing, kLineBone, kLineGrown, kLineJump, kLineTear } LineKind;
+/* What a line of the shape is: none; a fold; of something overhead; of what adorns; of a widget; a wall's corner, its rim, its foot. */
+typedef enum { kNoLine, kFold, kOverhead, kOrnament, kBody, kCorner, kRim, kFoot, kRoles } Role;
+typedef M3dPoint Point;
+typedef struct Line { Point a, b; uint8_t kind, role, strong; } Line;      /* strong: of a jump, how many pixels */
+typedef struct Edge { int a, b, next, count, tri[kMeet]; uint8_t is, grid; } Edge;      /* is: its Role */
+/* Triangles that go on in one plane. */
+typedef struct Wall { float area, x, y, z, normal[3], low, high, west, east, north, south; int parent; } Wall;
 
 static const float kWeld = 2.5f;       /* corners of two sheets that lie this near above each other are one */
 static const float kStraight = 0.8f;   /* cosine: a surface that bends by less goes on */
@@ -48,13 +58,16 @@ static void *Need(Room *r, size_t size)
 }
 
 static struct {
-    Room id_room, point_room, next_room, head_room, edge_room, line_room, used_room, path_room, box_room, entry_room;
+    Room id_room, point_room, next_room, head_room, edge_room, line_room, used_room, path_room, box_room, entry_room, wall_room;
     int *id;                     /* per vertex of the model: its point */
     Point *point;
     Edge *edge;
     Line *line;
-    int points, edges, lines, found, handmade;
+    Wall *wall;                  /* per triangle */
+    int points, edges, lines, found, handmade, walls;
+    int fill, fill_end;          /* the triangles between two heights that only show where nothing else does: no surface of the room */
     M3dFaults faults;
+    M3dWalls told;
     uint64_t stamp;
 } s;
 
@@ -62,12 +75,12 @@ static Point Less(Point a, Point b) { return (Point){ a.x - b.x, a.y - b.y, a.z 
 static float Dot3(Point a, Point b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
 static float Length(Point a) { return sqrtf(Dot3(a, a)); }
 
-static void AddLine(Point a, Point b, LineKind kind, int surface, int strong)
+static void AddLine(Point a, Point b, LineKind kind, int role, int strong)
 {
     Line *l = Need(&s.line_room, (size_t)(s.lines + 1) * sizeof *l);
     if (!l) return;
     s.line = l;
-    l[s.lines++] = (Line){ a, b, (uint8_t)kind, (uint8_t)surface, (uint8_t)strong };
+    l[s.lines++] = (Line){ a, b, (uint8_t)kind, (uint8_t)role, (uint8_t)strong };
 }
 
 /* ---- corners and edges ------------------------------------------------------------------------ */
@@ -93,6 +106,9 @@ static int Weld(const M3dModel *m, unsigned mask)
     }
     return s.points;
 }
+
+static int Fills(int first) { return first >= s.fill && first < s.fill_end; }
+static int Gone(const M3dModel *m, int first) { return Fills(first) || m->hidden >> m->part[first / 3] & 1; }
 
 /* Nothing is painted on it: it is a hole in its sheet. */
 static int Unpainted(const M3dModel *m, const M3dTexture *t, int first)
@@ -124,6 +140,7 @@ static void Edges(const M3dModel *m, unsigned mask)
     for (int i = 0; i < m->meshes; i++)
         for (int k = m->mesh[i].first; k < m->mesh[i].first + m->mesh[i].count; k += 3) {
             const int *id = &s.id[k];
+            if (Gone(m, k)) continue;
             if (id[0] == id[1] || id[1] == id[2] || id[0] == id[2] || Unpainted(m, &m->texture[m->mesh[i].texture], k)) continue;
             const Point p = Less(s.point[id[1]], s.point[id[0]]), q = Less(s.point[id[2]], s.point[id[0]]);
             const float nx = p.y * q.z - p.z * q.y, ny = p.z * q.x - p.x * q.z, nz = p.x * q.y - p.y * q.x, n = sqrtf(nx * nx + ny * ny + nz * nz);
@@ -159,7 +176,7 @@ static void Boxes(const M3dModel *m)
     memset(box, 0xFF, kBoxes * sizeof *box);
     for (int i = 0; i < m->meshes; i++)
         for (int k = m->mesh[i].first; k < m->mesh[i].first + m->mesh[i].count; k += 3) {
-            if (Unpainted(m, &m->texture[m->mesh[i].texture], k)) continue;
+            if (m->hidden >> m->part[k / 3] & 1 || Unpainted(m, &m->texture[m->mesh[i].texture], k)) continue;
             float x0 = 1e9f, x1 = -1e9f, y0 = 1e9f, y1 = -1e9f;
             for (int c = 0; c < 3; c++) {
                 const float x = m->vertex[k + c].x, row = m->vertex[k + c].z - m->vertex[k + c].y;
@@ -187,7 +204,7 @@ static int Goes(const M3dModel *m, Point p, Point normal, int own)
     const int by0 = (int)floorf((p.z - p.y - kFlush) / kBox), by1 = (int)floorf((p.z - p.y + kFlush) / kBox);
     for (int by = by0; box && by <= by1; by++)
         for (int at = box[BoxOf((int)floorf(p.x / kBox), by)]; at >= 0; at = entry[at].next) {
-            if (entry[at].tri == own) continue;
+            if (entry[at].tri == own || Fills(entry[at].tri)) continue;
             const Point a = At(&m->vertex[entry[at].tri]), b = At(&m->vertex[entry[at].tri + 1]), c = At(&m->vertex[entry[at].tri + 2]);
             const Point u = Less(b, a), v = Less(c, a), n = Cross(u, v), to = Less(p, a);
             const float area = Length(n), same = area > 0.01f ? fabsf(Dot3(n, normal)) / area : 0;
@@ -217,20 +234,6 @@ static int Joined(const M3dModel *m, Point p, int own)
     return 0;
 }
 
-/* What the surface of a triangle is taken for. */
-static int SurfaceOf(const M3dModel *m, const M3dWorld *w, int k)
-{
-    if (!w) return kM3dWall;
-    const M3dVertex *v = &m->vertex[k];
-    for (int i = 0; i < m->meshes; i++)      /* a round hut stands over the ground it is drawn on */
-        if (k >= m->mesh[i].first && k < m->mesh[i].first + m->mesh[i].count && m->texture[m->mesh[i].texture].w == kM3dHutTexture && m->texture[m->mesh[i].texture].h == kM3dHutSize) return kM3dWall;
-    const float x = (v[0].x + v[1].x + v[2].x) / 3, row = (v[0].z - v[0].y + v[1].z - v[1].y + v[2].z - v[2].y) / 3, y = (v[0].y + v[1].y + v[2].y) / 3;
-    if (x < 0 || row < 0 || (int)x >= w->w || (int)row >= w->h) return kM3dVoid;
-    const int i = (int)row / kM3dNode * w->nodes_w + (int)x / kM3dNode;
-    const int is = w->cover[i] && fabsf(w->high[i] - y) <= fabsf(w->low[i] - y) ? w->over[i] : w->ground[i];
-    return is == kM3dNothing ? kM3dWall : is;
-}
-
 /* From the edge towards a triangle's third corner, one long; `side`: on which side of the edge that corner lies in the game's own view. */
 static Point Away(const Edge *e, int tri, float *side)
 {
@@ -245,6 +248,27 @@ static Point Away(const Edge *e, int tri, float *side)
     return (Point){ off.x / n, off.y / n, off.z / n };
 }
 
+static float AngleAt(const M3dModel *m, int first, float normal[3]) { return M3dAngleOf(&m->vertex[first], normal); }
+
+/* What the line is that this edge belongs to: `to`, the way each of its triangles goes from it. */
+static Role RoleOf(const M3dModel *m, const Edge *e, const Point *to)
+{
+    int bones = 0, widgets = 0, adorns = 0, up = 0, down = 0;
+    for (int k = 0; k < e->count; k++) {
+        const int part = m->part[e->tri[k] / 3];
+        float n[3];
+        widgets += part == kM3dWidget, adorns += part == kM3dAdorns;
+        if (part != kM3dBone && part != kM3dPlug) continue;
+        bones++;
+        if (AngleAt(m, e->tri[k], n) < 25) continue;
+        up += to[k].y > 0.3f, down += to[k].y < -0.3f;
+    }
+    if (!bones) return widgets ? kBody : adorns ? kOrnament : kOverhead;
+    const Point along = Less(s.point[e->b], s.point[e->a]);
+    if (fabsf(along.y) > 0.8f * Length(along)) return kCorner;
+    return up && !down ? kFoot : down && !up ? kRim : kFold;
+}
+
 /* Which edges are lines of the shape. */
 static void FindFolds(const M3dModel *m, const M3dWorld *w)
 {
@@ -254,7 +278,7 @@ static void FindFolds(const M3dModel *m, const M3dWorld *w)
         float side[kMeet];
         int alone = -1, turns = 0;
         for (int k = 0; k < e->count; k++) to[k] = Away(e, e->tri[k], &side[k]);
-        for (int k = 0; k < e->count; k++) {
+        for (int k = 0; k < e->count && alone < 0; k++) {
             int on = 0;
             for (int n = 0; n < e->count && !on; n++) {
                 on = n != k && Dot3(to[k], to[n]) < -kStraight;
@@ -267,13 +291,118 @@ static void FindFolds(const M3dModel *m, const M3dWorld *w)
                 on = Goes(m, (Point){ (p.x + q.x) / 2 - 1.5f * to[k].x, (p.y + q.y) / 2 - 1.5f * to[k].y, (p.z + q.z) / 2 - 1.5f * to[k].z },
                           (Point){ n.x / size, n.y / size, n.z / size }, e->tri[k]);
             }
-            if (!on && (alone < 0 || SurfaceOf(m, w, e->tri[k]) != kM3dFloor)) alone = k;
+            if (!on) alone = k;
         }
-        if (alone < 0 && turns) alone = 0;
-        e->is = (uint8_t)(alone < 0 ? kM3dNothing : SurfaceOf(m, w, e->tri[alone]));
-        if (e->is == kM3dNothing && e->grid) AddLine(s.point[e->a], s.point[e->b], kLineGrid, kM3dNothing, e->grid == 2);
+        e->is = (uint8_t)(alone < 0 && !turns ? kNoLine : RoleOf(m, e, to));
+        if (e->is == kNoLine && e->grid) AddLine(s.point[e->a], s.point[e->b], kLineGrid, kNoLine, e->grid == 2);
+    }
+    (void)w;
+}
+
+/* ---- walls ------------------------------------------------------------------------------------ */
+
+static int WallOf(int i) { while (s.wall[i].parent != i) i = s.wall[i].parent = s.wall[s.wall[i].parent].parent; return i; }
+
+/* The sums of a wall's triangles, at its root. again: after two of them became one, whose root holds what was summed. */
+static void Gather(int n, int again)
+{
+    for (int i = 0; i < n; i++) {
+        const int r = s.wall[i].parent < 0 ? i : WallOf(i);
+        Wall *w = &s.wall[r], *own = &s.wall[i];
+        if (r == i || (again && own->area <= 0)) continue;
+        const float all = w->area + own->area, k = all > 0 ? own->area / all : 0;
+        w->x += (own->x - w->x) * k, w->y += (own->y - w->y) * k, w->z += (own->z - w->z) * k;
+        w->low = fminf(w->low, own->low), w->high = fmaxf(w->high, own->high), w->west = fminf(w->west, own->west), w->east = fmaxf(w->east, own->east), w->north = fminf(w->north, own->north), w->south = fmaxf(w->south, own->south);
+        for (int c = 0; c < 3; c++) w->normal[c] += (own->normal[c] - w->normal[c]) * k;
+        w->area = all, own->area = 0;
     }
 }
+
+/* A side is often cut into strips that share no corner: those in one plane that touch are one wall all the same. */
+static void Pieces(int n)
+{
+    enum { kMost = 1500 };
+    static const float kTouch = 1.5f;
+    static int root[kMost];
+    int roots = 0;
+    for (int i = 0; i < n && roots < kMost; i++) if (s.wall[i].parent == i && s.wall[i].area >= 24) root[roots++] = i;
+    for (int again = 1, turn = 0; again && turn < 4; turn++) {
+        again = 0;
+        for (int p = 0; p < roots; p++) for (int q = p + 1; q < roots; q++) {
+            Wall *a = &s.wall[root[p]], *b = &s.wall[root[q]];
+            if (a->parent != root[p] || b->parent != root[q] || a->west > b->east + kTouch || b->west > a->east + kTouch || a->low > b->high + kTouch || b->low > a->high + kTouch || a->north > b->south + kTouch || b->north > a->south + kTouch) continue;
+            const float *u = a->normal, *v = b->normal;
+            if (u[0] * v[0] + u[1] * v[1] + u[2] * v[2] < 0.985f || fabsf((b->x - a->x) * u[0] + (b->y - a->y) * u[1] + (b->z - a->z) * u[2]) > 1.5f) continue;
+            b->parent = root[p], again = 1;
+            a->low = fminf(a->low, b->low), a->high = fmaxf(a->high, b->high), a->west = fminf(a->west, b->west), a->east = fmaxf(a->east, b->east), a->north = fminf(a->north, b->north), a->south = fmaxf(a->south, b->south);
+        }
+    }
+}
+
+/* What climbs and is the room's own, in pieces of one plane each; and where a widget is one piece with such a wall. */
+static void Walls(const M3dModel *m)
+{
+    enum { kMostHeights = 256 };
+    static const float kFlat = 0.93f, kLeast = 220;      /* cosine; square pixels */
+    static float tall[kMostHeights];
+    const int n = m->vertices / 3;
+    s.told = (M3dWalls){ 0 }, s.walls = 0;
+    s.wall = Need(&s.wall_room, (size_t)(n + 1) * sizeof *s.wall);
+    if (!s.wall) return;
+    for (int i = 0; i < n; i++) {
+        const M3dVertex *v = &m->vertex[3 * i];
+        Wall *w = &s.wall[i];
+        *w = (Wall){ .parent = -1 };
+        const float angle = AngleAt(m, 3 * i, w->normal);
+        if (angle < 6 || m->part[i] != kM3dBone || Gone(m, 3 * i)) continue;
+        const Point a = At(v), c = Cross(Less(At(v + 1), a), Less(At(v + 2), a));
+        w->parent = i, w->area = Length(c) / 2;
+        w->x = (v[0].x + v[1].x + v[2].x) / 3, w->y = (v[0].y + v[1].y + v[2].y) / 3, w->z = (v[0].z + v[1].z + v[2].z) / 3;
+        w->low = fminf(v[0].y, fminf(v[1].y, v[2].y)), w->high = fmaxf(v[0].y, fmaxf(v[1].y, v[2].y)), w->west = fminf(v[0].x, fminf(v[1].x, v[2].x)), w->east = fmaxf(v[0].x, fmaxf(v[1].x, v[2].x)),
+        w->north = fminf(v[0].z, fminf(v[1].z, v[2].z)), w->south = fmaxf(v[0].z, fmaxf(v[1].z, v[2].z));
+        s.told.area[M3dSlantOf(angle)] += w->area;
+    }
+    s.walls = n;
+    for (int i = 0; i < s.edges; i++) {
+        const Edge *e = &s.edge[i];
+        int widget = 0, wall = 0;
+        for (int k = 0; k < e->count; k++) {
+            const int a = e->tri[k] / 3;
+            float up[3];
+            widget += m->part[a] == kM3dWidget, wall |= m->part[a] == kM3dBone && AngleAt(m, 3 * a, up) > 65;
+            if (s.wall[a].parent < 0) continue;
+            for (int l = k + 1; l < e->count; l++) {
+                const int b = e->tri[l] / 3;
+                if (s.wall[b].parent < 0) continue;
+                const int p = WallOf(a), q = WallOf(b);
+                const float *u = s.wall[a].normal, *v = s.wall[b].normal;
+                if (p != q && u[0] * v[0] + u[1] * v[1] + u[2] * v[2] > kFlat) s.wall[q].parent = p;
+            }
+        }
+        if (widget == 1 && wall && Length(Less(s.point[e->a], s.point[e->b])) > 1) {
+            const Point a = s.point[e->a], b = s.point[e->b];
+            AddLine(a, b, kLineGrown, kBody, 0);
+            if (!s.faults.grown++) s.faults.grown_x = (int)a.x, s.faults.grown_row = (int)(a.z - a.y);
+        }
+    }
+    Gather(n, 0), Pieces(n), Gather(n, 1);
+    float whole = 0;
+    memset(tall, 0, sizeof tall);
+    for (int i = 0; i < n; i++) {
+        const Wall *w = &s.wall[i];
+        if (w->parent != i || w->area < kLeast || fabsf(w->normal[1]) > 0.42f) continue;
+        const int at = (int)((w->high - w->low) / 4 + 0.5f);
+        tall[at < kMostHeights ? at : kMostHeights - 1] += w->area, whole += w->area;
+    }
+    for (int k = 0; k < kM3dWallHeights && whole > 0; k++) {
+        int best = 0;
+        for (int i = 1; i < kMostHeights; i++) if (tall[i] > tall[best]) best = i;
+        if (tall[best] < 0.03f * whole) break;
+        s.told.height[k] = best * 4, s.told.share[k] = tall[best] / whole, s.told.heights = k + 1, tall[best] = 0;
+    }
+}
+
+const M3dWalls *M3dBonesWalls(void) { return &s.told; }
 
 /* ---- faults ----------------------------------------------------------------------------------- */
 
@@ -331,18 +460,17 @@ static void Faults(const M3dModel *m, const M3dWorld *w)
 {
     int sheet = 0;
     while (sheet < m->meshes && m->mesh[sheet].texture) sheet++;
-    s.faults = (M3dFaults){ 0 };
     for (int i = 0; i < s.edges; i++) {
         const Edge *e = &s.edge[i];
         const Point a = s.point[e->a], b = s.point[e->b];
         const float high = Jumps(m, e);
         if (high > 0) {
-            AddLine(a, b, kLineJump, kM3dNothing, (int)fminf(high, 255));
+            AddLine(a, b, kLineJump, kNoLine, (int)fminf(high, 255));
             s.faults.jumps++;
             if (high <= s.faults.worst) continue;
             s.faults.worst = high, s.faults.x = (int)a.x, s.faults.row = (int)(a.z - a.y);
         } else if (w && sheet < m->meshes && Torn(m, w, e, sheet)) {
-            AddLine(a, b, kLineTear, kM3dNothing, 0);
+            AddLine(a, b, kLineTear, kNoLine, 0);
             if (!s.faults.tears++) s.faults.tear_x = (int)a.x, s.faults.tear_row = (int)(a.z - a.y);
         }
     }
@@ -350,15 +478,15 @@ static void Faults(const M3dModel *m, const M3dWorld *w)
 
 const M3dFaults *M3dBonesFaults(void) { return &s.faults; }
 
-/* What is drawn, corner by corner with its paint: a tool looks at it from every side. Little endian: "M3D1", room, outdoors, meshes, textures, vertices; a mesh:
+/* What is drawn, corner by corner with its paint: a tool looks at it from every side. Little endian: "M3D2", room, outdoors, meshes, textures, vertices; a mesh:
  * texture, first, count, one_sided; a texture: x, y, w, h; a vertex: x, y, z, u, v, light; then the textures' dots; then cells wide and
  * high, and of BG1, then BG2, per cell the graphic's hash (docs/3d/tiles.md) and the map's word; then what is
- * solid with air below it, a node each (M3dWorld.crown). */
+ * solid with air below it, a node each (M3dWorld.crown); who stands where; last, per triangle what it is part of (kM3dBone ...). */
 void M3dModelTell(const M3dModel *m, const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, const int32_t him[2], const char *file)
 {
     FILE *f = fopen(file, "wb");
     if (!f) return;
-    const int32_t head[6] = { 0x3144334D, w->room, w->outdoors, m->meshes, m->textures, m->vertices };
+    const int32_t head[6] = { 0x3244334D, w->room, w->outdoors, m->meshes, m->textures, m->vertices };
     fwrite(head, sizeof head, 1, f);
     for (int i = 0; i < m->meshes; i++) { const int32_t v[4] = { m->mesh[i].texture, m->mesh[i].first, m->mesh[i].count, m->mesh[i].one_sided }; fwrite(v, sizeof v, 1, f); }
     for (int i = 0; i < m->textures; i++) { const int32_t v[4] = { m->texture[i].x, m->texture[i].y, m->texture[i].w, m->texture[i].h }; fwrite(v, sizeof v, 1, f); }
@@ -373,6 +501,7 @@ void M3dModelTell(const M3dModel *m, const M3dWorld *w, const uint16_t *vram, ui
     }
     fwrite(w->crown, sizeof *w->crown, (size_t)(w->nodes_w * w->nodes_h), f);
     fwrite(him, sizeof *him, 2, f);
+    fwrite(m->part, 1, (size_t)m->vertices / 3, f);
     fclose(f);
 }
 
@@ -400,7 +529,7 @@ void M3dBonesTell(FILE *to)
 
 /* ---- chains ----------------------------------------------------------------------------------- */
 
-typedef struct Step { int point; uint8_t surface; } Step;
+typedef struct Step { int point; uint8_t role; } Step;
 
 static float FromLine(Point p, Point a, Point b)
 {
@@ -420,9 +549,9 @@ static void Straighten(const Step *path, int from, int to, int depth)
         if (d > most) most = d, at = i;
     }
     if (most > kSteps && depth < 200) { Straighten(path, from, at, depth + 1), Straighten(path, at, to, depth + 1); return; }
-    int votes[kM3dSurfaces] = { 0 }, best = kM3dWall;
-    for (int i = from + 1; i <= to; i++) votes[path[i].surface]++;
-    for (int i = 1; i < kM3dSurfaces; i++) if (votes[i] > votes[best]) best = i;
+    int votes[kRoles] = { 0 }, best = kFold;
+    for (int i = from + 1; i <= to; i++) votes[path[i].role]++;
+    for (int i = 1; i < kRoles; i++) if (votes[i] > votes[best]) best = i;
     AddLine(a, b, kLineBone, best, 0);
 }
 
@@ -436,7 +565,7 @@ static void Chains(void)
     memset(used, 0, (size_t)s.edges);
     memset(first, 0xFF, (size_t)s.points * sizeof *first);
     for (int i = 0; i < s.edges; i++) {
-        if (s.edge[i].is == kM3dNothing) continue;
+        if (s.edge[i].is == kNoLine) continue;
         next[2 * i] = first[s.edge[i].a], first[s.edge[i].a] = 2 * i;
         next[2 * i + 1] = first[s.edge[i].b], first[s.edge[i].b] = 2 * i + 1;
     }
@@ -445,7 +574,7 @@ static void Chains(void)
         for (int i = 0; i < 2 * s.edges; i++) {
             const Edge *e = &s.edge[i / 2];
             const int from = i & 1 ? e->b : e->a;
-            if (used[i / 2] || e->is == kM3dNothing || (!closed && DEGREE(from) == 2)) continue;
+            if (used[i / 2] || e->is == kNoLine || (!closed && DEGREE(from) == 2)) continue;
             int n = 0, at = from, end = i;
             float length = 0;
             path[n++] = (Step){ from, 0 };
@@ -479,7 +608,7 @@ static void Rings(const M3dModel *m)
             const M3dVertex *v = &m->vertex[k];
             const float low = fminf(v[0].y, fminf(v[1].y, v[2].y)), high = fmaxf(v[0].y, fmaxf(v[1].y, v[2].y));
             const float at = ceilf(low / kCell) * kCell + 0.01f;
-            if (high < at || high - low < 0.5f || Unpainted(m, &m->texture[m->mesh[i].texture], k)) continue;
+            if (high < at || high - low < 0.5f || m->part[k / 3] != kM3dBone || Gone(m, k) || Unpainted(m, &m->texture[m->mesh[i].texture], k)) continue;
             for (float y = at; y < high; y += kCell) {
                 Point p[3];
                 int n = 0;
@@ -489,7 +618,7 @@ static void Rings(const M3dModel *m)
                     const float t = (y - a->y) / (b->y - a->y);
                     p[n++] = (Point){ a->x + t * (b->x - a->x), y, a->z + t * (b->z - a->z) };
                 }
-                if (n == 2) AddLine(p[0], p[1], kLineRing, kM3dNothing, 0);
+                if (n == 2) AddLine(p[0], p[1], kLineRing, kNoLine, 0);
             }
         }
 }
@@ -500,13 +629,16 @@ int M3dBonesFind(const M3dModel *m, const M3dWorld *world, int handmade, uint64_
     unsigned mask = 0xFFFF;
     while (mask < (unsigned)m->vertices) mask = mask * 2 + 1;
     const size_t n = (size_t)m->vertices + 1;
-    s.lines = 0, s.found = 1, s.stamp = stamp, s.handmade = handmade;
+    s.fill = s.fill_end = 0;
+    for (int i = 0; i < m->meshes; i++) if (m->mesh[i].one_sided == kM3dFills) s.fill = m->mesh[i].first, s.fill_end = s.fill + m->mesh[i].count;
+    s.lines = 0, s.found = 1, s.stamp = stamp, s.handmade = handmade, s.faults = (M3dFaults){ 0 };
     if (!Need(&s.id_room, n * sizeof(int)) || !Need(&s.point_room, n * sizeof(Point)) || !Need(&s.next_room, 2 * n * sizeof(int)) ||
         !Need(&s.head_room, (size_t)(mask + 1) * sizeof(int)) || !Need(&s.edge_room, n * sizeof(Edge))) return 0;
     Weld(m, mask);
     Edges(m, mask);
     Boxes(m);
     FindFolds(m, world);
+    Walls(m);
     Rings(m);
     Faults(m, handmade ? NULL : world);
     Chains();
@@ -515,16 +647,13 @@ int M3dBonesFind(const M3dModel *m, const M3dWorld *world, int handmade, uint64_
 
 /* ---- drawing ---------------------------------------------------------------------------------- */
 
-typedef struct Canvas { uint32_t *out; const float *depth; int w, h, scale; const M3dCamera *camera; } Canvas;
-
-static void Blend(uint32_t *o, uint32_t c, float k)
+void M3dBlend(uint32_t *o, uint32_t c, float k)
 {
     const uint32_t a = (uint32_t)(M3dClamp(k, 0, 1) * 256), was = *o;
     *o = (was & 0xFF000000u) | (((was & 0xFF00FF) * (256 - a) + (c & 0xFF00FF) * a) >> 8 & 0xFF00FF) | (((was & 0x00FF00) * (256 - a) + (c & 0x00FF00) * a) >> 8 & 0x00FF00);
 }
 
-/* near: how far behind the surface in front of it a dot may lie and still be seen; hidden: how strong it is otherwise, dashed. */
-static void Stroke(const Canvas *c, Point a, Point b, uint32_t colour, float strength, float hidden, float width, float near)
+void M3dStroke(const M3dSlate *c, Point a, Point b, uint32_t colour, float strength, float hidden, float width, float near)
 {
     float p[3], q[3];
     M3dProject(c->camera, a.x, a.y, a.z, &p[0], &p[1], &p[2]);
@@ -544,8 +673,9 @@ static void Stroke(const Canvas *c, Point a, Point b, uint32_t colour, float str
             if (j < 0 || j >= across) continue;
             const float cover = fminf((float)j + 1, mid + reach) - fmaxf((float)j, mid - reach);
             const size_t o = steep ? (size_t)i * (size_t)c->w + (size_t)j : (size_t)j * (size_t)c->w + (size_t)i;
+            if (c->id && c->id[o] != kM3dRoom) continue;
             const float k = d <= c->depth[o] ? strength : dash ? hidden : 0;
-            if (k > 0 && cover > 0) Blend(&c->out[o], colour, k * fminf(cover, 1) * M3dClamp(part, 0, 1));
+            if (k > 0 && cover > 0) M3dBlend(&c->out[o], colour, k * fminf(cover, 1) * M3dClamp(part, 0, 1));
         }
     }
 }
@@ -555,35 +685,92 @@ static uint32_t Dimmed(uint32_t c, float k)
     return (uint32_t)((float)(c >> 16 & 255) * k) << 16 | (uint32_t)((float)(c >> 8 & 255) * k) << 8 | (uint32_t)((float)(c & 255) * k);
 }
 
-/* A surface's colour, lighter: on the dark ground lines are thin. */
-static uint32_t Lighter(int surface)
+void M3dWords(const M3dSlate *c, int x, int y, const char *text, uint32_t colour, int size)
 {
-    const uint32_t c = M3dSurfaceColour(surface);
-    uint32_t out = 0;
-    for (int k = 0; k < 24; k += 8) out |= (uint32_t)(255 - (255 - (float)(c >> k & 255)) * 0.6f) << k;
-    return out;
+    const int wide = (int)strlen(text) * 8 * size, pad = size;
+    if (x - pad < 0 || y - pad < 0 || x + wide + pad > c->w || y + 8 * size + pad > c->h) return;
+    for (int v = y - pad; v < y + 8 * size + pad; v++) for (int u = x - pad; u < x + wide + pad; u++) M3dBlend(&c->out[(size_t)v * (size_t)c->w + (size_t)u], 0x07080C, 0.72f);
+    snes_ovl_draw_text(c->out, c->w, c->h, x, y, text, 0xFF000000u | colour, size);
+}
+
+/* The height and the angle of each larger wall, where it can be read: "64 90" is 64 pixels high and upright. */
+static void Numbers(const M3dSlate *c, float fade)
+{
+    enum { kMost = 160 };
+    static const float kLeast = 420;     /* square pixels */
+    struct { int x, y; char text[16]; } put[kMost];
+    int n = 0;
+    const int size = c->scale > 1 ? c->scale - 1 : 1;
+    for (int i = 0; i < s.walls && n < kMost; i++) {
+        const Wall *w = &s.wall[i];
+        if (w->parent != i || w->area < kLeast || w->high - w->low < 6) continue;
+        const float long_ = sqrtf(w->normal[0] * w->normal[0] + w->normal[1] * w->normal[1] + w->normal[2] * w->normal[2]), angle = acosf(M3dClamp(fabsf(w->normal[1]) / fmaxf(long_, 1e-3f), 0, 1)) * 57.29578f;
+        float x, y, d;
+        M3dProject(c->camera, w->x, w->y, w->z, &x, &y, &d);
+        const int px = (int)x, py = (int)y;
+        if (px < 0 || py < 0 || px >= c->w || py >= c->h || d - 6 > c->depth[(size_t)py * (size_t)c->w + (size_t)px]) continue;
+        snprintf(put[n].text, sizeof put[n].text, "%d %d", (int)(w->high - w->low + 0.5f), (int)(angle + 0.5f));
+        int twice = 0;
+        for (int k = 0; k < n && !twice; k++) twice = abs(put[k].x - px) < (strcmp(put[k].text, put[n].text) ? 34 : 90) * c->scale && abs(put[k].y - py) < 12 * c->scale;
+        if (twice) continue;
+        put[n].x = px, put[n].y = py;
+        const M3dSlant slant = M3dSlantOf(angle);
+        M3dWords(c, px - (int)strlen(put[n].text) * 4 * size, py - 4 * size, put[n].text, Dimmed(slant == kM3dUpright ? 0xE8F6FF : slant == kM3dLeans ? 0xFF9A78 : slant == kM3dSlope ? 0xFFD978 : 0xCFE6A8, fade), size);
+        n++;
+    }
+}
+
+typedef struct Pen { uint32_t colour; float strength, hidden, width; } Pen;      /* width: in dots of the game */
+static const Pen kPen[kRoles] = {
+    [kFold] = { 0x8A93A6, 0.55f, 0, 0.4f }, [kOverhead] = { 0x86C98C, 0.5f, 0, 0.4f }, [kOrnament] = { 0xDCC0FF, 0.8f, 0, 0.45f }, [kBody] = { 0xFFD0A0, 0.9f, 0.2f, 0.5f },
+    [kCorner] = { 0x7FE3FF, 1, 0.4f, 0.9f }, [kRim] = { 0xFFD23F, 1, 0.4f, 1.0f }, [kFoot] = { 0xFFFFFF, 1, 0.45f, 1.0f },
+};
+
+/* What the colours mean, in one row at the lower edge: a picture of it explains itself. */
+static void Legend(const M3dSlate *c, float fade)
+{
+    const struct { const char *word; uint32_t colour; } kWords[] = {
+        { "FOOT", kPen[kFoot].colour }, { "RIM", kPen[kRim].colour }, { "CORNER", kPen[kCorner].colour }, { "UPRIGHT", M3dSlantColour(kM3dUpright) }, { "LEANS", M3dSlantColour(kM3dLeans) },
+        { "SLOPE", M3dSlantColour(kM3dSlope) }, { "GENTLE", M3dSlantColour(kM3dGentle) }, { "WIDGET", kM3dWidgetColour }, { "DECORATION", kM3dAdornsColour }, { "GLUED", 0xFF2FA0 }, { "HOLE", 0xFF00D0 },
+    };
+    const int size = 1, y = c->h - 10 * size;
+    int x = 4;
+    if (c->scale < 2) return;
+    for (size_t i = 0; i < sizeof kWords / sizeof *kWords; i++) {
+        M3dWords(c, x, y, kWords[i].word, Dimmed(kWords[i].colour, fade), size);
+        x += (int)(strlen(kWords[i].word) + 1) * 8 * size + 2;
+    }
 }
 
 void M3dBonesDraw(uint32_t *out, const float *depth, int w, int h, int scale, const M3dCamera *camera, float fade)
 {
-    const uint32_t back = Dimmed(0x1C1D21, fade);
-    const float bone = scale > 1 ? 0.6f * (float)scale : 1, thin = scale > 1 ? 0.36f * (float)scale : 0.8f;
-    const Canvas c = { out, depth, w, h, scale, camera };
+    const float thin = scale > 1 ? 0.36f * (float)scale : 0.8f, bone = scale > 1 ? 0.6f * (float)scale : 1;
+    const M3dSlate c = { out, depth, NULL, w, h, scale, camera };
     s.faults.dots = 0;
     for (size_t i = 0; i < (size_t)w * (size_t)h; i++) {
         const int hole = !s.handmade && depth[i] >= 1e8f;       /* one looks through the net, or past it */
         s.faults.dots += hole;
-        out[i] = (out[i] & 0xFF000000u) | (hole ? Dimmed((i % (size_t)w + i / (size_t)w) / (size_t)scale % 4 < 2 ? 0xFF00D0 : 0x700060, fade) : back);
+        if (hole || s.handmade) out[i] = (out[i] & 0xFF000000u) | (hole ? Dimmed((i % (size_t)w + i / (size_t)w) / (size_t)scale % 4 < 2 ? 0xFF00D0 : 0x700060, fade) : depth[i] >= 1e8f ? 0 : out[i] & 0xFFFFFF);
+        else if (fade < 0.99f) out[i] = (out[i] & 0xFF000000u) | Dimmed(out[i] & 0xFFFFFF, fade);
     }
     s.faults.dots /= scale * scale;
     for (int kind = kLineGrid; kind <= kLineTear; kind++)
-        for (int i = 0; i < s.lines; i++) {
-            const Line *l = &s.line[i];
-            if (l->kind != kind) continue;
-            if (kind == kLineGrid) Stroke(&c, l->a, l->b, Dimmed(0x8A93A6, fade), l->strong ? 0.5f : 0.22f, 0, thin, 4);
-            else if (kind == kLineRing) Stroke(&c, l->a, l->b, Dimmed(0xB8C4DC, fade), 0.3f, 0, thin, 4);
-            else if (kind == kLineBone) Stroke(&c, l->a, l->b, Dimmed(Lighter(l->surface), fade), 0.8f, 0.25f, bone, 7);
-            else if (kind == kLineTear) Stroke(&c, l->a, l->b, Dimmed(0xFF00D0, fade), 1, 0.5f, 2 * bone, 7);
-            else Stroke(&c, l->a, l->b, Dimmed(l->strong >= 48 ? 0xFF1010 : l->strong >= 24 ? 0xFF7000 : 0xFFD000, fade), 1, 0.35f, l->strong >= 48 ? 1.6f * bone : bone, 7);
-        }
+        for (int role = 0; role < kRoles; role++)
+            for (int i = 0; i < s.lines; i++) {
+                const Line *l = &s.line[i];
+                if (l->kind != kind || (kind == kLineBone ? l->role != role : role)) continue;
+                if (kind == kLineGrid) M3dStroke(&c, l->a, l->b, Dimmed(0x8A93A6, fade), l->strong ? 0.36f : 0.16f, 0, thin, 4);
+                else if (kind == kLineRing) M3dStroke(&c, l->a, l->b, Dimmed(0xDCE8F6, fade), 0.2f, 0, thin, 4);
+                else if (kind == kLineBone) M3dStroke(&c, l->a, l->b, Dimmed(kPen[role].colour, fade), kPen[role].strength, kPen[role].hidden, fmaxf(0.8f, kPen[role].width * (float)scale), 7);
+                else if (kind == kLineGrown) M3dStroke(&c, l->a, l->b, Dimmed(0xFF2FA0, fade), 1, 0.4f, 1.6f * bone, 7);
+                else if (kind == kLineTear) M3dStroke(&c, l->a, l->b, Dimmed(0xFF00D0, fade), 1, 0.5f, 2 * bone, 7);
+                else M3dStroke(&c, l->a, l->b, Dimmed(l->strong >= 48 ? 0xFF1010 : l->strong >= 24 ? 0xFF7000 : 0xFFD000, fade), 1, 0.35f, l->strong >= 48 ? 1.6f * bone : bone, 7);
+            }
+}
+
+void M3dBonesWords(uint32_t *out, const float *depth, int w, int h, int scale, const M3dCamera *camera, float fade)
+{
+    const M3dSlate c = { out, depth, NULL, w, h, scale, camera };
+    Numbers(&c, fade);
+    Legend(&c, fade);
 }

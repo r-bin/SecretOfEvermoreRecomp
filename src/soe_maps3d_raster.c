@@ -19,6 +19,7 @@ void M3dFreeModel(M3dModel *m)
         free(m->texture[i].argb);
     }
     free(m->vertex);
+    free(m->part);
     memset(m, 0, sizeof *m);
 }
 
@@ -55,6 +56,7 @@ void M3dBeginMesh(M3dModel *m, int texture, int one_sided)
 {
     if (texture < 0 || m->meshes >= kM3dMaxMeshes) { m->failed = 1; return; }
     m->mesh[m->meshes++] = (M3dMesh){ texture, m->vertices, 0, one_sided };
+    m->now = kM3dUnsaid;
 }
 
 void M3dTriangle(M3dModel *m, M3dVertex a, M3dVertex b, M3dVertex c)
@@ -65,8 +67,12 @@ void M3dTriangle(M3dModel *m, M3dVertex a, M3dVertex b, M3dVertex c)
         M3dVertex *grown = realloc(m->vertex, (size_t)capacity * sizeof *grown);
         if (!grown) { m->failed = 1; return; }
         m->vertex = grown;
+        uint8_t *more = realloc(m->part, (size_t)capacity / 3 + 1);
+        if (!more) { m->failed = 1; return; }
+        m->part = more;
         m->capacity = capacity;
     }
+    m->part[m->vertices / 3] = m->now;
     m->vertex[m->vertices++] = a;
     m->vertex[m->vertices++] = b;
     m->vertex[m->vertices++] = c;
@@ -107,7 +113,7 @@ static inline int Fixed(float v) { return (int)(v * 65536.0f); }
 #define kSame 0.02f
 
 /* The rows top to bottom - 1 of one triangle: per row the dots inside it first, so the loop over them has nothing to ask but the depth. */
-static void Triangle(const M3dVertex *v, const Dot p[3], const M3dTexture *t, int one_sided, int lit, uint32_t *out,
+static void Triangle(const M3dVertex *v, const Dot p[3], const M3dTexture *t, int one_sided, int lit, uint32_t tone, uint32_t *out,
                      float *depth, int w, int top, int bottom)
 {
     const float x_least = M3dLeast(p[0].x, M3dLeast(p[1].x, p[2].x)), x_most = M3dMost(p[0].x, M3dMost(p[1].x, p[2].x));
@@ -132,7 +138,8 @@ static void Triangle(const M3dVertex *v, const Dot p[3], const M3dTexture *t, in
     const unsigned tw = (unsigned)t->w, th = (unsigned)t->h;
     const uint32_t *argb = t->argb;
     const uint32_t level = (uint32_t)M3dClamp(v[0].light * 256, 0, 256);
-    const int shade = lit && !(same && level == 256);
+    const uint32_t mark = (tone >> 24) + (tone >> 31), left = 256 - mark, tone_rb = (tone & 0xFF00FF) * mark, tone_g = (tone & 0x00FF00) * mark;
+    const int shade = (lit && !(same && level == 256)) || mark;
     /* The paint of this triangle and no other: a dot on its very edge took the first one of the neighbour's, and an orange thread of lava ran through the rock. */
     const int u_least = Fixed(M3dLeast(v[0].u, M3dLeast(v[1].u, v[2].u)) - (float)t->x), u_top = Fixed(M3dMost(v[0].u, M3dMost(v[1].u, v[2].u)) - (float)t->x) - 1;
     const int v_least = Fixed(M3dLeast(v[0].v, M3dLeast(v[1].v, v[2].v)) - (float)t->y), v_top = Fixed(M3dMost(v[0].v, M3dMost(v[1].v, v[2].v)) - (float)t->y) - 1;
@@ -161,8 +168,9 @@ static void Triangle(const M3dVertex *v, const Dot p[3], const M3dTexture *t, in
             if (!c) continue;
             deep[x] = d;
             if (shade) {
-                const uint32_t k = same ? level : (uint32_t)M3dClamp(l, 0, 256);
+                const uint32_t k = !lit ? 256 : same ? level : (uint32_t)M3dClamp(l, 0, 256);
                 c = (c & 0xFF000000u) | (((c & 0xFF00FF) * k >> 8) & 0xFF00FF) | (((c & 0x00FF00) * k >> 8) & 0x00FF00);
+                if (mark) c = (c & 0xFF000000u) | (((c & 0xFF00FF) * left + tone_rb) >> 8 & 0xFF00FF) | (((c & 0x00FF00) * left + tone_g) >> 8 & 0x00FF00);
             }
             dot[x] = c;
         }
@@ -265,13 +273,16 @@ static void DrawBand(int band, int bands, void *data)
     const M3dModel *m = p->model;
     const int w = p->w, top = p->h * band / bands, bottom = p->h * (band + 1) / bands;
     for (size_t i = (size_t)top * (size_t)w; i < (size_t)bottom * (size_t)w; i++) p->out[i] = p->back, p->depth[i] = 1e9f;
-    for (int i = 0; i < m->meshes; i++) {
-        const M3dMesh *mesh = &m->mesh[i];
-        for (int k = mesh->first; k < mesh->first + mesh->count; k += 3) {
-            if (k % kGroup == 0 && (p->group[k / kGroup].bottom < (float)top || p->group[k / kGroup].top > (float)bottom)) { k += kGroup - 3; continue; }
-            Triangle(&m->vertex[k], &p->dot[k], &m->texture[mesh->texture], mesh->one_sided, p->lit, p->out, p->depth, w, top, bottom);
+    /* What is hidden comes last and in one colour, and only where nothing lies behind it: a window taken out of its wall is no hole. */
+    for (int pass = 0; pass < (m->hidden ? 2 : 1); pass++)
+        for (int i = 0; i < m->meshes; i++) {
+            const M3dMesh *mesh = &m->mesh[i];
+            for (int k = mesh->first; k < mesh->first + mesh->count; k += 3) {
+                if (k % kGroup == 0 && (p->group[k / kGroup].bottom < (float)top || p->group[k / kGroup].top > (float)bottom)) { k += kGroup - 3; continue; }
+                if ((int)(m->hidden >> m->part[k / 3] & 1) != pass) continue;
+                Triangle(&m->vertex[k], &p->dot[k], &m->texture[mesh->texture], pass ? kM3dFills : mesh->one_sided, p->lit, pass ? 0xFF000000u | kM3dPlugColour : m->tone ? m->tone[k / 3] : 0, p->out, p->depth, w, top, bottom);
+            }
         }
-    }
 }
 
 static Picture s_picture;

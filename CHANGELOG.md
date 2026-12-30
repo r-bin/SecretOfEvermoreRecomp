@@ -17,7 +17,7 @@ One section per release, newest first; the release page shows it. `VERSION` name
 - **3D maps now cover the whole world, with ray-traced light.** Torches, lava, shots and spells shine and throw shadows. Shapes are
   guessed from where one can walk, so some are wrong. The light also works on the flat
   2D picture (Depth: None). New options: Light and Rooms. New feature
-  *3D debugging*: keys 1 to 6 show the grid or the bare skeleton of the room, give the Boy and the Dog lamps, and switch light, depth, weather and the sun. Off by default, only the picture changes.
+  *3D debugging*: the number keys show the room's skeleton with the height and angle of its walls (1), its collision in 3D (2), mark or hide decoration (3) and widgets (4), show the mesh (5), and switch depth, lamps, light, weather and the sun (6 to 0). Off by default, only the picture changes.
 - **3D maps, the flights: the world below is a landscape now.** The glider and the red ship fly over mountains, cliffs, woods of single trees, dunes, rivers that flow and a sea with
   breakers, past the volcano, the arena, Nobilia's market, both castles and the giant bug, and over the fires where one can land; their smoke shows the way from afar. What is big
   throws its shadow. Weather and hours are those of the rooms, with whirls of sand in the desert and mist over the swamp; rain, snow and clouds go by as fast as one flies.
