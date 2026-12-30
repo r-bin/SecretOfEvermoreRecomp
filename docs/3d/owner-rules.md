@@ -84,7 +84,7 @@ What the owner asked of every room when the polish round began ([polish.md](poli
 | The whole ship before the cliff (`0x68`) is a 3D model | [faces.md](../renderer/faces.md) |
 | Pipes, tables and chairs are bodies, a slab is a cuboid | [props.md](../renderer/props.md) |
 | Gourds look like the drawing, in every room | [props.md](../renderer/props.md) |
-| Flowers stand up as flat cutouts over a green floor; leaves make no huge bulges | [props.md](../renderer/props.md) |
+| Flowers stand up as flat cutouts over a green floor. **A thicket pops out clearly** (2026-12-30, `0x38`: *barely feels 3D*): the rippled brown tiles at its foot are its raised edge, and the big leaves stand up like sprites. What was disliked before was a bulge one tile wide and three tall: the height goes with the width, and nothing stands up that is not drawn so | [props.md](../renderer/props.md) |
 | Mushrooms, and the face in the hole, stand up as flat cutouts too | [props.md](../renderer/props.md) |
 | The village lies on a hill: levels where the huts are, ramps where steps are painted, cliffs and no hills between them | [terraces.md](../renderer/terraces.md) |
 | Grass one can cut is flat ground with small bumps, one per tuft; on a ramp it follows the ramp | [terraces.md](../renderer/terraces.md) |
@@ -104,8 +104,9 @@ What the owner asked of every room when the polish round began ([polish.md](poli
 | Cracked grey rock in the volcano is a ramp, the brown beside it a steep wall | [terraces.md](../renderer/terraces.md), *By colour* |
 | One walks through the volcano's tunnels, not over them: the game says who is on which level | `kRoughPlane`, the same page |
 | The bone room `0x17` has three layers of paths, top, middle and bottom (2026-12-26) | *Three storeys*, [panels.md](../renderer/panels.md) |
+| `0x17` is 8 to 9 of 10 (2026-12-30): it sells the effect, all bridges work. To the 10: the teeth at the rims of the bridges all have **one angle, here flat**; the ways out at the sides are 3D pieces of the giant insect’s legs; the way out in the north is a huge gate into the boss’s chamber; the legs of the bridges have more body, their openings lie deeper | [bones.md](../renderer/bones.md), *What a five looks like here* |
 | Half pipes, green and rusty, are thin round shells with a flat riveted strip on each side, two of them could be screwed together. No cuboids. They look the same in every room (2026-12-28) | [pipes.md](../renderer/pipes.md) |
-| Pipes carry water: every end is joined to something, there are no gaps. Where two cross, the lower one is a closed pipe that bends down, passes below and comes up (ours; the owner had no good answer) | the same |
+| Pipes carry water: every end is joined to something, there are no gaps. **Where two cross without room for both, the whole pipe goes straight on through the half pipe** (2026-12-30; the bend below the other looked awful): it is a cheat, so nothing of it may show inside the trough. Whole pipes are **hollow**, not filled with black: one sees the Boy pass in them, and nothing cuts him | [pipes.md](../renderer/pipes.md) |
 | A drawing is the same thing in every room that uses it: its form belongs to the tile, not to the room | [reviewing.md](reviewing.md), *A drawing has one form* |
 | Indoors a room is a hollow box cut into stone: one height for the walls, mostly one level for the floor, nothing between without a reason | the same, *The owner's questions*; [halls.md](../renderer/halls.md) |
 | The bushes of the raptors (`0x5C`) are big round bushes; the big ferns pop out too, but make no huge bulge | [props.md](../renderer/props.md) |

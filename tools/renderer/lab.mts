@@ -116,7 +116,13 @@ function build(): void {
     const old = ours.filter(f => f.endsWith('.c')).filter(f => fresh || time(join(BUILD, OBJECTS, 'src', `${f}.o`)) <= newest(f));
     // The other files of src/ are as old as the copy: `play` once gave the owner a room tour from before its fix. Committed changes join, half-done ones do not.
     const made = (f: string): number => time(join(fresh ? join(REPO, 'build') : BUILD, OBJECTS, 'src', `${f}.o`));
-    const others = readdirSync(src).filter(f => f.endsWith('.c') && !ours.includes(f) && made(f) && made(f) <= time(join(src, f)));
+    // The reconstructed C as well: `play` gave the owner a game that aborted in 0x17, two days after the routine was repaired.
+    const all = [...readdirSync(src), ...readdirSync(join(src, 'bound-c'), { recursive: true, encoding: 'utf8' }).map(f => `bound-c/${f}`)];
+    const late = all.filter(f => f.endsWith('.c') && !ours.includes(f) && made(f) && made(f) <= time(join(src, f)));
+    // What the whole build has made since is taken from there; a pull touches a thousand files at once.
+    const taken = late.filter(f => f.startsWith('bound-c/') && time(join(whole, OBJECTS, 'src', `${f}.o`)) > time(join(src, f)));
+    for (const f of taken) copyFileSync(join(whole, OBJECTS, 'src', `${f}.o`), join(BUILD, OBJECTS, 'src', `${f}.o`), constants.COPYFILE_FICLONE);
+    const others = late.filter(f => !taken.includes(f));
     const half = others.length ? execFileSync('git', ['diff', '--name-only', 'HEAD', '--', ...others.map(f => `src/${f}`)], { cwd: REPO, encoding: 'utf8' }).split('\n') : [];
     old.push(...others.filter(f => !half.includes(`src/${f}`)));
     // After a failure the next build must not find nothing to do. Not deleted: of a file that is not the mod's only its old object says that the game links it at all.
@@ -124,10 +130,10 @@ function build(): void {
     // One shell runs them side by side; `wait` hides their exit codes, so each leaves a mark when it fails.
     const failed = join(BUILD, 'failed');
     rmSync(failed, { force: true });
-    const cc = old.map(f => `(/usr/bin/cc ${flag('C_DEFINES')} ${flag('C_INCLUDES')} ${flag('C_FLAGS')} ${own(f)} -c '${join(src, f)}' -o ${OBJECTS}/src/${f}.o || echo ${f} >> failed) &`).join('\n');
+    const cc = old.map((f, i) => `(/usr/bin/cc ${flag('C_DEFINES')} ${flag('C_INCLUDES')} ${flag('C_FLAGS')} ${own(f)} -c '${join(src, f)}' -o ${OBJECTS}/src/${f}.o || echo ${f} >> failed) &${i % 8 === 7 ? '\nwait' : ''}`).join('\n');
     execFileSync('/bin/sh', ['-c', `${cc}\nwait`], { cwd: BUILD, stdio: 'inherit' });
     if (existsSync(failed)) { again(); throw new Error(`does not compile: ${readFileSync(failed, 'utf8').trim()}`); }
-    if (old.length) {
+    if (old.length || taken.length) {
         // The copy's list of objects is as old as the copy: a source file added since then joins it here, one that is gone leaves it.
         const list = join(BUILD, OBJECTS, 'link.txt'), was = readFileSync(list, 'utf8'), left = was.replace(/ \S*\/src\/(soe_maps3d\w*\.c)\.o/g, (m, f) => ours.includes(f) ? m : '');
         const now = ours.filter(f => f.endsWith('.c') && !left.includes(`/src/${f}.o`)).reduce((s, f) => s.replace(/\S*\/src\/soe_maps3d\.c\.o/, m => `${m} ${m.replace('soe_maps3d.c', f)}`), left);
@@ -138,7 +144,7 @@ function build(): void {
         rmSync(join(LAB, 'runs'), { recursive: true, force: true });
     }
     clone(join(REPO, 'mods/preloaded/packages'), join(BUILD, 'mods/preloaded/packages'));
-    console.log(old.length ? `built: ${old.join(' ')}` : 'nothing to do');
+    console.log(old.length || taken.length ? `built: ${old.join(' ')}${taken.length ? ` and ${taken.length} routines taken from build/` : ''}` : 'nothing to do');
 }
 
 /** The common lab's program as it is now, for this lab alone. */

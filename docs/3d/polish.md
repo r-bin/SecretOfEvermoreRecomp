@@ -25,9 +25,9 @@ Handed to the owner on 2026-12-30; an answer goes into [owner-rules.md](owner-ru
 
 | | Where | Question | What waits for it |
 |---|---|---|---|
-| O1 | `0x38`, `0x33` | How high is a thicket? Today at most 10 dots, because bigger ones once bulged; the finished room wants everything raised | `kBed`, `kBedMost`; `0x38` `0x33` `0x5C` `0x26` `0x36` |
-| O2 | `0x17` | Is this a 10? The only 5 the repairers ever gave | the measure for all other rooms |
-| O3 | `0x3E`, `0x3D` | Round pipes, and at a crossing the lower one dives below the other | all rooms with pipes |
+| O1 | `0x38`, `0x33` | How high is a thicket? | **Answered 2026-12-30:** it pops out clearly, brown roots are its raised edge, big leaves like sprites ([owner-rules.md](owner-rules.md)). Repair open |
+| O2 | `0x17` | Is this a 10? | **Answered 2026-12-30:** 8 to 9; four things to the 10 (owner-rules). Repair open |
+| O3 | `0x3E`, `0x3D` | Pipes and their crossings | **Answered 2026-12-30:** crossings look awful: straight through instead of below; whole pipes hollow; the double pipe looks weird. Repair open |
 | O4 | `0x0A` `0x1D` `0x1E` `0x4C` `0x06` `0x0B` `0x1B` `0x4D` | Are the faults named on 2026-12-28 gone? | whether these rooms only need polish |
 | O5 | `0x33`, `0x25` | Widgets hidden: does the hut go too, or does it stay like a house? | the parts of all huts |
 | O6 | `0x3F` | A southern wall as high as the northern would hide a strip of lava that 2D shows. The wall, or the lava? | the caves of the volcano |
@@ -59,13 +59,13 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 | `0x25` | The village | 13 / 32; cliffs even canopy | no, 2 / 3 | – | – | the ledge of rock at 540..700,430..535 looks like plain ground |
 | `0x51` | Inside nine huts | 12 / 39; there | no, 2 / 2 | – | – | nine huts: straight northern front, black gap, slabs instead of a round wall |
 | `0x26` | A small clearing with three gourds | 0 / 1; canopy | no, 3 / 3 | – | – | leaves missing round the southern gourd, 96,208 |
-| `0x5B` | Where the jungle ends in sand | 3 / 6; cliffs carried | – | – | – | |
-| `0x59` | The canyon with sand pits | 3 / 17; cliffs carried | – | – | – | |
-| `0x67` | The mire with the giant insect | 11 / 36; even carried | – | – | – | |
-| `0x16` | A field of bones above a chasm | 10 / 63; closed carried apart | – | – | – | |
-| `0x17` | Bone galleries in three storeys | 3 / 8; apart | – | – | – | |
-| `0x18` | The lair of the great insect | 0 / 2; round apart | – | – | – | |
-| `0x5A` | A ledge above a river | 0 / 0; there | – | – | – | |
+| `0x5B` | Where the jungle ends in sand | 3 / 6; cliffs carried | no, 3 / 4 | – | – | the grey rock in the southeast lies flat, held down by lines of rough.inc; black past column 880 |
+| `0x59` | The canyon with sand pits | 3 / 17; cliffs carried | no, 2 / 3 | – | – | the gourd’s rock at the entrance is torn; black shards hang loose |
+| `0x67` | The mire with the giant insect | 11 / 36; even carried | no, 3 / 4 | – | – | the giant insect’s flanks are torn into black bands |
+| `0x16` | A field of bones above a chasm | 10 / 63; closed carried apart | no, 3 / 3 | – | – | the deck ends before the way does at six holes: the camera dives, the Boy hangs in black |
+| `0x17` | Bone galleries in three storeys | 3 / 8; apart | 8 to 9 of 10 (owner) | – | – | teeth of the bridges flat, ways out at the sides, the gate in the north, legs with more body |
+| `0x18` | The lair of the great insect | 0 / 2; round apart | no, 2 / 4 | – | – | the insect is a flat poster; the opening’s camera cuts off its eyes and feelers |
+| `0x5A` | A ledge above a river | 0 / 0; there | no, 3 / 4 | – | – | the front rock in the west is torn; the launch ring lies flat, `0x36` has a good one |
 | `0x41` | The jungle at the foot of a rock | 0 / 4; cliffs | no, 3 / 3 | – | – | leaves drift over the way out in the southwest and hide the gourd at 480,496; rock lies flat |
 | `0x27` | The bone yard | 0 / 14; inclines even | no, 4 / 4 | – | – | the pits’ bottoms are told as widgets |
 | `0x69` | The stepped rock temple in the jungle | 5 / 26; height cliffs even carried there | no, 4 / 5 | – | – | floors of terraces are told as decoration; hidden, slits stay |
@@ -198,7 +198,11 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 - 2026-12-30: the owner on `0x6B`: rock that fades to black is a ravine, both sides one level. Told to everybody at work; the rule for lying cliffs (S4) has to tell the two apart.
 - 2026-12-30: act 0 and seven rooms of the jungle reviewed: none works yet. What they share: thickets lie flat (O1), light too dark on tall fronts and too bright on lit signs, bushes at the lower edge sink out of the picture, plugs under hidden parts take a neighbour’s window.
 - 2026-12-30: thirteen more rooms (rocks, mire, volcano, pipes) reviewed: `0x52` works in the game’s frame, the others not. Shared: caves have no southern wall, side walls do not take the northern one’s pattern, bank and water on one level (`0x01` has it right), a widget takes its square of ground along.
+- 2026-12-30: act 1 is reviewed but for its flat picture. The owner on `0x38`, `0x17`, `0x3D` and `0x3E`: see O1 to O3.
+- 2026-12-30: `lab.mts build` had left the reconstructed C as old as the lab: `0x17` aborted at 440,545, repaired in the game since 12-28. It joins now.
 
 ## Next
 
-Reviewers walk act 0 and act 1 (reports: `out/renderer/polish/<room>.md`), beside them S4 and S5; then fixers, then fresh reviewers.
+1. Repairs in C, one after the other where they share a file: S4; thickets (O1); pipes (O3); the caves’ southern wall; what a hidden thing takes along.
+2. Fixers: act 0 and `0x17` first, then the rest of act 1 by the reports in `out/renderer/polish/<room>.md`; then fresh reviewers.
+3. Two repairs in C at once need two working copies: `out/renderer/polish/mktree.sh <name>` makes one with a build of its own.
