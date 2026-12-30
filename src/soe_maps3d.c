@@ -1452,6 +1452,16 @@ static float Raised(int x, int row)
     return s_world.cover[i] ? fmaxf(s_world.low[i], s_world.high[i]) : s_world.low[i];
 }
 
+/* The line that says that all sprites of this room lie on one sheet, NULL as everywhere else: there each stands upright on its own feet. One drawing made of many of them, a bolt
+ * of lightning from the sky to a roof, would fall apart, for the feet of its pieces lie at different depths, and some belong to nobody and stay where the flat picture has them. */
+static const M3dRough *Screen(void)
+{
+    int next = 0;
+    const M3dRough *l = NULL;
+    if (s_shown == &s_world_model && !s_world.flat) while ((l = M3dRoughOf(s_now.room, &next)) && l->kind != kRoughScreen) continue;
+    return l;
+}
+
 static void DrawSprites(const M3dCamera *camera, int w, int h)
 {
     Hang(camera->distance > 0);
@@ -1459,6 +1469,7 @@ static void DrawSprites(const M3dCamera *camera, int w, int h)
     /* Who waits behind a curtain is not seen through the slit beside it: somebody new comes into view when the game shows a first dot of him. */
     for (int i = 0; i < s_now.owners.count; i++) if (!s_stands[i].met) s_stands[i].met = GameShows(i + 1, 1);
     const int n = s_drawn_scale, extra = (s_drawn_w - 256) / 2, deep = camera->distance > 0;
+    const M3dRough *screen = deep ? Screen() : NULL;
     for (int sy = 0; sy < kLines; sy++)
         for (int sx = 0; sx < 256; sx++) {
             const int owner = s_sprites.owner[sy][sx] - 1;
@@ -1474,6 +1485,15 @@ static void DrawSprites(const M3dCamera *camera, int w, int h)
             if (!colour) continue;
             /* Colour math leaves sprites of the first four palettes alone. */
             if (s_now.veil && !s_hole.on && (!deep || s_lightable) && (s_now.colours.cgadsub & 0x10) && s_sprites.dot[sy][sx] >= 192) colour = Veiled(sx, sy, colour);
+            if (screen) {
+                const float x = (float)(sx + s_now.scroll_x), row = (float)(sy + s_now.scroll_y), up = (float)screen->v - row / 2;
+                float x0, y0, x1, y1, d;
+                /* A bolt and its sparks shine. The rest is the picture itself, as light as what is painted round it: also an orange letter's foot, which is no flame. */
+                M3dProject(camera, x, up, row + up, &x0, &y0, &d);
+                M3dProject(camera, x + 1, up - 0.5f, row + up + 0.5f, &x1, &y1, &d);      /* as near as the dot above it: they join */
+                FillBehind(camera, Round(x0), Round(y0), Round(x1), Round(y1), colour, d, 0, s_sprites.priority[sy][sx] == 3, shown, s_sprites.shines[sy][sx] && s_now.cgram[s_sprites.dot[sy][sx]] >> 10 >= 16 ? kM3dGlowing : kM3dRoom, 0, w, h);
+                continue;
+            }
             if (owner < 0) {
                 Fill((sx + extra) * n, sy * n, (sx + extra + 1) * n, (sy + 1) * n, colour, 1, kM3dUnlit, w, h);
                 continue;

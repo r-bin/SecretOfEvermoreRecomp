@@ -4,7 +4,7 @@ A dark front of pipes, plates and lit windows, a creature of metal at its top be
 
 **Shape.** The front leans with the camera's look, so that no row of it is larger than another all the way up (400 less half the row). Pipes and plates come out of it up to 13, the brighter the further; the creature is one body, 14 out; the domes are round. The sky lies 30 behind the domes. Its navy upper part, rows 0 to 96, stands at the front, for the game's name is painted on it.
 
-**Look out for.** The name, the text below it and the lightning have the size of 2D when the camera rests; a hidden piece of navy at 592,112 sets the height it rests at. The spires stand there once: the lower sheet keeps a dim copy of what stands before a nearly black sky. No lamp on the sky.
+**Look out for.** The name, the text below it and the lightning have the size of 2D when the camera rests; a hidden piece of navy at 592,112 sets the height it rests at. The spires stand there once: the lower sheet keeps a dim copy of what stands before a nearly black sky. No lamp on the sky. The lightning is made of many sprites, some of nobody: all sprites of this room lie on one sheet, as far off as the name (a line `Screen`), or the bolt breaks into pieces.
 
 <!-- facts: written from room.json by tools/renderer/rooms/pages.mts -->
 | | |

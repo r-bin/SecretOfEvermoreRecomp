@@ -1656,6 +1656,9 @@
 { 0x64, kRoughFlat, 0, 224, 336, 288, 0 },   /* the rim in the south: it stood as a stair with black holes and floor behind it */
 { 0x60, kRoughFlat, 144, 144, 208, 160, 0 },   /* the wall goes straight on behind the barrels: it stood nearer there, with a slit beside the stairs */
 { 0x60, kRoughFlat, 0, 0, 16, 272, 0 },   /* the black outside in the west lies low all along: half of it stood as a second wall with planks before it */
+{ 0x61, kRoughHeaven, 0, 0, 768, 144, 1 },   /* the sky and the logo on it: no lamp on them, the lightning lit the foot of a letter */
+{ 0x61, kRoughHeaven, 0, 144, 768, 176, 0 },   /* the same behind the towers' spires */
+{ 0x61, kRoughScreen, 0, 0, 0, 0, 400 },   /* the lightning that writes the logo is one drawing, and so is what covers the letters it has not written yet */
 { 0x5E, kRoughFlat, 32, 784, 320, 832, 24 },   /* south of the lower hall the ground is level with it: the rim stood as a stair with the floor once more behind it */
 { 0x5E, kRoughFlat, 128, 560, 176, 624, 36 },   /* the stairwell: its black was taken for rock and rose up to the ceiling */
 { 0x5E, kRoughFlat, 128, 576, 136, 624, 46 },   /* its western rail, */

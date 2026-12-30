@@ -42,7 +42,7 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 | Room | What it is | Before | Reviewed | Repaired | Works | What is left |
 |---|---|---|---|---|---|---|
 | `0x15` | The makers’ test map | 0 / 0 | – | – | – | |
-| `0x61` | A still picture | – | – | 12-30, 4 / 5 by its builder | – | the bolt of lightning breaks into pieces |
+| `0x61` | A still picture | – | – | 12-30, 4 / 5 by its builder | – | lab and towers told by other words than in the station |
 | `0x31` | The street of the first scene | 4 / 5; square carried apart | no, 3 / 3 | – | – | black corners beside the first and last house; bushes sink out of the picture; the cinema’s board is bleached |
 | `0x02` | The mansion’s front, years before | 14 / 12; square carried stands | no, 2 / 2 | – | – | the upper front half as bright as in 2D; the rail beside the cage; the house has no back |
 | `0x32` | The same street years later | 1 / 4; square stands | no, 3 / 4 | – | – | the head of the parking meter is drawn back to the wall |
@@ -85,8 +85,8 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 
 | Room | What it is | Before | Reviewed | Repaired | Works | What is left |
 |---|---|---|---|---|---|---|
-| `0x53` | A still picture | – | – | 12-30, 4 / 4 by its builder | – | a light strip in the water beside the trees |
-| `0x6A` | A still picture | – | – | 12-30, 4 / 4 by its builder | – | a thin black line across the river; wide: a bank where 2D has a black bar |
+| `0x53` | A still picture | – | – | 12-30, 4 / 4 by its builder | – | the ferns hang low; the painted mirror of the cliff lies level |
+| `0x6A` | A still picture | – | – | 12-30, 4 / 4 by its builder | – | wide: a bank where 2D has a black bar |
 | `0x0A` | The market | 1 / 43; upright apart | – | – | – | |
 | `0x08` | City square: a statue in a moat | 2 / 20; upright | – | – | – | |
 | `0x09` | The same square in a scene | 0 / 5 | – | – | – | |
@@ -202,6 +202,7 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 - 2026-12-30: `lab.mts build` had left the reconstructed C as old as the lab: `0x17` aborted at 440,545, repaired in the game since 12-28. It joins now.
 - 2026-12-30: the four still pictures are 3D: a sky, a river with its cliff and trees, the title, the waterfall. Compared with 2D frame by frame in their scenes.
 - 2026-12-30: S4 in: replays 01 and 02 as before, plain and in 3D; `flat` at most 0.34 % in eight rooms. The near wall of a ravine shows a strip of lit rock where 2D is black: still to be darkened.
+- 2026-12-30: the bolt of the title is one line again: all sprites of that picture lie on one sheet (`Screen`).
 
 ## Next
 
