@@ -2,6 +2,7 @@
 // How to work with it: .agents/skills/maps3d/SKILL.md. Everything lands in out/renderer/lab/ (ignored: pictures hold the game's art).
 //
 //   node tools/renderer/lab.mts build                        # clone of build/ once, then only src/soe_maps3d*.c, ~5 s, and what others committed since
+//        SOE_LAB_TRY='soe_room_tour.c soe_combat_rng.c': these uncommitted files of src/ too, to try them before a commit
 //   node tools/renderer/lab.mts go <room ...> --from <everscript>       # a save state in each room, through the script of a door
 //        [--wait 700]: frames after the door. A room whose enter script sends the Boy on needs fewer
 //        [--door 1]: that one of its doors, with what its script sets first. A map of several huts or caves shows the one the door names
@@ -124,7 +125,8 @@ function build(): void {
     for (const f of taken) copyFileSync(join(whole, OBJECTS, 'src', `${f}.o`), join(BUILD, OBJECTS, 'src', `${f}.o`), constants.COPYFILE_FICLONE);
     const others = late.filter(f => !taken.includes(f));
     const half = others.length ? execFileSync('git', ['diff', '--name-only', 'HEAD', '--', ...others.map(f => `src/${f}`)], { cwd: REPO, encoding: 'utf8' }).split('\n') : [];
-    old.push(...others.filter(f => !half.includes(`src/${f}`)));
+    const tried = (process.env.SOE_LAB_TRY ?? '').split(/[\s,]+/);
+    old.push(...others.filter(f => !half.includes(`src/${f}`) || tried.includes(f)));
     // After a failure the next build must not find nothing to do. Not deleted: of a file that is not the mod's only its old object says that the game links it at all.
     const again = (): void => { for (const f of old) { const o = join(BUILD, OBJECTS, 'src', `${f}.o`); if (existsSync(o)) utimesSync(o, 1, 1); } };
     // One shell runs them side by side; `wait` hides their exit codes, so each leaves a mark when it fails.

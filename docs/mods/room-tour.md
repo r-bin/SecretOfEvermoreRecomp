@@ -10,6 +10,7 @@ Cheats), off by default. Changes the game from the first press on: an ordinary p
 | Key | What it does |
 |---|---|
 | `^`, the key left of 1 (`` ` `` on a US keyboard) | The next room, party at (10, 10) in 8-pixel units. The picture says which one: *Room 11 of 127: 0x25*. After the last comes the first. With some rooms unticked it counts only the ticked ones |
+| `^`, with *Type the room's number* on | Asks *Which room? 0x__*. Type its two hex digits (number row, number pad, A to F): `4` `D` is the throne room, ticked or not. `^` again takes the question back. A number past `0x7E` is no room and it asks again |
 | Shift, held | No clip for the Boy and the Dog. (10, 10) is often inside a wall or beside the room: hold Shift and walk back in |
 
 - **Order:** act 0 to act 4: Podunk, Prehistoria, Antiqua, Gothica, Omnitopia, each as in the rooms list of the everscript extension (which has
@@ -17,6 +18,7 @@ Cheats), off by default. Changes the game from the first press on: an ordinary p
 - **Which rooms:** a checkbox for each in the launcher (Mods, *Room tour*), act by act, all ticked at first. *Whole act* off leaves out an act and
   keeps its checkboxes as they are. With nothing ticked `^` only says so.
 - **Shuffle** (off at first): a new random order each time round. Every ticked room comes once before any comes again.
+- **Type the room's number** (off at first): `^` asks for a room instead of going to the next. While it asks, the game sees no button, and the number keys of the debug overlay, the combat numbers and the 3D view do nothing.
 - **Empty rooms:** nobody is placed, no scene plays, chests are closed again, the music stays as it was. Doors work, and the room behind one is
   empty too. What the enter script would have set up is missing: a room shown in several places has its first look.
 - **B and step-on scripts** are the room's own. One that expects somebody who is not there can hang; `^` still goes on unless a text waits.
@@ -39,7 +41,7 @@ Code: [src/soe_room_tour.c](../../src/soe_room_tour.c).
   names; `tests/room-tour.test.mts` holds the manifest and `kRooms` together.
 - **Switches:** `SOE_ROOM_TOUR=0` off, `=1` on without the launcher; `SOE_ROOM_TOUR_FIRST=<n>` begins with the n-th room of the list; `SOE_ROOM_TOUR_SEED=<n>`
   makes the shuffle repeatable;
-  `SOE_ROOM_TOUR_KEYS=<first>-<last>:<n|c>,...` holds a key in a headless run (n next, c no clip, in field ticks).
+  `SOE_ROOM_TOUR_TYPE=1` asks for the number; `SOE_ROOM_TOUR_KEYS=<first>-<last>:<key>,...` holds a key in a headless run (n next, c no clip, `0` to `9` and `A` to `F` the digits, in field ticks).
 
 ## MesenCE counterpart
 
@@ -61,5 +63,6 @@ All 2026-12-23, headless, isolated copies of the build with only this mod, start
 | 2026-12-24, choices in `state.toml`: all rooms; act 0 off; only four rooms of act 0; nothing ticked | `0x15 0x61 0x31 ...`; begins at `0x38`; those four, then again; no room change |
 | 2026-12-24, act 0 shuffled, 18 presses | three rounds, each room once in each, a new order each time |
 | 2026-12-24, the launcher's page | sections, checkboxes and Shuffle as described |
+| 2026-12-30, typed: `4D`; `3D` with overlapping keys; `33`; `7F`, then `0A`; `^` twice; `4D`, then `1B`; the option off | `0x4D`; `0x3D`; `0x33`; asked again, then `0x0A`; stays; both; the next room as before |
 
 Not checked: a real keyboard and window, every step-on and B script in the empty rooms.

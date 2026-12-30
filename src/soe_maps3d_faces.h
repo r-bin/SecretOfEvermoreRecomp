@@ -12,8 +12,8 @@
  * kFaceOutline: cut out along its outline: up to three dots of the drawing (`air`) name the colours behind it, and those are air: flames before a wall, a head before its
  * seat. kFaceHole, with kFaceGone: the sheets are not drawn there at all, faces build the place. kFaceDay: it lies out of doors, seen from a hall: the
  * hall's lamps and darkness are not its own, it keeps the light it is drawn with. A flame does, too. kFaceDim: the fire before it is in its drawing
- * already, so it takes less of the lamps'. kFaceBone, kFaceAdorns, both (a widget): which part of the room it is; else soe_maps3d_parts.c tells it by its place. */
-enum { kFaceStretch = 4, kFaceStraight = 8, kFaceBars = 16, kFaceSolid = 32, kFaceAir = 64, kFaceTakes = 128, kFaceGone = 256, kFaceHollow = 512, kFaceUnseen = 768, kFaceOutline = 1024, kFaceDay = 2048, kFaceHole = 4096, kFaceDim = 8192, kFaceBone = 16384, kFaceAdorns = 32768 };
+ * already, so it takes less of the lamps'. Both, kFaceBlack: black, in any light. kFaceBone, kFaceAdorns, both (a widget): which part of the room it is; else soe_maps3d_parts.c tells it by its place. */
+enum { kFaceStretch = 4, kFaceStraight = 8, kFaceBars = 16, kFaceSolid = 32, kFaceAir = 64, kFaceTakes = 128, kFaceGone = 256, kFaceHollow = 512, kFaceUnseen = 768, kFaceOutline = 1024, kFaceDay = 2048, kFaceHole = 4096, kFaceDim = 8192, kFaceBlack = kFaceDay | kFaceDim, kFaceBone = 16384, kFaceAdorns = 32768 };
 /* Corners: x, the row of the ground below it, the height; from the upper left one round to the lower left, seen from its outside. Paint: x, y, width, height
  * in the drawing; width 0: each corner has the paint the game shows there, moved by x and y. */
 typedef struct M3dFaceSaid { uint8_t room; uint16_t how; int16_t at[4][3], paint[4], air[6]; } M3dFaceSaid;      /* air: three times x, y */

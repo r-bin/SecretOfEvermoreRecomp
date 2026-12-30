@@ -539,7 +539,11 @@ void M3dPropsStand(M3dWorld *w)
         const int bed = (y1 - 1) / kM3dNode * w->nodes_w + x / kM3dNode;
         s_flower[n].ground = w->apart && bed >= 0 && bed < w->nodes_w * w->nodes_h ? fminf(ground, w->high[bed] - 3 - (float)(s_flower[n].y1 - s_flower[n].y0)) : ground;       /* below the sheet of leaves over such a room */
     }
-    for (int n = 0; n < s_hearths; n++) s_hearth[n].ground = M3dWorldLevel(w, (int)s_hearth[n].x, (int)s_hearth[n].row);
+    for (int n = 0; n < s_hearths; n++) {
+        s_hearth[n].ground = M3dWorldLevel(w, (int)s_hearth[n].x, (int)s_hearth[n].row);
+        /* With no ground where it shines it is a picture on a wall (the portrait of 0x4D): that does not smoke. */
+        if (s_hearth[n].id >> 20 == 2 && GroundAt(w, (int)s_hearth[n].x, (int)s_hearth[n].row) < s_hearth[n].ground - 60) s_hearth[n].strength = 0;
+    }
 }
 
 int M3dHearths(const M3dHearth **out) { *out = s_hearth; return s_hearths; }

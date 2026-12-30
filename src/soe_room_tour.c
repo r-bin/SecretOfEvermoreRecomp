@@ -3,7 +3,8 @@
  * "Room tour" feature is on, and the game is untouched until the first press.
  *
  * The ^ key (left of 1) goes to the next of the ticked rooms at (10, 10), all 127 unless some are unticked, in the
- * order one plays them or shuffled; Shift held is no clip.
+ * order one plays them or shuffled; Shift held is no clip. With the option "Type the room's number" it asks for the two hex
+ * digits of a room instead and goes there, ticked or not.
  *
  * The way there is a script of the mod's own in a script slot: fade out, free the party, load the room. From the first
  * press on every room's enter script is the one the ROM's own end with: the standard fade-in (global script 0x36,
@@ -12,8 +13,9 @@
  * the ROM changes; it is put back when the game is reset or a save state is loaded.
  *
  * SOE_ROOM_TOUR=0 switches it off, =1 on without the launcher. SOE_ROOM_TOUR_KEYS=<first>-<last>:<n|c>,... holds a key
- * in a run without a keyboard: n next room, c no clip, in field ticks since the start. SOE_ROOM_TOUR_FIRST=<n> begins with the
- * n-th room of the list; SOE_ROOM_TOUR_SEED=<n> makes the shuffle repeatable.
+ * in a run without a keyboard: n next room, c no clip, 0 to 9 and A to F the digits, in field ticks since the start. SOE_ROOM_TOUR_FIRST=<n> begins with the
+ * n-th room of the list; SOE_ROOM_TOUR_SEED=<n> makes the shuffle repeatable; SOE_ROOM_TOUR_TYPE=1 asks for the number whatever
+ * the launcher says.
  */
 #include "soe_room_tour.h"
 
@@ -55,7 +57,9 @@ enum {
     kPassRunning = 0x1436,                        /* a script pass is open: a text box waits inside it */
     kEnterScripts = 0x12801B, kEnterSize = 5,     /* $92:801B: a packed script pointer and an unused word per room */
     kFadeInScript = 0x005E7B,                     /* packed $92:DE7B: call_id(0x36), end */
+    kPressed = 0x0104, kHeld = 0x0EC6,            /* the first pad: buttons not yet acted on, and all that are down */
     kFadeOut = 0x27, kSleep = 0xA7, kUnfreezeParty = 0xC1, kLoadMap = 0x22, kFadeTicks = 16,
+    kAskedFor = 20000,                            /* ms the question stays */
 };
 _Static_assert(sizeof kRooms == 127, "every room once");
 static const uint8_t kActRooms[] = { 6, 28, 40, 41, 12 };   /* how many of kRooms each act has */
@@ -70,6 +74,9 @@ static struct {
     uint32_t random;
     int position;                       /* rooms of the list visited, 0 to count */
     int key_next;
+    unsigned digits;                    /* the typed ones that were down a moment ago, a bit each */
+    int by_number, typing;              /* the option; 1: it asks for the first digit, 2: for the second */
+    int digit, room, last_down;         /* the first one; the room asked for; its last digit is still down */
     uint32_t ticks, own_ticks;
     uint8_t clip_before[2];             /* the flag as the game had it when Shift went down */
     uint8_t enter[kRoomCount][3];       /* the ROM's own pointers while ours are in place */
@@ -104,7 +111,7 @@ static void NoticeOtherGame(void)
     memcpy(&ticks, &g_ram[kFieldTicks], sizeof ticks);
     const int32_t step = (int32_t)(ticks - s_tour.ticks);
     s_tour.ticks = ticks;
-    if (step < -8 || step > 8) { GiveRoomsBack(); s_tour.wanted = 0; }
+    if (step < -8 || step > 8) { GiveRoomsBack(); s_tour.wanted = s_tour.typing = 0; }
 }
 
 static uint32_t Random(uint32_t below)
@@ -126,22 +133,33 @@ static void Shuffle(void)
     if (n > 1 && list[0] == last) { list[0] = list[n - 1]; list[n - 1] = (uint8_t)last; }
 }
 
-static void NextRoom(void)
+/* The script that leads into a room. 0: no script slot is free. */
+static int GoTo(uint8_t room)
 {
-    if (!s_tour.count) { snes_osd_push("Room tour: no room is ticked", 0); s_tour.wanted = 0; return; }
     const uint32_t slot = SoeStartScript(0);
-    if (!slot) return;                                  /* still wanted: the next tick tries again */
-    if (s_tour.position == s_tour.count) { s_tour.position = 0; if (s_tour.shuffle) Shuffle(); }
-    const uint8_t room = s_tour.list[s_tour.position];
+    if (!slot) return 0;
     const uint8_t script[] = { kFadeOut, kSleep, kFadeTicks, kUnfreezeParty, kLoadMap, kX, kY, room, 0 };
     const uint32_t at = slot + kScriptLocals;
     memcpy(&g_ram[at], script, sizeof script);
     g_ram[slot] = (uint8_t)at; g_ram[slot + 1] = (uint8_t)(at >> 8); g_ram[slot + 2] = 0x7E;
     EmptyRooms();
-    s_tour.position++;
-    s_tour.wanted = 0;
+    return 1;
+}
+
+static void NextRoom(void)
+{
     char say[48];
-    snprintf(say, sizeof say, "Room %d of %d: 0x%02X", s_tour.position, s_tour.count, room);
+    if (s_tour.by_number) {
+        if (!GoTo((uint8_t)s_tour.room)) return;        /* still wanted: the next tick tries again */
+        snprintf(say, sizeof say, "Room 0x%02X", s_tour.room);
+    } else {
+        if (!s_tour.count) { snes_osd_push("Room tour: no room is ticked", 0); s_tour.wanted = 0; return; }
+        if (s_tour.position == s_tour.count) { s_tour.position = 0; if (s_tour.shuffle) Shuffle(); }
+        if (!GoTo(s_tour.list[s_tour.position])) return;
+        s_tour.position++;
+        snprintf(say, sizeof say, "Room %d of %d: 0x%02X", s_tour.position, s_tour.count, s_tour.list[s_tour.position - 1]);
+    }
+    s_tour.wanted = 0;
     snes_osd_push(say, 0);
 }
 
@@ -167,6 +185,56 @@ static int TestKey(char key)
     return 0;
 }
 
+/* ---- the room's number, typed ---- */
+
+/* The digits that are down, a bit each. By the key's letter: on every keyboard the A is where it says A. */
+static unsigned DigitsDown(const uint8_t *keyboard)
+{
+    unsigned down = 0;
+    for (int d = 0; d < 16; d++) {
+        const int key = snesrecomp_sdl_scancode_from_key(d < 10 ? '0' + d : 'a' + d - 10), row = d ? SDL_SCANCODE_1 + d - 1 : SDL_SCANCODE_0, pad = d ? SDL_SCANCODE_KP_1 + d - 1 : SDL_SCANCODE_KP_0;
+        if (keyboard && ((key > 0 && keyboard[key]) || (d < 10 && (keyboard[row] || keyboard[pad])))) down |= 1u << d;
+        if (TestKey("0123456789ABCDEF"[d])) down |= 1u << d;
+    }
+    return down;
+}
+
+static void Ask(void)
+{
+    char say[32];
+    if (s_tour.typing == 1) snprintf(say, sizeof say, "Which room? 0x__");
+    else snprintf(say, sizeof say, "Which room? 0x%X_", s_tour.digit);
+    snes_osd_push(say, kAskedFor);
+}
+
+/* While it asks, the digits are digits: the game sees no button, and the other mods with keys ask SoeRoomTourTyping. */
+static void Type(const uint8_t *keyboard, int asked)
+{
+    const unsigned down = DigitsDown(keyboard), fresh = down & ~s_tour.digits;
+    int pressed = 0;
+    while (pressed < 16 && !(fresh >> pressed & 1)) pressed++;
+    s_tour.digits = down;
+    s_tour.last_down = s_tour.last_down && down;
+    if (asked) {
+        s_tour.typing = !s_tour.typing;
+        if (s_tour.typing) Ask(); else snes_osd_push("Room tour: stays here", 0);
+        return;
+    }
+    if (!s_tour.typing) return;
+    memset(&g_ram[kPressed], 0, 2), memset(&g_ram[kHeld], 0, 2);
+    if (pressed == 16) return;
+    if (s_tour.typing == 1) { s_tour.digit = pressed, s_tour.typing = 2; Ask(); return; }
+    s_tour.room = s_tour.digit * 16 + pressed;
+    if (s_tour.room < kRoomCount) { s_tour.wanted = s_tour.last_down = 1, s_tour.typing = 0; return; }
+    char say[48];
+    snprintf(say, sizeof say, "0x%02X is no room, the last is 0x%02X", s_tour.room, kRoomCount - 1);
+    snes_osd_push(say, kAskedFor);
+    s_tour.typing = 1;
+}
+
+/* Also for a moment after the last digit, which is still down then. */
+int SoeRoomTourTyping(void) { return s_on && (s_tour.typing || (s_tour.by_number && s_tour.wanted) || s_tour.last_down); }
+
 static void ModActivate(void);
 
 void SoeRoomTourFieldFrame(void)
@@ -183,8 +251,10 @@ void SoeRoomTourFieldFrame(void)
     const uint8_t *keyboard = snesrecomp_sdl_get_keyboard_state();
     const int next = (keyboard && keyboard[SDL_SCANCODE_GRAVE]) || TestKey('n');
     const int shift = (keyboard && (keyboard[SDL_SCANCODE_LSHIFT] || keyboard[SDL_SCANCODE_RSHIFT])) || TestKey('c');
-    if (next && !s_tour.key_next) s_tour.wanted = 1;
+    const int pressed = next && !s_tour.key_next;
     s_tour.key_next = next;
+    if (s_tour.by_number) Type(keyboard, pressed);
+    else if (pressed) s_tour.wanted = 1;
     HoldNoClip(shift);
     if (s_tour.wanted && !g_ram[kPassRunning]) NextRoom();
 }
@@ -218,6 +288,7 @@ static void ReadList(void)
     }
     const char *seed = getenv("SOE_ROOM_TOUR_SEED");
     s_tour.random = (seed ? (uint32_t)strtoul(seed, NULL, 0) : (uint32_t)time(NULL)) * 2654435761u | 1;
+    s_tour.by_number = Ticked("by_number", 0) || getenv("SOE_ROOM_TOUR_TYPE");
     s_tour.shuffle = Ticked("shuffle", 0);
     if (s_tour.shuffle) Shuffle();
 }

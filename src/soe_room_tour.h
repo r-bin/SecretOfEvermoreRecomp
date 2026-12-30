@@ -5,4 +5,7 @@
 /* Once per field tick, at $8E:E45C, before the mods that hold no clip themselves. Nothing while the feature is off. */
 void SoeRoomTourFieldFrame(void);
 
+/* It asks for a room's number just now: digits and A to F are not for other mods. */
+int SoeRoomTourTyping(void);
+
 #endif

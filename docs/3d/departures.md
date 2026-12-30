@@ -12,6 +12,8 @@ wished by the owner on 2026-12-30. Who adds something that 2D does not show writ
 | `0x1E` | The bench of bricks in the southwest and the southeast corner | Added | the owner's wish; the drawing shows it in the north only |
 | `0x1E` | The armour in the south stands on the ground, where the wall mostly hides it | Replaced | drawn, it would hang in the wall |
 | `0x4D` | The arches painted into the floor are gone, the floor mirrors what stands in the hall | Replaced | owner |
+| `0x4D` | Left and right of the red curtain plain black goes on as far as one sees, and over the hall | Added | owner: one looks in from under a canopy |
+| `0x4D` | The railings of the balconies are rows of cubes with openings, their top seen from above | Replaced | owner; the drawing shows top and front in one tile |
 | `0x4D` | The town goes on behind every arch and beyond the last one | Added | from the side one looked past its end |
 | `0x1D` | Two fences, one near and one far, and several rows of flames, where one picture shows all in one place | Replaced | the depth of the trench |
 | `0x1D` | The bricks of the trench behind fire and fence | Added | the hidden part of a wall that is drawn |

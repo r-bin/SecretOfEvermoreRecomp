@@ -122,7 +122,8 @@ The floor has to be level there; steps and what stands on it are left out by the
 
 **How it works** (`src/soe_maps3d_mirror.c`). The camera looks down at 45 degrees on things that face it, so whatever the floor gives back is in the finished picture already. From each dot of the floor the look is
 followed on under it, turned upside down, through the picture's depth, until it meets something; that dot is added. So walls, pillars, torches with their light, things and people are in it at the right place, and
-none of them had to be told. From 28 pixels of height on the image fades, at 80 it is gone.
+none of them had to be told. From 88 pixels of height on the image fades, at 108 it is gone: the whole arch is in the floor, as in the game's paint (owner, 2026-12-30).
+What the look passes *behind* is no hit: it goes under an arch, and the stones above it are then nearer than it is. Counted as met they were combs under every curve (`kThin`, `past`).
 
 - **What lies past the picture's edge** (the top of a wall whose foot one sees) comes from a second drawing at the game's own size with a rim round it, as bright as the lit picture is at that edge. It is drawn again only
   while the camera moves, else every fourth frame.

@@ -45,6 +45,7 @@
  */
 #include "soe_debug_overlay.h"
 #include "soe_anim_walk.h"
+#include "soe_room_tour.h"
 #include "soe_widescreen.h"
 #include "snes_osd.h"
 
@@ -699,7 +700,7 @@ static void Hotkeys(void)
                                   SDL_SCANCODE_6, SDL_SCANCODE_7, SDL_SCANCODE_8, SDL_SCANCODE_0 };
     const uint8_t *keyboard = snesrecomp_sdl_get_keyboard_state();
     unsigned keys = 0;
-    for (int i = 0; keyboard && i < 9; i++)
+    for (int i = 0; keyboard && i < 9 && !SoeRoomTourTyping(); i++)
         if (keyboard[kKeys[i]] && !keyboard[SDL_SCANCODE_LSHIFT] && !keyboard[SDL_SCANCODE_RSHIFT]) keys |= 1u << i;   /* Shift: 3D debugging */
     const unsigned pressed = keys & ~s_prev_keys;
     s_prev_keys = keys;

@@ -54,6 +54,7 @@
 #include "soe_maps3d_water.h"
 #include "soe_maps3d_weather.h"
 #include "soe_maps3d_world.h"
+#include "soe_room_tour.h"
 
 #define kModPackage "soe.enhancement.maps3d"
 #define kModFeature "maps3d"
@@ -272,7 +273,7 @@ static unsigned KeysDown(unsigned number)
     unsigned keys = 0;
     /* While another debugging mod has the number keys, or 9, ours need Shift. */
     const int shift = keyboard && (keyboard[SDL_SCANCODE_LSHIFT] || keyboard[SDL_SCANCODE_RSHIFT]);
-    for (int i = 0; keyboard && i < kDebugKeys; i++)
+    for (int i = 0; keyboard && i < kDebugKeys && !SoeRoomTourTyping(); i++)
         if (keyboard[kKeys[i]] && (shift || !(i == kKeyWeather ? SoeCombatRngOn() : SoeDebugOn()))) keys |= 1u << i;
     for (const char *p = getenv("SOE_MAPS3D_KEYS"); p && *p; p = strchr(p, ',') ? strchr(p, ',') + 1 : NULL) {
         unsigned frame, key;

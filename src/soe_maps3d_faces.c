@@ -330,7 +330,7 @@ void M3dFacesModel(const M3dWorld *w, M3dModel *m, int texture)
                     }
                     /* At its very edge a face would show a line of its neighbour in the sheet. */
                     u = M3dClamp(u, kEdge, (float)f->w - kEdge), r = M3dClamp(r, kEdge, (float)f->h - kEdge);
-                    v[k] = (M3dVertex){ at[0], at[2], at[1], u + (float)f->u, r + (float)f->v, d->how & kFaceDim ? kDim : 1 };
+                    v[k] = (M3dVertex){ at[0], at[2], at[1], u + (float)f->u, r + (float)f->v, (d->how & kFaceBlack) == kFaceBlack ? 0 : d->how & kFaceDim ? kDim : 1 };
                 }
                 M3dQuad(m, v[0], v[1], v[2], v[3]);
             }

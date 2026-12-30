@@ -32,6 +32,7 @@
  */
 #include "soe_combat_rng.h"
 #include "soe_anim_walk.h"
+#include "soe_room_tour.h"
 #include "soe_widescreen.h"
 #include "snes_osd.h"
 
@@ -500,7 +501,7 @@ int SoeCombatRngOn(void) { return Enabled(); }
 static void Hotkey(void)
 {
     const uint8_t *keyboard = snesrecomp_sdl_get_keyboard_state();
-    const unsigned keys = keyboard && keyboard[SDL_SCANCODE_9] && !keyboard[SDL_SCANCODE_LSHIFT] && !keyboard[SDL_SCANCODE_RSHIFT];      /* Shift: 3D debugging */
+    const unsigned keys = keyboard && !SoeRoomTourTyping() && keyboard[SDL_SCANCODE_9] && !keyboard[SDL_SCANCODE_LSHIFT] && !keyboard[SDL_SCANCODE_RSHIFT];      /* Shift: 3D debugging */
     if (keys && !s_prev_keys) {
         static const char *const kNames[3] = { "Combat RNG: off", "Combat RNG: short", "Combat RNG: detailed" };
         const int mode = s_hotkey_mode >= 0 ? s_hotkey_mode : ConfiguredMode();

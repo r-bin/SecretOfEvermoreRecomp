@@ -94,7 +94,7 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 | `0x1D` | The arena | 5 / 22; apart | pillars good (owner) | 12-30, all points of the owner | – | the owner’s verdict; a pillar broken by a script differs by some 370 dots; a hidden fence still throws its shadow on the wall |
 | `0x4C` | The gate court with six stone beasts | 2 / 11; upright carried | – | – | – | |
 | `0x0B` | The palace’s front with two pools | 5 / 27; upright carried | – | – | – | |
-| `0x4D` | The throne room | 17 / 20; upright square height carried | no (owner) | 12-30 | – | banners hang inside, the town fills every arch, the floor mirrors by itself, curtains in the foreground; waits for the owner. Left: the lower floor does not mirror |
+| `0x4D` | The throne room | 17 / 20; upright square height carried | no (owner) | 12-30 | – | banners hang inside, the town fills every arch, the floor mirrors by itself, curtains in the foreground. Second look (owner, 12-30): *really good*; drapes go on in black, the whole arch in the floor, railings as cubes, no smoke from the portrait: done, waits for a third look. Left: the lower floor does not mirror |
 | `0x3A` | A court with a launch ring | 0 / 2; upright | – | – | – | |
 | `0x0C` | An inn and a store, two houses on one map | 12 / 23; apart | – | – | – | |
 | `0x1C` | A court with a colonnade and a fountain | 4 / 21 | – | – | – | |

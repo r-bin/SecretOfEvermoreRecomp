@@ -12,6 +12,10 @@ One section per release, newest first; the release page shows it. `VERSION` name
   turquoise with the ground, the tiles and the collision beneath, or hides it. The keys for decoration (3) and widgets (4) go by what each drawing is: the foot of a wall and stairs stay, carpets, flowers, gourds and huts go and leave plain ground.
 - **3D maps: the jungle has depth.** A thicket is a cushion of leaves now, on the bank of roots that is drawn at its foot, and as high as it is broad. Great ferns, fans of leaves, broad-leaved bushes and the weeds one can cut stand out of it like the flowers do,
   and the stripes below the flowers are gone (`0x38` and every room with the same plants).
+- **Room tour: type the room's number.** With the new option on, `^` asks for a room: its two hex digits take you there, ticked or not.
+- **3D maps: the throne room.** The floor mirrors what stands in the hall, up to the top of the arches; the red curtain hangs in the foreground and goes on in black on both sides; banners hang inside, balconies have railings with depth, and the town goes on behind
+  every arch (`0x4D`).
+- **3D maps: the desert's false shadows are gone.** A tuft of dry grass beside another one threw a shadow far away from itself (`0x1B`, `0x05`).
 - **3D maps: flowers underfoot, leaves overhead.** The tiny flowers in the moss of the jungle, the swamp and the dark wood stand over the grass, stir in the wind and give way to whoever walks through them; trodden on, they lie flat for a while.
   The roof of leaves hangs lower, so a clearing stays open where 2D shows it (`0x41`, `0x38`, `0x5B`).
 - **3D maps: the arena's fire has depth.** The trench round the ring goes down between brick walls; one fence stands close to the ring and one far at the back, and the flames burn in rows between them. The fire is the brightest light of the room: fence, pillars,

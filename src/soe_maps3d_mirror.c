@@ -13,8 +13,9 @@
 #include <stdlib.h>
 #include <string.h>
 
-enum { kMost = 8 /* lines a room */, kSide = 40, kOver = 80 /* game pixels round the picture */, kBlock = 16, kStep = 4 /* pixels of height */, kClear = 28, kReach = 80 /* from that height on the image fades, and nothing higher is mirrored */, kHalves = 5, kOld = 4 /* frames */ };
+enum { kMost = 8 /* lines a room */, kSide = 40, kOver = 80 /* game pixels round the picture */, kBlock = 16, kStep = 4 /* pixels of height */, kClear = 88, kReach = 108 /* from that height on the image fades, and nothing higher is mirrored: an arch is 96 high */, kHalves = 5, kOld = 4 /* frames */ };
 #define kThick 13.0f             /* what is so far behind something is hidden by it, not in it. One step comes 8 nearer to a wall, and a sprite is a stair of dots */
+#define kThin 3.0f               /* where it meets something it is no further behind that */
 #define kLevel 1.5f              /* so far from the floor's height a dot is still the floor */
 
 static struct { int room, lines, plain; M3dRough line[kMost]; } s = { .room = -1 };
@@ -143,15 +144,24 @@ static int Meets(const Mirror *q, int sx, int sy, float a, float b, float *x, fl
     const float qx = ((float)sx + 0.5f - c->half_w) / c->scale, qy = ((float)sy + 0.5f - c->half_h) / c->scale, D = c->distance, n = 1 / (1 + qy / D);
     const float p = qx * (D - b) / D, dp = 2 * qx / D * n, dz = -(1 - qy / D) * n;
     /* Step by step, and then back and forth in halves of a step to the very place. */
-    float up = kStep, step = kStep;
+    float up = kStep, step = kStep, from = 0, deep = 0;
+    int past = 0;
     for (int halves = 0; up <= kReach;) {
         const float bt = b + up * (1 + dz), size = c->scale * D / (D - bt), mx = c->half_w + size * (p + up * dp), my = c->half_h + size * (a + up * (dz - 1));
         const float behind = D - bt - DepthAt(q, M3dFloor(mx), M3dFloor(my));
         if (my < (float)(-kOver * q->scale)) return 0;
         const int in = behind >= 0 && behind < kThick;
-        if (in) *high = up, *x = mx, *y = my;
+        /* It went under an arch and is behind the stones now: until it comes out above them it meets nothing. */
+        if (past && in) { up += step; continue; }
+        past = 0;
+        if (in) *high = up, *x = mx, *y = my, deep = behind;
         if (in || halves) {
-            if (halves++ == kHalves) return 1;
+            if (!halves) from = up;
+            if (halves++ == kHalves) {
+                if (deep < kThin) return 1;
+                halves = 0, past = 1, step = kStep, up = from + kStep;
+                continue;
+            }
             step /= 2, up += in ? -step : step;
         } else up += step;
     }
