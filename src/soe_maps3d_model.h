@@ -126,6 +126,8 @@ int M3dLookAt(const M3dModel *m, const M3dCamera *c, int w, int h);
 void M3dSeen(int texture, uint8_t *cell, int cells_w, int cells_h);
 void M3dDraw(int lit, uint32_t back, uint32_t *out, float *depth);
 void M3dDrawRows(int lit, uint32_t back, uint32_t *out, float *depth, int from, int to);      /* only these rows of it; the others stay as they are */
+/* Left and right of the room, `wide` pixels of map, a wide picture goes over into black: upright, where the 2D picture has its black bars. */
+void M3dBars(const M3dCamera *c, float wide, uint32_t *px, int w, int h);
 
 /* ---- shapes ---- */
 

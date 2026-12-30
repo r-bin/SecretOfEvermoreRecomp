@@ -2042,6 +2042,7 @@ void SoeMaps3dEndFrame(uint8_t *field, unsigned number)
         Took(kTimeModel);
     }
     M3dDraw(distance > 0 && (s_shown == &s_model || s_world.terraces), s_back, s_window, s_depth);
+    if (distance > 0 && s_shown == &s_world_model && !s_world.flat && !M3dEndlessOf(s_world.room)) M3dBars(&camera, (float)s_world.w, s_window, w, h);
     memset(s_id, kM3dRoom, (size_t)w * (size_t)h);
     const int bones = View() == kM3dBones, painted = !bones && s_world.view != kM3dShape;
     if (bones) DrawBones(&camera, w, h);

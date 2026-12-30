@@ -2076,17 +2076,21 @@ static float RoofOver(const M3dWorld *w, int x, int y)
     return h;
 }
 
-/* A shifted sheet is not on the ground's grid: every node of the view gets its square, and empty dots leave holes. */
+/* A shifted sheet is not on the ground's grid: every node of the view gets its square, and empty dots leave holes. Past the room's western and eastern border
+ * it goes on mirrored, as the ground does (Border): it hangs higher than the ground, and beside it one looked into the black. */
 static void Overhead(const M3dWorld *w, M3dModel *m, int texture)
 {
-    float row[2][kMaxSide + 1];
+    enum { kPast = 96 };         /* pixels */
+    float row[2][kMaxSide + 1 + 2 * kPast / 16];
+    const int from = w->x <= 0 && !w->flat ? w->x - kPast : w->x, to = w->x + w->view_w + (w->x + w->view_w >= w->w && !w->flat ? kPast : 0);
     M3dBeginMesh(m, texture, 0);
     for (int y = w->y, k = 0; y <= w->y + w->view_h; y += 16, k ^= 1) {
-        for (int x = w->x, i = 0; x <= w->x + w->view_w; x += 16, i++) row[k][i] = RoofOver(w, x, y);
-        for (int x = w->x, i = 0; y > w->y && x < w->x + w->view_w; x += 16, i++) {
+        for (int x = from, i = 0; x <= to; x += 16, i++) row[k][i] = RoofOver(w, x, y);
+        for (int x = from, i = 0; y > w->y && x < to; x += 16, i++) {
             const float x0 = (float)x, y0 = (float)(y - 16), x1 = (float)(x + 16), y1 = (float)y, *a = row[k ^ 1] + i, *b = row[k] + i;
-            M3dQuad(m, (M3dVertex){ x0, a[0], y0 + a[0], x0, y0, 1 }, (M3dVertex){ x1, a[1], y0 + a[1], x1, y0, 1 },
-                    (M3dVertex){ x1, b[1], y1 + b[1], x1, y1, 1 }, (M3dVertex){ x0, b[0], y1 + b[0], x0, y1, 1 });
+            const float u0 = x < 0 ? -x0 : x >= w->w ? 2 * (float)w->w - x0 : x0, u1 = x < 0 ? -x1 : x >= w->w ? 2 * (float)w->w - x1 : x1;
+            M3dQuad(m, (M3dVertex){ x0, a[0], y0 + a[0], u0, y0, 1 }, (M3dVertex){ x1, a[1], y0 + a[1], u1, y0, 1 },
+                    (M3dVertex){ x1, b[1], y1 + b[1], u1, y1, 1 }, (M3dVertex){ x0, b[0], y1 + b[0], u0, y1, 1 });
         }
     }
 }
@@ -2788,7 +2792,7 @@ static void Border(const M3dWorld *w, M3dModel *m, int texture, const float *hei
     const int gw = w->nodes_w, a = w->west, b = w->east, top = w->north, end = w->nodes_h;
     const int x0 = w->x / kM3dNode, x1 = (w->x + w->view_w) / kM3dNode, y0 = w->y / kM3dNode, y1 = (w->y + w->view_h) / kM3dNode;
     const int west = x0 <= a, east = x1 >= b, north = y0 <= top, south = y1 >= end;
-    if (w->flat || w->apart || x1 - x0 <= 2 * kPast || y1 - y0 <= 2 * kPast) return;
+    if (w->flat || (w->apart && only) || x1 - x0 <= 2 * kPast || y1 - y0 <= 2 * kPast) return;      /* a layer that drifts has its own: Overhead */
     M3dBeginMesh(m, texture, 0);
     for (int gy = north ? top - kPast : y0; gy < (south ? end + kPast : y1); gy++)
         for (int gx = west ? a - kPast : x0; gx < (east ? b + kPast : x1); gx++) {

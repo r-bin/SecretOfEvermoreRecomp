@@ -360,3 +360,37 @@ void M3dDrawRows(int lit, uint32_t back, uint32_t *out, float *depth, int from, 
 }
 
 void M3dDraw(int lit, uint32_t back, uint32_t *out, float *depth) { M3dDrawRows(lit, back, out, depth, 0, s_picture.h); }
+
+/* ---- the black beside the room ---- */
+
+typedef struct Bars { uint32_t *px; int w, h, left, right; uint16_t part[4096]; } Bars;
+
+static void Darken(int band, int bands, void *data)
+{
+    const Bars *b = data;
+    for (int y = b->h * band / bands; y < b->h * (band + 1) / bands; y++) {
+        uint32_t *row = b->px + (size_t)y * (size_t)b->w;
+        for (int x = 0; x < b->w; x++) {
+            if (x == b->left) x = b->right;
+            if (x >= b->w) break;
+            const uint32_t k = b->part[x], c = row[x];
+            row[x] = (c & 0xFF000000u) | (((c & 0xFF00FF) * k >> 8) & 0xFF00FF) | (((c & 0x00FF00) * k >> 8) & 0x00FF00);
+        }
+    }
+}
+
+void M3dBars(const M3dCamera *c, float wide, uint32_t *px, int w, int h)
+{
+    enum { kFade = 56 };         /* pixels of map: what stands near the camera is larger, and reaches over the line */
+    static Bars b;
+    const float from = c->half_w - c->x * c->scale, to = from + wide * c->scale, fade = kFade * c->scale;
+    if (w > (int)(sizeof b.part / sizeof *b.part) || (from <= 0 && to >= (float)w)) return;
+    b.px = px, b.w = w, b.h = h, b.left = 0, b.right = w;
+    for (int x = 0; x < w; x++) {
+        const float past = M3dMost(from - (float)x, (float)x - to) / fade, t = M3dClamp(1 - past, 0, 1);
+        b.part[x] = (uint16_t)(256 * t * t * (3 - 2 * t));
+        if (past > 0 && (float)x < from) b.left = x + 1;
+        if (past > 0 && (float)x > to && b.right > x) b.right = x;
+    }
+    M3dParallel(Darken, &b);
+}
