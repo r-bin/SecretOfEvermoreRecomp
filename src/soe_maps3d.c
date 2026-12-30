@@ -42,6 +42,7 @@
 #include "soe_maps3d_lava.h"
 #include "soe_maps3d_light.h"
 #include "soe_maps3d_beam.h"
+#include "soe_maps3d_mirror.h"
 #include "soe_combat_rng.h"
 #include "soe_maps3d_bones.h"
 #include "soe_maps3d_parts.h"
@@ -1855,6 +1856,8 @@ void SoeMaps3dEndFrame(uint8_t *field, unsigned number)
     if (Bare()) { if (painted) BurnOut(w, h); return; }
     Took(kTimeSprites);
     if (s_lightable && painted) LightUp(&camera, w, h);
+    const int deep = distance > 0 && (s_shown == &s_model || s_world.terraces);
+    if (s_shown == &s_world_model && !s_world.flat && painted) M3dMirrorDraw(&s_world, s_shown, &camera, deep, s_window, s_depth, s_id, w, h, s_drawn_scale);
     size_t dots = (size_t)w * (size_t)h;
     M3dParallel(Opaque, &dots);
     if (s_world.smoke && painted && s_world.room == s_now.room) DrawSmoke(&camera, w, h);

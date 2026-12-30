@@ -2,21 +2,28 @@
   "says": "The throne room",
   "biome": "indoor",
   "tags": ["hall","stairs","columns","parallax"],
-  "walls": [140,120],
-  "floors": [0,24,36],
+  "walls": [120,136],
+  "floors": [0,24],
   "widgets": [
     {"what":"throne","at":[[368,70,48,80]]},
-    {"what":"clay pot on a stand","at":[[464,80,48,24]]}
+    {"what":"clay pot on a stand","at":[[464,80,48,24]]},
+    {"what":"pillar with a torch","at":[[48,0,16,112],[144,0,16,112],[240,0,16,112],[336,0,16,112],[448,0,16,112],[512,0,16,112]]},
+    {"what":"pillar","at":[[432,0,16,112],[528,0,16,112]]}
   ],
   "decoration": [
-    {"what":"curtains"},
-    {"what":"carpet"},
-    {"what":"reflections on the floor"}
+    {"what":"two halves of a red curtain in the foreground"},
+    {"what":"torn banner","at":[[192,0,32,32],[384,0,32,32]]},
+    {"what":"drape on the double pillars"},
+    {"what":"carpet","at":[[464,104,48,72],[368,160,48,112]]}
   ],
   "parts": [
-    {"is":"widget","at":[[368,70,48,80],[464,80,48,24]],"why":"nobody gets to them, so the collision cannot tell"}
+    {"is":"bone","at":[[0,192,608,32]],"why":"the three steps are the room"},
+    {"is":"widget","at":[[368,70,48,80],[464,80,48,24]],"why":"nobody gets to them, so the collision cannot tell"},
+    {"is":"decoration","at":[[464,104,48,72],[368,160,48,112]],"why":"the carpets"}
   ],
   "except": [
-    {"rule":"stands","why":"a place for scenes: the map has no red tiles under the throne and the pots"}
+    {"rule":"stands","why":"a place for scenes: the map has no red tiles under the throne and the pots"},
+    {"rule":"upright","why":"the town far below the balconies is a slope that faces the eye, larger than all walls of the hall together"},
+    {"rule":"height","why":"the same slope: most of what is measured as a wall's end is the town"}
   ]
 }

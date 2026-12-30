@@ -119,12 +119,14 @@ int M3dShapeBack(int room, int *next, float v[6]);
  * Ground on which a fire burns all along: a wide soft warmth lies round it, v hundredths strong, 0 as 1 (soe_maps3d_lava.c).
  * One turn of a ground that repeats (soe_maps3d_endless.c): from the v-th turn to the north on the map's own north lies behind it; `colours`: how many cells wide the world is made.
  * A picture that faces the camera, not a room one walks in: all sprites lie on it as one sheet, a dot of row r so high: v - r / 2 (DrawSprites). For the whole room.
+ * A level floor that mirrors, v hundredths strong (soe_maps3d_mirror.c); 0: a carpet on it, which does not. `colours` 1: BG1 has a mirror image
+ * painted there: it goes, and the shade that lies on the rest of the floor lies there too.
  * `colours`: the line speaks only of cells painted with these palettes, bit 0 the first; 0: of all. */
 enum { kRoughTall, kRoughDrop, kRoughLow, kRoughFace, kRoughPicture, kRoughSky, kRoughSparks, kRoughFlat,
        kRoughCliff, kRoughLevel, kRoughRamp, kRoughRampEast, kRoughRampWest, kRoughGrass, kRoughRock, kRoughThing, kRoughRampNorthWest, kRoughRampNorthEast,
        kRoughPipe, kRoughFoot, kRoughTar, kRoughPost, kRoughPlane, kRoughShade, kRoughPit, kRoughHall, kRoughSide, kRoughCut, kRoughEdge, kRoughGap, kRoughWindow, kRoughBlock, kRoughCard, kRoughBody, kRoughGrate, kRoughWell, kRoughTube,
        kRoughGiant, kRoughShell, kRoughLeg, kRoughLimb,
-       kRoughShine, kRoughBeam, kRoughAcid, kRoughTree, kRoughHeaven, kRoughLit, kRoughSlit, kRoughBall, kRoughRod, kRoughSlab, kRoughBlaze, kRoughEndless, kRoughScreen };      /* soe_maps3d_body.c */
+       kRoughShine, kRoughBeam, kRoughAcid, kRoughTree, kRoughHeaven, kRoughLit, kRoughSlit, kRoughBall, kRoughRod, kRoughSlab, kRoughBlaze, kRoughEndless, kRoughScreen, kRoughMirror };      /* soe_maps3d_body.c */
 typedef struct M3dRough { uint8_t room, kind; int16_t x0, y0, x1, y1, v; uint8_t colours; } M3dRough;
 const M3dRough *M3dRoughOf(int room, int *next);      /* the next line of this room after *next (start at 0), or NULL */
 

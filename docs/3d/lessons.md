@@ -186,6 +186,9 @@ nothing to do with it. Found by a build with `-fsanitize=address`; then the line
 - **`flat` finds lifted paint that nobody sees in the game.** A cell of BG2 that BG1 covers must stay down: in `0x16` 162 such cells hung in the openings and cut through the great root (5.2 % at one place, now 0.7).
   A picture of the two flat frames with their difference beside them names the cells at once.
 - **A state in which the game itself stops is a bad state, not a fault of the renderer** (`0x16`: a sprite with a broken animation). Make an empty one.
+- **Cloth at the border of the picture hangs in the foreground.** Beyond its outline the game is black, on both layers: a curtain, no wall. Upright at the southern end of the hall it leaned out of the picture, for its top is
+  near the camera; drawn back a little to the north and to the middle (`0x4D`, `throne.mts`) it stands where the game shows it, and the room goes on behind it. Its folds need `"fit": "stretch"`: bent, they are longer than their paint.
+- **A sheet sunk out of sight below faces is no floor.** At -250 it drew the scene's camera down, and the throne room was shown 1.4 times its size (`Sunk` in `soe_maps3d_camera.c`).
 - **What moves is taken for a thing before the back wall.** The torches of `0x4D` bent their pillar until the wall's own card named them.
 - **An outermost column with holes in it was never meant to be seen** (`0x1B` `0x7C`). The room ends one column earlier, and its ground goes on from there.
 - **A line tried from a file must read as the built one does:** a kind missing in the reader's list of names turned every later kind into its neighbour. The build checks that list now.

@@ -47,7 +47,7 @@ In the room's `shape.json`, list `faces`; every number is a room pixel.
 | `air` | up to three dots of the drawing whose colour is air in this paint. For what is painted on one layer with its background: flames before bricks, heads before their seats (`0x1D`). The outline is the drawing's own, and living tiles stay alive: the paint is read again whenever they change |
 | `dim` | it takes less of the lamps' light than others, because its drawing is lit already: the bricks behind a fire |
 | `part` | `"bone"`, `"decoration"` or `"widget"` ([bones.md](bones.md)). Left out, the drawing at its place says it; needed where several faces stand behind one another in the picture |
-| `day` | it lies out of doors and is seen from a hall (the town below the throne room's balcony, `0x4D`): it keeps its own light, whatever the hall's lamps do. Fire too, which shines by itself |
+| `day` | it lies out of doors and is seen from a hall (the town below the throne room's balcony, `0x4D`): it keeps its own light, whatever the hall's lamps do. Fire too, which shines by itself. Such faces are drawn up to 400 pixels beside the picture, for a far country is drawn small: paint the town on so far that the last arch never shows its end |
 
 Beside `faces`:
 

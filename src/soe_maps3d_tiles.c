@@ -87,9 +87,9 @@ static int ReadLines(const char *file)
     static const char *const kName[] = {
     "Tall", "Drop", "Low", "Face", "Picture", "Sky", "Sparks", "Flat", "Cliff", "Level", "Ramp", "RampEast", "RampWest", "Grass", "Rock", "Thing",
     "RampNorthWest", "RampNorthEast", "Pipe", "Foot", "Tar", "Post", "Plane", "Shade", "Pit", "Hall", "Side", "Cut", "Edge", "Gap", "Window",
-    "Block", "Card", "Body", "Grate", "Well", "Tube", "Giant", "Shell", "Leg", "Limb", "Shine", "Beam", "Acid", "Tree", "Heaven", "Lit", "Slit", "Ball", "Rod", "Slab", "Blaze", "Endless", "Screen"
+    "Block", "Card", "Body", "Grate", "Well", "Tube", "Giant", "Shell", "Leg", "Limb", "Shine", "Beam", "Acid", "Tree", "Heaven", "Lit", "Slit", "Ball", "Rod", "Slab", "Blaze", "Endless", "Screen", "Mirror"
     };
-    _Static_assert(sizeof kName / sizeof *kName == kRoughScreen + 1, "kName has the kinds of the enum, in its order");
+    _Static_assert(sizeof kName / sizeof *kName == kRoughMirror + 1, "kName has the kinds of the enum, in its order");
     static M3dRough tried[kLines + kTried];
     char text[512];
     int n = 0;

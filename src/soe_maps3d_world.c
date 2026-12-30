@@ -24,6 +24,7 @@
 #include "soe_maps3d_faces.h"
 #include "soe_maps3d_panel.h"
 #include "soe_maps3d_water.h"
+#include "soe_maps3d_mirror.h"
 
 /* The game's camera modes with two scrolls: a sheet of leaves ahead of the ground (0x4B), and a painted view before a sky of its own (the arena from afar). */
 enum { kCameraMode = 0x241F, kAhead = 1, kPanorama = 3 };
@@ -399,13 +400,13 @@ static void FindPlain(M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32
     }
 }
 
-/* What faces took off BG1 is not there: below a painted shade lies ground, and the light must not end at it as at the dark round a room (the arena's floor, 0x1D). */
+/* What faces took off BG1, and the picture of a mirror painted there, is not there: below a painted shade lies ground, and the light must not end at it as at the dark round a room (the arena's floor, 0x1D). */
 static void Uncovered(M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, const uint16_t *cgram)
 {
     for (int i = 0; i < w->nodes_w * w->nodes_h; i++) {
         if (!(w->plain[i] & (kM3dPlainBlack | kM3dBlackNode))) continue;
         const int x = i % w->nodes_w * kM3dNode + 2, y = i / w->nodes_w * kM3dNode + 2, cell = (y >> 4) * w->cells_w + (x >> 4);
-        if (!M3dFaceTakes(w, x, y, 0) || !M3dWorldDot(vram, tiles1, w->bg1[cell], x & 15, y & 15)) continue;
+        if ((!M3dFaceTakes(w, x, y, 0) && !M3dMirrorPainted(w->room, x, y)) || !M3dWorldDot(vram, tiles1, w->bg1[cell], x & 15, y & 15)) continue;
         const uint16_t v = cgram[M3dWorldDot(vram, tiles2, w->bg2[cell], x & 15, y & 15)];
         const int c[3] = { v & 31, v >> 5 & 31, v >> 10 & 31 };
         if (!Unlit(c)) w->plain[i] &= (uint8_t)~(kM3dPlain | kM3dBlackNode);
@@ -3044,8 +3045,18 @@ static void Paint(int band, int bands, void *data)
             if (one && w->faced && M3dFaceTakes(w, rx, ry, 0)) one = 0;
             const int bare = w->faced && M3dFaceTakes(w, rx, ry, 1);
             if (bare) two = Bare(w, vram, tiles2, rx, ry) & 0x7F;
-            const int over = one && (!two || alone || line1[x] >= 0x80 || line2[x] < 0x80);
             const size_t o = (size_t)y * (size_t)w->view_w + (size_t)x;
+            /* A polished floor mirrors by itself (soe_maps3d_mirror.c): instead of the picture of a mirror BG1 gives it only the shade, on both sheets. */
+            const int polish = !w->flat && two ? M3dMirrorPlain(rx, ry) : 0;
+            if (polish) {
+                const uint16_t v = math ? M3dThrough(c, 1, c->cgram[polish], c->cgram[two], 2) : c->cgram[two];
+                const uint32_t dot = ARGB(v);
+                m->texture[0].argb[o] = m->texture[1].argb[o] = M3dAs(w->view ? Tinted(w, w->ground, w->low, rx, ry, dot) : dot, kM3dIsGround);
+                m->texture[3].argb[o] = 0;
+                if (planes) m->texture[5].argb[o] = 0;
+                continue;
+            }
+            const int over = one && (!two || alone || line1[x] >= 0x80 || line2[x] < 0x80);
             uint32_t ground = colour[two];
             uint32_t cover = colour[one];
             const int roof1 = line1[x] >= 0x80 && !through1 ? kM3dIsRoof : kM3dIsGround, roof2 = line2[x] >= 0x80 && !through2 ? kM3dIsRoof : kM3dIsGround;
@@ -3175,6 +3186,7 @@ static void Paint(int band, int bands, void *data)
 static void PaintSeen(M3dWorld *w, M3dModel *m, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, const M3dColours *c)
 {
     int any = 0;
+    M3dMirrorFind(w, vram, tiles1);
     for (int y = w->y >> 4; y < (w->y + w->view_h) >> 4; y++)
         for (int x = w->x >> 4, i = y * w->cells_w + x; x < (w->x + w->view_w) >> 4; x++, i++) {
             s_paint.need[i] = s_paint.seen[i] && s_paint.cell[i] != s_paint.now;

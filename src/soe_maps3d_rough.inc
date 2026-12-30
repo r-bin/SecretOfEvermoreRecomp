@@ -178,7 +178,6 @@
 { 0x25, kRoughRamp, 456, 432, 560, 484, 16 },
 { 0x25, kRoughRampWest, 628, 512, 680, 600, 32 },
 { 0x5B, kRoughFlat, 264, 200, 356, 256, 0 },   /* a bank of roots: painted low, nothing lies on top of it */
-{ 0x5B, kRoughFlat, 600, 496, 900, 768, 0 },   /* rock as even as the path beside it, also where nobody walks */
 { 0x07, kRoughCliff, 0, 0, 0, 0, 48 },   /* sand on both banks of the river, rock and jungle above it */
 { 0x07, kRoughLevel, 100, 304, 0, 0, 0 },
 { 0x07, kRoughLevel, 464, 184, 0, 0, 0 },
@@ -1692,7 +1691,6 @@
 { 0x63, kRoughBlock, 624, 192, 672, 232, 10 },   /* the table */
 { 0x63, kRoughBlock, 544, 192, 576, 272, 16 },   /* a row of crates */
 { 0x63, kRoughSide, 592, 64, 624, 96 },   /* the side walls look like the wall between the windows */
-{ 0x5B, kRoughFlat, 832, 320, 900, 496, 0 },   /* rock at the eastern border, as even as the path: a slab of it stood up */
 { 0x66, kRoughPost, 48, 416, 64, 432, 468 },   /* bright tips at the edge of the dark leaves: they hang as high as these (44), or long blades ran from one to the other */
 { 0x66, kRoughPost, 64, 432, 80, 448, 484 },
 { 0x66, kRoughPost, 80, 448, 112, 464, 500 },
@@ -1845,10 +1843,12 @@
 { 0x4D, kRoughCard, 336, 48, 352, 80, -1, 1 << 2 },
 { 0x4D, kRoughCard, 448, 48, 464, 80, -1, 1 << 2 },
 { 0x4D, kRoughCard, 512, 48, 528, 80, -1, 1 << 2 },
-{ 0x4D, kRoughCard, 432, 0, 464, 48, -1, 1 << 4 },   /* and the drapes between them */
-{ 0x4D, kRoughCard, 512, 0, 544, 48, -1, 1 << 4 },
-{ 0x4D, kRoughCard, 192, 0, 224, 32, -1, 1 << 3 },   /* torn flags in the windows */
-{ 0x4D, kRoughCard, 384, 0, 416, 32, -1, 1 << 3 },
+/* and its polished floor, which had the arches painted into it upside down; its two carpets mirror nothing */
+{ 0x4D, kRoughMirror, 16, 96, 592, 192, 32, 1 },
+{ 0x4D, kRoughMirror, 464, 104, 512, 176, 0 },
+{ 0x4D, kRoughMirror, 368, 160, 416, 192, 0 },
+{ 0x4D, kRoughMirror, 16, 192, 32, 272, 0, 1 },   /* no mirror, only its shade: the ground behind the curtains, where BG1 is empty */
+{ 0x4D, kRoughMirror, 560, 192, 592, 272, 0, 1 },
 /* 0x00: the black on both sides of the southern way belongs to the walls' top: a loose square of floor hung in it. */
 { 0x00, kRoughGap, 288, 848, 336, 872, -96 },
 { 0x00, kRoughGap, 288, 872, 336, 880, -88 },

@@ -544,7 +544,7 @@ Found during Wave 3 of the 127-room walk audit (`2026-12-28`).
 - **Where:** `0x13` 96,224,176,128 (65 cells, black crowns on the ground); `0x71` 352,192 and 16 more: the arches over the southern doors, also `0x0F` 208,128 and 11 more, `0x72` 96,544, `0x75` 48,240; `0x67` 944,80,96,64; `0x25` 864,688 and 24 more; `0x26` 96,80; `0x02` 432,560; `0x03` 0,432; `0x3D` 384,368; `0x4E` 240,496; `0x66` 176,0; `0x0E` 240,432; `0x3B` 752,688
 - **2D shows / 3D shows:** a crown or an arch covers whoever walks there / he walks on it or through it
 - **Proof:** the rule `canopy`; `lab.mts look 13@180,290 --canopy marked`: turquoise at his feet
-- **No fault:** the arches of `0x4D` at 80,160: their image in the polished floor
+- **Gone:** the arches of `0x4D` at 80,160 were painted into the polished floor; since 2026-12-30 the floor mirrors for itself ([README](rooms/4d/README.md))
 - **Likely cause:** over a way without a trunk or wall beside it nothing tells the crown's height; in the south the arch hangs on a wall one looks at from behind
 
 ### 174. Walls of the station and of the towns lie on the floor in places  (B)

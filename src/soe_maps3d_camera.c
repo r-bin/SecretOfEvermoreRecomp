@@ -18,6 +18,9 @@ typedef struct M3dGlide { float level, slope, first, whole, from, over, rate; } 
 static M3dCameraWhy s_why;
 const M3dCameraWhy *M3dCameraWhyOf(void) { return &s_why; }
 
+/* Where models stand, the painted sheet below them lies out of sight, far down (`void` in a shape.json): no place of the room. */
+static int Sunk(const M3dWorld *w, float height) { return w->faced && height < -200; }
+
 /* How high the room is where the picture looks: the mean of what is painted there, most of all in the middle, over more than a picture's height. So it changes evenly while the
  * picture climbs a house, and no ledge, awning or door in the middle moves it. Black counts as nothing. In a hall only the floors count: its walls go round the rooms and not up
  * to anything, and the picture would sway whenever it passes one. */
@@ -35,7 +38,7 @@ static float Climb(const M3dWorld *w, float x, float y)
             if (px < 0 || px >= w->w || fabsf(u) >= 1) continue;
             const int i = py / kM3dNode * w->nodes_w + px / kM3dNode;
             const float h = w->halls ? w->level[i] : w->low[i], weight = much * (1 + cosf(turn * u));
-            if (!isfinite(h) || (w->plain[i] & kM3dBlackNode)) continue;
+            if (!isfinite(h) || (w->plain[i] & kM3dBlackNode) || Sunk(w, h)) continue;
             if (w->halls && isfinite(w->low[i])) seen += weight * w->low[i], much_seen += weight;
             if (w->halls && !w->walk[i]) continue;
             sum += weight * h, all += weight;
@@ -73,7 +76,7 @@ static float FitsPlace(const M3dWorld *w, float x, float y, float *middle)
         if (px < 0 || py < 0 || px >= w->w || py >= w->h) continue;
         const int i = py / kM3dNode * w->nodes_w + px / kM3dNode;
         const float h = w->halls ? w->level[i] : w->low[i];
-        if (isfinite(h) && !(w->plain[i] & kM3dBlackNode) && (!w->halls || w->walk[i])) sum += h, all++;
+        if (isfinite(h) && !(w->plain[i] & kM3dBlackNode) && !Sunk(w, h) && (!w->halls || w->walk[i])) sum += h, all++;
         if (!w->halls && w->cover[i]) top += w->high[i], over++;
     }
     /* Nearly all of it is a deck or a roof over something: that is what one sees. */

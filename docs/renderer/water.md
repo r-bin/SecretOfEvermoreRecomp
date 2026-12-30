@@ -105,3 +105,28 @@ softened, mirrors hardly anything and is dull (`M3dWaterShine`). The palette cha
 of such a tile that has exactly the colour of the water below is looked through, by the paint and by the pool alike (`FindBacking`, `w->backing`).
 
 **Who stands near the border** loses his mirror image over the last 60 pixels (`Figure`): past the border the picture goes on mirrored, and a second Boy hung in the water there.
+
+## 6. A floor that mirrors
+
+**Why.** The game paints the arches of the throne room `0x4D` upside down into its polished floor. With depth the picture stayed where it was while the arches moved, and nobody who walks there was in it. The
+owner wanted the paint gone and a floor that really mirrors: still, faint, without waves.
+
+**How to say it:** one line of `src/soe_maps3d_rough.inc` for each piece of floor, in the game's picture: `{ room, kRoughMirror, x0, y0, x1, y1, strength, colours }`.
+
+| | |
+|---|---|
+| `strength` | hundredths of the mirrored colour that are added to the floor's own; 32 in `0x4D`, less than the paint had. 0: this piece does not mirror, a carpet. The last line that holds a place counts |
+| `colours` 1 | a mirror image is painted there on BG1. It goes, and the shade that BG1 lays on the rest of the floor (its commonest dot on these pieces) lies there too. With strength 0: only the shade |
+
+The floor has to be level there; steps and what stands on it are left out by themselves.
+
+**How it works** (`src/soe_maps3d_mirror.c`). The camera looks down at 45 degrees on things that face it, so whatever the floor gives back is in the finished picture already. From each dot of the floor the look is
+followed on under it, turned upside down, through the picture's depth, until it meets something; that dot is added. So walls, pillars, torches with their light, things and people are in it at the right place, and
+none of them had to be told. From 28 pixels of height on the image fades, at 80 it is gone.
+
+- **What lies past the picture's edge** (the top of a wall whose foot one sees) comes from a second drawing at the game's own size with a rim round it, as bright as the lit picture is at that edge. It is drawn again only
+  while the camera moves, else every fourth frame.
+- **What faces us counts.** Side walls and the tops of things gave smears and combs.
+- **Cost:** 1.6 ms at 1344 x 672 dots on a quiet laptop, and as much again while the camera moves. Rooms without such a line pay nothing.
+
+**Limits.** What a thing in the foreground hides is missing in the floor behind that thing, too (beside the curtains of `0x4D`). With the game's own flat picture (`none`) nothing mirrors, and the painted image stays.

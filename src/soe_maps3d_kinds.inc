@@ -58,8 +58,11 @@
 { 0x48, kM3dWidget, 1024, 560, 1120, 768 },
 { 0x48, kM3dWidget, 816, 672, 1008, 784 },   /* walker */
 { 0x48, kM3dWidget, 640, 304, 672, 352 },   /* fan door */
+{ 0x4D, kM3dBone, 0, 192, 608, 224 },   /* the three steps are the room */
 { 0x4D, kM3dWidget, 368, 70, 416, 150 },   /* nobody gets to them, so the collision cannot tell */
 { 0x4D, kM3dWidget, 464, 80, 512, 104 },
+{ 0x4D, kM3dAdorns, 464, 104, 512, 176 },   /* the carpets */
+{ 0x4D, kM3dAdorns, 368, 160, 416, 272 },
 { 0x4E, kM3dBone, 412, -4, 468, 1516 },   /* walls and buttresses of the lane */
 { 0x4E, kM3dBone, 0, -2, 304, 1600 },
 { 0x4E, kM3dBone, 240, 126, 304, 240 },

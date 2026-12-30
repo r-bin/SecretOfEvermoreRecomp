@@ -19,7 +19,20 @@
   {"room":"18","rule":"crooked","at":[32,0,108,222],"why":"the insect's legs: roots that bend from the wall down to the floor, round on purpose, each a body of its own"},
   {"room":"18","rule":"border","at":[128,208,128,4],"why":"the insect stands on this strip: its feet and claws reach to row 208, the wall behind it begins at 144 where the painted web floor begins"},
   {"room":"4d","rule":"canopy","at":[72,150,64,32],"why":"the arches' image in the polished floor: the same drawing upside down, and it lies; seen on 2026-12-30"},
+  {"room":"5b","rule":"gone","at":[96,0,112,48],"why":"north of row 48 the drawing is empty and the game's camera stops there; the way out is said to go on, so that it does not end in black"},
   {"room":"74","rule":"floor","at":[224,780,48,56],"why":"the way climbs unseen from the floor to the bed of the great pipe; without it the Boy leaps 24 dots into it"},
   {"room":"79","rule":"floor","at":[560,140,48,56],"why":"the way climbs unseen from the floor to the bed of the great pipe; without it the Boy leaps 24 dots into it"},
-  {"room":"79","rule":"way","at":[560,130,48,24],"why":"beside the great pipe's mouth one steps over its flange; the game lets one walk in from the side there"}
+  {"room":"79","rule":"way","at":[560,130,48,24],"why":"beside the great pipe's mouth one steps over its flange; the game lets one walk in from the side there"},
+  {"room":"4d","rule":"crooked","at":[0,47,608,71],"why":"no wall of the hall: the town far below, a slope that faces the eye, and under it the painted sheet on its way down out of sight; the scenes' camera and the tilted one were looked at on 2026-12-30"},
+  {"room":"4d","rule":"gone","at":[72,96,64,64],"why":"the mirror image painted into the floor and the bare patch in it are taken out on the owner's word (2026-12-30): the floor mirrors by itself"},
+  {"room":"4d","rule":"gone","at":[72,16,64,32],"why":"the same houses, but the town lies far below and shifts against the arch, as the owner wants it"},
+  {"room":"4d","rule":"gone","at":[168,96,64,64],"why":"the mirror image painted into the floor and the bare patch in it are taken out on the owner's word (2026-12-30): the floor mirrors by itself"},
+  {"room":"4d","rule":"gone","at":[168,16,64,32],"why":"the same houses, but the town lies far below and shifts against the arch, as the owner wants it"},
+  {"room":"4d","rule":"gone","at":[264,96,64,64],"why":"the mirror image painted into the floor and the bare patch in it are taken out on the owner's word (2026-12-30): the floor mirrors by itself"},
+  {"room":"4d","rule":"gone","at":[264,16,64,32],"why":"the same houses, but the town lies far below and shifts against the arch, as the owner wants it"},
+  {"room":"4d","rule":"border","at":[560,96,48,168],"why":"behind the foreground curtain the game paints black, and in both scenes of the room nobody goes there: people stand between x 128 and 536"},
+  {"room":"4d","rule":"border","at":[0,48,32,216],"why":"behind the foreground curtain the game paints black, and in both scenes of the room nobody goes there: people stand between x 128 and 536"},
+  {"room":"4d","rule":"border","at":[464,8,48,40],"why":"the portrait on the wall: the map blocks nothing in this room, no scene puts anybody there"},
+  {"room":"4d","rule":"gone","at":[16,96,16,128],"why":"the curtain hangs in the foreground, before the hall: from the middle of the room it stands further out than it is painted, and here one sees the floor and the wall behind it, as the owner wants it"},
+  {"room":"4d","rule":"gone","at":[560,96,16,128],"why":"the curtain hangs in the foreground, before the hall: from the middle of the room it stands further out than it is painted, and here one sees the floor and the wall behind it, as the owner wants it"}
 ]

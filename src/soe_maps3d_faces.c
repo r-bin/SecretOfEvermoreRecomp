@@ -295,7 +295,7 @@ static int Cuts(float length, float paint, float at[], int most)
 void M3dFacesModel(const M3dWorld *w, M3dModel *m, int texture)
 {
     enum { kMostCuts = 256 };
-    static const float kMargin = 48, kEdge = 0.04f, kDim = 0.62f;
+    static const float kMargin = 48, kFar = 400, kEdge = 0.04f, kDim = 0.62f;        /* kFar: a far country below a balcony is drawn small, much more of it fits into the picture */
     if (w->flat || !s.faces) return;
     M3dBeginMesh(m, texture, 0);
     m->mesh[m->meshes - 1].lit = 1;
@@ -307,7 +307,8 @@ void M3dFacesModel(const M3dWorld *w, M3dModel *m, int texture)
             const float x = d->at[k][0], y = (float)(d->at[k][1] - d->at[k][2]);
             x0 = fminf(x0, x), x1 = fmaxf(x1, x), y0 = fminf(y0, y), y1 = fmaxf(y1, y);
         }
-        if (d->how & kFaceUnseen || x1 < (float)w->x - kMargin || x0 > (float)(w->x + w->view_w) + kMargin || y1 < (float)w->y - kMargin || y0 > (float)(w->y + w->view_h) + kMargin) continue;
+        const float margin = d->how & kFaceDay ? kFar : kMargin;
+        if (d->how & kFaceUnseen || x1 < (float)w->x - margin || x0 > (float)(w->x + w->view_w) + margin || y1 < (float)w->y - margin || y0 > (float)(w->y + w->view_h) + margin) continue;
         const float wide = fmaxf(Long(d->at[0], d->at[1]), Long(d->at[3], d->at[2])), tall = fmaxf(Long(d->at[0], d->at[3]), Long(d->at[1], d->at[2]));
         const int shown = !d->paint[2], whole = shown || d->how & kFaceStretch, na = Cuts(wide, whole ? 0 : (float)f->w, a, kMostCuts), nb = Cuts(tall, whole ? 0 : (float)f->h, b, kMostCuts);
         m->now = d->how & kFaceAdorns ? d->how & kFaceBone ? kM3dWidget : kM3dAdorns : d->how & kFaceBone ? kM3dBone : kM3dUnsaid;

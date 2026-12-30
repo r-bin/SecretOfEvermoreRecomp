@@ -89,7 +89,7 @@ What a biome and a tag ask for: [biomes.md](../biomes.md). The room as one pictu
 | [`4A`](4a/README.md) | Station: the arena of pipes | indoor | hall machines boss pipes dark | 94 | 0 |
 | [`4B`](4b/README.md) | Caves along an underground river | cave | several water maze | 96 | 0 |
 | [`4C`](4c/README.md) | The gate court with six stone beasts | town | water columns | 124 71 | 0 -12 |
-| [`4D`](4d/README.md) | The throne room | indoor | hall stairs columns parallax | 140 120 | 0 24 36 |
+| [`4D`](4d/README.md) | The throne room | indoor | hall stairs columns parallax | 120 136 | 0 24 |
 | [`4E`](4e/README.md) | A long lane in the town | town |  | 92 | 0 |
 | [`4F`](4f/README.md) | A ledge above the beach | coast | cliffs water storeys cave | 96 192 | 0 96 |
 | [`50`](50/README.md) | The sky the Boy and the Dog fly through | picture | scene parallax |  |  |
