@@ -1,0 +1,49 @@
+# Whole sprites
+
+Nobody ends at the border of the old 4:3 picture any more. Package `soe.enhancement.whole_sprites`, one feature (group Display), off by
+default. Presentation only (plugin `soe.whole_sprites`): it reads WRAM and the ROM and writes neither.
+
+## Why
+
+The game puts no 8x8 or 16x16 piece of a sprite into OAM that starts at X = 256 or further right, and nobody who lies outside its 256 x 224 picture altogether
+([../widescreen/sprites-and-cull.md](../widescreen/sprites-and-cull.md)). On a 4:3 screen nobody sees that. In widescreen and in the 3D maps the
+picture goes on there, and people, boats and enemies were cut off at an invisible line.
+
+## What it does
+
+| Who | Drawn |
+|---|---|
+| The game shows a part of him | the rest too, in his colours, beyond all four borders |
+| The game shows only some of his pieces because its room for sprites or for new tiles was full (3D maps) | all of them |
+| He is in memory, and the game shows nothing of him | the option *Characters outside the 4:3 view*: greyscale (default), colour, not shown |
+| He stands outside the room, in the black, until a scene needs him (3D maps) | not at all |
+| He was never awake, so he has no sprite yet | as the frame he stands in |
+| Nobody's: numbers, rings, splashes, spells | as far as the game's own pieces of them reach over the border; the game holds no more of them |
+
+In grey he becomes coloured in the frame the game first shows a piece of him. Most of those outside sleep: they stand still until the
+camera comes near ([../widescreen/enemies.md](../widescreen/enemies.md); *Whole room alive* wakes them).
+
+*Widescreen* has an option of its own for the margins, *Characters in the margins*. While *Whole sprites* is on, this one decides there; the
+dark silhouettes of enemies still to spawn stay with Widescreen's option. In the 3D maps only *Whole sprites* adds anybody.
+
+## How it works
+
+`src/soe_memory_sprites.c` makes a sprite record of the ROM into a picture (blocks, palettes, the depth the game gives it).
+`src/soe_ws_sprites.c` puts such pictures into the margins of the flat picture. `src/soe_maps3d.c` keeps the PPU's sprites as a picture anyway, to stand each
+one up on its own feet; that picture is now 384 dots wider on either side and 96 and 64 higher above and below, and `ReadBeyond` fills it from
+memory. So those outside stand in the 3D world like everybody else, with a shadow, a mirror picture in water, and walls before them.
+
+A sprite of memory and the picture on screen are a frame apart: both use the positions of the frame before
+([../widescreen/progress.md](../widescreen/progress.md)).
+
+`SOE_WHOLE_SPRITES=0|1` and `SOE_WHOLE_SPRITES_BEYOND=none|grey|colour` win over the launcher.
+
+## Whole in the 3D maps, always
+
+Another cause of pieces is no option but was a fault of the 3D maps: somebody behind a wall of the flat picture, whom the game hides but for a few
+dots, was drawn as those dots where the wall stands elsewhere in 3D (a dog in Nobilia was a neck and a paw). Now it is decided for the whole figure: if
+one dot of him is seen, all of him is drawn, and only what stands before him in the 3D room covers him (`FindWhole`).
+
+## MesenCE counterpart
+
+None, and none possible: MesenCE draws nothing outside the game's own picture.

@@ -123,8 +123,10 @@ function build(): void {
     // What the whole build has made since is taken from there; a pull touches a thousand files at once.
     const taken = late.filter(f => f.startsWith('bound-c/') && time(join(whole, OBJECTS, 'src', `${f}.o`)) > time(join(src, f)));
     for (const f of taken) copyFileSync(join(whole, OBJECTS, 'src', `${f}.o`), join(BUILD, OBJECTS, 'src', `${f}.o`), constants.COPYFILE_FICLONE);
-    const others = late.filter(f => !taken.includes(f));
-    const half = others.length ? execFileSync('git', ['diff', '--name-only', 'HEAD', '--', ...others.map(f => `src/${f}`)], { cwd: REPO, encoding: 'utf8' }).split('\n') : [];
+    // A plugin that is new since the copy: CMakeLists.txt names it and the copy has never linked it.
+    const listed = [...readFileSync(join(REPO, 'CMakeLists.txt'), 'utf8').matchAll(/\bsrc\/(soe_(?!maps3d)\w+\.c)\b/g)].map(m => m[1]), added = [...new Set(listed)].filter(f => existsSync(join(src, f)) && !linked(BUILD).includes(f));
+    const others = [...late.filter(f => !taken.includes(f)), ...added];
+    const half = others.length ? execFileSync('git', ['status', '--porcelain', '--', ...others.map(f => `src/${f}`)], { cwd: REPO, encoding: 'utf8' }).split('\n').map(l => l.slice(3)) : [];
     const tried = (process.env.SOE_LAB_TRY ?? '').split(/[\s,]+/);
     old.push(...others.filter(f => !half.includes(`src/${f}`) || tried.includes(f)));
     // After a failure the next build must not find nothing to do. Not deleted: of a file that is not the mod's only its old object says that the game links it at all.
@@ -138,7 +140,7 @@ function build(): void {
     if (old.length || taken.length) {
         // The copy's list of objects is as old as the copy: a source file added since then joins it here, one that is gone leaves it.
         const list = join(BUILD, OBJECTS, 'link.txt'), was = readFileSync(list, 'utf8'), left = was.replace(/ \S*\/src\/(soe_maps3d\w*\.c)\.o/g, (m, f) => ours.includes(f) ? m : '');
-        const now = ours.filter(f => f.endsWith('.c') && !left.includes(`/src/${f}.o`)).reduce((s, f) => s.replace(/\S*\/src\/soe_maps3d\.c\.o/, m => `${m} ${m.replace('soe_maps3d.c', f)}`), left);
+        const now = [...ours, ...added.filter(f => old.includes(f))].filter(f => f.endsWith('.c') && !left.includes(`/src/${f}.o`)).reduce((s, f) => s.replace(/\S*\/src\/soe_maps3d\.c\.o/, m => `${m} ${m.replace('soe_maps3d.c', f)}`), left);
         if (now !== was) writeFileSync(list, now);
         try { execFileSync('/bin/sh', [join(OBJECTS, 'link.txt')], { cwd: BUILD, stdio: 'inherit' }); }
         catch (e) { again(); throw e; }

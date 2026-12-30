@@ -1,0 +1,42 @@
+format_version = 1
+id = "soe.enhancement.whole_sprites"
+version = "1.0.0"
+name = "Whole sprites"
+author = "r-bin"
+description = "The game cuts everybody off at the right edge of its old 4:3 picture. Where the picture goes on, in Widescreen and in 3D maps, this draws the rest of them. Changes only the picture."
+license = "MIT"
+resolver = "declarative"
+save_compatibility = "shared"
+
+[[target]]
+game_id = "secretofevermore-usa"
+rom_sha256 = "17c864a76d498feb6479eee8e7d6807b951c66225033228622bb66754baab1db"
+
+[[feature]]
+id = "whole_sprites"
+name = "Whole sprites"
+description = "No more half characters, enemies and projectiles at the edge of the old 4:3 picture: what the game leaves out is drawn from what it holds in memory. For Widescreen and 3D maps; a plain 4:3 picture has nothing to complete. Presentation only: the game runs exactly as without it."
+group = "Display"
+default_enabled = false
+presentation_only = true
+
+[[option]]
+feature = "whole_sprites"
+id = "beyond"
+label = "Characters outside the 4:3 view"
+description = "Characters and enemies the game keeps in memory but shows nothing of. Greyscale marks them: they turn to colour once the game itself shows them. Most of them sleep until then. In Widescreen this decides instead of its own option Characters in the margins."
+type = "choice"
+default = "grey"
+[[option.choice]]
+value = "grey"
+label = "Greyscale"
+[[option.choice]]
+value = "colour"
+label = "Colour"
+[[option.choice]]
+value = "none"
+label = "Not shown"
+
+[[plugin]]
+feature = "whole_sprites"
+id = "soe.whole_sprites"

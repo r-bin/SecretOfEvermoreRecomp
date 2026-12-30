@@ -19,7 +19,7 @@ has the wording; [../widescreen/progress.md](../widescreen/progress.md) what eac
 ## How it works
 
 `src/soe_widescreen.c` (margins, prefill from the room grid, field gate), `src/soe_ws_sprites.c` (characters from
-WRAM), `src/soe_ws_alive.c` (E6, hooks in `src/soe_bindings.c`). Kill switches `SOE_WS_*`
+WRAM, made by `src/soe_memory_sprites.c`; [Whole sprites](whole-sprites.md) decides who, while it is on), `src/soe_ws_alive.c` (E6, hooks in `src/soe_bindings.c`). Kill switches `SOE_WS_*`
 ([../widescreen/README.md](../widescreen/README.md#settings)); the replay tests set `SOE_WS_ALIVE=0`.
 
 ## MesenCE counterpart

@@ -54,7 +54,10 @@
 #include "soe_maps3d_water.h"
 #include "soe_maps3d_weather.h"
 #include "soe_maps3d_world.h"
+#include "soe_memory_sprites.h"
 #include "soe_room_tour.h"
+#include "soe_whole_sprites.h"
+#include "soe_ws_alive.h"
 
 #define kModPackage "soe.enhancement.maps3d"
 #define kModFeature "maps3d"
@@ -65,7 +68,7 @@ enum {
     kScriptedCamera = 0x242B, kFollowed = 0x0F42, kCameraX = 0x00BF, kCameraY = 0x00C1, kQuake = 0x00C5, kCameraBox = 0x23E9, kDeadZone = 0x240F, kLastScroll = 0x08F6,
     kRestedFlash = 0x0B4D, kWeapon = 0x235F,
     kIrqHook = 0x012B, kBandIrq = 0x9C3B, kBands = 0x1518, kBandScrolls = 0x0C,
-    kAwakeHead = 0x3DDF, kSlotFirst = 0x3DE5, kSlotEnd = 0x4FE5, kBoy = 0x4E89, kDog = 0x4F37,
+    kAwakeHead = 0x3DDF, kAsleepHead = 0x3DE1, kSlotFirst = 0x3DE5, kSlotEnd = 0x4FE5, kBoy = 0x4E89, kDog = 0x4F37,
     kProjectiles = 0x6387, kProjectileCount = 8, kProjectileStride = 44,
     kShotSpells = 0x3564, kShotSpellStride = 0x76, kPlaySpells = 0x3364, kPlaySpellStride = 0x40, kSpellSlots = 8, kOpenRing = 0x95,
     kBoyPortrait = 0x080, kDogPortrait = 0x082,
@@ -347,8 +350,10 @@ static void DebugKeys(unsigned number)
 /* ---- what this frame is drawn with ------------------------------------------------------------ */
 
 /* Someone who has sprites: feet and height in room pixels, the sprite records of the body and the shadow. */
-typedef struct Owner { int16_t x, y, z; uint32_t body, shadow; int shot, plane, stand_in; uint32_t id; } Owner;
-/* shot: projectile slot + 1; plane: the collision plane it is on, -1 none; stand_in: nobody, a script plays an effect on it */
+typedef struct Owner { int16_t x, y, z; uint32_t body, shadow; int shot, plane, stand_in; uint32_t id; uint8_t palette, priority, hides, asleep; } Owner;
+/* shot: projectile slot + 1; plane: the collision plane it is on, -1 none; stand_in: nobody, a script plays an effect on it. What whole sprites
+ * need (soe_whole_sprites.h): the palette slot, the OBJ priority (0: the game does not draw it there), hides: 1 the body, 2 the shadow; asleep: 1 too far away for the game to move it, 2 held back until
+ * the 4:3 view has room for it (soe_ws_alive.h) */
 typedef struct Owners { int count; Owner o[kMaxOwners]; } Owners;
 
 static struct {
@@ -402,26 +407,33 @@ static uint32_t Long(uint32_t a) { return W(a) | (uint32_t)g_ram[a + 2] << 16; }
 /* An entity: +$06 body, +$09 shadow (24-bit), +$18 its collision plane (bits 4 and 5), +$1A/+$1C x, y, +$1E height in 1/16 pixels,
  * +$60 its character record in bank $8E. */
 enum { kStandInRecord = 0xB678 + 25 * 74 };   /* the character without a body: teleporters, sparks */
-static void AddEntity(Owners *o, uint32_t e)
+static void AddEntity(Owners *o, uint32_t e, int asleep)
 {
+    uint8_t priority = 0;
     if (o->count >= kMaxOwners) return;
-    o->o[o->count++] = (Owner){ (int16_t)W(e + 0x1A), (int16_t)W(e + 0x1C), (int16_t)((int16_t)W(e + 0x1E) >> 4), Long(e + 0x06), Long(e + 0x09), 0, W(e + 0x18) >> 4 & 3,
-                                W(e + 0x60) == kStandInRecord, e };
+    if (SoeWholeSprites() && !SoeSpriteDepth(e, &priority)) priority = 0;
+    if (SoeWholeSprites() && SoeAliveHeld((uint16_t)e)) asleep = 2;
+    o->o[o->count++] = (Owner){ (int16_t)W(e + 0x1A), (int16_t)W(e + 0x1C), (int16_t)((int16_t)W(e + 0x1E) >> 4), asleep ? SoeSpriteOf(e) : Long(e + 0x06), Long(e + 0x09), 0, W(e + 0x18) >> 4 & 3,
+                                W(e + 0x60) == kStandInRecord, e, g_ram[e + 0x0C], priority, (uint8_t)(g_ram[e + 0x13] >> 7 | (g_ram[e + 0x13] >> 5 & 2)), (uint8_t)asleep };
 }
 
 static void ReadOwners(Owners *o)
 {
     o->count = 0;
-    AddEntity(o, kBoy);
-    AddEntity(o, kDog);
+    AddEntity(o, kBoy, 0);
+    AddEntity(o, kDog, 0);
     uint16_t e = W(kAwakeHead);
     for (int guard = 0; guard < 40 && e >= kSlotFirst && e < kSlotEnd; guard++, e = W(e + 0x5Eu))
-        if (e != kBoy && e != kDog) AddEntity(o, e);
+        if (e != kBoy && e != kDog) AddEntity(o, e, 0);
     int shot = 1;
     for (uint32_t p = kProjectiles; p < kProjectiles + kProjectileCount * kProjectileStride; p += kProjectileStride, shot++)
         if (W(p + 0x10) && o->count < kMaxOwners)
             o->o[o->count++] = (Owner){ (int16_t)((int16_t)W(p + 0x14) >> 4), (int16_t)((int16_t)W(p + 0x16) >> 4),
-                                        (int16_t)((int16_t)W(p + 0x18) >> 4), Long(p + 0x06), 0, shot, -1, 0, p };
+                                        (int16_t)((int16_t)W(p + 0x18) >> 4), Long(p + 0x06), 0, shot, -1, 0, p, g_ram[p + 0x0C], 3, 2, 0 };
+    if (SoeWholeSpritesBeyond() == kSoeWsNone) return;
+    e = W(kAsleepHead);
+    for (int guard = 0; guard < 40 && e >= kSlotFirst && e < kSlotEnd; guard++, e = W(e + 0x5Eu))
+        if (e != kBoy && e != kDog) AddEntity(o, e, 1);
 }
 
 void SoeMaps3dPrepareFrame(int drawable_h, int frame_w, int frame_h)
@@ -650,7 +662,6 @@ static int UpdateHandmade(void)
 }
 
 static void ReadSprites(int hud_line);
-static void FindFigures(void);
 
 static float s_level;            /* the floor the camera of the frame before stood on */
 
@@ -755,6 +766,7 @@ static int RecordHas(uint32_t record, int ox, int oy, int x, int y, int size)
 
 static int IsPortrait(int tile, int size) { return size == 16 && (tile == kBoyPortrait || tile == kDogPortrait); }
 
+static int s_slack[kMaxOwners], s_chunks[kMaxOwners], s_strange[kMaxOwners];     /* lines the drawn camera is off each one's; how many of his chunks the game has drawn, and others that are only near him */
 /* Whose sprite this is: by the sprite records the game drew it from, the previous slot's owner first (an entity's sprites
  * lie side by side in OAM); else the one whose feet are nearest below its middle. -1: the HUD's, a menu's. */
 static int OwnerOf(int tile, int x, int y, int size, int before, int *sure)
@@ -763,21 +775,24 @@ static int OwnerOf(int tile, int x, int y, int size, int before, int *sure)
     for (int k = before >= 0 ? -1 : 0; k < s_now.owners.count; k++) {
         const int i = k < 0 ? before : k;
         const Owner *o = &s_now.owners.o[i];
+        if (o->asleep) continue;
         const int ox = o->x - s_now.scroll_x, oy = o->y - s_now.scroll_y;
         for (int slack = 0; slack <= 1; slack++)      /* the drawn camera may be a line off the entity's */
-            if (RecordHas(o->body, ox, oy - o->z + slack, x, y, size) || RecordHas(o->shadow, ox, oy + slack, x, y, size)) return i;
+            if (RecordHas(o->body, ox, oy - o->z + slack, x, y, size) || RecordHas(o->shadow, ox, oy + slack, x, y, size)) { s_slack[i] = slack, s_chunks[i]++; return i; }
     }
     /* The HUD's faces, and only now: the wolf's back has the same two tiles, and taken for faces it stood beside his legs. */
     if (IsPortrait(tile, size)) return -1;
     *sure = 0;
     int best = -1, best_d = 48;
     for (int i = 0; i < s_now.owners.count; i++) {
+        if (s_now.owners.o[i].asleep) continue;
         const int dx = abs(x + size / 2 - (s_now.owners.o[i].x - s_now.scroll_x));
         const int dy = s_now.owners.o[i].y - s_now.scroll_y - (y + size / 2);      /* above the feet */
         if (dx > 32 || dy < -16 || dy > 64) continue;
         const int d = dx + (dy < 0 ? -2 * dy : dy / 4);
         if (d < best_d) best = i, best_d = d;
     }
+    if (best >= 0) s_strange[best]++;
     return best;
 }
 
@@ -790,21 +805,100 @@ static void NameRoom(void)
     else s_room.bg1 = s_world.bg1, s_room.bg2 = s_world.bg2, s_room.cells_w = s_world.cells_w, s_room.w = s_world.w, s_room.h = s_world.h;
 }
 
-/* The PPU's sprite picture: per screen dot the CGRAM index, the priority and the owner + 1 of the first sprite there. */
+/* The PPU's sprite picture: per screen dot the CGRAM index, the priority and the owner + 1 of the first sprite there. Round the game's screen lies as much
+ * more of it as any picture shows; there is something only with whole sprites (ReadBeyond). */
+enum { kBeside = 384, kAbove = 96, kBelow = 64, kPitch = 256 + 2 * kBeside, kRows = kAbove + kLines + kBelow };
 static struct {
-    uint8_t dot[kLines][256], priority[kLines][256], owner[kLines][256];
-    uint8_t loose[kLines][256];  /* no character's: an effect, a number */
-    uint8_t shines[kLines][256]; /* an effect's or a projectile's bright dot: a light, not lit */
+    uint8_t dot[kRows * kPitch], priority[kRows * kPitch], owner[kRows * kPitch];
+    uint8_t loose[kRows * kPitch];  /* no character's: an effect, a number */
+    uint8_t shines[kRows * kPitch]; /* an effect's or a projectile's bright dot: a light, not lit */
+    struct { int from, to; } row[kRows];                      /* the dots in use, `to` not one of them */
     struct { int x0, y0, x1, y1; } box[kMaxOwners + 1];
+    uint8_t grey[kMaxOwners + 1];   /* drawn in grey: the game shows nothing of them */
 } s_sprites;
+static int Dot(int sx, int sy) { return (sy + kAbove) * kPitch + sx + kBeside; }
+
+static int Has(int owner) { return s_sprites.box[owner].x1 >= s_sprites.box[owner].x0; }     /* any dot at all */
+
+static void NoSprites(void)
+{
+    uint8_t *const all[5] = { s_sprites.dot, s_sprites.priority, s_sprites.owner, s_sprites.loose, s_sprites.shines };
+    for (int y = 0; y < kRows; y++) {
+        const int from = s_sprites.row[y].from, wide = s_sprites.row[y].to - from;
+        for (int k = 0; wide > 0 && k < 5; k++) memset(all[k] + Dot(from, y - kAbove), 0, (size_t)wide);
+        s_sprites.row[y].from = 256, s_sprites.row[y].to = 0;
+    }
+    for (int i = 0; i <= kMaxOwners; i++) s_sprites.box[i].x0 = s_sprites.box[i].y0 = 9999, s_sprites.box[i].x1 = s_sprites.box[i].y1 = -9999, s_sprites.grey[i] = 0;
+}
+
+static void PutDot(int sx, int sy, int dot, int priority, int owner, int loose)
+{
+    const int at = Dot(sx, sy);
+    if (sx < -kBeside || sx >= 256 + kBeside || sy < -kAbove || sy >= kLines + kBelow || s_sprites.dot[at]) return;
+    s_sprites.dot[at] = (uint8_t)dot, s_sprites.priority[at] = (uint8_t)priority, s_sprites.owner[at] = (uint8_t)(owner + 1), s_sprites.loose[at] = (uint8_t)loose;
+    if (sx < s_sprites.row[sy + kAbove].from) s_sprites.row[sy + kAbove].from = sx;
+    if (sx >= s_sprites.row[sy + kAbove].to) s_sprites.row[sy + kAbove].to = sx + 1;
+    if (sx < s_sprites.box[owner + 1].x0) s_sprites.box[owner + 1].x0 = sx;
+    if (sx > s_sprites.box[owner + 1].x1) s_sprites.box[owner + 1].x1 = sx;
+    if (sy < s_sprites.box[owner + 1].y0) s_sprites.box[owner + 1].y0 = sy;
+    if (sy > s_sprites.box[owner + 1].y1) s_sprites.box[owner + 1].y1 = sy;
+}
+
+/* Is there no room at someone's feet, only black? Scenes keep people there until their turn: the ferryman of the desert stands behind the town's wall. */
+static int Nowhere(const Owner *o)
+{
+    for (int dy = -8; dy <= 0; dy += 4) for (int dx = -8; dx <= 8; dx += 4) {
+        const int x = o->x + dx, y = o->y + dy, ox = x + s_now.shift_x, oy = y + s_now.shift_y;
+        if (x < 0 || y < 0 || x >= s_room.w || y >= s_room.h) continue;
+        const int one = ox >= 0 && oy >= 0 && ox < s_room.w && oy < s_room.h ? M3dWorldDot(s_now.vram, s_now.tiles1, s_room.bg1[(oy >> 4) * s_room.cells_w + (ox >> 4)], ox, oy) : 0;
+        const int two = M3dWorldDot(s_now.vram, s_now.tiles2, s_room.bg2[(y >> 4) * s_room.cells_w + (x >> 4)], x, y);
+        if ((one && s_now.cgram[one] & 0x7FFF) || (two && s_now.cgram[two] & 0x7FFF)) return 0;
+    }
+    return 1;
+}
+
+/* Whole sprites (soe_whole_sprites.h): what the game has not drawn, because it lies outside its screen or because its sprites had run out, from what it holds in memory. The nearer ones first, as in OAM. */
+static void ReadBeyond(void)
+{
+    static uint8_t dot[kSoeSpriteSide * kSoeSpriteSide];
+    int order[kMaxOwners];
+    if (!SoeWholeSprites()) return;
+    for (int i = 0; i < s_now.owners.count; i++) {
+        int k = i;
+        for (; k > 0 && s_now.owners.o[order[k - 1]].y < s_now.owners.o[i].y; k--) order[k] = order[k - 1];
+        order[k] = i;
+    }
+    for (int k = 0; k < s_now.owners.count; k++) {
+        const int i = order[k];
+        const Owner *o = &s_now.owners.o[i];
+        const int ox = o->x - s_now.scroll_x, oy = o->y - s_now.scroll_y + s_slack[i];
+        const struct { uint32_t sprite; int y; } part[2] = { { o->hides & 1 ? 0 : o->body, oy - o->z }, { o->hides & 2 ? 0 : o->shadow, oy } };
+        const int in = SoeSpriteChunks(part[0].sprite, ox, part[0].y) + SoeSpriteChunks(part[1].sprite, ox, part[1].y);
+        /* Too many at once: the game's room for sprites, or for new tiles, was full, and he has only some of his chunks. With others near him he may just be a frame further than the picture. */
+        const int lacks = s_chunks[i] && s_chunks[i] < in && !s_strange[i];
+        if (lacks && Log()) fprintf(stderr, "[maps3d] owner %d at %d,%d: the game has drawn %d of %d chunks\n", i + 1, o->x, o->y, s_chunks[i], in);
+        const SoeWsLook look = in && !o->asleep ? kSoeWsColour : SoeWholeSpritesBeyond();
+        if (!o->priority || !look || (o->asleep == 2 && in) || (!in && Nowhere(o))) continue;
+        s_sprites.grey[i + 1] = look == kSoeWsGrey;
+        for (int p = 0; p < 2; p++) {
+            int x, y, w, h;
+            if (!SoeSpriteDots(part[p].sprite, o->palette, dot, &x, &y, &w, &h)) continue;
+            for (int r = 0; r < h; r++) for (int c = 0; c < w; c++) {
+                const int sx = ox + x + c, sy = part[p].y + y + r;
+                if (dot[r * w + c] && (o->asleep || lacks || sx < 0 || sx >= 256 || sy < 0 || sy >= kLines)) PutDot(sx, sy, dot[r * w + c], o->priority, i, 0);
+            }
+        }
+    }
+}
 
 static void ReadSprites(int hud_line)
 {
     static const uint8_t kSizes[8][2] = { { 8, 16 }, { 8, 32 }, { 8, 64 }, { 16, 32 }, { 16, 64 }, { 32, 64 }, { 16, 32 }, { 16, 32 } };
     const uint32_t first = (uint32_t)(s_now.obsel & 7) << 13, second = first + ((uint32_t)((s_now.obsel & 0x18) + 8) << 9);
-    memset(&s_sprites, 0, sizeof s_sprites);
+    const int beside = SoeWholeSprites() ? kBeside : 0;      /* a sprite over the border has its other dots too */
+    NoSprites();
+    memset(s_slack, 0, sizeof s_slack), memset(s_chunks, 0, sizeof s_chunks), memset(s_strange, 0, sizeof s_strange);
     if (!(s_now.main & 0x10)) return;
-    for (int i = 0; i <= kMaxOwners; i++) s_sprites.box[i].x0 = s_sprites.box[i].y0 = 256, s_sprites.box[i].x1 = s_sprites.box[i].y1 = -1;
     int owner = -1, sure = 0;
     for (int i = 0; i < 128; i++) {
         const uint16_t pos = s_now.oam[2 * i], attr = s_now.oam[2 * i + 1];
@@ -819,24 +913,20 @@ static void ReadSprites(int hud_line)
             if (sy >= kLines) continue;
             for (int col = 0; col < size; col++) {
                 const int sx = x + col, c = attr & 0x4000 ? size - 1 - col : col, bit = 7 - (c & 7);
-                if (sx < 0 || sx >= 256 || s_sprites.dot[sy][sx]) continue;
+                if (sx < -beside || sx >= 256 + beside || s_sprites.dot[Dot(sx, sy)]) continue;
                 const uint32_t t = (uint32_t)(((tile >> 4) + (r >> 3)) & 15) << 4 | (uint32_t)((tile + (c >> 3)) & 15);
                 const uint32_t a = (attr & 0x100 ? second : first) + t * 16 + (uint32_t)(r & 7);
                 const int lo = s_now.vram[a & 0x7FFF], up = s_now.vram[(a + 8) & 0x7FFF];
                 const int dot = (lo >> bit & 1) | (lo >> (bit + 8) & 1) << 1 | (up >> bit & 1) << 2 | (up >> (bit + 8) & 1) << 3;
                 if (!dot) continue;
-                s_sprites.dot[sy][sx] = (uint8_t)(0x80 + 16 * (attr >> 9 & 7) + dot);
-                s_sprites.priority[sy][sx] = (uint8_t)(attr >> 12 & 3);
-                s_sprites.owner[sy][sx] = (uint8_t)(owner + 1);
-                s_sprites.loose[sy][sx] = (uint8_t)!sure;
-                if (sx < s_sprites.box[owner + 1].x0) s_sprites.box[owner + 1].x0 = sx;
-                if (sx > s_sprites.box[owner + 1].x1) s_sprites.box[owner + 1].x1 = sx;
-                if (sy < s_sprites.box[owner + 1].y0) s_sprites.box[owner + 1].y0 = sy;
-                if (sy > s_sprites.box[owner + 1].y1) s_sprites.box[owner + 1].y1 = sy;
+                PutDot(sx, sy, 0x80 + 16 * (attr >> 9 & 7) + dot, attr >> 12 & 3, owner, !sure);
             }
         }
     }
 }
+
+/* A colour as the grey of the same brightness (Rec. 601 weights). */
+static uint32_t Greyed(uint32_t c) { return 0xFF000000u | (((c >> 16 & 255) * 77 + (c >> 8 & 255) * 150 + (c & 255) * 29 + 128) >> 8) * 0x010101u; }
 
 /* What the darkness on BG1 leaves of a colour at a dot of the screen. */
 static uint32_t Veiled(int sx, int sy, uint32_t c)
@@ -895,11 +985,11 @@ static void FindFigures(void)
 {
     static M3dFigures f;
     f.count = 0, f.scroll_x = s_now.scroll_x, f.scroll_y = s_now.scroll_y;
-    f.owner = &s_sprites.owner[0][0], f.dot = &s_sprites.dot[0][0];
-    for (int i = 0x80; i < 0x100; i++) f.colour[i] = Colour(s_now.cgram[i]);
+    f.owner = s_sprites.owner + Dot(0, 0), f.dot = s_sprites.dot + Dot(0, 0), f.pitch = kPitch;
+    for (int i = 0x80; i < 0x100; i++) f.colour[0][i] = Colour(s_now.cgram[i]), f.colour[1][i] = Greyed(f.colour[0][i]);
     for (int i = 0; i < s_now.owners.count && f.count < kM3dMaxWaders; i++)
-        if (!s_now.owners.o[i].shot && s_sprites.box[i + 1].x1 >= 0)
-            f.figure[f.count++] = (M3dFigure){ i + 1, s_sprites.box[i + 1].x0, s_sprites.box[i + 1].y0, s_sprites.box[i + 1].x1, s_sprites.box[i + 1].y1, s_now.owners.o[i].y, s_wades[i] };
+        if (!s_now.owners.o[i].shot && Has(i + 1))
+            f.figure[f.count++] = (M3dFigure){ i + 1, s_sprites.box[i + 1].x0, s_sprites.box[i + 1].y0, s_sprites.box[i + 1].x1, s_sprites.box[i + 1].y1, s_now.owners.o[i].y, s_wades[i], s_sprites.grey[i + 1] };
     M3dWaterFigures(&f);
 }
 
@@ -959,17 +1049,19 @@ static float TopAround(float x, float z)
     return top;
 }
 
-/* The light of the bright dots `mine` names in a screen box, at world height y over ground z (ground < 0: where the dots are). */
+/* The light of the bright dots `mine` names in a screen box (of one owner: his own), at world height y over ground z (ground < 0: where the dots are). */
 static void LightOfDots(int id, M3dLightKind kind, int x0, int y0, int x1, int y1, int owner, float ground, float radius)
 {
     float n = 0, sx = 0, sy = 0, r = 0, g = 0, b = 0;
-    for (int y = y0 < 0 ? 0 : y0; y <= y1 && y < kLines; y++)
-        for (int x = x0 < 0 ? 0 : x0; x <= x1 && x < 256; x++) {
-            if (!s_sprites.dot[y][x] || (owner ? s_sprites.owner[y][x] != owner : !s_sprites.loose[y][x])) continue;
-            const uint16_t c = s_now.cgram[s_sprites.dot[y][x]];
+    if (owner) x0 = s_sprites.box[owner].x0, y0 = s_sprites.box[owner].y0, x1 = s_sprites.box[owner].x1, y1 = s_sprites.box[owner].y1;
+    else x0 = x0 < 0 ? 0 : x0, y0 = y0 < 0 ? 0 : y0, x1 = x1 > 255 ? 255 : x1, y1 = y1 >= kLines ? kLines - 1 : y1;
+    for (int y = y0; y <= y1; y++)
+        for (int x = x0; x <= x1; x++) {
+            if (!s_sprites.dot[Dot(x, y)] || (owner ? s_sprites.owner[Dot(x, y)] != owner : !s_sprites.loose[Dot(x, y)])) continue;
+            const uint16_t c = s_now.cgram[s_sprites.dot[Dot(x, y)]];
             const float s = M3dShine(c, 0);
             if (s <= 0) continue;
-            s_sprites.shines[y][x] = 1;
+            s_sprites.shines[Dot(x, y)] = 1;
             n += s, sx += s * (float)x, sy += s * (float)y;
             r += s * (float)(c & 31), g += s * (float)(c >> 5 & 31), b += s * (float)(c >> 10 & 31);
         }
@@ -999,8 +1091,8 @@ static void LooseLights(int electric_only, int hud_line)
     const int limit = hud_line < kLines ? hud_line : kLines;
     for (int y = 0; y < limit; y += 2)
         for (int x = 0; x < 256; x += 2) {
-            if (!s_sprites.loose[y][x] || s_sprites.shines[y][x]) continue;
-            const uint16_t c = s_now.cgram[s_sprites.dot[y][x]];
+            if (!s_sprites.loose[Dot(x, y)] || s_sprites.shines[Dot(x, y)]) continue;
+            const uint16_t c = s_now.cgram[s_sprites.dot[Dot(x, y)]];
             if (electric_only ? IsElectric(c) : M3dShine(c, 0) > 0) bright[y / kBlockDots][x / kBlockDots] = 1;
         }
     for (int start = 0; start < kBlocksH * kBlocksW && n < kMaxLoose; start++) {
@@ -1022,7 +1114,7 @@ static void LooseLights(int electric_only, int hud_line)
             int dots = 0;
             for (int y = by0; y <= by1 && y < limit && dots < 6; y++)
                 for (int x = bx0; x <= bx1 && x < 256 && dots < 6; x++)
-                    if (s_sprites.loose[y][x] && s_sprites.dot[y][x] && IsElectric(s_now.cgram[s_sprites.dot[y][x]])) dots++;
+                    if (s_sprites.loose[Dot(x, y)] && s_sprites.dot[Dot(x, y)] && IsElectric(s_now.cgram[s_sprites.dot[Dot(x, y)]])) dots++;
             if (dots < 6) continue;
         }
         /* Its middle, to find last frame's light there. */
@@ -1054,9 +1146,9 @@ static void Auras(void)
     if (room != s_now.room) memset(s_skin, 0, sizeof s_skin), room = s_now.room;
     for (int i = 0; i < 2 && i < s_now.owners.count; i++) {
         int count[16] = { 0 }, row = 0;
-        if (s_sprites.box[i + 1].x1 < 0) continue;
+        if (!Has(i + 1)) continue;
         for (int y = s_sprites.box[i + 1].y0; y <= s_sprites.box[i + 1].y1; y++)
-            for (int x = s_sprites.box[i + 1].x0; x <= s_sprites.box[i + 1].x1; x++) count[s_sprites.owner[y][x] == i + 1 ? s_sprites.dot[y][x] >> 4 : 0]++;
+            for (int x = s_sprites.box[i + 1].x0; x <= s_sprites.box[i + 1].x1; x++) count[s_sprites.owner[Dot(x, y)] == i + 1 ? s_sprites.dot[Dot(x, y)] >> 4 : 0]++;
         for (int k = 9; k < 16; k++) if (count[k] > count[row ? row : 8]) row = k;
         if (!row && !(row = count[8] ? 8 : 0)) continue;
         const uint16_t *now = s_now.cgram + row * 16;
@@ -1089,14 +1181,14 @@ static void Auras(void)
 static void WeaponLight(void)
 {
     const int weapon = g_ram[kWeapon];
-    if ((weapon != 0x08 && weapon != 0x10 && weapon != 0x18) || !s_now.owners.count || s_sprites.box[1].x1 < 0) return;
+    if ((weapon != 0x08 && weapon != 0x10 && weapon != 0x18) || !s_now.owners.count || !Has(1)) return;
     int n = 0, sx = 0, sy = 0;
     for (int y = s_sprites.box[1].y0; y <= s_sprites.box[1].y1; y++)
         for (int x = s_sprites.box[1].x0; x <= s_sprites.box[1].x1; x++) {
-            const uint16_t c = s_now.cgram[s_sprites.dot[y][x]];
+            const uint16_t c = s_now.cgram[s_sprites.dot[Dot(x, y)]];
             const int r = c & 31, g = c >> 5 & 31, b = c >> 10 & 31;
-            if (s_sprites.owner[y][x] != 1 || !s_sprites.dot[y][x] || g < 14 || g < r + 5 || g < b + 5) continue;
-            s_sprites.shines[y][x] = 1;
+            if (s_sprites.owner[Dot(x, y)] != 1 || !s_sprites.dot[Dot(x, y)] || g < 14 || g < r + 5 || g < b + 5) continue;
+            s_sprites.shines[Dot(x, y)] = 1;
             n++, sx += x, sy += y;
         }
     if (n < 4) return;
@@ -1113,7 +1205,7 @@ static void MovingLights(int hud_line)
     for (int i = 0; Lamps() && i < 2 && i < s_now.owners.count; i++) {
         const Owner *o = &s_now.owners.o[i];
         const float level = LevelOf(o);
-        if (s_sprites.box[i + 1].x1 >= 0)
+        if (Has(i + 1))
         {
             M3dLightSeen(0x70000 + i, kLightAura, o->x, (float)o->z + level + 20, (float)o->y + level + 8, kLamp[i][0], kLamp[i][1], kLamp[i][2], 128);
             M3dLightOver(0x70000 + i, level, i + 1);
@@ -1131,8 +1223,8 @@ static void MovingLights(int hud_line)
     if (W(kOpenRing)) return;                 /* the ring's icons are no lights */
     for (int i = 0; i < s_now.owners.count; i++) {
         const Owner *o = &s_now.owners.o[i];
-        if (o->shot) LightOfDots(0x30000 + o->shot, kLightShot, 0, 0, 255, kLines - 1, i + 1, (float)o->y + LevelOf(o), 112);
-        if (o->stand_in && !s_world.outdoors && !o->shadow && s_sprites.box[i + 1].x1 >= 0) LightOfDots(0x48000 + i, kLightEffect, 0, 0, 255, kLines - 1, i + 1, (float)o->y + LevelOf(o) + 6, 128);
+        if (o->shot) LightOfDots(0x30000 + o->shot, kLightShot, 0, 0, 0, 0, i + 1, (float)o->y + LevelOf(o), 112);
+        if (o->stand_in && !s_world.outdoors && !o->shadow && Has(i + 1)) LightOfDots(0x48000 + i, kLightEffect, 0, 0, 0, 0, i + 1, (float)o->y + LevelOf(o) + 6, 128);
     }
     int playing = 0;
     for (int i = 0; i < kSpellSlots; i++) {
@@ -1263,12 +1355,12 @@ static void LightUp(const M3dCamera *camera, int w, int h)
         sunlit |= light[i].kind == kLightWindow || light[i].kind == kLightWell;
         mood.lit |= light[i].kind == kLightFlame || light[i].kind == kLightSpark || light[i].kind == kLightLiquid || (light[i].kind == kLightGlow && light[i].radius >= 140);
     }
-    const float lone = s_sprites.box[1].x1 < 0 && s_sprites.box[2].x1 < 0 && near <= 2;
+    const float lone = !Has(1) && !Has(2) && near <= 2;
     mood.lone = mood.lone < 0 ? lone : mood.lone + (lone - mood.lone) * 0.1f;
     mood.lit |= M3dLavaAny();
     M3dLavaStep();
     mood.dark += ((float)(mood.lit && !sunlit ? 1 : mood.lit ? 0.35f : 0) - mood.dark) * 0.1f;
-    l = (M3dLighting){ .world = &s_world, .camera = camera, .scroll_x = s_now.scroll_x, .scroll_y = s_now.scroll_y, .owner = &s_sprites.owner[0][0] };
+    l = (M3dLighting){ .world = &s_world, .camera = camera, .scroll_x = s_now.scroll_x, .scroll_y = s_now.scroll_y, .owner = s_sprites.owner + Dot(0, 0), .pitch = kPitch };
     /* Flat ground in the sun keeps the picture's own brightness; a room without a flame is not made dark for nothing. */
     l.sun = sun ? (dramatic ? 0.62f : 0.45f) : 0;
     /* Where the pictures are drawn as lit from: over the left shoulder. */
@@ -1295,7 +1387,7 @@ static void LightUp(const M3dCamera *camera, int w, int h)
     l.sheen = 18.0f * (float)s_now.brightness[31] / 255;
     for (int i = 0; i < s_now.owners.count && l.casters < kM3dMaxCasters; i++) {
         const Owner *o = &s_now.owners.o[i];
-        if (o->shot || s_sprites.box[i + 1].x1 < 0) continue;
+        if (o->shot || !Has(i + 1)) continue;
         l.caster[l.casters++] = (M3dCaster){ o->x, (float)o->z + LevelOf(o), (float)o->y + LevelOf(o), i + 1, s_sprites.box[i + 1].x0, s_sprites.box[i + 1].y0,
                                              s_sprites.box[i + 1].x1, s_sprites.box[i + 1].y1 };
     }
@@ -1332,8 +1424,8 @@ static void DrawVeil(int w)
  * OBJ0. In a window's glow BG2 covers a character and colour math adds them back onto it: they stand in the light. */
 static uint32_t SpriteColour(int sx, int sy)
 {
-    const int priority = s_sprites.priority[sy][sx];
-    const uint16_t own = s_now.cgram[s_sprites.dot[sy][sx]];
+    const int priority = s_sprites.priority[Dot(sx, sy)];
+    const uint16_t own = s_now.cgram[s_sprites.dot[Dot(sx, sy)]];
     const int x = sx + s_now.scroll_x, y = sy + s_now.scroll_y;
     if (priority == 3 || x < 0 || y < 0 || x >= s_room.w || y >= s_room.h) return Colour(own);
     if (!s_world.flat && s_world.room == s_now.room && M3dWorldMark(&s_world, (float)x, (float)y, kM3dBeam)) return Colour(own);      /* the beam is not painted here */
@@ -1392,7 +1484,7 @@ static int GameShows(int owner, int enough)
 {
     int dots = 0;
     for (int sy = s_sprites.box[owner].y0; sy <= s_sprites.box[owner].y1; sy++) for (int sx = s_sprites.box[owner].x0; sx <= s_sprites.box[owner].x1; sx++)
-        if (s_sprites.owner[sy][sx] == owner && s_sprites.dot[sy][sx] && SpriteColour(sx, sy) && ++dots >= enough) return 1;
+        if (sx >= 0 && sx < 256 && sy >= 0 && sy < kLines && s_sprites.owner[Dot(sx, sy)] == owner && s_sprites.dot[Dot(sx, sy)] && SpriteColour(sx, sy) && ++dots >= enough) return 1;
     return 0;
 }
 
@@ -1404,7 +1496,7 @@ static int ShownWhole(int owner)
 {
     int all = 0, shown = 0;
     for (int sy = s_sprites.box[owner].y0; sy <= s_sprites.box[owner].y1; sy++) for (int sx = s_sprites.box[owner].x0; sx <= s_sprites.box[owner].x1; sx++)
-        if (s_sprites.owner[sy][sx] == owner && s_sprites.dot[sy][sx]) all++, shown += SpriteColour(sx, sy) != 0;
+        if (s_sprites.owner[Dot(sx, sy)] == owner && s_sprites.dot[Dot(sx, sy)]) all++, shown += SpriteColour(sx, sy) != 0;
     return shown >= 32 && shown * 10 >= all * 9;
 }
 static void Hang(int deep)
@@ -1419,7 +1511,7 @@ static void Hang(int deep)
         was[i].x = o->x, was[i].y = o->y;
         if (o->shot || o->z || s_shown != &s_world_model || s_world.flat || gx < 0 || gy < 0 || gx >= s_world.nodes_w || gy >= s_world.nodes_h) continue;
         const int x0 = s_sprites.box[i + 1].x0 + s_now.scroll_x, x1 = s_sprites.box[i + 1].x1 + s_now.scroll_x, y0 = s_sprites.box[i + 1].y0 + s_now.scroll_y, y1 = s_sprites.box[i + 1].y1 + s_now.scroll_y;
-        if (s_sprites.box[i + 1].x1 < 0 || fmaxf(s_world.low[at], s_world.cover[at] ? s_world.high[at] : 0) < LevelOf(o) + kRests) continue;
+        if (!Has(i + 1) || fmaxf(s_world.low[at], s_world.cover[at] ? s_world.high[at] : 0) < LevelOf(o) + kRests) continue;
         if ((i < 2 || !still || s_world.walk[at] || (y0 < o->y && (y1 <= o->y + kRests || y1 - o->y <= o->y - y0))) && (!deep || s_world.low[at] < LevelOf(o) + kWall || !ShownWhole(i + 1))) continue;
         for (int y = y0 < 0 ? 0 : y0 / kM3dNode; y <= y1 / kM3dNode && y < s_world.nodes_h; y++)
             for (int x = x0 < 0 ? 0 : x0 / kM3dNode; x <= x1 / kM3dNode && x < s_world.nodes_w; x++) {
@@ -1467,6 +1559,35 @@ static const M3dRough *Screen(void)
     return l;
 }
 
+/* A dot the game's layers hide, of someone they have shown before: things stand elsewhere in a picture with depth, and what is seen there decides (FillBehind). Not the pipes:
+ * who is in one is hidden by it. */
+static int Passes(int sx, int sy)
+{
+    const float x = (float)(sx + s_now.scroll_x), row = (float)(sy + s_now.scroll_y);
+    const int cell = x < 0 || row < 0 || x >= s_world.w || row >= s_world.h ? -1 : (int)row / 16 * s_world.cells_w + (int)x / 16;
+    return s_shown != &s_world_model || cell < 0 || !M3dGutterHides(cell);
+}
+
+/* Does something of the room stand at this dot of someone's that could hide him? */
+static int Rises(int owner, int sx, int sy)
+{
+    const float x = (float)(sx + s_now.scroll_x), row = (float)(sy + s_now.scroll_y), level = LevelOf(&s_now.owners.o[owner]);
+    return s_shown != &s_world_model || M3dWorldTop(&s_world, x, row) > level + 6 || Raised((int)x, (int)row) > level + 6;
+}
+
+/* Nobody is shown in pieces: of whom the game shows a dot, or whom something hides that stands in the room, all is drawn. Else a dog behind a wall was a neck and a paw: the wall that hid
+ * the rest of him in the flat picture stands beside him here. */
+static uint8_t s_whole[kMaxOwners];
+static void FindWhole(int deep)
+{
+    memset(s_whole, 0, sizeof s_whole);
+    for (int i = 0; deep && i < s_now.owners.count; i++) {
+        if (!s_stands[i].met) continue;
+        for (int sy = s_sprites.box[i + 1].y0; sy <= s_sprites.box[i + 1].y1 && !s_whole[i]; sy++) for (int sx = s_sprites.box[i + 1].x0; sx <= s_sprites.box[i + 1].x1 && !s_whole[i]; sx++)
+            s_whole[i] = s_sprites.dot[Dot(sx, sy)] && s_sprites.owner[Dot(sx, sy)] == i + 1 && (SpriteColour(sx, sy) || (s_sprites.priority[Dot(sx, sy)] >= 2 && Passes(sx, sy) && Rises(i, sx, sy)));
+    }
+}
+
 static void DrawSprites(const M3dCamera *camera, int w, int h)
 {
     Hang(camera->distance > 0);
@@ -1475,29 +1596,25 @@ static void DrawSprites(const M3dCamera *camera, int w, int h)
     for (int i = 0; i < s_now.owners.count; i++) if (!s_stands[i].met) s_stands[i].met = GameShows(i + 1, 1);
     const int n = s_drawn_scale, extra = (s_drawn_w - 256) / 2, deep = camera->distance > 0;
     const M3dRough *screen = deep ? Screen() : NULL;
-    for (int sy = 0; sy < kLines; sy++)
-        for (int sx = 0; sx < 256; sx++) {
-            const int owner = s_sprites.owner[sy][sx] - 1;
-            uint32_t colour = s_sprites.dot[sy][sx] ? SpriteColour(sx, sy) : 0;
-            /* The game's layers hide someone where the picture is flat. With depth, things stand elsewhere in the picture: there what is
-             * seen decides (FillBehind). Only what the game puts under both layers altogether stays hidden, and whom it hides in a pipe. */
+    FindWhole(deep);
+    for (int sy = -kAbove; sy < kLines + kBelow; sy++)
+        for (int sx = s_sprites.row[sy + kAbove].from; sx < s_sprites.row[sy + kAbove].to; sx++) {
+            const int owner = s_sprites.owner[Dot(sx, sy)] - 1;
+            uint32_t colour = s_sprites.dot[Dot(sx, sy)] ? SpriteColour(sx, sy) : 0;
+            /* The game's layers hide someone where the picture is flat. Only what the game puts under both of them altogether stays hidden with depth too, and whom it hides in a pipe. */
             const int shown = colour != 0;
-            if (!colour && s_sprites.dot[sy][sx] && owner >= 0 && s_stands[owner].met && deep && s_sprites.priority[sy][sx] >= 2) {
-                const float x = (float)(sx + s_now.scroll_x), row = (float)(sy + s_now.scroll_y), level = LevelOf(&s_now.owners.o[owner]);
-                const int cell = x < 0 || row < 0 || x >= s_world.w || row >= s_world.h ? -1 : (int)row / 16 * s_world.cells_w + (int)x / 16;
-                if (s_shown != &s_world_model || (!(cell >= 0 && M3dGutterHides(cell)) && (M3dWorldTop(&s_world, x, row) > level + 6 || Raised((int)x, (int)row) > level + 6)))
-                    colour = Colour(s_now.cgram[s_sprites.dot[sy][sx]]);
-            }
+            if (!colour && s_sprites.dot[Dot(sx, sy)] && owner >= 0 && s_whole[owner] && s_sprites.priority[Dot(sx, sy)] >= 2 && Passes(sx, sy)) colour = Colour(s_now.cgram[s_sprites.dot[Dot(sx, sy)]]);
             if (!colour) continue;
+            if (s_sprites.grey[owner + 1]) colour = Greyed(colour);
             /* Colour math leaves sprites of the first four palettes alone. */
-            if (s_now.veil && !s_hole.on && (!deep || s_lightable) && (s_now.colours.cgadsub & 0x10) && s_sprites.dot[sy][sx] >= 192) colour = Veiled(sx, sy, colour);
+            if (s_now.veil && !s_hole.on && (!deep || s_lightable) && (s_now.colours.cgadsub & 0x10) && s_sprites.dot[Dot(sx, sy)] >= 192) colour = Veiled(sx, sy, colour);
             if (screen) {
                 const float x = (float)(sx + s_now.scroll_x), row = (float)(sy + s_now.scroll_y), up = (float)screen->v - row / 2;
                 float x0, y0, x1, y1, d;
                 /* A bolt and its sparks shine. The rest is the picture itself, as light as what is painted round it: also an orange letter's foot, which is no flame. */
                 M3dProject(camera, x, up, row + up, &x0, &y0, &d);
                 M3dProject(camera, x + 1, up - 0.5f, row + up + 0.5f, &x1, &y1, &d);      /* as near as the dot above it: they join */
-                FillBehind(camera, Round(x0), Round(y0), Round(x1), Round(y1), colour, d, 0, s_sprites.priority[sy][sx] == 3, shown, s_sprites.shines[sy][sx] && s_now.cgram[s_sprites.dot[sy][sx]] >> 10 >= 16 ? kM3dGlowing : kM3dRoom, 0, w, h);
+                FillBehind(camera, Round(x0), Round(y0), Round(x1), Round(y1), colour, d, 0, s_sprites.priority[Dot(sx, sy)] == 3, shown, s_sprites.shines[Dot(sx, sy)] && s_now.cgram[s_sprites.dot[Dot(sx, sy)]] >> 10 >= 16 ? kM3dGlowing : kM3dRoom, 0, w, h);
                 continue;
             }
             if (owner < 0) {
@@ -1513,7 +1630,7 @@ static void DrawSprites(const M3dCamera *camera, int w, int h)
             /* The right edge at the top edge's depth, so it is the next dot's left edge: else holes, a black grid. */
             M3dProject(camera, x + 1, z0 - row, z0, &x1, &unused, &d);
             M3dProject(camera, x, z1 - row - 1, z1, &unused, &y1, &d);
-            const int id = s_sprites.shines[sy][sx] || (owner < 2 && s_glows[s_sprites.dot[sy][sx]]) ? kM3dGlowing : owner + 1;
+            const int id = s_sprites.shines[Dot(sx, sy)] || (owner < 2 && s_glows[s_sprites.dot[Dot(sx, sy)]]) ? kM3dGlowing : owner + 1;
             if (wades > 0 && row >= feet - wades) {             /* under water: what is left of it, and less further down */
                 const int cx = Round((x0 + x1) / 2), cy = Round((y0 + y1) / 2);
                 if (cx < 0 || cy < 0 || cx >= w || cy >= h) continue;
@@ -1523,7 +1640,7 @@ static void DrawSprites(const M3dCamera *camera, int w, int h)
                 for (int k = 0; k < 24; k += 8) mixed |= (uint32_t)((float)(water >> k & 255) * (1 - left) + (float)(colour >> k & 255) * left) << k;
                 colour = mixed;
             }
-            if (deep) FillBehind(camera, Round(x0), Round(y0), Round(x1), Round(y1), colour, d, RiseAt(&s_now.owners.o[owner], (int)x, level + wades), s_sprites.priority[sy][sx] == 3, shown, id, owner < 2 ? owner + 1 : 0, w, h);
+            if (deep) FillBehind(camera, Round(x0), Round(y0), Round(x1), Round(y1), colour, d, RiseAt(&s_now.owners.o[owner], (int)x, level + wades), s_sprites.priority[Dot(sx, sy)] == 3, shown, id, owner < 2 ? owner + 1 : 0, w, h);
             else Fill(Round(x0), Round(y0), Round(x1), Round(y1), colour, d, id, w, h);
         }
 }
@@ -1541,7 +1658,7 @@ static void LogSeen(unsigned number, int w, int h)
     const Owner *o = &s_now.owners.o[0];
     int game = 0, here = 0;
     for (int sy = 0; sy < kLines; sy++) for (int sx = 0; sx < 256; sx++)
-        game += s_sprites.owner[sy][sx] == 1 && s_sprites.dot[sy][sx] && !s_glows[s_sprites.dot[sy][sx]] && SpriteColour(sx, sy);
+        game += s_sprites.owner[Dot(sx, sy)] == 1 && s_sprites.dot[Dot(sx, sy)] && !s_glows[s_sprites.dot[Dot(sx, sy)]] && SpriteColour(sx, sy);
     for (size_t k = 0; k < (size_t)w * (size_t)h; k++) here += s_id[k] == 1;
     const int gx = o->x / kM3dNode, gy = o->y / kM3dNode, in = gx >= 0 && gy >= 0 && gx < s_world.nodes_w && gy < s_world.nodes_h, i = in ? gy * s_world.nodes_w + gx : 0;
     const float level = LevelOf(o) - s_wades[0], ground = s_world.cover[i] && fabsf(s_world.high[i] - level) < fabsf(s_world.low[i] - level) ? s_world.high[i] : s_world.low[i];      /* a bridge, or what goes on below it */
@@ -1694,7 +1811,7 @@ static void Track(unsigned number, const M3dFilm *film, const M3dCamera *camera,
     if (!M3dTracking()) return;
     memset(game, 0, sizeof game), memset(here, 0, sizeof here);
     for (int sy = 0; sy < kLines; sy++) for (int sx = 0; sx < 256; sx++)
-        if (s_sprites.owner[sy][sx] && s_sprites.dot[sy][sx] && SpriteColour(sx, sy)) game[s_sprites.owner[sy][sx]]++;
+        if (s_sprites.owner[Dot(sx, sy)] && s_sprites.dot[Dot(sx, sy)] && SpriteColour(sx, sy)) game[s_sprites.owner[Dot(sx, sy)]]++;
     for (size_t k = 0; k < (size_t)w * (size_t)h; k++) here[s_id[k]]++;
     if (!w) for (int i = 0; i <= kMaxOwners; i++) here[i] = -s_drawn_scale * s_drawn_scale;      /* nothing was drawn: -1, nobody knows */
     for (int i = 0; i < s_now.owners.count; i++) {
@@ -1819,7 +1936,6 @@ void SoeMaps3dEndFrame(uint8_t *field, unsigned number)
     const int hud_line = SoeHudCapturedFrom();
     ReadSprites(hud_line);
     Wade();
-    if (Water()) FindFigures();
     const char *tells = Tells(number);
     if (tells) s_world.built--;         /* built again, all of it is painted */
     if (!UpdateModel() || !Buffers(w, h)) { M3dTrackFlat(number, s_now.room, "room"); return; }
@@ -1832,6 +1948,8 @@ void SoeMaps3dEndFrame(uint8_t *field, unsigned number)
     }
     Stand(number);
     NameRoom();                  /* before anyone asks for a sprite's colour: a new room has new arrays, and the old ones are gone */
+    ReadBeyond();
+    if (Water()) FindFigures();
     Took(kTimeModel);
 
     const float distance = Distance();

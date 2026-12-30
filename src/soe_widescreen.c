@@ -14,7 +14,7 @@
  *     because the game streams only a 17 x 15-cell window into the tilemap ring;
  *   - pillarboxes everything else (menu pages, Mode 7, other camera modes).
  * The game never puts a sprite at X >= 256: with Characters = none, characters appear at the
- * original edge.
+ * original edge. Whole sprites (src/soe_whole_sprites.c), while on, decides about the margins instead.
  *
  * Presentation only: reads WRAM and the PPU, writes neither. Addresses and their
  * evidence: everscript-vscode docs/entities/off-screen-behaviour.md, tag `widescreen`.
@@ -26,6 +26,7 @@
  * with the game's own tilemap words for the on-screen cells and prints the result.
  */
 #include "soe_maps3d.h"
+#include "soe_whole_sprites.h"
 #include "soe_widescreen.h"
 #include "soe_ws_sprites.h"
 
@@ -351,8 +352,10 @@ void SoeWsBeginFrame(unsigned number)
     }
     PpuSetExtraSideSpace(g_ppu, left, right, 0);
     s_left = left, s_right = right;
-    SoeWsSpritesFrame(s_set.characters != kCharactersNone, s_set.characters == kCharactersGrey, cam_x, cam_y, left,
-                      right);
+    const SoeWsLook margin = s_set.characters == kCharactersNone ? kSoeWsNone : s_set.characters == kCharactersGrey ? kSoeWsGrey : kSoeWsColour;
+    SoeWsLooks looks = { margin, margin, margin != kSoeWsNone };
+    if (SoeWholeSprites()) looks.partly = kSoeWsColour, looks.outside = SoeWholeSpritesBeyond();
+    SoeWsSpritesFrame(&looks, cam_x, cam_y, left, right);
 
     if (!EnvFlag("SOE_WS_PREFILL", 1) || cells_w == 0) return;
     WsShadowSetWorld(0, (uint32_t)bg1_x, (uint32_t)bg1_y);

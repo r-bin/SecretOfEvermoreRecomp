@@ -71,7 +71,7 @@ add_executable(SecretOfEvermoreSNESRecomp
     src/soe_cost.c
     src/soe_mesen_state.c
     src/soe_widescreen.c
-    src/soe_ws_sprites.c
+    src/soe_ws_sprites.c src/soe_memory_sprites.c src/soe_whole_sprites.c
     src/soe_ws_alive.c
     src/soe_cheats.c
     src/soe_god_mode.c
@@ -223,6 +223,7 @@ if(SOE_NODE)
     add_test(NAME rooms_3d_units COMMAND ${SOE_NODE} ${CMAKE_SOURCE_DIR}/tests/rooms-3d.test.mts)
     add_test(NAME maps3d_options COMMAND ${SOE_NODE} ${CMAKE_SOURCE_DIR}/tests/maps3d-options.test.mts)
     add_test(NAME room_tour_units COMMAND ${SOE_NODE} ${CMAKE_SOURCE_DIR}/tests/room-tour.test.mts)
+    add_test(NAME whole_sprites_units COMMAND ${SOE_NODE} ${CMAKE_SOURCE_DIR}/tests/whole-sprites.test.mts)
     add_test(NAME flights_units COMMAND ${SOE_NODE} ${CMAKE_SOURCE_DIR}/tests/flights.test.mts)
     add_test(NAME release_units COMMAND ${SOE_NODE} ${CMAKE_SOURCE_DIR}/tests/release.test.mts)
     # AGENTS.md and .agents/: loadable, small, and every path and switch they name exists

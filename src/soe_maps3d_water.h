@@ -14,12 +14,13 @@ void M3dWaterForget(void);
  * below its rim or that the game lets nobody into, and not on a bridge over it. */
 enum { kM3dMaxWaders = 64 };
 void M3dWaterTouch(const M3dWorld *w, int who, float x, float row);
-/* Who is mirrored: the dots `id` of a sprite picture (screen pixels), standing with the feet on map row `feet`; wades: so much of them is under water. */
-typedef struct M3dFigure { int id, x0, y0, x1, y1; float feet, wades; } M3dFigure;
+/* Who is mirrored: the dots `id` of a sprite picture (screen pixels), standing with the feet on map row `feet`; wades: so much of them is under water; grey: drawn in grey. */
+typedef struct M3dFigure { int id, x0, y0, x1, y1; float feet, wades; int grey; } M3dFigure;
 typedef struct M3dFigures {
     int count, scroll_x, scroll_y;
-    const uint8_t *owner, *dot;  /* 256 a row */
-    uint32_t colour[256];
+    const uint8_t *owner, *dot;  /* `pitch` a row, within every figure's box */
+    int pitch;
+    uint32_t colour[2][256];     /* [1]: of those who are drawn in grey */
     M3dFigure figure[kM3dMaxWaders];
 } M3dFigures;
 /* Something small falls on the water at a map pixel, `hard` as a push; 0: one sees no water there. */

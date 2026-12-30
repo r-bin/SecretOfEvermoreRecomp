@@ -56,7 +56,8 @@ typedef struct M3dLighting {
     int scroll_x, scroll_y;
     M3dCaster caster[kM3dMaxCasters];
     int casters;
-    const uint8_t *owner;        /* 256 x 224: caster id of the sprite dot at a screen dot, 0 none */
+    const uint8_t *owner;        /* caster id of the sprite dot at a screen dot, 0 none; within every caster's box */
+    int pitch;                   /* from one row of them to the next */
 } M3dLighting;
 
 /* The lamp that stands for a dark cave's hole in the darkness: one by hand throws no mirror image on the water right below it. */

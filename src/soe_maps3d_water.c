@@ -651,11 +651,11 @@ static uint32_t Figure(int x, int y, float gx, float gy, float *clear)
         const float reach = 14 + 0.6f * fmaxf(0, below) + (q->wades > 0 ? 0 : (float)sunk);
         const int sx = x + (int)floorf(gx * reach + 0.5f) - f->scroll_x, sy = (int)floorf(q->feet - below - gy * reach) - f->scroll_y;
         if (sx < q->x0 || sx > q->x1 || sy < q->y0 || sy > q->y1 || (float)(sy + f->scroll_y) >= q->feet) continue;
-        const int o = sy * 256 + sx;
+        const int o = sy * f->pitch + sx;
         if (f->owner[o] != q->id || !f->dot[o]) continue;
         const int middle = (q->x0 + q->x1) / 2 + f->scroll_x, border = middle < s.w - middle ? middle : s.w - middle;
         *clear = M3dClamp((float)(border - 36) / 24, 0, 1);
-        return *clear > 0 ? f->colour[f->dot[o]] : 0;
+        return *clear > 0 ? f->colour[q->grey][f->dot[o]] : 0;
     }
     return 0;
 }
