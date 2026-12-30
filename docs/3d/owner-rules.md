@@ -127,6 +127,7 @@ What the owner asked of every room when the polish round began ([polish.md](poli
 | The arena `0x1D` has a trench with burning fire round the fighting ground, no bump; its pillars are cylinders; the heads in the front rows are flat planes | `0x1D`, panels |
 | **The arena's fire has depth** (2026-12-30, `0x1D`): the trench goes down, one fence close to the ring and one far at the back, the flames a layer of their own between the two. The fire is a very bright light: fence, pillar and Boy throw shadows from it. The pillars are good | `0x1D`, [light.md](../renderer/light.md) |
 | Of the audience in the south only the heads stand up like sprites, not their seats (2026-12-30) | `0x1D` |
+| **A pit is as deep as its wall is drawn**, from the rim down to its floor, and one depth all round. Where something in front hides the lower part, the wall goes on behind it as its neighbours show it (2026-12-30, `0x1D`: 32, two tiles; the middle of the south had 16) | `0x1D`, [faces.md](../renderer/faces.md) |
 | **The holding room** (2026-12-30, `0x1E`): the bright bricks are a bench of blocks, each 1 x 1 x 1 tile; 1 x 1 x 3 and 1 x 1 x 1 together make an L. The corners in the southwest and southeast have that bench too | `0x1E` |
 | `0x1E`: the western wall has a wall's pattern, no drawn-out beams; mesh and collision are the same line, and no wall stands before the Boy where 2D shows him | `0x1E` |
 | `0x1E`: the armour in the south stands on the ground, also when it can then hardly be seen; the same in the hidden room. Its gourd is a widget | `0x1E` |
