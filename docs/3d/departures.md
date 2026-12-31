@@ -160,6 +160,7 @@ wished by the owner on 2026-12-30. Who adds something that 2D does not show writ
 | `0x16` | The bone snakes’ roots have the deck’s level, not the pit’s | Replaced | owner: the snake was beneath the floor; in 2D it swings over the deck |
 | `0x67` | Undersides of the legs, ribs and floor inside their joints and the rock below their feet go on from what is painted beside them | Added | nobody painted them; one saw the mud through the leg |
 | `0x1B` | The supports at the corners of the town's gate are slabs 8 deep; their tops have the stone of the wall's crown, and the flanks go on behind them | Added | owner: a support is one stone deep |
+| `0x65` | The water lilies stand upright in the water | Added | owner: large flowers pop out like sprites |
 | Swamp | A bridge's shadow is stripes the light throws, not the painted band; the water shows the bridge from below | Changed | owner: shadows should be dynamic, and stripes |
 | Jungle, swamp, dark wood | The tiny flowers in the grass stir in the wind, make way and lie flat for a while when trodden on | Added | owner: decoration that answers |
 | Halls, huts, caves | Side walls and southern walls, with the paint of the wall one sees; black above the walls, up to the ceiling | Added | 2D never shows them; [halls.md](../renderer/halls.md) |

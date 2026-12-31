@@ -4,7 +4,7 @@ Winding grass paths in green swamp water, joined by many plank bridges; a stair 
 
 **Shape.** Paths, water and leaves are flat. The bridges bear the heights, and where they meet a ring of planks leads round a great hollow stump that stands in the water and rises above it.
 
-**Look out for.** Water lies a little below the paths, and the paths have a dark bank. Bridges have posts and a gap below them. The four stumps are upright bodies, and whoever walks behind one is on planks. The water is one even level.
+**Look out for.** Water lies a little below the paths, and the paths have a dark bank. Bridges have posts and a gap below them. The water lilies stand upright, each a card on its last row. The stumps are upright bodies in the middle of their ring, their front where the planks' inner edge is drawn, and whoever walks behind one is on planks. The water is one even level.
 
 **Built** ([faces.md](../../../renderer/faces.md#blades)). The sedge is a level mat with rows of blades, on a bank of its own drawing. Each bridge ends on land: its planks go on below the sedge that is drawn up to them. Its shadow is thrown by the planks, stripe by stripe, and the painted one is gone from grass and water. The posts are cut out, and one sees the water between their branches. Trunk, torn top and roots of the four stumps are round.
 
