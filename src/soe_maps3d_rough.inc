@@ -114,10 +114,10 @@
 { 0x66, kRoughFlat, 290, 0, 384, 128, 0 },   /* the thickets at the swamp's edge, and the earth below them */
 { 0x66, kRoughFlat, 384, 0, 768, 608, -16 },   /* water from here on; the islets are faces, only reeds stand by the general rules */
 { 0x66, kRoughFlat, 304, 128, 384, 608, -16 },
-{ 0x66, kRoughFlat, 272, 160, 304, 608, -12 },   /* the shore; a gourd stands north of it */
+{ 0x66, kRoughFlat, 272, 160, 304, 560, -12 },   /* the shore; a gourd stands north of it */
 { 0x66, kRoughFlat, 220, 130, 272, 200, 0 },   /* the first planks; north of it are leaves */
-{ 0x66, kRoughFlat, 220, 200, 272, 540, -12 },
-{ 0x66, kRoughFlat, 220, 540, 336, 608, 0 },   /* the thickets of the south */
+{ 0x66, kRoughFlat, 220, 200, 272, 528, -12 },
+{ 0x66, kRoughFlat, 304, 540, 336, 608, 0 },   /* the thickets of the south */
 { 0x17, kRoughPlane, 0, 0, 464, 176, 40, 1 },   /* bridges of bone in three storeys: who walks on which, the game says; the first line that fits counts */
 { 0x17, kRoughPlane, 80, 160, 144, 528, 40, 1 },
 { 0x17, kRoughPlane, 320, 160, 384, 528, 40, 1 },

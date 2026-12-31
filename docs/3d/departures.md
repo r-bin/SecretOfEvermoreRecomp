@@ -63,6 +63,10 @@ wished by the owner on 2026-12-30. Who adds something that 2D does not show writ
 | `0x05` | Crowns are thick and closed behind, trunks have sides; below the crowns the leaves, the lawn and the paths go on, guessed from the room's own drawings | Added | trees were cards; nobody painted that ground |
 | `0x05` | The ravine has a near wall, a floor 112 down and black below the painted 80; the low rocks have a flat top, sides and a back | Added | a ravine has two sides; bodies |
 | `0x05` | The stones floating over the ravine are opaque | Replaced | a face has no half transparency |
+| `0x65` | Lit grass where the game paints a bridge's shadow on the land | Replaced | the computed shadow is there instead, and moves with the sun |
+| `0x65` | Sedge and grass go on below the planks; the posts' arms reach up to the deck and their wood goes on below it | Added | from the side one looks below the deck; flat on the water the arms were a second drawing |
+| `0x65` `0x66` | Bank, grass and sedge go on past the side of the room, turned round as in a mirror | Added | a wide picture sees past that edge |
+| `0x01` | The end of one more islet past the eastern border, which the map holds and the game never shows | Left out | it hung in the water |
 | Swamp | A bridge's shadow is stripes the light throws, not the painted band; the water shows the bridge from below | Changed | owner: shadows should be dynamic, and stripes |
 | Jungle, swamp, dark wood | The tiny flowers in the grass stir in the wind, make way and lie flat for a while when trodden on | Added | owner: decoration that answers |
 | Halls, huts, caves | Side walls and southern walls, with the paint of the wall one sees; black above the walls, up to the ceiling | Added | 2D never shows them; [halls.md](../renderer/halls.md) |

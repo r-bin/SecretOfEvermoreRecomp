@@ -824,7 +824,8 @@ static uint32_t Tar(const Painting *p, int x, int y)
     float clear = 1;
     const uint32_t figure = Figure(p->w, x, y, gx, gy, 1e6f, &clear);
     const uint32_t art = figure ? figure : s.shore[i] && up < (float)s.shore[i] ? Art(p, x + (int)floorf(gx * 60 + 0.5f), (int)floorf(up)) : 0;
-    const float see = figure ? 0.55f * clear : art ? 0.42f * M3dClamp(1 - from_shore / kFar, 0, 1) : 0;
+    /* Weak, and only near the shore: bones lie in it with pale ribs, and an image half as bright hung below each as a second heap. */
+    const float see = figure ? 0.55f * clear : art ? 0.20f * M3dClamp(1 - from_shore / (kFar * 0.6f), 0, 1) : 0;
     const float sheen = M3dClamp((-gx * 0.75f - gy * 1.25f) * 5, 0, 1);
     uint32_t out = 0xFF000000u;
     for (int c = 0; c < 3; c++) {
