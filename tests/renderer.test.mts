@@ -2,6 +2,8 @@
 // game's own projection gives the picture back, near walls open, standing things keep their height.
 // Run: node tests/renderer.test.mts
 import assert from 'node:assert';
+import { readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
 import type { Image, Part, Scene } from '../tools/renderer/scene.mts';
 import { cardMesh, floorMesh, measureShell, standingMesh, wallMesh } from '../tools/renderer/mesh.mts';
 import type { OutdoorProfile, RoomProfile } from '../tools/renderer/profiles.mts';
@@ -88,5 +90,15 @@ test('the fixed camera is the game\'s camera when it is far away, and magnifies 
     const a = far(v), b = gameCamera(v);
     assert.ok(Math.abs(a[0] - b[0]) < 0.01 && Math.abs(a[1] - b[1]) < 0.01);
     assert.ok(near(v)[0] > near([100, 0, 90, 0, 0, 1])[0]);
+});
+
+// The lab links whatever lies in src/, the whole build only what is listed: the spikes were in the lab's game and in no pack (2026-12-31).
+test('the whole build has every file of src/, those of 3D maps with -O2 too', () => {
+    const root = join(import.meta.dirname, '..'), list = readFileSync(join(root, 'CMakeLists.txt'), 'utf8');
+    const [sources, optimised] = [list.slice(0, list.indexOf('set_source_files_properties(src/soe_maps3d.c')), list.slice(list.indexOf('set_source_files_properties(src/soe_maps3d.c'))];
+    const has = (text: string, file: string): boolean => text.split(/[\s()]+/).includes(`src/${file}`);
+    const files = readdirSync(join(root, 'src')).filter(f => /^soe_.*\.c$/.test(f));
+    assert.deepStrictEqual(files.filter(f => !has(sources, f)), [], 'not in the list of sources');
+    assert.deepStrictEqual(files.filter(f => f.startsWith('soe_maps3d') && !has(optimised, f)), [], 'without -O2');
 });
 console.log(`${passed} passed`);

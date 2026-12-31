@@ -96,7 +96,7 @@ add_executable(SecretOfEvermoreSNESRecomp
     src/soe_maps3d_lava.c
     src/soe_maps3d_endless.c
     src/soe_maps3d_stones.c
-    src/soe_maps3d_props.c src/soe_maps3d_plants.c src/soe_maps3d_petals.c
+    src/soe_maps3d_props.c src/soe_maps3d_plants.c src/soe_maps3d_petals.c src/soe_maps3d_spikes.c
     src/soe_maps3d_gutter.c src/soe_maps3d_basin.c src/soe_maps3d_hedge.c
     src/soe_maps3d_block.c
     src/soe_maps3d_wood.c
