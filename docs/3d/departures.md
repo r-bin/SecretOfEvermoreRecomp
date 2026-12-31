@@ -10,6 +10,7 @@ wished by the owner on 2026-12-30. Who adds something that 2D does not show writ
 | `0x08` `0x3A` | The side walls stand upright and their crown is three times as wide; they have the bricks of the northern wall instead of the slanting drawing | Replaced | owner: walls stand at about 90; drawn out over the whole height the slant looked like wood |
 | `0x0B` `0x4C` | The side walls stand upright and carry their own drawing, laid back on them: at height h it is h/3 further out | Replaced | stroke for stroke as in 2D, not drawn out |
 | `0x0B` | The palace stands in two bodies, the upper storey 128 further back with a court between | Replaced | one front 304 high was drawn twice as large above, and its corner swung over the steps |
+| `0x0B` | The court between the two bodies is paved with the forecourt's slabs, its floor behind the front has the balcony's stone | Added | the drawing has a wall there, nobody ever saw the court |
 | `0x0B` `0x4C` | Half a pilaster behind each buttress; paving up to the foot of the southern wall | Added | hidden parts of what is drawn |
 | `0x06` | The double crown at x 880 to 912 turns from one tree's foot to the other's; the porch roofs go back to the slope as one even surface | Replaced | two upright cards cut it in half |
 | `0x0B` `0x55` `0x56` `0x57` `0x5F` | The iron spikes and the rod between them have a back; behind them the stone of the coping goes on | Added | owner: the spikes should be 3D |

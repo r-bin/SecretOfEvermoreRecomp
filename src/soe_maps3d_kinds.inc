@@ -14,6 +14,9 @@
 { 0x0B, kM3dBone, 16, 62, 80, 176 },   /* the court’s own walls */
 { 0x0B, kM3dBone, 1296, 62, 1360, 176 },
 { 0x0B, kM3dBone, 32, 528, 1344, 672 },
+{ 0x0B, kM3dAdorns, 80, 288, 128, 320 },   /* in the swamp one steps on these leaves, in the pools nobody does */
+{ 0x0B, kM3dAdorns, 208, 352, 256, 384 },
+{ 0x0B, kM3dAdorns, 112, 368, 160, 400 },
 { 0x16, kM3dBone, 0, -512, 8192, 8192 },   /* the way of bones with its rims and props is the room itself, and the two backbones one glides down are ways */
 { 0x17, kM3dBone, 0, -512, 8192, 8192 },   /* the way of bones with its rims and props is the room itself */
 { 0x1C, kM3dBone, 736, 288, 800, 452 },   /* walls between the stalls in the south */

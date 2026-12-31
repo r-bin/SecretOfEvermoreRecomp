@@ -13,6 +13,7 @@
     {"what":"golden crest along the roof"}
   ],
   "parts": [
-    {"is":"bone","at":[[16,62,64,114],[1296,62,64,114],[32,528,1312,144]],"why":"the court’s own walls"}
+    {"is":"bone","at":[[16,62,64,114],[1296,62,64,114],[32,528,1312,144]],"why":"the court’s own walls"},
+    {"is":"decoration","at":[[80,288,48,32],[208,352,48,32],[112,368,48,32]],"why":"in the swamp one steps on these leaves, in the pools nobody does"}
   ]
 }

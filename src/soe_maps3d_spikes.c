@@ -39,6 +39,9 @@ int M3dSpikesAny(void) { return s_spikes; }
 /* Is this the stone one of them stands on? It is the wall's, and stays when they are hidden. */
 int M3dSpikesFoot(int cell) { return s_spikes && cell >= 0 && cell < s_cells_w * s_cells_h && (s_kind[0][cell] > kUppers || s_kind[1][cell] > kUppers); }
 
+/* Do they stand in the layer in front here? One sees what lies behind them. */
+int M3dSpikesHere(int cell) { return s_spikes && cell >= 0 && cell < s_cells_w * s_cells_h && s_kind[0][cell]; }
+
 static int IsIron(int layer, int cell, int dot) { return s_kind[layer][cell] && (dot & 15) >= kIron; }
 
 /* What goes on where the iron was: the nearest stone in its row, mirrored, so that no edge is drawn twice. */

@@ -318,14 +318,14 @@ static void Learn(const Job *j)
 
 enum { kSome = 8, kHalf = 32 /* dots of 64 */ };
 /* What lies below a thing on the layer in front was not made to be seen: a dark square under a doorway, whatever filled the gap. It counts where it goes on from the ground beside the thing as
- * ground does elsewhere in the room. */
+ * ground does elsewhere in the room. Behind a row of spikes one always saw it (0x0B). */
 static void Unseen(const Job *j, const uint8_t *over)
 {
     const int n = j->cw * j->ch;
     uint8_t *below = calloc((size_t)n, 1);
     int *todo = malloc((size_t)n * sizeof *todo), end = 0;
     for (int c = 0; below && todo && c < n; c++) {
-        below[c] = !j->unknown[c] && !j->mute[c] && !(j->kept[c] & kGone2) && s.gone[c] & kGone1 && over[c] >= (j->ground[c] == kFloorTile ? kSome : kHalf);
+        below[c] = !j->unknown[c] && !j->mute[c] && !(j->kept[c] & kGone2) && s.gone[c] & kGone1 && over[c] >= (j->ground[c] == kFloorTile ? kSome : kHalf) && !M3dSpikesHere(c);
         if (below[c]) j->mute[c] = 1; else if (!j->unknown[c] && !j->mute[c]) todo[end++] = c;
     }
     Learn(j);

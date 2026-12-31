@@ -25,6 +25,7 @@ void M3dStonesModel(const M3dWorld *w, M3dModel *m);
 void M3dSpikesFind(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2);
 int M3dSpikesAny(void);
 int M3dSpikesFoot(int cell);      /* the stone below one of them */
+int M3dSpikesHere(int cell);      /* ... or one of them, in the layer in front */
 void M3dSpikesStand(const M3dWorld *w);
 void M3dSpikesTake(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, int x, int y, int *one, int *two);
 int M3dSpikesDot(int x, int y, int one, int two);

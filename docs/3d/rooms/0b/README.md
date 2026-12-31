@@ -14,5 +14,5 @@ The front of a palace: a long balcony on columns, tall lit windows, a wide step.
 | Floors at | 0, 16, -8 |
 | Widgets | column ×8 at 384,208; 432,208; 560,208; 608,208 …<br>fountain ×2 at 136,224; 1176,224 |
 | Decoration | water plants in the pools<br>golden crest along the roof |
-| Parts said by hand | bone: the court’s own walls |
+| Parts said by hand | bone: the court’s own walls<br>decoration: in the swamp one steps on these leaves, in the pools nobody does |
 <!-- end of facts -->
