@@ -76,7 +76,7 @@ and the rim of a wall 94 high slides 15 to 20 dots south, out of the picture: fl
 2D*, both with the collision shown.
 That is the rough reckoning. The exact one (`seen` and `follows` in `out/renderer/rooms/walls.mts`; `0x2E` `0x30` `0x64`): the hall's level, 16, counts double, and x moves as y does. With `far = 600 - 2 (H - 16)` and v the row below the picture's middle, `p = v * far / (600 + v)`:
 the foot stands at `c + p + H`, and at `x' = cx + (x - cx) * (far - p) / 600`. For H 94 that is up to 24 rows north and 25 dots inwards. The camera follows only when he is 56 beside its middle, 56 below it or 8 above it, so where the picture scrolls the rim is made for the mean, 24 above him.
-He himself is drawn 8 to 16 dots lower at the southern border than in 2D: a rim exactly on its row would hide more of him, so it goes up to 6 dots along with him.
+He himself lies 8 to 16 dots lower against the room at the southern border than in 2D (the picture as a whole is shifted up there, him and the rim alike): a rim exactly on its row would hide more of him, so it goes up to 6 dots along with him.
 One lid of black covers all that is no floor, cut along the walls' own upper edges: laid tile by tile it left needles, notches and slits.
 
 **Furniture before a wall.** A crate, a shelf or a barrel is drawn into the wall's column, so the wall came forward to its front, in a spike as high as the room. Two lines: a `Card` in the thing's palette over the thing, and a

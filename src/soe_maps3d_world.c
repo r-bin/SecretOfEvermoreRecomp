@@ -304,6 +304,13 @@ static void SpreadWater(M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint
             w->tile2[i] = &water, more = 1;
         }
     }
+    /* A square of nothing but the water's own colour is water, though no tile anybody knows touches it (an arm behind the rocks of 0x4B, it glared). */
+    for (int i = 0; i < n; i++) {
+        const int dot = M3dWorldDot(vram, tiles2, w->bg2[i], 0, 0);
+        int one = !w->tile2[i] && w->wet[dot];
+        for (int k = 1; one && k < 64; k++) one = M3dWorldDot(vram, tiles2, w->bg2[i], k % 8 * 2, k / 8 * 2) == dot;
+        if (one) w->tile2[i] = &water;
+    }
     for (int i = 0; i < n; i++) {
         int near = 0;
         for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) {

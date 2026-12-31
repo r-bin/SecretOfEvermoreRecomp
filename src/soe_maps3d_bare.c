@@ -365,7 +365,7 @@ static void Unpainted(const Job *j, const uint8_t *over, uint16_t empty, int can
         for (int k = 0; k < end; k++) for (int d = 0; d < 4; d++) {
             const int o = Beside(j, todo[k], d);
             if (o < 0) continue;
-            if (!j->unknown[o]) ring++, full += over[o] > 56 && !(j->w->hung[o] & 1) && !M3dSpikesFoot(o);      /* the stone below a spike was painted, and nothing of it behind the spike */
+            if (!j->unknown[o]) ring++, full += over[o] > 56 && !(j->w->hung[o] & 1) && !M3dSpikesFoot(o) && !(j->w->tile1[o] && j->w->tile1[o]->stands == kWater);      /* the stone below a spike was painted, and nothing of it behind the spike */
             else if (!done[o]) done[o] = 1, todo[end++] = o;
         }
         if (full * 2 <= ring) for (int k = 0; k < end; k++) s.now[todo[k]].word[0] = empty, s.gone[todo[k]] |= kLaid1, j->unknown[todo[k]] = 0, j->mute[todo[k]] = 1;

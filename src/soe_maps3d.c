@@ -1292,11 +1292,14 @@ static void MovingLights(int hud_line)
         }
     }
     if (s_hole.on) {
-        /* The Boy carries the lamp. It reaches a little further than the hole did, and fades. */
+        /* The Boy carries a torch. It shows as much of the ground as the hole did, and its flame is never still. */
+        static float t;
         const Owner *o = &s_now.owners.o[0];
-        const float level = LevelOf(o);
-        M3dLightSeen(kCaveLamp, kLightAura, o->x, (float)o->z + level + 26, (float)o->y + level + 8, 1.40f, 1.12f, 0.76f, 3.6f * s_hole.wide);
+        const float level = LevelOf(o), k = 1 + 0.10f * sinf(t * 0.13f) + 0.08f * sinf(t * 0.31f + 2) + 0.05f * sinf(t * 0.73f + 1);
+        t = fmodf(t + 1, 100 * 6.2831853f / 0.01f);
+        M3dLightSeen(kCaveLamp, kLightAura, o->x, (float)o->z + level + 26, (float)o->y + level + 8, 1.45f * k, 1.06f * k, 0.60f * k, 3.6f * s_hole.wide);
         M3dLightOver(kCaveLamp, level, 1);
+        M3dLightSize(kCaveLamp, 0, s_hole.wide * (1 + 0.25f * (k - 1)), 0);
     }
     Auras();
     WeaponLight();
@@ -1485,7 +1488,7 @@ static void LightUp(const M3dCamera *camera, int w, int h)
     l.ambient = sun ? 1.02f - l.sun : dramatic ? 0.98f - 0.10f * drawn - 0.38f * dark : 0.96f - 0.18f * dark;
     l.power = dramatic ? 1.25f : 0.8f;
     l.relief = Relief() ? 1 : 0;
-    if (s_hole.on) l.sun = 0, l.ambient = 0.085f, l.power = 1.25f;
+    if (s_hole.on) l.sun = 0, l.ambient = 0.02f, l.people = 0.9f, l.power = 1.25f;
     M3dSkyLight(&l);
     /* Evening and clouds count on the lamps the Boy, the Dog and the room have. A scene without the two (the mansion's front before the story begins, where
      * one small lamp burns on the roof) was drawn dark enough, and hardly anything was left of it. */

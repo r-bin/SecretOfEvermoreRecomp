@@ -209,7 +209,7 @@ What the owner asked of every room when the polish round began ([polish.md](poli
 | The picture must not look flat (2026-12-25) | *Relief* in [light.md](../renderer/light.md) |
 | Sand is a simulation too | *Sand* in [weather.md](../renderer/weather.md) |
 | The teleporter's animation glows | *Where the lights are* in [light.md](../renderer/light.md) |
-| The Oglin tunnel `0x4B` is lit by a real lamp, at least as far as the game's bright circle and a little more | the same |
+| In the Oglin tunnel `0x4B` the Boy has the light of a torch; it shows roughly as much of the floor as the bright circle of 2D (2026-12-31; before: "a little more" than that) | *Torch in the dark*, the same |
 
 ## Flights
 

@@ -215,7 +215,7 @@ static float Lower(const M3dCamera *c, float x, float y, float h)
  * the north its rows for nothing (`south`). Nothing in the picture changes its place or size. */
 static void Follow(const M3dFilm *f, M3dCamera *c)
 {
-    enum { kSide = 24, kPast = 24, kFade = 40, kFoot = 6, kMost = 56, kNear = 64 };      /* pixels: his body beside the edge; from the picture's edge on he counts less, and no more */
+    enum { kSide = 24, kPast = 24, kFade = 40, kFoot = 30, kMost = 56, kNear = 64 };      /* pixels: his body beside the edge; from the picture's edge on he counts less, and no more; the status bar, before which his feet end */
     static float over_x, over_y;
     static int room = -1, was_x, was_y;
     float to_x = 0, to_y = 0;
@@ -229,7 +229,7 @@ static void Follow(const M3dFilm *f, M3dCamera *c)
         const float out = fmaxf(fmaxf(fabsf(x) - half, fabsf(v) - kLines / 2) - kPast, 0), counts = fmaxf(0, 1 - out / kFade);
         const float s = c->distance / (c->distance - fminf(v, c->distance / 2)), edge = fmaxf(half - kSide, fabsf(x));
         if (fabsf(x) * s > edge) to_x = (x - copysignf(edge / s, x)) * counts;
-        /* His feet stay in it wherever the picture ends. */
+        /* His feet stay above the status bar wherever the picture ends, unless 2D has them behind it, too: then as far as there. */
         if (v > 0) to_y = fmaxf(to_y, (Lower(c, f->x, f->y, f->floor) - fmaxf(kLines / 2 - kFoot - v, 0)) * counts);
     }
     to_y = M3dClamp(to_y, 0, kMost);

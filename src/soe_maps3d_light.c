@@ -18,6 +18,11 @@
 
 #include "desktop/sdl_compat.h"
 
+#define kOverhead 40.0f          /* higher than anybody stands on a step: what is black up there is a wall's top */
+#define kTorchFull 0.55f         /* of the hole's width: so far the torch lights all alike */
+#define kTorchEnd 1.45f          /* and here is nothing left of it */
+#define kTorchNorth 18.0f        /* map pixels: the hole lies round his body, the flame burns before it */
+#define kBlack 20                /* of 255, each colour */
 #define kStep 4.0f               /* map pixels between two looks at the heights */
 #define kEasy 1.25f              /* light that is taken as it is */
 #define kMost 2.1f               /* and the most a surface can get */
@@ -457,6 +462,7 @@ typedef struct Job {
     float *plain;                /* light no shadow touches, and what the place shines by itself, r, g, b each */
     uint8_t *kind;               /* kPersonDot; kLoneDot, no light to blur; kRoomDot; kDimDot, in a shadow */
     float *lies;                 /* what lies on the ground: up to 1 snow, below 0 a puddle */
+    uint8_t *steep;              /* how upright the room is there: 0 as a floor, 255 as a wall */
     uint8_t *dim;                /* per block of kBlock pixels: a shadow falls in it or beside it */
     const M3dLight *light;
     int lights;
@@ -1130,6 +1136,11 @@ static void Shines(const Job *j, Run *r, int which)
         dx[k] = x * by, dy[k] = y * by, dz[k] = z * by, much[k] = s, flat[k] = sqrtf(f2), away[k] = d, rise[k] = -y;
         way[k] = -z / (fabsf(x) + fabsf(z) + 1e-6f);
     }
+    /* A torch in the dark shows as much of the ground as the hole the game cuts into its darkness, round as that one, and nothing beyond. */
+    if (a->id == kCaveLamp) for (int k = 0; k < kRun; k++) {
+        const float x = ax - r->fx[k], z = az - kTorchNorth - r->fz[k], off = sqrtf(x * x + z * z) / a->wide, at = M3dClamp((off - kTorchFull) / (kTorchEnd - kTorchFull), 0, 1);
+        much[k] = power * 0.60f * (least + more * M3dClamp((r->nx[k] * dx[k] + r->ny[k] * dy[k] + r->nz[k] * dz[k]) + round, 0, 2)) * (1 - 0.22f * off) * (1 - at * at * (3 - 2 * at));
+    }
     for (int k = 0; k < r->n; k++) {
         if (!r->live[k]) much[k] = 0;
         most = M3dMost(most, much[k]);
@@ -1277,7 +1288,7 @@ static void LightRun(const Job *j, int x, int y, int n)
         lit[3] = lit[4] = lit[5] = 0;
         plain[0] = -1;                           /* `lit` says it all */
         memset(j->way + kWayParts * i, 0, kWayParts * sizeof *j->way);
-        j->lies[i] = 0;
+        j->lies[i] = 0, j->steep[i] = 0;
         j->kind[i] = id == kM3dRoom ? kLoneDot : kPersonDot;
         if (j->sample_depth[i] >= 1e8f || id >= kM3dGlowing) continue;
         Point p = { j->x[i], j->y[i], j->z[i] };
@@ -1309,7 +1320,9 @@ static void LightRun(const Job *j, int x, int y, int n)
         }
         const float up = r.ny[k];
         M3dSnow snow = { 0 };
-        const int dry = id == kM3dRoom && !r.water[k], white = dry && l->snow > 0 && M3dSnowAt(l->world, p.x, p.y, p.z, up, M3dReliefBright(x + k, y), &snow);
+        const int dry = id == kM3dRoom && !r.water[k];
+        j->steep[i] = (uint8_t)(dry ? 255 * M3dClamp((0.6f - up) * 2.5f, 0, 1) : 0);
+        const int white = dry && l->snow > 0 && M3dSnowAt(l->world, p.x, p.y, p.z, up, M3dReliefBright(x + k, y), &snow);
         /* What lies below the floor (a sunken pool) gets the light of its rim: the heights that stop rays know no pits. */
         p.y = M3dMost(p.y, 0);
         r.fx[k] = p.x + r.nx[k] * 3, r.fy[k] = p.y + r.ny[k] * 2 + 1, r.fz[k] = p.z + r.nz[k] * 5;
@@ -1524,7 +1537,7 @@ static void Gather(int band, int bands, void *data)
     const int n = j->scale;
     const float by = s_lift.room == l->world->room ? s_lift.by : 0;
     /* Whom one plays and fights is seen in the shade of a cliff, too: out of doors a shadow takes a third as much from people as from the ground. The game draws them as bright there as anywhere. */
-    const float level = l->world->outdoors && l->sun > 0 ? fminf(1, l->ambient * l->sky_rgb[1] + 0.975f * l->sun * l->sun_rgb[1]) : 0;
+    const float level = l->world->outdoors && l->sun > 0 ? fminf(1, l->ambient * l->sky_rgb[1] + 0.975f * l->sun * l->sun_rgb[1]) : 0, people = fmaxf(level, l->people);
     float drawn = 0, all = 0, more = 0;
     M3dAir air[kMostWide];
     for (int y = j->gh * band / bands; y < j->gh * (band + 1) / bands; y++) {
@@ -1542,10 +1555,15 @@ static void Gather(int band, int bands, void *data)
             for (int c = 0; c < 3; c++) { const float base = l->ambient * l->sky_rgb[c]; lit[c] = base + (v[c] * k - base) * room; }
             if (id != kM3dRoom) {
                 const float much = 0.30f * lit[0] + 0.59f * lit[1] + 0.11f * lit[2];
-                if (much < level && much > 0.01f) for (int c = 0; c < 3; c++) lit[c] *= (much + 2 * level) / (3 * much);
+                if (much < people && much > 0.01f) for (int c = 0; c < 3; c++) lit[c] *= (much + 2 * people) / (3 * much);
             }
             if (id == kM3dRoom) {
                 const uint32_t dot = j->px[(size_t)(y * n + n / 2) * (size_t)j->w + (size_t)(x * n + n / 2)];
+                /* The artist gave rock, planks and roofs their dark side already: a shadow takes half as much from what stands upright as from the ground. */
+                const float dark = 0.30f * lit[0] + 0.59f * lit[1] + 0.11f * lit[2];
+                if (j->steep[i] && dark < level && dark > 0.01f) for (int c = 0; c < 3; c++) lit[c] *= 1 + (level - dark) / (2 * dark) * (float)j->steep[i] * (1 / 255.0f);
+                /* What is all but black on a wall or on its top is the nothing behind it, or a doorway: no lamp makes it brown (the two torches of 0x29). Ground is, at night. */
+                if ((j->steep[i] > 128 || j->y[i] > kOverhead) && (dot >> 16 & 255) <= kBlack && (dot >> 8 & 255) <= kBlack && (dot & 255) <= kBlack) for (int c = 0; c < 3; c++) lit[c] = fminf(lit[c], 1), lit[3 + c] = 0;
                 if (dot >> 24 == kM3dIsDay) { for (int c = 0; c < kParts; c++) lit[c] = c < 3 ? kDaylight : 0; continue; }
                 const float is = (0.30f * (float)(dot >> 16 & 255) + 0.59f * (float)(dot >> 8 & 255) + 0.11f * (float)(dot & 255)) * (1 / 255.0f), much = 0.30f * lit[0] + 0.59f * lit[1] + 0.11f * lit[2], less = 1 - much;
                 drawn += is, all += is * much;
@@ -1740,11 +1758,11 @@ void M3dTrace(const M3dLighting *l, uint32_t *px, const float *depth, const uint
     const size_t n = (size_t)(w / scale) * (size_t)(h / scale);
     if (w / scale > kMostWide) return;
     if (n > size) {
-        free(j.x); free(j.y); free(j.z); free(j.sample_depth); free(j.lit); free(j.way); free(j.soft); free(j.plain); free(j.full); free(j.kind); free(j.dim); free(j.lies);
+        free(j.x); free(j.y); free(j.z); free(j.sample_depth); free(j.lit); free(j.way); free(j.soft); free(j.plain); free(j.full); free(j.kind); free(j.dim); free(j.lies); free(j.steep);
         j.x = malloc(n * sizeof(float)), j.y = malloc(n * sizeof(float)), j.z = malloc(n * sizeof(float)), j.sample_depth = malloc(n * sizeof(float)), j.lit = malloc(n * kParts * sizeof(float));
         j.way = malloc(n * kWayParts * sizeof(float)), j.soft = malloc(n * kWayParts * sizeof(float)), j.plain = malloc(n * kWayParts * sizeof(float)), j.full = malloc(n * 3 * sizeof(float));
-        j.kind = malloc(n), j.dim = malloc(n), j.lies = malloc(n * sizeof(float));
-        size = j.x && j.y && j.z && j.sample_depth && j.lit && j.way && j.soft && j.plain && j.full && j.kind && j.dim && j.lies ? n : 0;
+        j.kind = malloc(n), j.dim = malloc(n), j.lies = malloc(n * sizeof(float)), j.steep = malloc(n);
+        size = j.x && j.y && j.z && j.sample_depth && j.lit && j.way && j.soft && j.plain && j.full && j.kind && j.dim && j.lies && j.steep ? n : 0;
         if (!size) return;
     }
     j.l = l, j.px = px, j.depth = depth, j.id = id, j.w = w, j.h = h, j.scale = scale, j.gw = w / scale, j.gh = h / scale;

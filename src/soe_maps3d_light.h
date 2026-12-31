@@ -48,6 +48,7 @@ typedef struct M3dLighting {
     float wet, snow;             /* the ground is wet; snow lies on it */
     float relief;                /* how much form the drawing gives to what is flat, 0: none */
     int air;                     /* fog and the like are to be laid over it (soe_maps3d_air.c) */
+    float people;                /* so much light people have two thirds of wherever they are: in a dark cave one sees who comes; 0: none */
     float power;                 /* of every light */
     float sheen;                 /* what even a black surface gives back; less in a fade */
     float white;                 /* how far a flash has turned all colours to white: what shines by its bright dots alone shines no more */
@@ -67,7 +68,7 @@ void M3dLightsBegin(int room);
 void M3dLightSeen(int id, M3dLightKind kind, float x, float y, float z, float r, float g, float b, float radius);
 /* Right after it was seen: the floor it burns over and who carries it. */
 void M3dLightOver(int id, float floor, int carrier);
-void M3dLightSize(int id, float near, float wide, float tall);
+void M3dLightSize(int id, float near, float wide, float tall);      /* wide: how far a torch in the dark shows the ground */
 void M3dLightsEnd(void);
 int M3dLights(const M3dLight **out);
 /* The flames and liquids of the room on and near the screen. */

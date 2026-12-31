@@ -16,6 +16,7 @@ described one, and a sea that moved in some tiles only was cut into squares:
 - A tile beside water with at least 60 of 64 dots as blue as water is water.
 - A tile beside water with at least 3 blue dots is a **shore**: each of its dots is water or ground by its own colour (`kM3dShoreTile`).
   The shore may draw the same blue from another palette, so its own blue dots count.
+- A tile of one colour only, and that the water's own, is water wherever it lies (2026-12-31): an arm of the river of `0x4B` that shows between rocks touches no tile anybody knows, and glared violet in the torch's light.
 - Moving foam on BG1 over it likewise.
 - A tile somebody described as something that stands or shines stays that.
 - **A fall is no pond.** The foam of a waterfall is blue as well, but pale: a colour whose red is more than 3 above the reddest one the known water uses is none. The white falls of `0x21` and `0x6B` lay there as blue ponds before.
