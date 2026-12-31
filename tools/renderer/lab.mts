@@ -199,7 +199,18 @@ function takePlace(): { dir: string; free: () => void } {
 
 /** Where a run leaves its files. */
 export const runDir = (name: string): string => join(WORK, 'runs', name);
+/** Raw pictures of earlier looks, 7 MB a place: a lab somebody works in for hours had a gigabyte of them. The sheets lie beside them and stay. */
+let swept = false;
+function sweep(): void {
+    if (swept) return;
+    swept = true;
+    for (const f of existsSync(join(WORK, 'runs')) ? readdirSync(join(WORK, 'runs')) : []) {
+        const dir = join(WORK, 'runs', f), at = statSync(dir, { throwIfNoEntry: false });
+        if (at && Date.now() - at.mtimeMs > 3600e3) rmSync(dir, { recursive: true, force: true });
+    }
+}
 export async function run(job: Run): Promise<string> {
+    sweep();
     const kept = runDir(job.name), rom = job.rom ?? defaultRom();
     rmSync(kept, { recursive: true, force: true });
     if (!rom) throw new Error('no ROM: rom.cfg or SNESRECOMP_ROM');
