@@ -114,3 +114,38 @@ rock in brown smears between the bars. Masks were cut from pictures, not from ti
 Snow on liquids and ice come after that, and not before the owner calls the picture a 10.
 
 Presets: one good look for each kind, *Original* and *Off* beside it. Thirty styles to choose from is thirty that nobody finished.
+
+## 7. What we learned
+
+From two prototypes and the mod's presets, 2026-12-31. For whoever works on a liquid next, in the mod, in Living Water or in a third prototype.
+
+**How to begin**
+
+- **Look at 2D first and write down what the liquid shows**, then change it. The first prototype began with *how does good water look* and was rejected; the second began with *what is drawn here*. The list exists: [kinds.md](kinds.md) §2.
+- **Compare with 2D, not with what we have.** Beside a flat blue net everything looks good. The level bars of the second version, which the game does not have, were seen only when both stood side by side.
+- **Take away before adding.** Each round got better by halving something: push, steps of light, streaks on the tar, patches on the lava.
+- Stills show faults of form, never whether it is calm. Count what changes from step to step, then let the owner see it move.
+
+**What worked and what did not**
+
+| Wanted | Did not work | Worked |
+|---|---|---|
+| Waves on open water | steps of light everywhere: level bars that bury the drawn crescents; a push of more than about 3 pixels: crescents become bars too | a small push, light on the highest crests only |
+| A stream | two copies chosen by noise: ragged patches; halving their weight against the drawing's contrast: restless (7 % a step) | the copy with the clearer mark wins, its turn weighing more than its contrast, and slowly (3 pixels a second): 4 % |
+| Pipes | carrying the drawing along: white and blue speckle, for the metal moved too | the metal stays, long streaks of light run over it |
+| Shifting a pipe by whole tiles | in 3D its drawing repeats at no distance, perspective has bent it | do it in the tile, before it is projected |
+| Lava | plates of skin, large patches of light: camouflage | the flat orange, small steps, a glow at the rim, the game's own bubbles |
+| Tar | many folds | hardly any; what makes it tar is the mirror and that it lies still |
+| Swamp | leaves drawn anew: crumbs | the drawn leaves, left alone |
+| Colour | a ramp of our own per room | the drawing's pixel, one step lighter or darker, same hue |
+
+**Traps**
+
+- **People are no liquid.** They stand inside its outline: a stream that reads the drawing beside it doubles and cuts them, and the closed mask swallows their pale dots. The game knows which dots are sprites; a mask from pictures has to guess.
+- **A mask from pictures is good for a prototype only**: the difference between two presets, closed by two pixels. It misses the rim, and it takes over the presets' own faults, such as the lava over rock.
+- **Read never from beyond the rim**, or sand and rock swim in the water.
+- A colour test tells no liquid from another: tar and lava share graphics, `6D` is green with the river's tiles, a fall's white is also foam and also a poodle's highlight.
+- A flight's saved state did not give the same flight again; the world sea needs another way to be photographed.
+
+**The tools** stay on the machine, for they hold or make the game's art: `out/renderer/fluids/`. `capture.mts` takes one frame in several variants from the lab (`SOE_LAB=fluids`), `prep.mts` makes drawing and mask, `tune.mjs` holds the last changes to the shader `web/proto2.js`,
+`still.mjs` pictures, `sheets.mjs` the comparisons, `calm.mjs` the two numbers, `page.mjs` the moving page. Should they get lost: a WebGL shader over a frame of the lab, with one map of *liquid, distance to the rim, rows to what stands north of it*, is all there is to it.

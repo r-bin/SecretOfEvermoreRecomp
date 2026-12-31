@@ -5,7 +5,7 @@ How *Secret of Evermore* draws liquids and hazard surfaces across its 127 rooms,
 | Read | For |
 |---|---|
 | **[kinds.md](kinds.md)** | every kind of liquid: rooms, tiles, properties, creatures, weather and cold. Counted from the tiles; **it wins where a table below or in the four preset guides says otherwise** |
-| **[target.md](target.md)** | marks for what we have, faults, how a 10 looks, order of work |
+| **[target.md](target.md)** | marks for what we have, faults, how a 10 looks, order of work, **what we learned (§7): read it before touching a liquid** |
 | [water](water.md), [falls](waterfalls-and-rapids.md), [lava](lava.md), [swamp](swamp-and-sludge.md) | the presets of the mod as they are |
 
 ## 1. How Evermore Encodes Fluids
