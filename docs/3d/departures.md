@@ -45,6 +45,11 @@ wished by the owner on 2026-12-30. Who adds something that 2D does not show writ
 | `0x2F` | The hidden walls of seven graves and the earth of their ground; floor and hidden boards of the two handcarts | Added | owner: a pit has one depth all round; a cart is a closed box |
 | `0x2F` | Leaves go on behind crowns, above the dry bed and past the map's southern end | Added | else one sees sand where 2D has leaves |
 | `0x2F` `0x04` `0x68` | Shadows painted on sand | Left out | the light throws them |
+| `0x2B` | The great plinths, the blocks on their columns, the statues' blocks and the free columns have sides and backs in their own plain stone; a pale pier stands behind each great column | Added | bodies; the game draws the front only |
+| `0x2B` | Crowns are thick and closed behind, trunks stand below them, and at both borders they close round with leaves of the one crown drawn whole | Added | trees were cards; the border cuts them |
+| `0x2B` | The rock is a wall up to 76 with a level top in the north, a rim 16 high in the south | Added | the drawing ends at the border |
+| `0x2B` | The shadows painted beside columns, under trees and on the plinths' tops are gone | Left out | the light throws them |
+| `0x2B` | The free columns' plates are 5 rows deeper than drawn | Replaced | a square plate on a round column |
 | `0x04` | The bay lies 8 below its shore, the drawn dark rim is the bank's side | Replaced | water is a sheet below its rim |
 | `0x4F` | The causeway and the rock's sides are upright bodies, black below, gravel up to the line where one is stopped, and a strip over the gap once the causeway has fallen | Replaced | owner: rock stands at 90 degrees; 2D slants the sides |
 | `0x68` | The rock is as high as it is drawn, so the way beside the ship falls by 35 to the east | Replaced | owner; the western cliff is drawn 258 high, the eastern one 210 |

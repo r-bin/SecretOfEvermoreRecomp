@@ -114,7 +114,7 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 | `0x56` | Pyramid: the maze with the sarcophagi | 4 / 80; upright apart | no, 2 / 4 (r16) | – | – | all side walls are ramps from 0 to 48 (248 in the three mazes), torches lie on them; the stairs down in the south-east are torn; strips stay under hidden beasts |
 | `0x57` | Pyramid: the maze with the round plates | 1 / 44; upright | no, 2 / 4 (r16) | – | – | all side walls are ramps from 0 to 48 (248 in the three mazes), torches lie on them; the passage at 640..704,672..728 climbs; barrier flat, torches of the free gate float |
 | `0x58` | Pyramid: the hall of the statues | 4 / 7; there | no, 3 / 2 (r16) | – | – | the six statues are folded round the corners, the red jewel stands inside the wall, side walls streaked, the upper tier lies flat on the top |
-| `0x2B` | The temple’s front | 6 / 23; carried | no, 3 / 4 (r16) | – | – | plays well. Left: both southern statues doubled, the great plinths are tables without sides, a black slot beside the eastern one, trees are single cards |
+| `0x2B` | The temple’s front | 6 / 23; carried | no, 3 / 4 (r16); second round in (f32), not seen by a fresh eye | – | – | merged 2026-12-31: statues, plinths, columns, crowns and rock are bodies. Left: a dark patch on the steps at 304,240; behind the north-western statue one sees only the hair; ivy lies flat; moss stays when decoration is hidden |
 | `0x29` | Temple ruins: a hall round a shaft | 5 / 34; height | no, 2 / 4 (r16) | – | – | torn western statues, side walls papered with statues, the galleries in the north are ramps, the shaft’s walls slope |
 | `0x23` | Temple ruins: cells with torches | 1 / 16; height apart | no, 3 / 4 (r16) | – | – | thin black spikes at wall ends, the striped south-east; near to done otherwise |
 | `0x24` | Temple ruins: two halves above a chasm | 12 / 68; carried apart | no, 3 / 4 (r16) | – | – | the storey no longer drops at 800..832,608..624; the rest of `r16`’s report is open (stumps before the pillar heads, scraps over the chasm, torches on side walls) |
@@ -255,6 +255,7 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 - 2026-12-31, 05:07: `0x07` and `0x1C` second round in (`f20`), one line of `0x24` repaired. Out of doors the shift at the southern border counts two thirds ([camera.md](../renderer/camera.md)). `r16` is done: `0x23` `0x24` `0x29` `0x2B` `0x55` to `0x58` do not work yet.
 - 2026-12-31, 05:15: the volcano's caves second round in (`0x3B` `0x3C` `0x3E`, `f26`). The temple halls `0x24` `0x23` `0x29` are at work (`f31`). Tried and taken back: more lamp light on what faces us; the gourds beside the fire of `0x2E` stayed brown.
 - 2026-12-31, 05:22: `0x05` second round in (`f20`). At work: `0x2B` (`f32`), a fresh look at `0x05` `0x07` `0x1C` `0x3B` `0x3C` `0x3E` (`r18`).
+- 2026-12-31, 05:56: the temple’s front `0x2B` in (`f32`): `gen.mts` writes the room, 16 rough lines gone. A round tree is a crown drawn whole, leaves go on past the border. The helpers go on after a pause: `0x2F` and the stone ring, caves, mazes, rocks, temple halls; reviews of `0x06` `0x1D` `0x34` (`r17`) and `0x05` `0x07` `0x1C` `0x3B` `0x3C` `0x3E` (`r18`).
 
 ## Next
 

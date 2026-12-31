@@ -22,6 +22,7 @@ One section per release, newest first; the release page shows it. `VERSION` name
 - **3D maps: more of the north near a room's southern border.** Out of doors the picture stood up to 43 lines higher there than in 2D, and whoever one spoke to lost his head at the upper edge (`0x1C`). It is a third less now. In the halls over the chasm the picture no longer drops a storey at one step (`0x24`),
   the court's columns are round, and sand shows between the teeth of the rock by the river (`0x07`).
 - **3D maps: the volcano's caves** end in the south where 2D ends them, the ravine lies between two upright walls, and the cones are bodies (`0x3B` `0x3C` `0x3E`).
+- **3D maps: the temple’s front** (`0x2B`): statues on real blocks, carved plinths and great columns with sides, thick trees at the borders, rock as a wall.
 - **3D maps: nobody is lost in the shade.** Beside a cliff people keep most of their light, as in 2D (`0x59` `0x5B` `0x68`).
 - **3D maps: trees throw round, soft shadows** instead of dark slabs, and the ground below their crowns has no grey squares (`0x2F` `0x4F` `0x04` and others). Near the southern border of a cave or a hall one sees as much of the northern wall as in 2D (`0x64` `0x46` `0x42`).
 - **3D maps: hidden things leave the right ground behind.** No triangles of path where a weed stood, no grey squares where mushrooms stood among leaves (`0x05` `0x07` and others).
