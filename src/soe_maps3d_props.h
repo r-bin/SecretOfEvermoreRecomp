@@ -101,6 +101,7 @@ void M3dTreesFind(const M3dWorld *w, int room, const uint16_t *vram, uint32_t ti
 /* Once more what ground goes on behind them, when the faces have taken theirs. */
 void M3dTreesGround(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, const uint16_t *cgram);
 int M3dTreeAt(int cell);      /* 0: none; else which one */
+float M3dTreeGloom(const M3dWorld *w, int x, int y);      /* 1: none; less: so much light is left on the ground below a wood. Only where M3dTreeAt says one */
 int M3dHedgeLeaves(const uint16_t *vram, uint32_t tiles, uint16_t word);     /* what a hedge is drawn with, wherever it is */
 int M3dTreeDot(const M3dWorld *w, const uint16_t *vram, uint32_t tiles2, int x, int y, int one, int two, int *under);
 /* Half pipes (soe_maps3d_gutter.c), wherever one is drawn: found and taken out of the sheets once the heights are known; what stops light; their paint, after the sheets'; their bodies. */

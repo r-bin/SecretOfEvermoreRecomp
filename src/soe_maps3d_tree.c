@@ -18,6 +18,7 @@ static Tree s_tree[kMaxTrees];
 static int s_trees, s_cells;
 static uint8_t *s_of;         /* per cell: its tree + 1 */
 static int32_t *s_ground;     /* per cell of a tree: the cell whose ground goes on behind it, or -1 */
+static uint8_t *s_deep;       /* per cell of a wood: how many dots it is from open ground, 255 at most; 0: no wood */
 
 static int Coloured(int colours, uint16_t word) { return colours >> (word >> 10 & 7) & 1; }
 
@@ -90,7 +91,7 @@ void M3dTreesFind(const M3dWorld *w, int room, const uint16_t *vram, uint32_t ti
     if (w->veil || w->apart) return;
     for (const M3dRough *l; (l = M3dRoughOf(room, &next));) any |= l->kind == kRoughTree;
     if (!any) return;
-    if (cells > s_cells) free(s_of), free(s_ground), s_of = malloc((size_t)cells), s_ground = malloc((size_t)cells * sizeof *s_ground), s_cells = s_of && s_ground ? cells : 0;
+    if (cells > s_cells) free(s_of), free(s_ground), free(s_deep), s_of = malloc((size_t)cells), s_ground = malloc((size_t)cells * sizeof *s_ground), s_deep = malloc((size_t)cells), s_cells = s_of && s_ground && s_deep ? cells : 0;
     if (!s_cells) return;
     memset(s_of, 0, (size_t)cells);
     /* A tree before the woods: what a wood's line covers too is its own. */
@@ -112,6 +113,46 @@ void M3dTreesGround(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, ui
     int often[kGraphic + 1] = { 0 };
     for (int c = 0; c < cells; c++) often[w->bg2[c] & kGraphic]++;
     for (int c = 0; c < cells && s_trees; c++) if (s_of[c]) s_ground[c] = GroundOf(w, c, often, vram, tiles1, tiles2, cgram);
+    /* Twice over the map, there and back: a cell is as deep as the least of its neighbours and a step. */
+    for (int c = 0; c < cells && s_trees; c++) s_deep[c] = s_of[c] && s_tree[s_of[c] - 1].wood ? 255 : 0;
+    for (int back = 0; back < 2 && s_trees; back++)
+        for (int k = 0; k < cells; k++) {
+            const int c = back ? cells - 1 - k : k, x = c % w->cells_w, y = c / w->cells_w, step = back ? 1 : -1;
+            for (int dy = 0; dy < 2; dy++)
+                for (int dx = -1; dx < 2; dx++) {
+                    const int ox = x + dx, oy = y + dy * step, far = dx && dy ? 22 : 16;
+                    if (!dy && dx != step) continue;
+                    if (ox < 0 || oy < 0 || ox >= w->cells_w || oy >= w->cells_h) continue;
+                    const int deep = s_deep[oy * w->cells_w + ox] + (s_deep[oy * w->cells_w + ox] ? far : far / 2);
+                    if (deep < s_deep[c]) s_deep[c] = (uint8_t)deep;
+                }
+        }
+    /* Too far from any ground to have found some: what the neighbour has that lies nearest to it. */
+    enum { kTimes = 4 };
+    for (int time = 0; time < kTimes && s_trees; time++)
+        for (int k = 0; k < cells; k++) {
+            const int c = time & 1 ? cells - 1 - k : k, x = c % w->cells_w;
+            if (!s_deep[c] || s_ground[c] >= 0) continue;
+            const int beside[4] = { x ? c - 1 : c, x + 1 < w->cells_w ? c + 1 : c, c >= w->cells_w ? c - w->cells_w : c, c + w->cells_w < cells ? c + w->cells_w : c };
+            int best = -1;
+            for (int b = 0; b < 4; b++) if (s_deep[beside[b]] && s_ground[beside[b]] >= 0 && (best < 0 || s_deep[beside[b]] < s_deep[best])) best = beside[b];
+            if (best >= 0) s_ground[c] = s_ground[best];
+        }
+}
+
+/* How much light falls on the ground below a wood. Seen past a crown's edge there is ground, and it grows dark inwards; the wood's own leaves lay there as a carpet with corners. */
+float M3dTreeGloom(const M3dWorld *w, int x, int y)
+{
+    static const float kFrom = 4, kWidth = 28, kLeast = 0.3f;
+    const float fx = (float)(x - 8) / kCell, fy = (float)(y - 8) / kCell;
+    const int x0 = (int)floorf(fx), y0 = (int)floorf(fy);
+    float deep = 0;
+    for (int k = 0; k < 4; k++) {
+        const int cx = x0 + (k & 1), cy = y0 + (k >> 1);
+        const float part = (k & 1 ? fx - (float)x0 : 1 - fx + (float)x0) * (k >> 1 ? fy - (float)y0 : 1 - fy + (float)y0);
+        deep += part * s_deep[(cy < 0 ? 0 : cy >= w->cells_h ? w->cells_h - 1 : cy) * w->cells_w + (cx < 0 ? 0 : cx >= w->cells_w ? w->cells_w - 1 : cx)];
+    }
+    return deep <= kFrom ? 1 : 1 - (1 - kLeast) * M3dSmoothstep((deep - kFrom) / kWidth);
 }
 
 int M3dTreeAt(int cell) { return s_trees ? s_of[cell] : 0; }

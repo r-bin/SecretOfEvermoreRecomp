@@ -3175,6 +3175,12 @@ static int ShadeAway(const M3dWorld *w, const uint8_t *line, int x, int x0, int 
 }
 
 enum { kAbyss = 100 };       /* ground this deep in a room of exact pieces is the dark below its bridges: nothing is painted down there */
+static uint32_t Dim(uint32_t c, float k)
+{
+    const uint32_t part = (uint32_t)(k * 256);
+    return k >= 1 ? c : 0xFF000000u | ((c & 0xFF00FF) * part >> 8 & 0xFF00FF) | ((c & 0xFF00) * part >> 8 & 0xFF00);
+}
+
 static void Paint(int band, int bands, void *data)
 {
     const Painting *p = data;
@@ -3286,7 +3292,7 @@ static void Paint(int band, int bands, void *data)
             }
             if (M3dTreeDot(w, vram, tiles2, rx, ry, one, two, &fill)) {
                 m->texture[3].argb[o] = M3dAs(over ? cover : ground, kM3dIsThing);
-                m->texture[0].argb[o] = M3dAs(colour[fill], kM3dIsThing), m->texture[1].argb[o] = 0;
+                m->texture[0].argb[o] = M3dAs(Dim(colour[fill], M3dTreeGloom(w, rx, ry)), kM3dIsThing), m->texture[1].argb[o] = 0;
                 continue;
             }
             const int block = M3dBlockDot(w, vram, tiles1, tiles2, rx, ry, one, two, &fill);

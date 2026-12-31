@@ -71,6 +71,7 @@ the nearest plain ground, never water, and leaves if they are as near as anythin
 Behind a lifted card the ground beside it goes on, unless BG2 has the same floor there as right above or below the card: then its own stays (carpet showed under the torches of `0x72`). The suits of armour there are plain cards. A number above 0 lifts it: that many rows south of its lower edge stands what carries it (the torches at the free pillars of `0x71`: holder on BG1, flame on BG2, each named by its palette). The painted glow round such a flame is left out, for cut out it hung there as a disc; the lamp has its own. A `Tube` is a pipe (`0x14`, the walls of `0x46`; 48 pixels wide it is one of the giant ones, `0x75`): cut out along its outline and swollen with the
 distance to that outline, as a circle is, so a bend is as round as a straight piece. All three keep each dot where the game paints it, seen from straight above: what comes towards
 us rises by as much.
+Below a wood the ground of its rim goes on inwards and grows dark within two cells (`M3dTreeGloom`): past a crown's edge one sees the floor of a wood. Its own leaves lay there as a carpet with straight edges and corners (`0x04`).
 
 **Pipes, globes and instruments stand free** (the Tinker's room `0x14`). The game painted them flat on the wall, so in 3D they were bulges in it and threw no shadow.
 - **A `Tube` that begins 8 pixels or more above the ground hangs.** The wall behind it goes on, with the paint found below the pipe, and nothing of it reaches the floor (`Behind`, `M3dBlockNode`).
