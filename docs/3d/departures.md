@@ -59,6 +59,9 @@ wished by the owner on 2026-12-30. Who adds something that 2D does not show writ
 | `0x30` `0x64` | The flat grey shade on rock and floor is gone, computed shadows instead | Left out | two shadows of one thing |
 | `0x30` | Green pots in the rims are whole; the cabins' side walls are of the northern wall's logs; black behind the caves' southern walls | Added | drawn cut off by the rim; 2D never shows the walls |
 | `0x34` | The southern wall is black and stands as far south of the floor as it is high | Added | 2D never shows it; the round end of the floor stays in sight |
+| `0x07` | Rock, way and bank go on past the eastern border, as in a mirror | Added | the drawing ends there, behind it stood water |
+| `0x1C` | The colonnade's columns have backs and sides, the first tree a trunk down to the ground; leaves and paving go on past the border | Added | bodies; the drawing ends there |
+| `0x1C` | The sides of the gate and of the wall's steps have the shade of the niches | Added | nobody painted them |
 | `0x07` | Single dots of land that swam on the water beside the banks | Left out | with the river lower they hung in the air |
 | `0x05` | Crowns are thick and closed behind, trunks have sides; below the crowns the leaves, the lawn and the paths go on, guessed from the room's own drawings | Added | trees were cards; nobody painted that ground |
 | `0x05` | The ravine has a near wall, a floor 112 down and black below the painted 80; the low rocks have a flat top, sides and a back | Added | a ravine has two sides; bodies |

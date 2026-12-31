@@ -14,4 +14,5 @@ A river runs from north to south, wood on its western side, a bare rock massif w
 | Floors at | 0 |
 | Widgets | rope between two posts at 80,32<br>remains of the stone bridge at 144,448 |
 | Decoration | dry grass<br>stones |
+| Parts said by hand | widget: the two stumps of the middle pillar belong to the bridge<br>widget: the rubble at both ends of the bridge |
 <!-- end of facts -->

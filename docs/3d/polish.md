@@ -97,11 +97,11 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 | `0x4D` | The throne room | 17 / 20; upright square height carried | no (owner) | 12-30 | – | **Third look (owner, 12-30):** the mirror image is poor (streaks), and a column’s is longer than the wall’s. **Repaired 12-30**: the hall is drawn once more upside down; waits for the owner. The lower floor does not mirror |
 | `0x3A` | A court with a launch ring | 0 / 2; upright | – | 12-31 | – | side walls 90 instead of 71 degrees, a southern wall, a doorway with a lintel. Left: the ring is no cylinder, a slanting jamb shows faintly in the doorway |
 | `0x0C` | An inn and a store, two houses on one map | 12 / 23; apart | – | 12-31 | – | northern walls flat, side walls upright, crates and barrels whole; review 114 -> 89. Left: white scraps under the windows, crates are cards |
-| `0x1C` | A court with a colonnade and a fountain | 4 / 21 | – | 12-31 | yes, 4 / 4 (r14) | Walls 56 high, awnings, plinths and basins are bodies. Left: the northern gate is a pale plate with a splinter, columns are flat cards |
+| `0x1C` | A court with a colonnade and a fountain | 4 / 21 | – | 12-31 | yes, 4 / 4 (r14) | second round 2026-12-31 (`f20`): round columns, no spike or hair of light at the gate, clean borders; waits for a fresh reviewer |
 | `0x1B` | The endless desert | 0 / 28; carried apart | – | 12-30 | – | **Owner, 12-30:** the dark spots were cloud shadows: gone from the desert. The oasis was bad. **Repaired 12-31:** a box of stone with the water below its rim, a palm with its leaves before the trunk. **The odd shadows, found 12-31:** a ladder of dark bars west of the temples (the map's first column is full of holes) and the brown field painted round the temples; both gone. Waits for the owner. Left: whoever flies throws two shadows, the boat is cut at the old picture's edge (C) |
 | `0x6B` | Autumn rocks and a waterfall, pieces of a scene | 1 / 23; cliffs | no, 1 / 4 | – | – | all rock of the west, the chasm and the fall are flat: build anew. It is the gorge from `0x2F`’s northern way out, no mere kit; its eastern half needs a state from the right scene first |
 | `0x05` | Autumn undergrowth between a cliff and the sea | 3 / 21; carried | – | 12-31 | yes, 4 / 4 (r14) | Trees with thick crowns, a ravine with two sides. Left: the ravine’s far brink is a straight line at y 128, a slab sticks out at 355..378,484..496; are the blue stones opaque or half transparent (owner)? |
-| `0x07` | A river between a wood and grey rock | 1 / 8; cliffs apart there | – | 12-31 | yes, 4 / 4 (r14) | The river lies 64 below upright banks, the bridge a body with vaults. Left: the ledge torn at the bridge’s western foot, the Dog on the rock’s mesh at 480,190, past the eastern border the rock ends in a cut |
+| `0x07` | A river between a wood and grey rock | 1 / 8; cliffs apart there | – | 12-31 | yes, 4 / 4 (r14) | second round 2026-12-31 (`f20`): rock and way go on past the eastern border, sand between the rock’s teeth, no black slit and no second rail; left: two black slots beside the tuft 512,544 when it is hidden (C); waits for a fresh reviewer |
 | `0x4F` | A ledge above the beach | 4 / 14; even | no, 3 / 4 | 12-31 | yes, 4 / 5 (r14) | The causeway walked in full, the same dots as in 2D. Left: scraps with things hidden; cave mouths 1.4 times as wide as in 2D |
 | `0x2E` | A cave with a stone face | 1 / 0; round height there | no (r15) | 12-31 | – | upright all round. Left: the southern rim is seen 15 dots too far south, so floor lies open past the line that stops him; he is cut at the eastern wall 254,170; gourds too dark |
 | `0x68` | A ship before the cliff | 1 / 25; height carried | no, 4 / 4 | 12-31 | yes, 5 / 4 (r14) | The best of the coast. Left: the high rock’s shade ends in a straight line on the beach (y 637) and takes half his light in many places; a strip of sand in the gallery with widgets hidden |
@@ -115,9 +115,9 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 | `0x57` | Pyramid: the maze with the round plates | 1 / 44; upright | no, 2 / 4 (r16) | – | – | all side walls are ramps from 0 to 48 (248 in the three mazes), torches lie on them; the passage at 640..704,672..728 climbs; barrier flat, torches of the free gate float |
 | `0x58` | Pyramid: the hall of the statues | 4 / 7; there | no, 3 / 2 (r16) | – | – | the six statues are folded round the corners, the red jewel stands inside the wall, side walls streaked, the upper tier lies flat on the top |
 | `0x2B` | The temple’s front | 6 / 23; carried | no, 3 / 4 (r16) | – | – | plays well. Left: both southern statues doubled, the great plinths are tables without sides, a black slot beside the eastern one, trees are single cards |
-| `0x29` | Temple ruins: a hall round a shaft | 5 / 34; height | – | – | – | |
-| `0x23` | Temple ruins: cells with torches | 1 / 16; height apart | – | – | – | |
-| `0x24` | Temple ruins: two halves above a chasm | 12 / 68; carried apart | – | – | – | |
+| `0x29` | Temple ruins: a hall round a shaft | 5 / 34; height | no, 2 / 4 (r16) | – | – | torn western statues, side walls papered with statues, the galleries in the north are ramps, the shaft’s walls slope |
+| `0x23` | Temple ruins: cells with torches | 1 / 16; height apart | no, 3 / 4 (r16) | – | – | thin black spikes at wall ends, the striped south-east; near to done otherwise |
+| `0x24` | Temple ruins: two halves above a chasm | 12 / 68; carried apart | no, 3 / 4 (r16) | – | – | the storey no longer drops at 800..832,608..624; the rest of `r16`’s report is open (stumps before the pillar heads, scraps over the chasm, torches on side walls) |
 | `0x2C` | Temple ruins: the hall of four great columns | 2 / 8; height | – | – | – | |
 | `0x2D` | Temple ruins: the great maze | 17 / 77; height apart | – | – | – | |
 | `0x28` | Temple ruins: halls round a corridor | 10 / 30; there | – | – | – | |
@@ -252,6 +252,7 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
   Out of doors shade takes a third as much light from people as from the ground ([light.md](../renderer/light.md)).
 - 2026-12-31, 04:46: the swamp's second round in (`0x65` `0x66` `0x01`, `f25`). Reviewed: `0x29` and `0x23` no, though `0x23` is near (`r16`).
 - 2026-12-31, 04:58: a reed stops light only with the tuft at its foot ([light.md](../renderer/light.md)). All 127 rooms compared: people in shade are brighter (`0x02` `0x32` `0x52` and others), nothing else moved. At work: a fresh look at `0x65` `0x66` `0x01` `0x0B` `0x4C` `0x06` `0x1D` `0x34` (`r17`).
+- 2026-12-31, 05:07: `0x07` and `0x1C` second round in (`f20`), one line of `0x24` repaired. Out of doors the shift at the southern border counts two thirds ([camera.md](../renderer/camera.md)). `r16` is done: `0x23` `0x24` `0x29` `0x2B` `0x55` to `0x58` do not work yet.
 
 ## Next
 

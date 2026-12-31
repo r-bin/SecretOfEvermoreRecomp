@@ -1,4 +1,7 @@
 /* Written by tools/renderer/rooms/pages.mts from docs/3d/rooms/<room>/room.json, "parts": where the mod takes a piece of a room for the wrong part. Room, part, x0, y0, x1, y1 in the game's picture. */
+{ 0x07, kM3dWidget, 288, 512, 304, 560 },   /* the two stumps of the middle pillar belong to the bridge */
+{ 0x07, kM3dWidget, 144, 464, 176, 496 },   /* the rubble at both ends of the bridge */
+{ 0x07, kM3dWidget, 416, 464, 448, 496 },
 { 0x08, kM3dBone, 688, 14, 752, 128 },   /* buttresses of the town wall */
 { 0x08, kM3dBone, 688, 240, 752, 352 },
 { 0x08, kM3dBone, 688, 480, 752, 592 },

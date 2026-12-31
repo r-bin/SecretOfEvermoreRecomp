@@ -12,7 +12,8 @@ A paved court behind the market. A colonnade carries a balcony along the north. 
 | Biome | [town](../../biomes.md#town); columns, water |
 | Walls end at | 56, 128 |
 | Floors at | 0 |
-| Widgets | column ×8 at 116,32; 852,32; 244,48; 340,48 …<br>statue on the fountain at 480,200<br>column in a basin ×2 at 96,192; 896,192<br>guard at 496,64<br>trader at 384,224<br>cart at 484,381 |
+| Widgets | column ×10 at 20,32; 116,32; 852,32; 948,32 …<br>statue on the fountain at 480,200<br>column in a basin ×2 at 96,192; 896,192<br>guard at 496,64<br>trader at 384,224<br>cart at 484,381 |
 | Decoration | paving<br>weeds |
 | Parts said by hand | bone: walls between the stalls in the south |
+| Not held to | *square*: most of what slants is the fountain: an octagon, four of its eight sides lie at 45 degrees |
 <!-- end of facts -->

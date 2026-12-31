@@ -11,5 +11,9 @@
   "decoration": [
     {"what":"dry grass"},
     {"what":"stones"}
+  ],
+  "parts": [
+    {"is":"widget","at":[[288,512,16,48]],"why":"the two stumps of the middle pillar belong to the bridge"},
+    {"is":"widget","at":[[144,464,32,32],[416,464,32,32]],"why":"the rubble at both ends of the bridge"}
   ]
 }

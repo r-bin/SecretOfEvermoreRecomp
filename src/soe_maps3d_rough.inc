@@ -345,7 +345,7 @@
 { 0x24, kRoughLevel, 620, 600, 0, 0, 152 },   /* the halls above the chasm: a wall as tall as the way one falls */
 { 0x24, kRoughCard, 784, 1088, 800, 1164, 1, 1 << 7 },   /* a column at the wall's end in one piece: its foot stood beside the shaft */
 { 0x24, kRoughCard, 800, 576, 832, 600, 0, 1 << 7 },   /* a stone plate, as in 0x29: it was a box with a curled rim */
-{ 0x24, kRoughFlat, 800, 608, 832, 624, 0 },   /* and the edge of the floor before it */
+{ 0x24, kRoughFlat, 800, 608, 832, 624, 152 },   /* and the edge of the floor before it */
 { 0x24, kRoughCard, 384, 320, 400, 414, 1, 1 << 7 },   /* five more columns that stand free */
 { 0x24, kRoughCard, 448, 320, 464, 414, 1, 1 << 7 },
 { 0x24, kRoughCard, 736, 832, 752, 910, 1, 1 << 7 },
