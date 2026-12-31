@@ -1267,6 +1267,14 @@ static float Form(const Job *j, Run *r, int k, int x, int y, const M3dSnow *snow
     return M3dClamp(1 + part * (turn > 0 ? 1.1f : 0.85f) * turn, 0.45f, 1.35f) * (1 - rim * l->relief * round) * (1 - 0.30f * snow->much * snow->trodden);
 }
 
+/* Ground that climbs is painted as bright as the level one beside it, and one walks on it: which way it leans says nothing. 1: such ground, 0: a flank, a roof, a rock. */
+static float Climbs(const M3dWorld *w, int col, int row, float up)
+{
+    const int x = col >> 2, y = row >> 2;
+    if (up < 0.45f || up > 0.995f || x < 0 || y < 0 || x >= w->nodes_w || y >= w->nodes_h || !w->walk[y * w->nodes_w + x]) return 0;
+    return M3dClamp((up - 0.45f) * 5, 0, 1);
+}
+
 static void LightRun(const Job *j, int x, int y, int n)
 {
     const M3dLighting *l = j->l;
@@ -1363,7 +1371,8 @@ static void LightRun(const Job *j, int x, int y, int n)
     FindNear(j, &r);
     if (l->sun > 0)
         for (int k = 0; k < n; k++) {
-            const float facing = r.nx[k] * sx + r.ny[k] * sy + r.nz[k] * sz;
+            float facing = r.nx[k] * sx + r.ny[k] * sy + r.nz[k] * sz;
+            if (r.live[k] && col[k] >= 0 && !r.water[k] && facing < sy) facing += (sy - facing) * Climbs(l->world, col[k], row[k], r.ny[k]);
             if (!r.live[k] || facing <= 0) continue;
             const Point p = { j->x[first + k], M3dMost(j->y[first + k], 0), j->z[first + k] };
             const float cloud = l->clouds > 0 ? 1 - l->clouds * Cloud(p.x - p.y * lean_x + l->wind_x, p.z - p.y * lean_z + l->wind_z) : 1;

@@ -455,6 +455,8 @@ int M3dShapeRoom(M3dWorld *w, int room)
                  * own tree's foot, also where its tiles would hang at the usual height. */
                 const int cell = (i / w->nodes_w >> 2) * w->cells_w + (i % w->nodes_w >> 2);
                 const M3dTile *one = w->tile1[cell], *two = w->tile2[cell];
+                /* A script took it away: other tiles lie here, one walks over them, and nobody calls them a thing. The sand where a rock was can be drawn over people (0x06). */
+                if (d->layers & 1 && !(d->layers & 4) && !one && w->walk[i] && w->changed[cell] & kM3dLooks && !M3dBareUp(w, i)) continue;
                 if (d->layers & 1 && w->cover[i] && (!one || one->stands == kStands || (d->layers & 4 && one->stands == kHangs))) w->said[1][i] = h, w->meant[i] = part ? w->meant[i] & ~1 : w->meant[i] | (uint8_t)(1 | (d->layers & 4 ? 64 : 0));
                 if ((d->layers & 7) == 6) {                 /* leaves on BG2: up to the rest of the crown, open ground below */
                     if (isnan(w->said[0][i])) w->said[0][i] = w->level[i];

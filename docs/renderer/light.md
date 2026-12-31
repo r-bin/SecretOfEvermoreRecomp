@@ -139,6 +139,8 @@ in the same light, dark places are lifted, the darker the more. What is as brigh
 **People stand out in the shade** (`Gather`, 2026-12-31): out of doors a shadow takes a third as much light from people as from the ground. The game draws them as bright beside a cliff as on open sand; with the full
 shade they had less than half their light there (`0x59` `0x5B` `0x68`), and one lost sight of them. Indoors and at night the dark stays theirs.
 
+**Ground that climbs is as bright as level ground** (`Climbs`, 2026-12-31): one walks on it and it is painted like the ground beside it. By its lean to the sun the lawn between two levels of `0x65` was a third darker, a stain with ruled edges. Roofs and rock keep their lean.
+
 **Upright faces keep half of their light in the shade** (`Gather`, `steep`, 2026-12-31): out of doors a shadow takes half as much from what stands upright as from the ground. The artist gave rock, planks and statues their dark side already, and with the full
 shade on top a bank that turns from the sun was black (`0x07`, 17 to 21 of 255), the ship's planks (`0x68`) and the rock of `0x65` nearly so.
 
