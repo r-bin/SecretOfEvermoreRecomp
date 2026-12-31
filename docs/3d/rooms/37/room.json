@@ -1,15 +1,19 @@
 {
-  "says": "A tower of ropes and scrap in the sky",
+  "says": "Three towers of planks, ropes and scrap in the sky",
   "biome": "scaffold",
   "tags": ["storeys","tower","stairs"],
-  "walls": [],
-  "floors": [0],
+  "walls": [128],
+  "floors": [0, 80, 208, 336, 464, 592, 720, 848, 960, 1104, 1216, 1360, 1488, 1616],
   "widgets": [
-    {"what":"gap in a plank","at":[[448,670,64,82]],"states":["open","closed"]}
+    {"what":"gap in a plank","at":[[448,670,64,82]],"states":["open","closed"]},
+    {"what":"chests"},
+    {"what":"crates in stacks"},
+    {"what":"kegs"}
   ],
   "decoration": [
     {"what":"ropes"},
     {"what":"sky"},
-    {"what":"far wood"}
+    {"what":"far wood"},
+    {"what":"bushes at the feet"}
   ]
 }

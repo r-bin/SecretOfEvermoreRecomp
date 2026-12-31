@@ -170,7 +170,7 @@ cheaper than a real description. Such a line never changes a room that has a sha
 | `Body` `Grate` | a part of a creature that rises from the water, a grating level above it ([props.md](props.md)) |
 | `Shade` | the number of a dot (palette × 16 + colour) that is painted shade and nothing else: one plain grey on BG1 beside trees and rocks. It is left out, the room has shadows of its own; as a surface it was a grey plate. Inside a `Card` only the ring round the thing goes, for a body may use the same grey |
 | `Picture` | left as the game draws it: no floor to stand a room on (a skyline, a waterfall) |
-| `Heaven` | painted sky or a painted far country: it keeps its brightness, no lamp lights it, no shadow falls on it. Only the light: its shape other lines say. In a room of `Sky` whatever is light blue or white between the towers is that by itself. Of BG2 alone; with 1 as its number of BG1 too (`0x52`). Past the border the room goes on mirrored, and its sky with it |
+| `Heaven` | painted sky or a painted far country (over a whole room also that of `day` faces, [faces.md](faces.md)): it keeps its brightness, no lamp lights it, no shadow falls on it. Only the light: its shape other lines say. In a room of `Sky` whatever is light blue or white between the towers is that by itself. Of BG2 alone; with 1 as its number of BG1 too (`0x52`). Past the border the room goes on mirrored, and its sky with it |
 
 **Trying a line** needs no build: `SOE_MAPS3D_ROUGH=<file>` reads a copy of `src/soe_maps3d_rough.inc` when the program starts, instead of the lines it was built with. Several people can try lines with one program.
 

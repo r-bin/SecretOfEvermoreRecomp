@@ -1337,7 +1337,8 @@ static void LightRun(const Job *j, int x, int y, int n)
         p.y = M3dMost(p.y, 0);
         r.fx[k] = p.x + r.nx[k] * 3, r.fy[k] = p.y + r.ny[k] * 2 + 1, r.fz[k] = p.z + r.nz[k] * 5;
         still[k] = KeptAt(l, p, (Point){ r.fx[k], r.fy[k], r.fz[k] }, (Point){ r.nx[k], r.ny[k], r.nz[k] }, col[k], row[k], &spare[k]);
-        if (id == kM3dRoom && still[k]->what & (kIsHeaven | kMaybeHeaven) && (still[k]->what & kIsHeaven || SkyBlue(j->px[dot + (size_t)(k * scale)], l->sheen / 18))) {
+        const int sky = l->world->heaven && j->px[dot + (size_t)(k * scale)] >> 24 == kM3dIsDay;      /* a sky of faces, far behind the room (0x37) */
+        if (id == kM3dRoom && (sky || still[k]->what & (kIsHeaven | kMaybeHeaven)) && (sky || still[k]->what & kIsHeaven || SkyBlue(j->px[dot + (size_t)(k * scale)], l->sheen / 18))) {
             /* As bright as the hour: the sun is always on it. */
             for (int c = 0; c < 3; c++) lit[c] = l->ambient * l->sky_rgb[c] + l->sun * l->sun_rgb[c];
             r.live[k] = 0;
@@ -1575,7 +1576,7 @@ static void Gather(int band, int bands, void *data)
                 if (j->steep[i] && dark < level && dark > 0.01f) for (int c = 0; c < 3; c++) lit[c] *= 1 + (level - dark) / (2 * dark) * (float)j->steep[i] * (1 / 255.0f);
                 /* What is all but black on a wall or on its top is the nothing behind it, or a doorway: no lamp makes it brown (the two torches of 0x29). Ground is, at night. */
                 if ((j->steep[i] > 128 || j->y[i] > kOverhead) && (dot >> 16 & 255) <= kBlack && (dot >> 8 & 255) <= kBlack && (dot & 255) <= kBlack) for (int c = 0; c < 3; c++) lit[c] = fminf(lit[c], 1), lit[3 + c] = 0;
-                if (dot >> 24 == kM3dIsDay) { for (int c = 0; c < kParts; c++) lit[c] = c < 3 ? kDaylight : 0; continue; }
+                if (dot >> 24 == kM3dIsDay && !l->world->heaven) { for (int c = 0; c < kParts; c++) lit[c] = c < 3 ? kDaylight : 0; continue; }
                 const float is = (0.30f * (float)(dot >> 16 & 255) + 0.59f * (float)(dot >> 8 & 255) + 0.11f * (float)(dot & 255)) * (1 / 255.0f), much = 0.30f * lit[0] + 0.59f * lit[1] + 0.11f * lit[2], less = 1 - much;
                 drawn += is, all += is * much;
                 if (less > 0) { more += is * much * less; for (int c = 0; c < 3; c++) lit[c] *= 1 + by * less; }

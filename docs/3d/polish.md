@@ -71,7 +71,7 @@ The owner played act 1 (P1 to P15) and went on into the swamp, the volcano and N
 | P31 | `0x3C` | a gap between the collision and the southern wall: the Boy sinks behind the jagged rim, the wall must begin where the way ends (`own1231c/3c-south-gap.png`, skeleton view, rim 49 high) | **repaired** 12-31: measured, the wall already stood on the collision line, but 48 high, and so hid the last 44 rows one can walk on (2D does too). Its edge is 18 high now and stands on that line; he is seen to the knees. Same way of building in `3B 3E`, not changed there |
 | P32 | `0x35` | weird mesh in the upper left corner of the first cave (`own1231c/35-corner.png`, skeleton view) | repaired 2026-12-31: a strip of the upper lid, 2 dots wide, went on 96 rows too far and hung over the lower one as a slit; the grey teeth were the skeleton view's own fault (a lid drawn over a floor was shown as floor); he has not judged it yet |
 | P33 | `0x58` | the boss's hall has **diagonal walls** between the ones at 90 degrees; the southern wall looks bad: flat grey squares, black holes between the stones (`own1231c/58-walls.png`) | repaired 2026-12-31: fronts upright, the walls between them slant as drawn, the southern wall is one plane (`leans` in `maze.mts`); he has not judged it yet |
-| P34 | `0x37` | three towers, joined by slanting bridges, as the world map shows it from outside. "About 10 % there" | open |
+| P34 | `0x37` | three towers, joined by slanting bridges, as the world map shows it from outside. "About 10 % there". Then: a plain blue sky box, the middle tower with the lift as the measure, straight, built from the bottom up, platforms connected | repaired 12-31: straight towers, upright ladders, four slanting bridges, one blue sky; he has not judged it yet |
 | P35 | `0x0B` | the upper storey stands flush with the lower one: the ground floor copied once more on top of itself. The setback of 64 is wrong | **repaired** 12-31: one front from the paving to the roof, no terrace. Not judged again |
 | P36 | `0x0B` `0x4C` | the supports beside the steps are weird: a slanting row of posts, a thin leaning strip, side walls in dark bark (`own1231c/0b-support.png`) | **repaired** 12-31: every support of Nobilia (ten rooms: `08 0A 0B 1B 3A 4C 4E 62 7B 7C`) is one upright triangle, one stone thick. The tiles carry the mesh (`docs/3d/tiles/nobilia/wall-support.json`), one tool builds it (`tools/renderer/rooms/supports.mts`). Not on it: a shorter one in `70` and single tiles of it inside other things in `5D` `37` |
 | P37 | `0x35`, and every map with the tag `several` | "Don't connect the caves on the same map, use the collision to judge if they are connected" | repaired 2026-12-31: the steps of black wall from cave to cave are gone, each cave has a rim of its own. The other 21 maps were asked for their separate places and 15 of them looked at in the skeleton view: none has such a wall (not looked at: `0x0F` and `0x6F`, one place each by collision, and `0x22` `0x4B` `0x63` `0x6E`); he has not judged it yet |
@@ -177,7 +177,7 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 | `0x12` | Sewers: red pipes over still water | 4 / 51; upright carried | very close, 4 / 4 (r20) | – | – | the blocks' tops are torn to a comb above the hidden ways, six caved-in holes cut off square, the strip of rivets breaks at inner corners |
 | `0x13` | A clearing before the sewers | 0 / 2; apart there | no, 2 / 4 (r20); repaired | – | – | repaired 2026-12-31 (`f39`): rocks upright on three sides, one goes in below the crowns, the scaffold is a wall with a coping and leaning beams, the way below is level without it. Not seen by a fresh eye. Left (C): in the pipe his feet are 8 above its floor |
 | `0x40` | A crossing between cliffs | 0 / 5; apart | no, 2 / 3 (r20) | – | – | repaired 2026-12-31 (`f39`): both shores have upright rocks with crests and peaks, closed from all sides; the fold and the bars are gone. Not seen by a fresh eye. Left (C): the mirror image of the northern rocks is stronger than in 2D |
-| `0x37` | A tower of ropes and scrap in the sky | 8 / 43; relief apart | no, 1 / 4 (r20) | – | – | the whole tower lies at 0. **Decided by the owner (12-31), P34:** three towers, joined by slanting bridges |
+| `0x37` | Three towers of planks, ropes and scrap in the sky | 0 / 26 to 45 a place | no, 2 / 3 (12-31, three reviewers, before the towers were straight); not judged again | 12-31 | – | built anew on the owner's word (P34). Left: a faint line across the wood at row 1856, jumps up to 19 px where a rope bends inwards, a hair of sky beside a few walls |
 | `0x20` | A clearing in the dark wood | 1 / 3 | – | – | – | |
 | `0x1F` | A bridge over a gorge | 0 / 17; cliffs stands | – | – | – | |
 | `0x22` | The wood as a kit of pieces | 6 / 42; even | – | – | – | |
@@ -323,10 +323,11 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 - 2026-12-31, 11:55: the swamp's boss is drawn whole and glows, the insect's lair, the village's huts, the plates of `0x69`, the summit's camera (`e8b8ddf`); replays 01 and 02 in step on it, plain and in 3D. Then the palace as one house, the insect's legs and slides, slim supports (`b8be9bf`).
 - 2026-12-31, 12:15: lilies and stumps of the swamp (`9c05858`).
 - 2026-12-31, 12:40: the last hand-over (`f40`): the volcano's caves `0x3C` `0x3B` and the temple halls `0x23` `0x29`. No helper runs any more.
+- 2026-12-31, evening: the owner's answers P17, P23, P31 to P37 are done, last the three towers of `0x37`. The round rests again, on his word.
 
 ## Next
 
-The round rests since 2026-12-31, wound down by the owner. Start here:
+The round rests since the evening of 2026-12-31, wound down by the owner. Start here:
 
 1. **The owner's open points**, in the table *Played by the owner*. What is known:
    - P3 (`0x46`): the fight is in recording 02, about frames 18000 to 19200; enemies of record `$CA20` rise from the red hatches at 576,235 and 416,235. Play the recording from its start with the pictures at 18300 to 19400.
@@ -336,6 +337,7 @@ The round rests since 2026-12-31, wound down by the owner. Start here:
 3. **In C, for several rooms:** what lies below the floor is lit as if at height 0 (`soe_maps3d_light.c`, suspected: the cave of `0x3C`); a described thing always stands on 0, also in a sunken cave; water should not glare in `SpreadWater` (`0x4B`, 528..608,368); a room's `clean` list should be asked before `hut_bare` lays ground; in a `partly` room a thing of the canopy should not take back a height a shape gives; `Hang()` should ask faces; `kRoughFace` over animated tiles may tear elsewhere as it did in `0x18`; a face may only add, never take away (glass of `0x24` `0x29`).
 4. **In the generators:** cells lent from cells an object changes: `0x06` (120, object 9), `0x0C` (3), `0x55` (1). `shapes.mts` should refuse such lenders and words it does not know. `0x17` may hold equal heights as `0x67` did.
 5. **Side walls that still lean:** `7B` `7E` `6E` `6F` `62` `12` `4E` `79` `19` `0A` `75` `0F` `11` `4C` `4D`. **That smear:** `22` `7C` `67` `3D` `70` `19` `7B` `69` `6E` `6F` `5B` `59` `1F` `7D` `25` `12` `20` `05` `79` `4F` `35` `0F` `66` `29`.
-6. **Answered by the owner on 12-31:** all but P34 (`0x37`, three towers joined by bridges) are repaired and wait for his eye.
+6. **Answered by the owner on 12-31:** all are repaired and wait for his eye. The newest is P34, Gomi's three towers (`0x37`).
+7. **Small ones seen on the way:** a broken crown of the western wall in `7B` at x 64; grey squares and black holes in `58` with *Depth: 2D* and widgets hidden; leaves that float in the swamp; a narrow dark side in `65` at 412,830; hole dots in the far north-western corner of `35` in widescreen.
 
 How: a room's table is merged alone (`rooms/shapes.mts --out`, then `merge-only.py`), staged with `stage-rooms.py`. Reports, hand-overs and small tools lie in `out/renderer/polish/` on the machine the round ran on.

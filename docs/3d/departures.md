@@ -9,7 +9,6 @@ wished by the owner on 2026-12-30. Who adds something that 2D does not show writ
 |---|---|---|---|
 | `0x08` `0x3A` | The side walls stand upright and their crown is three times as wide; they have the bricks of the northern wall instead of the slanting drawing | Replaced | owner: walls stand at about 90; drawn out over the whole height the slant looked like wood |
 | `0x0B` `0x4C` | The side walls stand upright and carry their own drawing, laid back on them: at height h it is h/3 further out | Replaced | stroke for stroke as in 2D, not drawn out |
-| `0x0B` | The palace's upper storey stands 64 further back than the front, on a terrace behind the frieze, which is a parapet as deep as the drawn ledge | Added | owner: an upper storey, not a second front; one flat front 304 high was drawn twice as large above |
 | `0x0B` `0x4C` | Half a pilaster behind each buttress; paving up to the foot of the southern wall | Added | hidden parts of what is drawn |
 | `0x06` | The double crown at x 880 to 912 turns from one tree's foot to the other's; the porch roofs go back to the slope as one even surface | Replaced | two upright cards cut it in half |
 | Launch rings: `0x04` `0x2A` `0x2F` `0x36` `0x39` `0x3A` `0x5A` | The inner northern wall, the floor and the sides of the ring have its own stones; in `0x39` the southern parapet stands 16 high | Added | 2D shows the ring from one side only, and the parapet has to be as high as what it hides |
@@ -163,6 +162,8 @@ wished by the owner on 2026-12-30. Who adds something that 2D does not show writ
 | `0x3C` | The southern walls' lit edge is 18 high and stands where the way ends, 28 rows further south than 2D draws it; the floor goes on to there | Changed | owner: no gap between collision and wall; 2D hides who walks there |
 | `0x3C` | A fine crack in the rock at both ends of the hidden way | Added | owner: with no hint nobody would know the way |
 | `0x0B` | The palace's upper storey stands flush on the lower one | Changed | owner: it is the ground floor once more |
+| `0x37` | Three straight towers; decks go on beneath what stands on them and join their wings | Changed | owner: the lift needs a straight tower; connect the platforms |
+| `0x37` | One plain blue sky; no clouds, and the far wood lies level on the ground | Replaced | owner: a blue sky box for now |
 | `0x3C` | The little cave of lava and its hidden way lie as deep as the channel | Changed | owner: on one level with the entrance |
 | `0x23` `0x29` | Black openings with a lintel at the ways out; the southern great columns end as low posts | Changed | nobody is hidden behind them |
 | `0x65` | The water lilies stand upright in the water | Added | owner: large flowers pop out like sprites |

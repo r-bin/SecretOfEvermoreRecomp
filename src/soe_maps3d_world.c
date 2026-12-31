@@ -437,7 +437,8 @@ static void FindPlain(M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32
     w->south = all ? M3dSmoothstep(((float)drawn / (float)all - 0.5f) / 0.25f) * (w->outdoors ? 0.65f : 0.5f) : 0;
     /* A painted country seen from one place (kRoughHeaven for the whole room, both layers): nobody walks south there, and held up it loses its sky (0x52). */
     int next = 0;
-    for (const M3dRough *l; (l = M3dRoughOf(w->room, &next));) if (l->kind == kRoughHeaven && !l->x1 && !l->y1 && l->v) w->south = 0;
+    w->heaven = 0;
+    for (const M3dRough *l; (l = M3dRoughOf(w->room, &next));) if (l->kind == kRoughHeaven && !l->x1 && !l->y1) { w->heaven = 1; if (l->v) w->south = 0; }
 }
 
 /* What faces took off BG1, and the picture of a mirror painted there, is not there: below a painted shade lies ground, and the light must not end at it as at the dark round a room (the arena's floor, 0x1D). */

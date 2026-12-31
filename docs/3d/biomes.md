@@ -54,10 +54,9 @@ the questions for the eye and the single faults remain. New numbers: `review.mts
 | **Gaps, open sides** | `round` | `4A`: a wall in the north and nothing else, `35` hardly more. `49 2E 64 0E`: no southern wall. Also `0F 11 14 18 1E 30 4B 5E 60 6E 6F 72 74 75 77 7A 7E` |
 | | `closed` | `16` |
 | **Widgets grown into a wall** | `there`: the widget is no body at all, it is part of the wall (or `flat`) | `58` both statues and the idol, `28` eight columns, `62` three wagons and the stage, `7C` four stone beasts, `42` `46` the great machines, `63` the curtains (flat). Also `00 07 13 14 2E 44 45 47 4B 4E 51 54 55 5A 64 69 72 73 74 77 78 7E` |
-| | `apart`: a body, but one piece with the wall | `00 01 07 0A 0C 11 13 16 17 18 1B 1C 1D 20 23 24 2D 31 32 35 37 3B 3E 3F 40 43 44 45 46 47 4B 4E 54 55 56 6C 6D 71 72 73 74 77 7A 7B` |
+| | `apart`: a body, but one piece with the wall | `00 01 07 0A 0C 11 13 16 17 18 1B 1C 1D 20 23 24 2D 31 32 35 3B 3E 3F 40 43 44 45 46 47 4B 4E 54 55 56 6C 6D 71 72 73 74 77 7A 7B` |
 | | `stands`: larger than its red tiles, or beside them | `0F 11 1F 21 44 54 5D 65 76 78` |
-| **Flat, and should not be** | `relief` | `37`: the whole tower lies on the ground |
-| | `cliffs`, `inclines` | `6B`: its rocks are flat. `07 1F 3E 41 59 5B 69`: cliffs that lean more than they stand. `27` |
+| **Flat, and should not be** | `cliffs`, `inclines` | `6B`: its rocks are flat. `07 1F 3E 41 59 5B 69`: cliffs that lean more than they stand. `27` |
 | Crumpled rock | `even` | `22 25 27 4F 67 69` |
 | No leaves overhead | `canopy` | `20 21`: the black crowns in the corners are not above the room |
 

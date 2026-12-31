@@ -169,6 +169,7 @@ typedef struct M3dWorld {
     float outside;               /* so high lies the black outside them (kM3dNowhere) */
     int terraces;                /* its floors lie on different heights, with cliffs between them (soe_maps3d_terrace.c) */
     int described;               /* somebody did in this room */
+    int heaven;                  /* a sky is painted all over the room (kRoughHeaven): faces out of doors are that sky, as bright as they are drawn */
     int partly;                  /* no, but some of its rock */
     int faced;                   /* parts of it are 3D models (soe_maps3d_faces.c) */
     int huts;                    /* round huts, all of one drawing (docs/renderer/huts.md): */

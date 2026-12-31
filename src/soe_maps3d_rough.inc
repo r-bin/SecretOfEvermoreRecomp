@@ -64,18 +64,7 @@
 { 0x27, kRoughFlat, 368, 112, 432, 208, 0 },   /* below the great skull's tusks */
 { 0x27, kRoughPlane, 376, 16, 424, 88, 76, 1 },   /* a friend of the story stands on top of the great skull (its shape: `partly`) */
 { 0x2E, kRoughTall, 0, 0, 0, 0, 128 },   /* cave under a cliff */
-{ 0x37, kRoughSky, 0, 0, 0, 0, 32 },   /* the wooden towers */
 { 0x37, kRoughHeaven, 0, 0, 0, 0, 0, 1 << 5 },   /* the painted sky: no lamp, no shadow on it */
-{ 0x37, kRoughFlat, 0, 0, 0, 0, 0, 1 << 2 | 1 << 7 },   /* the frayed planks, the stairs, the ropes and the leaves of BG1 are level with the floors */
-{ 0x37, kRoughSparks, 0, 1664, 144, 1808, 0 },   /* the wood's edge before the sky and the leaves at the towers' feet lie flat: they flew about as shreds */
-{ 0x37, kRoughSparks, 288, 1712, 400, 1808, 0 },
-{ 0x37, kRoughSparks, 560, 1712, 656, 1808, 0 },
-{ 0x37, kRoughSparks, 832, 1712, 896, 1808, 0 },
-{ 0x37, kRoughSparks, 176, 1824, 288, 1872, 0 },
-{ 0x37, kRoughSparks, 400, 1824, 528, 1872, 0 },
-{ 0x37, kRoughSparks, 704, 1840, 832, 1872, 0 },
-{ 0x37, kRoughSparks, 464, 528, 528, 624, 0 },   /* the two walls with a door, half on BG1, half on BG2: level like the other walls here */
-{ 0x37, kRoughSparks, 464, 1552, 544, 1648, 0 },
 { 0x39, kRoughFace, 0, 0, 704, 372, 0 },   /* the sky behind the wall */
 { 0x39, kRoughFace, 495, 0, 600, 500, 0 },   /* the tower */
 { 0x39, kRoughHeaven, 0, 0, 496, 372, 1 },   /* the painted sky and the plants before it: lamps turned them blue and yellow */
@@ -446,14 +435,6 @@
 { 0x19, kRoughCard, 408, 400, 468, 503, 24, 1 << 4 },
 { 0x19, kRoughBlock, 720, 576, 800, 624, 24 },
 { 0x19, kRoughCard, 732, 496, 788, 599, 24, 1 << 5 },
-{ 0x37, kRoughCard, 176, 912, 208, 969, 0, 1 << 6 },   /* prisoners under the planks */
-{ 0x37, kRoughCard, 224, 912, 256, 969, 0, 1 << 6 },
-{ 0x37, kRoughCard, 800, 1296, 832, 1354, 0, 1 << 6 },
-{ 0x37, kRoughCard, 448, 672, 512, 752, 0, 1 << 6 },   /* columns: they had a knee */
-{ 0x37, kRoughCard, 464, 1168, 496, 1263, 0, 1 << 6 },
-{ 0x37, kRoughCard, 144, 1456, 176, 1536, 0, 1 << 6 },
-{ 0x37, kRoughCard, 688, 1424, 720, 1504, 0, 1 << 6 },
-{ 0x37, kRoughFlat, 816, 1808, 832, 1888, 0 },   /* the post under the last platform: its lower half hung behind, with a knee */
 { 0x19, kRoughTree, 384, 64, 560, 180, 0, 1 << 3 },   /* the garden's purple trees */
 { 0x19, kRoughTree, 608, 64, 752, 180, 0, 1 << 3 },
 { 0x19, kRoughTree, 784, 128, 880, 236, 0, 1 << 3 },

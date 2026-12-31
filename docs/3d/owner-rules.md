@@ -176,7 +176,7 @@ What the owner asked of every room when the polish round began ([polish.md](poli
 | **The palace is one house with an upper storey**, not two fronts, one behind the other; the upper storey is the ground floor copied on top of itself, flush with it, no setback (2026-12-31) | `0x0B` |
 | **What lies beneath a bridge is modelled without the bridge**: take it away, make the ground and water look good on their own, bring it back (2026-12-31) | `0x65`, every bridge |
 | The hall of the pyramid's boss has diagonal walls between the ones at 90°: fronts upright, the sides that join them slant in their own drawing (2026-12-31) | `0x58` |
-| The tower in the sky is three towers, joined by slanting bridges, as seen from the world map (2026-12-31) | `0x37` |
+| The tower in the sky is three **straight** towers, joined by slanting bridges, as seen from the world map. The middle one is the measure, for it holds the lift. Behind them is a plain blue sky box for now. Platforms that make no sense in 3D are connected all the same (2026-12-31) | [`0x37`](rooms/37/README.md) |
 | The triangles that support the town wall are slim: no deeper than the one stone they are drawn with (2026-12-31) | `0x1B`, the town's gate in the desert; the same in the town wall's rooms |
 | At a crossing of two ways nobody is cut by an edge or a front: he is before it or in it (2026-12-31, the volcano; perhaps every crossing) | [tunnels.md](tunnels.md) |
 | Pillars are bodies, what decorates them is a flat plane before them | `0x1C`, `0x2B`, panels |

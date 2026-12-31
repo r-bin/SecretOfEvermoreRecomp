@@ -11,6 +11,7 @@ One section per release, newest first; the release page shows it. `VERSION` name
   cracks go into the stone (`0x06`).
 - **3D maps: Nobilia’s walls and the palace.** The slanting supports of the town’s walls are slim slabs of stone, the same in all ten rooms (`0x08` `0x0A` `0x0B` `0x1B` `0x3A` `0x4C` `0x4E` `0x62` `0x7B` `0x7C`). The palace’s upper storey stands flush on the lower one (`0x0B`).
 - **3D maps: the hall of the statues** (`0x58`): slanting walls join the upright ones, as the game draws them, and the southern wall is whole.
+- **3D maps: Gomi's tower** (`0x37`) is three straight towers with a storey on every deck, upright ladders and slanting bridges between them, before a plain blue sky.
 - **3D maps: the five small caves** (`0x35`) stand each by itself; no black wall joins them any more.
 - **3D maps: the lava caves behind the volcano** (`0x3C`): the southern walls begin where the way ends and no longer swallow the Boy, and a fine crack marks both ends of the hidden way.
 - **3D maps: the second act's coast.** The camp's river lies below its banks and has a bed when it is dry, carts and graves are bodies (`0x2F`); the bay lies below its shore (`0x04`); the way over the ravine is a level causeway (`0x4F`);

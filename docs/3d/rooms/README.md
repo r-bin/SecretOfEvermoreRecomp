@@ -67,7 +67,7 @@ What a biome and a tag ask for: [biomes.md](../biomes.md). The room as one pictu
 | [`34`](34/README.md) | Inside the hut | indoor | hut | 76 | 0 |
 | [`35`](35/README.md) | Five small caves | cave | several maze | 46 | 0 |
 | [`36`](36/README.md) | The first clearing, with a launch ring | jungle | canopy ring |  | 0 |
-| [`37`](37/README.md) | A tower of ropes and scrap in the sky | scaffold | storeys tower stairs |  | 0 |
+| [`37`](37/README.md) | Three towers of planks, ropes and scrap in the sky | scaffold | storeys tower stairs | 128 | 0 80 208 336 464 592 720 848 960 1104 1216 1360 1488 1616 |
 | [`38`](38/README.md) | The jungle’s maze of thickets | jungle | canopy maze |  | 0 |
 | [`39`](39/README.md) | A castle’s roof terrace with a clock tower | town | tower bridge ring parallax | 404 338 | 0 |
 | [`3A`](3a/README.md) | A court with a launch ring | town | ring | 92 | 0 |

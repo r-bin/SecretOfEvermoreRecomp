@@ -53,7 +53,7 @@ In the room's `shape.json`, list `faces`; every number is a room pixel.
 | `part` | `"bone"`, `"decoration"` or `"widget"` ([bones.md](bones.md)). Left out, the drawing at its place says it; needed where several faces stand behind one another in the picture |
 | `black` | black in any light, whatever its paint: a drape that goes on past the end of the picture (`0x4D`) |
 | `when` | `[object, state]`: the face is there only while the game shows that map object in that state (`node tools/renderer/objects.mts <room>` lists them): the oasis of `0x1B` is object 0 in state 1. Shapes and `gone` know it, too. The room is built again when it changes |
-| `day` | it lies out of doors and is seen from a hall (the town below the throne room's balcony, `0x4D`): it keeps its own light, whatever the hall's lamps do. Fire too, which shines by itself. Such faces are drawn up to 400 pixels beside the picture, for a far country is drawn small: paint the town on so far that the last arch never shows its end |
+| `day` | it lies out of doors and is seen from a hall (the town below the throne room's balcony, `0x4D`): it keeps its own light, whatever the hall's lamps do. In a room whose `Heaven` line covers all of it, such a face is a sky far behind the room: as bright as the hour, no shadow on it, and it does not go black beside the map (`0x37`). Fire too, which shines by itself. Such faces are drawn up to 400 pixels beside the picture, for a far country is drawn small: paint the town on so far that the last arch never shows its end |
 
 Beside `faces`:
 
