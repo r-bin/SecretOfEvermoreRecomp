@@ -55,8 +55,16 @@ uint8_t *soe_bus(uint32_t addr) {
     /* save RAM: HiROM's $20-$3F/$A0-$BF:$6000-$7FFF, 8 KB a bank, mirrored over the cart's size (SOE_DB_GATE rows) */
     if ((bank & 0x60) == 0x20 && (addr & 0xE000) == 0x6000 && g_sram && g_sram_size)
         return &g_sram[(((uint32_t)(bank & 0x1F) << 13) | (addr & 0x1FFF)) & (uint32_t)(g_sram_size - 1)];
-    fprintf(stderr, "soe_bindings: bus access $%06X outside WRAM/ROM/SRAM\n", (unsigned)addr);
-    abort();
+    /* Nothing answers there, or a register, which a C must reach through soe_io_*. The game itself follows such a pointer now and then (docs/bugs-and-todos.md, section 2): the console then reads what
+     * was last on the bus, here the pointer's bank, twice, and a write is lost. A player's game goes on like that; the checks (SOE_BUS_STRICT=1) stop, for there it may be a fault of the C. */
+    static uint8_t open_bus[256][2];
+    static unsigned told;
+    static int strict = -1;
+    if (strict < 0) strict = getenv("SOE_BUS_STRICT") != NULL;
+    if (told < 8 || strict) told++, fprintf(stderr, "soe_bindings: bus access $%06X outside WRAM/ROM/SRAM\n", (unsigned)addr);
+    if (strict) abort();
+    open_bus[bank][0] = open_bus[bank][1] = bank;
+    return open_bus[bank];
 }
 
 void random_number_generator_bind(soe_regs r);

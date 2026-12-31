@@ -90,7 +90,7 @@ export function runRecomp(job: RecompJob, onCp: (key: number, crcs: Crcs) => voi
     // SRAM from the run's own empty folder: cleared, as on MesenCE (mesen.mts isolatedRom), and the player's
     // saves/ stay untouched (the glue's SOE_COMPARE_SAVE_ROOT).
     // No window or audio device: with them a run has idled for good with no error (keys in the window, a locked Mac).
-    const env: NodeJS.ProcessEnv = { SDL_VIDEO_DRIVER: 'dummy', SDL_AUDIO_DRIVER: 'dummy', ...process.env, SOE_COMPARE_REGIONS: job.regions.join(','), SOE_COMPARE_SAVE_ROOT: dir };
+    const env: NodeJS.ProcessEnv = { SDL_VIDEO_DRIVER: 'dummy', SDL_AUDIO_DRIVER: 'dummy', SOE_BUS_STRICT: '1', ...process.env, SOE_COMPARE_REGIONS: job.regions.join(','), SOE_COMPARE_SAVE_ROOT: dir };
     env.SOE_COMPARE_QUIT_AT = String(job.dumpAt ?? job.to);
     if (replay) {
         writeFileSync(join(dir, 'pads.bin'), Buffer.from(replay.pads.buffer, replay.pads.byteOffset, replay.pads.byteLength));

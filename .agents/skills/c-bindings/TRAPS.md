@@ -40,6 +40,9 @@ Reached from [SKILL.md](SKILL.md). Three groups: the C aborts or is written wron
 - `SOE_HLE_MEASURE=1` runs parked rows for the first time: an abort there is usually the C's marks. It is not exact; judge
   bounds in the exact replays afterwards ("PAST ITS BOUND": measure mode may have seen only short paths).
 
+- At `SOE_AT_LOOP` every register the ROM's loop uses must be in `r` (a counter in a C local is lost when the slice ends there: the crash of 2026-12-31). `stop n/n`
+  proves it only if the states enter the loop: see `longest`, and set the flag that starts it in a copied state if none does.
+
 ## A replay parts
 
 - The C is right in `bind-check` and the replay parts all the same: it is what lies around the C. A halt the C ran across (HDMA), a bound too small ("PAST
