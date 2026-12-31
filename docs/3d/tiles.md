@@ -33,7 +33,8 @@ from the folder it takes two things more: what hangs over our heads (`src/soe_ma
 - **Two sheets, torn where they must be.** The upper sheet is not stretched over a jump of more than 24 px; it hung between a wall's top
   and the floor like cloth.
 - What goes on under a described roof (a trunk, a wall) never comes through it, however high it is said to be.
-- **Painted shadows** (`shade`) give way to the real ones while light is on. 762 cells are swapped; 95 more have no clean twin in their room and stay.
+- **Painted shadows** (`shade`) give way to the real ones while light is on. 762 cells are swapped; 95 more have no clean twin in their room and stay. Plain ground needs no room's own words: a graphic of [tiles/](tiles/README.md) names its lit twin (`clean`), as the desert's sand does; that
+  swaps 1,120 cells in seven rooms.
 - A see-through layer (palace floor, the arena's shade) is mixed as the game mixes it: added, halved or taken away.
 - What is described as an animal is no fire, however red it is and however it moves (the market's hens glowed).
 - A fire's light starts above its own rim and passes over it.

@@ -29,6 +29,8 @@ int M3dEndlessCell(const M3dRough *l, const uint8_t *ram, int cw, int ch, int x,
     const int x0 = l->x0 / kCell, y0 = l->y0 / kCell, wide = (l->x1 - l->x0) / kCell, high = (l->y1 - l->y0) / kCell;
     if (y >= y0 || !NorthIsReal(l, ram)) x = x0 + ((x - x0) % wide + wide) % wide, y = y0 + ((y - y0) % high + high) % high;
     else if (x * kCell >= l->x1 + kMore) x -= wide;
+    /* The map's first column is empty in every other row: the game's camera never gets there. Left out of the picture alone, its holes still threw a ladder of shadows on the sand. */
+    else if (!x) x = 1;
     return x >= 0 && y >= 0 && x < cw && y < ch ? y * cw + x : -1;
 }
 

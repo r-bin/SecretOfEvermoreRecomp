@@ -8,6 +8,7 @@ One section per release, newest first; the release page shows it. `VERSION` name
 - **3D maps: the palace, the gate court and the pyramid.** The iron spikes on the palace's wall and in the pyramid's mazes are round and pointed, with a rod from one to the next (`0x0B` `0x55` `0x56` `0x57` `0x5F`). The palace has no slit beside it and no
   hole in the paving any more, its fountains are closed bowls, and its pools lie still. The side walls of both courts stand upright. A stone beast covers whoever stands behind it altogether (`0x4C`). Outside the pyramid every flight of stairs is one clean cut, and the
   cracks go into the stone (`0x06`).
+- **3D maps: a desert without odd shadows.** The dark bars west of the temples and the brown fields painted round them are gone (`0x1B`); sand in six more rooms has only the shadows the light throws.
 - **3D maps: side walls that are walls.** In the volcano's caves, in two courts of the castle and in the inn's store the walls in the east, west and south stand upright, are as high as the one in the north and have its rock or bricks instead of streaks, and their
   corners are closed (`0x3E` `0x3B` `0x3C` `0x3F` `0x1E` `0x3A` `0x08` `0x0C`).
 - **3D maps: the title, the river and the waterfall have depth.** The last four pictures that were shown flat (`0x50` `0x53` `0x61` `0x6A`) are in 3D: pipes and towers on the title, a cliff with trees before the river, rocks and an arch over the fall.

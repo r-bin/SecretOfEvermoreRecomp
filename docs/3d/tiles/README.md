@@ -35,6 +35,7 @@ All things, set by set: [index.md](index.md). It is long; `find` answers faster.
 | `widget` | the whole it is a piece of, as people call it: palm, gourd, hut, throne |
 | `with` | other things of this folder it goes with |
 | `tiles` | per graphic: `says`, which piece it is; its own `is`, `material`, `use`, `form`, `looks` where they differ |
+| `clean` | a graphic of the same file: the same ground in full light. This one has a painted shade, and gives way to that one while there is real light, in every room that has a `shape.json` |
 | from the map editor | `no`, its number there; `game`, layer, collision, movement; `beside`, what is always drawn next to it; `biomes`, `rooms`; `frames`, the other pictures of one that moves |
 
 **Forms**

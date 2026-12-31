@@ -28,8 +28,9 @@ export type Form = keyof typeof FORMS;
 /** What is said of a thing holds for each of its graphics, unless that says otherwise. `form`: what one sees in a tile from its top row down, `top wall`: two, joined by a comma. `looks`: which way a
  *  face looks, by the points of the compass (the viewer stands in the south). */
 export type Said = { says: string; is: Class; material: string; form: string; use: string; looks?: string };
-/** From the map editor, put in by the tool: `no`, its number for the graphic; `game`, what the game does with it; `beside`, what is always drawn next to it. */
-export type Tile = Partial<Said> & { says: string; no?: number[]; game?: string; beside?: string[] };
+/** From the map editor, put in by the tool: `no`, its number for the graphic; `game`, what the game does with it; `beside`, what is always drawn next to it.
+ *  `clean`: this ground has a painted shade; that graphic is the same ground in full light, and takes its place while there is real light (tools/renderer/rooms/shapes.mts). */
+export type Tile = Partial<Said> & { says: string; clean?: string; no?: number[]; game?: string; beside?: string[] };
 export type ThingFile = Said & { widget?: string; with?: string[]; rooms?: string; biomes?: string[]; tiles: Record<string, Tile>; frames?: Record<string, string> };
 export type Entry = Said & { tile: string; thing: string; file: ThingFile; own: Tile; frameOf?: string };
 
@@ -97,6 +98,7 @@ export function faults(folder = FOLDER): string[] {
         for (const [tile, own] of Object.entries(t.tiles)) {
             if (!/^[0-9a-f]{8}$/.test(tile)) say(['no hash of a graphic'], ` ${tile}`);
             say(wrong(own, false), ` ${tile}`);
+            if (own.clean !== undefined && !(own.clean in t.tiles)) say([`"clean": ${own.clean} is not in this file`], ` ${tile}`);
             if (at.has(tile)) say([`is in ${at.get(tile)} too`], ` ${tile}`); else at.set(tile, thing);
         }
         for (const [tile, first] of Object.entries(t.frames ?? {})) if (!(first in t.tiles)) say([`a frame of ${first}, which is not here`], ` ${tile}`);

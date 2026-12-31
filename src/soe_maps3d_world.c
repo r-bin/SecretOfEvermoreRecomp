@@ -1580,7 +1580,6 @@ static int Measure(M3dWorld *w, int room, const uint16_t *vram, uint32_t tiles1,
     if (!liquid || !hangs || !ledge || !rough.kind || !rough.v || !sunk || !under || !front || !rim || !laid || !leaves || !paint) { free(paint); free(leaves); free(laid); free(rim); free(front); free(under); free(liquid); free(hangs); free(ledge); free(rough.kind); free(rough.v); free(sunk); return 0; }
     ReadRough(w, room, &rough, 0);
     FindBorder(w, vram, tiles1, tiles2);
-    if (M3dEndlessOf(room)) w->west = 4;        /* the desert's first column is empty in every other row: the game's camera never gets there */
     for (int i = 0; i < cw * w->cells_h; i++) {
         const int one = w->apart ? 0 : M3dMoves(tiles1, w->bg1[i]), two = M3dMoves(tiles2, w->bg2[i]);
         w->moving[i] = (uint8_t)(one > two ? one : two);
@@ -2796,18 +2795,18 @@ static int Mirrored(int far, int run) { const int at = far % (2 * run); return a
  * at the height it has at the border, its picture mirrored, and fades. BG1 goes on with it: it hides the ground's holes. */
 static void Border(const M3dWorld *w, M3dModel *m, int texture, const float *height, const uint8_t *only)
 {
-    enum { kPast = 24 };         /* nodes */
+    const int past = M3dEndlessOf(w->room) ? 48 : 24;       /* nodes; the desert has no bars at its edge (M3dBars) */
     const int gw = w->nodes_w, a = w->west, b = w->east, top = w->north, end = w->nodes_h;
     const int x0 = w->x / kM3dNode, x1 = (w->x + w->view_w) / kM3dNode, y0 = w->y / kM3dNode, y1 = (w->y + w->view_h) / kM3dNode;
     const int west = x0 <= a, east = x1 >= b, north = y0 <= top, south = y1 >= end;
-    if (w->flat || (w->apart && only) || x1 - x0 <= 2 * kPast || y1 - y0 <= 2 * kPast) return;      /* a layer that drifts has its own: Overhead */
+    if (w->flat || (w->apart && only) || x1 - x0 <= 2 * past || y1 - y0 <= 2 * past) return;      /* a layer that drifts has its own: Overhead */
     M3dBeginMesh(m, texture, 0);
-    for (int gy = north ? top - kPast : y0; gy < (south ? end + kPast : y1); gy++)
-        for (int gx = west ? a - kPast : x0; gx < (east ? b + kPast : x1); gx++) {
+    for (int gy = north ? top - past : y0; gy < (south ? end + past : y1); gy++)
+        for (int gx = west ? a - past : x0; gx < (east ? b + past : x1); gx++) {
             if (gy >= top && gy < end && gx >= a && gx < b) { gx = b - 1 < x1 ? b - 1 : x1; continue; }        /* the room itself */
             /* The border's node nearest to it, and how much of the ground from there inwards goes on out here. */
             const int bx = gx < a ? a : gx >= b ? b - 1 : gx, by = gy < top ? top : gy >= end ? end - 1 : gy;
-            const int run_x = gx == bx ? 1 : OneKind(w, bx, by, gx < a ? 1 : -1, 0, kPast), run_y = gy == by ? 1 : OneKind(w, bx, by, 0, gy < top ? 1 : -1, kPast);
+            const int run_x = gx == bx ? 1 : OneKind(w, bx, by, gx < a ? 1 : -1, 0, past), run_y = gy == by ? 1 : OneKind(w, bx, by, 0, gy < top ? 1 : -1, past);
             float u[2], t[2];
             for (int k = 0; k < 2; k++) {
                 u[k] = (float)((gx < a ? a + Mirrored(a - gx - k, run_x) : gx >= b ? b - Mirrored(gx + k - b, run_x) : gx + k) * kM3dNode);
@@ -2824,7 +2823,7 @@ static void Border(const M3dWorld *w, M3dModel *m, int texture, const float *hei
                 const int ex = cx < a ? a : cx > b ? b : cx, ey = cy < top ? top : cy > end ? end : cy;        /* the border's corner nearest to it */
                 const int nx = ex < b ? ex : b - 1, ny = ey < w->nodes_h ? ey : w->nodes_h - 1;
                 const float h = Corner(w, height, only, ex, ey, ny * gw + nx), far = fmaxf((float)abs(cx - ex), (float)abs(ey - cy));
-                v[k] = (M3dVertex){ (float)(cx * kM3dNode), h, (float)(cy * kM3dNode) + h, u[right], t[below], black ? 0 : 1 - far / kPast };
+                v[k] = (M3dVertex){ (float)(cx * kM3dNode), h, (float)(cy * kM3dNode) + h, u[right], t[below], black ? 0 : 1 - far / (float)past };
             }
             M3dQuad(m, v[0], v[1], v[2], v[3]);
         }

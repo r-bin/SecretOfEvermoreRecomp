@@ -9,6 +9,8 @@ import { join, resolve } from 'node:path';
 import { openDecoder } from '../decoder.mts';
 import { loadRoom } from './room.mts';
 import { buildModel, offsets, spotsOf } from './shape.mts';
+import { entries } from '../tiles/book.mts';
+import { namer } from '../tiles/facts.mts';
 import type { Room } from './room.mts';
 import type { Model, Point, Rect, Shape, ShapeFile, Thing, ThingsFile } from './shape.mts';
 
@@ -72,6 +74,18 @@ function shades(r: Room, m: Model, said: Thing[]): void {
         if (twin < 0) unmatched++; else clean.push(`{ 0x${r.id.toString(16).toUpperCase()}, ${c}, ${twin} },`);
     }
 }
+/** Ground whose drawing is a painted shade (`clean` in docs/3d/tiles names the same ground in full light): in every room that is described, wherever that ground is there too, in the same colours. */
+const lit = new Map([...entries()].filter(([, e]) => e.own.clean).map(([tile, e]) => [tile, e.own.clean!])), nameOf = namer(decoder);
+if (!lit.size) throw new Error('docs/3d/tiles names no ground without its shade: is the folder missing?');
+function lightened(id: string): void {
+    const r = loadRoom(decoder, parseInt(id, 16)), name = (c: number): string => r.key2[c] < 0 ? '' : nameOf(r.key2[c] >> 2), twins = new Map<string, number>();
+    const said = new Set(clean.filter(l => l.startsWith(`{ 0x${id.toUpperCase()},`)).map(l => +l.split(', ')[1]));
+    for (let c = 0; c < r.cw * r.ch; c++) { const k = `${name(c)} ${r.tint2[c]}`; if (!twins.has(k) && r.key1[c] < 0) twins.set(k, c); }
+    for (let c = 0; c < r.cw * r.ch; c++) {
+        const is = lit.get(name(c)), twin = is && twins.get(`${is} ${r.tint2[c]}`);
+        if (twin !== undefined && twin !== '' && !said.has(c)) clean.push(`{ 0x${id.toUpperCase()}, ${c}, ${twin} },`);
+    }
+}
 const number = (n: number): string => String(Math.round(n * 10) / 10);
 
 /** Every lifted wall, ramp and floor on the plane it is said to have, and an upright back where a raised floor ends in the north with
@@ -112,7 +126,7 @@ function planes(id: string, file: ShapeFile): void {
 
 /* What a room gives stays the same while its files and these tools do: kept in out/, by their hash. Points are counted from the room's own first one. */
 const CACHE = join(ROOT, 'out/renderer/rooms/.shapes'), tools = createHash('sha256');
-for (const f of ['shapes.mts', 'shape.mts', 'room.mts', '../decoder.mts', '../scene.mts']) tools.update(readFileSync(join(import.meta.dirname, f)));
+for (const f of ['shapes.mts', 'shape.mts', 'room.mts', '../decoder.mts', '../scene.mts', '../tiles/facts.mts']) tools.update(readFileSync(join(import.meta.dirname, f)));
 const toolsHash = tools.digest('hex');
 type Kept = { points: number[]; lines: string[]; clean: string[]; faces: string[]; unmatched: number };
 /** `{ room, kind, layers, area, areas, foot, feet, ...`: the two places in the list of points move by `by`; a place nobody uses stays 0. */
@@ -121,7 +135,7 @@ const USES_FOOT = /, k(FloorAt|PoolAt|WallOn|RampAlong|BankUp|DomeOver|ConeOver|
 
 for (const id of readdirSync(OUT).filter(d => existsSync(join(OUT, d, 'shape.json'))).sort()) {
     const text = readFileSync(join(OUT, id, 'shape.json'), 'utf8'), things_ = join(OUT, id, 'things.json');
-    const key = createHash('sha256').update(toolsHash).update(decoder.rom).update(text).update(existsSync(things_) ? readFileSync(things_) : '').digest('hex'), kept = join(CACHE, `${id}-${key.slice(0, 16)}.json`);
+    const key = createHash('sha256').update(toolsHash).update(JSON.stringify([...lit])).update(decoder.rom).update(text).update(existsSync(things_) ? readFileSync(things_) : '').digest('hex'), kept = join(CACHE, `${id}-${key.slice(0, 16)}.json`);
     rooms++;
     if ((JSON.parse(text) as ShapeFile).sun) sunny.push(`0x${id.toUpperCase()}`);
     if ((JSON.parse(text) as ShapeFile).partly) partly.push(`0x${id.toUpperCase()}`);
@@ -132,6 +146,7 @@ for (const id of readdirSync(OUT).filter(d => existsSync(join(OUT, d, 'shape.jso
     }
     const from = { points: points.length, lines: lines.length, clean: clean.length, faces: faces.length, unmatched };
     describe(id, JSON.parse(text) as ShapeFile);
+    lightened(id);
     mkdirSync(CACHE, { recursive: true });
     writeFileSync(kept, JSON.stringify({ points: points.slice(from.points), lines: lines.slice(from.lines).map(l => moved(l, -from.points / 2)), clean: clean.slice(from.clean), faces: faces.slice(from.faces), unmatched: unmatched - from.unmatched } satisfies Kept));
 }
