@@ -29,6 +29,7 @@ One section per release, newest first; the release page shows it. `VERSION` name
 - **3D maps: what one sees through in 2D one sees through in 3D**: the blue stones over the ravine (`0x05`).
 - **3D maps: the pyramid's mazes have walls** instead of ramps from north to south, with torches that hang on them and light the way (`0x55` `0x56` `0x57`); in the hall of the statues each statue sits in one piece on its socket, before walls in two tiers (`0x58`). The caves with the stone face, with the pyramids and with the cabins end in the south where 2D ends them (`0x2E` `0x64` `0x30`).
 - **3D maps: what is hidden throws no shadow and gives no light** (*Widgets* and *Decoration*, keys 3 and 4): bars, awnings, torches.
+- **3D maps: the hall of the great columns** has side walls, an open door and its fallen boulder (`0x2C`).
 - **3D maps: rock has upright sides** in its own paint where dark slats leaned, and no squares lie in the sand (`0x59` `0x5B` `0x67`). The giant insect's horns stand.
 - **3D maps: clouds of spells and bursts hang in one piece**; one half of them lay on the ground.
 - **3D maps: water in caves.** The river shines blue in the lamp's light (`0x4B`), and daylight lies on the well's pool as a soft round without dark squares (`0x6D`).

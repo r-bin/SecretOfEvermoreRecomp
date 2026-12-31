@@ -72,6 +72,7 @@ wished by the owner on 2026-12-30. Who adds something that 2D does not show writ
 | `0x30` | The end of the tavern's counter stands up against the wall, with its jar before it | Replaced | the drawing leads the board 16 rows up the wall |
 | `0x2E` | The stone beast stands up to 8 out of its boards | Replaced | owner: a slight 3D effect; it is drawn over them |
 | `0x55` `0x56` `0x57` | Walls from north to south are blocks with upright sides and square ends; torches hang on those sides, 14 further out | Replaced | 2D shows leaning sides, slanted and rounded ends; owner: side walls look like the northern one |
+| `0x2C` | The side walls stand in the northern wall's rock, 128 high; each corner that steps in stands some 30 rows further south | Replaced | jagged black is drawn there; at its own row the corner stood between the camera and whoever comes in at the door |
 | `0x55` `0x56` | The corner behind a crouching idol is open down to the floor | Replaced | drawn behind it, the wall runs through |
 | `0x56` | The flights go on below the southern wall's rim | Added | they end at the rim |
 | `0x58` | Behind each statue the lower tier steps back 24, at the two northern steps its front is 24 shorter; the sockets reach the wall | Replaced | the wall's side leans down beside the statue and cuts it off |

@@ -56,7 +56,7 @@ What a biome and a tag ask for: [biomes.md](../biomes.md). The room as one pictu
 | [`29`](29/README.md) | Temple ruins: a hall round a shaft | indoor | hall columns pit | 138 | 24 36 |
 | [`2A`](2a/README.md) | Temple ruins: a hall with four shrines | indoor | hall columns | 90 123 | 0 8 16 |
 | [`2B`](2b/README.md) | The temple’s front | town | stairs columns storeys | 128 45 | 0 16 32 48 64 |
-| [`2C`](2c/README.md) | Temple ruins: the hall of four great columns | indoor | hall columns | 168 | 0 |
+| [`2C`](2c/README.md) | Temple ruins: the hall of four great columns | indoor | hall columns | 128 | 0 |
 | [`2D`](2d/README.md) | Temple ruins: the great maze | indoor | maze columns stairs storeys pit | 138 294 | 52 80 |
 | [`2E`](2e/README.md) | A cave with a stone face | cave |  | 94 | 0 |
 | [`2F`](2f/README.md) | A camp at a river in autumn | forest | water cliffs canopy bridge camp | 96 | 0 |

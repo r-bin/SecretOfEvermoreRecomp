@@ -1,17 +1,17 @@
 # 2C: Temple ruins: the hall of four great columns
 
-A tall hall half fallen in, four huge round columns with flames on their shafts in its middle. Rock and rubble have broken through the northern and the eastern wall.
+A tall hall half fallen in, four huge round columns with flames on their shafts in its middle. Rock has broken in on all sides; a wall of skulls and rubble lies behind the half columns in the north, a boulder has come down in the east. One way in, in the west below a torch.
 
-**Shape.** One box, 168 high.
+**Shape.** One box 128 high on one level floor, all corners square. The outline steps in where the broken rim does; each of these corners stands some 30 rows further south than it is drawn, or it would hide whoever walks beside it. The southern wall stands on the line of sight behind its rim.
 
-**Look out for.** The great columns are whole from foot to capital and throw round shadows. The rubble lies before the wall and does not dent it.
+**Look out for.** The way in is an opening 82 wide and runs on into the black. The boulder hides the Boy up to his hair. The half columns stand on plinths before the wall, not in it; of those at the southern wall only heads and necks are drawn. In the floor lies a stone face that wakes (object 0, 11 states).
 
 <!-- facts: written from room.json by tools/renderer/rooms/pages.mts -->
 | | |
 |---|---|
 | Biome | [indoor](../../biomes.md#indoor); hall, columns |
-| Walls end at | 168 |
+| Walls end at | 128 |
 | Floors at | 0 |
-| Widgets | great round column ×4 at 88,48; 216,48; 88,224; 216,224<br>column at the northern wall ×4 at 140,28; 192,32; 64,97; 272,97 |
+| Widgets | great round column ×4 at 88,48; 216,48; 88,224; 216,224<br>half column on a plinth ×4 at 64,32; 144,32; 192,32; 272,32<br>fallen boulder at 272,272 |
 | Decoration | rubble<br>torches |
 <!-- end of facts -->

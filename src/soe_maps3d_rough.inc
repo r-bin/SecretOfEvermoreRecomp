@@ -353,7 +353,6 @@
 { 0x24, kRoughCard, 864, 1456, 880, 1550, 1, 1 << 7 },
 { 0x29, kRoughHall, 0, 288, 672, 1120, 104 },
 { 0x23, kRoughHall, 0, 0, 0, 0, 94 },    /* pyramid stone maze: box walls (288->96 px low south, jumps 64->2, hidden 35->21%) */
-{ 0x2C, kRoughHall, 0, 0, 0, 0, 168 },   /* pyramid column hall: full-height box walls (216->0 px low south, jumps 321->7) */
 { 0x78, kRoughHall, 0, 0, 0, 0, 160 },   /* gothic castle hall: box walls at existing 160 height (772->316 px, jumps 1243->17) */
 { 0x29, kRoughGap, 112, 144, 192, 196, 250 },   /* down to a ledge, */
 { 0x29, kRoughGap, 112, 196, 192, 216, 0 },
