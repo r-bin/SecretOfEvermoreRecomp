@@ -2,9 +2,9 @@
 
 The front of a palace: a long balcony on columns, tall lit windows, a wide step. Two square pools with fountains and water plants lie to its left and right. A battlemented wall with a barred gate closes the court in the south.
 
-**Shape.** The palace is one house with upright sides. The lower storey is closed all round, 144 high with its frieze; the upper storey rises out of it, 64 further back, its foot on a terrace behind the frieze, its head at 240. So both storeys lie in the picture where 2D has them, and the upper one is not drawn twice its size, as one flat front of 304 was. The pools are pits below the paving.
+**Shape.** The palace is one house with upright sides. The lower storey is closed all round, 144 high with its frieze; the upper storey is the ground floor once more on top of it, flush with it, one front from the paving to the head at 240: no terrace, no setback. The pools are pits below the paving.
 
-**Look out for.** All walls are upright, also the side walls, which are drawn slanting. The southern wall belongs to the room; its iron spikes are round bodies with a rod through them. The water is still: only somebody in it moves it. A fountain is a bowl in a bowl. Columns stand free before the front. Who walks below the balcony has room there.
+**Look out for.** All walls are upright, also the side walls, which are drawn slanting. The southern wall belongs to the room; its iron spikes are round bodies with a rod through them. The water is still: only somebody in it moves it. A fountain is a bowl in a bowl. Columns stand free before the front. The slanting supports of the side walls are the town's own ([wall-support](../../tiles/nobilia/wall-support.json)). Who walks below the balcony has room there.
 
 <!-- facts: written from room.json by tools/renderer/rooms/pages.mts -->
 | | |

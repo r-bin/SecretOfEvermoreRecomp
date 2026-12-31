@@ -4,7 +4,7 @@ A court between a city square and a palace: a white way runs north to a barred g
 
 **Shape.** A box without a roof, the basins cut below the floor.
 
-**Look out for.** The side walls are upright, also where they are drawn slanting, show the bricks as they are drawn there, and go on below the water. Each has two buttresses, one at either end. The beasts are round bodies and cover whoever stands behind them altogether, with their own outline; he never shines through one.
+**Look out for.** The side walls are upright, also where they are drawn slanting, show the bricks as they are drawn there, and go on below the water. Each has two supports, one at either end: upright triangles one stone thick, the same as everywhere in the town ([wall-support](../../tiles/nobilia/wall-support.json)). The beasts are round bodies and cover whoever stands behind them altogether, with their own outline; he never shines through one.
 
 <!-- facts: written from room.json by tools/renderer/rooms/pages.mts -->
 | | |

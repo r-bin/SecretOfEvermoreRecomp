@@ -1,0 +1,28 @@
+{
+  "says": "Slanting support of the town wall: a thin triangle of brick from the wall's top down to the ground, one stone deep, with a coping of pale stones on its slope",
+  "is": "ground",
+  "material": "stone",
+  "use": "support",
+  "form": "bank",
+  "with": ["nobilia/town-wall","nobilia/town-wall-top","nobilia/town-wall-face"],
+  "biomes": ["town","desert"],
+  "rooms": "08 0a 0b 1b 37 3a 4c 4e 5d 62 70 7b 7c",
+  "mesh": {"kind":"support","high":96,"reach":32,"deep":8,"drawn":[["208584ce"],["114d1dca","a9b92ca1"],["53d230af","52f3bde3"],[null,"1a0b7c8f","0f4cd9eb"],[null,"d89d9c65","db2c9a40","71718c9d"],[null,"10c6b841","fd253efb","76ffcc35"],[null,"c5d51b47",null,"8928b656"]]},
+  "tiles": {
+    "0f4cd9eb": {"says":"buttress: pale slanting top running through the middle, a joint","no":[1057],"game":"front layer, hides people, open and shut","beside":["1a0b7c8f","db2c9a40","a7b537c5"]},
+    "10c6b841": {"says":"front of a buttress: bricks, the slanting edge further in","no":[1068],"game":"front layer, over people, shut","beside":["d89d9c65","fd253efb","c5d51b47"],"material":"brick","form":"wall"},
+    "114d1dca": {"says":"buttress: pale slanting top, a joint in it","no":[1043],"game":"front layer, hides people, open and shut","beside":["a9b92ca1","208584ce","53d230af"]},
+    "1a0b7c8f": {"says":"front of a buttress: bricks between the slanting top and the slanting edge at the side face","no":[1056],"game":"front layer, hides people, shut","beside":["d89d9c65","0f4cd9eb","bef4b056","52f3bde3"],"material":"brick","form":"wall"},
+    "208584ce": {"says":"buttress: upper end of the pale slanting top at the wall","no":[1035],"game":"front layer, hides people, shut","beside":["114d1dca"]},
+    "52f3bde3": {"says":"buttress: pale slanting top, open behind it","no":[1050],"game":"front layer, hides people, open and shut","beside":["53d230af","a9b92ca1","1a0b7c8f"]},
+    "53d230af": {"says":"front of a buttress: brown bricks below its slanting top","no":[1049],"game":"front layer, hides people, open and shut","beside":["52f3bde3","114d1dca","bef4b056"],"material":"brick","form":"wall"},
+    "71718c9d": {"says":"buttress: slanting top, a lower corner with a joint","no":[1064],"game":"front layer, hides people, open and shut","beside":["db2c9a40","76ffcc35","a7b537c5"]},
+    "76ffcc35": {"says":"buttress: pale slanting top, open behind it, front below in one corner","no":[1070],"game":"front layer, hides people, open and shut","beside":["8928b656","71718c9d","fd253efb"]},
+    "8928b656": {"says":"buttress: lowest tip of the slanting top, open behind it","no":[1077],"game":"front layer, over people, shut","beside":["76ffcc35"]},
+    "a9b92ca1": {"says":"buttress: slanting top, only a lower corner","no":[1044],"game":"front layer, hides people, open and shut","beside":["114d1dca","52f3bde3"]},
+    "c5d51b47": {"says":"front of a buttress, only a sliver along one edge","no":[1075],"game":"front layer, shut","beside":["10c6b841"],"material":"brick","form":"wall"},
+    "d89d9c65": {"says":"front of a buttress: bricks, its slanting edge at the side face","no":[1062],"game":"front layer, over people, shut","beside":["10c6b841","1a0b7c8f","db2c9a40"],"material":"brick","form":"wall"},
+    "db2c9a40": {"says":"buttress: pale slanting top from corner to corner","no":[1063],"game":"front layer, hides people, open and shut","beside":["0f4cd9eb","d89d9c65","fd253efb","71718c9d"]},
+    "fd253efb": {"says":"front of a buttress: bricks below the slanting top","no":[1069],"game":"front layer, hides people, open and shut","beside":["db2c9a40","10c6b841","76ffcc35"],"material":"brick","form":"wall"}
+  }
+}

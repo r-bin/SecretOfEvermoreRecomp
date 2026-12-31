@@ -89,7 +89,7 @@ wished by the owner on 2026-12-30. Who adds something that 2D does not show writ
 | `0x5B` | Dark faces close the ledge's north-western end | Added | nothing is drawn there |
 | `0x3E` | Shadows painted on the floor beside pipes and walls | Left out | the light throws them |
 | `0x3C` | The ravine's walls go down upright from the painted rim; the caves' floor has no painted squares round the lava | Replaced | one depth all round; the squares were the lava's painted glow |
-| `0x3B` `0x3C` | The southern rims and the walls of narrow ways lie 48 high, and the rock rises to its full height (112, 94) in the black behind them | Replaced | owner: nobody is hidden where 2D shows him; at full height they stood over the way |
+| `0x3B` | The southern rims and the walls of narrow ways lie 48 high, and the rock rises to its full height (112, 94) in the black behind them | Replaced | owner: nobody is hidden where 2D shows him; at full height they stood over the way |
 | `0x3C` | The burning channel lies 94 below the hall; its two long sides have the northern wall's rock, and the hall is a bridge over its northern end | Added | 2D shows no sides; the hall is walked over, the channel under it |
 | `0x3C` | Beside a way's mouth the last painted column slopes from 94 to 48 | Replaced | without it the low walls of the way begin with a torn corner |
 | `0x3B` | A narrow slanting face, 8 wide, closes the corners between columns of the northern wall that stand 10 to 26 dots apart in depth | Added | nobody painted those sides; they were black slits and wood grain |
@@ -161,6 +161,9 @@ wished by the owner on 2026-12-30. Who adds something that 2D does not show writ
 | `0x67` | Undersides of the legs, ribs and floor inside their joints and the rock below their feet go on from what is painted beside them | Added | nobody painted them; one saw the mud through the leg |
 | `0x1B` | The supports at the corners of the town's gate are slabs 8 deep; their tops have the stone of the wall's crown, and the flanks go on behind them | Added | owner: a support is one stone deep |
 | `0x3B` `0x3C` | Side walls of the northern rock's columns; dark rock on the ridges' sides | Added | 2D paints no side walls |
+| `0x3C` | The southern walls' lit edge is 18 high and stands where the way ends, 28 rows further south than 2D draws it; the floor goes on to there | Changed | owner: no gap between collision and wall; 2D hides who walks there |
+| `0x3C` | A fine crack in the rock at both ends of the hidden way | Added | owner: with no hint nobody would know the way |
+| `0x0B` | The palace's upper storey stands flush on the lower one | Changed | owner: it is the ground floor once more |
 | `0x3C` | The little cave of lava and its hidden way lie as deep as the channel | Changed | owner: on one level with the entrance |
 | `0x23` `0x29` | Black openings with a lintel at the ways out; the southern great columns end as low posts | Changed | nobody is hidden behind them |
 | `0x65` | The water lilies stand upright in the water | Added | owner: large flowers pop out like sprites |

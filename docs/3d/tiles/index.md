@@ -177,7 +177,7 @@ Every thing of this folder, set by set. What the columns mean: [README.md](READM
 | [stone-arch](nobilia/stone-arch.json) | Round arch of dressed stone over a gate; whoever goes through is hidden by its upper half | canopy, stone, door | hang | 8 |
 | [straw](nobilia/straw.json) | Loose straw strewn over the paving of the market, single stalks or a thin heap; one walks over it | decoration, straw, ornament | level | 6 |
 | [tile-roof](nobilia/tile-roof.json) | Roof of round clay tiles in rows, yellow and red-brown, sloping towards the viewer; it hides who walks behind the house | ground, clay, roof | bank | 3 |
-| [town-wall](nobilia/town-wall.json) | The town wall's long side of dark upright bricks, seen from the side, with slanting buttresses | ground, brick, wall | wall | 38 |
+| [town-wall](nobilia/town-wall.json) | The town wall's long side of dark upright bricks, seen from the side; slanting supports lean against it | ground, brick, wall | wall | 23 |
 | [town-wall-face](nobilia/town-wall-face.json) | South face of the town wall: level rows of large dull bricks, brownish or green with moss, three to six tiles high; in places worn smooth | ground, brick, wall | wall | 11 |
 | [town-wall-top](nobilia/town-wall-top.json) | The level top of the town wall and of its buttresses: one row of large rounded pale stones | ground, stone, wall top | top | 3 |
 | [townsfolk](nobilia/townsfolk.json) | People of the town who stand about in the market and the court, painted: a juggler, an old man with a staff, a trader with a green cap, women, a child | sprite, cloth, person | card | 26 |
@@ -185,6 +185,7 @@ Every thing of this folder, set by set. What the columns mean: [README.md](READM
 | [trench-gate](nobilia/trench-gate.json) | A black gate of iron, two tiles wide, that comes up out of the southern trench, first one tile high, then two; it stands before the ring's edge and covers the legs of who is there | fixture, metal, door | lattice | 2 |
 | [trench-wall](nobilia/trench-wall.json) | The wall of the burning trench round the ring, bricks orange in the light of the fire, a bright broken course and thin iron points along its head; also the rear wall of a fireplace | ground, brick, wall | wall | 6 |
 | [violet-carpet](nobilia/violet-carpet.json) | A long violet carpet, three tiles wide, a pattern of teeth along both borders; it runs from the throne down the low steps | decoration, cloth, floor | level | 8 |
+| [wall-support](nobilia/wall-support.json) | Slanting support of the town wall: a thin triangle of brick from the wall's top down to the ground, one stone deep, with a coping of pale stones on its slope | ground, stone, support | bank | 15 |
 | [water-jet](nobilia/water-jet.json) | A thick jet of water that shoots out of the side wall of a basin and falls into it in a bow, rings spreading where it strikes | fixture, water, water | fall | 5 |
 | [white-brick-top](nobilia/white-brick-top.json) | Pale level masonry of narrow bricks: floor of the balcony over the colonnade, top of the court's walls and of the plinths in the pools | ground, brick, wall top | top | 4 |
 | [wicker-basket](nobilia/wicker-basket.json) | Large round baskets of red-brown wicker, two tiles wide and one and a half high, heaped with green olives or pale meal; they stand in groups | decoration, wicker, container | round | 10 |

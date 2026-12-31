@@ -31,7 +31,10 @@ export type Said = { says: string; is: Class; material: string; form: string; us
 /** From the map editor, put in by the tool: `no`, its number for the graphic; `game`, what the game does with it; `beside`, what is always drawn next to it.
  *  `clean`: this ground has a painted shade; that graphic is the same ground in full light, and takes its place while there is real light (tools/renderer/rooms/shapes.mts). */
 export type Tile = Partial<Said> & { says: string; clean?: string; no?: number[]; game?: string; beside?: string[] };
-export type ThingFile = Said & { widget?: string; with?: string[]; rooms?: string; biomes?: string[]; tiles: Record<string, Tile>; frames?: Record<string, string> };
+/** How a thing stands in 3D wherever it is drawn, for the program that builds it. `support`: a thin triangle square to a wall, `high` at the wall, its foot `reach` before it, `deep` from front to back; `drawn`: its
+ *  graphics, row by row from the highest at the wall, the first at the wall's edge (tools/renderer/rooms/supports.mts). */
+export type Mesh = { kind: 'support'; high: number; reach: number; deep: number; drawn: (string | null)[][] };
+export type ThingFile = Said & { widget?: string; mesh?: Mesh; with?: string[]; rooms?: string; biomes?: string[]; tiles: Record<string, Tile>; frames?: Record<string, string> };
 export type Entry = Said & { tile: string; thing: string; file: ThingFile; own: Tile; frameOf?: string };
 
 export const formsIn = (form: string): string[] => form.split(',').map(f => f.trim());
@@ -104,6 +107,7 @@ export function faults(folder = FOLDER): string[] {
         say(wrong(t, true));
         for (const w of t.with ?? []) if (!all.has(w)) say([`"with": there is no ${w}`]);
         if (!Object.keys(t.tiles).length) say(['no graphics']);
+        for (const g of t.mesh?.drawn.flat() ?? []) if (g && !(g in t.tiles)) say([`"mesh": ${g} is not in this file`]);
         for (const [tile, own] of Object.entries(t.tiles)) {
             if (!/^[0-9a-f]{8}$/.test(tile)) say(['no hash of a graphic'], ` ${tile}`);
             say(wrong(own, false), ` ${tile}`);
