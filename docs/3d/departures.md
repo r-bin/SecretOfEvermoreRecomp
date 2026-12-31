@@ -7,6 +7,8 @@ wished by the owner on 2026-12-30. Who adds something that 2D does not show writ
 
 | Room | What | Kind | Why |
 |---|---|---|---|
+| `0x0B` `0x4C` | The side walls stand upright and their crown is three times as wide; they have the bricks of the northern wall instead of the slanting drawing | Replaced | owner: walls stand at about 90; drawn out over the whole height the slant looked like wood |
+| `0x0B` `0x55` `0x56` `0x57` `0x5F` | The iron spikes and the rod between them have a back; behind them the stone of the coping goes on | Added | owner: the spikes should be 3D |
 | `0x0A` | Counters with their cloth on the open sides of the stalls (north, east, west), where the drawing has only one or two | Added | without them a stall looks like a hole (owner) |
 | `0x0A` | The stalls' poles go on, straight, from the ground to the awning; the cages have bars on all sides and on top; the southern houses have a roof with a slope | Added | the hidden part of a thing that is drawn |
 | `0x1E` | The bench of bricks in the southwest and the southeast corner | Added | the owner's wish; the drawing shows it in the north only |

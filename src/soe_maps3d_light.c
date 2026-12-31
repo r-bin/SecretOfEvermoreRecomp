@@ -897,7 +897,8 @@ static const Kept *KeptAt(const M3dLighting *l, Point p, Point from, Point looks
     if (l->sun > 0) {
         const float *sun = s_keep.sun[late];
         k->clear = (uint8_t)(Clear(w, from, sun[0], sun[1], sun[2], 130) * M3dRodsClear(NULL, p.x, p.y, p.z, sun[0], sun[1], sun[2], 130) * 255 + 0.5f), k->turn = turn;
-        if (w->faced && M3dFacesBar()) k->what = (uint8_t)((k->what & (kBars - 1)) | (int)((1 - M3dFacesClear(~0u, p.x, p.y, p.z, sun[0], sun[1], sun[2], 130)) * 7 + 0.5f) * kBars);
+        const float bars = (w->faced && M3dFacesBar() ? M3dFacesClear(~0u, p.x, p.y, p.z, sun[0], sun[1], sun[2], 130) : 1) * (M3dSpikesAny() ? M3dSpikesClear(p.x, p.y, p.z, sun[0], sun[1], sun[2], 130) : 1);
+        k->what = (uint8_t)((k->what & (kBars - 1)) | (int)((1 - bars) * 7 + 0.5f) * kBars);
     }
     return k;
 }

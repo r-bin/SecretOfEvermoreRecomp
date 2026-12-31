@@ -4,7 +4,7 @@ A wide maze of brown stone blocks with spiked chains on their rims and torches o
 
 **Shape.** Straight blocks on one floor, closed at the back. The gallery is a plateau one tile deep.
 
-**Look out for.** All walls stand upright and are connected, those that run from north to south too. Spikes stand on the walls. A sarcophagus is a cuboid, statues are flat pictures on cuboid sockets.
+**Look out for.** All walls stand upright and are connected, those that run from north to south too. Spikes stand on the walls as round bodies, a rod from each to the next. A sarcophagus is a cuboid, statues are flat pictures on cuboid sockets.
 
 <!-- facts: written from room.json by tools/renderer/rooms/pages.mts -->
 | | |

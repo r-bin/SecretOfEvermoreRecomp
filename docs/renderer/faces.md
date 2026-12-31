@@ -162,7 +162,11 @@ or a crack hides of a wall gets clean stone from beside it (`paint`). What repea
 
 - Who walks on it needs its height without the sheet: the same tops as `shapes` with `"stand": true`, and after them the ground, floor 0, for each layer by itself.
 - Whatever is painted higher than the ground it covers leaves something else behind it: `clean` with water or sand for the rows above.
-- Stairs are cut in: the slope beside them ends at their cheeks, and the treads lie deeper by half a step.
+- Stairs are cut in: the slope beside them ends at their cheeks, and the treads lie deeper by half a step. One flight is **one** cut, as wide as it is drawn: both cheeks upright and alike, from the ground to the plateau, and each
+  tile of the drawing lies on the body it belongs to (treads, cheek or slope). Look up the flight's edges on the layers first: in `0x06` one flight had been cut 16 dots beside its drawing.
+- A crack goes in: its sides go down into the dark, and broken slabs at its rim tilt a little. On ground one walks on only what is black goes down; the ground beside it stays level.
+- **A wall that is drawn leaning stands upright** (`out/renderer/rooms/uprightwall.mts`; owner: walls stand at about 90). It stands on the line where nobody goes on, the crown grows as far as that line, and the
+  paint is the brick of the wall it meets, in its own size: the slanting drawing drawn out over the whole height was three times too long and looked like wood (`0x0B` `0x4C`; `0x08` and `0x3A` still lean).
 - An opening shows a dark back wall, not nothing: between balusters, bars and in cracks the game is dark, and what shines through from behind shows as bright dashes.
 
 ### Cutouts

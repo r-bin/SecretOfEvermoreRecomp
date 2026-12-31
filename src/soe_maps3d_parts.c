@@ -376,6 +376,7 @@ static void Name(const M3dWorld *w, M3dModel *m)
             /* The rectangle round a wall has the awning over it too, and the one round a widget has floor. */
             const int at = NodeAt(w, x, row);
             if (*part == kM3dRoofs && at >= 0 && w->hung[CellOf(w, at)]) continue;
+            if (*part == kM3dAdorns && mesh->texture == 3 && at >= 0 && M3dSpikesFoot(CellOf(w, at))) continue;      /* nor is the spike the wall it stands on */
             if (mesh->texture < 2 && at >= 0 && M3dBareCell(w, CellOf(w, at))) continue;      /* what the folder means is gone from here */
             const float y = (v[0].y + v[1].y + v[2].y) / 3;
             if (said == kM3dWidget && mesh->texture < 2 && at >= 0 && w->walk[at] && fabsf(y - w->level[at]) < 2) continue;
@@ -420,7 +421,7 @@ void M3dPartsGone(const M3dWorld *w, const M3dModel *m, unsigned off, const uint
         const int own = w->says[1][cell] == kSaysStands ? kM3dWidget : w->says[1][cell] == kSaysAdorns ? kM3dAdorns : 0;
         if (!drawn[1] && drawn1[cell] && !w->apart && own && off >> own & 1) hidden[1]++, widgets += own == kM3dWidget;
         for (int layer = 0; layer < 2; layer++) if (hidden[layer] * 2 > drawn[layer]) gone[cell] |= (uint8_t)(layer ? 1 : 2);
-        if (bodies >= kSome) {      /* it took its paint from the layer in front, if that has any here */
+        if (bodies >= kSome && !M3dSpikesFoot(cell)) {      /* it took its paint from the layer in front, if that has any here */
             /* A bone on BG2 goes, the tusk before it on BG1 stays: it is a widget, and those are shown. */
             const int one = w->says[1][cell], two = w->says[0][cell], before = from == 2 && one == kSaysStands && !(off >> kM3dWidget & 1), thing1 = one >= kSaysAdorns && !before, thing2 = two >= kSaysAdorns;
             if (thing1 && !w->apart) gone[cell] |= 1;

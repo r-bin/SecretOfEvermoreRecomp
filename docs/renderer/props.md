@@ -139,6 +139,23 @@ than its edge. Pieces of 9 by 9 pixels and more stop the light; a pebble would o
 **Only what lies on ground is loose.** The same drawings are painted into cliffs, where they are rock. A group of such tiles counts when there is at least as much open ground on and round it as it has neighbours; the upright rock must be
 whole (its tiles also build the round pillars of `0x1F`) and have open ground on half of its sides. Without this, a level hole opened in the cliffs of `0x07`, and the cliff of `0x2F` bent.
 
+## Spikes on a wall
+
+**Why.** The iron spikes on the walls of the pyramid's mazes and of the palace's court are drawn half on the layer in front, half on the coping they stand on. On the sheets they bent with the stone, on cards they were paper with a
+flat strip for the rod (owner, 2026-12-30: "the spikes should be 3d, also inside the pyramid").
+
+`src/soe_maps3d_spikes.c` knows them by their graphics (`docs/3d/tiles/antique/spiked-coping.json`, `spiked-chain.json`), so **one rule serves every room** that has them: `0x0B` `0x55` `0x56` `0x57` `0x5F`. Nothing is said in a room's
+folder; a card that a `shape.json` still has for a row of them is dropped (`Spiked()` in `src/soe_maps3d_panel.c`).
+
+- **Which dots are iron:** in all these tiles the colours 1 to 6 are the stone, 7 and up the iron. The iron leaves the sheets, and the stone beside it, mirrored, goes on in its place.
+- **The body:** nine rings of eight corners round an upright line, 21 high, with a belly just over the foot. Every ring is painted with the row of the drawing at its height, so it keeps its own light and rust.
+- **Where it stands:** on the coping, as high as most of the southern edge of its tile. In rooms whose wall tops are lifted (`planes`) that is the height of the upper sheet.
+- **The rod** is a round bar of six sides from one spike to the next, 12 over the foot, straight, along the wall and round its corners; never between two that stand more than 12 apart in height.
+- **Light:** both stop the sun (`M3dSpikesClear`).
+- **Hidden decoration:** the spikes go, the coping stays (`M3dSpikesFoot`).
+
+Known: in `0x5F`, where one lights the room bit by bit, a rod to a spike that is still dark appears only with that spike.
+
 ## Known faults
 
 - Hedges: a few blades of grass between the leaves are the lawn's, not those painted there (1.6 to 1.7 % of the dots in `flat`).

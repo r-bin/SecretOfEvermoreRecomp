@@ -1571,15 +1571,35 @@ static float RiseAt(const Owner *o, int x, float level)
     return rise > 0 && rise <= 1.25f * (float)far + 2 && near > 0 ? rise : 0;
 }
 
-/* Behind a neck, a post, the edge of a wall one sees enough of them, a sixth is enough. Nor does he shimmer whom the game hides for the most part, and half a second longer: he walks inside a wall,
- * and comes out of it past its edge. It comes and goes within a fifth of a second, and does not flicker at the border. */
-static void Shimmer(void)
+/* Is it a statue or a post that hides him: something one sees past, left and right of him, for at least half of his height? He is behind it and nowhere else, and comes out on either side. */
+static int SeenPast(const M3dCamera *camera, int owner, int w, int h)
+{
+    enum { kBeside = 24, kRows = 8 };
+    const Owner *o = &s_now.owners.o[owner];
+    const float level = LevelOf(o) - s_wades[owner], z = (float)o->y + level, top = (float)(s_sprites.box[owner + 1].y0 + s_now.scroll_y);
+    for (int side = 0; side < 2; side++) {
+        const float x = (float)((side ? s_sprites.box[owner + 1].x1 + kBeside : s_sprites.box[owner + 1].x0 - kBeside) + s_now.scroll_x);
+        int open = 0;
+        for (int r = 0; r < kRows; r++) {
+            float px, py, d;
+            M3dProject(camera, x, z - top - ((float)o->y - top) * ((float)r + 0.5f) / kRows, z, &px, &py, &d);
+            const int ix = (int)floorf(px), iy = (int)floorf(py);
+            open += ix >= 0 && iy >= 0 && ix < w && iy < h && s_depth[(size_t)iy * (size_t)w + (size_t)ix] > d - kBeside / 2;
+        }
+        if (open * 2 < kRows) return 0;
+    }
+    return 1;
+}
+
+/* Behind the edge of a wall one sees enough of them, a sixth is enough; a statue covers them altogether, also while nothing of them is left to see. Nor does he shimmer whom the game hides for
+ * the most part, and half a second longer: he walks inside a wall, and comes out of it past its edge. It comes and goes within a fifth of a second, and does not flicker at the border. */
+static void Shimmer(const M3dCamera *camera, int w, int h)
 {
     for (int i = 0; i < 2; i++) {
         struct Lost *l = &s_lost[i];
         const int all = l->seen + l->hidden;
         l->inside = l->covered > all ? 30 : l->inside ? l->inside - 1 : 0;
-        const int lost = all && !l->inside && l->hidden * 12 > all * (l->veil > 0 ? 9 : 10);
+        const int lost = all && !l->inside && l->hidden * 12 > all * (l->veil > 0 ? 9 : 10) && i < s_now.owners.count && Has(i + 1) && !SeenPast(camera, i, w, h);
         l->veil = M3dClamp(l->veil + (lost ? 1 : -1) / 12.0f, 0, 1), l->seen = l->hidden = l->covered = 0;
     }
 }
@@ -1634,7 +1654,7 @@ static void FindWhole(int deep)
 static void DrawSprites(const M3dCamera *camera, int w, int h)
 {
     Hang(camera->distance > 0);
-    Shimmer();
+    Shimmer(camera, w, h);
     /* Who waits behind a curtain is not seen through the slit beside it: somebody new comes into view when the game shows a first dot of him. */
     for (int i = 0; i < s_now.owners.count; i++) if (!s_stands[i].met) s_stands[i].met = GameShows(i + 1, 1);
     const int n = s_drawn_scale, extra = (s_drawn_w - 256) / 2, deep = camera->distance > 0;

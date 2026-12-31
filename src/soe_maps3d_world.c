@@ -1812,6 +1812,7 @@ static int Measure(M3dWorld *w, int room, const uint16_t *vram, uint32_t tiles1,
     M3dFacesStand(w);
     Around(w, w->top, w->near_top);
     M3dClassifyCover(w, hangs);
+    M3dSpikesStand(w);
     M3dPanelsFind(w, room, vram, tiles1);
     if (w->water) PlainWater(w, vram, tiles1, tiles2, cgram), M3dWaterFind(w, vram, tiles1, tiles2);
     else M3dWaterForget();
@@ -3190,7 +3191,7 @@ static void Paint(int band, int bands, void *data)
     /* Someone under a window's light or a polished floor is seen through it. */
     const int through1 = (c->cgadsub & 1) && (c->sub & 0x10), through2 = M3dGlows(c, 0x10);
     /* The daylight that is painted below a window, where ours falls. */
-    const int rays = w->shadows && !w->flat && M3dGlows(c, 1);
+    const int rays = w->shadows && !w->flat && M3dGlows(c, 1), spikes = !w->flat && M3dSpikesAny();
     const int rows = w->view_h >> 4, first = (w->y >> 4) * w->cells_w;
     for (int y = rows * band / bands * 16; y < rows * (band + 1) / bands * 16; y++) {
         uint8_t line1[kMaxSide * 16], line2[kMaxSide * 16];
@@ -3212,6 +3213,7 @@ static void Paint(int band, int bands, void *data)
             const int rx = x + w->x;
             int one = w->veil || (w->shade && !w->flat && w->shadows && M3dWorldShade(w, line1[x] & 0x7F) && ShadeAway(w, line1, x, x0, x1, rx, ry)) ? 0 : line1[x] & 0x7F;
             int two = line2[x] & 0x7F;
+            if (spikes) M3dSpikesTake(w, vram, tiles1, tiles2, rx, ry, &one, &two);
             const int ray = rays && one && two ? M3dRayAt(w, rx, ry) : 0;
             /* A bookcase below the window keeps its own sheet, and behind it the wall goes on as beside the light. */
             const int alone = ray == kM3dRaysOver && M3dBlockCard(rx, ry);
@@ -3360,6 +3362,12 @@ static void Paint(int band, int bands, void *data)
             }
             if (plane) { m->texture[1].argb[o] = 0; continue; }
             m->texture[1].argb[o] = !over && (!lifted || bare) ? 0 : M3dAs(w->view && !w->apart ? Tinted(w, w->over, w->high, rx, ry, cover) : cover, black ? kM3dIsGround : over ? roof1 : roof2);
+        }
+        /* The iron they gave away is on the sheet of what stands by itself, wherever the rest of the dot went. */
+        for (int x = x0; spikes && x < x1; x++) {
+            if (!(x & 15) && !need[(x + w->x) >> 4]) { x += 15; continue; }
+            const int iron = M3dSpikesDot(x + w->x, ry, line1[x] & 0x7F, line2[x] & 0x7F);
+            if (iron) m->texture[3].argb[(size_t)y * (size_t)w->view_w + (size_t)x] = M3dAs(colour[iron], kM3dIsThing);
         }
     }
 #undef ARGB

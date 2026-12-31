@@ -4,7 +4,7 @@ The front of a palace: a long balcony on columns, tall lit windows, a wide step.
 
 **Shape.** The palace is a cuboid, its sides as upright and as high as its front. The pools are pits below the paving.
 
-**Look out for.** The southern wall belongs to the room and is as upright as the rest. Columns stand free before the front. Who walks below the balcony has room there.
+**Look out for.** All walls are upright, also the side walls, which are drawn slanting. The southern wall belongs to the room; its iron spikes are round bodies with a rod through them. The water is still: only somebody in it moves it. A fountain is a bowl in a bowl. Columns stand free before the front. Who walks below the balcony has room there.
 
 <!-- facts: written from room.json by tools/renderer/rooms/pages.mts -->
 | | |
@@ -12,7 +12,7 @@ The front of a palace: a long balcony on columns, tall lit windows, a wide step.
 | Biome | [town](../../biomes.md#town); water, columns, bridge |
 | Walls end at | 158, 304 |
 | Floors at | 0, 16, -8 |
-| Widgets | column ×8 at 384,208; 432,208; 560,208; 608,208 …<br>fountain ×2 at 144,224; 1184,224 |
+| Widgets | column ×8 at 384,208; 432,208; 560,208; 608,208 …<br>fountain ×2 at 136,224; 1176,224 |
 | Decoration | water plants in the pools<br>golden crest along the roof |
 | Parts said by hand | bone: the court’s own walls |
 <!-- end of facts -->

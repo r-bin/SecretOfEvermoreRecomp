@@ -229,13 +229,15 @@ void M3dWaterFind(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint
     }
 #undef PAST
     /* What falls into a pool lands in the lowest of its cells. Only what somebody named falls: foam on a shore moves too. And it moves itself: a lily or a
-     * reed stands still on water that moves, and once threw rings all over the river. */
+     * reed stands still on water that moves, and once threw rings all over the river. Nor does what only adorns the water though it is drawn moving (the lilies of 0x0B rock: thirty
+     * places that threw rings all the time), nor drops in the air, nor what comes down in a basin of its own: below that there is no pool. */
     s.falls = 0;
     for (int c = 0; c < cells && !w->tar && s.falls < kMaxFalls; c++) {
         const int below = c + w->cells_w;
-        const int falls = !w->apart && IsWater(w->tile2[c]) && M3dMoves(tiles1, w->bg1[c]) && Drawn(w, vram, tiles1, c) && w->tile1[c] && !IsWater(w->tile1[c]);
-        const int more = below < cells && IsWater(w->tile2[below]) && M3dMoves(tiles1, w->bg1[below]) && Drawn(w, vram, tiles1, below) && !IsWater(w->tile1[below]);
-        if (falls && !more) s.fall[s.falls].x = c % w->cells_w * 16, s.fall[s.falls++].y = c / w->cells_w * 16;
+        if (w->apart || !IsWater(w->tile2[c]) || !M3dMoves(tiles1, w->bg1[c]) || !w->tile1[c] || IsWater(w->tile1[c]) || !Drawn(w, vram, tiles1, c)) continue;
+        const int says = M3dSays(M3dGraphicHash(vram, tiles1, w->bg1[c])), pool = below >= cells || IsWater(w->tile2[below]);
+        const int more = below < cells && pool && M3dMoves(tiles1, w->bg1[below]) && Drawn(w, vram, tiles1, below) && !IsWater(w->tile1[below]);
+        if (says != kSaysAdorns && says != kSaysShade && pool && !more) s.fall[s.falls].x = c % w->cells_w * 16, s.fall[s.falls++].y = c / w->cells_w * 16;
     }
     s.tar = w->tar;
     FillNoise();

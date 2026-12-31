@@ -34,7 +34,7 @@ in the pool. What makes them:
 
 | Cause | How it is known |
 |---|---|
-| Something falls in (the jets of `0x4C`) | BG1 over water that a description names and that moves itself, the lowest cell of it. Foam has no name and makes no waves; a lily or a reed has a name and stands still, only the water below it moves. Until 2026-12-25 that was enough: every plant in the rivers of `0x2F` `0x40` `0x4F` threw rings |
+| Something falls in (the jets of `0x4C`) | BG1 over water that a description names and that moves itself, the lowest cell of it. Foam has no name and makes no waves; a lily or a reed has a name and stands still, only the water below it moves. Until 2026-12-25 that was enough: every plant in the rivers of `0x2F` `0x40` `0x4F` threw rings. **What only adorns or shades (the tile's word) never falls in, and below it there must be water:** the lily pads of `0x0B` rock, so their graphic changes, and 32 of them made rings without end in a basin that is still; the drops of its fountain land in the fountain's own bowl (2026-12-31) |
 | The Boy, the Dog, anyone else moves in the water | the feet from the entity records, only where the game lets them stand in it: not on a bridge, not beside a pool that lies below its rim |
 | Rain | each streak that ends on water pushes it a little |
 | The wind | see below, for the picture only |

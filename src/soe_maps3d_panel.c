@@ -81,13 +81,22 @@ static void Creatures(M3dWorld *w, const uint16_t *vram, uint32_t tiles1)
     free(left), free(todo);
 }
 
+/* A row of iron spikes that a room described as a card: they are bodies now, wherever they are drawn (soe_maps3d_spikes.c). */
+static int Spiked(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, const M3dPanel *p)
+{
+    int b[4];
+    if (!M3dSpikesAny() || p->plane || !(p->layers & 1)) return 0;
+    Bounds(p, b);
+    return M3dSpikesRow(w, vram, tiles1, b[0], b[1], b[2], b[3]);
+}
+
 void M3dPanelsFind(M3dWorld *w, int room, const uint16_t *vram, uint32_t tiles1)
 {
     const size_t dots = (size_t)w->w * (size_t)w->h;
     s_panels = s_corners = 0;
     if (w->apart || w->veil) return;
     M3dPanel p;
-    for (int next = 0; w->described && s_panels < kMaxPanels && M3dShapePanel(room, &next, &p);) if (p.points >= 3 && p.points <= kMaxCorners) s_panel[s_panels++] = p;
+    for (int next = 0; w->described && s_panels < kMaxPanels && M3dShapePanel(room, &next, &p);) if (p.points >= 3 && p.points <= kMaxCorners && !Spiked(w, vram, tiles1, &p)) s_panel[s_panels++] = p;
     if (!w->described && !w->edges) Creatures(w, vram, tiles1);
     if (!s_panels) return;
     if (dots > s_dots) free(s_dot), s_dot = malloc(dots), s_dots = s_dot ? dots : 0;

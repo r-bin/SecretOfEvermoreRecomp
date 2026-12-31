@@ -121,6 +121,8 @@ lowest priorities stays hidden where the game hides it.
 **The Boy and the Dog are never lost.** Where something else hides a dot of theirs that the game shows, it shimmers through what stands before it, three parts of eight. A wall that
 rises in 3D swallowed them where the flat picture shows them whole, and one no longer knew where one was. Only while less than about a sixth of them can be seen (`Shimmer`, 2026-12-28): behind a post or a
 statue's neck one knows where they are, and there they shone through the stone. Behind what hides them in the game too they stay hidden.
+**Nor do they shimmer through a statue when nothing at all of them is left to see** (2026-12-31, `SeenPast`): what one sees past on both sides, 24 pixels left and right of him over half of his height, is a narrow thing. He is behind
+it and nowhere else, and comes out on either side. The beasts of `0x4C` let his face and hat through exactly where they covered him best. Behind a long wall he shimmers as before.
 
 Only the picture is concerned: where one can walk is the game's own collision, untouched.
 

@@ -288,7 +288,7 @@ void M3dPropsFind(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint
     if (!Room((size_t)cells)) return;
     memset(s_cell[0], 0, (size_t)cells), memset(s_cell[1], 0, (size_t)cells), memset(s_pit, 0, (size_t)cells), memset(s_bare, 0, (size_t)cells);
     M3dStonesBegin(w);
-    M3dPetalsFind(w, vram, tiles1, tiles2);
+    M3dPetalsFind(w, vram, tiles1, tiles2), M3dSpikesFind(w, vram, tiles1, tiles2);
     if (w->veil) { M3dPlantsFind(w, vram, tiles1, tiles2, s_cell[0]); return; }
     for (int c = 0; c < cells; c++)
         for (int k = w->apart; k < 2; k++) {      /* a BG1 that scrolls by itself is no part of the ground */
@@ -801,4 +801,5 @@ void M3dPropsModel(const M3dWorld *w, M3dModel *m, int texture)
         if (u0 >= (float)x1 || u1 <= (float)w->x || v0 >= (float)y1 || v1 <= (float)w->y) continue;
         M3dQuad(m, (M3dVertex){ u0, h + tall, z, u0, v0, 1 }, (M3dVertex){ u1, h + tall, z, u1, v0, 1 }, (M3dVertex){ u1, h + 1, z, u1, v1, 1 }, (M3dVertex){ u0, h + 1, z, u0, v1, 1 });
     }
+    M3dSpikesModel(w, m, texture);
 }

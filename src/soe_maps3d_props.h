@@ -20,6 +20,18 @@ void M3dStonesStand(M3dWorld *w);
 int M3dStonesNode(const M3dWorld *w, int node);
 void M3dStonesModel(const M3dWorld *w, M3dModel *m);
 
+/* Iron spikes on a wall, a rod from each to the next (soe_maps3d_spikes.c). Stand: once everything's heights are known, faces too. Take: the stone, or nothing, instead of their
+ * iron, on both layers. Dot: the iron one sees there, 0 none. Clear: how much of a ray passes them, 1 all. */
+void M3dSpikesFind(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2);
+int M3dSpikesAny(void);
+int M3dSpikesFoot(int cell);      /* the stone below one of them */
+void M3dSpikesStand(const M3dWorld *w);
+void M3dSpikesTake(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, int x, int y, int *one, int *two);
+int M3dSpikesDot(int x, int y, int one, int two);
+int M3dSpikesRow(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, int x0, int y0, int x1, int y1);      /* what BG1 draws there is mostly their iron */
+void M3dSpikesModel(const M3dWorld *w, M3dModel *m, int texture);
+float M3dSpikesClear(float px, float py, float pz, float dx, float dy, float dz, float far);
+
 /* Leaves that stand out of what they are painted into (soe_maps3d_plants.c): ferns, fans, weeds. M3dPlantDot: 0, or the layer the dot is taken from, 2 the ground's; M3dPlantBelow and
  * M3dLeavesNear: the word that goes on below them, and one near this cell with nothing but leaves on it; -1: none. */
 void M3dPlantsFind(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, const uint8_t *taken /* per cell: something else stands there */);

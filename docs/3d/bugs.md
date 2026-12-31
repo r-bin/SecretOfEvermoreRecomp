@@ -480,12 +480,10 @@ Found by a fresh reviewer (2026-12-28, build `eb8671b`), measured by them, not r
 
 ### 162. The palace has gaps under its cornices, columns like sheets, no back  (A)
 Found by a fresh reviewer (2026-12-28, build `eb8671b`), not repaired and not seen by a second eye. Not looked at: the scene `0b-enter-1`, anything that moves.
-- **Where:** `0x0B`, pale dashes three quarters up both side walls, 1328,0,32,540 and 16,0,32,540 (stand at 1318,300): the face takes paint from the wall's top, it must stay off columns below 16 and from 1360 on (A);
-  a gap 16 high under both cornices, 384,192,608,16 and 384,64,608,16, for the walls end at 96 and 224 and the cornices begin at 112 and 240 (stand at 1040,280) (A)
-- **Shape (B):** the golden comb along the roof 384,32,608,12 is a grey ledge; 16 columns of the palace and 12 of the colonnades (64,0,268,112 and 1044,0,262,112) are bent sheets, should be round shafts on square plinths;
-  the basins 138,284,60,50 and 1178,284,60,50 are a plate and a slope with a gap between, should be closed boxes; the palace has no northern wall
-- **Outside (B, C):** beyond the side walls the ground carries the pool's frieze, the southern wall runs on without its crown past 1376; black ground behind the southern wall at 161,576 559,576 909,576;
-  capitals painted three times on top of the colonnade's wall; specks at 640,217 and 735,217
+- **Repaired in the working copy of 2026-12-31, not judged yet:** the side walls stand upright, the gaps under both cornices and the slit between palace and court wall are closed, the fountains are closed bowls, the black square in the paving is gone
+- **Left, shape (B):** the golden comb along the roof 384,32,608,12 is a grey ledge; 16 columns of the palace and 12 of the colonnades (64,0,268,112 and 1044,0,262,112) are bent sheets, should be round shafts on square plinths; the palace has no northern wall
+- **Left, outside (B, C):** the southern wall runs on without its crown past 1376; black ground behind the southern wall at 161,576 559,576 909,576; capitals painted three times on top of the colonnade's wall; specks at 640,217 and 735,217
+- **Left, seldom seen (C):** a lily pad that comes into view at the lower edge of the picture is black for its first three rows (stand at 1318,300)
 
 ### 163. Hall side-wall tears at the sliding window's south edge next to floor pipes (`0x12`, `0x79`, `0x7A`)  (B)
 Found during Wave 3 of the 127-room walk audit (`2026-12-28`).

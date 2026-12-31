@@ -4,7 +4,7 @@ A stepped pyramid stands on sand in the middle of a lake, with two flights of st
 
 **Shape.** A regular building: two steps and a top, even slopes, straight edges, equal heights. The lake lies below the sand.
 
-**Look out for.** Whatever the drawing’s dots suggest, the pyramid keeps its exact shape on all four sides. Its cracks are paint. The stairs are cut into the slopes.
+**Look out for.** Whatever the drawing’s dots suggest, the pyramid keeps its exact shape on all four sides. Its cracks go into the stone, down into the dark. Each flight of stairs is one cut in the slope, with the same upright cheek on both sides.
 
 <!-- facts: written from room.json by tools/renderer/rooms/pages.mts -->
 | | |

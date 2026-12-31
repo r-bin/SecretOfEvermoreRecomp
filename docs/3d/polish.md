@@ -92,8 +92,8 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 | `0x09` | The same square in a scene | 0 / 5 | – | – | – | |
 | `0x1E` | A brick holding room and a hidden chamber | 0 / 3; round | no (owner) | 12-30, all eight points | – | second round 12-30: only depth hides the Boy, torches throw shadows, the southern wall stands as high as the northern one; the owner’s verdict; review measures that wall as 0 high (it stands 64 further south than the collision) |
 | `0x1D` | The arena | 5 / 22; apart | pillars good (owner) | 12-30, all points of the owner | – | **Third look (owner, 12-30):** the fire had corners and hung on the back wall; as many lights as fire; the covered boxes in the audience stood out too little. **Repaired 12-31:** one curtain of living flames in the middle of the trench, 24 lamps, booths with roof, posts and people behind; waits for the owner. A pillar broken by a script differs by some 370 dots |
-| `0x4C` | The gate court with six stone beasts | 2 / 11; upright carried | – | – | – | |
-| `0x0B` | The palace’s front with two pools | 5 / 27; upright carried | – | – | – | |
+| `0x4C` | The gate court with six stone beasts | 2 / 11; upright carried | no, yes for the beasts (owner) | 12-31 | – | the beasts cover the Boy altogether, side walls upright. Left: white squares and a bar of frieze where gate and plinth are hidden; are bricks right for the side walls (owner)? |
+| `0x0B` | The palace’s front with two pools | 5 / 27; upright carried | no (owner) | 12-31 | – | slit and hole closed, round spikes, calm water, closed bowls. Left: columns thin from the side, comb of the roof flat, hidden: jets, basins and two pads stay; spikes twice as large as in 2D, as the wall is as high as drawn (owner?) |
 | `0x4D` | The throne room | 17 / 20; upright square height carried | no (owner) | 12-30 | – | **Third look (owner, 12-30):** the mirror image is poor (streaks), and a column’s is longer than the wall’s. **Repaired 12-30**: the hall is drawn once more upside down; waits for the owner. The lower floor does not mirror |
 | `0x3A` | A court with a launch ring | 0 / 2; upright | – | – | – | |
 | `0x0C` | An inn and a store, two houses on one map | 12 / 23; apart | – | – | – | |
@@ -108,7 +108,7 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 | `0x30` | Three caves and two cabins | 3 / 30; round | – | – | – | |
 | `0x04` | A paved place above the sea, with a launch ring | 0 / 7; height | – | – | – | |
 | `0x2F` | A camp at a river in autumn | 3 / 33 | – | – | – | |
-| `0x06` | A great stepped pyramid in a lake | 5 / 18; height carried | – | – | – | |
+| `0x06` | A great stepped pyramid in a lake | 5 / 18; height carried | no (owner) | 12-31 | – | each flight of stairs one cut, cracks go in. Left: a torn thicket at the pit’s south-eastern corner |
 | `0x64` | A cave with four small pyramids | 0 / 7; round height there | – | – | – | |
 | `0x55` | Pyramid: the maze with the canal | 7 / 77; upright apart there | – | – | – | |
 | `0x56` | Pyramid: the maze with the sarcophagi | 4 / 80; upright apart | – | – | – | |
@@ -227,10 +227,11 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 - 2026-12-31, 00:22: oasis and great skull in; described things of the desert stand in every turn of it, and `when` ties one to a map object. The six palms of `0x25` could use the same `rooms/palms.mts`.
 - 2026-12-31, 00:27: the arena's fire, lights and booths in. Open there: hidden fences still throw shadows; two spikes are missing once the right pillar is gone (a face with `when: [1, 2]`); is the middle pillar's broad shadow missed?
 - 2026-12-31, 00:37: gourds under leaves are whole, with and without the canopy (`0x26` `0x38` `0x41`). Open: with widgets hidden the southern gourd of `0x26` leaves a strip of dark earth with straight sides.
+- 2026-12-31, 01:21: pyramid, palace, gate court in, and round spikes in `0x55` `0x56` `0x57` `0x5F`. Three to six in a hundred more instructions a frame; the time by the clock is still to be taken on a quiet machine.
 
 ## Next
 
-1. Under way (each hands over `out/renderer/polish/f<n>-hand.md`): swamp `0x65` `0x66` `0x01`; rocks `0x59` `0x5B` `0x67`; pyramid, palace, gate court `0x06` `0x0B` `0x4C`; side and
+1. Under way (each hands over `out/renderer/polish/f<n>-hand.md`): swamp `0x65` `0x66` `0x01`; rocks `0x59` `0x5B` `0x67`; act 2 `0x1C` `0x07` `0x05`; side and
    southern walls like the northern one, `0x3E` `0x3B` `0x3C` `0x3F` `0x1E` `0x3A` `0x08` `0x0C`, then the same for every room whose side walls lean.
 2. Repairs in C, one after the other where they share a file: `0x34`’s baked dark, the bank behind the western hut of `0x25`; then what is left of `0x18` `0x41` `0x5A` `0x16`.
 3. Fresh reviewers for what was repaired, then act 2 on, by the reports in `out/renderer/polish/<room>.md`.
