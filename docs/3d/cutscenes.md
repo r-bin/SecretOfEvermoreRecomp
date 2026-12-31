@@ -93,7 +93,7 @@ What is left of the steps are sills of 10 to 30 pixels, over which people glide 
 | 1b-step-2 | `0x1B` | he steps on 552,448 | $2261&$01, not $2834&$08, $2847 = 1 | 830 | 1 of 1 | clean |
 | 1c-event-1 | `0x1C` | somebody there is spoken to | not $225D&$08, not $22D9&$08, $22DF&$08, not $22DF&$10, $22EB&$20 | – | 0 of 1 | did not start |
 | 1c-event-2 | `0x1C` | somebody there is spoken to | not $225D&$08, not $22D9&$08, $22DF&$08, not $22DF&$10, $22EB&$20, $252D = 1 | 1121 | 1 of 1 | clean |
-| 1d-enter-1 | `0x1D` | he comes in | $2360 = 2 | 3283 | 5 of 6 | small, jerk |
+| 1d-enter-1 | `0x1D` | he comes in | $2360 = 2 | 3283 | 5 of 6 | small, jerk; in depth from its first frame since 12-31 |
 | 1e-step-1 | `0x1E` | he steps on 160,64 | – | 947 | 1 of 1 | clean |
 | 1f-enter-1 | `0x1F` | he comes in | not $22DF&$01, $22EB&$20, not $22EE&$01, $238D = 0, $238E = 0 | 623 | 2 of 2 | clean |
 | 24-step-1 | `0x24` | he steps on 456,712 | – | 373 | 1 of 1 | sway |

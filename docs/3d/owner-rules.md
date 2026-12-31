@@ -183,6 +183,7 @@ What the owner asked of every room when the polish round began ([polish.md](poli
 | Walls look alike from all sides | `0x0C` |
 | The ravine `0x4F` is deep and steep; the holes in `0x2F` are cuts of 90°; its dry grass stands up flat | [terraces.md](../renderer/terraces.md), [props.md](../renderer/props.md) |
 | The pyramid's maze `0x55` `0x56` `0x57`: straight blocks, closed at the back, all walls connected; the gallery is a plateau one tile deep with pillars on it; spikes stand on the walls; a sarcophagus is a cuboid; statues are flat planes on cuboid sockets, away from the wall; urns are round | *Rooms of exact pieces* in [panels.md](../renderer/panels.md) |
+| **The pyramid's walls are trapezoids** (2026-12-31, `0x55` `0x56` `0x57`, the whole dungeon): wider at the bottom than at the top, but straight; one shape for every wall of every map, and the maze comes out of one program. Walls, corners and maps join without gaps. Statues do not stick into the wall. This takes the place of "straight blocks" above | the pyramid's generator |
 | The temple `0x2B` is made of plain cuboids. The halls inside should be too: their columns and chasms are done, the rest is still open | the same |
 
 ## Light
@@ -282,6 +283,10 @@ What the owner asked of every room when the polish round began ([polish.md](poli
 | Old and new mansion fronts (`0x02`/`0x03`) share one mesh, walkable porches, extended fence walls without gaps, 3D balcony railing in front of the player, overhead canopy trees, and non-smoking orb (2026-12-29) | `out/renderer/rooms/mansion.mts`, `gate.mts`, `src/soe_maps3d_rough.inc` |
 | Hut collision and 3D southern cutaway wall match strictly outside walkable floor and cover the Boy at the bottom edge; window glow fades softly, brightens the room, and lets actors/tables cast shadows without square fire-bowl shadows (2026-12-29); since 2026-12-31 the southern wall is as high as the others and stands further south, by the rule for all rooms | `src/soe_maps3d_interior.c`, `src/soe_maps3d.c`, `src/soe_maps3d_light.c`, `out/renderer/rooms/51/gen.mts` |
 | Fire Eyes' Village (`0x25`): four earth tiers (`0`/`32`/`48`/`80`), marked vertical ramps and front-bank horizontal ramp H1, pure dirt/plants without artificial walls, canopy removed from ground level instead of doubled (2026-12-29) | `src/soe_maps3d_rough.inc`, `src/soe_maps3d_tiles.c`, `src/soe_maps3d_world.c`, `out/renderer/rooms/25/gen.mts` |
+| People painted into the ground stand up like sprites, whole, with a shadow (2026-12-31) | `0x08`; [departures.md](departures.md) |
+| Beds, counters and vases are bodies that stand on the floor and drop a shadow; a column with a face is a cylinder between a cuboid base and top, the face flat (2026-12-31) | `0x0C` `0x1C` |
+| A bench hugs its wall and never points into the room; torches on walls of one room hang at one height (2026-12-31) | `0x1E` |
+| A scene is in depth from its first picture: nothing begins flat and leaps (2026-12-31) | [world.md](../renderer/world.md), *A painted view behind the room* |
 | Keep a picture of every step, faults too | `out/renderer/archive/`, never in git |
 | While the maps are worked on, no weather and no mode that has nothing to do with them (2026-12-26) | `QUIET` in `tools/renderer/lab.mts`; God mode stays, it puts the Boy anywhere |
 | After each pushed batch the owner's program is renewed: `build/SecretOfEvermoreSNESRecomp-3d` | `lab.mts play` |

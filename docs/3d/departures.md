@@ -18,6 +18,13 @@ wished by the owner on 2026-12-30. Who adds something that 2D does not show writ
 | `0x0A` | Counters with their cloth on the open sides of the stalls (north, east, west), where the drawing has only one or two | Added | without them a stall looks like a hole (owner) |
 | `0x0A` | The stalls' poles go on, straight, from the ground to the awning; the cages have bars on all sides and on top; the southern houses have a roof with a slope | Added | the hidden part of a thing that is drawn |
 | `0x1E` | The bench of bricks in the southwest and the southeast corner | Added | the owner's wish; the drawing shows it in the north only |
+| `0x0C` | An oval shadow under each vase, in the paint of the beds' shadows | Added | owner, 2026-12-31: vases drop a shadow. Away from the windows' beams the light indoors is even, so the light throws none |
+| `0x1C` | The columns are closed cylinders between a cuboid plinth and a cuboid slab, the ram's head one flat plane before the shaft. The plinth's level top reaches 15 rows further north than the drawn, slanting shoulders and has no dark outline; the joints of the shaft are level rings and hang a little in the middle | Replaced | owner, 2026-12-31 |
+| `0x1C` | The feet of the upper row on the balcony go on above the picture's border: a foot and a stump of 8 | Added | the map ends there |
+| `0x1E` | The southern bench hugs the walls: along the wing's southern wall, round the corner, down the side wall. It begins a tile further south than drawn (picture row 272 instead of 256) | Replaced | owner, 2026-12-31: it pointed into the room |
+| `0x1E` | A bench along the southern wall of the hidden chamber, open at the three niches; the wall's top hides it from the game's camera | Added | owner, 2026-12-31 |
+| `0x1E` | The two torches on each side wall hang 20 to 52 above the floor, as those of the northern walls | Replaced | owner, 2026-12-31: one height |
+| `0x08` | The 39 townspeople who are tiles stand upright, each whole, painted from a copy of the same person that nobody hides; the old man in the southeast has the feet the enter script forgets, and a tuft of red hair without a girl (at 448,544) is gone | Replaced | owner, 2026-12-31; 2D cuts whoever stands behind along the tile |
 | `0x1E` | The armour and the jars in the south stand on the ground and are whole; the drawing shows their upper halves | Replaced | drawn, they would hang in the wall |
 | `0x1E` | 64 pixels of floor between the row where the way ends and the southern wall, with the benches and the side walls going on to it | Added | a wall as high as the others whose edge is where it is drawn stands that far back |
 | `0x1E` | The painted shadows on the floor are gone, the computed ones are there instead | Left out | two shadows of one thing, and only one of them follows the torches |
@@ -162,6 +169,18 @@ wished by the owner on 2026-12-30. Who adds something that 2D does not show writ
 | `0x3C` | The southern walls' lit edge is 18 high and stands where the way ends, 28 rows further south than 2D draws it; the floor goes on to there | Changed | owner: no gap between collision and wall; 2D hides who walks there |
 | `0x3C` | A fine crack in the rock at both ends of the hidden way | Added | owner: with no hint nobody would know the way |
 | `0x0B` | The palace's upper storey stands flush on the lower one | Changed | owner: it is the ground floor once more |
+| `0x05` | The bridge the Revealer shows glows, shimmers and lights the rock; 2D only adds its blue to the rock | Added | owner: a magical bridge, glowing and transparent |
+| `0x4F` | The two blunt rocks are closed bodies with rounded corners, sides and a back; the painted shade beside the southern one is gone | Replaced | owner: the rock should be 3D and look like the other rocks |
+| `0x4F` | The cleft before the pots has straight edges, two upright walls of one rock and a black bottom | Replaced | owner's picture 8: torn triangles at its end |
+| `0x07` | The bridge's kerb, railings and rails are deeper than drawn, balusters and pillars are round, the broken ends have a rough stone core, the slab and arches an underside | Added | the drawing shows one side of each; as cards they read flat (owner, 10.png) |
+| `0x07` | The rope runs straight from post to post; its drawn bent ends are gone | Replaced | owner, 9.png |
+| `0x07` | Sand under both rope posts when widgets are hidden | Replaced | the drawing has the posts there |
+| `0x2B` | The temple's body behind its front: outer walls, upper wall, frieze, roof | Added | owner: "a way bigger cuboid and extend all the way to the back"; 2D ends at the map's edge |
+| `0x2B` | Side walls and the dark end of the passage behind the door | Added | 2D shows only the opening |
+| `0x2B` | Backs and sides of the colonnade's and the free columns | Added | owner: "the columns should be 3d" |
+| `0x2B` | Trunks, and the parts of the crowns that lie outside the map or behind others | Added | owner: "the trees around the temple dont look good" |
+| `0x2B` | Leaves at the seam of two mirrored half crowns | Replaced | the mirror seam showed; the game's whole crown stands there |
+| `0x2B` | The ground below the statues | Replaced | square patches of leaves were left there |
 | `0x37` | Three straight towers; decks go on beneath what stands on them and join their wings | Changed | owner: the lift needs a straight tower; connect the platforms |
 | `0x37` | One plain blue sky; no clouds, and the far wood lies level on the ground | Replaced | owner: a blue sky box for now |
 | `0x3C` | The little cave of lava and its hidden way lie as deep as the channel | Changed | owner: on one level with the entrance |

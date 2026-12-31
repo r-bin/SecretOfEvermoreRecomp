@@ -12,8 +12,9 @@
  * kFaceOutline: cut out along its outline: up to five dots of the drawing (`air`) name the colours behind it, and those are air: flames before a wall, a head before its
  * seat. On both layers at once BG1's dots count only where BG2's burn: iron one sees dark through the fire. kFaceHole, with kFaceGone: the sheets are not drawn there at all, faces build the place. kFaceDay: it lies out of doors, seen from a hall: the
  * hall's lamps and darkness are not its own, it keeps the light it is drawn with. A flame does, too. kFaceDim: the fire before it is in its drawing
- * already, so it takes less of the lamps'. Both, kFaceBlack: black, in any light. kFaceBlades: a row of blades, each with a height and a lean of its own, lit as the ground is. kFaceBone, kFaceAdorns, both (a widget): which part of the room it is; else soe_maps3d_parts.c tells it by its place. */
-enum { kFaceStretch = 4, kFaceStraight = 8, kFaceBars = 16, kFaceSolid = 32, kFaceAir = 64, kFaceTakes = 128, kFaceGone = 256, kFaceHollow = 512, kFaceUnseen = 768, kFaceOutline = 1024, kFaceDay = 2048, kFaceHole = 4096, kFaceDim = 8192, kFaceBlack = kFaceDay | kFaceDim, kFaceBone = 16384, kFaceAdorns = 32768, kFaceBlades = 65536 };
+ * already, so it takes less of the lamps'. Both, kFaceBlack: black, in any light. kFaceBlades: a row of blades, each with a height and a lean of its own, lit as the ground is. kFaceBone, kFaceAdorns, both (a widget): which part of the room it is; else soe_maps3d_parts.c tells it by its place.
+ * kFaceMagic: a magical thing (the stones of a hidden bridge): it shines by itself, a shimmer runs over it, one sees through it, and it lights what is near. */
+enum { kFaceStretch = 4, kFaceStraight = 8, kFaceBars = 16, kFaceSolid = 32, kFaceAir = 64, kFaceTakes = 128, kFaceGone = 256, kFaceHollow = 512, kFaceUnseen = 768, kFaceOutline = 1024, kFaceDay = 2048, kFaceHole = 4096, kFaceDim = 8192, kFaceBlack = kFaceDay | kFaceDim, kFaceBone = 16384, kFaceAdorns = 32768, kFaceBlades = 65536, kFaceMagic = 131072 };
 /* Corners: x, the row of the ground below it, the height; from the upper left one round to the lower left, seen from its outside. Paint: x, y, width, height
  * in the drawing; width 0: each corner has the paint the game shows there, moved by x and y. */
 enum { kM3dFaceAir = 5 };
@@ -38,6 +39,8 @@ int M3dFaceSedge(const M3dWorld *w, int cell);      /* blades stand on this cell
  * strips between its lifted top and the drawn rim are dark steps of four dots. `paint`: the texture M3dFacesPaint has painted. `made`: another number
  * whenever they were built anew. NULL: nothing to add. */
 const M3dModel *M3dFacesFlat(const M3dWorld *w, const M3dTexture *paint, int *made);
+/* The light its magical faces give, near what is seen; once a frame. Whether there are any. */
+int M3dFacesMagic(const M3dWorld *w, int scroll_x, int scroll_y, const uint16_t *cgram);
 /* `how` of the face a triangle belongs to, counted from the mesh's first. */
 int M3dFacesHow(int triangle);
 /* What a face of the room itself is painted from stays when the thing before it goes: 1 BG1, 2 BG2, per cell. */
@@ -54,7 +57,7 @@ int M3dFacesFlame(const M3dWorld *w, float *x, float *row, float *h);
 int M3dFacesHole(int node);
 /* How much light comes past the bars: from the place p along the unit vector d (y up, z south), `far` pixels long. */
 int M3dFacesBar(void);
-unsigned M3dFacesBetween(const float lo[3], const float hi[3], const float to[3]);       /* which bars can stand between a box of places and a light, as bits */
-float M3dFacesClear(unsigned which, float px, float py, float pz, float dx, float dy, float dz, float far);
+uint64_t M3dFacesBetween(const float lo[3], const float hi[3], const float to[3]);       /* which bars can stand between a box of places and a light, as bits */
+float M3dFacesClear(uint64_t which, float px, float py, float pz, float dx, float dy, float dz, float far);
 
 #endif

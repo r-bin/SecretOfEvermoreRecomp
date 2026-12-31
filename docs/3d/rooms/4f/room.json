@@ -7,7 +7,7 @@
   "widgets": [
     {"what":"nest bush","at":[[160,288,96,80]]},
     {"what":"pot","at":[[432,320,32,32],[464,368,32,32]]},
-    {"what":"rock on the ledge","at":[[336,256,48,48],[384,316,44,56]]}
+    {"what":"rock on the ledge","at":[[176,0,48,48],[336,256,48,48]]}
   ],
   "decoration": [
     {"what":"blue flowers"},

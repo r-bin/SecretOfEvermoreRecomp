@@ -17,6 +17,7 @@ A round fighting ground of scorched earth inside a burning trench. The stands wi
 - The front rows of heads drift faster than the ring as the camera moves (the game shifts these rows). A picture taken with the camera in the corner does not show it.
 - A script raises a gate in the south trench and breaks the right pillar: `--objects 0=1,1=1` shows both. In state 1 a stump is left, drawn a cell lower on both layers and a body of its own in `arena.mts`. In state 2 the pillar is gone whole: rubble lies flat in the ring, and two iron spikes stand at the trench's rim.
 - Heads, booths and fences are decoration (key 3 hides them), flames and the gate widgets (key 4); the bricks and both stands must stay whole.
+- **The opening** (3283 frames) looks at the map's north, BG1, before a painted town on BG2 that scrolls at half speed (camera mode 3). Its art is 256 wide (x 128 to 384), so a wide picture has black at both sides, in 2D too.
 - How it is built: `out/renderer/rooms/1d/arena.mts` (on one machine only) writes `shape.json`; each face there says its part.
 
 <!-- facts: written from room.json by tools/renderer/rooms/pages.mts -->

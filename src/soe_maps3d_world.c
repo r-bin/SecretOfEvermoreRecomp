@@ -27,8 +27,8 @@
 #include "soe_maps3d_water.h"
 #include "soe_maps3d_mirror.h"
 
-/* The game's camera modes with two scrolls: a sheet of leaves ahead of the ground (0x4B), and a painted view before a sky of its own (the arena from afar). */
-enum { kCameraMode = 0x241F, kAhead = 1, kPanorama = 3 };
+/* A camera mode of the game with two scrolls: a sheet of leaves ahead of the ground (0x4B). */
+enum { kCameraMode = 0x241F, kAhead = 1 };
 enum { kBank7F = 0x10000, kCellsW = 0x08EE, kCellsH = 0x08F0, kPriority = 0x2000, kMaxSide = 255, kLiquid = 6, kBlock = 3, kLedge = 14 /* nodes */, kWindow = 32, kWindows = 2 };
 #define kWall 40.0f
 #define kFront 96.0f             /* a wall seen from the south, where no line of soe_maps3d_rough.inc says more */
@@ -71,7 +71,7 @@ static void Release(M3dWorld *w)
     memset(w, 0, sizeof *w);
     w->room = -1, w->measured = was.measured;
     w->view = was.view, w->flat = was.flat, w->shadows = was.shadows, w->smoke = was.smoke, w->water = was.water, w->nodes = was.nodes;
-    w->veil = was.veil, w->bands = was.bands;
+    w->veil = was.veil, w->bands = was.bands, w->far_x = was.far_x, w->far_y = was.far_y;
     memcpy(w->band, was.band, sizeof w->band);
 }
 
@@ -1945,7 +1945,7 @@ int M3dWorldUpdate(M3dWorld *w, int room, const uint8_t *wram, const uint16_t *v
 {
     int next = 0;
     const M3dRough *line = M3dRoughOf(room, &next);
-    if ((line && line->kind == kRoughPicture) || wram[kCameraMode] == kPanorama) return 0;
+    if (line && line->kind == kRoughPicture) return 0;
     const int map_w = wram[kCellsW], ch = W(wram, kCellsH);
     const M3dRough *endless = M3dEndlessOf(room);
     const int cw = endless ? endless->colours : map_w;
@@ -3058,7 +3058,7 @@ static void ShiftedLine(const M3dWorld *w, const uint16_t *map, const uint16_t *
 /* What was painted, and from what. Most of a room looks the same as in the frame before: a cell is painted again only when it is seen, and when a tile the room
  * uses, a colour or something else it depends on has changed since. */
 typedef struct Cause {
-    int room, x, y, view_w, view_h, shift_x, shift_y, veil, view, flat, shadows, smoke, bands, planes;
+    int room, x, y, view_w, view_h, shift_x, shift_y, far_x, far_y, veil, view, flat, shadows, smoke, bands, planes;
     unsigned measured;
     uint32_t tiles1, tiles2;
     struct { int y, shift[2]; } band[kM3dMaxBands];
@@ -3088,7 +3088,7 @@ static int Repaint(const M3dWorld *w, int planes, const uint16_t *vram, uint32_t
     }
     static Cause now;
     memset(&now, 0, sizeof now);
-    now.room = w->room, now.x = w->x, now.y = w->y, now.view_w = w->view_w, now.view_h = w->view_h, now.shift_x = w->shift_x, now.shift_y = w->shift_y, now.veil = w->veil;
+    now.room = w->room, now.x = w->x, now.y = w->y, now.view_w = w->view_w, now.view_h = w->view_h, now.shift_x = w->shift_x, now.shift_y = w->shift_y, now.far_x = w->far_x, now.far_y = w->far_y, now.veil = w->veil;
     now.view = w->view, now.flat = w->flat, now.shadows = w->shadows, now.smoke = w->smoke, now.bands = w->bands, now.planes = planes, now.measured = w->measured, now.tiles1 = tiles1, now.tiles2 = tiles2;
     for (int i = 0; i < w->bands; i++) now.band[i].y = w->band[i].y, memcpy(now.band[i].shift, w->band[i].shift, sizeof now.band[i].shift);
     memcpy(now.cgram, c->cgram, sizeof now.cgram), memcpy(now.brightness, c->brightness, sizeof now.brightness), now.cgadsub = c->cgadsub, now.sub = c->sub, now.looks = M3dGlassLooks();
@@ -3241,7 +3241,7 @@ static void Paint(int band, int bands, void *data)
         if (band >= 0 && w->band[band].shift[0]) ShiftedLine(w, w->bg1, vram, tiles1, w->band[band].shift[0], ry, line1);
         else Line(w, w->bg1, vram, tiles1, w->x + w->shift_x + x0, ry + w->shift_y, x1 - x0, line1 + x0);
         if (band >= 0 && w->band[band].shift[1]) ShiftedLine(w, w->bg2, vram, tiles2, w->band[band].shift[1], ry, line2);
-        else Line(w, w->bg2, vram, tiles2, w->x + x0, ry, x1 - x0, line2 + x0);
+        else Line(w, w->bg2, vram, tiles2, w->x + w->far_x + x0, ry + w->far_y, x1 - x0, line2 + x0);
         for (int x = x0; x < x1; x++) {
             if (!(x & 15) && !need[(x + w->x) >> 4]) { x += 15; continue; }
             const int rx = x + w->x;

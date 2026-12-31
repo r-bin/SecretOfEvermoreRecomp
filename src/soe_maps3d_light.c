@@ -929,7 +929,7 @@ static const Kept *KeptAt(const M3dLighting *l, Point p, Point from, Point looks
     if (l->sun > 0) {
         const float *sun = s_keep.sun[late];
         k->clear = (uint8_t)(Clear(w, out, sun[0], sun[1], sun[2], 130) * M3dRodsClear(NULL, p.x, p.y, p.z, sun[0], sun[1], sun[2], 130) * 255 + 0.5f), k->turn = turn;
-        const float bars = (w->faced && M3dFacesBar() ? M3dFacesClear(~0u, p.x, p.y, p.z, sun[0], sun[1], sun[2], 130) : 1) * (M3dSpikesAny() ? M3dSpikesClear(p.x, p.y, p.z, sun[0], sun[1], sun[2], 130) : 1);
+        const float bars = (w->faced && M3dFacesBar() ? M3dFacesClear(~(uint64_t)0, p.x, p.y, p.z, sun[0], sun[1], sun[2], 130) : 1) * (M3dSpikesAny() ? M3dSpikesClear(p.x, p.y, p.z, sun[0], sun[1], sun[2], 130) : 1);
         k->what = (uint8_t)((k->what & (kBars - 1)) | (int)((1 - bars) * 7 + 0.5f) * kBars);
     }
     return k;
@@ -1148,7 +1148,7 @@ static void Shines(const Job *j, Run *r, int which)
     }
     const float colour = a->r + a->g + a->b;
     if (most * colour < 0.01f) return;
-    unsigned bars = 0;
+    uint64_t bars = 0;
     if (l->world->faced && M3dFacesBar()) {
         /* The box lies just off the surface; the rays start on it. */
         const float lo[3] = { r->a.x - 4, r->a.y - 4, r->a.z - 6 }, hi[3] = { r->b.x + 4, r->b.y + 4, r->b.z + 6 }, to[3] = { ax, ay, az };

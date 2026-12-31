@@ -6,6 +6,9 @@ A paved square with a raised platform in a moat. A great seated beast of stone l
 
 **Look out for.** The statue stands on a solid block. Trees are one thing, trunk and crown. Buttresses belong to the wall. The bridges over the moat have an underside. The town wall is drawn as a slanting strip because the camera looks down; it stands upright, and stone slabs lie on its top.
 
+**The people.** After the enter script's timer the square is full. Six walk; 39 are tiles on BG1, seven kinds, in state 1 of the map objects 0 to 9, 11 and 12, all set together, but object 4 is forgotten: the feet of an old man. Two who stand close share tiles, so the one behind is cut. Here each is a whole
+upright card with a shadow (`bars`), kept at the place where he is drawn; the cells they came from show the paving. Object 14 (at 336,400) follows the flag of a dead boss, not the crowd.
+
 <!-- facts: written from room.json by tools/renderer/rooms/pages.mts -->
 | | |
 |---|---|

@@ -13,7 +13,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-enum { kMaxFaces = 12288, kMaxTall = 2048, kMaxBars = 24 };
+enum { kMaxFaces = 12288, kMaxTall = 2048, kMaxBars = 64 /* the bits of M3dFacesBetween */ };
 #define kSpan 16.0f              /* no edge is longer: the camera's depth bends a long one */
 
 typedef struct Face { const M3dFaceSaid *said; int x, y, w, h, u, v, end, dx, dy; } Face;      /* the paint's place in the drawing, and in the texture; how many triangles the model has up to its last; a copy (M3dEndlessPlaces): how far it is moved */
@@ -123,7 +123,7 @@ static void Pack(void)
         for (int k = 0; k < i && !in; k++) {
             const Face *o = &s.face[order[k]];
             const int x = f->x - f->dx - (o->x - o->dx), y = f->y - f->dy - (o->y - o->dy);      /* a copy has the very paint of the first, and kFaceDay is a mark in the paint: shared, one of the two had the other's light */
-            if (x >= 0 && y >= 0 && x + f->w <= o->w && y + f->h <= o->h && !((o->said->how ^ f->said->how) & (3 | kFaceOutline | kFaceDay)) && !memcmp(o->said->air, f->said->air, sizeof f->said->air)) in = o, f->u = o->u + x, f->v = o->v + y;
+            if (x >= 0 && y >= 0 && x + f->w <= o->w && y + f->h <= o->h && !((o->said->how ^ f->said->how) & (3 | kFaceOutline | kFaceDay | kFaceMagic)) && !memcmp(o->said->air, f->said->air, sizeof f->said->air)) in = o, f->u = o->u + x, f->v = o->v + y;
         }
         if (in) continue;
         if (across + f->w > kM3dFacesWide) s.tall += shelf, shelf = across = 0;
@@ -243,6 +243,10 @@ static void Hollow(M3dWorld *w, const M3dFaceSaid *d)
 
 void M3dFacesStand(M3dWorld *w)
 {
+    /* What is hidden was not known yet when the bars were found: the crowd of 0x08 was gone and its shadows were not. */
+    int bars = 0;
+    for (int i = 0; i < s.bars; i++) if (!Hidden(w, s.bar[i].f)) s.bar[bars++] = s.bar[i];
+    s.bars = bars;
     for (int i = 0; i < s.faces; i++) if (s.face[i].said->how & kFaceHollow) Hollow(w, s.face[i].said);
     for (int i = 0; i < s.faces; i++) {
         const M3dFaceSaid *d = s.face[i].said;
@@ -392,6 +396,63 @@ static void Read(const M3dWorld *w, const Face *f, const uint16_t *vram, uint32_
     }
 }
 
+static unsigned s_time;          /* frames, for the shimmer */
+
+/* Magical faces: their own colour strong, what lies behind them faint, both added as the game does; slow waves of brightness and a thin bright line now and then. */
+static void Shine(M3dTexture *t, const M3dColours *c)
+{
+    const uint8_t *b = c->brightness;
+    const float time = (float)(s_time % 36000);
+    for (int i = 0; i < s.faces; i++) {
+        const Face *f = &s.face[i];
+        if (!(f->said->how & kFaceMagic)) continue;
+        for (int y = 0; y < f->h; y++)
+            for (int x = 0; x < f->w; x++) {
+                const size_t o = (size_t)(f->v + y) * kM3dFacesWide + (size_t)(f->u + x);
+                if (!s.dot[o]) continue;
+                const float px = (float)(f->x - f->dx + x), py = (float)(f->y - f->dy + y), line = sinf((px + 0.6f * py) * 0.028f - time * 0.035f);
+                const float much = 1.35f + 0.18f * sinf(time * 0.045f + px * 0.05f - py * 0.03f), spark = powf(fmaxf(line, 0), 40) * 70;
+                const uint16_t own = c->cgram[s.dot[o] & 127], below = s.under[o] ? c->cgram[s.under[o] & 127] : 0;
+                uint32_t out = 0;
+                for (int k = 0; k < 3; k++) {
+                    const float v = much * (float)b[own >> (5 * k) & 31] + 0.8f * (float)b[below >> (5 * k) & 31] + spark * (float)b[31] / 255;
+                    out |= (uint32_t)fminf(v, 255) << (16 - 8 * k);
+                }
+                t->argb[o] = M3dAs(out | 0xFF000000u, kM3dIsMagic);
+            }
+    }
+}
+
+int M3dFacesMagic(const M3dWorld *w, int scroll_x, int scroll_y, const uint16_t *cgram)
+{
+    enum { kFirst = 0xD0000, kApart = 48, kMost = 8 };
+    int any = 0, lights = 0;
+    float at[kMost][2];
+    s_time++;
+    for (int i = 0; i < s.faces; i++) {
+        const Face *f = &s.face[i];
+        if (!(f->said->how & kFaceMagic)) continue;
+        any = 1;
+        const int16_t (*p)[3] = f->said->at;
+        const float x = (float)(p[0][0] + p[2][0]) / 2, z = (float)(p[0][1] + p[2][1]) / 2, y = (float)(p[0][2] + p[2][2]) / 2;
+        int near = x < (float)scroll_x - 120 || x > (float)scroll_x + 376 || z < (float)scroll_y - 60 || z > (float)scroll_y + 300 || lights == kMost;
+        for (int k = 0; k < lights && !near; k++) near = fabsf(at[k][0] - x) + fabsf(at[k][1] - z) < kApart;
+        if (near || w->flat || !s.dot) continue;
+        /* The colour it has most of, as bright as the picture is now. */
+        float sum[3] = { 0 };
+        for (int k = 0; k < f->h; k += 3) for (int q = 0; q < f->w; q += 3) {
+            const int dot = s.dot[(size_t)(f->v + k) * kM3dFacesWide + (size_t)(f->u + q)] & 127;
+            const uint16_t v = dot ? cgram[dot] : 0;
+            for (int j = 0; j < 3; j++) sum[j] += (float)(v >> (5 * j) & 31);
+        }
+        const float most = fmaxf(sum[0], fmaxf(sum[1], sum[2]));
+        if (most < 1) continue;
+        at[lights][0] = x, at[lights][1] = z;
+        M3dLightSeen(kFirst + i, kLightGlow, x, y + 14, z, 0.34f * sum[0] / most, 0.34f * sum[1] / most, 0.34f * sum[2] / most, 100), lights++;
+    }
+    return any;
+}
+
 void M3dFacesPaint(const M3dWorld *w, M3dTexture *t, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, const M3dColours *c)
 {
     const size_t n = (size_t)kM3dFacesWide * (size_t)s.tall;
@@ -415,7 +476,7 @@ void M3dFacesPaint(const M3dWorld *w, M3dTexture *t, const uint16_t *vram, uint3
         if (is != s.look[i]) Read(w, &s.face[i], vram, tiles1, tiles2), s.look[i] = is, news = 1;
     }
     const int math = c->cgadsub << 8 | c->sub, mixes = (c->cgadsub & 1 && c->sub & 2) || (c->cgadsub & 2 && c->sub & 1);
-    if (!fresh && !news && s.painted == t->argb && s.math == math && !memcmp(s.brightness, c->brightness, sizeof s.brightness) && !memcmp(s.cgram, c->cgram, sizeof s.cgram)) return;
+    if (!fresh && !news && s.painted == t->argb && s.math == math && !memcmp(s.brightness, c->brightness, sizeof s.brightness) && !memcmp(s.cgram, c->cgram, sizeof s.cgram)) { Shine(t, c); return; }
     memcpy(s.cgram, c->cgram, sizeof s.cgram), memcpy(s.brightness, c->brightness, sizeof s.brightness), s.painted = t->argb, s.math = math;
     uint32_t colour[kLeaves + kDay] = { 0 };
     for (int i = 1; i < 128; i++) {
@@ -431,6 +492,7 @@ void M3dFacesPaint(const M3dWorld *w, M3dTexture *t, const uint16_t *vram, uint3
         /* Only its colour changes: what it is made of (alpha) stays. */
         if (v != own) t->argb[i] = (t->argb[i] & 0xFF000000u) | (uint32_t)b[v & 31] << 16 | (uint32_t)b[v >> 5 & 31] << 8 | b[v >> 10 & 31];
     }
+    Shine(t, c);
 }
 
 /* Where to cut a side of this length: at every end of the paint, and nothing longer than kSpan. How many pieces; `at` their ends. */
@@ -577,9 +639,9 @@ int M3dFacesHow(int triangle)
 
 int M3dFacesBar(void) { return s.bars; }
 
-unsigned M3dFacesBetween(const float lo[3], const float hi[3], const float to[3])
+uint64_t M3dFacesBetween(const float lo[3], const float hi[3], const float to[3])
 {
-    unsigned which = 0;
+    uint64_t which = 0;
     for (int i = 0; i < s.bars; i++) {
         const Bar *b = &s.bar[i];
         float at = 0, half = 0, there = 0;
@@ -587,12 +649,12 @@ unsigned M3dFacesBetween(const float lo[3], const float hi[3], const float to[3]
         for (int k = 0; k < 3; k++) past |= b->hi[k] < fminf(lo[k], to[k]) || b->lo[k] > fmaxf(hi[k], to[k]);
         if (past) continue;
         for (int k = 0; k < 3; k++) at += b->n[k] * ((lo[k] + hi[k]) / 2 - b->a[k]), half += fabsf(b->n[k]) * (hi[k] - lo[k]) / 2, there += b->n[k] * (to[k] - b->a[k]);
-        if (there > 0 ? at - half < 0 : at + half > 0) which |= 1u << i;
+        if (there > 0 ? at - half < 0 : at + half > 0) which |= (uint64_t)1 << i;
     }
     return which;
 }
 
-float M3dFacesClear(unsigned which, float px, float py, float pz, float dx, float dy, float dz, float far)
+float M3dFacesClear(uint64_t which, float px, float py, float pz, float dx, float dy, float dz, float far)
 {
     static const float kBeside[5][2] = { { 0, 0 }, { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 } }, kNear = 3, kShade = 0.88f;
     float clear = 1;

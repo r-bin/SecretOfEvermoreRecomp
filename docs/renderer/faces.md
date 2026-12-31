@@ -49,6 +49,7 @@ In the room's `shape.json`, list `faces`; every number is a room pixel.
 | `casts` | its shadow, see below; without it none |
 | `air` | up to five dots of the drawing whose colour is air in this paint. For what is painted on one layer with its background: flames before bricks, heads before their seats (`0x1D`). The outline is the drawing's own, and living tiles stay alive: the paint is read again whenever they change. With `layers` `"12"` BG1's dots count only where BG2's are not air: iron behind a fire shines dark through the flames, and only through them |
 | `blades` | a row of blades, see [Blades](#blades): it shows what the game shows there, so it has no `paint` |
+| `magic` | a magical thing: it shines by itself with a halo, a shimmer runs over it, the drawing behind it is faintly seen through it, and it lights what is near (the bridge the Revealer shows in `0x05`) |
 | `dim` | it takes less of the lamps' light than others, because its drawing is lit already: the bricks behind a fire |
 | `part` | `"bone"`, `"decoration"` or `"widget"` ([bones.md](bones.md)). Left out, the drawing at its place says it; needed where several faces stand behind one another in the picture |
 | `black` | black in any light, whatever its paint: a drape that goes on past the end of the picture (`0x4D`) |
@@ -95,7 +96,7 @@ The light sees a height map ([light.md](light.md)), and a face is too thin for i
 |---|---|---|
 | `"solid"` | roofs and tops of walls | stops light down to the ground |
 | `"air"` | awnings, decks, roofs on posts | stops the sun, light passes below |
-| `"bars"` | gates and railings | every ray looks up the dot it goes through: a hole lets it pass, so the ground behind the gate shows its grid. At most 24 in a room |
+| `"bars"` | gates and railings | every ray looks up the dot it goes through: a hole lets it pass, so the ground behind the gate shows its grid. At most 64 in a room; a painted person is one too, so the shadow has their outline (`0x08`) |
 
 ## Writing them
 

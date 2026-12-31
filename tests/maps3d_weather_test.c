@@ -1,6 +1,7 @@
 /* The weather of the 3D maps by itself (src/soe_maps3d_weather.c), hours of it in a second: what each place gets, that nothing jumps, and that lightning
  * never flickers. No ROM needed. */
 #include "soe_maps3d_weather.h"
+#include "soe_maps3d_world.h"
 
 #include <math.h>
 #include <stdio.h>
@@ -8,6 +9,9 @@
 #include <string.h>
 
 enum { kHour = 60 * 60 * 60, kJungle = 0x38, kDesert = 0x1B, kCastle = 0x7B, kHut = 0x34, kSwampRoom = 0x65, kNoRoom = -1 };
+
+/* The desert is the one ground without an end; no clouds there (M3dCloudless). */
+const M3dRough *M3dEndlessOf(int room) { static const M3dRough desert = { 0 }; return room == kDesert ? &desert : NULL; }
 
 static int s_faults;
 static void Must(int ok, const char *what, double got)

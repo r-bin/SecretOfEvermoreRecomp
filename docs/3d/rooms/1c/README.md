@@ -4,7 +4,7 @@ A paved court behind the market. A colonnade carries a balcony along the north. 
 
 **Shape.** Flat paving; three basins with a low rim and upright banks; a balcony as deep as the columns; behind it a dark wall, equally high all along, with the way in as a dark gate.
 
-**Look out for.** Columns are round and free of the wall, their decoration a flat plane before them. Who walks behind the colonnade is hidden by it. The walls in the south are cut across: they are walls and no things. Only their top is drawn; they are 56 high, for the awnings hang on them, and their northern end slants down to 16 where the way ends. The water lies 6 below the paving, and stone blocks stand in it, square, 10 above the paving.
+**Look out for.** Every column is a closed upright cylinder on a round foot and a cuboid plinth, with a cuboid slab on top; its face with the horns is one flat, whole plane just before the cylinder, like a sprite (owner, 2026-12-31). Nothing tapers and nothing is painted twice. The great ones carry the balcony; the slender ones in the two basins and the feet on the balcony are the same body. Who walks behind the colonnade is hidden by it. The three cups beside the second column belong to no column. The walls in the south are cut across: they are walls and no things. Only their top is drawn; they are 56 high, for the awnings hang on them, and their northern end slants down to 16 where the way ends. The water lies 6 below the paving, and stone blocks stand in it, square, 10 above the paving.
 
 <!-- facts: written from room.json by tools/renderer/rooms/pages.mts -->
 | | |

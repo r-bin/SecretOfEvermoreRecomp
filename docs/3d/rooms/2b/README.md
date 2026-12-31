@@ -2,9 +2,9 @@
 
 A temple of pale stone in an autumn wood: four wide steps lead up to a platform with a colonnade and a dark door. Statues on sockets and broken columns stand on the steps and before them.
 
-**Shape.** Plain cuboids, one on top of the other, every step 16 high.
+**Shape.** The temple is one closed cuboid that runs back to the northern edge of the map, with foot, moulding, frieze and roof. Everything before it is plain cuboids, one on top of the other, every step 16 high.
 
-**Look out for.** Steps are upright in front and level on top, all round the building; the two rails are part of the stairs. The four statues stand on a low block with a pale slab and ivy on its front. The game never shows the carved squares its lower layer holds behind the robes. The two great plinths are closed cuboids back to the temple's wall, each with a round dark column, a pale pier behind it and a block on both. The free columns have a square plate on the capital. The rock is a wall in the north and a low rim in the south that hides nobody.
+**Look out for.** Steps are upright in front and level on top, all round the building; the two rails are part of the stairs. The two great plinths are the temple's front corners: their outer sides are its walls, and each carries a round dark column, a pale pier and a block. The twelve columns of the colonnade are round and stand clear of the wall; the broken ones end in a closed, slanting cut. The door is one opening: a lintel, two upright jambs, a floor on one level into the dark, side walls inside. The free columns have a cuboid foot and a cuboid plate, a round shaft, and a flat head with horns as in the game. The four statues stand on a low block with a pale slab and ivy on its front; the game never shows the carved squares its lower layer holds behind the robes. The autumn trees are whole: a round crown, a trunk, a shadow. Where the game draws only half a crown, the rest is its own whole crown again. The rock is a wall in the north and a low rim in the south that hides nobody.
 
 <!-- facts: written from room.json by tools/renderer/rooms/pages.mts -->
 | | |

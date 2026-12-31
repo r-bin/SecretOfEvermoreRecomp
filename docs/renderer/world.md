@@ -212,6 +212,12 @@ that was painted anew (a portcullis: [objects.md](../3d/objects.md)) (`M3dWorldU
 **The room on the screen, or not yet?** While a room is loaded, WRAM has the new map and VRAM still the old picture. The mod draws a room only when at least 90 % of the cells on screen are those of
 its map (`GridIsShown`). Once shown, and until the screen goes dark, 40 % are enough: scripts repaint parts of a room in another order than the picture follows.
 
+## A painted view behind the room
+
+The word `$241F` is the game's camera mode; in mode 3 (the opening of the arena `0x1D`) BG2 goes at half BG1's speed: a town painted far behind. The room is BG1's there, so it follows BG1's scroll, and `far_x`, `far_y` say how far BG2 is ahead of it; the sheet of BG2 is painted with that added.
+Until 2026-12-31 this mode was left to the flat picture and the room leapt into depth when the mode ended (frame 619 of the scene, now 109, the first of the fade-in). Three things belong together: the scroll; the test whether WRAM's grid is on screen, which takes two empty cells for equal whatever their
+words say (two rows of them kept it at 86 %, 90 are asked); and the camera, which does not come near the Boy, who waits elsewhere (`Film.boy`). Checked with `scenes.mts record 1d-enter-1` and both openings: the camera falls steadily, nothing new found.
+
 ## Endless ground
 
 **Why.** The desert `0x1B` has no end: whoever walks towards a border comes out at the other one. The game does it with a screen teleport of 1024 pixels in the middle of a step, a command only this

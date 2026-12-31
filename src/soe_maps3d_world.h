@@ -211,6 +211,7 @@ typedef struct M3dWorld {
     int news, waited;            /* a graphic was seen to move since the last measuring; frames since then */
     uint8_t *moving;             /* per cell: kM3dStirs or more when its graphic changed since the room was entered */
     int shift_x, shift_y;        /* BG1 scrolls ahead of BG2 by this much now: a canopy nearer than the ground */
+    int far_x, far_y;            /* BG2 is a painted view far behind the room, and scrolls by itself: this much ahead of it */
     int soon[4];                 /* what may come into the picture soon, x0 y0 x1 y1: what a script changes beyond it waits */
     int bands;                   /* the room changes its scroll down the screen (drifting clouds, fixed peaks, drifting mist): */
     struct { int y, shift[2]; } band[kM3dMaxBands];   /* from this row of the room on, BG1 and BG2 are this far ahead */

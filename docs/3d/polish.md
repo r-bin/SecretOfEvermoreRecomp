@@ -75,6 +75,37 @@ The owner played act 1 (P1 to P15) and went on into the swamp, the volcano and N
 | P35 | `0x0B` | the upper storey stands flush with the lower one: the ground floor copied once more on top of itself. The setback of 64 is wrong | **repaired** 12-31: one front from the paving to the roof, no terrace. Not judged again |
 | P36 | `0x0B` `0x4C` | the supports beside the steps are weird: a slanting row of posts, a thin leaning strip, side walls in dark bark (`own1231c/0b-support.png`) | **repaired** 12-31: every support of Nobilia (ten rooms: `08 0A 0B 1B 3A 4C 4E 62 7B 7C`) is one upright triangle, one stone thick. The tiles carry the mesh (`docs/3d/tiles/nobilia/wall-support.json`), one tool builds it (`tools/renderer/rooms/supports.mts`). Not on it: a shorter one in `70` and single tiles of it inside other things in `5D` `37` |
 | P37 | `0x35`, and every map with the tag `several` | "Don't connect the caves on the same map, use the collision to judge if they are connected" | repaired 2026-12-31: the steps of black wall from cave to cave are gone, each cave has a rim of its own. The other 21 maps were asked for their separate places and 15 of them looked at in the skeleton view: none has such a wall (not looked at: `0x0F` and `0x6F`, one place each by collision, and `0x22` `0x4B` `0x63` `0x6E`); he has not judged it yet |
+| P38 | `0x0C` | tiles on top of the wall that do not belong there, the bowl on the counter is broken, vases float and throw no shadow, the beds should be bodies | repaired 2026-12-31: upright walls with the drawn rim and black beyond it, the counter is a box with the plate whole on it, six vases and four beds are bodies, an oval of shadow under each vase; judged on its own: **not yet**, the rim beside the way out is broken, the beds seem to hover, the vases touch only the edge of their shadows; second repair open |
+| P39 | `0x08` | the townspeople painted into the ground should stand up like sprites; some are cut | repaired 2026-12-31: all 39 stand as whole cards with a shadow (`people.mts` finds them by their dots and paints each from a whole one); judged on its own: it works in play. The cards lean a little outwards near the picture's sides. With widgets hidden their shadows stayed: repaired after that |
+| P40 | `0x1E` | the southern bench hugs the wall and does not point into the room; torches on the side walls at one height; a bench along the hidden chamber's southern wall too | repaired 2026-12-31: an L along both walls of the corner, all torches 20 to 52 above the floor. The chamber's bench is there, but the wall before it hides it from every place he can stand; judged on its own: it works; short dark dashes lie on the chamber's floor along its western wall near 467,140 |
+| P41 | `0x1D` | the scene before the fight began in 2D and leapt into 3D | repaired 2026-12-31 in C: in depth from the first frame, before the painted town ([world.md](../renderer/world.md), *A painted view behind the room*). Left: black at both sides of the opening, as in 2D's wide picture; he has not judged it yet |
+| P42 | `0x1C` | the columns with ram heads look bad: a cylinder with a cuboid base and top, and a flat face | repaired 2026-12-31: one builder (`column.mts`) for the ten columns, the ten feet on the balcony and the two in the basins: closed cylinder, cuboid plinth and slab, one flat face; judged on its own: the columns are right; duckweed covers the eastern basin's column and a plinth cuts the Dog's legs at 540,128, second repair open. The same column is still flat paint in `08` `0B` `37` |
+| P43 | `0x1B` | the skeletons' ship leaves the Boy's footprints in the sand: it should leave a boat's track, and be a body itself | open |
+| P44 | `0x4F` | the rock should be a body and look like the other rocks; the cleft beside the small ledge is torn | repaired 2026-12-31: both blunt rocks are closed bodies, the cleft has straight edges and upright walls; not judged yet |
+| P45 | `0x07` | the lift's rope straight and a body; the lift a body, so its shadow is right | rope repaired 2026-12-31 (straight, round, with a shadow); the lift is a sprite and needs a body in C: open |
+| P46 | `0x07` | the broken bridge should be a body | repaired 2026-12-31: slab, arches, round pillars and balusters; false shadows on the river stay until the light knows heights below 0; not judged yet |
+| P47 | `0x05` | the hidden bridges glow and are transparent: bridges of magic | repaired 2026-12-31: `magic` faces (`docs/renderer/faces.md`): they shine by themselves, a shimmer runs over them, the rock shows through and takes their light; not judged yet |
+| P48 | `0x2B` | the temple is a far larger cuboid that goes back all the way | repaired 2026-12-31: one closed cuboid to the northern edge; not judged yet |
+| P49 | `0x2B` | the columns should be bodies | repaired 2026-12-31: round shafts, cuboid feet and plates; not judged yet |
+| P50 | `0x2B` | the trees round the temple do not look good | repaired 2026-12-31: 17 whole trees with trunk and shadow; not judged yet |
+| P51 | `0x2B` | the entrance has broken tiles | repaired 2026-12-31: one opening with lintel, jambs and a level floor; not judged yet |
+| P52 | `0x23` `0x24` `0x28` `0x29` `0x2A` `0x2C` `0x2D` | a column ends with the brown carving, it is its top; the black block above is made up | open |
+| P53 | the temple ruins | the pads lie flat on the ground, a little raised | open |
+| P54 | everywhere | the game crashed at the spell that shows hidden bridges | repaired 2026-12-31: a fade of colours lost its place when a time slice ended inside it, and our C stopped the program (`docs/bugs-and-todos.md` §2) |
+| P55 | the temple ruins | strange coloured strips under a hidden bridge, and its stones are dull (his pictures of the evening: `own1231f/1`) | open |
+| P56 | the temple ruins | a loose tile floats at a round foot (`2`) | open |
+| P57 | the temple ruins | the statue is cut where a wall stood before it: the part behind the wall can be inferred (`3`) | open |
+| P58 | the temple ruins | a gap between the column and the end of the wall; there should be none (`4`) | open |
+| P59 | the temple ruins | the same gap at another wall (`5`) | open |
+| P60 | the temple ruins | the wall does not stand where the collision says (`6`) | open |
+| P61 | the temple ruins | the parts of the barrier are not joined and should be (`7`) | open |
+| P62 | the temple ruins | torches are there twice, the second ones float (`8`) | open |
+| P63 | the temple ruins | walls are taken for floor: it looks like a hole in the ground (`9`) | open |
+| P64 | the temple ruins | the bridge is flat and spans a ravine: one sees the temple's lower floor, and both its ends are equally high (`10`) | open |
+| P65 | the temple ruins | the gate is there twice (`11`) | open |
+| P66 | the temple ruins | columns seem to float (`12`) | open |
+| P67 | `0x55` `0x56` `0x57` | the walls are trapezoids, wider at the bottom than at the top, straight, one shape everywhere; the maze out of one program; statues clip into the wall; walls and maps do not join (`own1231g/1`) | open |
+| P68 | `0x58` | the jewel boss has a few wrong tiles and clips in and out (`own1231g/2`) | open |
 
 ## Rooms
 

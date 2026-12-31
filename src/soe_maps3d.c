@@ -362,6 +362,7 @@ static struct {
     int loop_x;                       /* an endless ground: the world lies this far beside the game's map (soe_maps3d_endless.c) */
     int veil, veil_x, veil_y;    /* BG1 is darkness over the picture, scrolled by this much */
     int shift_x, shift_y;             /* BG1's scroll less BG2's */
+    int panorama, far_x, far_y;       /* the room is BG1's, before a painted view: BG2's scroll less the room's */
     int bands;                        /* where the room changes both down the screen: from which line of the field on, how far ahead */
     struct { int line, shift[2]; } band[kM3dMaxBands];
     uint8_t obsel, main;
@@ -492,6 +493,17 @@ static void ReadBands(void)
     }
 }
 
+/* The game's camera has a mode in which BG2 goes at half BG1's speed: the arena from afar, before a painted town. The camera, and with it the room, is BG1's there. Until 2026-12-31 this
+ * was left to the flat picture, and in the middle of the pan the room leapt into depth (the owner). */
+static void Panorama(void)
+{
+    enum { kCameraMode = 0x241F, kFarView = 3 };
+    s_now.panorama = W(kCameraMode) == kFarView, s_now.far_x = s_now.far_y = 0;
+    if (!s_now.panorama) return;
+    s_now.far_x = -s_now.shift_x, s_now.far_y = -s_now.shift_y;
+    s_now.scroll_x += s_now.shift_x, s_now.scroll_y += s_now.shift_y, s_now.shift_x = s_now.shift_y = 0;
+}
+
 /* The dark cave 0x4B: BG1 is no part of the room but darkness with a hole round the Boy. Only the sub screen shows it, to be taken
  * away from the ground. */
 static int IsVeil(void)
@@ -546,6 +558,7 @@ void SoeMaps3dBeginFrame(void)
     s_now.shift_x = DrawnScroll(g_ppu->hScroll[0], W(kScrollBg1H)) - s_now.scroll_x, s_now.loop_x = 0;
     s_now.shift_y = DrawnScroll(g_ppu->vScroll[0], W(kScrollBg1V)) + 1 - s_now.scroll_y;
     ReadBands();
+    Panorama();
     GoRound();
     s_now.main = g_ppu->screenEnabled[0];
     s_now.obsel = g_ppu->obsel;
@@ -579,20 +592,29 @@ static uint32_t GridHash(void)
     return h;
 }
 
+/* A cell of a layer without a single dot. */
+static int IsEmpty(uint16_t word, uint32_t tiles)
+{
+    for (int i = 0; i < 256; i++) if (M3dWorldDot(s_now.vram, tiles, word, i & 15, i >> 4)) return 0;
+    return 1;
+}
+
 /* WRAM's grid is on screen: during a load it already holds the next room, or VRAM not yet. A room that was on screen a moment ago still is, for a load blanks the picture:
- * where a script changes cells the game does not draw again (the desert's borders), WRAM is right and the picture is late. */
+ * where a script changes cells the game does not draw again (the desert's borders), WRAM is right and the picture is late.
+ * Two empty cells are the same whatever else their words say: two rows of them above the arena kept its opening flat for ten seconds. */
 static int GridIsShown(int cells_w, int cells_h, int before)
 {
     int cells = 0, same = 0;
     for (int y = 0; y < kLines; y += 16)
         for (int x = 0; x < 256; x += 16) {
-            const int cx = (s_now.scroll_x - s_now.loop_x + x) >> 4, cy = (s_now.scroll_y + y) >> 4;
+            const int cx = (s_now.scroll_x + s_now.far_x - s_now.loop_x + x) >> 4, cy = (s_now.scroll_y + s_now.far_y + y) >> 4;
             if (cx < 0 || cy < 0 || cx >= cells_w || cy >= cells_h) continue;
             const uint32_t two = 0x10000u + W(0x10000u + 2u * (uint32_t)(cy * cells_w + cx)) + 2u;
             const int ax = (s_now.scroll_x - s_now.loop_x + s_now.shift_x + x) >> 4, ay = (s_now.scroll_y + s_now.shift_y + y) >> 4;
             const int one = s_now.veil || ax < 0 || ay < 0 || ax >= cells_w || ay >= cells_h || s_now.vram[(ay & 31) * 32 + (ax & 31)] == W(0x10000u + W(0x10000u + 2u * (uint32_t)(ay * cells_w + ax)));
             cells++;
-            same += one && s_now.vram[0x400 + (cy & 31) * 32 + (cx & 31)] == W(two);
+            const uint16_t shown = s_now.vram[0x400 + (cy & 31) * 32 + (cx & 31)], meant = W(two);
+            same += one && (shown == meant || (IsEmpty(shown, s_now.tiles2) && IsEmpty(meant, s_now.tiles2)));
         }
     return cells >= 64 && same * 10 >= cells * (before ? 4 : 9);
 }
@@ -704,7 +726,7 @@ static int UpdateModel(void)
     const int every = EveryRoom(), light = Light() != kLightOff || Lamps();
     s_world.water = every && Water();
     s_world.smoke = every && Smoke();
-    s_world.veil = s_now.veil;
+    s_world.veil = s_now.veil, s_world.far_x = s_now.far_x, s_world.far_y = s_now.far_y;
     s_world.bands = s_now.bands;
     for (int i = 0; i < s_now.bands; i++) s_world.band[i].y = s_now.band[i].line + s_now.scroll_y, memcpy(s_world.band[i].shift, s_now.band[i].shift, sizeof s_world.band[i].shift);
     for (int i = 0; s_world.water && i < s_now.owners.count && i < kM3dMaxWaders; i++)
@@ -1420,6 +1442,15 @@ static void DrawAir(const M3dCamera *camera, int w, int h)
 }
 
 /* The lights as this frame's sprites and tiles show them. Before the sprites are drawn: it says which of them shine. */
+static int s_magic;              /* faces that shine by themselves are in the room */
+/* Their dots of the finished picture are lights, not lit: rows of it, side by side. */
+static void MagicShines(int band, int bands, void *data)
+{
+    const int *size = data;
+    for (size_t i = (size_t)size[1] * (size_t)band / (size_t)bands * (size_t)size[0]; i < (size_t)size[1] * (size_t)(band + 1) / (size_t)bands * (size_t)size[0]; i++)
+        if (s_id[i] == kM3dRoom && s_window[i] >> 24 == kM3dIsMagic) s_id[i] = kM3dGlowing;
+}
+
 static void FindLights(const M3dCamera *camera, int hud_line)
 {
     static const float kDay[3] = { 1, 1, 1 };
@@ -1428,6 +1459,7 @@ static void FindLights(const M3dCamera *camera, int hud_line)
     M3dLightsBegin(s_now.room);
     M3dLightsOfRoom(&s_world, s_now.vram, s_now.tiles1, s_now.tiles2, s_now.cgram, s_now.scroll_x, s_now.scroll_y, (s_drawn_w - 256) / 2, M3dGlows(&s_now.colours, 1));
     M3dBeamsFind(&s_world, s_now.vram, s_now.tiles2, s_now.cgram);
+    s_magic = M3dFacesMagic(&s_world, s_now.scroll_x, s_now.scroll_y, s_now.cgram);
     M3dLavaLamps(s_now.scroll_x, s_now.scroll_y, (s_drawn_w - 256) / 2);
     MovingLights(hud_line);
     StepAir(camera);
@@ -1562,6 +1594,7 @@ static void LightUp(const M3dCamera *camera, int w, int h)
         l.caster[l.casters++] = (M3dCaster){ o->x, high - lift + level, (float)o->y + level, i + 1, s_sprites.box[i + 1].x0, s_sprites.box[i + 1].y0,
                                              s_sprites.box[i + 1].x1, s_sprites.box[i + 1].y1, lift };
     }
+    if (s_magic) M3dParallel(MagicShines, (int[2]){ w, h });
     M3dTrace(&l, s_window, LightDepth(camera, w, h), s_id, w, h, s_drawn_scale);
 }
 
@@ -2091,7 +2124,7 @@ static M3dFilm Film(float distance)
 {
     const Owners *o = &s_now.owners;
     M3dFilm f = { .room = s_now.room, .scroll_x = s_now.scroll_x, .scroll_y = s_now.scroll_y, .wide = s_drawn_w, .scale = s_drawn_scale, .frames = Every(), .distance = distance,
-                  .world = s_shown == &s_world_model ? &s_world : NULL, .boy = o->count > 0, .bright = (float)s_now.brightness[31] / 255, .to_x = (int16_t)W(kScriptedCamera) < 0 ? (int16_t)W(kScriptedCamera) : (int16_t)W(kScriptedCamera) + s_now.loop_x, .to_y = (int16_t)W(kScriptedCamera + 2) };
+                  .world = s_shown == &s_world_model ? &s_world : NULL, .boy = o->count > 0 && !s_now.panorama, .bright = (float)s_now.brightness[31] / 255, .to_x = (int16_t)W(kScriptedCamera) < 0 ? (int16_t)W(kScriptedCamera) : (int16_t)W(kScriptedCamera) + s_now.loop_x, .to_y = (int16_t)W(kScriptedCamera + 2) };
     int k = o->count - 1;
     while (k > 0 && (o->o[k].shot || o->o[k].id != W(kFollowed))) k--;
     s_followed = f.boy ? o->o[k].id : 0;

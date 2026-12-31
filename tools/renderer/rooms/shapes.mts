@@ -176,7 +176,7 @@ function describe(id: string, file: ShapeFile): void {
     for (const f of file.faces ?? []) {
         if (f.corners?.length !== 4 || f.corners.flat().some(v => !Number.isFinite(v))) throw new Error(`room ${id}, face ${f.id}: it needs four corners [x, row, height]`);
         if (f.moved && (f.paint || f.takes)) throw new Error(`room ${id}, face ${f.id}: moved is for a face without paint, and it takes nothing`);
-        const how = +({ 1: 1, 2: 2, 12: 3 })[f.layers ?? '12']! + (f.fit === 'stretch' ? 4 : f.fit === 'straight' ? 8 : 0) + (f.casts ? { bars: 16, solid: 32, air: 64 }[f.casts] : 0) + (f.takes ? 128 : 0) + (f.air ? 1024 : 0) + (f.day || f.black ? 2048 : 0) + (f.dim || f.black ? 8192 : 0) + (f.part ? { bone: 16384, decoration: 32768, widget: 49152 }[f.part] : 0) + (f.blades ? 65536 : 0);
+        const how = +({ 1: 1, 2: 2, 12: 3 })[f.layers ?? '12']! + (f.fit === 'stretch' ? 4 : f.fit === 'straight' ? 8 : 0) + (f.casts ? { bars: 16, solid: 32, air: 64 }[f.casts] : 0) + (f.takes ? 128 : 0) + (f.air ? 1024 : 0) + (f.day || f.black ? 2048 : 0) + (f.dim || f.black ? 8192 : 0) + (f.part ? { bone: 16384, decoration: 32768, widget: 49152 }[f.part] : 0) + (f.blades ? 65536 : 0) + (f.magic ? 131072 : 0);
         faces.push(`{ 0x${id.toUpperCase()}, ${how}, { ${f.corners.map(c => `{ ${c.map(Math.round).join(', ')} }`).join(', ')} }, { ${(f.paint ?? [...(f.moved ?? [0, 0]), 0, 0]).map(Math.round).join(', ')} }${f.air ? `, { ${[0, 1, 2, 3, 4].flatMap(k => f.air![k] ?? f.air![0]).join(', ')} }` : f.when ? NO_AIR : ''}${held(f.when)} },`);
     }
     for (const { layers, poly, when } of file.gone ?? []) if (poly)
@@ -216,7 +216,7 @@ function tallness(own: string[]): number {
     return rows + shelf;
 }
 /* The program keeps no more (kMaxPanels in src/soe_maps3d_panel.c, the others in src/soe_maps3d_faces.c), and what is over the limit would lie on the ground without a word. */
-const kMaxPanels = 1024, kMaxFaces = 12288, kMaxBars = 24, pieces = new Map<string, number>();
+const kMaxPanels = 1024, kMaxFaces = 12288, kMaxBars = 64, pieces = new Map<string, number>();
 for (const l of lines) if (/ k(Panel|Plane|Thing)On,/.test(l)) pieces.set(l.slice(2, 6), (pieces.get(l.slice(2, 6)) ?? 0) + 1);
 for (const [room, count] of pieces) if (count > kMaxPanels) throw new Error(`room ${room}: ${count} planes and panels, the program keeps ${kMaxPanels}`);
 for (const room of new Set(faces.map(l => l.slice(2, 6)))) {
