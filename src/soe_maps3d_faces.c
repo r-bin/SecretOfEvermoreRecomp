@@ -324,7 +324,7 @@ static uint32_t Look(const M3dWorld *w, const Face *f, const uint16_t *vram, uin
     return is;
 }
 
-enum { kDay = 128, kFront = 256, kSmall = 512 };      /* in `s.dot`: beside the number of the colour. kFront: the game draws it over people */
+enum { kDay = 128, kFront = 256, kSmall = 512, kLeaves = 1024 };      /* in `s.dot`: beside the number of the colour. kFront: the game draws it over people */
 /* Which colours are air: their numbers, not the colours, for in a fade all are alike. */
 static void Airy(const M3dWorld *w, const M3dFaceSaid *d, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, uint8_t air[128])
 {
@@ -346,20 +346,20 @@ static void Read(const M3dWorld *w, const Face *f, const uint16_t *vram, uint32_
         const int py = f->y - f->dy + y, line = (py >> 4) * w->cells_w, one = Ahead(w, 0, py), two = Ahead(w, 1, py);
         for (int x = 0; x < f->w; x++) {
             const int px = f->x - f->dx + x, x1 = one ? ((px + one) % w->w + w->w) % w->w : px, x2 = two ? ((px + two) % w->w + w->w) % w->w : px;       /* its map goes round */
-            int dot = 0, front = 0, small = 0;
+            int dot = 0, front = 0, small = 0, leaves = 0;
             if (px >= 0 && py >= 0 && px < w->w && py < w->h) {
-                if (how & 1) dot = M3dWorldDot(vram, tiles1, w->bg1[line + (x1 >> 4)], x1 & 15, py & 15), front = w->bg1[line + (x1 >> 4)] & 0x2000;
+                if (how & 1) dot = M3dWorldDot(vram, tiles1, w->bg1[line + (x1 >> 4)], x1 & 15, py & 15), front = w->bg1[line + (x1 >> 4)] & 0x2000, leaves = w->hung[line + (x1 >> 4)] & 1;
                 /* Round a post in the water its tile has the water's colour: the game does not show that, and here one looks past the post. */
                 if (dot && dot == w->backing[line + (x1 >> 4)] && w->bg1[line + (x1 >> 4)]) dot = 0;
                 small = dot && s.blades && s.sedge[line + (x1 >> 4)];
                 if ((!dot || through) && how & 2) {
                     const int below = M3dWorldDot(vram, tiles2, w->bg2[line + (x2 >> 4)], x2 & 15, py & 15);
                     if (through && below & 127 && air[below & 127]) dot = 0;
-                    else if (!dot) dot = below, front = w->bg2[line + (x2 >> 4)] & 0x2000;
+                    else if (!dot) dot = below, front = w->bg2[line + (x2 >> 4)] & 0x2000, leaves = w->hung[line + (x2 >> 4)] & 2;
                 }
                 if (air[dot & 127]) dot = 0;
             }
-            s.dot[(size_t)(f->v + y) * kM3dFacesWide + (size_t)(f->u + x)] = (uint16_t)(dot & 127 ? (dot & 127) | (how & kFaceDay ? kDay : small ? kSmall : front ? kFront : 0) : 0);
+            s.dot[(size_t)(f->v + y) * kM3dFacesWide + (size_t)(f->u + x)] = (uint16_t)(dot & 127 ? (dot & 127) | (how & kFaceDay ? kDay : small ? kSmall : leaves ? kLeaves : front ? kFront : 0) : 0);
         }
     }
 }
@@ -388,11 +388,11 @@ void M3dFacesPaint(const M3dWorld *w, M3dTexture *t, const uint16_t *vram, uint3
     }
     if (!fresh && !news && s.painted == t->argb && !memcmp(s.brightness, c->brightness, sizeof s.brightness) && !memcmp(s.cgram, c->cgram, sizeof s.cgram)) return;
     memcpy(s.cgram, c->cgram, sizeof s.cgram), memcpy(s.brightness, c->brightness, sizeof s.brightness), s.painted = t->argb;
-    uint32_t colour[kSmall + kDay] = { 0 };
+    uint32_t colour[kLeaves + kDay] = { 0 };
     for (int i = 1; i < 128; i++) {
         const uint16_t v = c->cgram[i];
         const uint8_t *b = c->brightness;
-        colour[i] = M3dAs(0xFF000000u | (uint32_t)b[v & 31] << 16 | (uint32_t)b[v >> 5 & 31] << 8 | b[v >> 10 & 31], kM3dIsThing), colour[kDay + i] = M3dAs(colour[i], kM3dIsDay), colour[kFront + i] = M3dAs(colour[i], kM3dIsFront), colour[kSmall + i] = M3dAs(colour[i], kM3dIsSmall);
+        colour[i] = M3dAs(0xFF000000u | (uint32_t)b[v & 31] << 16 | (uint32_t)b[v >> 5 & 31] << 8 | b[v >> 10 & 31], kM3dIsThing), colour[kDay + i] = M3dAs(colour[i], kM3dIsDay), colour[kFront + i] = M3dAs(colour[i], kM3dIsFront), colour[kSmall + i] = M3dAs(colour[i], kM3dIsSmall), colour[kLeaves + i] = M3dAs(colour[i], kM3dIsCrown);
     }
     for (size_t i = 0; i < n; i++) t->argb[i] = colour[s.dot[i]];
 }

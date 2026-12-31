@@ -1537,12 +1537,13 @@ static void FillBehind(const M3dCamera *camera, int x0, int y0, int x1, int y1, 
         const size_t o = (size_t)y * (size_t)w + (size_t)x;
         const uint32_t is = s_window[o] >> 24;
         const int front = is == kM3dIsFront && !above;      /* `above`: the game draws nothing over him */
+        const int leaves = is == kM3dIsCrown || is == kM3dIsLeaf;
         /* Nothing was built here: the game's picture decides. In a hand-made hut the black round the floor is no mask: nobody hides in it. */
         if (s_depth[o] >= 1e8f && !shown && s_shown != &s_model) continue;
         float slack = s_id[o] ? 0 : front ? kFrontSlack : M3dIsBody(s_window[o]) ? kThingSlack : is == kM3dIsGround || above ? kGroundSlack : -kRoofReach;
         if (rise > 0 && !s_id[o]) slack = fmaxf(slack, 2 * rise + 4);
         const float beside = fmaxf(fabsf((float)x - camera->half_w), fabsf((float)y - camera->half_h)) * (depth - s_depth[o]) / (camera->scale * camera->distance);
-        if (s_depth[o] < depth - slack && (s_id[o] || !shown || front || beside > kSamePiece || indoor_model)) {
+        if (s_depth[o] < depth - slack && (s_id[o] || !shown || front || (beside > kSamePiece && !leaves) || indoor_model)) {
             if (mine && !shown) s_lost[mine - 1].covered++;
             if (mine && (shown || front) && !s_id[o]) {      /* whole, not cut where the drawing that hides him in the game ends */
                 const uint32_t part = (uint32_t)(6 * s_lost[mine - 1].veil + 0.5f), was = s_window[o];      /* sixteenths */

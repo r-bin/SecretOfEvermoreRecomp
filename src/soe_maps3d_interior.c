@@ -12,8 +12,6 @@
 
 enum { kMaxWidth = kM3dMaxCells * 16, kRingMax = kMaxWidth + 8, kBodyTurn = 32 };
 
-typedef struct Foot { float x, z, rx, rz; } Foot;
-
 /* Per column from x0 to x0 + n - 1: the wall's foot, the room's front edge, and whether the wall is drawn whole. */
 typedef struct Shell { int x0, n, height, clean0, clean1; float back[kMaxWidth], front[kMaxWidth]; uint8_t whole[kMaxWidth]; } Shell;
 
@@ -104,17 +102,15 @@ static int MeasureShell(Shell *sh, const M3dScene *s, const M3dProfile *p)
     return sh->height >= 16 && sh->clean1 > sh->clean0;
 }
 
-/* 1 in the open, darker towards the wall and around standing things. */
-static M3dVertex FloorPoint(const Shell *sh, const Foot *feet, int n_feet, float x, float z)
+/* 1 in the open, darker towards the wall. Not round standing things: they throw their own shadow, and shade laid here stayed when they were hidden. */
+static M3dVertex FloorPoint(const Shell *sh, float x, float z)
 {
     const int i = (int)M3dClamp(roundf(x - (float)sh->x0), 0, (float)sh->n - 1);
-    float light = fminf(1, 0.55f + fmaxf(0, z - sh->back[i]) / 40);
-    for (int k = 0; k < n_feet; k++)
-        light *= fminf(1, 0.45f + fmaxf(0, hypotf((x - feet[k].x) / feet[k].rx, (z - feet[k].z) / feet[k].rz) - 0.8f) * 0.9f);
+    const float light = fminf(1, 0.55f + fmaxf(0, z - sh->back[i]) / 40);
     return (M3dVertex){ x, 0, z, x, z, light };
 }
 
-static void Floor(M3dModel *m, const M3dScene *s, const Shell *sh, const M3dProfile *p, const Foot *feet, int n_feet)
+static void Floor(M3dModel *m, const M3dScene *s, const Shell *sh, const M3dProfile *p)
 {
     const int t = M3dAddTexture(m, 0, 0, s->w, s->h);
     if (t < 0) return;
@@ -125,6 +121,8 @@ static void Floor(M3dModel *m, const M3dScene *s, const Shell *sh, const M3dProf
             const int o = y * s->w + x, part = s->part_of[(y >> 4) * s->cells_w + (x >> 4)] - 1;
             m->texture[t].source[o] = part >= 0 && s->part[part].kind == kPartFlat && s->dots1[o] ? o : clean + o;
         }
+    const int bare = M3dAddTexture(m, 0, 0, s->w, s->h);      /* what is shown where the rug is hidden */
+    if (bare >= 0) { m->plain = bare + 1; for (int32_t o = 0; o < s->w * s->h; o++) m->texture[bare].source[o] = clean + o; }
     M3dBeginMesh(m, t, 0);
     for (int i = 0; i + 1 < sh->n; i++) {
         const int x = sh->x0 + i, door = x >= p->door0 && x < p->door1;
@@ -133,10 +131,13 @@ static void Floor(M3dModel *m, const M3dScene *s, const Shell *sh, const M3dProf
         const int rows = (int)fmaxf(1, ceilf((f0 - b0) / 4));
         for (int k = 0; k < rows; k++) {
             const float a = (float)k / (float)rows, b = (float)(k + 1) / (float)rows, x0 = (float)x, x1 = x0 + 1;
-            const int y = (int)(b0 + (f0 - b0) * (a + b) / 2), part = y >= 0 && y < s->h ? s->part_of[(y >> 4) * s->cells_w + (x >> 4)] - 1 : -1;
-            m->now = part >= 0 && s->part[part].kind == kPartFlat && s->dots1[y * s->w + x] ? kM3dAdorns : kM3dBone;
-            M3dQuad(m, FloorPoint(sh, feet, n_feet, x0, b0 + (f0 - b0) * a), FloorPoint(sh, feet, n_feet, x1, b1 + (f1 - b1) * a),
-                    FloorPoint(sh, feet, n_feet, x1, b1 + (f1 - b1) * b), FloorPoint(sh, feet, n_feet, x0, b0 + (f0 - b0) * b));
+            m->now = kM3dBone;
+            for (int y = (int)(b0 + (f0 - b0) * a); y < b0 + (f0 - b0) * b && y < s->h; y++) {      /* with one dot of the rug in it, it is the rug */
+                const int part = y >= 0 ? s->part_of[(y >> 4) * s->cells_w + (x >> 4)] - 1 : -1;
+                if (part >= 0 && s->part[part].kind == kPartFlat && s->dots1[y * s->w + x]) m->now = kM3dAdorns;
+            }
+            M3dQuad(m, FloorPoint(sh, x0, b0 + (f0 - b0) * a), FloorPoint(sh, x1, b1 + (f1 - b1) * a),
+                    FloorPoint(sh, x1, b1 + (f1 - b1) * b), FloorPoint(sh, x0, b0 + (f0 - b0) * b));
         }
     }
     /* South of where one walks the picture goes on, its rim and the black round it, and beyond the picture's end black as far as the southern wall. */
@@ -200,11 +201,13 @@ static void Wall(M3dModel *m, const M3dScene *s, const Shell *sh, const M3dProfi
         for (int k = 0; k < 4; k++) m->texture[tb].source[k] = solid_o;
     }
     M3dBeginMesh(m, t, 0);
-    float along = 0;
+    float along = 0, met[2] = { 0, 0 };      /* the hide's place at both southern corners, east and west */
     for (int i = 0; i + 1 < points; i++) {
         Stretch w = { ring[i][0], ring[i][1], ring[i + 1][0], ring[i + 1][1], along, 0, 0 };
         w.length = hypotf(w.xb - w.xa, w.zb - w.za);
+        if (i == points - 2) met[1] = along;
         along += w.length;
+        if (i == seen - 1) met[0] = along;
         if (w.length <= 0 || (i >= seen && i != points - 2)) continue;      /* the last one closes the ring in the west */
         const int c0 = i * 2 < n ? i * 2 : n - 1, c1 = i * 2 + 2 < n ? i * 2 + 2 : n - 1;
         w.drawn = i + 1 < seen && w.length < 5 && sh->whole[c0] && sh->whole[c1];
@@ -217,16 +220,25 @@ static void Wall(M3dModel *m, const M3dScene *s, const Shell *sh, const M3dProfi
             }
         }
     }
+    /* Beside the hidden floor the side walls go on in their own hide and lose their light on the way to the southern wall, as the game lets them end in the dark. */
+    const float cap = (float)sh->height, turn[2][2] = { { ring[seen][0], ring[seen][1] }, { ring[points - 2][0], ring[points - 2][1] } };
+    for (int k = 0; k < 2; k++) {
+        const Stretch w = k ? (Stretch){ turn[k][0], turn[k][1] + cap, turn[k][0], turn[k][1], met[k] - cap, cap, 0 } : (Stretch){ turn[k][0], turn[k][1], turn[k][0], turn[k][1] + cap, met[k], cap, 0 };
+        for (float a = 0; a < 1; a += 1 / 16.0f) for (float y = 0; y < cap; y += 8) {
+            const float b = a + 1 / 16.0f, hi = fminf(y + 8, cap);
+            M3dVertex v[4] = { WallPoint(sh, &w, a, y), WallPoint(sh, &w, a, hi), WallPoint(sh, &w, b, hi), WallPoint(sh, &w, b, y) };
+            for (int c = 0; c < 4; c++) { const float in = k ? c == 0 || c == 1 ? a : b : c == 0 || c == 1 ? 1 - a : 1 - b; v[c].light *= in * in; }
+            M3dQuad(m, v[0], v[1], v[2], v[3]);
+        }
+    }
     /* The southern wall: as high as the others and black, for nobody drew it. It stands as far south of the way's end as it is high, so its upper edge lies in the picture where the floor
      * ends. Right at the way's end it was 32 high, and cut the round floor off in two straight steps beside the way out. */
     M3dBeginMesh(m, tb >= 0 ? tb : t, 0);
-    const float cap = (float)sh->height, turn[2][2] = { { ring[seen][0], ring[seen][1] }, { ring[points - 2][0], ring[points - 2][1] } };
     for (int i = seen; i + 1 < points - 1; i++) {
         const float xa = ring[i][0], za = ring[i][1] + cap, xb = ring[i + 1][0], zb = ring[i + 1][1] + cap;
         if ((xa + xb) / 2 >= (float)p->door0 && (xa + xb) / 2 <= (float)p->door1) continue;
         Black(m, xa, za, xb, zb, cap);
     }
-    for (int k = 0; k < 2; k++) Black(m, turn[k][0], turn[k][1], turn[k][0], turn[k][1] + cap, cap);
 }
 
 /* The part's own pixels, and one pixel around them so a rounded side never samples a hole. */
@@ -258,7 +270,7 @@ static M3dVertex BodyPoint(const Body *b, float h, float r, int k)
 
 /* A standing thing as a turned body: its outline gives the radius at every height, and it is as deep as the artist drew
  * it, so the game's camera sees the game's picture. */
-static Foot Turned(M3dModel *m, const M3dScene *s, int part, const M3dShape *shape)
+static void Turned(M3dModel *m, const M3dScene *s, int part, const M3dShape *shape)
 {
     const M3dPart *q = &s->part[part];
     const float middle = (float)(q->x0 + q->x1 + 1) / 2;
@@ -288,32 +300,26 @@ static Foot Turned(M3dModel *m, const M3dScene *s, int part, const M3dShape *sha
             M3dQuad(m, BodyPoint(&b, h, a, k), BodyPoint(&b, h, c, k), BodyPoint(&b, h, c, k + 1), BodyPoint(&b, h, a, k + 1));
         }
     }
-    float rx = 1;
-    for (int h = 0; h < n && h < 4; h++) rx = fmaxf(rx, radius[h]);
-    return (Foot){ middle, b.foot, rx, rx * shape->squash };
 }
 
 /* A thing nobody told us the shape of: the picture itself, standing on its lowest row. */
-static Foot Card(M3dModel *m, const M3dScene *s, int part)
+static void Card(M3dModel *m, const M3dScene *s, int part)
 {
     const M3dPart *q = &s->part[part];
     const float z = (float)(q->y1 + 1), x0 = (float)q->x0, x1 = (float)(q->x1 + 1);
     M3dBeginMesh(m, PartTexture(m, s, part), 0);
     m->now = kM3dWidget;
-    if (M3dIsGourd(q->graphic)) { M3dGourd(m, (float)(q->x0 & ~15), (float)(q->y0 & ~15), 0); return (Foot){ (x0 + x1) / 2, z - 6, (x1 - x0) / 2, 8 }; }
+    if (M3dIsGourd(q->graphic)) { M3dGourd(m, (float)(q->x0 & ~15), (float)(q->y0 & ~15), 0); return; }
     for (float y = 0; y < z - (float)q->y0; y += 8) {
         const float up = fminf(y + 8, z - (float)q->y0);
         M3dQuad(m, (M3dVertex){ x0, y, z, x0, z - y, 1 }, (M3dVertex){ x0, up, z, x0, z - up, 1 },
                 (M3dVertex){ x1, up, z, x1, z - up, 1 }, (M3dVertex){ x1, y, z, x1, z - y, 1 });
     }
-    return (Foot){ (x0 + x1) / 2, z, (x1 - x0) / 2, 6 };
 }
 
 int M3dBuildInterior(M3dModel *m, const M3dScene *s, const M3dProfile *p)
 {
     static Shell shell;
-    Foot feet[kM3dMaxParts];
-    int n = 0;
     if (!MeasureShell(&shell, s, p)) return 0;
     /* Keep the southern floor/wall boundary strictly outside the walkable collision. */
     for (int i = 0; i < shell.n; i++) {
@@ -322,9 +328,10 @@ int M3dBuildInterior(M3dModel *m, const M3dScene *s, const M3dProfile *p)
     for (int i = 0; i < s->parts; i++) {
         if (s->part[i].kind != kPartStanding) continue;
         const M3dShape *shape = M3dShapeOf(s->part[i].graphic);
-        feet[n++] = shape ? Turned(m, s, i, shape) : Card(m, s, i);
+        if (shape) Turned(m, s, i, shape);
+        else Card(m, s, i);
     }
-    Floor(m, s, &shell, p, feet, n);
+    Floor(m, s, &shell, p);
     Wall(m, s, &shell, p);
     return !m->failed;
 }

@@ -4,7 +4,7 @@ A patch of bare earth in the thicket with three golden gourds at its edge.
 
 **Shape.** Flat earth, leaves that rise round it, a dark cover of leaves above them.
 
-**Look out for.** The gourds look like those of every room and stand on the ground by themselves, although leaves hang over them in the picture.
+**Look out for.** The gourds look like those of every room and stand on the ground by themselves, although leaves hang over them in the picture. The lawn goes on under the leaves up to the map's edge, as bright as in their gaps.
 
 <!-- facts: written from room.json by tools/renderer/rooms/pages.mts -->
 | | |

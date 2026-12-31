@@ -113,6 +113,9 @@ strip had been: nothing visible stood there (`0x1E`, below the southern torches 
 he is whole until a body really stands before him, and then hidden along its straight edge. Such a body is painted with *Front* dots, and there the rule of the same piece does not hold: the game never shows anybody before it.
 Whom the game draws over everything (highest priority) is judged as before. In a passage inside a wall the Boy does not shimmer, nor for half a second after it: the game hides most of him, and one knows where he went (`inside` in `Shimmer`).
 
+**Leaves hide nobody whom the game shows** (2026-12-31, `kM3dIsCrown`, `kM3dIsLeaf`): a crown is up to 140 high and slid over whoever stands beside it, so he was cut in two (`0x06`). Every other body hides him
+as soon as it is seen more than 8 pixels off. Whom the game itself hides below leaves stays hidden.
+
 A figure that hangs on a wall (the winged idol of `0x58`) has its place on top of it and its picture below: `Hang` in `src/soe_maps3d.c` stands it upright just before what it is drawn over.
 So does whom a scene throws into the middle of a wall (more than 48 px of it above his floor) while the game shows him whole: the Boy before the house front of `0x32`.
 Sprites of the highest priority treat roofs like ground (birds). Where nothing was built, the game's picture decides. A sprite of the two

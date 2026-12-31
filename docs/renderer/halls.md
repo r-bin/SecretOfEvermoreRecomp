@@ -69,6 +69,12 @@ its niches have side walls. Between the row where the way ends and the wall's fo
 before a block, in two shades of black. **A hidden way inside a hall shows who walks there**, because the black top counts as ground (`FillBehind` in `src/soe_maps3d.c`); in `0x1E` that top is
 faces and hides them as in 2D. Other halls with such a way are not looked up yet.
 
+**The southern rim is seen where it is drawn.** Its top lies `high` rows north of its foot, so in a straight view the rim is right with the foot `high` rows south of the drawn rim. But what is H high
+is drawn 600 / (600 - H) times as large, away from the middle of the picture. In the middle of a map that is nothing, for he stands near the middle; at the map's southern edge the camera stands still,
+and the rim of a wall 94 high slides 15 to 20 dots south, out of the picture: floor goes on past the line that stops him (`0x2E` `0x30` `0x64`, 2026-12-31). So the foot moves north by (R - c) * H /
+600, R the rim's drawn row, c the row in the middle of the picture when he stands there. Never the whole wall onto the collision's line: it would hide him. Test: the same place in 3D and with *Depth:
+2D*, both with the collision shown.
+
 **Furniture before a wall.** A crate, a shelf or a barrel is drawn into the wall's column, so the wall came forward to its front, in a spike as high as the room. Two lines: a `Card` in the thing's palette over the thing, and a
 `Face` over the wall from its top down to *its own* foot row, behind the thing (`M3dBlockFace`). A table: a `Block`, and the `Face` above it. Never a `Block` in the middle of a wall: it flattens the wall and slants what stands beside it (`0x71`). `0x30` has eight of them.
 

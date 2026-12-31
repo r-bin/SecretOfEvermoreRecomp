@@ -316,6 +316,11 @@ static void Plug(const M3dWorld *w, M3dModel *m, int first, int texture)
 {
     M3dVertex v[3];
     memcpy(v, &m->vertex[first], sizeof v);
+    if (!w && m->plain) {      /* a room made by hand has its floor without the rug, dot for dot */
+        if (m->meshes == m->named_meshes || m->mesh[m->meshes - 1].texture != m->plain - 1) M3dBeginMesh(m, m->plain - 1, 0);
+        m->now = kM3dLaid, M3dTriangle(m, v[0], v[1], v[2]);
+        return;
+    }
     const float x = (v[0].x + v[1].x + v[2].x) / 3, row = (v[0].z - v[0].y + v[1].z - v[1].y + v[2].z - v[2].y) / 3;
     const int at = w ? NodeAt(w, x, row) : -1, stays = at >= 0 && s.lies[texture][at], cell = at >= 0 ? CellOf(w, at) : 0;
     const int wall = stays && fabsf((texture ? w->high : w->low)[at] - w->level[at]) > 6, from = at >= 0 ? Under(w, texture, cell, wall) : -1;

@@ -44,5 +44,6 @@ const M3dShape *M3dShapeOf(uint32_t graphic)
 int M3dBuild(M3dModel *m, const M3dScene *s, const M3dProfile *p)
 {
     if (s->cells_w != p->cells_w || s->cells_h != p->cells_h) return 0;
+    m->plain = 0;
     return p->outdoor ? M3dBuildOutdoor(m, s, p) : M3dBuildInterior(m, s, p);
 }

@@ -7,7 +7,11 @@ wished by the owner on 2026-12-30. Who adds something that 2D does not show writ
 
 | Room | What | Kind | Why |
 |---|---|---|---|
-| `0x0B` `0x4C` `0x08` `0x3A` | The side walls stand upright and their crown is three times as wide; they have the bricks of the northern wall instead of the slanting drawing | Replaced | owner: walls stand at about 90; drawn out over the whole height the slant looked like wood |
+| `0x08` `0x3A` | The side walls stand upright and their crown is three times as wide; they have the bricks of the northern wall instead of the slanting drawing | Replaced | owner: walls stand at about 90; drawn out over the whole height the slant looked like wood |
+| `0x0B` `0x4C` | The side walls stand upright and carry their own drawing, laid back on them: at height h it is h/3 further out | Replaced | stroke for stroke as in 2D, not drawn out |
+| `0x0B` | The palace stands in two bodies, the upper storey 128 further back with a court between | Replaced | one front 304 high was drawn twice as large above, and its corner swung over the steps |
+| `0x0B` `0x4C` | Half a pilaster behind each buttress; paving up to the foot of the southern wall | Added | hidden parts of what is drawn |
+| `0x06` | The double crown at x 880 to 912 turns from one tree's foot to the other's; the porch roofs go back to the slope as one even surface | Replaced | two upright cards cut it in half |
 | `0x0B` `0x55` `0x56` `0x57` `0x5F` | The iron spikes and the rod between them have a back; behind them the stone of the coping goes on | Added | owner: the spikes should be 3D |
 | `0x0A` | Counters with their cloth on the open sides of the stalls (north, east, west), where the drawing has only one or two | Added | without them a stall looks like a hole (owner) |
 | `0x0A` | The stalls' poles go on, straight, from the ground to the awning; the cages have bars on all sides and on top; the southern houses have a roof with a slope | Added | the hidden part of a thing that is drawn |
@@ -22,7 +26,8 @@ wished by the owner on 2026-12-30. Who adds something that 2D does not show writ
 | `0x4D` | The town goes on behind every arch and beyond the last one | Added | from the side one looked past its end |
 | `0x1D` | Two fences, one near and one far, and between them one curtain of flames along the middle of the trench with a lower row behind it; the far fence shines dark through the flames | Replaced | owner: the fire had corners and lay on the wall |
 | `0x1D` | The covered booths are bodies: roofs with hips and a back, a floor cut into the stand; the heads of the northern crowd rise from a ramp as the southern ones do | Added | owner: they should stand out more |
-| `0x1D` | Wall, trench, fire and crowd go on past the map's edge as in a mirror | Added | the 3D camera sees past that edge |
+| `0x1D` | Wall, trench, fire, ring and crowd go straight on, 192 past the eastern edge and 80 past the western | Added | a wide picture sees past that edge |
+| `0x1D` | One column of floor and flame in the void at 32..48,240..304 is not shown | Left out | 2D is black there; the 3D camera sees further up |
 | `0x1D` | The bricks of the trench behind fire and fence | Added | the hidden part of a wall that is drawn |
 | `0x3D` `0x3E` | Where a whole pipe and a half pipe cross without room for both, the whole one goes straight on through the other, and nothing of it shows inside | Replaced | owner: the cheat looks better than the bend |
 | `0x3D` `0x3E` | Whole pipes are hollow, and whoever is inside is seen at their ends | Replaced | owner; 2D paints the opening black |

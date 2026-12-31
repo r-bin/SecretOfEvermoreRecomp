@@ -4,7 +4,7 @@ A court between a city square and a palace: a white way runs north to a barred g
 
 **Shape.** A box without a roof, the basins cut below the floor.
 
-**Look out for.** The side walls are upright, also where they are drawn slanting, and go on below the water. The beasts are round bodies and cover whoever stands behind them altogether, with their own outline; he never shines through one.
+**Look out for.** The side walls are upright, also where they are drawn slanting, show the bricks as they are drawn there, and go on below the water. Each has two buttresses, one at either end. The beasts are round bodies and cover whoever stands behind them altogether, with their own outline; he never shines through one.
 
 <!-- facts: written from room.json by tools/renderer/rooms/pages.mts -->
 | | |
@@ -14,4 +14,5 @@ A court between a city square and a palace: a white way runs north to a barred g
 | Floors at | 0, -12 |
 | Widgets | long-necked beast ×6 at 80,224; 216,224; 80,336; 216,336 …<br>barred gate (shut, open), in the wall at 124,32<br>guard ×2 at 112,144; 208,144 |
 | Decoration | jets of water ×4 at 32,336; 272,336; 32,448; 272,448<br>border of ornaments |
+| Parts said by hand | bone: the paving in the wall’s painted shade; the shade touches the gate and is not its own |
 <!-- end of facts -->

@@ -12,5 +12,8 @@
   "decoration": [
     {"what":"jets of water","at":[[32,336,48,32],[272,336,48,32],[32,448,48,32],[272,448,48,32]]},
     {"what":"border of ornaments"}
+  ],
+  "parts": [
+    {"is":"bone","at":[[80,128,64,16],[208,128,64,16],[256,144,48,80]],"why":"the paving in the wall’s painted shade; the shade touches the gate and is not its own"}
   ]
 }

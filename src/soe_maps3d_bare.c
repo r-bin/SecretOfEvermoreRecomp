@@ -269,7 +269,7 @@ static int Below(const Job *j, int c, const uint16_t *vram, uint32_t tiles, cons
     enum { kLeft = 12 /* dots of 64 */, kOthers = 6 /* of them in other colours than the first */, kNever = 8 /* so many dots does a neighbour cost that such a tile never has: the rim of
                                                                                                              * a path agreed with a few more dots of a weed than the plain earth all round it */ };
     const uint16_t thing = s.was[c].word[1];
-    int most = kLeft - 1, best = -1 << 20;
+    int most = kLeft - 1, best = -(1 << 20);
     for (int i = 0; i < s_tiles; i++) {
         int open = s_tile[i].is == kFloorTile;
         for (int d = 0; d < 4; d++) open &= s_tile[i].by[d][kFloorTile] > 0;      /* the dark streak at a cliff's foot has no floor behind it anywhere */
