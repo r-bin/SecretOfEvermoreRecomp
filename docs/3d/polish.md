@@ -71,7 +71,7 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 | `0x69` | The stepped rock temple in the jungle | 5 / 26; height cliffs even carried there | no, 4 / 5 | 12-31 | – | the path in the south winds round the bank, the wall at 436..552,844..896 stands; review 129 to 75. Left: cliffs 41 %, bug 6, object 5 |
 | `0x52` | Snow mountains with a crater | 0 / 6; height | yes, 4 / 5 | – | – | in the wide picture the neighbour mountain is cut into blocks |
 | `0x50` | A still picture | – | – | 12-30, 4 / 5 by its builder | – | heads up to 5 dots off |
-| `0x66` | Where the jungle ends in the swamp | 1 / 7; canopy | no, 2 / 4 | 12-31 | – | the owner’s eight points and `r13`’s faults repaired 2026-12-31: the eastern way out goes on into the dark in widescreen, the gourd stands before its blades, no dark frame round the earth; left: southern thickets lean and smear from 398,526, reeds half as bright as in 2D (C); waits for a fresh reviewer |
+| `0x66` | Where the jungle ends in the swamp | 1 / 7; canopy | no, 2 / 4 | 12-31 | – | the owner’s eight points and `r13`’s faults repaired 2026-12-31: the eastern way out goes on into the dark in widescreen, the gourd stands before its blades, no dark frame round the earth; left: southern thickets lean and smear from 398,526; waits for a fresh reviewer |
 | `0x65` | The swamp’s maze of paths | 1 / 9; carried there | no, 2 / 4 | 12-31 | – | as `0x66`; posts are one piece up to the deck, bridges throw stripes in both directions, rails end where the land begins, banks are even curtains; left: a flower’s mirror image without its flower past the edge (C); waits for a fresh reviewer |
 | `0x01` | Swamp: a hut on stilts and grass islets | 7 / 6; apart | no, 3 / 5 | 12-31 | – | as `0x66`; the hut leans back by a written decision ([huts.md](../renderer/huts.md)); no strips past the borders in widescreen, no pit where leaves were hidden; waits for a fresh reviewer |
 | `0x3C` | Caves of the volcano | 10 / 61; height | no, 2 / 5 | 12-31 | – | walls on all sides upright, 94 high, in the northern wall's paint, no slits; review 152 -> 75. Left: the ravine 1648..1760,736..1200 is a flat picture, a thin rim south of row 900 |
@@ -251,6 +251,7 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 - 2026-12-31, 04:37: replays 01 and 02 pass at `a0e6d4b`, plain and in 3D. Reviewed: `0x59` `0x5B` `0x67` nearly (`r15`), `0x55` `0x56` `0x57` `0x58` `0x2B` no (`r16`); **the three mazes are one description, and all their side walls are ramps**. At work: mazes and `0x58` (`f29`), caves (`f28`), `0x2F` and one stone ring for all rooms (`f27`).
   Out of doors shade takes a third as much light from people as from the ground ([light.md](../renderer/light.md)).
 - 2026-12-31, 04:46: the swamp's second round in (`0x65` `0x66` `0x01`, `f25`). Reviewed: `0x29` and `0x23` no, though `0x23` is near (`r16`).
+- 2026-12-31, 04:58: a reed stops light only with the tuft at its foot ([light.md](../renderer/light.md)). All 127 rooms compared: people in shade are brighter (`0x02` `0x32` `0x52` and others), nothing else moved. At work: a fresh look at `0x65` `0x66` `0x01` `0x0B` `0x4C` `0x06` `0x1D` `0x34` (`r17`).
 
 ## Next
 

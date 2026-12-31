@@ -1177,9 +1177,9 @@ static void OccupyHuts(M3dWorld *w)
 
 /* Furniture that stands free (a gourd, a pot, a stump) is round in plan, not a board: it stops light as an oval as deep as it is drawn.
  * `body` marks the cells done here. */
-static void OccupyBodies(M3dWorld *w, uint8_t *body)
+static void OccupyBodies(M3dWorld *w, uint8_t *body, const uint16_t *vram, uint32_t tiles1)
 {
-    static const float kFull = 0.6f;         /* of its rectangle; an oval fills 0.78 */
+    static const float kFull = 0.6f, kBlades = 0.66f;         /* of its rectangle; an oval fills 0.78. Of its own squares: a gourd 0.75, reeds 0.6 */
     enum { kWidest = 7, kTallest = 5 };      /* cells */
     const int cw = w->cells_w, cells = cw * w->cells_h, gw = w->nodes_w;
 #define BODY(C) (w->tile1[C] && w->tile1[C]->is == kM3dDecor && w->tile1[C]->stands == kStands)
@@ -1210,13 +1210,19 @@ static void OccupyBodies(M3dWorld *w, uint8_t *body)
         float tall = 0;
         for (int x = left; x <= right; x++) tall = fmaxf(tall, high[x - x0 * 4]);
         const float level = w->level[(foot + 1 < w->nodes_h ? foot + 1 : foot) * gw + (left + right) / 2], rows = (float)((foot + 1 - top) * kM3dNode);
-        const float rx = (float)((right + 1 - left) * kM3dNode) / 2, rz = M3dClamp((rows - (tall - level)) / 2, rx * 0.4f, rx), mx = (float)(left * kM3dNode) + rx, mz = (float)((foot + 1) * kM3dNode) + level - rz;
+        float rx = (float)((right + 1 - left) * kM3dNode) / 2, rz = M3dClamp((rows - (tall - level)) / 2, rx * 0.4f, rx), tuft = 1e6f;
+        const float mx = (float)(left * kM3dNode) + rx;
+        float mz = (float)((foot + 1) * kM3dNode) + level - rz;
         /* Ribs one looks through: a lamp shines through them, too. */
         const int hollow = (float)filled < kFull * (float)((right + 1 - left) * (foot + 1 - top));
+        int dots = 0;
+        for (int k = 0; k < end; k++) for (int n = 0; n < 256; n++) dots += !!M3dWorldDot(vram, tiles1, w->bg1[todo[k]], n & 15, n >> 4);
+        /* Reeds and thorns: one looks through between their blades. As a full oval each stood in its own shade, with a dark disc behind it. Only the tuft at its foot stops light. */
+        if ((float)dots < kBlades * (float)(filled * kM3dNode * kM3dNode)) { rx *= 0.5f, rz *= 0.5f, mz -= rz + 2 * kM3dNode, tuft = level + (tall - level) * 0.4f; }
         for (int z = (int)(mz - rz) / kM3dNode; z <= (int)(mz + rz) / kM3dNode; z++)
             for (int x = left; x <= right; x++) {
                 if (z < 0 || z >= w->nodes_h) continue;
-                const float dx = ((float)(x * kM3dNode + 2) - mx) / rx, dz = ((float)(z * kM3dNode + 2) - mz) / rz, h = high[x - x0 * 4];
+                const float dx = ((float)(x * kM3dNode + 2) - mx) / rx, dz = ((float)(z * kM3dNode + 2) - mz) / rz, h = fminf(high[x - x0 * 4], tuft);
                 float *a = hollow ? &w->crown[z * gw + x] : &w->top[z * gw + x], *b = hollow ? a : &w->top_down[z * gw + x];
                 if (dx * dx + dz * dz > 1) continue;
                 *a = fmaxf(*a, h), *b = fmaxf(*b, h);
@@ -1270,7 +1276,7 @@ static int Overhangs(const M3dWorld *w, int i)
     return w->high[foot] - w->low[foot] > kAir;
 }
 
-static void Occupy(M3dWorld *w, const uint8_t *hangs, const uint8_t *ledge)
+static void Occupy(M3dWorld *w, const uint8_t *hangs, const uint8_t *ledge, const uint16_t *vram, uint32_t tiles1)
 {
     static uint8_t body[kMaxSide * kMaxSide];
     const int gw = w->nodes_w, gh = w->nodes_h;
@@ -1278,7 +1284,7 @@ static void Occupy(M3dWorld *w, const uint8_t *hangs, const uint8_t *ledge)
     memset(w->top_down, 0, (size_t)(gw * gh) * sizeof *w->top_down);
     memset(w->crown, 0, (size_t)(gw * gh) * sizeof *w->crown);
     w->tallest = 0;
-    OccupyBodies(w, body);
+    OccupyBodies(w, body, vram, tiles1);
     for (int y = 0; y < gh; y++)
         for (int x = 0; x < gw; x++) {
             const int i = y * gw + x, cell = (y >> 2) * w->cells_w + (x >> 2);
@@ -1802,7 +1808,7 @@ static int Measure(M3dWorld *w, int room, const uint16_t *vram, uint32_t tiles1,
     M3dShapePart(w);
     M3dTreesFoot(w);
     FindLedges(w, ledge);
-    Occupy(w, hangs, ledge);
+    Occupy(w, hangs, ledge, vram, tiles1);
     OccupyHuts(w);
     M3dPropsStand(w);
     M3dHedgesStand(w);

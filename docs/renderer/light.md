@@ -142,7 +142,7 @@ shade they had less than half their light there (`0x59` `0x5B` `0x68`), and one 
 
 **A fire is not shaded by its own bowl** (`near`): tops within its own cells do not count. Before, the hearth's rim cut a black rectangle into the floor.
 
-**Furniture is round in plan** (`OccupyBodies`): a free thing of up to 7 by 5 cells stops light as an oval, as deep as it is drawn, not as a board.
+**Furniture is round in plan** (`OccupyBodies`): a free thing of up to 7 by 5 cells stops light as an oval, as deep as it is drawn, not as a board. What is drawn as single blades (fewer than two thirds of its own squares: reeds, thorns) stops it only with the tuft at its foot; as full ovals the reeds of `0x01` and `0x66` stood in their own shade, half as bright as in 2D, with a dark disc behind each.
 
 **A light burns where it is drawn.** Its height is that of the highest drawing beside it, so a candle's light sits at the flame and not at the candlestick's
 foot or in the wall behind. A flame on a cutout (`Card`) burns where the cutout hangs (`M3dBlockFront`). Only the wall itself reaches the ceiling, not the furniture before it; otherwise each candlestick threw a shadow up to the ceiling.
