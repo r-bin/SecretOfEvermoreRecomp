@@ -1,0 +1,184 @@
+format_version = 1
+id = "soe.enhancement.fluids"
+version = "1.0.0"
+name = "Fluids"
+author = "r-bin"
+description = "Choose the look of lava (default V20: Painterly HD-2D Volcanic Lake), water, waterfalls & rapids, and swamp/quicksand/sludge. Works natively with 3D maps and standalone in 2D/Widescreen. Presentation only: changes only the picture."
+license = "MIT"
+resolver = "declarative"
+save_compatibility = "shared"
+
+[[target]]
+game_id = "secretofevermore-usa"
+rom_sha256 = "17c864a76d498feb6479eee8e7d6807b951c66225033228622bb66754baab1db"
+
+[[feature]]
+id = "fluids"
+name = "Fluids"
+description = "Replaces or restyles lava, water, waterfalls & rapids, and swamp/quicksand/sludge using calibrated Secret of Evermore palettes. Works with 3D maps (preserving reflections, wader ripples, and ambient heat lighting) and standalone in 2D/Widescreen. Presentation only: the game runs exactly as without it."
+group = "Display"
+default_enabled = false
+presentation_only = true
+
+[[option]]
+feature = "fluids"
+id = "lava"
+label = "Lava"
+description = "Look for Volcano Core lava lakes (rooms 0x3B, 0x3C, 0x3D, 0x3F, 0x52). Default V20 keeps the vanilla #C86E2C terracotta anchor with calm swells, subtle cooling threads, top-left ledge shadows, and understated blisters instead of blown-out neon rings."
+type = "choice"
+default = "v20"
+[[option.choice]]
+value = "v20"
+label = "V20: Painterly HD-2D Volcanic Lake"
+[[option.choice]]
+value = "vanilla"
+label = "Vanilla (Original Terracotta)"
+[[option.choice]]
+value = "classic_glow"
+label = "3D Maps Classic Glow"
+[[option.choice]]
+value = "v11"
+label = "V11: Vanilla Terracotta + Subtle Pixel Grain"
+[[option.choice]]
+value = "v12"
+label = "V12: Vanilla + Gentle HDMA Currents"
+[[option.choice]]
+value = "v13"
+label = "V13: Evermore Viscous Swells"
+[[option.choice]]
+value = "v14"
+label = "V14: Evermore Shore-Rimmed Pool"
+[[option.choice]]
+value = "v15"
+label = "V15: Subsurface Convection Glow"
+[[option.choice]]
+value = "v16"
+label = "V16: Calm Terracotta + Sparse Slag Flecks"
+[[option.choice]]
+value = "v17"
+label = "V17: Real Daylight Lava Lake"
+[[option.choice]]
+value = "v18"
+label = "V18: Real Molten Pahoehoe Sheet"
+[[option.choice]]
+value = "v19"
+label = "V19: Real Slow Magma Domes"
+[[option.choice]]
+value = "v01"
+label = "V01: SNES Pixel Swells"
+[[option.choice]]
+value = "v03"
+label = "V03: Slow Slag Blisters"
+[[option.choice]]
+value = "v05"
+label = "V05: Pixel-Art Pahoehoe Crust"
+[[option.choice]]
+value = "v08"
+label = "V08: Kilauea Pahoehoe Skin"
+[[option.choice]]
+value = "v09"
+label = "V09: Magma River Current"
+
+[[option]]
+feature = "fluids"
+id = "water"
+label = "Water"
+description = "Look for oceans, rivers, oasis pools, fountains, and ponds (the most common fluid in the game). With 3D maps on, Living Water reflections and wader ripples are preserved underneath each style."
+type = "choice"
+default = "hd2d_lake"
+[[option.choice]]
+value = "hd2d_lake"
+label = "HD-2D Living Lake"
+[[option.choice]]
+value = "living"
+label = "3D Maps Living Water"
+[[option.choice]]
+value = "vanilla"
+label = "Vanilla (Original Cerulean)"
+[[option.choice]]
+value = "vanilla_grain"
+label = "Vanilla + Subtle Pixel Grain"
+[[option.choice]]
+value = "ripples"
+label = "Evermore Wind Ripples"
+[[option.choice]]
+value = "shore_shadows"
+label = "Shore-Shadowed Basin"
+[[option.choice]]
+value = "caustics"
+label = "Sunlit Caustic Shallows"
+[[option.choice]]
+value = "deep_cobalt"
+label = "Deep Cobalt Abyss"
+[[option.choice]]
+value = "real_shallows"
+label = "Real Clear Shallows"
+
+[[option]]
+feature = "fluids"
+id = "waterfall"
+label = "Waterfalls & rapids"
+description = "Look for cascading falls, fountains, and fast river currents (rooms 0x6B, 0x6A, 0x4C, 0x69, 0x0B)."
+type = "choice"
+default = "hd2d_mist"
+[[option.choice]]
+value = "hd2d_mist"
+label = "HD-2D Cascade & Mist"
+[[option.choice]]
+value = "vanilla"
+label = "Vanilla"
+[[option.choice]]
+value = "streaks"
+label = "Evermore Vertical Streaks"
+[[option.choice]]
+value = "foam_cascade"
+label = "Frothing Whitewater"
+[[option.choice]]
+value = "real_rapids"
+label = "Real Plunging Rapids"
+
+[[option]]
+feature = "fluids"
+id = "swamp"
+label = "Swamp, quicksand & sludge"
+description = "Look for swamp bogs (0x65, 0x66, 0x40), desert quicksand (0x59, 0x5A), and sewer/acid sludge (0x12, 0x79)."
+type = "choice"
+default = "hd2d_ooze"
+[[option.choice]]
+value = "hd2d_ooze"
+label = "HD-2D Murky Ooze"
+[[option.choice]]
+value = "vanilla"
+label = "Vanilla"
+[[option.choice]]
+value = "mire"
+label = "Evermore Mire & Silt"
+[[option.choice]]
+value = "bubbling_bog"
+label = "Bubbling Peat Bog"
+[[option.choice]]
+value = "quicksand"
+label = "Desert Quicksand Swirl"
+[[option.choice]]
+value = "toxic_sludge"
+label = "Sewer & Acid Sludge"
+
+[[option]]
+feature = "fluids"
+id = "shoreline"
+label = "Shoreline shadows & foam"
+description = "Adds directional top-left overhang shadows, meniscus edges, and subtle coastal foam where fluids meet rock or banks."
+type = "boolean"
+default = true
+
+[[option]]
+feature = "fluids"
+id = "animate"
+label = "Animate fluids"
+description = "Advances convection, ripples, bubbles, and cascade motion every frame. Off freezes fluids at their base phase."
+type = "boolean"
+default = true
+
+[[plugin]]
+feature = "fluids"
+id = "soe.fluids"

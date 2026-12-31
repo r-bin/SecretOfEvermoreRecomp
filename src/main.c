@@ -31,6 +31,7 @@
 #include "game_rtl.h"
 #include "soe_combat_rng.h"
 #include "soe_debug_overlay.h"
+#include "soe_fluids.h"
 #include "soe_hud.h"
 #include "soe_maps3d.h"
 #include "soe_widescreen.h"
@@ -65,6 +66,7 @@ static void SoeEndSimFrame(const uint8_t *field, unsigned number)
 {
     SoeWsEndFrame(field, number);
     SoeMaps3dEndFrame((uint8_t *)(uintptr_t)field, number);
+    SoeFluidsEndFrame((uint8_t *)(uintptr_t)field, number);
     SoeDebugEndFrame(field, number);
     SoeCombatRngEndFrame(field, number);
     SoeHudEndFrame(field, number);

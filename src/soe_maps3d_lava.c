@@ -7,6 +7,7 @@
  */
 #include "soe_maps3d_lava.h"
 #include "soe_maps3d_light.h"
+#include "soe_fluids.h"
 
 #include <math.h>
 #include <stdlib.h>
@@ -25,7 +26,8 @@ typedef struct Bubble { float x, y, wide, ring, bright; } Bubble;       /* in it
 
 static struct {
     int w, h, cells_w, cells_h, any, green, blaze, pits;      /* pits: small ones, painted with many colours already */
-    uint8_t *dot, *cell;         /* per map pixel, per cell: lava */
+    uint8_t *dot, *cell;         /* per map pixel, per cell: lava (1 BG2, 2 behind, 3 BG1+BG2) */
+    uint8_t *dist, *nw_dist;     /* distance to non-lava edge, and directional top-left overhang distance */
     float *heat, *next;          /* per cell: how much lava is near */
     int places_w, places_h;
     Bubble *bubble;
@@ -36,7 +38,7 @@ static struct {
 
 static void Forget(void)
 {
-    free(s.dot); free(s.cell); free(s.heat); free(s.next); free(s.bubble);
+    free(s.dot); free(s.cell); free(s.dist); free(s.nw_dist); free(s.heat); free(s.next); free(s.bubble);
     memset(&s, 0, sizeof s);
 }
 
@@ -159,6 +161,36 @@ static int Blazes(const M3dWorld *w)
     return s.any = s.blaze;
 }
 
+static void ComputeDistances(void)
+{
+    if (!s.dist || !s.nw_dist) return;
+    for (int y = 0; y < s.h; y++) {
+        const size_t row = (size_t)y * (size_t)s.w;
+        for (int x = 0; x < s.w; x++) {
+            const size_t i = row + (size_t)x;
+            if (!s.dot[i]) { s.dist[i] = 0, s.nw_dist[i] = 0; continue; }
+            int d = 64, sd = 64;
+            if (y > 0 && s.dist[i - (size_t)s.w] + 1 < d) d = s.dist[i - (size_t)s.w] + 1;
+            if (x > 0 && s.dist[i - 1] + 1 < d) d = s.dist[i - 1] + 1;
+            if (y > 0 && s.nw_dist[i - (size_t)s.w] + 1 < sd) sd = s.nw_dist[i - (size_t)s.w] + 1;
+            if (x > 0 && s.nw_dist[i - 1] + 2 < sd) sd = s.nw_dist[i - 1] + 2;
+            if (y > 0 && x > 0 && s.nw_dist[i - (size_t)s.w - 1] + 1 < sd) sd = s.nw_dist[i - (size_t)s.w - 1] + 1;
+            s.dist[i] = (uint8_t)d, s.nw_dist[i] = (uint8_t)sd;
+        }
+    }
+    for (int y = s.h - 1; y >= 0; y--) {
+        const size_t row = (size_t)y * (size_t)s.w;
+        for (int x = s.w - 1; x >= 0; x--) {
+            const size_t i = row + (size_t)x;
+            if (!s.dot[i]) continue;
+            int d = s.dist[i];
+            if (y + 1 < s.h && s.dist[i + (size_t)s.w] + 1 < d) d = s.dist[i + (size_t)s.w] + 1;
+            if (x + 1 < s.w && s.dist[i + 1] + 1 < d) d = s.dist[i + 1] + 1;
+            s.dist[i] = (uint8_t)d;
+        }
+    }
+}
+
 int M3dLavaFind(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, const uint16_t *cgram)
 {
     const int cells = w->cells_w * w->cells_h;
@@ -192,9 +224,11 @@ int M3dLavaFind(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32
     }
     if (found < kLeast && !pits) { Forget(); return 0; }
     s.dot = calloc((size_t)s.w * (size_t)s.h, 1);
+    s.dist = calloc((size_t)s.w * (size_t)s.h, 1);
+    s.nw_dist = calloc((size_t)s.w * (size_t)s.h, 1);
     s.heat = calloc((size_t)cells, sizeof(float)), s.next = calloc((size_t)cells, sizeof(float));
     s.bubble = calloc((size_t)(s.places_w * s.places_h), sizeof *s.bubble);
-    if (!s.dot || !s.heat || !s.next || !s.bubble) { Forget(); return 0; }
+    if (!s.dot || !s.dist || !s.nw_dist || !s.heat || !s.next || !s.bubble) { Forget(); return 0; }
     for (int c = 0; c < cells; c++) {
         int near = 0, dots = 0, below = 0;
         for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) {
@@ -209,7 +243,8 @@ int M3dLavaFind(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32
             int same = 0;
             for (int k = 1; over && Molten(cgram[d]) && k < 128 && !same; k++) same = fill[k] && cgram[k] == cgram[d];
             const int lava = s.green ? !over && s.cell[c] && Green(cgram[d]) : pit ? Molten(cgram[d]) : w->pits != 1 && (over ? same : fill[d & 127] || (s.cell[c] && Molten(cgram[d])));
-            s.dot[(size_t)(c / s.cells_w * 16 + y) * (size_t)s.w + (size_t)(c % s.cells_w * 16 + x)] = (uint8_t)(lava ? 1 : over && w->pipes && fill[M3dWorldDot(vram, tiles2, w->bg2[c], x, y) & 127] ? kCovered : 0), dots += lava;
+            const uint8_t kind = (uint8_t)(lava ? (over && same ? 3 : 1) : over && w->pipes && fill[M3dWorldDot(vram, tiles2, w->bg2[c], x, y) & 127] ? kCovered : 0);
+            s.dot[(size_t)(c / s.cells_w * 16 + y) * (size_t)s.w + (size_t)(c % s.cells_w * 16 + x)] = kind, dots += lava;
             below += w->pipes && over ? fill[M3dWorldDot(vram, tiles2, w->bg2[c], x, y) & 127] ? 3 : 2 : 0;
         }
         s.heat[c] = ((float)dots + 0.25f * (float)below) / 256;      /* between pipes it shines through */
@@ -220,6 +255,7 @@ int M3dLavaFind(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32
     }
     s.pits = pits > 0;
     if (s.pits) PitsAsLamps();
+    ComputeDistances();
     return s.any = 1;
 }
 
@@ -255,7 +291,7 @@ static float Chance(uint32_t h)
 void M3dLavaStep(void)
 {
     if (!s.any) return;
-    s.time++;
+    if (!SoeFluidsOn() || SoeFluidsAnimate()) s.time++;
     for (int i = 0; s.bubble && i < s.places_w * s.places_h; i++) {
         const uint32_t own = (uint32_t)i * 0x9E3779B1u;
         const float life = 80 + 150 * Chance(own), at = (float)(s.time % 1000000) / life + 7 * Chance(own + 1), t = at - floorf(at);
@@ -305,3 +341,66 @@ float M3dLavaHeat(float x, float y, float z)
 }
 
 float M3dLavaDark(float x, float z) { return s.any && s.blaze ? fminf(kDark, Near(x, z)) : 0; }
+
+typedef struct LavaPaintJob {
+    const M3dWorld *w;
+    M3dModel *m;
+    const uint8_t *seen;
+    float bright, t;
+    int shoreline;
+    SoeFluidLava lava_style;
+    SoeFluidSwamp swamp_style;
+} LavaPaintJob;
+
+static void PaintLavaBand(int band, int bands, void *data)
+{
+    const LavaPaintJob *p = data;
+    const M3dWorld *w = p->w;
+    for (int y = w->view_h * band / bands; y < w->view_h * (band + 1) / bands; y++) {
+        const int ry = y + w->y;
+        if (ry < 0 || ry >= s.h) continue;
+        for (int x = 0; x < w->view_w; x++) {
+            const int rx = x + w->x, cell = (ry >> 4) * w->cells_w + (rx >> 4);
+            if (!(rx & 15) && !p->seen[cell]) { x += 15; continue; }
+            if (rx < 0 || rx >= s.w) continue;
+            const size_t i = (size_t)ry * (size_t)s.w + (size_t)rx;
+            const uint8_t d = s.dot[i];
+            if (!d) continue;
+            if (w->view == kM3dGrid && (!(rx & 15) || !(ry & 15))) continue;
+            const size_t o = (size_t)y * (size_t)w->view_w + (size_t)x;
+            uint32_t *under = &p->m->texture[0].argb[o];
+            uint32_t *over = &p->m->texture[1].argb[o];
+            const uint32_t base = d == 3 && *over ? *over : *under;
+            const float sh = s.dist ? (float)s.dist[i] : 99.0f;
+            const float sd = s.nw_dist ? (float)s.nw_dist[i] : 99.0f;
+            const uint32_t col = s.green
+                ? SoeFluidShadeSwamp(p->swamp_style, (float)rx, (float)ry, sh, sd, p->t, p->shoreline, 1, 0, base, 0, p->bright)
+                : SoeFluidShadeLava(p->lava_style, (float)rx, (float)ry, sh, sd, p->t, p->shoreline, base, p->bright);
+            if (d == 3 && *over) *over = col;
+            *under = col;
+        }
+    }
+}
+
+void M3dLavaPaint(const M3dWorld *w, M3dModel *m, const M3dColours *c, const uint8_t *seen)
+{
+    if (!s.any || !s.dot || w->w != s.w || w->h != s.h || !SoeFluidsOn()) return;
+    const SoeFluidLava lava_style = SoeFluidsLava();
+    const SoeFluidSwamp swamp_style = SoeFluidsSwamp();
+    if (s.green) {
+        if (swamp_style == kFluidSwampVanilla) return;
+    } else if (lava_style == kFluidLavaClassicGlow || lava_style == kFluidLavaVanilla) {
+        return;
+    }
+    LavaPaintJob job = {
+        .w = w,
+        .m = m,
+        .seen = seen,
+        .bright = (float)c->brightness[31] / 255.0f,
+        .t = SoeFluidsAnimate() ? (float)(s.time % 360000u) / 60.0f : 0.0f,
+        .shoreline = SoeFluidsShoreline(),
+        .lava_style = lava_style,
+        .swamp_style = swamp_style,
+    };
+    M3dParallel(PaintLavaBand, &job);
+}

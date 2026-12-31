@@ -33,6 +33,7 @@
 #include "soe_mesen_rules.h"
 #include "soe_combat_rng.h"
 #include "soe_convenience.h"
+#include "soe_fluids.h"
 #include "soe_debug_overlay.h"
 #include "soe_hud.h"
 #include "soe_maps3d.h"
@@ -548,6 +549,7 @@ void SoePrepareFrame(int drawable_w, int drawable_h, int *frame_w, int *frame_h)
     SoeWsPrepareFrame(drawable_w, drawable_h, frame_w, frame_h);
     SoeMaps3dPrepareFrame(drawable_h, *frame_w, *frame_h);
     SoeDebugPrepareFrame(*frame_w);
+    SoeFluidsPrepareFrame(*frame_w);
     SoeCombatRngPrepareFrame(*frame_w);
     const int hud = SoeHudPrepareFrame(*frame_w);
     snesrecomp_desktop_set_new_renderer(g_ppu && ((g_ppu->bgmode & 7) == 7 || hud));

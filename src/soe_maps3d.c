@@ -2218,8 +2218,11 @@ static void EndFlight(uint32_t *px, unsigned number)
     Shot("window", s_window, w, h, number);
 }
 
+int SoeMaps3dDrewFrame(void) { return s_drawn; }
+
 void SoeMaps3dEndFrame(uint8_t *field, unsigned number)
 {
+    s_drawn = 0;
     DebugKeys(number);
     if (field && s_flight.ready && Enabled()) { s_flight.ready = 0; EndFlight((uint32_t *)(void *)field, number); return; }
     if (field && !s_now.ready && Enabled()) M3dTrackFlat(number, W(kRoomId), "mode");

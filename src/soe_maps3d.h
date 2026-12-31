@@ -19,6 +19,8 @@ int SoeMaps3dFlies(void);
 void SoeMaps3dBeginFrame(void);
 /* From end_sim_frame, before the other mods draw: replaces the room in the field. */
 void SoeMaps3dEndFrame(uint8_t *field, unsigned number);
+/* Nonzero if 3D maps drew the current frame (so standalone 2D post-passes skip it). */
+int SoeMaps3dDrewFrame(void);
 /* SnesDesktopHostGame.present_frame: the same picture at the window's resolution, or 0 for the host's own path. */
 int SoeMaps3dPresent(const uint8_t *field, int field_width, int field_height, int drawable_width, int drawable_height,
                      SnesDesktopPresentSurface *out);

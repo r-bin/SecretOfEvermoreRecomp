@@ -13,6 +13,7 @@
 #include "soe_maps3d_props.h"
 #include "soe_maps3d_water.h"
 #include "soe_maps3d_weather.h"
+#include "soe_fluids.h"
 
 #include <math.h>
 #include <stdlib.h>
@@ -682,6 +683,12 @@ int M3dWaterSlope(float x, float row, float *across, float *down)
     px = px < 1 ? 1 : px > s.w - 2 ? s.w - 2 : px, py = py < 1 ? 1 : py > s.h - 2 ? s.h - 2 : py;
     if (px <= s.x0 || py <= s.y0 || px >= s.x1 - 1 || py >= s.y1 - 1) return s.x1 > s.x0 ? *across = *down = 0, 1 : 0;
     const int i = py * s.w + px;
+    if (SoeFluidsOn()) {
+        const int is_swamp = s.tar || s.murk > 0.2f || M3dPlaceOf(s.room) == kPlaceSwamp || M3dPlaceOf(s.room) == kPlaceBog;
+        const int is_rapids = !is_swamp && s.run && (s.run[2 * i] || s.run[2 * i + 1]);
+        if (is_swamp ? SoeFluidsSwamp() == kFluidSwampVanilla : is_rapids ? SoeFluidsWaterfall() == kFluidWaterfallVanilla : SoeFluidsWater() == kFluidWaterVanilla)
+            return 0;
+    }
     *across = (Z(i, i + 1) - Z(i, i - 1)) / 2 * (west || east ? -1 : 1), *down = (Z(i, i + s.w) - Z(i, i - s.w)) / 2 * (north || south ? -1 : 1);
     return 1;
 }
@@ -918,7 +925,8 @@ static uint32_t Dot(const Painting *p, int x, int y)
     const uint32_t art = figure ? figure : planks ? planks : shore && off >= 0 /* below what stands there itself it hung as a second one, upright */ && up < (float)shore && !(s.tall && s.tall[there] && up < (float)(shore - s.tall[there]))      /* level ground behind the bank's edge is not to be seen from down there */ ? Art(p, x + (int)floorf(gx * reach + 0.5f), (int)floorf(up)) : 0;
     const float see = figure ? clear : planks ? 1 - far / 200 : art ? M3dClamp(1 - off / (kFar * (1 - 0.65f * s_sort.foam)), 0, 1) : 0, lit = planks && !figure ? 0.5f : 0.92f /* planks from below */, mirror = M3dClamp((figure || planks ? 0.50f : 0.32f) + s_sort.mirror - gy * 2.4f, figure ? 0.30f : 0.10f, 0.70f) * (1 - 0.75f * s.murk);
     const float flank = M3dSmoothstep((-gx * 0.75f - gy * 1.25f - 0.03f) * 7) * 0.15f * (1 - 0.8f * s.murk);
-    const float foam = s.run && (s.run[2 * i] || s.run[2 * i + 1]) ? M3dClamp((s.z[i] - 0.13f) * 3.2f, 0, 0.6f)      /* torn off the crests */
+    const int show_foam = !SoeFluidsOn() || SoeFluidsShoreline();
+    const float foam = !show_foam ? 0 : s.run && (s.run[2 * i] || s.run[2 * i + 1]) ? M3dClamp((s.z[i] - 0.13f) * 3.2f, 0, 0.6f)      /* torn off the crests */
                      : s_sort.foam > 0 && !s.sunk[i] ? 0.66f * s_sort.foam * Swell(x, y, rim) : 0, white = foam * (1 - 0.8f * s.murk);
     uint32_t out = 0xFF000000u;
     for (int c = 0; c < 3; c++) {
@@ -959,7 +967,38 @@ static void Show(int band, int bands, void *data)
             const int end = w->east * kM3dNode < s.w ? w->east * kM3dNode : s.w;
             const int ix = rx < 3 ? 6 - rx : rx >= end - 3 && rx < end ? 2 * (end - 4) - rx : rx >= s.w - 3 ? s.w - 4 : rx, iy = ry < 3 ? 6 - ry : ry >= s.h - 3 ? 2 * (s.h - 4) - ry : ry;
             if (w->view == kM3dGrid && (!(rx & 15) || !(ry & 15))) continue;      /* its lines stay */
-            const uint32_t leaf = p->leaves ? Leaf(p, ix, iy) : 0, c = leaf ? leaf : s.tar ? Tar(p, ix, iy) : Dot(p, ix, iy);
+            const uint32_t leaf = p->leaves ? Leaf(p, ix, iy) : 0;
+            uint32_t c;
+            if (leaf) {
+                c = leaf;
+            } else if (SoeFluidsOn()) {
+                const int is_tar = s.tar;
+                const int is_swamp = !is_tar && (s.murk > 0.2f || M3dPlaceOf(s.room) == kPlaceSwamp || M3dPlaceOf(s.room) == kPlaceBog);
+                const int is_rapids = !is_tar && !is_swamp && s.run && (s.run[2 * i] || s.run[2 * i + 1]);
+                const uint32_t base = above ? *over : *under;
+                const float sh = (float)(s_sort.foam > 0 ? s.beach[i] : s.rim[i]);
+                const float sd = (float)(ry - s.shore[i]);
+                const float ft = SoeFluidsAnimate() ? (float)(s.time % 360000u) / 60.0f : 0.0f;
+                const int shore_fx = SoeFluidsShoreline();
+                if (is_tar || is_swamp) {
+                    const SoeFluidSwamp st = SoeFluidsSwamp();
+                    if (st == kFluidSwampVanilla) continue;
+                    const uint32_t living = is_tar ? Tar(p, ix, iy) : Dot(p, ix, iy);
+                    c = SoeFluidShadeSwamp(st, (float)ix, (float)iy, sh, sd, ft, shore_fx, 0, is_tar, base, living, p->bright);
+                } else if (is_rapids) {
+                    const SoeFluidWaterfall st = SoeFluidsWaterfall();
+                    if (st == kFluidWaterfallVanilla) continue;
+                    const uint32_t living = Dot(p, ix, iy);
+                    c = SoeFluidShadeWaterfall(st, (float)ix, (float)iy, sh, (float)s.run[2 * i] / 100.0f, (float)s.run[2 * i + 1] / 100.0f, ft, shore_fx, base, living, p->bright);
+                } else {
+                    const SoeFluidWater st = SoeFluidsWater();
+                    if (st == kFluidWaterVanilla) continue;
+                    const uint32_t living = Dot(p, ix, iy);
+                    c = SoeFluidShadeWater(st, (float)ix, (float)iy, sh, sd, ft, shore_fx, base, living, p->bright);
+                }
+            } else {
+                c = s.tar ? Tar(p, ix, iy) : Dot(p, ix, iy);
+            }
             if (above) *over = c;
             if (!above || IsWater(w->tile2[cell])) *under = c;
         }
@@ -979,17 +1018,20 @@ void M3dWaterPaint(const M3dWorld *w, M3dModel *m, const uint16_t *vram, uint32_
             if (x * 16 + 16 > x1) x1 = x * 16 + 16;
             if (y * 16 + 16 > y1) y1 = y * 16 + 16;
         }
-    if (x1 <= x0) { s.x0 = s.x1 = s.y0 = s.y1 = 0, s.time++; return; }
+    if (x1 <= x0) { s.x0 = s.x1 = s.y0 = s.y1 = 0; if (!SoeFluidsOn() || SoeFluidsAnimate()) s.time++; return; }
     s.x0 = x0 > kMargin ? x0 - kMargin : 0, s.y0 = y0 > kMargin ? y0 - kMargin : 0;
     s.x1 = x1 + kMargin < s.w ? x1 + kMargin : s.w;
     s.y1 = y1 + kMargin < s.h ? y1 + kMargin : s.h;
-    s.time++;
+    const int animate = !SoeFluidsOn() || SoeFluidsAnimate();
+    if (animate) s.time++;
     if (s.flat != w->flat) M3dWaterFind(w, vram, tiles1, tiles2);      /* the option Depth: without it the game's own cells say where water is */
     if (s.fresh) FindSpans(w, vram, tiles1);
-    Falls();
-    for (int k = 0; k < kSteps; k++) { Drops(); M3dParallel(Pull, NULL); M3dParallel(Move, NULL); }
-    M3dParallel(s.tar ? Skin : Breeze, NULL);
-    if (s.run) M3dParallel(Stream, NULL);
+    if (animate) {
+        Falls();
+        for (int k = 0; k < kSteps; k++) { Drops(); M3dParallel(Pull, NULL); M3dParallel(Move, NULL); }
+        M3dParallel(s.tar ? Skin : Breeze, NULL);
+        if (s.run) M3dParallel(Stream, NULL);
+    }
 
     static Painting p;
     p.w = w, p.m = m, p.seen = seen, p.vram = vram, p.tiles1 = tiles1, p.tiles2 = tiles2, p.bright = (float)c->brightness[31] / 255;

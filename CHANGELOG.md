@@ -4,6 +4,7 @@ One section per release, newest first; the release page shows it. `VERSION` name
 
 ## 0.1.1
 
+- **New mod: Fluids.** Standalone presentation-only mod (`Display`) with dropdown selectors for **Lava** (default **V20: Painterly HD-2D Volcanic Lake**, replacing blown-out circular rings with calm `#C86E2C` terracotta, subtle threads, and top-left ledge shadows; includes `V11–V19`, Round-1 dramatic variants, `Vanilla`, and `3D Maps Classic Glow`), **Water**, **Waterfalls & rapids**, and **Swamp, quicksand & sludge**, plus *Shoreline shadows & foam* and *Animate fluids*. Works natively inside 3D maps (keeping Living Water reflections, wader ripples, and ambient lava heat lighting) and standalone in 2D/Widescreen.
 - **The game no longer freezes while a script calculates.** Rarely, all characters stopped for good while the picture went on; seen in the desert (`0x1B`) with *Whole room alive* on.
 - **3D maps: the palace, the gate court and the pyramid.** The iron spikes on the palace's wall and in the pyramid's mazes are round and pointed, with a rod from one to the next (`0x0B` `0x55` `0x56` `0x57` `0x5F`). The palace has no slit beside it and no
   hole in the paving any more, its fountains are closed bowls, and its pools lie still. The side walls of both courts stand upright. A stone beast covers whoever stands behind it altogether (`0x4C`). Outside the pyramid every flight of stairs is one clean cut, and the

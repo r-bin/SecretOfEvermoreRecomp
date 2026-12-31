@@ -11,6 +11,7 @@
 #include "soe_maps3d_lava.h"
 #include "soe_maps3d_water.h"
 #include "soe_maps3d_weather.h"
+#include "soe_fluids.h"
 
 #include <math.h>
 #include <stdlib.h>
@@ -1302,8 +1303,9 @@ static void LightRun(const Job *j, int x, int y, int n)
         Point p = { j->x[i], j->y[i], j->z[i] };
         if (id == kM3dRoom && (j->px[dot + (size_t)(k * scale)] | 0xFF000000u) == 0xFF000000u && M3dWorldOutside(l->world, p.x, p.z)) continue;      /* black, whatever shines */
         if (id == kM3dRoom) {
-            /* Lava is lit by itself, whatever else shines on it; hotter is yellower. */
+            /* Lava is lit by itself, whatever else shines on it; hotter is yellower. When Fluids paints it, keep its exact palette. */
             const float glow = j->lava ? M3dLavaGlow(p.x, p.z - p.y, p.y) : 0;
+            if (glow > 0 && SoeFluidsOn() && (green || SoeFluidsLava() != kFluidLavaClassicGlow)) { lit[0] = lit[1] = lit[2] = 1.0f; continue; }
             if (glow > 0 && green) { lit[0] = 0.05f + glow * glow * 0.80f, lit[1] = 0.22f + glow, lit[2] = glow * 0.8f; continue; }
             if (glow > 0) { lit[0] = 0.30f + glow, lit[1] = 0.05f + glow * glow * 0.86f, lit[2] = glow; continue; }
             if (j->px[dot + (size_t)(k * scale)] >> 24 == kM3dIsSmall) r.nx[k] = 0, r.ny[k] = 1, r.nz[k] = 0;

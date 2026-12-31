@@ -16,6 +16,7 @@ mod (this folder); the skill `mods` (`.agents/skills/mods/SKILL.md`) is how to m
 | Convenience | `soe.enhancement.convenience` 1.0.0, plugins `soe.convenience.loads`, `soe.convenience.run`, `soe.convenience.text` | loads no, run and text yes | none: loads is host pacing only; run and text not written yet | — | [convenience.md](convenience.md) |
 | Widescreen | `soe.enhancement.widescreen` 1.0.0, plugins `soe.widescreen`, `soe.widescreen.alive` | vanilla modes no, experimental yes | none: MesenCE cannot draw past 256 px | — | [widescreen.md](widescreen.md) |
 | Whole sprites | `soe.enhancement.whole_sprites` 1.0.0, plugin `soe.whole_sprites` | no | none: MesenCE cannot draw past 256 px | — | [whole-sprites.md](whole-sprites.md) |
+| Fluids | `soe.enhancement.fluids` 1.0.0, plugin `soe.fluids` | no | none: presentation only, procedural shaders | — | [fluids.md](fluids.md) |
 | Fixes (planned) | `soe.enhancement.fixes`, not built | display items no, game items yes | per item | — | [fixes.md](fixes.md) |
 
 **Same?** means checked, not believed: the MesenCE script and the recomp plugin, given the same input, leave WRAM, VRAM,

@@ -19,6 +19,7 @@
 
 #include "common_rtl.h"
 #include "soe_debug_overlay.h"
+#include "soe_fluids.h"
 #include "soe_maps3d_lava.h"
 #include "soe_maps3d_props.h"
 #include "soe_maps3d_faces.h"
@@ -3426,6 +3427,7 @@ static void PaintSeen(M3dWorld *w, M3dModel *m, const uint16_t *vram, uint32_t t
     Painting p = { w, m, vram, tiles1, tiles2, c };
     if (any) M3dParallel(Paint, &p);
     if (w->water && w->view != kM3dShape) M3dWaterPaint(w, m, vram, tiles1, tiles2, c, s_paint.seen);
+    if (M3dLavaAny() && w->view != kM3dShape && SoeFluidsLavaPaints()) M3dLavaPaint(w, m, c, s_paint.seen);
     M3dGuttersPaint(w, m, 8, vram, tiles1, tiles2, c, s_paint.need, s_paint.seen);
 }
 

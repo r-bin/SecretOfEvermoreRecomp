@@ -10,6 +10,7 @@
 int M3dLavaFind(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, const uint16_t *cgram);
 int M3dLavaCell(int cell);                   /* this cell of the map is lava, or most of it */
 void M3dLavaStep(void);                      /* a frame further */
+void M3dLavaPaint(const M3dWorld *w, M3dModel *m, const M3dColours *c, const uint8_t *seen); /* Fluids surface pass */
 int M3dLavaAny(void);
 int M3dLavaGreen(void);                      /* it is acid, not molten rock */
 int M3dLavaBlaze(void);                      /* it is the fire of `Blaze` lines: only lamps, and the dark round them */
