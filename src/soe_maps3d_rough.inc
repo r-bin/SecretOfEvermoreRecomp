@@ -258,7 +258,7 @@
 { 0x3B, kRoughRamp, 432, 432, 480, 568, 48, 0 },   /* the lower end of the one before */
 { 0x3B, kRoughLevel, 736, 504, 892, 560, 48, 0 },   /* the next plateau, in the same rectangle */
 { 0x3B, kRoughRamp, 880, 312, 976, 372, 48, 0 },   /* before the next one, whose rectangle it is in */
-{ 0x3B, kRoughRampNorthWest, 780, 312, 1024, 548, 48, 0 },
+{ 0x3B, kRoughRampNorthWest, 944, 468, 1024, 548, 48, 0 },
 { 0x3B, kRoughRampNorthEast, 380, 584, 480, 684, 48, 0 },
 { 0x3B, kRoughLevel, 872, 680, 956, 720, 48, 0 },   /* the plateau beside its ramp */
 { 0x3B, kRoughRampNorthEast, 872, 680, 1024, 800, 48, 0 },
@@ -286,7 +286,7 @@
 { 0x3C, kRoughLow, 1648, 736, 1760, 1200, 1, 0 },   /* the ravine south of it, a picture of one */
 { 0x3C, kRoughLow, 1632, 928, 1648, 1136, 1, 0 },   /* the bays in its western side */
 { 0x3C, kRoughPlane, 1664, 704, 1712, 752, -47, 2 },   /* under the hall, half way down from the northern channel (0) to the bed of the southern one (-94) */
-{ 0x3C, kRoughPlane, 1584, 1008, 1664, 1072, -47, 2 },   /* the hidden way from the little cave of lava down to it, too */
+{ 0x3C, kRoughPlane, 1424, 960, 1664, 1088, -94, 2 },   /* the hidden way from the little cave of lava down to it, too */
 { 0x3C, kRoughPlane, 1664, 752, 1744, 1216, -94, 2 },   /* who walks in the burning channel, 94 below the hall */
 { 0x3C, kRoughLow, 1040, 448, 1072, 512, 1, 0 },   /* two ways out go on in the dark, on the floor: as rock he stood before it, much too near */
 { 0x3C, kRoughLow, 1248, 448, 1280, 512, 1, 0 },
