@@ -1346,34 +1346,7 @@
 { 0x7A, kRoughFace, 160, 124, 168, 152, 0 },
 { 0x7A, kRoughFace, 168, 124, 176, 148, 0 },
 { 0x7A, kRoughFace, 124, 164, 128, 192, 0 },
-{ 0x28, kRoughHall, 0, 0, 0, 0, 112 },
-{ 0x28, kRoughFlat, 320, 1008, 880, 1088, 0 },   /* the pit of skulls */
-{ 0x28, kRoughBlock, 528, 640, 544, 700, 44 },   /* two shrines, each a torch before a low block: as pillars their flames were lost */
-{ 0x28, kRoughBlock, 672, 640, 688, 700, 44 },
-{ 0x28, kRoughBlock, 512, 624, 560, 688, 32 },   /* the low blocks; after the torches, the first line wins */
-{ 0x28, kRoughBlock, 656, 624, 704, 688, 32 },
-{ 0x28, kRoughBlock, 528, 400, 576, 592, 112 },   /* the wall between lamp niche and grating: one walks behind it, so its front lay on the floor and left a black block */
-{ 0x28, kRoughFlat, 1120, 1104, 1136, 1200, 0 },   /* the stairs: a lamp niche beside each row of columns stands up as a thin front; as a block it left its picture on the steps */
-{ 0x28, kRoughFlat, 1232, 1104, 1248, 1200, 0 },
-{ 0x28, kRoughCard, 1120, 1104, 1136, 1120, 80, 1 << 3 },   /* the upper flames burn on the niches: on the steps behind them only their tips were seen */
-{ 0x28, kRoughCard, 1232, 1104, 1248, 1120, 80, 1 << 3 },
-{ 0x28, kRoughCard, 1120, 1104, 1136, 1200, -1, 1 << 0 | 1 << 6 },
-{ 0x28, kRoughCard, 1232, 1104, 1248, 1200, -1, 1 << 0 | 1 << 6 },
-{ 0x28, kRoughCard, 1136, 1136, 1152, 1216, 1, 1 << 6 },   /* three columns one behind the other, 48 rows apart */
-{ 0x28, kRoughCard, 1136, 1088, 1152, 1136, 32, 1 << 6 },
-{ 0x28, kRoughCard, 1136, 1040, 1152, 1088, 32, 1 << 6 },
-{ 0x28, kRoughCard, 1216, 1136, 1232, 1216, 1, 1 << 6 },
-{ 0x28, kRoughCard, 1216, 1088, 1232, 1136, 32, 1 << 6 },
-{ 0x28, kRoughCard, 1216, 1040, 1232, 1088, 32, 1 << 6 },
-{ 0x28, kRoughFlat, 1184, 1184, 1216, 1216, 0 },   /* floor painted on the upper layer: it hung over the steps */
-{ 0x28, kRoughGap, 960, 640, 1088, 656, -112 },   /* the top of the wall south of the eastern hall: its first row was floor, with bright squares in it */
-{ 0x28, kRoughGap, 1088, 640, 1216, 656, -80 },
-{ 0x28, kRoughGap, 1264, 640, 1280, 656, -80 },
-{ 0x28, kRoughCard, 976, 608, 992, 640, 64, 1 << 6 },   /* heads of the columns behind that wall: half of each lay on the floor */
-{ 0x28, kRoughCard, 1040, 608, 1056, 640, 64, 1 << 6 },
-{ 0x28, kRoughCard, 1120, 608, 1136, 640, 64, 1 << 6 },
-{ 0x28, kRoughCard, 1184, 608, 1200, 640, 64, 1 << 6 },
-{ 0x28, kRoughCard, 1280, 608, 1296, 640, 64, 1 << 6 },
+{ 0x28, kRoughGap, 320, 1008, 880, 1088, 250 },   /* the chasm under the brick floor */
 { 0x29, kRoughCard, 112, 0, 128, 103, 1, 1 << 1 | 1 << 7 },   /* and the two half ones in the corners of the galleries */
 { 0x29, kRoughCard, 544, 0, 560, 103, 1, 1 << 1 | 1 << 7 },
 { 0x29, kRoughCard, 240, 288, 272, 312, 0, 1 << 7 },   /* and they stand before it */
@@ -1476,17 +1449,8 @@
 { 0x13, kRoughCliff, 0, 0, 0, 0, 48 },   /* a terrace above the path, told by colours because the black trees need a line with theirs */
 { 0x13, kRoughLow, 0, 0, 368, 384, 0, 1 << 1 },   /* the path and its grass */
 { 0x13, kRoughRock, 224, 32, 352, 176, 0, 1 << 1 | 1 << 2 | 1 << 3 },   /* the terrace and the rock behind it, */
-{ 0x13, kRoughRock, 184, 96, 224, 144, 0, 1 << 1 | 1 << 2 },   /* its western rim */
 { 0x13, kRoughRock, 192, 144, 224, 240, 0, 1 << 1 | 1 << 2 | 1 << 6 },   /* and the steps */
 { 0x13, kRoughRamp, 192, 144, 224, 240, 48 },
-{ 0x13, kRoughRock, 112, 0, 208, 32, 0, 1 << 1 },   /* behind the bridge */
-{ 0x13, kRoughThing, 112, 32, 208, 96, 88, 1 << 4 },   /* the bridge is one front */
-{ 0x13, kRoughRock, 0, 112, 112, 224, 0, 1 << 5 },   /* the leaves on the way out to the west lie flat, he walks over them. (With kRoughLow they count as the mouth of a tunnel) */
-{ 0x13, kRoughLevel, 0, 112, 112, 224, 0 },
-{ 0x13, kRoughRock, 0, 224, 224, 384, 0, 1 << 5 },   /* the black leaves in the south lie flat as those in the west do: standing rows ended in straight cuts and hid the Boy */
-{ 0x13, kRoughRock, 224, 240, 368, 384, 0, 1 << 5 },
-{ 0x13, kRoughLevel, 0, 240, 368, 384, 0 },
-{ 0x13, kRoughLevel, 0, 224, 192, 240, 0 },
 { 0x0E, kRoughFlat, 0, 352, 512, 512, 0 },   /* the south has no wall one sees: the floor ends in the dark, level */
 { 0x0E, kRoughFlat, 64, 320, 128, 352, 0 },   /* heaps of rubble in the corners */
 { 0x0E, kRoughFlat, 432, 320, 480, 352, 0 },
@@ -1765,9 +1729,6 @@
 { 0x00, kRoughGap, 288, 872, 336, 880, -88 },
 { 0x00, kRoughGap, 400, 848, 448, 872, -96 },
 { 0x00, kRoughGap, 400, 872, 448, 880, -88 },
-/* 0x13: a strip of the terrace's grass lay a cliff too low, a black slit beside the stairs, and the rock there had no front. */
-{ 0x13, kRoughRock, 192, 80, 224, 96, 0, 1 << 1 | 1 << 2 },
-{ 0x13, kRoughPost, 176, 144, 192, 208, 194 },
 /* Shade the artists painted as one plain colour on BG1: the renderer has shadows of its own, and as a piece of wood or stone it lay on the ground as a plate. */
 { 0x4F, kRoughShade, 0, 0, 0, 0, 0x1F, 0 },
 { 0x04, kRoughShade, 0, 0, 0, 0, 0x1F, 0 },

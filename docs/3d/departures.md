@@ -120,6 +120,11 @@ wished by the owner on 2026-12-30. Who adds something that 2D does not show writ
 | `0x4B` `0x6D` | Side walls stand up to 9 further out than drawn | Replaced | he is 18 wide, and nearer the wall hid him |
 | `0x4B` | The jar is a round body with plain earth below it; thin rocks have tops in the wall's rock | Added | nobody painted backs and tops |
 | `0x35` | Southern and slanting rims lie 48 high, and the rock rises to 96 in the black behind them; the soft strips of rock beside the side walls are the walls themselves | Replaced | owner: nobody is hidden where 2D shows him |
+| `0x28` | The pit under the brick floor has four upright walls of rock and a black bottom, 80 deep; the bricks go on as a thin lid under the southern wall | Added | owner: a pit has upright walls and is black at the bottom; 2D shows its northern wall only |
+| `0x28` | The halls in the middle and in the east lie 32 higher, the corridor under the rope 48 | Added | the stairs between them have to lead somewhere; 2D has no height |
+| `0x28` | The altar has sides, back and a top with sunken skulls; pillars and columns are whole down to the floor; the floor goes on behind the southern walls up to their foot | Added | the hidden part of what is drawn |
+| `0x13` | Sides and tops of the rocks, the cheeks beside the steps, the back of the ridge before the pipe, in the rock's own drawing | Added | 2D shows their fronts only |
+| `0x13` | The coping's top, the sides of the beams, and rubble behind the beams where they cover it | Added | they stand free of the wall (owner: scaffolds are bodies) |
 | Swamp | A bridge's shadow is stripes the light throws, not the painted band; the water shows the bridge from below | Changed | owner: shadows should be dynamic, and stripes |
 | Jungle, swamp, dark wood | The tiny flowers in the grass stir in the wind, make way and lie flat for a while when trodden on | Added | owner: decoration that answers |
 | Halls, huts, caves | Side walls and southern walls, with the paint of the wall one sees; black above the walls, up to the ceiling | Added | 2D never shows them; [halls.md](../renderer/halls.md) |

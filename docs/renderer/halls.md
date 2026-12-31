@@ -4,7 +4,7 @@
 are missing, with upright sides and all nearly equally deep. The drawing shows only the walls that face us. The rest is black, and black says
 nothing about a height, so the general rule made slopes and lost the hidden passages.
 
-A line `Hall` in `src/soe_maps3d_rough.inc` names the area and the depth. Rooms: `0x24` (64 px), `0x29` and `0x2D` (104 px); the castle of act 3 `0x6E` `0x71` `0x72`, its cellars `0x73`, its houses `0x7D`, the hall with the pit of skulls `0x28` (112 px), the sewer `0x79` and the pipe maze `0x12` (gutters and pipes are floors by `Flat` with colours; nothing that hangs down from the wall lifts them); the station of act 4
+A line `Hall` in `src/soe_maps3d_rough.inc` names the area and the depth. Rooms: `0x24` (64 px), `0x29` and `0x2D` (104 px); the castle of act 3 `0x6E` `0x71` `0x72`, its cellars `0x73`, its houses `0x7D` (112 px), the sewer `0x79` and the pipe maze `0x12` (gutters and pipes are floors by `Flat` with colours; nothing that hangs down from the wall lifts them); the station of act 4
 `0x00` `0x42` to `0x47` `0x49` (112 px) `0x54` `0x7E`. Since 2026-12-24 also the caves, castles, towers and huts `0x0E` `0x10` `0x14` `0x1E` (its northern door only; the rest is described) `0x2E` `0x30` `0x4A` `0x4B` `0x51` `0x5D` `0x5E` `0x5F` `0x60` `0x63` `0x64` `0x6F` `0x74` `0x77` `0x7A`.
 One line made these rooms upright that were cloths before. **Not for** `0x07` `0x1A` (described instead: [panels.md](panels.md)) `0x25` `0x33` `0x35` `0x36` `0x59` `0x65` `0x68` `0x6B` `0x75`: there black is an abyss, or the wall is rock under open sky. Code: `src/soe_maps3d_hall.c`.
 
@@ -23,7 +23,7 @@ One line made these rooms upright that were cloths before. **Not for** `0x07` `0
 | What moves in or beside such a machine is no pool (`Machine` in `src/soe_maps3d_world.c`) | fans and pictures move, and moving things of that size were taken for water one can walk on. A machine without a display gets a `Shine` line that shines nothing (`colours` 1): in `0x46` the wall sprang back 128 pixels once its fans turned |
 | A floor of fewer than 80 nodes is none | flames move, so their tile was taken for floor and cut holes into the stone |
 | A pillar is one piece on one foot | several heights on one sheet buckle |
-| A pillar's foot that BG1 covers, with floor one walks under on both sides, is floor (`HiddenFeet`) | nobody sees it; as stone it was a tooth between two gaps under the wall's top (`0x28`) |
+| A pillar's foot that BG1 covers, with floor one walks under on both sides, is floor (`HiddenFeet`) | nobody sees it; as stone it was a tooth between two gaps under the wall's top (`0x28`, before its shape was described) |
 | A hidden passage is a floor like any other | one walks inside the wall, between two upright sides |
 | The chasms between the halls are pieces of `Gap` ([terraces.md](terraces.md)), laid after the stone | no colour says where they end |
 | South of a floor the ground goes on dark (`M3dHallGaps`) | otherwise one looks through a slit into nothing |

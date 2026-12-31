@@ -31,7 +31,7 @@ What a biome and a tag ask for: [biomes.md](../biomes.md). The room as one pictu
 | [`10`](10/README.md) | Castle: the council hall | indoor | hall windows scene | 158 175 | 0 |
 | [`11`](11/README.md) | Castle: the entrance hall on four levels | indoor | hall stairs storeys windows | 324 110 | 0 44 80 152 |
 | [`12`](12/README.md) | Sewers: red pipes over still water | indoor | maze pipes water | 48 | 0 -12 |
-| [`13`](13/README.md) | A clearing before the sewers | forest | cliffs stairs pipes night storeys | 46 | 0 48 |
+| [`13`](13/README.md) | A clearing before the sewers | forest | cliffs stairs pipes night storeys | 46 130 | 0 48 |
 | [`14`](14/README.md) | A workshop above the roofs | indoor | hall stairs storeys pipes machines windows | 230 196 | 52 88 |
 | [`15`](15/README.md) | The makers’ test map | test | flat |  | 0 |
 | [`16`](16/README.md) | A field of bones above a chasm | scaffold | pit bones | 160 | 160 |
@@ -52,7 +52,7 @@ What a biome and a tag ask for: [biomes.md](../biomes.md). The room as one pictu
 | [`25`](25/README.md) | The village | jungle | canopy hut stairs storeys cliffs night | 128 80 48 32 | 0 32 48 80 |
 | [`26`](26/README.md) | A small clearing with three gourds | jungle | canopy |  | 0 |
 | [`27`](27/README.md) | The bone yard | jungle | canopy pit bones |  | 0 |
-| [`28`](28/README.md) | Temple ruins: halls round a corridor | indoor | maze columns stairs | 112 | 0 |
+| [`28`](28/README.md) | Temple ruins: hall of skulls | indoor | maze columns stairs storeys pit | 80 112 128 368 | 0 32 48 |
 | [`29`](29/README.md) | Temple ruins: a hall round a shaft | indoor | hall columns pit | 98 114 88 34 | 24 34 |
 | [`2A`](2a/README.md) | Temple ruins: a hall with four shrines | indoor | hall columns | 90 123 | 0 8 16 |
 | [`2B`](2b/README.md) | The temple’s front | town | stairs columns storeys | 128 45 | 0 16 32 48 64 |

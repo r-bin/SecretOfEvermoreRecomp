@@ -36,6 +36,8 @@ One section per release, newest first; the release page shows it. `VERSION` name
 - **3D maps: the river's caves, the five small caves and the well have walls all round** (`0x4B` `0x35` `0x6D`): upright, in the paint of the northern wall, and nobody is hidden behind the southern one.
 - **3D maps: the autumn coast, second look.** Columns no longer cover who walks behind them (`0x1C`), tree crowns are nearly as wide as drawn and no box of leaves stands at the border (`0x05` `0x1C`), the western bank has one closed edge and a hidden bridge leaves plain
   water (`0x07`), the pit beside the pyramid has a clean side (`0x06`), and the broken pillar's stump in the arena no longer burns as a block (`0x1D`).
+- **3D maps: the hall of skulls** (`0x28`): the brick floor breaks away over a real pit, stairs rise from hall to hall, altar, pillars and columns are whole, and walls stand all round.
+- **3D maps: the clearing before the sewers** (`0x13`): upright rocks, a scaffold with leaning beams, and one walks in below the trees.
 - **3D maps: a torch in the oglin tunnel** (`0x4B`). The Boy carries a flickering, warm light that shows about as much of the floor as the bright circle of the 2D picture; before, a lamp lit nearly all of it. Numbers, loot and enemies stay readable in the dark.
 - **3D maps: rock, planks and statues in the shade show their paint** instead of near black (`0x07` `0x65` `0x68` most of all), and black doorways and wall tops stay black beside a torch (`0x29`).
 - **3D maps: the status bar no longer covers you at a southern wall** (`0x2C` `0x24` `0x3B` and others).

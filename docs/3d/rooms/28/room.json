@@ -1,17 +1,21 @@
 {
-  "says": "Temple ruins: halls round a corridor",
+  "says": "Temple ruins: hall of skulls",
   "biome": "indoor",
-  "tags": ["maze","columns","stairs"],
-  "walls": [112],
-  "floors": [0],
+  "tags": ["maze","columns","stairs","storeys","pit"],
+  "walls": [80,112,128,368],
+  "floors": [0,32,48],
   "widgets": [
-    {"what":"fire bowl","at":[[512,624,48,76],[656,624,48,76]]},
-    {"what":"column","at":[[1120,480,20,96],[1184,480,20,96],[1072,688,20,112],[1152,844,20,84]]},
-    {"what":"column in the row","at":[[304,752,36,96],[352,752,20,96],[400,752,20,96],[448,752,20,96],[496,752,36,98],[544,752,20,98]]},
-    {"what":"column at the corridor","at":[[860,848,24,161],[960,848,20,284],[1276,941,20,356],[1072,972,16,196]]}
+    {"what":"free piece of wall with a torch","at":[[512,624,48,64],[656,624,48,64]]},
+    {"what":"column","at":[[1120,480,16,112],[1184,480,16,112],[1072,704,16,96],[1072,928,16,96],[800,848,16,112],[864,848,16,112]]},
+    {"what":"column in the row","at":[[304,752,16,128],[352,752,16,128],[400,752,16,128],[448,752,16,128],[496,752,16,128],[544,752,16,128]]},
+    {"what":"column at the corridor","at":[[864,720,16,112],[960,720,16,112],[960,848,16,112],[1280,928,16,96]]},
+    {"what":"altar with skulls behind bars","at":[[1152,816,64,128]]},
+    {"what":"stele","at":[[944,384,16,32]]},
+    {"what":"column on the stairs","at":[[1136,1040,16,176],[1216,1040,16,176]]}
   ],
   "decoration": [
     {"what":"torches"},
+    {"what":"rope"},
     {"what":"cracks"}
   ]
 }

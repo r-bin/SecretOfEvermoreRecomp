@@ -2,7 +2,7 @@
   "says": "A clearing before the sewers",
   "biome": "forest",
   "tags": ["cliffs","stairs","pipes","night","storeys"],
-  "walls": [46],
+  "walls": [46,130],
   "floors": [0,48],
   "widgets": [
     {"what":"wooden props of the scaffold","at":[[112,40,110,60]]}
