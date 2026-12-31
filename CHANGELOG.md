@@ -40,6 +40,7 @@ One section per release, newest first; the release page shows it. `VERSION` name
 - **3D maps: the clearing before the sewers** (`0x13`): upright rocks, a scaffold with leaning beams, and one walks in below the trees.
 - **3D maps: rocks a script takes away** leave level ground instead of blocks of sand (`0x06`), and a lawn that climbs has no dark patch any more (`0x65`).
 - **3D maps: the crossing between cliffs** (`0x40`): the rocks on both shores of the lake stand upright, peak behind peak.
+- **3D maps: nobody has gaps behind somebody else.** Below the beam of the lift (`0x07`) the Boy had no hair and the Dog no head.
 - **3D maps: a torch in the oglin tunnel** (`0x4B`). The Boy carries a flickering, warm light that shows about as much of the floor as the bright circle of the 2D picture; before, a lamp lit nearly all of it. Numbers, loot and enemies stay readable in the dark.
 - **3D maps: rock, planks and statues in the shade show their paint** instead of near black (`0x07` `0x65` `0x68` most of all), and black doorways and wall tops stay black beside a torch (`0x29`).
 - **3D maps: the status bar no longer covers you at a southern wall** (`0x2C` `0x24` `0x3B` and others).

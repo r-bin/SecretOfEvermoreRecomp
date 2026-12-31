@@ -873,6 +873,19 @@ static void PutDot(int sx, int sy, int dot, int priority, int owner, int loose)
     if (sy > s_sprites.box[owner + 1].y1) s_sprites.box[owner + 1].y1 = sy;
 }
 
+/* A dot of somebody that somebody else's sprite covers in the game, who stands further south. With depth the two stand apart in the picture, and one sees past the nearer one: under the beam of the lift
+ * of 0x07 the Boy had no hair, for the beam hangs higher here than in the flat picture (DrawCovered). */
+static struct Covered { int16_t sx, sy; uint8_t dot, priority, owner; } s_covered[1 << 14];
+static int s_covereds;
+static void Cover(int sx, int sy, int dot, int priority, int owner)
+{
+    enum { kApart = 4 };                    /* rows between the feet of both: less, and they stand side by side */
+    const int front = s_sprites.owner[Dot(sx, sy)] - 1;
+    if (owner < 0 || front < 0 || front == owner || s_sprites.loose[Dot(sx, sy)] || s_covereds >= (int)(sizeof s_covered / sizeof *s_covered)) return;
+    if (s_now.owners.o[owner].y + kApart > s_now.owners.o[front].y) return;
+    s_covered[s_covereds++] = (struct Covered){ (int16_t)sx, (int16_t)sy, (uint8_t)dot, (uint8_t)priority, (uint8_t)owner };
+}
+
 /* Is there no room at someone's feet, only black? Scenes keep people there until their turn: the ferryman of the desert stands behind the town's wall. */
 static int Nowhere(const Owner *o)
 {
@@ -954,6 +967,7 @@ static void ReadSprites(int hud_line)
     const uint32_t first = (uint32_t)(s_now.obsel & 7) << 13, second = first + ((uint32_t)((s_now.obsel & 0x18) + 8) << 9);
     const int beside = Completes() ? kBeside : 0;      /* a sprite over the border has its other dots too */
     NoSprites();
+    s_covereds = 0;
     memset(s_slack, 0, sizeof s_slack), memset(s_chunks, 0, sizeof s_chunks), memset(s_strange, 0, sizeof s_strange);
     if (!(s_now.main & 0x10)) return;
     Piece piece[128];
@@ -979,13 +993,14 @@ static void ReadSprites(int hud_line)
             if (sy >= kLines) continue;
             for (int col = 0; col < size; col++) {
                 const int sx = x + col, c = attr & 0x4000 ? size - 1 - col : col, bit = 7 - (c & 7);
-                if (sx < -beside || sx >= 256 + beside || s_sprites.dot[Dot(sx, sy)]) continue;
+                if (sx < -beside || sx >= 256 + beside || (s_sprites.dot[Dot(sx, sy)] && !p->sure)) continue;
                 const uint32_t t = (uint32_t)(((tile >> 4) + (r >> 3)) & 15) << 4 | (uint32_t)((tile + (c >> 3)) & 15);
                 const uint32_t a = (attr & 0x100 ? second : first) + t * 16 + (uint32_t)(r & 7);
                 const int lo = s_now.vram[a & 0x7FFF], up = s_now.vram[(a + 8) & 0x7FFF];
                 const int dot = (lo >> bit & 1) | (lo >> (bit + 8) & 1) << 1 | (up >> bit & 1) << 2 | (up >> (bit + 8) & 1) << 3;
                 if (!dot) continue;
-                PutDot(sx, sy, 0x80 + 16 * (attr >> 9 & 7) + dot, attr >> 12 & 3, p->owner, p->sure ? 0 : 1 + p->below);
+                if (s_sprites.dot[Dot(sx, sy)]) Cover(sx, sy, 0x80 + 16 * (attr >> 9 & 7) + dot, attr >> 12 & 3, p->owner);
+                else PutDot(sx, sy, 0x80 + 16 * (attr >> 9 & 7) + dot, attr >> 12 & 3, p->owner, p->sure ? 0 : 1 + p->below);
             }
         }
     }
@@ -1538,10 +1553,9 @@ static void DrawVeil(int w)
 
 /* A sprite dot's colour, 0 where the room covers it. Mode 1: OBJ3, BG1 high, BG2 high, OBJ2, BG1 low, BG2 low, OBJ1,
  * OBJ0. In a window's glow BG2 covers a character and colour math adds them back onto it: they stand in the light. */
-static uint32_t SpriteColour(int sx, int sy)
+static uint32_t ColourOver(int sx, int sy, int dot, int priority)
 {
-    const int priority = s_sprites.priority[Dot(sx, sy)];
-    const uint16_t own = s_now.cgram[s_sprites.dot[Dot(sx, sy)]];
+    const uint16_t own = s_now.cgram[dot];
     const int x = sx + s_now.scroll_x, y = sy + s_now.scroll_y;
     if (priority == 3 || x < 0 || y < 0 || x >= s_room.w || y >= s_room.h) return Colour(own);
     if (!s_world.flat && s_world.room == s_now.room && M3dWorldMark(&s_world, (float)x, (float)y, kM3dBeam)) return Colour(own);      /* the beam is not painted here */
@@ -1559,6 +1573,7 @@ static uint32_t SpriteColour(int sx, int sy)
             ? Colour(M3dAdd(s_now.cgram[two], own, s_now.colours.cgadsub & 0x40)) : 0;
     return priority == 2 || (!one && !two) ? Colour(own) : 0;
 }
+static uint32_t SpriteColour(int sx, int sy) { return ColourOver(sx, sy, s_sprites.dot[Dot(sx, sy)], s_sprites.priority[Dot(sx, sy)]); }
 
 /* The game's layers hide this dot of a character. Has every drawing that does so become faces? Then what stands there says whether he is hidden (FillBehind), not a drawing that lies nowhere any more. */
 static int FacesHide(int sx, int sy)
@@ -1763,6 +1778,30 @@ static void FindWhole(int deep)
     }
 }
 
+/* Whoever stands behind somebody else, as far as he is seen past him here (Cover). The nearer one's dots are nearer and stay. */
+static void DrawCovered(const M3dCamera *camera, const M3dPipeRing *ring, int w, int h)
+{
+    for (int k = s_covereds - 1; k >= 0; k--) {        /* his own sprites lie one over the other: the first of them is on top, so it comes last */
+        const struct Covered *c = &s_covered[k];
+        const int owner = c->owner;
+        const float x = (float)(c->sx + s_now.scroll_x), row = (float)(c->sy + s_now.scroll_y), feet = (float)s_now.owners.o[owner].y, wades = s_wades[owner], sinks = s_sinks[owner];
+        if (row >= feet - wades || s_floats[owner] > 0) continue;      /* a shadow, or what is under water */
+        uint32_t colour = ColourOver(c->sx, c->sy, c->dot, c->priority);
+        const int shown = colour != 0;
+        if (!shown && s_whole[owner] && c->priority >= 2 && Passes(c->sx, c->sy)) colour = Colour(s_now.cgram[c->dot]);
+        if (!colour) continue;
+        if (s_sprites.grey[owner + 1]) colour = Greyed(colour);
+        const float level = LevelOf(&s_now.owners.o[owner]) - wades, z = s_hangs[owner] > 0 ? s_hangs[owner] : feet + level;
+        float x0, y0, x1, y1, unused, d;
+        M3dProject(camera, x, z - row, z + sinks, &x0, &y0, &d);
+        M3dProject(camera, x + 1, z - row, z + sinks, &x1, &unused, &d);
+        M3dProject(camera, x, z - row - 1, z + sinks, &unused, &y1, &d);
+        if (M3dRingHides(&ring[owner], (x0 + x1) / 2, (y0 + y1) / 2)) continue;
+        s_middle = s_now.owners.o[owner].x;
+        FillBehind(camera, Round(x0), Round(y0), Round(x1), Round(y1), colour, d, RiseAt(&s_now.owners.o[owner], (int)x, level + wades), c->priority == 3, shown, owner + 1, 0, w, h);
+    }
+}
+
 static void DrawSprites(const M3dCamera *camera, int w, int h)
 {
     Hang(camera->distance > 0);
@@ -1824,6 +1863,7 @@ static void DrawSprites(const M3dCamera *camera, int w, int h)
             if (deep) FillBehind(camera, Round(x0), Round(y0), Round(x1), Round(y1), colour, d, RiseAt(&s_now.owners.o[owner], (int)x, level + wades), s_sprites.priority[Dot(sx, sy)] == 3, shown, id, owner < 2 ? owner + 1 : 0, w, h);
             else Fill(Round(x0), Round(y0), Round(x1), Round(y1), colour, d, id, w, h);
         }
+    if (deep && !screen) DrawCovered(camera, ring, w, h);
 }
 
 /* A floor that mirrors: the room and the people on it once more, upside down under it (soe_maps3d_mirror.c). A dot of somebody has the colour the picture gave it, light and all. */

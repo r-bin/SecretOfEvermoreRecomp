@@ -119,6 +119,9 @@ Whom the game draws over everything (highest priority) is judged as before. In a
 **Leaves hide nobody whom the game shows** (2026-12-31, `kM3dIsCrown`, `kM3dIsLeaf`): a crown is up to 140 high and slid over whoever stands beside it, so he was cut in two (`0x06`). Every other body hides him
 as soon as it is seen more than 8 pixels off. Whom the game itself hides below leaves stays hidden.
 
+**Whoever stands behind somebody else is whole behind him** (2026-12-31, `Cover`, `DrawCovered`). The game's sprite picture keeps the first sprite at each dot. With depth the nearer one stands elsewhere in the picture, and where one sees past him
+the other had a gap: below the beam of the lift in `0x07` the Boy had no hair. The dots a nearer one (4 rows further south or more) covers are kept beside the picture and drawn last, with the same question what stands before them.
+
 **What stands beside somebody does not cover him** (2026-12-31, `NothingBefore`). Whatever is tall leans outwards in the picture, away from the middle: 100 high and 60 beside the middle is 20 to the side. So the front of the palace
 
 **A cloud is one thing and hangs in one piece** (2026-12-31, `JoinLoose`, `Floats` in `src/soe_maps3d.c`). A dot above its owner's feet stands upright, one below them is a shadow and lies on the ground. That is wrong for what has no feet, and it tore every cloud and burst in two halves. Two rules:
