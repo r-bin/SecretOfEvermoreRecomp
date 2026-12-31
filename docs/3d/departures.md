@@ -119,6 +119,7 @@ wished by the owner on 2026-12-30. Who adds something that 2D does not show writ
 | `0x6D` | Black ground below the bars beside the southern rim and in the way out | Replaced | the drawing has no water there |
 | `0x4B` `0x6D` | Side walls stand up to 9 further out than drawn | Replaced | he is 18 wide, and nearer the wall hid him |
 | `0x4B` | The jar is a round body with plain earth below it; thin rocks have tops in the wall's rock | Added | nobody painted backs and tops |
+| `0x35` | Southern and slanting rims lie 48 high, and the rock rises to 96 in the black behind them; the soft strips of rock beside the side walls are the walls themselves | Replaced | owner: nobody is hidden where 2D shows him |
 | Swamp | A bridge's shadow is stripes the light throws, not the painted band; the water shows the bridge from below | Changed | owner: shadows should be dynamic, and stripes |
 | Jungle, swamp, dark wood | The tiny flowers in the grass stir in the wind, make way and lie flat for a while when trodden on | Added | owner: decoration that answers |
 | Halls, huts, caves | Side walls and southern walls, with the paint of the wall one sees; black above the walls, up to the ceiling | Added | 2D never shows them; [halls.md](../renderer/halls.md) |

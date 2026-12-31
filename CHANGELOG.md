@@ -33,7 +33,7 @@ One section per release, newest first; the release page shows it. `VERSION` name
 - **3D maps: the temple's halls have walls.** Closed corners, whole pillars and statues, a chasm with one wall, torches that hang on theirs, gates that sink into the floor (`0x23` `0x24` `0x29`); side walls, an open door and a fallen boulder in the hall of the great columns (`0x2C`).
 - **3D maps: rock has upright sides** in its own paint where dark slats leaned, and no squares lie in the sand (`0x59` `0x5B` `0x67`). The giant insect's horns stand.
 - **3D maps: clouds of spells and bursts hang in one piece**; one half of them lay on the ground.
-- **3D maps: the river's caves and the well have walls all round** (`0x4B` `0x6D`): upright, in the paint of the northern wall, and nobody is hidden behind the southern one.
+- **3D maps: the river's caves, the five small caves and the well have walls all round** (`0x4B` `0x35` `0x6D`): upright, in the paint of the northern wall, and nobody is hidden behind the southern one.
 - **3D maps: the autumn coast, second look.** Columns no longer cover who walks behind them (`0x1C`), tree crowns are nearly as wide as drawn and no box of leaves stands at the border (`0x05` `0x1C`), the western bank has one closed edge and a hidden bridge leaves plain
   water (`0x07`), the pit beside the pyramid has a clean side (`0x06`), and the broken pillar's stump in the arena no longer burns as a block (`0x1D`).
 - **3D maps: a torch in the oglin tunnel** (`0x4B`). The Boy carries a flickering, warm light that shows about as much of the floor as the bright circle of the 2D picture; before, a lamp lit nearly all of it. Numbers, loot and enemies stay readable in the dark.
