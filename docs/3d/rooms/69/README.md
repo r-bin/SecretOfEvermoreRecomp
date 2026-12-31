@@ -4,7 +4,7 @@ A hill of grey rock in steps, with tunnels and ledges, rises in the north above 
 
 **Shape.** Many levels, 48 to 96 apart, each a ledge in front of the next.
 
-**Look out for.** Every cliff is as tall as it is painted, upright and flat on top. The mouths of the tunnels are level with the floor before them.
+**Look out for.** Every cliff is as tall as it is painted, upright and flat on top. The mouths of the tunnels are level with the floor before them. The eight plates are flat stones in the floor; their tiles change when they are found and used, and what stands behind them keeps its shape (the bank of roots at 448..512,416..528 is described for that reason).
 
 <!-- facts: written from room.json by tools/renderer/rooms/pages.mts -->
 | | |

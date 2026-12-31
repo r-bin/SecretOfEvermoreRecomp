@@ -2,7 +2,7 @@
   "says": "Caves along an underground river",
   "biome": "cave",
   "tags": ["several","water","maze"],
-  "walls": [96],
+  "walls": [64],
   "floors": [0],
   "widgets": [
     {"what":"clay jar","at":[[912,64,32,32]]}

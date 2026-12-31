@@ -17,6 +17,9 @@
  *                 eight facings at 2*facing, bit 6 four at $90:815B[facing]; $90:8124), facing +$22;
  *                 its script's first set-sprite command (0x22..0x2B: bank = cmd + $A8) is the frame
  *                 (everscript-vscode maps/character-animation.ts, resolveCharacterSprite)
+ *   a body of parts  its record's +$07 bit 0 (two characters: records 105, 106); entity +$86 is one of ten lists of $82 bytes at $58AF: +2 how many,
+ *                 from +4 on 14 bytes each: sprite (24-bit), depth, two countdowns, x and y as 8.8 (the high bytes are what is drawn). $8F:C86C draws them,
+ *                 each into its own place by depth, at the body's x and y less its height (everscript-vscode docs/entities/animation_script.md, Segmented bodies)
  */
 #include "soe_memory_sprites.h"
 
@@ -49,6 +52,25 @@ int SoeSpriteDepth(uint32_t e, uint8_t *priority)
     int front = own_plane != tile_plane ? own_plane < tile_plane : (cw & 0x1000) != 0;
     *priority = front ? 3 : 2;
     return 1;
+}
+
+int SoeSpritePartsOf(uint32_t e, SoeSpritePart *part)
+{
+    enum { kLists = 0x58AF, kListSize = 0x82, kListsEnd = kLists + 10 * kListSize, kFirst = 4, kStride = 14 };
+    const uint16_t record = W(e + 0x60);
+    const uint32_t list = W(e + 0x86);
+    if (record < 0x8000 || !(RomU8(0x8E0000u + record + 7) & 1) || list < kLists || list >= kListsEnd || (list - kLists) % kListSize) return 0;
+    int n = 0;
+    const int count = W(list + 2);
+    for (int i = 0; i < count && i < kSoeSpriteParts; i++) {
+        const uint32_t at = list + kFirst + kStride * (uint32_t)i;
+        const SoeSpritePart one = { W(at) | (uint32_t)g_ram[at + 2] << 16, (int8_t)g_ram[at + 7], (int8_t)g_ram[at + 9], (int8_t)g_ram[at + 3] };
+        if ((one.sprite >> 16) < 0xC0) continue;
+        int k = n++;
+        for (; k > 0 && part[k - 1].depth < one.depth; k--) part[k] = part[k - 1];
+        part[k] = one;
+    }
+    return n;
 }
 
 /* +$10: $0200 asleep, $0008 he stays so ($8F:C3A9 skips him; docs/widescreen/enemies.md). A script holds on to raptors like that to count the dead. */

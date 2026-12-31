@@ -57,7 +57,7 @@ What a biome and a tag ask for: [biomes.md](../biomes.md). The room as one pictu
 | [`2A`](2a/README.md) | Temple ruins: a hall with four towers in pits | indoor | hall columns stairs storeys pit | 144 48 8 | 0 16 |
 | [`2B`](2b/README.md) | The temple’s front | town | stairs columns storeys | 128 45 | 0 16 32 48 64 |
 | [`2C`](2c/README.md) | Temple ruins: the hall of four great columns | indoor | hall columns | 128 | 0 |
-| [`2D`](2d/README.md) | Temple ruins: the great maze | indoor | maze columns stairs storeys pit | 138 294 | 52 80 |
+| [`2D`](2d/README.md) | Temple ruins: the great maze | indoor | maze columns stairs storeys pit | 64 98 116 130 142 210 236 245 254 263 | 52 78 |
 | [`2E`](2e/README.md) | A cave with a stone face | cave |  | 94 | 0 |
 | [`2F`](2f/README.md) | A camp at a river in autumn | forest | water cliffs canopy bridge camp | 96 | 0 |
 | [`30`](30/README.md) | Three caves and two cabins | cave | several | 96 64 | 0 |
@@ -87,13 +87,13 @@ What a biome and a tag ask for: [biomes.md](../biomes.md). The room as one pictu
 | [`48`](48/README.md) | Under the dome: walkways on legs | scaffold | storeys bridge machines water | 128 176 152 | 0 128 |
 | [`49`](49/README.md) | Station: the scrap yard | indoor | hall machines beam dark | 112 | 0 |
 | [`4A`](4a/README.md) | Station: the arena of pipes | indoor | hall machines boss pipes dark | 94 | 0 |
-| [`4B`](4b/README.md) | Caves along an underground river | cave | several water maze | 96 | 0 |
+| [`4B`](4b/README.md) | Caves along an underground river | cave | several water maze | 64 | 0 |
 | [`4C`](4c/README.md) | The gate court with six stone beasts | town | water columns | 124 71 | 0 -12 |
 | [`4D`](4d/README.md) | The throne room | indoor | hall stairs columns parallax | 120 136 | 0 24 |
 | [`4E`](4e/README.md) | A long lane in the town | town |  | 92 | 0 |
 | [`4F`](4f/README.md) | A ledge above the beach | coast | cliffs water storeys cave | 96 192 | 0 96 |
 | [`50`](50/README.md) | The sky the Boy and the Dog fly through | picture | scene parallax |  |  |
-| [`51`](51/README.md) | Inside nine huts | indoor | several hut | 76 | 0 |
+| [`51`](51/README.md) | Inside nine huts | indoor | several hut | 64 | 0 |
 | [`52`](52/README.md) | Snow mountains with a crater | picture | scene cliffs lava parallax | 60 | 0 |
 | [`53`](53/README.md) | A river that carries a boat to its fall | picture | scene water cliffs | 66 | 0 -80 |
 | [`54`](54/README.md) | Station: two halls with podiums | indoor | hall several stairs storeys machines pipes beam | 72 98 | 0 28 |

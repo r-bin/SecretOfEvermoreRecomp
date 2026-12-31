@@ -57,7 +57,7 @@ The owner drew these; the full list with places is [owner-rules.md](../../../doc
 ## Traps
 
 - **A room of cliffs** (light tops, dark fronts) is not drawn by hand: `tools/renderer/rooms/cliffs.mts` reads it off the paint, see [faces.md](../../../docs/renderer/faces.md#cliffs).
-- **Never edit a `shape.json` that has a generator beside it** (`0x02` `0x03` `0x0A` `0x14` `0x16` `0x17` `0x19` `0x1A` `0x25` `0x31` `0x32` `0x48` `0x52` `0x59` `0x5A` `0x5B` `0x5D` `0x67` `0x68` `0x69`): a program writes it. Change the program, run it, then the tables.
+- **Never edit a `shape.json` that has a generator beside it** (`ls out/renderer/rooms/*/gen.mts`, about half of all rooms by now): a program writes it. Change the program, run it, then the tables.
   Others write only their part of it and may run again at any time: `out/renderer/rooms/townwall.mts` (the buttresses and gates of `0x08` `0x0A` `0x0B` `0x3A` `0x4C` `0x4E` `0x62`; run it after any of these rooms' own programs; with a room as argument it writes that room only; the side walls that stand upright come from `out/renderer/rooms/uprightwall.mts`, also for `4c/court.mts`), the `mk*.mjs` scripts in `out/renderer/rooms/` (`0x39` `0x4E` `0x62` `0x6E` `0x70` `0x7B` `0x7C`), and in the rooms' folders `06/pyramid.mts`, `08/bodies.mts`, `0b/palace.mts`, `1c/balcony.mts`, `4c/jets.mts`, `4c/court.mts`, `62/wagons.mts`.
 - **When only `shape.json` (or its generator) changed, run `shapes.mts` alone** — skip `tiles.mts` unless `things.json` changed, or it pulls in unrelated newly described rooms.
 - **Regenerating the tables without all descriptions deletes rooms** from the game. `status` must list every room the progress page lists.

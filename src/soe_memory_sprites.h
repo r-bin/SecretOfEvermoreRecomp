@@ -20,6 +20,11 @@ int SoeSpriteDots(uint32_t sprite, uint8_t palette_slot, uint8_t *dot, int *x, i
 int SoeSpriteDepth(uint32_t entity, uint8_t *priority);
 /* Whether the entity, asleep, never wakes again: an enemy who has burst and whom a script still counts. His sprite is the last ring of smoke. */
 int SoeSpriteOver(uint32_t entity);
+/* A body made of parts (the bog's tar beast, the swamp's boss): each part a sprite of its own, x and y from where the body's own sprite would be drawn, the front one
+ * first. How many; 0: an ordinary character. */
+enum { kSoeSpriteParts = 9 };
+typedef struct SoeSpritePart { uint32_t sprite; int8_t x, y, depth; } SoeSpritePart;
+int SoeSpritePartsOf(uint32_t entity, SoeSpritePart *part);
 /* What a character (its record in bank $8E) stands as at `facing`, 0 unknown. */
 uint32_t SoeSpriteStanding(uint16_t record, int facing);
 /* The entity's sprite now: its own, or as it would stand while the game never animated it. */

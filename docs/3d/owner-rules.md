@@ -165,6 +165,15 @@ What the owner asked of every room when the polish round began ([polish.md](poli
 | Thickets as walls of leaves are the right idea, in the swamp they still look cheap: single torn sheets, one behind the other, with nothing between (2026-12-30) | swamp thickets |
 | **A mirror image in water** hangs together: it begins where the thing touches the water, or as far below the water as a bridge is above it, and nobody lacks his feet in it (2026-12-30, the bridges of the swamp) | [water.md](../renderer/water.md) |
 | `0x27` (2026-12-30): that bones stick out is good, but none of them floats. The great skull in the north is a body, flat on top, where the alchemist walks over it | `0x27` |
+| The great insect is a body one walks into (`0x18` `0x67`, 2026-12-31): its eyes and its mouth are windows, with no complex mesh; its teeth point a little outwards and towards each other. Its legs are closed at the bottom, and nobody clips through them | `0x18`, `0x67` |
+| The slide is 3D, and the snake of bones lies on the floor, not beneath it (2026-12-31) | `0x16`, `0x17` |
+| Plates in the floor are flat plates: they do not bend the mesh behind them (2026-12-31) | `0x69` |
+| **A way in is seen at least as well as in 2D** (2026-12-31): no thicket before the entrance to `0x26`; the hidden way in the volcano can be found, and the room behind it lies on the level of its entrance | `0x25`, `0x3C` |
+| A large flower of the swamp pops out like a sprite (2026-12-31) | `0x65` `0x66` `0x01` |
+| The great stump stands in the middle of its platform: the platform was built round it (2026-12-31) | `0x65` |
+| **The palace is one house with an upper storey**, not two fronts, one behind the other (2026-12-31) | `0x0B` |
+| The triangles that support the town wall are slim: no deeper than the one stone they are drawn with (2026-12-31) | `0x0A`, the town wall's rooms |
+| At a crossing of two ways nobody is cut by an edge or a front: he is before it or in it (2026-12-31, the volcano; perhaps every crossing) | [tunnels.md](tunnels.md) |
 | Pillars are bodies, what decorates them is a flat plane before them | `0x1C`, `0x2B`, panels |
 | Walls look alike from all sides | `0x0C` |
 | The ravine `0x4F` is deep and steep; the holes in `0x2F` are cuts of 90°; its dry grass stands up flat | [terraces.md](../renderer/terraces.md), [props.md](../renderer/props.md) |
@@ -208,6 +217,7 @@ What the owner asked of every room when the polish round began ([polish.md](poli
 | Snow lies only where it can stay: not on walls, not at anything that burns or smokes, but on top of palms; everybody leaves footprints in it (2026-12-25) | *Snow that lies* in [weather.md](../renderer/weather.md) |
 | The picture must not look flat (2026-12-25) | *Relief* in [light.md](../renderer/light.md) |
 | Sand is a simulation too | *Sand* in [weather.md](../renderer/weather.md) |
+| What the swamp's boss spits glows, and so do the lantern enemies: they are a kind of fire (2026-12-31) | *Where the lights are*, the same |
 | The teleporter's animation glows | *Where the lights are* in [light.md](../renderer/light.md) |
 | In the Oglin tunnel `0x4B` the Boy has the light of a torch; it shows roughly as much of the floor as the bright circle of 2D (2026-12-31; before: "a little more" than that) | *Torch in the dark*, the same |
 
@@ -263,7 +273,7 @@ What the owner asked of every room when the polish round began ([polish.md](poli
 | For every tile it is written down what it is, what of, what for, which whole it belongs to and how it stands in 3D: an even wall is 90°, a half pipe a half pipe (2026-12-30) | [tiles/](tiles/README.md) |
 | What tiles there are is asked of the map editor, not collected again (2026-12-30) | `tools/renderer/tiles/facts.mts` |
 | Old and new mansion fronts (`0x02`/`0x03`) share one mesh, walkable porches, extended fence walls without gaps, 3D balcony railing in front of the player, overhead canopy trees, and non-smoking orb (2026-12-29) | `out/renderer/rooms/mansion.mts`, `gate.mts`, `src/soe_maps3d_rough.inc` |
-| Hut collision and 3D southern cutaway wall match strictly outside walkable floor and cover the Boy at the bottom edge; window glow fades softly, brightens the room, and lets actors/tables cast shadows without square fire-bowl shadows (2026-12-29); since 2026-12-31 the southern wall is as high as the others and stands further south, by the rule for all rooms | `src/soe_maps3d_interior.c`, `src/soe_maps3d.c`, `src/soe_maps3d_light.c`, `0x51` `kRoughHall` |
+| Hut collision and 3D southern cutaway wall match strictly outside walkable floor and cover the Boy at the bottom edge; window glow fades softly, brightens the room, and lets actors/tables cast shadows without square fire-bowl shadows (2026-12-29); since 2026-12-31 the southern wall is as high as the others and stands further south, by the rule for all rooms | `src/soe_maps3d_interior.c`, `src/soe_maps3d.c`, `src/soe_maps3d_light.c`, `out/renderer/rooms/51/gen.mts` |
 | Fire Eyes' Village (`0x25`): four earth tiers (`0`/`32`/`48`/`80`), marked vertical ramps and front-bank horizontal ramp H1, pure dirt/plants without artificial walls, canopy removed from ground level instead of doubled (2026-12-29) | `src/soe_maps3d_rough.inc`, `src/soe_maps3d_tiles.c`, `src/soe_maps3d_world.c`, `out/renderer/rooms/25/gen.mts` |
 | Keep a picture of every step, faults too | `out/renderer/archive/`, never in git |
 | While the maps are worked on, no weather and no mode that has nothing to do with them (2026-12-26) | `QUIET` in `tools/renderer/lab.mts`; God mode stays, it puts the Boy anywhere |

@@ -8,9 +8,13 @@
 { 0x78, kRoughTall, 0, 0, 0, 0, 160 },
 { 0x15, kRoughSparks, 0, 0, 0, 0, 0 },   /* a test map of the game's makers: marks on a flat floor */
 { 0x18, kRoughTall, 0, 0, 0, 0, 144 },   /* the cave's wall: its foot is the row where the web begins. The insect and its legs are bodies of their own (shape.json) */
-{ 0x18, kRoughFace, 0, 0, 384, 144, 0 },
+{ 0x18, kRoughFace, 0, 0, 384, 32, 0 },
+{ 0x18, kRoughFace, 0, 32, 128, 144, 0 },   /* not where the boss sits: its ribs and its mouth are animated tiles, and the cells such a line names are never read again (it tore along row 144) */
+{ 0x18, kRoughFace, 256, 32, 384, 144, 0 },
 { 0x18, kRoughFlat, 0, 144, 384, 512, 0 },   /* the floor with its fringed edges */
 { 0x18, kRoughSparks, 0, 144, 384, 512, 0 },   /* and the pods on it no boulders */
+{ 0x18, kRoughWindow, 87, 52, 127, 87, 1080 },   /* the insect's eyes, seen from inside: one looks out at the day, whose light is white. They reach ten dots further to the middle: there the light would lie on the flanks of the boss */
+{ 0x18, kRoughWindow, 257, 52, 297, 87, 1080 },
 { 0x19, kRoughTall, 0, 0, 0, 0, 24 },   /* hedges */
 { 0x19, kRoughDrop, 0, 0, 176, 480, 72 },   /* the maze lies on a rock: its sides fall away, */
 { 0x19, kRoughDrop, 0, 556, 176, 1056, 72 },
@@ -442,8 +446,6 @@
 { 0x19, kRoughCard, 408, 400, 468, 503, 24, 1 << 4 },
 { 0x19, kRoughBlock, 720, 576, 800, 624, 24 },
 { 0x19, kRoughCard, 732, 496, 788, 599, 24, 1 << 5 },
-{ 0x2D, kRoughCard, 288, 1264, 306, 1328, 0, 1 << 6 | 1 << 7 },   /* a warrior beside the passage, */
-{ 0x2D, kRoughCard, 1360, 1200, 1392, 1264, 0, 1 << 3 },   /* a woman behind the balustrade */
 { 0x37, kRoughCard, 176, 912, 208, 969, 0, 1 << 6 },   /* prisoners under the planks */
 { 0x37, kRoughCard, 224, 912, 256, 969, 0, 1 << 6 },
 { 0x37, kRoughCard, 800, 1296, 832, 1354, 0, 1 << 6 },
@@ -1191,8 +1193,6 @@
 { 0x45, kRoughPost, 224, 432, 256, 448, 532 },
 { 0x45, kRoughFace, 160, 240, 224, 304, 0 },   /* the foot of the throne is one front: its emblem was buried in it */
 { 0x4C, kRoughSide, 72, 40, 104, 104, 0 },   /* the masonry beside the gate: the sides of the walls along the court */
-{ 0x51, kRoughSide, 148, 56, 196, 100, 0 },   /* the hut's wall; further east a ninth of it is black */
-{ 0x2D, kRoughSide, 1456, 1084, 1520, 1148, 0 },   /* dark masonry, not the green of the pillars */
 /* Black between and round the rooms is stone here too; the depth is that of the tallest wall that faces us. */
 { 0x0E, kRoughHall, 0, 0, 0, 0, 160 },
 { 0x10, kRoughHall, 0, 0, 0, 0, 176 },
@@ -1225,7 +1225,6 @@
 { 0x4A, kRoughFlat, 32, 380, 288, 448, 0 },   /* the coils, bends and tanks beside the stairs in the south lie as in the flat picture */
 { 0x4B, kRoughHall, 0, 0, 0, 0, 96 },
 { 0x4B, kRoughSide, 336, 1184, 392, 1228, 0 },   /* what the rock is made of at its sides: its finest front. They were flat striped boards */
-{ 0x51, kRoughHall, 0, 0, 0, 0, 76 },    /* as cloths their walls stepped down with a pale plank at every step; southern walls stay full height */
 { 0x5E, kRoughHall, 0, 0, 0, 0, 96 },
 { 0x5F, kRoughFlat, 0, 0, 848, 16, 0 },
 { 0x5F, kRoughSparks, 0, 16, 848, 896, 0 },   /* the dark maze: all that is painted is floor, and its walls are found by touch. As a hall they shone in the lamp, and they hid people */
@@ -1333,27 +1332,6 @@
 { 0x29, kRoughCard, 544, 0, 560, 103, 1, 1 << 1 | 1 << 7 },
 { 0x29, kRoughCard, 240, 288, 272, 312, 0, 1 << 7 },   /* and they stand before it */
 { 0x29, kRoughCard, 400, 288, 432, 312, 0, 1 << 7 },
-{ 0x2D, kRoughBlock, 912, 976, 960, 1072, 68 },   /* the block with a statue before it */
-{ 0x2D, kRoughBlock, 384, 1200, 512, 1328, 104 },   /* two niches with torches and skulls, each one upright front: they lay deeper than the beam over them, so the hall's wall stood before them */
-{ 0x2D, kRoughBlock, 640, 1200, 768, 1328, 104 },
-{ 0x2D, kRoughCard, 352, 1360, 384, 1392, 28, 1 << 3 | 1 << 7 },   /* heads of columns at the southern rim: the floor goes on behind them, it had black squares */
-{ 0x2D, kRoughCard, 512, 1360, 544, 1392, 28, 1 << 3 | 1 << 7 },
-{ 0x2D, kRoughCard, 608, 1360, 640, 1392, 28, 1 << 3 | 1 << 7 },
-{ 0x2D, kRoughCard, 768, 1360, 832, 1392, 28, 1 << 3 | 1 << 7 },
-{ 0x2D, kRoughCard, 992, 1360, 1024, 1392, 28, 1 << 3 | 1 << 7 },
-{ 0x2D, kRoughCard, 352, 1152, 384, 1184, 28, 1 << 3 | 1 << 7 },
-{ 0x2D, kRoughCard, 512, 1152, 544, 1184, 28, 1 << 3 | 1 << 7 },
-{ 0x2D, kRoughCard, 608, 1152, 640, 1184, 28, 1 << 3 | 1 << 7 },
-{ 0x2D, kRoughCard, 768, 1152, 800, 1184, 28, 1 << 3 | 1 << 7 },
-{ 0x2D, kRoughCard, 96, 1392, 128, 1424, 28, 1 << 3 | 1 << 7 },
-{ 0x2D, kRoughCard, 176, 1392, 208, 1424, 28, 1 << 3 | 1 << 7 },
-{ 0x2D, kRoughCard, 256, 1392, 288, 1424, 28, 1 << 3 | 1 << 7 },
-{ 0x2D, kRoughFlat, 336, 1392, 1040, 1536, 34 },   /* the black south of the hall is level with its floor: striped patches hung under the heads */
-{ 0x2D, kRoughFlat, 80, 1424, 304, 1536, 52 },
-{ 0x2D, kRoughFlat, 1312, 1392, 1520, 1536, 0 },
-{ 0x2D, kRoughFlat, 1520, 1392, 1600, 1536, 34 },
-{ 0x2D, kRoughBlock, 384, 736, 512, 864, 104 },   /* the same niches further north */
-{ 0x2D, kRoughBlock, 640, 736, 768, 864, 104 },
 { 0x2E, kRoughFlat, 64, 96, 128, 144, 0 },   /* the bed of embers lies on the floor: it leaned like a wall and lit one wedge with a hard edge */
 { 0x2F, kRoughFlat, 288, 176, 304, 192, 0 },   /* smooth bank behind west awning corner (42 px jump) */
 { 0x2F, kRoughFlat, 672, 80, 704, 176, 0 },   /* smooth east river bank below and above the bridge */

@@ -4,7 +4,7 @@ A village of round straw huts on the slope of a hill, with fire pits between the
 
 **Shape.** Levels where the huts stand, ramps where steps are painted, cliffs and no hills between them.
 
-**Look out for.** All huts are the same uneven cylinder with a cone on top and stand free; who goes behind one is hidden. Palms are one thing. The fire pits lie in the ground.
+**Look out for.** All huts are the same uneven cylinder with a cone on top and stand free; who goes behind one is hidden. Palms are one thing. The fire pits lie in the ground. Behind four huts a bank of roots goes on where the roof hides it: one sheet from its drawn rim to one foot line, never pieces with a foot each. The way in the west (24,376) stays open below the leaves.
 
 <!-- facts: written from room.json by tools/renderer/rooms/pages.mts -->
 | | |

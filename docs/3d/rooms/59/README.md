@@ -6,6 +6,7 @@ Pale sand between towers of grey rock. A stone path runs above the sand from cav
 
 **Look out for.** All cliffs are upright, flat on top and equally high, each rock a closed body; the pillars in the sand stand alone. Where one walks north of a rock its back is a slope from the line where one stops, elsewhere it is upright.
 The arch is flat on top and level with the plateau. The sand goes on below the path’s edges. The dry weeds stand up; pebbles, skulls and ribs lie on the sand.
+The nineteen pits (objects 3 to 21) open from a dent to an oval of 43 by 17 dots: always the whole oval, and no piece of one anywhere else on the sand. Open they are shallow funnels, their rim level with the sand; whoever steps in sinks as in 2D.
 
 <!-- facts: written from room.json by tools/renderer/rooms/pages.mts -->
 | | |

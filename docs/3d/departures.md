@@ -138,6 +138,25 @@ wished by the owner on 2026-12-30. Who adds something that 2D does not show writ
 | `0x3F` | The side walls are columns like those of the northern wall, one behind the other, and the crust, the lava and five pipes go on between them | Added | the drawing has only a slanting strip there; laid flat it was streaks |
 | `0x3F` | Outside the map lies black at the walls' height | Added | 2D shows nothing there |
 | `0x3F` | The burst beside the head hangs in the air before the shoulder | Replaced | in 2D it is painted over it; on the ground the shoulder hid it |
+| `0x51` | The side walls go on south beside the dark floor, and a southern wall of hide stands 64 south of the rim, seen only when tilted | Added | 2D draws neither: a hut is a round room, all walls alike |
+| `0x51` | Whoever stands at the southern rim or at the sides is whole; the wall is 64 high at its two ends, too | Replaced | 2D cuts him with the black before the rim, and the drawing stops about 12 rows lower at the ends |
+| `0x2C` `0x2D` | The great columns are round bodies 70 high that taper and lean back 70 | Replaced | as wide as drawn, and nobody beside them is hidden whom 2D shows |
+| `0x2C` | The way in runs on west of the door; the rock above 128 lies on the corners' tops; the boulder has a back | Added | the hidden part of what is drawn |
+| `0x2D` | Every hall has a southern wall 64 high (48 or 55 where the drawing folds); terrace walls are 10 deep, the pier 16; the fronts stand back under a cornice that hangs over | Added | 2D shows the northern walls only |
+| `0x2D` | Nine levels at 199 190 181 172 162 146 78 52 34, three of them drawn at 226 208 190; the heads at the southern rim are capitals on the wall's top | Replaced | stairs join them, and the walls between are of one height |
+| `0x4B` | Rims that slant or run north to south stand up to 9 further out where he walks | Replaced | he is 18 wide, and on the drawn line the rim hid half of him |
+| `0x4B` | Thin tips of rock at the walls' feet are low stones with a back nobody sees | Replaced | as high as the wall they were spikes, and he is stopped by a triangle there |
+| `0x4B` | The fronts of the narrow piers are 64 high like all others, drawn 47; the southern walls stand up to 20 back under the edge of the black | Replaced | the wall is of one height, and its inner sides showed as lit wedges |
+| `0x4B` | Rims beyond leaning rock at 1264,720, 1488,656 and 112,128 lie at the wall's edge; the scrap of a nook at 1216,512 is left out | Replaced | the walls are upright, and they floated in the black |
+| `0x18` | The eyes and the mouth are openings with a white plane behind them; the teeth lean out by up to 6 and towards each other | Replaced | owner: they are windows, seen from inside |
+| `0x18` | The cocoon is a round body in front of the mouth; behind the red insect it is black | Added | the hidden part of what is drawn |
+| `0x18` | The red insect takes less of the lamps' light than the room | Changed | it is drawn lit already |
+| `0x18` | The light of the eyes begins ten dots further out than the drawn openings | Changed | it lay on the red insect's flanks |
+| `0x59` | An open sand pit is a shallow funnel, about 10 deep | Added | 2D paints only its shade |
+| `0x52` | Beside the second mountain (wide picture) the squares of rock of the lower layer are sky | Replaced | 2D hides them behind the flank |
+| `0x25` | The way in the west goes on as earth below the leaves to the map's edge, and the leaves hang 26 above the ground there and round the gourd 432,208 | Added | with depth the leaves hid the way more than in 2D |
+| `0x25` | The banks behind the huts 344,240, 192,352 and 880,540 are whole, also where 2D shows the roof before them | Added | with depth the roofs stand lower and one sees behind them |
+| `0x01` | The lantern enemies and what the swamp's boss spits give light | Added | owner: they are a kind of fire |
 | Swamp | A bridge's shadow is stripes the light throws, not the painted band; the water shows the bridge from below | Changed | owner: shadows should be dynamic, and stripes |
 | Jungle, swamp, dark wood | The tiny flowers in the grass stir in the wind, make way and lie flat for a while when trodden on | Added | owner: decoration that answers |
 | Halls, huts, caves | Side walls and southern walls, with the paint of the wall one sees; black above the walls, up to the ceiling | Added | 2D never shows them; [halls.md](../renderer/halls.md) |

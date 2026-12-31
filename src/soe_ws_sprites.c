@@ -132,7 +132,10 @@ static void SnapshotEntity(Snapshot *s, uint32_t e, uint8_t asleep)
     if (record >= 0x8000 && W(e + 0x2A) && (W(e + 0x10) & 0x0100) && !(hide & 0x8000) && W(e + 0x06))
         SeeSprite(record, main);
     if (!(hide & 0x4000)) Add(s, shadow, x, y, slot, priority, y - 1, 0, asleep);
-    if (!(hide & 0x8000)) Add(s, main, x, y - (z >> 4), slot, priority, y, 0, asleep);
+    SoeSpritePart part[kSoeSpriteParts];
+    const int parts = SoeSpritePartsOf(e, part);
+    for (int i = 0; i < parts && !(hide & 0x8000); i++) Add(s, part[i].sprite, x + part[i].x, y - (z >> 4) + part[i].y, slot, priority, y + part[i].depth, 0, asleep);
+    if (!parts && !(hide & 0x8000)) Add(s, main, x, y - (z >> 4), slot, priority, y, 0, asleep);
 }
 
 /* Spawn records with a count left, as ghosts at their points. */

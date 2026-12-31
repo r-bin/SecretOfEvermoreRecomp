@@ -16,6 +16,7 @@ picture goes on there, and people, boats and enemies were cut off at an invisibl
 | The game shows a part of him | the rest too, in his colours, beyond all four borders |
 | The game shows only some of his pieces because its room for sprites or for new tiles was full (3D maps) | all of them |
 | He is awake, and wholly outside the 4:3 picture | in his colours |
+| His body is made of several parts (the swamp's boss, the skulls in the tar) | every part, the nearer one before the farther |
 | He is in memory, but inactive: the game has put him to sleep because the camera is far away | the option *Inactive characters*: greyscale (default), colour, not shown |
 | He has burst, and a script still counts him (the raptors of `0x5C`): the game holds his last frame, a ring of smoke, and never wakes him (`+$10` `$0208`) | not at all |
 | He stands outside the room, in the black, or waits in the map's first corner until a scene needs him (3D maps) | not at all |
@@ -34,6 +35,10 @@ dark silhouettes of enemies still to spawn stay with Widescreen's option. In the
 `src/soe_ws_sprites.c` puts such pictures into the margins of the flat picture. `src/soe_maps3d.c` keeps the PPU's sprites as a picture anyway, to stand each
 one up on its own feet; that picture is now 384 dots wider on either side and 96 and 64 higher above and below, and `ReadBeyond` fills it from
 memory. So those outside stand in the 3D world like everybody else, with a shadow, a mirror picture in water, and walls before them.
+
+A body of several parts has bit 0 of `+$07` in its record and a list of up to nine parts, each with a sprite, a place and a depth of its own; the entity's own sprite is only one of them.
+`SoeSpritePartsOf` reads the list (its header says where it lies). Where a nearer sprite covers a farther one beyond the 4:3 picture, the covered dots are remembered (`Cover`), so what flies
+out of a mouth leaves no hole in it when the room stands them apart.
 
 A sprite of memory and the picture on screen are a frame apart: both use the positions of the frame before
 ([../widescreen/progress.md](../widescreen/progress.md)).

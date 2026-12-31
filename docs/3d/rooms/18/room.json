@@ -6,7 +6,8 @@
   "floors": [0],
   "widgets": [
     {"what":"great insect","at":[[128,32,128,176]]},
-    {"what":"leg of the insect","at":[[0,176,80,96],[32,128,80,96],[64,112,80,96],[304,176,80,96],[272,128,80,96],[240,112,80,96]]}
+    {"what":"leg of the insect","at":[[0,176,80,96],[32,128,80,96],[64,112,80,96],[304,176,80,96],[272,128,80,96],[240,112,80,96]]},
+    {"what":"cocoon in the mouth, once the insect is dead","at":[[176,96,32,48]]}
   ],
   "decoration": [
     {"what":"patterns of the web"}

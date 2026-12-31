@@ -16,6 +16,14 @@ One section per release, newest first; the release page shows it. `VERSION` name
 - **3D maps: one shadow for whoever flies or leaps**, where the game draws it, instead of a second one beside him.
 - **3D maps: a desert without odd shadows.** The dark bars west of the temples and the brown fields painted round them are gone (`0x1B`); sand in six more rooms has only the shadows the light throws.
 - **3D maps and Whole sprites: whoever is gone is gone.** An enemy who has burst leaves no ring of smoke behind (`0x5C`), and the Dog no longer waits in the mansion’s glass roof at the end of the first scene (`0x03`). The doves stay on the gate’s column (`0x02`).
+- **3D maps: inside the village’s huts** the wall goes round in one piece of hide, with black outside instead of posts and gaps (`0x51`).
+- **3D maps: two halls of the temple ruins.** The great columns are round and hide nobody whom 2D shows (`0x2C`); in the maze every hall has upright walls on all sides, its columns, gates and parapets are whole (`0x2D`).
+- **3D maps: the caves along the underground river** have walls of one height, without spikes, ledges and lit wedges in the black (`0x4B`).
+- **Whole sprites and 3D maps: bodies made of several parts are whole**, also beyond the old 4:3 picture: the swamp's boss and the skulls in the tar. In the 3D maps his tiles stay in order, and what he spits and the lantern enemies glow and light the
+  ground (`0x01` `0x65` `0x66`).
+- **3D maps: the great insect's lair** (`0x18`): the boss no longer tears along a line when it moves, the insect's eyes and mouth look out at the day, its teeth lean towards each other, and the cocoon is one body.
+- **3D maps: the volcano's summit** (`0x52`) stands where 2D shows it, with sky beside it, and the whirls in the desert (`0x59`) are whole funnels.
+- **3D maps: the village** (`0x25`): one sees the way in from the west again, and the banks behind the huts are whole. The plates in the floor of the rock temple (`0x69`) no longer bend what lies behind them.
 - **3D maps: the village and the pipe creature’s cave.** The bank behind the village’s hut is whole (`0x25`); the cave’s side walls are columns like the northern wall’s, with black outside (`0x3F`).
 - **3D maps: side walls that are walls.** In the volcano's caves, in two courts of the castle and in the inn's store the walls in the east, west and south stand upright, are as high as the one in the north and have its rock or bricks instead of streaks, and their
   corners are closed (`0x3E` `0x3B` `0x3C` `0x3F` `0x1E` `0x3A` `0x08` `0x0C`). So are the caves with the stone face, with the pyramids and with the cabins (`0x2E` `0x64` `0x30`), and the inside of the hut is as high in the south as in the north, its walls end in the dark, and straw lies below the hide (`0x34`).

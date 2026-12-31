@@ -351,7 +351,7 @@ static void DebugKeys(unsigned number)
 /* ---- what this frame is drawn with ------------------------------------------------------------ */
 
 /* Someone who has sprites: feet and height in room pixels, the sprite records of the body and the shadow. */
-typedef struct Owner { int16_t x, y, z; uint32_t body, shadow; int shot, plane, stand_in; uint32_t id; uint8_t palette, priority, hides, asleep; } Owner;
+typedef struct Owner { int16_t x, y, z; uint32_t body, shadow; int shot, plane, stand_in; uint32_t id; uint8_t palette, priority, hides, asleep, burns, parts; SoeSpritePart part[kSoeSpriteParts]; } Owner;
 /* shot: projectile slot + 1; plane: the collision plane it is on, -1 none; stand_in: nobody, a script plays an effect on it. What whole sprites
  * need (soe_whole_sprites.h): the palette slot, the OBJ priority (0: the game does not draw it there), hides: 1 the body, 2 the shadow; asleep: 1 too far away for the game to move it, 2 held back until
  * the 4:3 view has room for it (soe_ws_alive.h) */
@@ -410,7 +410,9 @@ static int Completes(void) { return SoeWholeSprites() || Distance() > 0; }
 
 /* An entity: +$06 body, +$09 shadow (24-bit), +$18 its collision plane (bits 4 and 5), +$1A/+$1C x, y, +$1E height in 1/16 pixels,
  * +$60 its character record in bank $8E. */
-enum { kStandInRecord = 0xB678 + 25 * 74 };   /* the character without a body: teleporters, sparks */
+enum { kRecords = 0xB678, kRecordSize = 74, kStandInRecord = kRecords + 25 * kRecordSize };   /* the character without a body: teleporters, sparks */
+/* A flame that is somebody: the two will-o'-the-wisps. The swamp's boss spits them, too. */
+static int Burns(uint32_t e) { return W(e + 0x60) == kRecords + 0x35 * kRecordSize || W(e + 0x60) == kRecords + 0x56 * kRecordSize; }
 static void AddEntity(Owners *o, uint32_t e, int asleep)
 {
     uint8_t priority = 0;
@@ -418,7 +420,8 @@ static void AddEntity(Owners *o, uint32_t e, int asleep)
     if (Completes() && !SoeSpriteDepth(e, &priority)) priority = 0;
     if (Completes() && SoeAliveHeld((uint16_t)e)) asleep = 2;
     o->o[o->count++] = (Owner){ (int16_t)W(e + 0x1A), (int16_t)W(e + 0x1C), (int16_t)((int16_t)W(e + 0x1E) >> 4), asleep ? SoeSpriteOf(e) : Long(e + 0x06), Long(e + 0x09), 0, W(e + 0x18) >> 4 & 3,
-                                W(e + 0x60) == kStandInRecord, e, g_ram[e + 0x0C], priority, (uint8_t)(g_ram[e + 0x13] >> 7 | (g_ram[e + 0x13] >> 5 & 2)), (uint8_t)asleep };
+                                W(e + 0x60) == kStandInRecord, e, g_ram[e + 0x0C], priority, (uint8_t)(g_ram[e + 0x13] >> 7 | (g_ram[e + 0x13] >> 5 & 2)), (uint8_t)asleep, (uint8_t)Burns(e) };
+    o->o[o->count - 1].parts = (uint8_t)SoeSpritePartsOf(e, o->o[o->count - 1].part);
 }
 
 static void ReadOwners(Owners *o)
@@ -792,6 +795,13 @@ static int RecordHas(uint32_t record, int ox, int oy, int x, int y, int size)
     return 0;
 }
 
+/* The body, or one of the parts it is made of. */
+static int BodyHas(const Owner *o, int ox, int oy, int x, int y, int size)
+{
+    for (int i = 0; i < o->parts; i++) if (RecordHas(o->part[i].sprite, ox + o->part[i].x, oy + o->part[i].y, x, y, size)) return 1;
+    return RecordHas(o->body, ox, oy, x, y, size);
+}
+
 static int IsPortrait(int tile, int size) { return size == 16 && (tile == kBoyPortrait || tile == kDogPortrait); }
 
 static int s_slack[kMaxOwners], s_chunks[kMaxOwners], s_strange[kMaxOwners];     /* lines the drawn camera is off each one's; how many of his chunks the game has drawn, and others that are only near him */
@@ -806,7 +816,7 @@ static int OwnerOf(int tile, int x, int y, int size, int before, int *sure, int 
         if (o->asleep) continue;
         const int ox = o->x - s_now.scroll_x, oy = o->y - s_now.scroll_y;
         for (int slack = 0; slack <= 1; slack++)      /* the drawn camera may be a line off the entity's */
-            if (RecordHas(o->body, ox, oy - o->z + slack, x, y, size) || RecordHas(o->shadow, ox, oy + slack, x, y, size)) { s_slack[i] = slack, s_chunks[i]++; return i; }
+            if (BodyHas(o, ox, oy - o->z + slack, x, y, size) || RecordHas(o->shadow, ox, oy + slack, x, y, size)) { s_slack[i] = slack, s_chunks[i]++; return i; }
     }
     /* The HUD's faces, and only now: the wolf's back has the same two tiles, and taken for faces it stood beside his legs. */
     if (IsPortrait(tile, size)) return -1;
@@ -846,6 +856,7 @@ static struct {
     uint8_t grey[kMaxOwners + 1];   /* drawn in grey: the game has put them to sleep */
 } s_sprites;
 static int Dot(int sx, int sy) { return (sy + kAbove) * kPitch + sx + kBeside; }
+static int Holds(int sx, int sy) { return sx >= -kBeside && sx < 256 + kBeside && sy >= -kAbove && sy < kLines + kBelow; }
 
 static int Has(int owner) { return s_sprites.box[owner].x1 >= s_sprites.box[owner].x0; }     /* any dot at all */
 
@@ -863,7 +874,7 @@ static void NoSprites(void)
 static void PutDot(int sx, int sy, int dot, int priority, int owner, int loose)
 {
     const int at = Dot(sx, sy);
-    if (sx < -kBeside || sx >= 256 + kBeside || sy < -kAbove || sy >= kLines + kBelow || s_sprites.dot[at]) return;
+    if (!Holds(sx, sy) || s_sprites.dot[at]) return;
     s_sprites.dot[at] = (uint8_t)dot, s_sprites.priority[at] = (uint8_t)priority, s_sprites.owner[at] = (uint8_t)(owner + 1), s_sprites.loose[at] = (uint8_t)loose;
     if (sx < s_sprites.row[sy + kAbove].from) s_sprites.row[sy + kAbove].from = sx;
     if (sx >= s_sprites.row[sy + kAbove].to) s_sprites.row[sy + kAbove].to = sx + 1;
@@ -917,20 +928,26 @@ static void ReadBeyond(void)
         const int i = order[k];
         const Owner *o = &s_now.owners.o[i];
         const int ox = o->x - s_now.scroll_x, oy = o->y - s_now.scroll_y + s_slack[i];
-        const struct { uint32_t sprite; int y; } part[2] = { { o->hides & 1 ? 0 : o->body, oy - o->z }, { o->hides & 2 ? 0 : o->shadow, oy } };
-        const int in = SoeSpriteChunks(part[0].sprite, ox, part[0].y) + SoeSpriteChunks(part[1].sprite, ox, part[1].y);
+        struct { uint32_t sprite; int x, y; } part[kSoeSpriteParts + 2];
+        int parts = 0, in = 0;
+        if (!(o->hides & 1) && !o->parts) part[0].sprite = o->body, part[0].x = ox, part[parts++].y = oy - o->z;
+        for (int p = 0; p < o->parts && !(o->hides & 1); p++) part[parts].sprite = o->part[p].sprite, part[parts].x = ox + o->part[p].x, part[parts++].y = oy - o->z + o->part[p].y;
+        if (!(o->hides & 2)) part[parts].sprite = o->shadow, part[parts].x = ox, part[parts++].y = oy;
+        for (int p = 0; p < parts; p++) in += SoeSpriteChunks(part[p].sprite, part[p].x, part[p].y);
         /* Too many at once: the game's room for sprites, or for new tiles, was full, and he has only some of his chunks. With others near him he may just be a frame further than the picture. */
         const int lacks = s_chunks[i] && s_chunks[i] < in && !s_strange[i];
         if (lacks && Log()) fprintf(stderr, "[maps3d] owner %d at %d,%d: the game has drawn %d of %d chunks\n", i + 1, o->x, o->y, s_chunks[i], in);
         const SoeWsLook look = o->asleep ? SoeWholeSpritesInactive() : kSoeWsColour;
         if (!o->priority || !look || (!in && Nowhere(o))) continue;
         s_sprites.grey[i + 1] = look == kSoeWsGrey;
-        for (int p = 0; p < 2; p++) {
+        for (int p = 0; p < parts; p++) {
             int x, y, w, h;
             if (!SoeSpriteDots(part[p].sprite, o->palette, dot, &x, &y, &w, &h)) continue;
             for (int r = 0; r < h; r++) for (int c = 0; c < w; c++) {
-                const int sx = ox + x + c, sy = part[p].y + y + r;
-                if (dot[r * w + c] && (o->asleep || lacks || sx < 0 || sx >= 256 || sy < 0 || sy >= kLines)) PutDot(sx, sy, dot[r * w + c], o->priority, i, 0);
+                const int sx = part[p].x + x + c, sy = part[p].y + y + r;
+                if (!dot[r * w + c] || !(o->asleep || lacks || sx < 0 || sx >= 256 || sy < 0 || sy >= kLines) || !Holds(sx, sy)) continue;
+                if (s_sprites.dot[Dot(sx, sy)]) Cover(sx, sy, dot[r * w + c], o->priority, i);
+                else PutDot(sx, sy, dot[r * w + c], o->priority, i, 0);
             }
         }
     }
@@ -1296,6 +1313,25 @@ static void WeaponLight(void)
     M3dLightOver(0x68000, level, 1);
 }
 
+/* Somebody who is a flame shines with all that is bright of him, however pale, and lights what is near. */
+static void FlameLight(int i)
+{
+    enum { kBright = 14 };
+    const Owner *o = &s_now.owners.o[i];
+    float n = 0, sx = 0, sy = 0, c[3] = { 0, 0, 0 };
+    for (int y = s_sprites.box[i + 1].y0; y <= s_sprites.box[i + 1].y1; y++)
+        for (int x = s_sprites.box[i + 1].x0; x <= s_sprites.box[i + 1].x1; x++) {
+            const uint16_t v = s_now.cgram[s_sprites.dot[Dot(x, y)]];
+            if (s_sprites.owner[Dot(x, y)] != i + 1 || !s_sprites.dot[Dot(x, y)] || ((v & 31) < kBright && (v >> 5 & 31) < kBright && (v >> 10 & 31) < kBright)) continue;
+            s_sprites.shines[Dot(x, y)] = 1;
+            n++, sx += (float)x, sy += (float)y;
+            for (int k = 0; k < 3; k++) c[k] += (float)(v >> 5 * k & 31) / 31;
+        }
+    if (n < 8) return;
+    const float k = fminf(1.5f, 1.5f * sqrtf(n / 160)) / n, feet = (float)o->y + LevelOf(o);
+    M3dLightSeen(0x38000 + (int)(o->id & 0x7FFF), kLightEffect, sx / n + (float)s_now.scroll_x, fmaxf(LevelOf(o) + 4, feet - sy / n - (float)s_now.scroll_y), feet + 6, k * c[0], k * c[1], k * c[2], 112);
+}
+
 /* Projectiles and spells: the game's own slots say which light is which from frame to frame, the picture how bright. */
 static void MovingLights(int hud_line)
 {
@@ -1325,6 +1361,7 @@ static void MovingLights(int hud_line)
     for (int i = 0; i < s_now.owners.count; i++) {
         const Owner *o = &s_now.owners.o[i];
         if (o->shot) LightOfDots(0x30000 + o->shot, kLightShot, 0, 0, 0, 0, i + 1, (float)o->y + LevelOf(o), 112);
+        if (o->burns && !o->asleep && Has(i + 1)) FlameLight(i);
         if (o->stand_in && !s_world.outdoors && !o->shadow && Has(i + 1)) LightOfDots(0x48000 + i, kLightEffect, 0, 0, 0, 0, i + 1, (float)o->y + LevelOf(o) + 6, 128);
     }
     int playing = 0;

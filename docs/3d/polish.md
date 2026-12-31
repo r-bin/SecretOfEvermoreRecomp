@@ -32,27 +32,42 @@ Handed to the owner on 2026-12-30; an answer goes into [owner-rules.md](owner-ru
 | O5 | `0x33`, `0x25` | Widgets hidden: does the hut go too? | **Answered 2026-12-30:** yes, all of it, with its doorway’s dark and its shadow; what stays today belongs to the hut. **Repaired the same day** ([bones.md](../renderer/bones.md)), waits for the owner |
 | O6 | `0x3F` | A southern wall as high as the northern would hide a strip of lava that 2D shows. The wall, or the lava? | **Answered 2026-12-30:** the wall; walls have their authentic size always. And the floor of pipes in `0x3F` should show its rounds a little. Repair open |
 
-## Played by the owner (act 1, 2026-12-31)
+## Played by the owner (acts 1 and 2, 2026-12-31)
 
-The owner played act 1 in 3D. Each point is struck off when it is repaired and somebody has looked at it.
+The owner played act 1 (P1 to P15) and went on into the swamp, the volcano and Nobilia (P16 to P30) in 3D. Each point is struck off when it is repaired and somebody has looked at it.
 
 | | Where | What they said | State |
 |---|---|---|---|
 | P1 | `0x02` | the dove stays on the wall's column | **repaired** 12-31: the doves sit at the column's height (a `kRoughPlane` line), not on the ground behind it |
 | P2 | `0x03` | at the end one sees the dog in the background | **repaired** 12-31: the script parks the Dog in the map's corner 1,1, and the wide picture ends there on the glass roof; whoever waits in that corner is not shown (`Nowhere`) |
-| P3 | `0x00` | the enemies in the room with the bazooka look poor | open |
+| P3 | `0x46` | the enemies in the room with the bazooka look poor | open |
 | P4 | everywhere | an enemy that bursts leaves a ring of smoke behind; it should not | **repaired** 12-31: *Whole sprites* showed dead enemies as inactive ones; seen in the raptors' fight (`0x5C`), before and after |
-| P5 | `0x26` | too hidden now, a thicket stands before the entrance | open |
-| P6 | `0x25` | way better; a weird bulge, and what stands behind the hut looks weird | open |
-| P7 | `0x59` `0x5B` | the whirls in the sand have issues (one is cut in half) | open |
+| P5 | `0x25` | too hidden now, a thicket stands before the entrance | **repaired** 12-31 from the village's side (`0x25`, 24,376): the leaves hang 26 above the way and rise, the earth goes on to the map's edge, a bright scrap is gone |
+| P6 | `0x25` | way better; a weird bulge, and what stands behind the hut looks weird | **repaired** 12-31: a height had leaked into the ground, and each bank was some sixty faces with a foot each; now one sheet behind the huts 344,240, 192,352 and 880,540 and round the western hollow |
+| P7 | `0x59` `0x5B` | the whirls in the sand have issues (one is cut in half) | **repaired** 12-31: an open pit is a shallow funnel in every state of its object, nothing cuts it in half; `0x5B` has no whirls |
 | P8 | `0x67` | the insect's legs have holes at the bottom | open |
 | P9 | `0x16` | the slide should be 3D and is broken | open |
 | P10 | `0x16` `0x17` | the snake of bones lies beneath the floor | open |
 | P11 | `0x67` | the Boy clips through the insect's legs | open |
-| P12 | `0x18` | the boss clips | open |
-| P13 | `0x18` | faults in the cocoon's tiles. Eyes and mouth of the insect are windows: no complex mesh, but the teeth point a little out of the insect and towards each other | open |
-| P14 | `0x52` | looks worse than in 2D | open |
-| P15 | `0x69` | the plates in the floor look bad and bend the mesh behind them | open |
+| P12 | `0x18` | the boss clips | **repaired** 12-31: a rough `Face` line lay on the boss, and the program never reads such faces again, so its upper half kept its first picture. Open: its striking arms stand about 8 dots too far out |
+| P13 | `0x18` | faults in the cocoon's tiles. Eyes and mouth of the insect are windows: no complex mesh, but the teeth point a little out of the insect and towards each other | **repaired** 12-31: eyes and mouth are openings to the white day, the teeth lean out by up to 6 and towards each other, the cocoon is one round body |
+| P14 | `0x52` | looks worse than in 2D | **repaired** 12-31: the camera stands where 2D has it (`FindPlain`: a whole-room `Heaven` line lets no row more of the south in), sky beside the second mountain |
+| P15 | `0x69` | the plates in the floor look bad and bend the mesh behind them | **repaired** 12-31: the bank of roots behind the plate 480,480 was guessed from the cells before it and rose in lumps; it is described now and the same in every state |
+| P16 | `0x65` `0x66` `0x01` | the large flowers in the swamp pop out like sprites | open |
+| P17 | `0x65` | the mesh beneath the bridges is broken | open |
+| P18 | `0x65` | the tree stump stands in the middle of its platform; the platform was built round the stump | open |
+| P19 | `0x01` | the swamp's boss is full of tile faults; what he spits glows, and so do the lantern enemies, they are a kind of fire | **repaired** 12-31: his body is drawn from all its parts, front one first, as the game does; what he spits and the lantern enemies are flames and light the ground |
+| P20 | everywhere | in widescreen an enemy made of several parts ends at the edge of the old picture | **repaired** 12-31: every part of such a body is read (`SoeSpritePartsOf`), in the 3D maps and in the flat wide picture; seen on the swamp's boss |
+| P21 | swamp | the camera of the scenes with the swamp's hermit is bad | open |
+| P22 | everywhere | the item with the wings: the picture's fade is broken | open |
+| P23 | `0x3C` | the hidden way inside the volcano cannot be seen; the hidden room is on the same level as its entrance | open |
+| P24 | `0x3C` `0x3B` | he clips where a way crosses another, perhaps at every crossing | open |
+| P25 | `0x3B` | weird mesh in front of the gourds | open |
+| P26 | `0x3B` | the orange wall stands at 90 degrees | open |
+| P27 | `0x3B` | bad mesh at the western side, beside the gourd | open |
+| P28 | volcano | the camera of the scenes with the volcano's boss is bad | open |
+| P29 | `0x0B` | the palace is wrong: two fronts, one behind the other, where there is an upper storey | open |
+| P30 | `0x0A` and the town wall's other rooms | the triangles that support the wall are slim: no deeper than their one stone | open |
 
 ## Rooms
 
@@ -79,7 +94,7 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 | `0x34` | Inside the hut | – | **works**, 5 / 4 (r17) | 12-31, all four points | – | nothing. Waits for the owner (also with keys 3 and 4) |
 | `0x5C` | The raptors’ clearing | 0 / 5 | **works**, 4 / 5 (r24), scene and fight played | – | – | left (C): two black lumps of bark south of the rooty bank; clover goes with the widgets instead of the decoration |
 | `0x25` | The village | 13 / 32; cliffs even canopy | very close, 4 / 4 (r24) | 12-30 | – | repaired since (`f42`): bank behind the hut whole, no bar in widescreen, no scraps under palms. The owner, playing (12-31): a bulge and odd meshes behind a hut, see *Played by the owner* |
-| `0x51` | Inside nine huts | 12 / 39; there | no, 3 / 2 (r24) | – | – | the walls beside the straight front are a post, a black gap and a slab; two black rectangles on the floor. At work (`f41`): the description of `0x34`, the same hut |
+| `0x51` | Inside nine huts | 12 / 39; there | no, 3 / 2 (r24) | – | – | built anew 2026-12-31 (`f41`): one hut measured and laid nine times, walls of hide 64 high all round, `flat` 0.08 %, objects whole in 25 states. Left: white crumbs below the windows of three huts (C, `PaneOf`), a dark shard east of a table when tilted. Waits for a fresh reviewer |
 | `0x26` | A small clearing with three gourds | 0 / 1; canopy | **works**, 4 / 5 (r24) | 12-31 | – | left (C): a dark crescent beside the southern gourd. Waits for the owner |
 | `0x5B` | Where the jungle ends in sand | 3 / 6; cliffs carried | nearly, 4 / 3 (r15); repaired since (f30) | 12-31 | – | sides are upright rock, the ledge's end is closed. Left: a small dark triangle beside that end, from 600,150 |
 | `0x59` | The canyon with sand pits | 3 / 17; cliffs carried | nearly, 4 / 4 (r15); repaired since (f30) | 12-31 | – | sides are upright rock, no squares in the sand, stones behind a rock are whole. Left: soft shade stays where stones are hidden |
@@ -125,26 +140,26 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 | `0x05` | Autumn undergrowth between a cliff and the sea | 3 / 21; carried | **works**, 5 / 5 (r23) | 12-31 | yes, 4 / 4 (r14) | nothing a player sees |
 | `0x07` | A river between a wood and grey rock | 1 / 8; cliffs apart there | very close, 4 / 4 (r23) | 12-31 | yes, 4 / 4 (r14) | repaired since in C: the western bank is as bright as drawn, and nobody has gaps below the lift's beam. Left (B): the northern end of the eastern bank breaks into posts; a scrap of mirror image in widescreen |
 | `0x4F` | A ledge above the beach | 4 / 14; even | no, 3 / 4 | 12-31 | yes, 4 / 5 (r14) | The causeway walked in full, the same dots as in 2D. Left: scraps with things hidden; cave mouths 1.4 times as wide as in 2D |
-| `0x2E` | A cave with a stone face | 1 / 0; round height there | no (r15) | 12-31 | – | second round 2026-12-31 (`f28`): the southern rim lies where 2D draws it (6 dots at most), he is whole at the eastern wall, the way out is sand. Left: the rim hides some 80 dots more of him at 60,186 and 110,210; gourds too dark (C). Waits for a fresh reviewer |
+| `0x2E` | A cave with a stone face | 1 / 0; round height there | no, 4 / 5 (r25), very close | 12-31 | – | side walls look like split planks (B): their paint wants a piece at least 64 wide, `rooms/2e/gen.mts`; the same in `0x30` `0x64` |
 | `0x68` | A ship before the cliff | 1 / 25; height carried | no, 4 / 4 | 12-31 | yes, 5 / 4 (r14) | The best of the coast. Left: the high rock’s shade ends in a straight line on the beach (y 637) and takes half his light in many places; a strip of sand in the gallery with widgets hidden |
-| `0x30` | Three caves and two cabins | 3 / 30; round | no (r15) | 12-31 | – | second round 2026-12-31 (`f28`): rims where 2D has them (17 lower to 12 higher, the picture scrolls), cabins closed all round, 64 high as drawn, no needles. Left: 230,630 coming from below he is half hidden; hidden, the feet of counter and tables stay. Waits for a fresh reviewer |
+| `0x30` | Three caves and two cabins | 3 / 30; round | no, 4 / 4 (r25), very close | 12-31 | – | **A: at 744,188 beside the two pots only his hair shows**, the southern rim stands 10 to 12 too high at 700..750,186..205; side walls like planks; pots at the rims half swallowed (40,235; 560,222) |
 | `0x04` | A paved place above the sea, with a launch ring | 0 / 7; height | yes, 4 / 5 (r14, ring r21) | 12-31 | yes, 3 / 5 (r14) | The bay lies below its shore. Left: one square of sand in the paving with the stone hidden |
 | `0x2F` | A camp at a river in autumn | 3 / 33 | very close, 4 / 4 (r21) | 12-31 | – | left (B): the crown at 816..880,496..512 is torn, a tuft of leaves hangs at 930..945,684..708, a slab of rock lies in the sand at 5..70,321..339, four slivers of pale sand x 590..612; hidden: a plank of the grey awning at 480..544,272..288 |
 | `0x06` | A great stepped pyramid in a lake | 5 / 18; height carried | very close, 5 / 5 (r23) | 12-31 | – | its A repaired since (C): the three rocks a script takes away leave level sand. Waits for the owner |
-| `0x64` | A cave with four small pyramids | 0 / 7; round height there | no (r15) | 12-31 | – | second round 2026-12-31 (`f28`): rim and both piers where 2D draws them, side walls in the northern rock. Left: at 150,280 the western pier hides half of him; he stands 24 to 30 higher in the picture than in 2D. Waits for a fresh reviewer |
-| `0x55` | Pyramid: the maze with the canal | 7 / 77; upright apart there | no, 2 / 4 (r16) | – | – | side walls are blocks with upright sides since 2026-12-31 (`f29`), torches hang on them with their light, idols and coffins are widgets as a whole. Left: one statue hides him at 1734,150; the canal is a flat bright sheet (C). Waits for a fresh reviewer |
-| `0x56` | Pyramid: the maze with the sarcophagi | 4 / 80; upright apart | no, 2 / 4 (r16) | – | – | side walls are blocks with upright sides since 2026-12-31 (`f29`), torches hang on them with their light, idols and coffins are widgets as a whole. Left: between two beasts a strip of wall lies on the floor when they are hidden (C). Waits for a fresh reviewer |
-| `0x57` | Pyramid: the maze with the round plates | 1 / 44; upright | no, 2 / 4 (r16) | – | – | side walls are blocks with upright sides since 2026-12-31 (`f29`), torches hang on them with their light, idols and coffins are widgets as a whole. Left: outside the room in the east the border repeats stairs and strips (C). Waits for a fresh reviewer |
-| `0x58` | Pyramid: the hall of the statues | 4 / 7; there | handed over (f29), not seen by a fresh eye | – | – | built anew 2026-12-31: six statues in one piece on their sockets, walls in two tiers of 48 with a ledge, as drawn, torches on their upright sides, the way out. Left: with the altar hidden a black notch at the jewel. **For the owner: two tiers, or one plain wall?** |
+| `0x64` | A cave with four small pyramids | 0 / 7; round height there | no, 4 / 4 (r25), very close | 12-31 | – | side walls like planks (B), an open notch at 45..75,60, a scrap of rock flat at 256..272,80..96 |
+| `0x55` | Pyramid: the maze with the canal | 7 / 77; upright apart there | no, 4 / 5 (r25), very close | – | – | **behind the head of every idol he vanishes** in a strip 16 to 24 wide (nine places, 1730,150 first), 2D shows his head; hopping over the canal at 360,1018 he sinks to the waist |
+| `0x56` | Pyramid: the maze with the sarcophagi | 4 / 80; upright apart | no, 4 / 5 (r25), very close | – | – | **idols as in `0x55`** (1040,166 1104,166 1288,166 1352,166); both stair wells (1440,816; 32,176) half covered, with a black square at the foot |
+| `0x57` | Pyramid: the maze with the round plates | 1 / 44; upright | no, 4 / 5 (r25), very close | – | – | needles of torch light through the joints of the southern wall, 590..760,860..900 in widescreen; round plates behind a southern wall half covered, and they are ways |
+| `0x58` | Pyramid: the hall of the statues | 4 / 7; there | no, 4 / 4 (r25), very close | – | – | side walls without a torch look like dark grain; a black notch at the jewel when hidden. The reviewer would keep the two tiers with the ledge, as drawn. **For the owner: two tiers, or one plain wall?** |
 | `0x2B` | The temple’s front | 6 / 23; carried | very close, 4 / 4 (r21); its A fault repaired since | – | – | the Boy is whole on the steps, up to the wall. Left (B): behind the door 480..576,0..20 a dark copy of the lintel and two pale slabs; plinths and great columns half as large again as in 2D; hidden: eight black lumps at the colonnade's foot, a grey board beside the door, two squares of leaves on the steps |
 | `0x29` | Temple ruins: a hall round a shaft | 5 / 34; height | very close, 4 / 4 (r22) | – | – | at work (`f40`): heads of the five great columns twice as wide as drawn, the way out in the west closed. The glass hangs in chips (a face cannot add, C) |
 | `0x23` | Temple ruins: cells with torches | 1 / 16; height apart | very close, 4 / 4 (r22) | – | – | at work (`f40`): the way out to `0x28` at 272..320,288..384 is a closed wall (A), the one to `0x29` as well |
 | `0x24` | Temple ruins: two halves above a chasm | 12 / 68; carried apart | **works**, 5 / 4 (r22) | – | – | nothing one meets; he stands above the status bar since 2026-12-31. Left (C): chips of glass, dark squares under hidden pillars. Waits for the owner |
-| `0x2C` | Temple ruins: the hall of four great columns | 2 / 8; height | no, 5 / 3 (r22), by one fault | – | – | at work (`f36`): the heads of the great columns hide him at 296,247 and are twice as wide as drawn (A) |
-| `0x2D` | Temple ruins: the great maze | 17 / 77; height apart | no, 3 / 4 (r19) | – | – | the shut gate in scraps, two columns torn, southern sides are ramps, parapets without tops. At work (`f36`) |
+| `0x2C` | Temple ruins: the hall of four great columns | 2 / 8; height | no, 5 / 3 (r22), by one fault | – | – | third round 2026-12-31 (`f36`): the great columns are one round body, as wide as drawn, nobody beside them is hidden; the door is open, `flat` 0.58 %. Waits for a fresh reviewer |
+| `0x2D` | Temple ruins: the great maze | 17 / 77; height apart | no, 3 / 4 (r19) | – | – | built anew 2026-12-31 (`f36`): every hall has upright walls all round, 78 columns in one piece, gate, parapets, terraces; `flat` 0.00 %. Left (B): with the gate open two capitals hide the Dog’s legs at 870,530; broken pillars hide half of the Boy at 560,560. Waits for a fresh reviewer |
 | `0x28` | Temple ruins: hall of skulls | 10 / 30; there | no, 2 / 4 (r19); built anew | – | – | built anew 2026-12-31 (`f38`): a pit with four upright walls under a lid of bricks, halls on three levels with even flights, altar, pillars and columns as bodies, southern and side walls as high as the northern one (80), gates sink. Not seen by a fresh eye. Left (C): a row of dots at 640,957 |
 | `0x2A` | Temple ruins: a hall with four towers in pits | 4 / 41; upright height | no, 2 / 4 (r19); built anew | – | – | built anew 2026-12-31 (`f38`): ten round columns with feet, towers with sides and backs in upright pits, walls 144 high all round, statues as bodies, level parapets. Not seen by a fresh eye. Left: the broken column at 400,512 hides his legs at 390,520; the southern rim takes the tips of his shoes at 110,628 |
-| `0x4B` | Caves along an underground river | 1 / 37; round apart there | no, 3 / 4 (r23), far better than before | – | – | slanting walls tear into spikes and ledges (190,1530; 340,1800; 600,1800; 900,1850), lit wedges in the black at south-western corners, a loose piece of wall at 1256..1272,490..520. At work (`f43`) |
+| `0x4B` | Caves along an underground river | 1 / 37; round apart there | no, 3 / 4 (r23), far better than before | – | – | third round 2026-12-31 (`f43`): fronts of one height, no spikes, no ledges, no lit wedges; nobody hidden by more than 40 % any more. Left: a piece of the river glares at 528..608,368 and ruled blocks in the mirror at 950,1010 (both C); 153 faces are free. Waits for a fresh reviewer |
 | `0x6D` | The bottom of the well | 0 / 4; carried apart | very close, 4 / 4 (r23), no A | – | – | left (B): black slits at the foot of the northern wall, a green patch at 74,325, the water lighter than in 2D |
 | `0x35` | Five small caves | 1 / 12; round apart | no, 2 / 4 (r20) | – | – | built anew since (`f35`, two rounds): northern walls 96 high, southern and slanting rims 48 where 2D draws them with black behind, ways out as wide as drawn. Left (B): with the camera 50 rows further south a rim lies 4 to 6 dots high. Waits for a fresh reviewer |
 
@@ -297,6 +312,7 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 - 2026-12-31, 10:06: in C for all rooms: whoever stands behind somebody else is whole where one sees past him (`DrawCovered`, the lift of `0x07`).
 - 2026-12-31, 10:25: the hall with the great columns and the pits (`0x2A`, `f38`) is in, and the light beside the stairs of `0x28` is whole; `flat` 0.00 % in both.
 - 2026-12-31, 10:34: the village (`0x25`) and the pipe creature’s cave (`0x3F`) are in (`f42`), `flat` 0.03 % and 0.00 %.
+- 2026-12-31, 11:30: the insides of the nine huts (`0x51`, `f41`), the two temple halls `0x2C` `0x2D` (`f36`) and the river’s caves (`0x4B`, `f43`) are in; the reviews of act 2 (`r25`) stand in the rows: seven rooms very close, one A in `0x30`. The owner went on into act 2 and named 15 more points (P16 to P30). **The owner winds the round down for today:** no new helpers, what runs is finished and merged.
 
 ## Next
 
