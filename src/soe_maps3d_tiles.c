@@ -348,19 +348,29 @@ static const Clean *Cleaned(const M3dWorld *w, const M3dRough *endless, size_t n
     return NULL;
 }
 
-/* The ground under what is painted on BG2 and is none: the nearest floor beside it a whole number of cells away. */
+/* The ground under what is painted on BG2 and is none: the nearest floor beside it a whole number of cells away. Between a shore and dry land it is land, unless more sides are wet than dry:
+ * below a crown beside a brook a square of water lay in the sand (0x06). */
 static void Beneath(M3dWorld *w)
 {
     const int gw = w->nodes_w, gh = w->nodes_h;
+    static const int kX[4] = { 1, -1, 0, 0 }, kY[4] = { 0, 0, -1, 1 };
     for (int i = 0; i < gw * gh; i++) {
         if (!(w->meant[i] & 4)) continue;
-        for (int loose = 0; loose < 2 && !w->beside[i]; loose++)
-            for (int d = 4; d <= 48 && !w->beside[i]; d += 4)
-                for (int k = 0; k < 4 && !w->beside[i]; k++) {
-                    static const int kX[4] = { 1, -1, 0, 0 }, kY[4] = { 0, 0, -1, 1 };
+        for (int loose = 0; loose < 2 && !w->beside[i]; loose++) {
+            int near[2] = { 48 + 4, 48 + 4 }, to[2] = { 0, 0 }, sides[2] = { 0, 0 };      /* dry, wet */
+            for (int k = 0; k < 4; k++)
+                for (int d = 4; d <= 48; d += 4) {
                     const int x = i % gw + kX[k] * d, y = i / gw + kY[k] * d, j = y * gw + x;
-                    if (x >= 0 && y >= 0 && x < gw && y < gh && !(w->meant[j] & 4) && (loose || (w->walk[j] && !w->cover[j]))) w->beside[i] = j - i;
+                    if (x < 0 || y < 0 || x >= gw || y >= gh) break;
+                    if (w->meant[j] & 4 || (!loose && (!w->walk[j] || w->cover[j]))) continue;
+                    const M3dTile *lies = w->tile2[(y >> 2) * w->cells_w + (x >> 2)];
+                    const int wet = lies && lies->stands == kWater;
+                    sides[wet]++;
+                    if (d < near[wet]) near[wet] = d, to[wet] = j - i;
+                    break;
                 }
+            if (sides[0] || sides[1]) w->beside[i] = to[sides[1] > sides[0] || !sides[0]];
+        }
     }
 }
 

@@ -85,6 +85,9 @@ projection every room must give the game's picture back, whatever the heights ar
 
 Ground under BG1 was often never painted. Behind a described thing the ground beside it goes on there (`Beside`). Where a lifted roof slides off such ground, a dark copy of the roof fills the hole.
 
+**What lies below leaves and things nobody painted ground for** is borrowed from the nearest floor in the four directions (`Beneath` in `src/soe_maps3d_tiles.c`). Between a shore and dry land it is land, unless more sides are wet than dry:
+below a crown beside the brook of `0x06` a square of water lay in the sand.
+
 At which height the picture is drawn at its own size, and why it must not depend on the shape below it: [camera.md](camera.md).
 
 A room stays the game's flat picture when BG1 or BG2 is off, in Mode 7, and where §4 says so. The one exception is a dark cave (`0x4B`):
@@ -115,6 +118,10 @@ Whom the game draws over everything (highest priority) is judged as before. In a
 
 **Leaves hide nobody whom the game shows** (2026-12-31, `kM3dIsCrown`, `kM3dIsLeaf`): a crown is up to 140 high and slid over whoever stands beside it, so he was cut in two (`0x06`). Every other body hides him
 as soon as it is seen more than 8 pixels off. Whom the game itself hides below leaves stays hidden.
+
+**What stands beside somebody does not cover him** (2026-12-31, `NothingBefore`). Whatever is tall leans outwards in the picture, away from the middle: 100 high and 60 beside the middle is 20 to the side. So the front of the palace
+lay over the Boy on its steps (`0x0B` 1008,200), though he stood before nothing and nothing before him. Who is seen in the game and has, in his own column (6 to either side), nothing higher than 12 above his floor
+for 112 to the south, is drawn whole. Behind a statue, a wall or a beast something does stand there, and the rules above hold.
 
 A figure that hangs on a wall (the winged idol of `0x58`) has its place on top of it and its picture below: `Hang` in `src/soe_maps3d.c` stands it upright just before what it is drawn over.
 So does whom a scene throws into the middle of a wall (more than 48 px of it above his floor) while the game shows him whole: the Boy before the house front of `0x32`.

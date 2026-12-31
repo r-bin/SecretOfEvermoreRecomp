@@ -311,6 +311,7 @@ void M3dPropsFind(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint
             for (int f = 0; !k && f < 2; f++) {
                 const int x0 = c % cw * 16, y0 = c / cw * 16 + kTipRow[f], up = y0 / 16;
                 if (is != kTip[f] || word & 0xC000 || y0 < 0 || c % cw + 1 >= cw || y0 + kPyramid > w->h || s_pyramids == kMaxPyramids) continue;
+                if (w->tile2[c] && w->tile2[c]->stands == kWater) continue;      /* one lies on the bed of the lake: the water shows it, and it throws no shadow on the surface (0x06) */
                 for (int q = up * 2; q < (y0 + kPyramid + 14) / 16 * 2; q++) { const int at = q / 2 * cw + c % cw + (q & 1); if (at < cells && !s_cell[0][at]) s_cell[0][at] = (uint8_t)BushMask(vram, tiles, w->bg1[at], kPartPyramid - kPartBush); }
                 s_pyramid[s_pyramids].x = x0, s_pyramid[s_pyramids].y = y0, s_pyramid[s_pyramids++].ground = 0;
             }

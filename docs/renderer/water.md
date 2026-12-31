@@ -82,6 +82,7 @@ below, with their gaps, and dimmer than from above; then the feet, legs and head
 - **Nothing is mirrored above the foot of what it belongs to** (`off >= 0`). Water that begins beside something, not below it, showed its picture upright: a flat gourd behind the real one.
 
 With Depth *None* the game's own cells say where water is, not the description (`s.flat`): the water below a cliff made of faces lay as squares on the rock (`0x65` at 700,280).
+There a hut on stilts lies on the lower sheet, as in the game's picture, and the water was laid over it: a dark blot (`0x01`). What the first background draws before the water stays (2026-12-31, `Show`).
 
 ## 4. Light on it
 

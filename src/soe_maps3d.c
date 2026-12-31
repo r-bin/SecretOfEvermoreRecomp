@@ -1525,12 +1525,28 @@ static int FacesHide(int sx, int sy)
  * window that is always so, the camera looks there along the game's own lines; toward the edges things really stand before one another, and there whom one plays (`mine`)
  * shimmers through, while most of them is hidden (s_lost). A face painted with what the game draws over people (kM3dIsFront) is no such piece: it hides with its own edge. `rise`: so much higher the slope they stand on is in this column. */
 static struct Lost { int seen, hidden, covered, inside; float veil; } s_lost[2];         /* the Boy and the Dog: dots of the last picture one sees, those only the game shows, those the game hides too; pictures since he was inside a wall, counted down; how far they shimmer, 0 to 1 */
+/* Whoever's dot this is stands with nothing before him: no wall, no thing within a wall's height to the south in his own column. What covers him in the picture all the same is tall, stands beside him and
+ * leans outwards as everything tall does; the game never draws that over anybody (the front of the palace over its steps, 0x0B). */
+static int NothingBefore(const M3dCamera *c, float x, float y, float depth)
+{
+    enum { kTall = 112, kStep = 4, kWide = 6, kLow = 12 };
+    const float s = depth / (c->scale * c->distance), wx = c->x + (x + 0.5f - c->half_w) * s, q = c->z + (y + 0.5f - c->half_h) * s, sum = c->distance - depth + c->z + 2 * c->level;
+    const float up = (sum - q) / 2, south = (sum + q) / 2, floor = fminf(up, fmaxf(M3dWorldAt(&s_world, s_world.top, wx, south), 0));
+    for (int far = 2 * kStep; far <= kTall; far += kStep)
+        for (int side = -kWide; side <= kWide; side += kWide) {
+            const float px = wx + (float)side, pz = south + (float)far;
+            if (fmaxf(M3dWorldAt(&s_world, s_world.top, px, pz), M3dWorldAt(&s_world, s_world.crown, px, pz)) > floor + kLow) return 0;
+        }
+    return 1;
+}
+
 static void FillBehind(const M3dCamera *camera, int x0, int y0, int x1, int y1, uint32_t c, float depth, float rise, int above, int shown, int id, int mine, int w, int h)
 {
     const float kSamePiece = 8;         /* room pixels between what the game painted there and what is seen here */
     /* Where nobody described the ground its height is a guess, and the game never draws it over anybody. */
     const int indoor_model = s_shown == &s_model && M3dProfileOf(s_now.room) && !M3dProfileOf(s_now.room)->outdoor;
     const float kRoofReach = 12, kThingSlack = 6, kFrontSlack = 2, kGroundSlack = indoor_model ? 2.0f : s_world.described && s_shown == &s_world_model ? 56 : 1e6f;
+    int alone = -1;
     if (x0 < 0) x0 = 0;
     if (y0 < 0) y0 = 0;
     for (int y = y0; y < y1 && y < h; y++) for (int x = x0; x < x1 && x < w; x++) {
@@ -1543,7 +1559,12 @@ static void FillBehind(const M3dCamera *camera, int x0, int y0, int x1, int y1, 
         float slack = s_id[o] ? 0 : front ? kFrontSlack : M3dIsBody(s_window[o]) ? kThingSlack : is == kM3dIsGround || above ? kGroundSlack : -kRoofReach;
         if (rise > 0 && !s_id[o]) slack = fmaxf(slack, 2 * rise + 4);
         const float beside = fmaxf(fabsf((float)x - camera->half_w), fabsf((float)y - camera->half_h)) * (depth - s_depth[o]) / (camera->scale * camera->distance);
-        if (s_depth[o] < depth - slack && (s_id[o] || !shown || front || (beside > kSamePiece && !leaves) || indoor_model)) {
+        int hides = s_depth[o] < depth - slack && (s_id[o] || !shown || front || (beside > kSamePiece && !leaves) || indoor_model);
+        if (hides && shown && !s_id[o] && s_shown == &s_world_model && camera->distance > 0) {
+            if (alone < 0) alone = NothingBefore(camera, (float)x, (float)y, depth);
+            hides = !alone;
+        }
+        if (hides) {
             if (mine && !shown) s_lost[mine - 1].covered++;
             if (mine && (shown || front) && !s_id[o]) {      /* whole, not cut where the drawing that hides him in the game ends */
                 const uint32_t part = (uint32_t)(6 * s_lost[mine - 1].veil + 0.5f), was = s_window[o];      /* sixteenths */

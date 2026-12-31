@@ -939,6 +939,11 @@ static void Show(int band, int bands, void *data)
             uint32_t *over = &p->m->texture[1].argb[o], *under = &p->m->texture[0].argb[o];
             if (M3dSunken(w, cell)) *over = 0;
             const int above = *over && Wet(w, w->tile1[cell], w->tile1[cell] == &kM3dShoreTile ? M3dWorldDot(p->vram, p->tiles1, w->bg1[cell], rx, ry) : 0);
+            /* With Depth 2D a hut on stilts is painted on the lower sheet, as the game's picture has it: what BG1 draws before the water stays (0x01). */
+            if (w->flat && !above && !*over && !w->apart && !M3dSunken(w, cell)) {
+                const int one = M3dWorldDot(p->vram, p->tiles1, w->bg1[cell], rx, ry);
+                if (one && one != w->backing[cell]) continue;
+            }
             s.seen[i] = (uint8_t)(above || !*over);
             /* At the room's border the field has no neighbours: it goes on there as the pixels further in, folded back. Left as it was drawn, and mirrored past the border,
              * it was a plain blue bar across every bay that reaches one; the same pixel three times was a comb of streaks. */

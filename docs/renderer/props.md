@@ -13,7 +13,7 @@ The mod [3D maps](../mods/maps3d.md) takes them out of the sheets and lets them 
 | The great crystals of `0x27` | a prism with six sides cut to a point; the two sides nobody drew get the dots of their edge, darker | the ground of BG2; where BG2 has the crystal too, the next tile's |
 | Urns with two handles, wide pots with a lid, the metal bowls of act 4 | round like gourds, the same body wherever one stands. Each look of a kind (closed, open) is named in `kVessels`: a look nobody named is a piece of ground, and rock and floor beside it moved when it was opened | the floor goes on; behind an altar only the upper half shows |
 | Chests | a front, a flat lid as deep as it is drawn; the open lid stands on the back edge | the floor and the wall go on |
-| The small pyramids of `0x06` `0x55` `0x64` | four sides that meet in a point; the two backs get the dots of the fronts, darker | the ground of BG2 |
+| The small pyramids of `0x06` `0x55` `0x64` | four sides that meet in a point; the two backs get the dots of the fronts, darker; one that lies under water stays a picture in the water, without a shadow | the ground of BG2 |
 | Loose stones: rubble, flat boulders, skulls, ribs (`0x05` `0x06` `0x1B` `0x2B` `0x2F` `0x4F` `0x64` `0x68`) | see [Loose stones](#loose-stones) | the ground of BG2 |
 | The upright rock of the desert | a level top, a round front and two sides, 28 pixels high | the same |
 | The dunes of `0x1B`, drawn on BG2 | the sand itself rises to their crest, 11 pixels at most: long and gentle on one side, short and steep on the other | – |
