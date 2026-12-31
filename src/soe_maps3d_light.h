@@ -33,7 +33,7 @@ typedef struct M3dLight {
 } M3dLight;
 
 /* A character: a card that turns to face each light, with the silhouette of its sprites. */
-typedef struct M3dCaster { float x, y, z; int id, x0, y0, x1, y1; } M3dCaster;   /* feet; the screen box of its dots */
+typedef struct M3dCaster { float x, y, z; int id, x0, y0, x1, y1; float lift; } M3dCaster;   /* feet, or the place on the ground below; the screen box of its dots; so high above that place they are */
 
 /* What a dot of the picture belongs to. */
 enum { kM3dRoom = 0, kM3dGlowing = 254, kM3dUnlit = 255 };      /* 1..253: caster id; glowing: shines itself, with a halo */

@@ -553,7 +553,7 @@ static float PastCasters(const M3dLighting *l, const uint8_t *near, Point p, int
         const float side = (p.x + dx * t - c->x) * uz - (p.z + dz * t - c->z) * ux;   /* across the ray */
         const float y = p.y + dy * t - c->y;
         if (y < 0 || y > 64 || side < -32 || side > 32) continue;
-        const int sx = M3dFloor(c->x + side) - l->scroll_x, sy = M3dFloor(c->z - c->y - y) - l->scroll_y;
+        const int sx = M3dFloor(c->x + side) - l->scroll_x, sy = M3dFloor(c->z - c->y - c->lift - y) - l->scroll_y;
         if (sx < c->x0 || sx > c->x1 || sy < c->y0 || sy > c->y1) continue;
         if (l->owner[sy * l->pitch + sx] == c->id) return dim;
     }

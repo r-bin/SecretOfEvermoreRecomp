@@ -1417,8 +1417,10 @@ static void LightUp(const M3dCamera *camera, int w, int h)
     for (int i = 0; i < s_now.owners.count && l.casters < kM3dMaxCasters; i++) {
         const Owner *o = &s_now.owners.o[i];
         if (o->shot || !Has(i + 1)) continue;
-        l.caster[l.casters++] = (M3dCaster){ o->x, (float)o->z + LevelOf(o), (float)o->y + LevelOf(o), i + 1, s_sprites.box[i + 1].x0, s_sprites.box[i + 1].y0,
-                                             s_sprites.box[i + 1].x1, s_sprites.box[i + 1].y1 };
+        /* Whoever flies or leaps has a shadow of the game's on the ground below him. A second one, as far away as he is high, was one too many: his starts where that one lies. */
+        const float level = LevelOf(o), high = (float)o->z, lift = o->shadow && !(o->hides & 2) ? high : 0;
+        l.caster[l.casters++] = (M3dCaster){ o->x, high - lift + level, (float)o->y + level, i + 1, s_sprites.box[i + 1].x0, s_sprites.box[i + 1].y0,
+                                             s_sprites.box[i + 1].x1, s_sprites.box[i + 1].y1, lift };
     }
     M3dTrace(&l, s_window, s_depth, s_id, w, h, s_drawn_scale);
 }
