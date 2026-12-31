@@ -132,7 +132,7 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 |---|---|---|---|---|---|---|
 | `0x12` | Sewers: red pipes over still water | 4 / 51; upright carried | very close, 4 / 4 (r20) | – | – | the blocks' tops are torn to a comb above the hidden ways, six caved-in holes cut off square, the strip of rivets breaks at inner corners |
 | `0x13` | A clearing before the sewers | 0 / 2; apart there | no, 2 / 4 (r20); repaired | – | – | repaired 2026-12-31 (`f39`): rocks upright on three sides, one goes in below the crowns, the scaffold is a wall with a coping and leaning beams, the way below is level without it. Not seen by a fresh eye. Left (C): in the pipe his feet are 8 above its floor |
-| `0x40` | A crossing between cliffs | 0 / 5; apart | no, 2 / 3 (r20) | – | – | the southern shore is a painted plane with a fold, black bars through the northern peaks: needs `plateaus.mts`, two blocks beside the way. Bridges and islets are good |
+| `0x40` | A crossing between cliffs | 0 / 5; apart | no, 2 / 3 (r20) | – | – | repaired 2026-12-31 (`f39`): both shores have upright rocks with crests and peaks, closed from all sides; the fold and the bars are gone. Not seen by a fresh eye. Left (C): the mirror image of the northern rocks is stronger than in 2D |
 | `0x37` | A tower of ropes and scrap in the sky | 8 / 43; relief apart | no, 1 / 4 (r20) | – | – | the whole tower lies at 0. **To decide:** a real tower, or decks over a depth as in `0x16` |
 | `0x20` | A clearing in the dark wood | 1 / 3 | – | – | – | |
 | `0x1F` | A bridge over a gorge | 0 / 17; cliffs stands | – | – | – | |
@@ -271,6 +271,7 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 - 2026-12-31, 09:22: the five small caves (`0x35`, `f35`, second round) are in: `flat` 0.05 %, objects whole in 13 states. At work: `0x28` `0x2A` (`f38`), `0x2C` `0x2D` (`f36`), `0x23` `0x29` `0x3C` `0x3B` (`f40`), `0x13` `0x40` (`f39`).
 - 2026-12-31, 09:38: the hall of skulls (`0x28`, `f38`) and the clearing before the sewers (`0x13`, `f39`) are in, `flat` 0.00 % in both. At work: `0x2A` (`f38`), `0x2C` `0x2D` (`f36`), `0x23` `0x29` `0x3C` `0x3B` (`f40`), `0x40` (`f39`); reviews of the coast and the river’s caves (`r23`) and of act 1 (`r24`). The owner plays: everything runs at low priority, long runs wait.
 - 2026-12-31, 09:51: reviews `r23` and `r24` are done: of the 14 rooms two do not work, the insides of the village huts (`0x51`, `f41`) and the river’s caves (`0x4B`, `f43`: slanting walls). In C for all rooms: what a script takes away takes its body along, also where the new ground is drawn over people (the rocks of `0x06`); ground that climbs is as bright as level ground (`0x65`).
+- 2026-12-31, 09:58: the crossing between cliffs (`0x40`, `f39`) is in, `flat` 0.00 %. At work: `0x4B` `0x35` (`f43`), `0x25` `0x3F` (`f42`), `0x51` (`f41`), `0x23` `0x29` `0x3C` `0x3B` (`f40`), `0x2A` (`f38`), `0x2C` `0x2D` (`f36`); a fresh look at act 2: `0x2E` `0x30` `0x64` `0x55` to `0x58` (`r25`).
 
 ## Next
 

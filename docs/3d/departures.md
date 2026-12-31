@@ -125,6 +125,8 @@ wished by the owner on 2026-12-30. Who adds something that 2D does not show writ
 | `0x28` | The altar has sides, back and a top with sunken skulls; pillars and columns are whole down to the floor; the floor goes on behind the southern walls up to their foot | Added | the hidden part of what is drawn |
 | `0x13` | Sides and tops of the rocks, the cheeks beside the steps, the back of the ridge before the pipe, in the rock's own drawing | Added | 2D shows their fronts only |
 | `0x13` | The coping's top, the sides of the beams, and rubble behind the beams where they cover it | Added | they stand free of the wall (owner: scaffolds are bodies) |
+| `0x40` | Sides, tops and backs of the rocks on both shores, in the rock's own drawing | Added | 2D shows their fronts only |
+| `0x40` | A nick of leaves in the lake between two southern peaks is water | Left out | a leftover behind the rock; in 3D one sees all of its square |
 | Swamp | A bridge's shadow is stripes the light throws, not the painted band; the water shows the bridge from below | Changed | owner: shadows should be dynamic, and stripes |
 | Jungle, swamp, dark wood | The tiny flowers in the grass stir in the wind, make way and lie flat for a while when trodden on | Added | owner: decoration that answers |
 | Halls, huts, caves | Side walls and southern walls, with the paint of the wall one sees; black above the walls, up to the ceiling | Added | 2D never shows them; [halls.md](../renderer/halls.md) |

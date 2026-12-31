@@ -225,28 +225,7 @@
 { 0x07, kRoughGrass, 0, 0, 0, 0, 7 },
 { 0x36, kRoughGrass, 0, 0, 0, 0, 5 },
 { 0x38, kRoughGrass, 0, 0, 0, 0, 72 },
-{ 0x40, kRoughTall, 0, 380, 384, 672, 16 },   /* the rocks at the southern shore are low */
-{ 0x40, kRoughFlat, 0, 380, 160, 480, 0 },   /* their peaks before the water, painted on both layers, */
-{ 0x40, kRoughFlat, 192, 380, 384, 480, 0 },
-{ 0x40, kRoughFlat, 0, 480, 112, 560, 16 },   /* and level tops behind: they were torn into squares */
-{ 0x40, kRoughFlat, 0, 560, 144, 672, 16 },
-{ 0x40, kRoughFlat, 240, 480, 384, 560, 16 },
-{ 0x40, kRoughFlat, 272, 560, 384, 672, 16 },
-{ 0x40, kRoughFlat, 192, 480, 240, 512, 0 },   /* a stump of the rim */
 { 0x40, kRoughFlat, 124, 244, 352, 300, 0 },   /* the floor of both islands and the bridge between them: a pit in the one, a box on the other */
-{ 0x40, kRoughPost, 128, 104, 224, 160, 160 },   /* the pointed rocks of the northern shore stand upright in the water: they were crushed into flat scraps */
-{ 0x40, kRoughPost, 224, 104, 288, 112, 176 },
-{ 0x40, kRoughFace, 224, 112, 288, 176, 0 },   /* its middle is painted on both layers */
-{ 0x40, kRoughPost, 288, 104, 320, 160, 160 },
-{ 0x40, kRoughPost, 356, 88, 384, 160, 160 },   /* the one east of the bridge */
-{ 0x40, kRoughFace, 0, 32, 16, 160, 0 },   /* the great rock in the west: one front. Its two layers lay apart */
-{ 0x40, kRoughFace, 16, 64, 32, 160, 0 },
-{ 0x40, kRoughFace, 32, 96, 64, 160, 0 },
-{ 0x40, kRoughFace, 64, 96, 80, 176, 0 },
-{ 0x40, kRoughFace, 80, 96, 112, 176, 0 },
-{ 0x40, kRoughFace, 112, 96, 128, 176, 0 },
-{ 0x40, kRoughPost, 0, 0, 64, 96, 160 },
-{ 0x40, kRoughPost, 64, 64, 128, 112, 176 },
 { 0x41, kRoughGrass, 0, 0, 0, 0, 29 },
 { 0x5B, kRoughGrass, 0, 0, 0, 0, 17 },
 { 0x69, kRoughGrass, 0, 0, 0, 0, 29 },

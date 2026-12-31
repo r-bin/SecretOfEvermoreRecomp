@@ -2,7 +2,7 @@
   "says": "A crossing between cliffs",
   "biome": "swamp",
   "tags": ["water","bridge","cliffs","night"],
-  "walls": [46,62,94],
+  "walls": [46,62,80,94],
   "floors": [0],
   "widgets": [
     {"what":"stump in the water","at":[[176,176,48,44],[96,192,32,28],[16,276,32,40],[336,320,32,28],[272,372,32,40]]}
