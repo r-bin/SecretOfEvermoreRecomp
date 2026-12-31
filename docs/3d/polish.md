@@ -32,6 +32,28 @@ Handed to the owner on 2026-12-30; an answer goes into [owner-rules.md](owner-ru
 | O5 | `0x33`, `0x25` | Widgets hidden: does the hut go too? | **Answered 2026-12-30:** yes, all of it, with its doorway’s dark and its shadow; what stays today belongs to the hut. **Repaired the same day** ([bones.md](../renderer/bones.md)), waits for the owner |
 | O6 | `0x3F` | A southern wall as high as the northern would hide a strip of lava that 2D shows. The wall, or the lava? | **Answered 2026-12-30:** the wall; walls have their authentic size always. And the floor of pipes in `0x3F` should show its rounds a little. Repair open |
 
+## Played by the owner (act 1, 2026-12-31)
+
+The owner played act 1 in 3D. Each point is struck off when it is repaired and somebody has looked at it.
+
+| | Where | What they said | State |
+|---|---|---|---|
+| P1 | `0x02` | the dove stays on the wall's column | **repaired** 12-31: the doves sit at the column's height (a `kRoughPlane` line), not on the ground behind it |
+| P2 | `0x03` | at the end one sees the dog in the background | **repaired** 12-31: the script parks the Dog in the map's corner 1,1, and the wide picture ends there on the glass roof; whoever waits in that corner is not shown (`Nowhere`) |
+| P3 | `0x00` | the enemies in the room with the bazooka look poor | open |
+| P4 | everywhere | an enemy that bursts leaves a ring of smoke behind; it should not | **repaired** 12-31: *Whole sprites* showed dead enemies as inactive ones; seen in the raptors' fight (`0x5C`), before and after |
+| P5 | `0x26` | too hidden now, a thicket stands before the entrance | open |
+| P6 | `0x25` | way better; a weird bulge, and what stands behind the hut looks weird | open |
+| P7 | `0x59` `0x5B` | the whirls in the sand have issues (one is cut in half) | open |
+| P8 | `0x67` | the insect's legs have holes at the bottom | open |
+| P9 | `0x16` | the slide should be 3D and is broken | open |
+| P10 | `0x16` `0x17` | the snake of bones lies beneath the floor | open |
+| P11 | `0x67` | the Boy clips through the insect's legs | open |
+| P12 | `0x18` | the boss clips | open |
+| P13 | `0x18` | faults in the cocoon's tiles. Eyes and mouth of the insect are windows: no complex mesh, but the teeth point a little out of the insect and towards each other | open |
+| P14 | `0x52` | looks worse than in 2D | open |
+| P15 | `0x69` | the plates in the floor look bad and bend the mesh behind them | open |
+
 ## Rooms
 
 *Before* is the tool's count on 2026-12-30: faults A / B, broken rules of the biome. *Reviewed*, *repaired*, *works*: by an agent that did not repair it. A room **works** only when a fresh

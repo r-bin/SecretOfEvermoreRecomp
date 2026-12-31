@@ -158,7 +158,7 @@ static void TakeSnapshot(Snapshot *s)
             int bit = cur - kSlotFirst;
             if (seen[bit >> 3] & (1 << (bit & 7))) break;
             seen[bit >> 3] |= (uint8_t)(1 << (bit & 7));
-            SnapshotEntity(s, cur, (uint8_t)list);
+            if (!list || !SoeSpriteOver(cur)) SnapshotEntity(s, cur, (uint8_t)list);
             cur = W(cur + 0x5E);
         }
     }

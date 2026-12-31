@@ -18,6 +18,8 @@ int SoeSpriteChunks(uint32_t sprite, int x, int y);
 int SoeSpriteDots(uint32_t sprite, uint8_t palette_slot, uint8_t *dot, int *x, int *y, int *w, int *h);
 /* Whether the game draws the entity where it stands, and with which OBJ priority: 3 over the canopy, 2 under it. */
 int SoeSpriteDepth(uint32_t entity, uint8_t *priority);
+/* Whether the entity, asleep, never wakes again: an enemy who has burst and whom a script still counts. His sprite is the last ring of smoke. */
+int SoeSpriteOver(uint32_t entity);
 /* What a character (its record in bank $8E) stands as at `facing`, 0 unknown. */
 uint32_t SoeSpriteStanding(uint16_t record, int facing);
 /* The entity's sprite now: its own, or as it would stand while the game never animated it. */

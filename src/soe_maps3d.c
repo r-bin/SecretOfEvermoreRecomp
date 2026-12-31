@@ -437,7 +437,7 @@ static void ReadOwners(Owners *o)
     if (SoeWholeSpritesInactive() == kSoeWsNone) return;
     e = W(kAsleepHead);
     for (int guard = 0; guard < 40 && e >= kSlotFirst && e < kSlotEnd; guard++, e = W(e + 0x5Eu))
-        if (e != kBoy && e != kDog) AddEntity(o, e, 1);
+        if (e != kBoy && e != kDog && !SoeSpriteOver(e)) AddEntity(o, e, 1);
 }
 
 void SoeMaps3dPrepareFrame(int drawable_h, int frame_w, int frame_h)
@@ -886,9 +886,12 @@ static void Cover(int sx, int sy, int dot, int priority, int owner)
     s_covered[s_covereds++] = (struct Covered){ (int16_t)sx, (int16_t)sy, (uint8_t)dot, (uint8_t)priority, (uint8_t)owner };
 }
 
-/* Is there no room at someone's feet, only black? Scenes keep people there until their turn: the ferryman of the desert stands behind the town's wall. */
+/* Is there no room at someone's feet, only black? Scenes keep people there until their turn: the ferryman of the desert stands behind the town's wall. Others wait in the map's first
+ * corner, and the end of the first scene looks at the mansion's glass roof there: the Dog stood in it (0x03). */
 static int Nowhere(const Owner *o)
 {
+    enum { kCorner = 16 };
+    if (o->x < kCorner && o->y < kCorner) return 1;
     for (int dy = -8; dy <= 0; dy += 4) for (int dx = -8; dx <= 8; dx += 4) {
         const int x = o->x + dx, y = o->y + dy, ox = x + s_now.shift_x, oy = y + s_now.shift_y;
         if (x < 0 || y < 0 || x >= s_room.w || y >= s_room.h) continue;

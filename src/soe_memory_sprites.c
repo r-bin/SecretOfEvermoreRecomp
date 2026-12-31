@@ -51,6 +51,9 @@ int SoeSpriteDepth(uint32_t e, uint8_t *priority)
     return 1;
 }
 
+/* +$10: $0200 asleep, $0008 he stays so ($8F:C3A9 skips him; docs/widescreen/enemies.md). A script holds on to raptors like that to count the dead. */
+int SoeSpriteOver(uint32_t e) { return (W(e + 0x10) & 0x0208) == 0x0208; }
+
 /* Animation script command widths ($90:8000 handlers; everscript-vscode maps/animation-opcodes.ts),
  * 0 = unknown or a jump: the walk stops there rather than guess. Holds 0x01..0x1E and the
  * set-sprite family 0x22..0x2B are handled before the table. */

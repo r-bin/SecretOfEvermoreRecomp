@@ -17,7 +17,8 @@ picture goes on there, and people, boats and enemies were cut off at an invisibl
 | The game shows only some of his pieces because its room for sprites or for new tiles was full (3D maps) | all of them |
 | He is awake, and wholly outside the 4:3 picture | in his colours |
 | He is in memory, but inactive: the game has put him to sleep because the camera is far away | the option *Inactive characters*: greyscale (default), colour, not shown |
-| He stands outside the room, in the black, until a scene needs him (3D maps) | not at all |
+| He has burst, and a script still counts him (the raptors of `0x5C`): the game holds his last frame, a ring of smoke, and never wakes him (`+$10` `$0208`) | not at all |
+| He stands outside the room, in the black, or waits in the map's first corner until a scene needs him (3D maps) | not at all |
 | He was never awake, so he has no sprite yet | as the frame he stands in |
 | Nobody's: numbers, rings, splashes, spells | as far as the game's own pieces of them reach over the border; the game holds no more of them |
 

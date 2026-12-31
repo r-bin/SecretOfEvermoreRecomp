@@ -619,6 +619,7 @@
 { 0x54, kRoughBeam, 864, 0, 896, 160, 0 },
 { 0x54, kRoughBeam, 64, 432, 96, 656, 0 },
 { 0x02, kRoughShine, 256, 176, 320, 240, 0 },   /* mansion orb glows warmly without smoke */
+{ 0x02, kRoughPlane, 224, 752, 256, 772, 62, 1 },   /* the doves sit on the column beside the gate (its shape: gate.mts), and stay there while the camera climbs */
 { 0x03, kRoughShine, 128, 176, 192, 240, 0 },   /* mansion orb glows warmly without smoke */
 { 0x42, kRoughShine, 32, 144, 64, 176, 144 },
 { 0x42, kRoughShine, 96, 144, 128, 176, 144 },
