@@ -231,12 +231,12 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 - 2026-12-31, 01:26: `0x2F` `0x04` `0x4F` `0x6B` `0x68` `0x2E` `0x30` `0x64` reviewed (r11), none works. Causes in several: caves without a southern wall (`0x2E` `0x30` `0x64`), painted shade left as slabs beside the real shadow (`0x2F` `0x04` `0x4F` `0x68` `0x30` `0x64`),
   cells of a crown left on the ground (`0x2F` `0x04` `0x6B`), water level with its bank (`0x2F` `0x04`), rock past the map’s edge in widescreen (`0x2E` `0x64` `0x59` `0x5B`: the rooms’ own side walls, an outline mends them; `0x04` was its wood, repaired). For the library: boar on the ground, dug grave, rainbow. For the owner: near the southern border the camera shows less of the north (`Follow`).
 - 2026-12-31, 01:34: below a wood there is dark ground instead of a carpet of leaves (`0x04` `0x2F` `0x06` `0x76`). The launch ring looks right from the front in all five rooms; from the side it has a second rim: a body of its own, by its graphics, is still to be made.
-- 2026-12-31, 01:46: side and southern walls like the northern one in: `0x3E` `0x3B` `0x3C` `0x3F` `0x1E` `0x3A` `0x08` `0x0C`. All wait for a fresh reviewer. The smear in caves without a shape has one cause, `StripSides`: that comes next, and mends many of 23 rooms at once.
+- 2026-12-31, 01:46: side and southern walls like the northern one in: `0x3E` `0x3B` `0x3C` `0x3F` `0x1E` `0x3A` `0x08` `0x0C`. All wait for a fresh reviewer. `StripSides` was suspected of the smear in 23 other rooms: counted in all 127, it draws in `0x3B` only (three pieces of 2 to 11 rows), so those rooms need a look each.
 
 ## Next
 
 1. Under way (each hands over `out/renderer/polish/f<n>-hand.md`): swamp `0x65` `0x66` `0x01`; rocks `0x59` `0x5B` `0x67`; act 2 `0x1C` `0x07` `0x05`, `0x2F` `0x04`, `0x68` `0x4F`; the same
-   side and southern walls for the caves `0x2E` `0x30` `0x64` and every room whose side walls lean or smear (`StripSides`).
+   side and southern walls for the caves `0x2E` `0x30` `0x64` and every room whose side walls lean or smear.
 2. Repairs in C, one after the other where they share a file: the launch ring as a cylinder with a hollow; painted shade under a thing that has a real one; `0x34`’s baked dark, the bank behind the western hut of `0x25`; then what is left of `0x18` `0x41` `0x5A` `0x16`.
 3. Fresh reviewers for what was repaired, then act 2 on, by the reports in `out/renderer/polish/<room>.md`.
 4. Two repairs in C at once need two working copies: `out/renderer/polish/mktree.sh <name>` makes one with a build of its own.
