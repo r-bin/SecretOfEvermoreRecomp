@@ -67,6 +67,7 @@ wished by the owner on 2026-12-30. Who adds something that 2D does not show writ
 | `0x07` | Single dots of land that swam on the water beside the banks | Left out | with the river lower they hung in the air |
 | `0x05` | Crowns are thick and closed behind, trunks have sides; below the crowns the leaves, the lawn and the paths go on, guessed from the room's own drawings | Added | trees were cards; nobody painted that ground |
 | `0x05` | The ravine has a near wall, a floor 112 down and black below the painted 80; the low rocks have a flat top, sides and a back | Added | a ravine has two sides; bodies |
+| `0x05` | Trees that the border cuts through go on past it, as in a mirror; gravel lies behind the two rocks at the ravine | Added | the drawing ends there; nobody drew what lies behind the rocks |
 | `0x05` | The stones floating over the ravine are opaque | Replaced | a face has no half transparency |
 | `0x65` | Lit grass where the game paints a bridge's shadow on the land | Replaced | the computed shadow is there instead, and moves with the sun |
 | `0x65` | Sedge and grass go on below the planks; the posts' arms reach up to the deck and their wood goes on below it | Added | from the side one looks below the deck; flat on the water the arms were a second drawing |
