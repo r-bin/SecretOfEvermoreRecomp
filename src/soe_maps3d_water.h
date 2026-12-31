@@ -17,8 +17,8 @@ enum { kM3dMaxWaders = 64 };
 void M3dWaterTouch(const M3dWorld *w, int who, float x, float row, int plane);
 /* They go below what lies there, through a tunnel or a whole pipe: the water mirrors nothing of them. */
 int M3dWaterOver(const M3dWorld *w, float x, float row, int plane);
-/* Who is mirrored: the dots `id` of a sprite picture (screen pixels), standing with the feet on map row `feet`; wades: so much of them is under water; grey: drawn in grey. */
-typedef struct M3dFigure { int id, x0, y0, x1, y1; float feet, wades; int grey; } M3dFigure;
+/* Who is mirrored: the dots `id` of a sprite picture (screen pixels), standing with the feet on map row `feet`; wades: so much of them is under water; grey: drawn in grey; level: the height they stand at. */
+typedef struct M3dFigure { int id, x0, y0, x1, y1; float feet, wades; int grey; float level; } M3dFigure;
 typedef struct M3dFigures {
     int count, scroll_x, scroll_y;
     const uint8_t *owner, *dot;  /* `pitch` a row, within every figure's box */

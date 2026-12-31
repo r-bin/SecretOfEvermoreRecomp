@@ -22,7 +22,7 @@ const decoder = openDecoder();
 let rooms = 0, unmatched = 0;
 const clean: string[] = [], sunny: string[] = [], partly: string[] = [];
 /* Only while an object is in that state: its number + 1, 0 being always. The numbers before it are all written out then. */
-const NO_AIR = ', { 0, 0, 0, 0, 0, 0 }', held = (when?: [number, number]): string => when ? `, { ${when[0] + 1}, ${when[1]} }` : '';
+const NO_AIR = ', { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }', held = (when?: [number, number]): string => when ? `, { ${when[0] + 1}, ${when[1]} }` : '';
 const corners = ([x, y, w, h]: Rect): Point[] => [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
 
 /** A rectangle without others, as rectangles: rows cut at every edge, equal neighbours joined. */
@@ -176,8 +176,8 @@ function describe(id: string, file: ShapeFile): void {
     for (const f of file.faces ?? []) {
         if (f.corners?.length !== 4 || f.corners.flat().some(v => !Number.isFinite(v))) throw new Error(`room ${id}, face ${f.id}: it needs four corners [x, row, height]`);
         if (f.moved && (f.paint || f.takes)) throw new Error(`room ${id}, face ${f.id}: moved is for a face without paint, and it takes nothing`);
-        const how = +({ 1: 1, 2: 2, 12: 3 })[f.layers ?? '12']! + (f.fit === 'stretch' ? 4 : f.fit === 'straight' ? 8 : 0) + (f.casts ? { bars: 16, solid: 32, air: 64 }[f.casts] : 0) + (f.takes ? 128 : 0) + (f.air ? 1024 : 0) + (f.day || f.black ? 2048 : 0) + (f.dim || f.black ? 8192 : 0) + (f.part ? { bone: 16384, decoration: 32768, widget: 49152 }[f.part] : 0);
-        faces.push(`{ 0x${id.toUpperCase()}, ${how}, { ${f.corners.map(c => `{ ${c.map(Math.round).join(', ')} }`).join(', ')} }, { ${(f.paint ?? [...(f.moved ?? [0, 0]), 0, 0]).map(Math.round).join(', ')} }${f.air ? `, { ${[0, 1, 2].flatMap(k => f.air![k] ?? f.air![0]).join(', ')} }` : f.when ? NO_AIR : ''}${held(f.when)} },`);
+        const how = +({ 1: 1, 2: 2, 12: 3 })[f.layers ?? '12']! + (f.fit === 'stretch' ? 4 : f.fit === 'straight' ? 8 : 0) + (f.casts ? { bars: 16, solid: 32, air: 64 }[f.casts] : 0) + (f.takes ? 128 : 0) + (f.air ? 1024 : 0) + (f.day || f.black ? 2048 : 0) + (f.dim || f.black ? 8192 : 0) + (f.part ? { bone: 16384, decoration: 32768, widget: 49152 }[f.part] : 0) + (f.blades ? 65536 : 0);
+        faces.push(`{ 0x${id.toUpperCase()}, ${how}, { ${f.corners.map(c => `{ ${c.map(Math.round).join(', ')} }`).join(', ')} }, { ${(f.paint ?? [...(f.moved ?? [0, 0]), 0, 0]).map(Math.round).join(', ')} }${f.air ? `, { ${[0, 1, 2, 3, 4].flatMap(k => f.air![k] ?? f.air![0]).join(', ')} }` : f.when ? NO_AIR : ''}${held(f.when)} },`);
     }
     for (const { layers, poly, when } of file.gone ?? []) if (poly)
         faces.push(`{ 0x${id.toUpperCase()}, ${256 + { 1: 1, 2: 2, 12: 3 }[layers]}, { ${poly.map(([x, y]) => `{ ${x}, ${y}, 0 }`).join(', ')} }, { 0, 0, 0, 0 }${when ? NO_AIR + held(when) : ''} },`);
@@ -205,7 +205,7 @@ function tallness(own: string[]): number {
     const all = own.flatMap(l => {
         const [, how, ...n] = l.match(/-?\w+/g)!.map(Number), at = [0, 3, 6, 9].map(k => [n[k], n[k + 1] - n[k + 2]]), [px, py, pw, ph, ...air] = n.slice(12), xs = at.map(p => p[0]), ys = at.map(p => p[1]);
         const box = pw ? [px, py, pw, ph] : [Math.min(...xs) + px, Math.min(...ys) + py, Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)];
-        return how & 768 || box[2] <= 0 || box[3] <= 0 || box[2] > 512 ? [] : [[...box, [how & 1027, ...air].join()] as [number, number, number, number, string]];
+        return how & (768 | 65536) || box[2] <= 0 || box[3] <= 0 || box[2] > 512 ? [] : [[...box, [how & 1027, ...air].join()] as [number, number, number, number, string]];
     }).sort((a, b) => b[3] - a[3]);
     let rows = 0, shelf = 0, across = 0;
     all.forEach(([x, y, w, h, on], i) => {
@@ -216,7 +216,7 @@ function tallness(own: string[]): number {
     return rows + shelf;
 }
 /* The program keeps no more (kMaxPanels in src/soe_maps3d_panel.c, the others in src/soe_maps3d_faces.c), and what is over the limit would lie on the ground without a word. */
-const kMaxPanels = 1024, kMaxFaces = 4096, kMaxBars = 24, pieces = new Map<string, number>();
+const kMaxPanels = 1024, kMaxFaces = 12288, kMaxBars = 24, pieces = new Map<string, number>();
 for (const l of lines) if (/ k(Panel|Plane|Thing)On,/.test(l)) pieces.set(l.slice(2, 6), (pieces.get(l.slice(2, 6)) ?? 0) + 1);
 for (const [room, count] of pieces) if (count > kMaxPanels) throw new Error(`room ${room}: ${count} planes and panels, the program keeps ${kMaxPanels}`);
 for (const room of new Set(faces.map(l => l.slice(2, 6)))) {

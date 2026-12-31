@@ -13,7 +13,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-enum { kMaxFaces = 4096, kMaxTall = 2048, kMaxBars = 24 };
+enum { kMaxFaces = 12288, kMaxTall = 2048, kMaxBars = 24 };
 #define kSpan 16.0f              /* no edge is longer: the camera's depth bends a long one */
 
 typedef struct Face { const M3dFaceSaid *said; int x, y, w, h, u, v, end, dx, dy; } Face;      /* the paint's place in the drawing, and in the texture; how many triangles the model has up to its last; a copy (M3dEndlessPlaces): how far it is moved */
@@ -32,6 +32,11 @@ static struct {
     uint8_t *takes;              /* two bits per dot of the room: it is no longer BG1's sheet's, BG2's */
     uint8_t *built;              /* the same two bits: a face shows it, at its place or elsewhere */
     size_t bytes, built_bytes;
+    uint8_t *blade;              /* two bits per dot of BG1: a row of blades shows it; one whose dots left the sheets, the tips */
+    uint8_t *sedge;              /* per cell: blades stand on it, so all of BG1 there takes the light as they do: a tip of two dots has no side that could turn away from it */
+    size_t blade_bytes, sedge_cells;
+    int blades;
+    uint8_t airy[2][128];        /* which numbers of colours are no blade, for rows and for tips */
     uint8_t *hole;               /* per node: kFaceHole */
     size_t nodes;
     int holes;
@@ -58,13 +63,13 @@ static int Shows(const M3dFaceSaid *d, float x, float y)
     return in;
 }
 
-static void Take(const M3dWorld *w, const Face *f, uint8_t *to)
+static void Take(const M3dWorld *w, const Face *f, uint8_t *to, int bits)
 {
     for (int y = f->y > 0 ? f->y : 0; y < f->y + f->h && y < w->h; y++)
         for (int x = f->x > 0 ? f->x : 0; x < f->x + f->w && x < w->w; x++) {
             const size_t i = (size_t)y * (size_t)w->w + (size_t)x;
             if (f->said->how & kFaceHole && M3dBareFace(w, (float)x, (float)y)) continue;      /* what stood over the hole is hidden: there is ground again */
-            if (f->said->paint[2] || Shows(f->said, (float)x + 0.5f, (float)y + 0.5f)) to[i >> 2] |= (uint8_t)((f->said->how & 3) << (i & 3) * 2);
+            if (f->said->paint[2] || Shows(f->said, (float)x + 0.5f, (float)y + 0.5f)) to[i >> 2] |= (uint8_t)(bits << (i & 3) * 2);
         }
 }
 
@@ -99,7 +104,7 @@ static void Pack(void)
 {
     static int order[kMaxFaces];
     int n = 0, shelf = 0, across = 0;
-    for (int i = 0; i < s.faces; i++) if (!(s.face[i].said->how & kFaceUnseen)) order[n++] = i;
+    for (int i = 0; i < s.faces; i++) if (!(s.face[i].said->how & (kFaceUnseen | kFaceBlades))) order[n++] = i;
     qsort(order, (size_t)n, sizeof *order, Taller);
     for (int i = 0; i < n; i++) {
         Face *f = &s.face[order[i]];
@@ -139,7 +144,7 @@ static const M3dFaceSaid *Copy(const M3dFaceSaid *d, int dx, int dy, M3dFaceSaid
 
 int M3dFacesFind(M3dWorld *w, int room)
 {
-    s.faces = s.bars = s.holes = 0, s.tall = 0, s.room = room, s.read = w->measured - 1, s.painted = NULL;
+    s.faces = s.bars = s.holes = s.blades = 0, s.tall = 0, s.room = room, s.read = w->measured - 1, s.painted = NULL;
     const M3dRough *endless = M3dEndlessOf(room);
     const M3dFaceSaid *said;
     int takes = 0, holes = 0;
@@ -162,7 +167,7 @@ int M3dFacesFind(M3dWorld *w, int room)
             f.x += d->paint[0], f.y += d->paint[1];
         }
         if (f.w <= 0 || f.h <= 0 || (f.w > kM3dFacesWide && !(d->how & kFaceUnseen))) continue;
-        takes |= d->how & (kFaceTakes | kFaceGone), holes |= d->how & kFaceHole;
+        takes |= d->how & (kFaceTakes | kFaceGone), holes |= d->how & kFaceHole, s.blades += (d->how & kFaceBlades) != 0;
         s.face[s.faces++] = f;
     }
     Pack();
@@ -172,14 +177,25 @@ int M3dFacesFind(M3dWorld *w, int room)
     if (s.bytes) memset(s.takes, 0, s.bytes);
     if (s.faces && bytes > s.built_bytes) free(s.built), s.built = malloc(bytes), s.built_bytes = s.built ? bytes : 0;
     if (s.built_bytes) memset(s.built, 0, s.built_bytes);
+    if (s.blades && bytes > s.blade_bytes) free(s.blade), s.blade = malloc(bytes), s.blade_bytes = s.blade ? bytes : 0;
+    if (s.blades && s.blade_bytes) memset(s.blade, 0, s.blade_bytes);
+    const size_t cells = (size_t)w->cells_w * (size_t)w->cells_h;
+    if (s.blades && cells > s.sedge_cells) free(s.sedge), s.sedge = malloc(cells), s.sedge_cells = s.sedge ? cells : 0;
+    if (s.blades && s.sedge_cells) memset(s.sedge, 0, s.sedge_cells);
+    if (!s.blade_bytes || !s.sedge_cells) s.blades = 0;
     const size_t nodes = (size_t)w->nodes_w * (size_t)w->nodes_h;
     if (holes && nodes > s.nodes) free(s.hole), s.hole = malloc(nodes), s.nodes = s.hole ? nodes : 0;
     if (holes && s.nodes >= nodes) memset(s.hole, 0, s.nodes), s.holes = 1;
     for (int i = 0; i < s.faces; i++) {
         const Face *f = &s.face[i];
-        if (f->said->how & (kFaceTakes | kFaceGone) && s.bytes >= bytes) Take(w, f, s.takes);
+        if (f->said->how & (kFaceTakes | kFaceGone) && s.bytes >= bytes) Take(w, f, s.takes, f->said->how & 3);
+        if (f->said->how & kFaceBlades && s.blades) {
+            Take(w, f, s.blade, f->said->how & kFaceTakes ? 3 : 1);
+            for (int y = f->y > 0 ? f->y / 16 : 0; y * 16 < f->y + f->h && y < w->cells_h; y++)
+                for (int x = f->x > 0 ? f->x / 16 : 0; x * 16 < f->x + f->w && x < w->cells_w; x++) s.sedge[y * w->cells_w + x] = 1;
+        }
         const int gone = (f->said->how & kFaceUnseen) == kFaceGone, own = !(f->said->how & kFaceUnseen) && !(f->said->paint[0] | f->said->paint[1] | f->said->paint[2]);
-        if ((gone || own || f->said->how & kFaceTakes) && s.built_bytes >= bytes) Take(w, f, s.built);
+        if ((gone || own || f->said->how & kFaceTakes) && s.built_bytes >= bytes) Take(w, f, s.built, f->said->how & 3);
         if (f->said->how & kFaceHole && s.holes) Hole(w, f);
         if (!(f->said->how & kFaceBars) || s.bars == kMaxBars) continue;
         Bar b = { .f = f };
@@ -241,13 +257,25 @@ int M3dFacesTexture(M3dModel *m)
     return M3dAddPainted(m, 0, 0, s.faces ? kM3dFacesWide : 1, M3dFacesTall());
 }
 
-int M3dFaceTakes(const M3dWorld *w, int x, int y, int layer)
+int M3dFaceTakes(const M3dWorld *w, int x, int y, int layer) { return !w->flat && M3dFaceCovers(w, x, y, layer); }
+
+int M3dFaceCovers(const M3dWorld *w, int x, int y, int layer)
 {
-    if (!s.faces || !s.bytes || w->flat || x < 0 || y < 0 || x >= w->w || y >= w->h) return 0;
+    if (!s.faces || !s.bytes || x < 0 || y < 0 || x >= w->w || y >= w->h) return 0;
     const size_t i = (size_t)y * (size_t)w->w + (size_t)x;
     /* The room before may have been smaller, and this one takes nothing. */
     return i >> 2 < s.bytes && s.takes[i >> 2] >> ((i & 3) * 2 + (size_t)layer) & 1;
 }
+
+int M3dFaceBlade(const M3dWorld *w, int x, int y, int dot)
+{
+    if (!s.blades || w->flat) return 0;
+    const size_t i = (size_t)y * (size_t)w->w + (size_t)x;
+    const int is = s.blade[i >> 2] >> (i & 3) * 2 & 3;
+    return is && !s.airy[is >> 1][dot & 127];
+}
+
+int M3dFaceSedge(const M3dWorld *w, int cell) { return s.blades && !w->flat && s.sedge[cell]; }
 
 int M3dFaceHas(const M3dWorld *w, int x, int y, int layer)
 {
@@ -296,31 +324,42 @@ static uint32_t Look(const M3dWorld *w, const Face *f, const uint16_t *vram, uin
     return is;
 }
 
-enum { kDay = 128, kFront = 256 };      /* in `s.dot`: beside the number of the colour. kFront: the game draws it over people */
+enum { kDay = 128, kFront = 256, kSmall = 512 };      /* in `s.dot`: beside the number of the colour. kFront: the game draws it over people */
+/* Which colours are air: their numbers, not the colours, for in a fade all are alike. */
+static void Airy(const M3dWorld *w, const M3dFaceSaid *d, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, uint8_t air[128])
+{
+    memset(air, 0, 128), air[0] = 1;
+    for (int k = 0; k < kM3dFaceAir && d->how & kFaceOutline; k++) {
+        const int x = d->air[2 * k], y = d->air[2 * k + 1], cell = (y >> 4) * w->cells_w + (x >> 4);
+        if (x >= 0 && y >= 0 && x < w->w && y < w->h) air[M3dWorldDot(vram, d->how & 2 ? tiles2 : tiles1, (d->how & 2 ? w->bg2 : w->bg1)[cell], x & 15, y & 15) & 127] = 1;
+    }
+}
+
 static void Read(const M3dWorld *w, const Face *f, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2)
 {
     /* Of both layers, cut out: a fire on BG2 with iron on BG1 before it. What stands behind the flames shines through them dark, and only through them. */
-    const int how = f->said->how, through = how & kFaceOutline && (how & 3) == 3;
-    int air[3] = { -1, -1, -1 };     /* the numbers of the colours, not the colours: in a fade all are alike */
-    for (int k = 0; k < 3 && how & kFaceOutline; k++) {
-        const int x = f->said->air[2 * k], y = f->said->air[2 * k + 1], cell = (y >> 4) * w->cells_w + (x >> 4);
-        if (x >= 0 && y >= 0 && x < w->w && y < w->h) air[k] = M3dWorldDot(vram, how & 2 ? tiles2 : tiles1, (how & 2 ? w->bg2 : w->bg1)[cell], x & 15, y & 15) & 127;
-    }
+    const int how = (int)f->said->how, through = how & kFaceOutline && (how & 3) == 3;
+    uint8_t air[128];
+    if (how & kFaceBlades) return;
+    Airy(w, f->said, vram, tiles1, tiles2, air);
     for (int y = 0; y < f->h && !(how & kFaceUnseen); y++) {
         const int py = f->y - f->dy + y, line = (py >> 4) * w->cells_w, one = Ahead(w, 0, py), two = Ahead(w, 1, py);
         for (int x = 0; x < f->w; x++) {
             const int px = f->x - f->dx + x, x1 = one ? ((px + one) % w->w + w->w) % w->w : px, x2 = two ? ((px + two) % w->w + w->w) % w->w : px;       /* its map goes round */
-            int dot = 0, front = 0;
+            int dot = 0, front = 0, small = 0;
             if (px >= 0 && py >= 0 && px < w->w && py < w->h) {
                 if (how & 1) dot = M3dWorldDot(vram, tiles1, w->bg1[line + (x1 >> 4)], x1 & 15, py & 15), front = w->bg1[line + (x1 >> 4)] & 0x2000;
+                /* Round a post in the water its tile has the water's colour: the game does not show that, and here one looks past the post. */
+                if (dot && dot == w->backing[line + (x1 >> 4)] && w->bg1[line + (x1 >> 4)]) dot = 0;
+                small = dot && s.blades && s.sedge[line + (x1 >> 4)];
                 if ((!dot || through) && how & 2) {
-                    const int two = M3dWorldDot(vram, tiles2, w->bg2[line + (x2 >> 4)], x2 & 15, py & 15);
-                    if (through && ((two & 127) == air[0] || (two & 127) == air[1] || (two & 127) == air[2])) dot = 0;
-                    else if (!dot) dot = two, front = w->bg2[line + (x2 >> 4)] & 0x2000;
+                    const int below = M3dWorldDot(vram, tiles2, w->bg2[line + (x2 >> 4)], x2 & 15, py & 15);
+                    if (through && below & 127 && air[below & 127]) dot = 0;
+                    else if (!dot) dot = below, front = w->bg2[line + (x2 >> 4)] & 0x2000;
                 }
-                if ((dot & 127) == air[0] || (dot & 127) == air[1] || (dot & 127) == air[2]) dot = 0;
+                if (air[dot & 127]) dot = 0;
             }
-            s.dot[(size_t)(f->v + y) * kM3dFacesWide + (size_t)(f->u + x)] = (uint16_t)(dot & 127 ? (dot & 127) | (how & kFaceDay ? kDay : front ? kFront : 0) : 0);
+            s.dot[(size_t)(f->v + y) * kM3dFacesWide + (size_t)(f->u + x)] = (uint16_t)(dot & 127 ? (dot & 127) | (how & kFaceDay ? kDay : small ? kSmall : front ? kFront : 0) : 0);
         }
     }
 }
@@ -330,6 +369,12 @@ void M3dFacesPaint(const M3dWorld *w, M3dTexture *t, const uint16_t *vram, uint3
     const size_t n = (size_t)kM3dFacesWide * (size_t)s.tall;
     if (!s.faces || t->h < s.tall) return;
     const int fresh = s.read != w->measured;
+    /* All rows of a room have the same colours between their blades, and all tips. */
+    for (int i = 0, had = 0; i < s.faces && fresh && s.blades && had < 3; i++) {
+        const M3dFaceSaid *d = s.face[i].said;
+        const int k = (d->how & kFaceTakes) != 0;
+        if (d->how & kFaceBlades && !(had >> k & 1)) Airy(w, d, vram, tiles1, tiles2, s.airy[k]), had |= 1 << k;
+    }
     if (fresh) {
         if (n > s.dots) free(s.dot), s.dot = calloc(n, sizeof *s.dot), s.dots = s.dot ? n : 0;         /* no face covers all of it */
         if (!s.dots) { s.faces = s.bars = 0; return; }
@@ -343,11 +388,11 @@ void M3dFacesPaint(const M3dWorld *w, M3dTexture *t, const uint16_t *vram, uint3
     }
     if (!fresh && !news && s.painted == t->argb && !memcmp(s.brightness, c->brightness, sizeof s.brightness) && !memcmp(s.cgram, c->cgram, sizeof s.cgram)) return;
     memcpy(s.cgram, c->cgram, sizeof s.cgram), memcpy(s.brightness, c->brightness, sizeof s.brightness), s.painted = t->argb;
-    uint32_t colour[kFront + kDay] = { 0 };
+    uint32_t colour[kSmall + kDay] = { 0 };
     for (int i = 1; i < 128; i++) {
         const uint16_t v = c->cgram[i];
         const uint8_t *b = c->brightness;
-        colour[i] = M3dAs(0xFF000000u | (uint32_t)b[v & 31] << 16 | (uint32_t)b[v >> 5 & 31] << 8 | b[v >> 10 & 31], kM3dIsThing), colour[kDay + i] = M3dAs(colour[i], kM3dIsDay), colour[kFront + i] = M3dAs(colour[i], kM3dIsFront);
+        colour[i] = M3dAs(0xFF000000u | (uint32_t)b[v & 31] << 16 | (uint32_t)b[v >> 5 & 31] << 8 | b[v >> 10 & 31], kM3dIsThing), colour[kDay + i] = M3dAs(colour[i], kM3dIsDay), colour[kFront + i] = M3dAs(colour[i], kM3dIsFront), colour[kSmall + i] = M3dAs(colour[i], kM3dIsSmall);
     }
     for (size_t i = 0; i < n; i++) t->argb[i] = colour[s.dot[i]];
 }
@@ -362,6 +407,61 @@ static int Cuts(float length, float paint, float at[], int most)
         at[n + 1] = fminf(fminf(at[n] + kSpan, turn), length), n++;
     }
     return n;
+}
+
+static float Chance(int a, int b)
+{
+    const uint32_t v = ((uint32_t)a * 0x9E3779B1u ^ (uint32_t)b * 0x85EBCA6Bu) * 0xC2B2AE35u;
+    return (float)((v ^ v >> 15) & 0xFFFF) / 65535;
+}
+
+/* The same, but it changes slowly along the row: one number every `step` pixels, and between them what lies between. */
+static float Drift(float x, int row, float step)
+{
+    const int at = M3dFloor(x / step);
+    const float t = x / step - (float)at, a = Chance(at, row), b = Chance(at + 1, row);
+    return a + (b - a) * t * t * (3 - 2 * t);
+}
+
+/* A row of blades: every few pixels a tip and the gap beside it, and tufts that lean to us or away. A place moves along the line of sight only (as far to the south as up), so
+ * seen as the game sees it every dot stays where it is drawn. What the gaps leave out is on the mat or the row behind; a row whose dots left the sheets has no gaps. Dark at the root, and that
+ * a little below the mat: one that begins in front of it hangs over the edge of a bank. */
+static void Row(M3dModel *m, const M3dFaceSaid *d)
+{
+    enum { kHalf = 3 };          /* half a blade's width */
+    const float x0 = d->at[0][0], x1 = d->at[1][0];
+    const int row = d->at[3][1];
+    M3dVertex was[2] = { { 0 } };
+    for (float x = x0;;) {
+        const int k = M3dFloor(x / kHalf), whole = (d->how & kFaceTakes) != 0;
+        const float along = (x - x0) / (x1 - x0), gap = whole ? 0 : (k & 1 ? 0.12f * Chance(k, row) : 0.18f + 0.34f * Chance(k, row)) + 0.22f * Drift(x, row + 7, 11), lean = 7 * Drift(x, row, 13) - 2.5f, root = fminf(3 * Drift(x, row + 3, 9) - 1, -0.6f);
+        M3dVertex v[2];
+        for (int low = 0; low < 2; low++) {
+            float at[3];
+            Between(d->at, along, low ? 1 : gap, at);
+            const float by = low ? root : root + (lean - root) * (1 - gap);
+            v[low] = (M3dVertex){ at[0], at[2] + by, at[1] + by, at[0], at[1] - at[2], low ? 0.78f : 1.14f };
+        }
+        if (x > x0) M3dQuad(m, was[0], v[0], v[1], was[1]);
+        if (x >= x1) break;
+        was[0] = v[0], was[1] = v[1], x = fminf((float)((k + 1) * kHalf), x1);
+    }
+}
+
+/* The blades are the drawing at its own place, on the sheet of what stands on its own: as many as there are, they need no paint of theirs. */
+void M3dBladesModel(const M3dWorld *w, M3dModel *m, int texture)
+{
+    if (w->flat || !s.blades) return;
+    M3dBeginMesh(m, texture, 0);
+    m->mesh[m->meshes - 1].lit = 1;
+    /* The southernmost row first: whatever it hides need not be painted. */
+    for (int i = s.faces; i-- > 0;) {
+        const Face *f = &s.face[i];
+        const uint32_t how = f->said->how;
+        if (!(how & kFaceBlades) || f->x >= w->x + w->view_w || f->x + f->w <= w->x || f->y >= w->y + w->view_h || f->y + f->h <= w->y) continue;
+        m->now = how & kFaceAdorns ? how & kFaceBone ? kM3dWidget : kM3dAdorns : how & kFaceBone ? kM3dBone : kM3dUnsaid, Row(m, f->said);
+    }
+    m->now = kM3dUnsaid;
 }
 
 void M3dFacesModel(const M3dWorld *w, M3dModel *m, int texture)
@@ -381,7 +481,7 @@ void M3dFacesModel(const M3dWorld *w, M3dModel *m, int texture)
             x0 = fminf(x0, x), x1 = fmaxf(x1, x), y0 = fminf(y0, y), y1 = fmaxf(y1, y);
         }
         const float margin = d->how & kFaceDay ? kFar : kMargin;
-        if (d->how & kFaceUnseen || x1 < (float)w->x - margin || x0 > (float)(w->x + w->view_w) + margin || y1 < (float)w->y - margin || y0 > (float)(w->y + w->view_h) + margin) continue;
+        if (d->how & (kFaceUnseen | kFaceBlades) || x1 < (float)w->x - margin || x0 > (float)(w->x + w->view_w) + margin || y1 < (float)w->y - margin || y0 > (float)(w->y + w->view_h) + margin) continue;
         const float wide = fmaxf(Long(d->at[0], d->at[1]), Long(d->at[3], d->at[2])), tall = fmaxf(Long(d->at[0], d->at[3]), Long(d->at[1], d->at[2]));
         const int shown = !d->paint[2], whole = shown || d->how & kFaceStretch, na = Cuts(wide, whole ? 0 : (float)f->w, a, kMostCuts), nb = Cuts(tall, whole ? 0 : (float)f->h, b, kMostCuts);
         m->now = d->how & kFaceAdorns ? d->how & kFaceBone ? kM3dWidget : kM3dAdorns : d->how & kFaceBone ? kM3dBone : kM3dUnsaid;
@@ -452,7 +552,7 @@ float M3dFacesClear(unsigned which, float px, float py, float pz, float dx, floa
         if (u < -0.05f || v < -0.05f || u > 1.05f || v > 1.05f) continue;
         /* The further off, the softer. */
         const Face *f = b->f;
-        const float soft = fminf(0.4f + t * 0.012f, 1.6f);
+        const float soft = fminf(0.4f + t * 0.007f, 1.6f);
         int covered = 0;
         for (int k = 0; k < 5; k++) {
             const int x = M3dFloor(u * (float)f->w + kBeside[k][0] * soft), y = M3dFloor(v * (float)f->h + kBeside[k][1] * soft);

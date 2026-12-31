@@ -6,6 +6,8 @@ Brown jungle ground in the west runs out into dark water with green leaves; isle
 
 **Look out for.** The water is one even level below the banks. Trunks are thin things in the water, each in one piece.
 
+**Built.** As in `0x65`, but described in part: only the four islets, their sedge and the three short bridges. The gourd at 272,128 stands behind the sedge, as in the game.
+
 <!-- facts: written from room.json by tools/renderer/rooms/pages.mts -->
 | | |
 |---|---|

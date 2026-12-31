@@ -42,6 +42,7 @@ const M3dTile *M3dTileOf(uint32_t graphic);   /* NULL: nobody did */
 /* What docs/3d/tiles/ says a graphic is: level floor, an upright wall, else a piece of the room; what adorns it; what stands in it; a painted shadow. Nothing: canopy, or nobody said. */
 enum { kSaysNothing, kSaysFloor, kSaysWall, kSaysRoom, kSaysLeaves /* of a thicket */, kSaysRoots /* the bank at its foot */, kSaysAdorns, kSaysStands, kSaysShade, kSaysCrown };
 int M3dSays(uint32_t graphic);
+int M3dSpans(uint32_t graphic);                  /* planks one walks on, of a bridge, a platform or a ladder: water may lie below them */
 int M3dHangsOn(uint32_t graphic);                /* it hangs, and is one with what stands below it: a palm's leaves on their trunk */
 int M3dHangs(uint32_t graphic);                /* one walks beneath it and is hidden: leaves, a crown, an awning */
 

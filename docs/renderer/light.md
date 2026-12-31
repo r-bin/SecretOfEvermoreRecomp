@@ -128,7 +128,8 @@ The flames themselves are faces that keep their own colours ([faces.md](faces.md
 **A great fire in a bowl** changes like a pool of lava, and would shine as weakly. White heat in more than a fifth of a small patch makes it a flame.
 
 **Bars throw a grid** (`M3dFacesClear`, [faces.md](faces.md)): a gate or railing described as `bars` is asked dot by dot, for the sun and for every lamp. That part of the
-sun's shadow stays out of *Soft shadows*, or the bars would run together.
+sun's shadow stays out of *Soft shadows*, or the bars would run together. The further the bars are from the place, the softer their edges, and even in the middle of one a little light is left. Planks of a bridge are such
+bars too: they lay as one dark plate on grass and water, now each throws its own stripe, on the water as well, and all of them move with the sun. The shadow the game painted there has to go (`clean`), or there are two.
 
 **A front is not half as bright as the ground** (`Lift`): a tall wall turns away from the sky, counts what rises behind it as a corner, and takes the sun at a slant. Each takes a
 little, and a picture full of house (`0x03`) had 53 % of the drawing's light left. So the room's part of the picture is added up once a frame, and as far as it is darker than 90 % of what level ground gets

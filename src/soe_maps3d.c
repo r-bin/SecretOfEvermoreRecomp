@@ -1009,6 +1009,7 @@ static void Wade(void)
 }
 
 /* Whom the water mirrors: everyone with sprites but shots. */
+static float LevelOf(const Owner *o);
 static void FindFigures(void)
 {
     static M3dFigures f;
@@ -1017,7 +1018,7 @@ static void FindFigures(void)
     for (int i = 0x80; i < 0x100; i++) f.colour[0][i] = Colour(s_now.cgram[i]), f.colour[1][i] = Greyed(f.colour[0][i]);
     for (int i = 0; i < s_now.owners.count && f.count < kM3dMaxWaders; i++)
         if (!s_now.owners.o[i].shot && Has(i + 1) && !M3dWaterOver(&s_world, s_now.owners.o[i].x, s_now.owners.o[i].y, s_now.owners.o[i].plane))
-            f.figure[f.count++] = (M3dFigure){ i + 1, s_sprites.box[i + 1].x0, s_sprites.box[i + 1].y0, s_sprites.box[i + 1].x1, s_sprites.box[i + 1].y1, s_now.owners.o[i].y, s_wades[i], s_sprites.grey[i + 1] };
+            f.figure[f.count++] = (M3dFigure){ i + 1, s_sprites.box[i + 1].x0, s_sprites.box[i + 1].y0, s_sprites.box[i + 1].x1, s_sprites.box[i + 1].y1, s_now.owners.o[i].y, s_wades[i], s_sprites.grey[i + 1], LevelOf(&s_now.owners.o[i]) };
     M3dWaterFigures(&f);
 }
 

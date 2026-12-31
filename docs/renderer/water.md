@@ -72,6 +72,17 @@ run along at that speed and go round corners. Two patterns take turns, each for 
 | Waders | who stands in water stands 9 px deep in it: legs under water are dim and in its colour, the mirror image begins at the waterline, no shadow falls on it. They go in and come out step by step (`M3dWaterWade`, `Wade`) |
 | Flanks | lit from the upper left, as the game's pictures are |
 
+**Bridges** (`FindSpans`, `Planks`, `Figure`). A level mirror shows whatever is `h` above the water `h` below it, and seen from where the game looks that is `2h` further down in the picture. So below a bridge one sees, from its edge downwards: its planks from
+below, with their gaps, and dimmer than from above; then the feet, legs and head of whoever stands on it. Before, a bridge was a shore: the mirror began at its edge, and the Boy hung there upside down without legs, in the middle of the planks.
+
+- *What is a bridge* the book of tiles says: wood one walks on that is a bridge, a floor or a ladder (`M3dSpans`, written by `tiles.mts` as `kSpans`), and only where the floor there is 6 to 120 above the water.
+- *The water goes on below it.* Leaves that float are no shore either.
+- *What hides what:* the planks hide the part of a person behind them as seen from the water, and a bank in front hides as much as it is high.
+- A room without such a bridge keeps the old rule (`s.span` is empty).
+- **Nothing is mirrored above the foot of what it belongs to** (`off >= 0`). Water that begins beside something, not below it, showed its picture upright: a flat gourd behind the real one.
+
+With Depth *None* the game's own cells say where water is, not the description (`s.flat`): the water below a cliff made of faces lay as squares on the rock (`0x65` at 700,280).
+
 ## 4. Light on it
 
 In `src/soe_maps3d_light.c`, for every light of the frame (lamps, fires, shots, spells, auras, the sun):
@@ -95,7 +106,8 @@ softened, mirrors hardly anything and is dull (`M3dWaterShine`). The palette cha
 - Behind a rock made of faces the river goes on where the room's description names water for the hidden cell (`Behind`).
 - **The room's border is no shore** and the last three pixels before it are painted like the ones beside them; past it the water goes on mirrored, with its light. Left as the game draws them they were the plain blue bars across the bays and rivers of `0x04` `0x40`.
 - Out of sight the waves stand still: only the part with water one sees is reckoned.
-- A mirror image starts at the first thing north of the water, whatever its height.
+- A mirror image starts at the first thing north of the water, whatever its height; below a bridge at its true height (above).
+- A hut's or a rail's own underside is not mirrored, only planks are.
 
 **Who stands on a body before water does not wade.** A terrace of the pyramid is painted over the river's rows; somebody more than 8 above the water, in a room with faces, is dry (`OnBody`).
 

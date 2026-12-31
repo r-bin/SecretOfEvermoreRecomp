@@ -958,8 +958,10 @@ typedef struct Run {
 static void Towards(const Job *j, int i, int n, int back, int on, float *x, float *y, float *z)
 {
     const float *d = j->sample_depth + i, *px = j->x + i, *py = j->y + i, *pz = j->z + i;
+    /* At the picture's right and lower edge both are the one behind. Taken for the one ahead, the ground looked down there: its last two rows and columns lay in the dark. */
+    const float last = on < 0 ? 1 : 0;
     for (int k = 0; k < n; k++) {
-        const float a = fabsf(d[k + back] - d[k]), b = fabsf(d[k + on] - d[k]);
+        const float a = fabsf(d[k + back] - d[k]), b = fabsf(d[k + on] - d[k]) + last;
         x[k] = a < b ? px[k] - px[k + back] : px[k + on] - px[k];
         y[k] = a < b ? py[k] - py[k + back] : py[k + on] - py[k];
         z[k] = a < b ? pz[k] - pz[k + back] : pz[k + on] - pz[k];

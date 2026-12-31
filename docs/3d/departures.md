@@ -36,6 +36,7 @@ wished by the owner on 2026-12-30. Who adds something that 2D does not show writ
 | `0x69` | The wall between the two arms of the path is a ridge with a back; steps between two walls have sides | Added | 2D shows only the front |
 | `0x17` | The ways out at the sides lie on legs of the giant insect, a gate stands before its lair | Replaced | owner; the drawing hints at both |
 | `0x31` `0x32` | The houses at both ends of the street go on | Added | the picture ends in the middle of a house |
+| Swamp | A bridge's shadow is stripes the light throws, not the painted band; the water shows the bridge from below | Changed | owner: shadows should be dynamic, and stripes |
 | Jungle, swamp, dark wood | The tiny flowers in the grass stir in the wind, make way and lie flat for a while when trodden on | Added | owner: decoration that answers |
 | Halls, huts, caves | Side walls and southern walls, with the paint of the wall one sees; black above the walls, up to the ceiling | Added | 2D never shows them; [halls.md](../renderer/halls.md) |
 | All rooms | Light, shadows, haze, mirror images in water | Added | each can be turned off in the menu of the mod |

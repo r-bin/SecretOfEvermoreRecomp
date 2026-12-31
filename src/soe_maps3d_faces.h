@@ -9,14 +9,15 @@
 /* `how`: 1 BG1 and 2 BG2 are where its paint is; the paint fills it whatever its size; it goes on straight instead of mirrored; its shadow is that of its
  * dots, so light falls through between bars; it stops light down to the ground; it stops the sun and has air below; its dots leave the room's
  * sheets. And two that are no piece at all: only dots that go; a place where nothing is solid above the height given, what stands there hangs.
- * kFaceOutline: cut out along its outline: up to three dots of the drawing (`air`) name the colours behind it, and those are air: flames before a wall, a head before its
+ * kFaceOutline: cut out along its outline: up to five dots of the drawing (`air`) name the colours behind it, and those are air: flames before a wall, a head before its
  * seat. On both layers at once BG1's dots count only where BG2's burn: iron one sees dark through the fire. kFaceHole, with kFaceGone: the sheets are not drawn there at all, faces build the place. kFaceDay: it lies out of doors, seen from a hall: the
  * hall's lamps and darkness are not its own, it keeps the light it is drawn with. A flame does, too. kFaceDim: the fire before it is in its drawing
- * already, so it takes less of the lamps'. Both, kFaceBlack: black, in any light. kFaceBone, kFaceAdorns, both (a widget): which part of the room it is; else soe_maps3d_parts.c tells it by its place. */
-enum { kFaceStretch = 4, kFaceStraight = 8, kFaceBars = 16, kFaceSolid = 32, kFaceAir = 64, kFaceTakes = 128, kFaceGone = 256, kFaceHollow = 512, kFaceUnseen = 768, kFaceOutline = 1024, kFaceDay = 2048, kFaceHole = 4096, kFaceDim = 8192, kFaceBlack = kFaceDay | kFaceDim, kFaceBone = 16384, kFaceAdorns = 32768 };
+ * already, so it takes less of the lamps'. Both, kFaceBlack: black, in any light. kFaceBlades: a row of blades, each with a height and a lean of its own, lit as the ground is. kFaceBone, kFaceAdorns, both (a widget): which part of the room it is; else soe_maps3d_parts.c tells it by its place. */
+enum { kFaceStretch = 4, kFaceStraight = 8, kFaceBars = 16, kFaceSolid = 32, kFaceAir = 64, kFaceTakes = 128, kFaceGone = 256, kFaceHollow = 512, kFaceUnseen = 768, kFaceOutline = 1024, kFaceDay = 2048, kFaceHole = 4096, kFaceDim = 8192, kFaceBlack = kFaceDay | kFaceDim, kFaceBone = 16384, kFaceAdorns = 32768, kFaceBlades = 65536 };
 /* Corners: x, the row of the ground below it, the height; from the upper left one round to the lower left, seen from its outside. Paint: x, y, width, height
  * in the drawing; width 0: each corner has the paint the game shows there, moved by x and y. */
-typedef struct M3dFaceSaid { uint8_t room; uint16_t how; int16_t at[4][3], paint[4], air[6]; uint8_t when[2]; } M3dFaceSaid;      /* air: three times x, y; when: M3dShapeNow */
+enum { kM3dFaceAir = 5 };
+typedef struct M3dFaceSaid { uint8_t room; uint32_t how; int16_t at[4][3], paint[4], air[2 * kM3dFaceAir]; uint8_t when[2]; } M3dFaceSaid;      /* air: each x, y; when: M3dShapeNow */
 const M3dFaceSaid *M3dShapeFace(int room, int *next);       /* soe_maps3d_tiles.c */
 
 /* The faces of the room; how many there are. */
@@ -29,12 +30,17 @@ int M3dFacesTall(void);
 int M3dFacesTexture(M3dModel *m);
 void M3dFacesPaint(const M3dWorld *w, M3dTexture *t, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, const M3dColours *c);
 void M3dFacesModel(const M3dWorld *w, M3dModel *m, int texture);
+/* Rows of blades (kFaceBlades): their mesh, painted from the sheet of what stands on its own; whether one of them shows this dot of BG1, whose colour has this number. */
+void M3dBladesModel(const M3dWorld *w, M3dModel *m, int texture);
+int M3dFaceBlade(const M3dWorld *w, int x, int y, int dot);
+int M3dFaceSedge(const M3dWorld *w, int cell);      /* blades stand on this cell */
 /* `how` of the face a triangle belongs to, counted from the mesh's first. */
 int M3dFacesHow(int triangle);
 /* What a face of the room itself is painted from stays when the thing before it goes: 1 BG1, 2 BG2, per cell. */
 void M3dFacesKeep(const M3dWorld *w, uint8_t *kept);
 /* This dot of BG1 (layer 0) or BG2 (1) is on a face and no longer on the sheet. */
 int M3dFaceTakes(const M3dWorld *w, int x, int y, int layer);
+int M3dFaceCovers(const M3dWorld *w, int x, int y, int layer);      /* the same, whatever is drawn: with Depth none no face is, and the sheet below one has a slope the picture does not show */
 /* A face shows this dot, or replaces it: whom the game hides behind the drawing is hidden here by the body, or by nothing. */
 int M3dFaceHas(const M3dWorld *w, int x, int y, int layer);
 /* An upright face shows the flame drawn at (x, row), higher than the sheets say (h): they are bare there and tell only of the floor. 0: none does. */

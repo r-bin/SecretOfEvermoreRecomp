@@ -6,6 +6,8 @@ Dark green swamp water under floating leaves. A round hut of straw and wood stan
 
 **Look out for.** The hut is a body with a porch, level up to its rail. The scaled humps rise out of the water and have a foot in it. Bridges have posts and an underside, with water below.
 
+**Built.** Land, sedge, banks, bridges and posts as in `0x65`. Below the bridges the water mirrors the planks from below, then whoever stands on them. The hut is the shared round body ([huts.md](../../../renderer/huts.md)); its unseen back leans away along the line of sight on purpose.
+
 <!-- facts: written from room.json by tools/renderer/rooms/pages.mts -->
 | | |
 |---|---|

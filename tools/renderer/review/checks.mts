@@ -42,6 +42,12 @@ export function ofForm(b: Body): (tri: number) => boolean {
     for (const m of b.meshes) if (m.texture === FORMS) is.fill(1, m.first / 3, (m.first + m.count) / 3);
     return tri => tri >= 0 && is[tri] === 1;
 }
+/** Triangles of the rows of blades that stand on a mat (src/soe_maps3d_faces.c, M3dBladesModel): the drawing itself lies there as well, so they say nothing of its form. Their mesh has the
+ *  sheet of the things and comes before the faces. */
+export function ofBlades(b: Body): (tri: number) => boolean {
+    const [THINGS, FACES] = [3, 7], m = b.meshes.find((m, i) => m.texture === THINGS && b.meshes[i + 1]?.texture === FACES), from = m ? m.first / 3 : 0, to = m ? from + m.count / 3 : 0;
+    return tri => tri >= from && tri < to;
+}
 /** How high the floor is, for a room's plan: one who walks in a trough is below the floor, but the floor is where its rim lies. */
 export function rims(b: Body): Float32Array {
     const { level, w, h } = b.map, { s } = asDrawn(b), form = ofForm(b), out = Float32Array.from(level), own = new Uint8Array(w * h), REACH = 6;
@@ -211,6 +217,8 @@ export function lying(b: Body, p: Plan, t: Tri, dark: (x: number, row: number) =
 export function floating(b: Body, leaves: Leaves = () => false): Finding[] {
     const w = b.w, h = b.h, { s, low } = asDrawn(b), HALF = 2, gw = Math.ceil(w / HALF), gh = Math.ceil(h / HALF) + 200, v = b.at;
     const ground = see(b, above(HALF), gw, gh, k => k !== 1 && k !== 3 && k !== 5);
+    // Blades stand on a mat, and that is BG1: grass over water.
+    const blades = ofBlades(b), mat = b.meshOf.some((_, t) => blades(t)) ? see(b, above(HALF), gw, gh, k => k !== 3 && k !== 5) : ground;
     const loose = (i: number): boolean => { const t = s.tri[i]; return t >= 0 && [1, 3, 5].includes(b.meshOf[t]) && low[i] > 2; }, seen = new Uint8Array(w * h);
     type Piece = { x0: number; y0: number; x1: number; y1: number; z0: number; z1: number; dots: number; gap: number; from: number; to: number; roof: number; pieces: number };
     const found: Piece[] = [], stand: Piece[] = [];
@@ -230,7 +238,7 @@ export function floating(b: Body, leaves: Leaves = () => false): Finding[] {
                 rim++;
                 if (Math.abs(low[o] - low[i]) <= 3) held++;
                 if (o === i + w) {
-                    const z = y + 0.5 + low[i], at = Math.floor(z / HALF) * gw + Math.floor(x / HALF), g = ground.tri[at] >= 0 ? 8192 - ground.far[at] : NaN;
+                    const z = y + 0.5 + low[i], at = Math.floor(z / HALF) * gw + Math.floor(x / HALF), below = blades(s.tri[i]) ? mat : ground, g = below.tri[at] >= 0 ? 8192 - below.far[at] : NaN;
                     if (!Number.isNaN(g)) feet++, e.gap = Math.min(e.gap, low[i] - g);
                 }
             }

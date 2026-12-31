@@ -2757,6 +2757,12 @@ static void Sheet(const M3dWorld *w, M3dModel *m, int texture, const float *heig
                 if (w->face.n && SetAside(w, v)) continue;
                 for (int k = 0; k < 4; k++) v[k].light = 0.6f;
             }
+            /* Without depth there are no faces, and what they stand for lay on the slope of the sheet below them: dark bars on level grass (0x66). Each dot lies on its line of sight, so level it is the same picture. */
+            if (w->flat && w->faced && (M3dFaceCovers(w, gx * kM3dNode + 1, gy * kM3dNode + 1, !only) || M3dFaceCovers(w, gx * kM3dNode + 2, gy * kM3dNode + 2, !only))) {
+                float level = v[0].y;      /* the lower sheet as low, the upper one as high as any corner: what hid what still does */
+                for (int k = 1; k < 4; k++) level = only ? fmaxf(level, v[k].y) : fminf(level, v[k].y);
+                for (int k = 0; k < 4; k++) v[k].y = level, v[k].z = v[k].v + level;
+            }
             for (int k = 0; !only && s_nets && k < 4; k++) s_net[gy * w->nodes_w + gx][k] = v[k].y;
             if (all && StripTop(w, gx, gy)) {
                 const int dark = Outside(w, gx, gy);
@@ -3313,7 +3319,12 @@ static void Paint(int band, int bands, void *data)
                 continue;
             }
             if (prop == 1 && over) {
-                m->texture[3].argb[o] = M3dAs(cover, M3dPetalAt(cell, rx, ry) ? kM3dIsSmall : kM3dIsThing);
+                const int petal = M3dPetalAt(cell, rx, ry);
+                m->texture[3].argb[o] = M3dAs(cover, petal ? kM3dIsSmall : kM3dIsThing);
+                if (petal && two && Lifted(w, rx, ry)) {      /* the grass round it lies on the front sheet, so it goes on there */
+                    m->texture[0].argb[o] = M3dAs(colour[Bare(w, vram, tiles2, rx, ry)], kM3dIsGround), m->texture[1].argb[o] = M3dAs(ground, roof2);
+                    continue;
+                }
                 m->texture[0].argb[o] = M3dAs(two ? ground : 0xFF000000u, roof2);
                 m->texture[1].argb[o] = fill < 0 ? 0 : M3dAs(colour[below < 0 ? M3dWorldDot(vram, tiles1, w->bg1[cell], fill & 15, fill >> 4) : M3dWorldDot(vram, tiles2, (uint16_t)below, rx, ry)], roof1);
                 continue;
@@ -3327,6 +3338,7 @@ static void Paint(int band, int bands, void *data)
             if (over && !two && w->halls && !w->flat && w->moving[cell]) ground = cover;      /* round a torch's flame BG2 is empty, the floor is on BG1 */
             /* The last dots of a step or a rim, in a square too empty for the upper sheet to have it: they lie on the lower one, or its black shows. */
             else if (over && w->halls && !w->flat && !prop && !w->cover[ry / kM3dNode * w->nodes_w + rx / kM3dNode] && !M3dHedgeAt(cell) && !M3dTreeAt(cell) && !M3dBlockNode(w, ry / kM3dNode * w->nodes_w + rx / kM3dNode)) ground = cover;
+            if (one && !prop && M3dFaceBlade(w, rx, ry, one)) m->texture[3].argb[o] = M3dAs(colour[one], kM3dIsSmall);
             if (over && w->smoke) { const int pit = M3dPitDot(w, cell, rx, ry, one); if (pit != one) cover = colour[pit]; }
             /* The artist hid things under the leaves that hang over the room: halves of bushes, bare edges. With depth one looks a little
              * under the leaves, and finds more leaves — never duplicate lifted canopy onto the ground sheet. */
@@ -3366,7 +3378,7 @@ static void Paint(int band, int bands, void *data)
                 continue;
             }
             if (plane) { m->texture[1].argb[o] = 0; continue; }
-            m->texture[1].argb[o] = !over && (!lifted || bare) ? 0 : M3dAs(w->view && !w->apart ? Tinted(w, w->over, w->high, rx, ry, cover) : cover, black ? kM3dIsGround : over ? roof1 : roof2);
+            m->texture[1].argb[o] = !over && (!lifted || bare) ? 0 : M3dAs(w->view && !w->apart ? Tinted(w, w->over, w->high, rx, ry, cover) : cover, black ? kM3dIsGround : over && M3dFaceSedge(w, cell) ? kM3dIsSmall : over ? roof1 : roof2);
         }
         /* The iron they gave away is on the sheet of what stands by itself, wherever the rest of the dot went. */
         for (int x = x0; spikes && x < x1; x++) {
@@ -3469,6 +3481,7 @@ int M3dWorldModel(M3dWorld *w, M3dModel *m, const uint16_t *vram, uint32_t tiles
     PaintSeen(w, m, vram, tiles1, tiles2, c);
     s_paint.whole = 1;
     m->vertices = m->meshes = m->named = 0, s_side.n = 0, M3dSideBegin();
+    M3dBladesModel(w, m, 3);      /* before the mats they hide */
     M3dFacesModel(w, m, 7);
     /* The cover first: where both lie at one height the first drawn stays. */
     if (w->apart && !w->veil) Overhead(w, m, 1);

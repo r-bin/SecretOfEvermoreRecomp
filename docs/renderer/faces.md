@@ -29,6 +29,7 @@ A **face** is one piece of a real model: four corners in space, and the place of
 | `0x52` the volcano's top | the mountain round the pot as one `relief`: back wall, flanks, teeth, and the cells it hides painted with lava and rock |
 | `0x5B` the jungle's edge | plateau 96, ledge 48, and the path that climbs to it from both ends |
 | `0x25` the village | its earth banks, also the pieces hidden behind the huts; everything else stays with the general rules ([Described in part](#described-in-part)) |
+| `0x65` `0x66` `0x01` the swamp | the banks below the grass, the sedge on them ([Blades](#blades)), planks and posts of the bridges, and in `0x65` the four hollow stumps with their ring of planks and round roots |
 | `0x67` Bugmuck | the same for its plateaus; the bug, the tar and the mud stay with their own rules ([giants.md](giants.md)) |
 | `0x1B` the endless desert | the temples in the north; the oasis: its pool is a box of stone with a box cut out of it for the water, its palm a trunk and seven leaves ([Palms](props.md#palms)). Both go round with the ground ([Endless ground](world.md#endless-ground)) |
 | `0x27` the bone yard | the pits as holes, the great skull as a body of [two nets](#a-body-from-one-drawing), every bone that lies about |
@@ -46,7 +47,8 @@ In the room's `shape.json`, list `faces`; every number is a room pixel.
 | `layers` | where the paint is: `"1"`, `"2"` or `"12"`, BG1 before BG2 |
 | `takes` | the dots it is painted from leave the sheets, so the drawing is not there twice |
 | `casts` | its shadow, see below; without it none |
-| `air` | up to three dots of the drawing whose colour is air in this paint. For what is painted on one layer with its background: flames before bricks, heads before their seats (`0x1D`). The outline is the drawing's own, and living tiles stay alive: the paint is read again whenever they change. With `layers` `"12"` BG1's dots count only where BG2's are not air: iron behind a fire shines dark through the flames, and only through them |
+| `air` | up to five dots of the drawing whose colour is air in this paint. For what is painted on one layer with its background: flames before bricks, heads before their seats (`0x1D`). The outline is the drawing's own, and living tiles stay alive: the paint is read again whenever they change. With `layers` `"12"` BG1's dots count only where BG2's are not air: iron behind a fire shines dark through the flames, and only through them |
+| `blades` | a row of blades, see [Blades](#blades): it shows what the game shows there, so it has no `paint` |
 | `dim` | it takes less of the lamps' light than others, because its drawing is lit already: the bricks behind a fire |
 | `part` | `"bone"`, `"decoration"` or `"widget"` ([bones.md](bones.md)). Left out, the drawing at its place says it; needed where several faces stand behind one another in the picture |
 | `black` | black in any light, whatever its paint: a drape that goes on past the end of the picture (`0x4D`) |
@@ -193,6 +195,27 @@ Look at the ground first (`heights.mts`): what a cliff's rule says about mud (20
 **Doorways people come out of** (`0x62`, the porch of `0x01`): the floor behind a door in a front is painted on the front, so whoever comes out walked up the wall and dropped to the ground. A small `ramp` with `stand: true`
 in the doorway leads from the sill back into the house on the height of the floor before it. It moves only the people; the sheet and the faces stay.
 
+### Blades
+
+**Why.** The sedge round the swamp's islets is painted as a dark fringe. Lifted as one sheet it was a cushion with slopes of smeared paint; set upright as one face it was a card, thin as paper from the side, with black scraps where
+the drawing's shade between two blades stood up with them.
+
+**How.** The fringe lies level as a mat, on faces painted from itself, and rows of blades stand on it, one behind the other every 6 rows, each at most 15 high. A row is one upright face with `blades`:
+
+- The program cuts it every 3 pixels. Each tip ends a little lower or higher, and tufts lean to us or away from us. A dot moves along the line of sight only, as far south as up, so from the game's place the picture stays the drawing.
+- What a gap leaves out is painted on the mat or on the row behind. A row that also `takes` its dots has no gaps: nothing else shows them.
+- `air` names the colours between the blades (grass, water, shade), or each row carries a strip of dark ground along.
+- They are painted from the sheet of what stands on its own, so thousands of them need no paint of theirs. That sheet holds one thing for each dot: **before a gourd no blades**, or its picture stands there a second time. One plain face with
+  the same `air` does it (`0x66` at 272,128).
+- They take the light of the ground, not that of a wall: a blade of two dots has no side that turns away.
+- The root begins just below the mat. One that began in front of it hung over the edge of the bank.
+- The southernmost row is drawn first, and all of them before the mats: whatever they hide costs nothing then.
+- **Bank and corner.** The bank is a face from the mat's edge down to the water, painted with its own drawing. Where one strand of it ends and the next begins further south, a side joins the two, or one looks through the slit at the water.
+  Sides nobody painted are as high as the ground above them; on climbing ground two dots lower and cut in two where the ground sags, or their rim shows as a dark hair in the grass.
+- **At the room's side** the mat keeps its dots in the sheet: past the border only the sheet goes on, mirrored, and had water in the middle of its sedge.
+
+`review.mts` knows the mesh (`ofBlades`): blades stand on the mat, and a drawing that lies level is not told as bent because they stand on it.
+
 ## Traps
 
 - **`stand` comes first.** Said last, the people's height also lifted the lower sheet, and holes with sand in them lay on every top.
@@ -213,11 +236,12 @@ in the doorway leads from the sill back into the house on the height of the floo
 - **A flame's lamp stands where the sheet has its tile,** not where the face is: `0x4D` had light wedges on the floor until ramps lifted the sheet behind the pillars to the torches.
 - **`void` hides a sheet only when it is deep** (`h` -250).
 - **Strips whose rows do not meet:** where a coping ends on a crown both need a corner there, or a black triangle stays open.
-- **Flat mode shows none of it:** with Depth *None* no face is drawn and no dot is taken, the picture is the game's.
+- **Flat mode shows none of it:** with Depth *None* no face is drawn and no dot is taken, the picture is the game's. The sheet still had the slope it has below the faces, and where the two layers cross on it, dark bars lay on level grass (`0x66` at
+  310,235). So there it lies level wherever a face covers it (`M3dFaceCovers`): along the line of sight that is the same picture.
 
 ## Limits
 
-4096 faces a room, 24 of them with `bars`; paint 512 pixels wide, 2048 rows together. More of either is an error of `shapes.mts`. The tall paint is packed first, and paint within other paint is not kept twice
+12288 faces a room, 24 of them with `bars`; paint 512 pixels wide, 2048 rows together. More of either is an error of `shapes.mts`. The tall paint is packed first, and paint within other paint is not kept twice
 (before, a room that was too full lost its last faces without a word). No measurable cost where a room has none; the ship, with 322,
 takes 3.2 ms a frame, the street 2.6, the mansion 2.5 (3x, one game at a time, 2026-12-26). The court `0x5D` with 439 takes 3.3, the yard of `0x62` with 318 takes 2.6.
-The canyon `0x59`, with 3,600 the largest by far, takes 4.5.
+The canyon `0x59` with 3,600 takes 4.5. The swamp `0x65` has 9,700, most of them rows of blades, which are only drawn: 5 to 10 % more work a frame than before them (instructions counted, 2026-12-31).

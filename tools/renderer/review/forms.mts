@@ -1,7 +1,7 @@
 // The same drawing is the same thing: a pipe is round and a column stands in every room that uses it. This measures how each 16x16 cell of a room stands in the 3D maps
 // mod, by the hash of its graphic, and compares it with all the other places of that graphic (docs/3d/reviewing.md, *A drawing has one form*).
 import type { Body, Texture } from './body.mts';
-import { asDrawn, ofForm, patches, type Finding, type Rect } from './checks.mts';
+import { asDrawn, ofBlades, ofForm, patches, type Finding, type Rect } from './checks.mts';
 import { drawn, paint } from './see.mts';
 
 /** How a cell stands: the shares of its dots that lie level, stand upright, slope between the two, and turn sideways (a round thing does; a flat one does not). */
@@ -14,7 +14,7 @@ const THINGS = new Set([2, 3]);        // sheets of what BG1 had taken out of it
 /** The cells of a room whose own drawing one sees (BG1 where it draws something, else BG2), with the form each has: of its own dots only. A statue taken out of BG1 stands before the floor BG2 draws
  *  behind it, and between the spikes of a fence one sees the floor beyond. */
 export function formsOf(b: Body): Cell[] {
-    const { s, low } = asDrawn(b), w = b.w, pipes = ofForm(b), seen = paint(b, drawn, s), out: Cell[] = [], blank = blanks(b), plain = new Map<number, boolean>();
+    const { s, low } = asDrawn(b), w = b.w, pipes = ofForm(b), blades = ofBlades(b), seen = paint(b, drawn, s), out: Cell[] = [], blank = blanks(b), plain = new Map<number, boolean>();
     for (let cy = 0; cy < b.cells.h; cy++) for (let cx = 0; cx < b.cells.w; cx++) {
         const c = cy * b.cells.w + cx, layer = b.drifts || blank.has(b.cells.hash[0][c]) ? 1 : 0, tile = b.cells.hash[layer][c];
         if (layer && blank.has(tile)) continue;
@@ -31,6 +31,7 @@ export function formsOf(b: Body): Cell[] {
         for (let y = cy * CELL + 1; y < cy * CELL + CELL && y < b.h; y++) for (let x = cx * CELL + 1; x < cx * CELL + CELL && x < w; x++) {
             const i = y * w + x;
             if (s.tri[i] < 0 || s.tri[i - w] < 0 || s.tri[i - 1] < 0) continue;
+            if (blades(s.tri[i])) continue;              // they stand on it
             if (layer && pipes(s.tri[i])) continue;      // a pipe hangs before this ground: its form, not the ground's
             if (layer ? !alone && b.meshOf[s.tri[i]] && (THINGS.has(b.meshOf[s.tri[i]]) || !near(sheet, x, y, seen[i])) : !b.meshOf[s.tri[i]] && !dot(sheet, x, y)) continue;
             const up = low[i - w] - low[i], side = Math.abs(low[i] - low[i - 1]);

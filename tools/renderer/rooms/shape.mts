@@ -46,12 +46,13 @@ export interface Panel { id: string; layers?: '1' | '2' | '12'; at?: Rect; poly?
 /** One piece of a 3D model (docs/renderer/faces.md): four corners `[x, ground row, height]` from the upper left one round to the lower left, seen from outside.
  *  `paint`: a rectangle of the drawing, repeated at its own size and mirrored each time; left out: what the game shows there. `fit`: "stretch" it over the face, or
  *  repeat it "straight". `casts`: a shadow through its own dots ("bars"), as a solid down to the ground, or with "air" below. `takes`: its dots leave the sheets.
- *  `air`: up to three dots `[x, y]` of the drawing whose colours are air in its paint: what is left is cut out along its outline, flames before a wall, a head before its seat.
+ *  `blades`: a row of blades, upright: each tip and each tuft gets a height and a lean of its own, and the light of the ground.
+ *  `air`: up to five dots `[x, y]` of the drawing whose colours are air in its paint: what is left is cut out along its outline, flames before a wall, a head before its seat.
  *  `day`: it lies out of doors and is seen from a hall, or it burns: it keeps its own light, whatever the lamps of the hall do.
  *  `black`: black in any light.
  *  `dim`: its drawing has the light of the fire before it already, so it takes less of the lamps' (the bricks of a burning trench).
  *  `part`: the room itself, an ornament or a thing (docs/renderer/bones.md), where its place in the picture says something else: a wall one sees only behind flames. */
-export interface Face { id: string; corners: [Corner, Corner, Corner, Corner]; layers?: '1' | '2' | '12'; paint?: Rect; moved?: Point; fit?: 'stretch' | 'straight'; casts?: 'bars' | 'solid' | 'air'; takes?: boolean; air?: Point[]; day?: boolean; black?: boolean; dim?: boolean; part?: 'bone' | 'decoration' | 'widget'; when?: When }
+export interface Face { id: string; corners: [Corner, Corner, Corner, Corner]; layers?: '1' | '2' | '12'; paint?: Rect; moved?: Point; fit?: 'stretch' | 'straight'; casts?: 'bars' | 'solid' | 'air'; takes?: boolean; air?: Point[]; day?: boolean; black?: boolean; dim?: boolean; blades?: boolean; part?: 'bone' | 'decoration' | 'widget'; when?: When }
 /** Dots that leave the sheets without a face: rails, bars and leaves that faces show elsewhere. `hole` (with `at`, a multiple of 4): there are no sheets there at all, faces build the place. */
 export interface Gone { layers: '1' | '2' | '12'; hole?: boolean; part?: 'bone'; at?: Rect; poly?: [Point, Point, Point, Point]; when?: When }
 export type Corner = [number, number, number];

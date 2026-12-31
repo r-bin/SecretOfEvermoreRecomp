@@ -181,7 +181,9 @@ export function canopy(book: Map<string, Entry>): string {
 
 export function says(book: Map<string, Entry>): string {
     const stand = new Set([...book.values()].filter(e => saysOf(e) === 'kSaysStands').map(e => e.thing));
-    const list = [...book.values()].map(e => [e.tile, saysOf(e) ?? (stand.has(e.thing) ? 'kSaysCrown' : null)]).filter((q): q is [string, string] => q[1] !== null).sort((a, b) => a[0] < b[0] ? -1 : 1).map(([t, k]) => `{ 0x${t.toUpperCase()}, ${k} },`);
+    /* Planks one walks on, with nothing below them in the drawing: water may go on there. */
+    const spans = (e: Entry): string => e.is === 'ground' && e.material === 'wood' && ['bridge', 'floor', 'ladder'].includes(e.use) && ['top', 'stairs'].includes(e.form) ? ' | kSpans' : '';
+    const list = [...book.values()].map(e => [e.tile, saysOf(e) ? saysOf(e) + spans(e) : stand.has(e.thing) ? 'kSaysCrown' : null]).filter((q): q is [string, string] => q[1] !== null).sort((a, b) => a[0] < b[0] ? -1 : 1).map(([t, k]) => `{ 0x${t.toUpperCase()}, ${k} },`);
     return `/* Written by tools/renderer/tiles.mts from docs/3d/tiles/: what each graphic is, by the hash of its dots. Canopy has a list of its own; here is only what hangs on a thing that stands. */\n${Array.from({ length: Math.ceil(list.length / 6) }, (_, i) => list.slice(i * 6, i * 6 + 6).join(' ')).join('\n')}\n`;
 }
 

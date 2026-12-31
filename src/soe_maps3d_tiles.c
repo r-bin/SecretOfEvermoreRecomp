@@ -39,6 +39,7 @@ int M3dHangs(uint32_t graphic)
 }
 
 /* What every other graphic is, for naming the parts of a room, sorted. */
+enum { kSpans = 128 };
 static const struct { uint32_t graphic; uint8_t says; } kSays[] = {
 #include "soe_maps3d_says.inc"
     { 0xFFFFFFFF, kSaysNothing }
@@ -51,7 +52,8 @@ static int Says(uint32_t graphic)
     return low < sizeof kSays / sizeof *kSays && kSays[low].graphic == graphic ? kSays[low].says : kSaysNothing;
 }
 
-int M3dSays(uint32_t graphic) { const int says = Says(graphic); return says == kSaysCrown ? kSaysNothing : says; }
+int M3dSays(uint32_t graphic) { const int says = Says(graphic) & ~kSpans; return says == kSaysCrown ? kSaysNothing : says; }
+int M3dSpans(uint32_t graphic) { return !!(Says(graphic) & kSpans); }
 int M3dHangsOn(uint32_t graphic) { return Says(graphic) == kSaysCrown; }
 
 static const M3dRough kRough[] = {
@@ -198,7 +200,7 @@ static void ReadSpace(const char *file)
     size_t saids = 0, cleans = 0, faces = 0, flag[2] = { 0 };
     int table = -1;
     for (char *line = text, *next; line && *line; line = next) {
-        float v[26];
+        float v[20 + 2 * kM3dFaceAir];
         next = strchr(line, '\n');
         if (next) *next++ = 0;
         const char *at = line;
@@ -225,14 +227,14 @@ static void ReadSpace(const char *file)
             said[saids++] = d;
         } else if (table == 2 && Values(&at, v, 3) == 3) clean[cleans++] = (Clean){ (uint8_t)v[0], (uint16_t)v[1], (uint16_t)v[2] };
         else if (table == 5) {
-            const int n = Values(&at, v, 26);
+            const int n = Values(&at, v, 20 + 2 * kM3dFaceAir);
             if (n < 18) continue;
             M3dFaceSaid *q = &face[faces++];
-            q->room = (uint8_t)v[0], q->how = (uint16_t)v[1];
+            q->room = (uint8_t)v[0], q->how = (uint32_t)v[1];
             for (int k = 0; k < 12; k++) q->at[k / 3][k % 3] = (int16_t)v[2 + k];
             for (int k = 0; k < 4; k++) q->paint[k] = (int16_t)v[14 + k];
-            for (int k = 0; k < 6; k++) q->air[k] = q->how & kFaceOutline ? (int16_t)v[18 + k] : 0;
-            for (int k = 0; k < 2; k++) q->when[k] = n == 26 ? (uint8_t)v[24 + k] : 0;
+            for (int k = 0; k < 2 * kM3dFaceAir; k++) q->air[k] = q->how & kFaceOutline ? (int16_t)v[18 + k] : 0;
+            for (int k = 0; k < 2; k++) q->when[k] = n == 20 + 2 * kM3dFaceAir ? (uint8_t)v[18 + 2 * kM3dFaceAir + k] : 0;
         }
     }
     free(text);

@@ -24,6 +24,8 @@ One section per release, newest first; the release page shows it. `VERSION` name
 - **Room tour: type the room's number.** With the new option on, `^` asks for a room: its two hex digits take you there, ticked or not.
 - **3D maps: the throne room.** The floor mirrors what stands in the hall, up to the top of the arches; the red curtain hangs in the foreground and goes on in black on both sides; banners hang inside, balconies have railings with depth, and the town goes on behind
   every arch (`0x4D`).
+- **3D maps: the swamp's grass and bridges.** Sedge grows in rows of blades round every islet instead of a dark cushion. Bridges join the land at both ends, their planks throw striped shadows that move with the sun, and one sees through their
+  posts. The water below a bridge shows it from below, then whoever stands on it, in one piece. Stumps have round roots and a hollow top, and the flat second gourd is gone (`0x65` `0x66` `0x01`).
 - **3D maps: the desert's false shadows are gone.** A tuft of dry grass beside another one threw a shadow far away from itself (`0x1B`, `0x05`).
 - **3D maps: flowers underfoot, leaves overhead.** The tiny flowers in the moss of the jungle, the swamp and the dark wood stand over the grass, stir in the wind and give way to whoever walks through them; trodden on, they lie flat for ten seconds or so, and a trail stays behind.
   The roof of leaves hangs lower, so a clearing stays open where 2D shows it (`0x41`, `0x38`, `0x5B`).

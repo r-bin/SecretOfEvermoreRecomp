@@ -115,7 +115,8 @@ void M3dPetalsStand(const M3dWorld *w)
 {
     for (Petal *p = s_petal; p < s_petal + s_petals; p++) {
         const int x = (p->x + p->wide / 2) / kM3dNode, y = (p->y + p->tall) / kM3dNode;
-        p->ground = w->low[(y < w->nodes_h ? y : w->nodes_h - 1) * w->nodes_w + (x < w->nodes_w ? x : w->nodes_w - 1)];
+        const int node = (y < w->nodes_h ? y : w->nodes_h - 1) * w->nodes_w + (x < w->nodes_w ? x : w->nodes_w - 1);
+        p->ground = w->described && w->meant[node] & 4 ? w->high[node] : w->low[node];      /* land that is drawn on both layers lies as high as the front one */
     }
 }
 

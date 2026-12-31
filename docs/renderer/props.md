@@ -58,6 +58,9 @@ Two numbers matter: the slope (`kBank`, 0.45) and the height (`kWood`, 18). As h
 **Leaves under a canopy.** BG2 often goes on below the leaves of BG1, with drawings nobody was meant to see. With depth one sees past the edge of
 the canopy, so what lies there is painted as dark leaves. Not in the flat picture, where nothing slides.
 
+**A second gourd, flat and upright, behind a gourd at the water** (`0x65`) was no gourd at all: it was the water's mirror image, drawn above the foot of what stands there instead of below it ([water.md](water.md), *Bridges*). It stood there wherever something mirrored
+stands lower than the shore's edge; the five rooms looked at with gourds on dry land had none.
+
 **A gourd on BG2** is painted together with its ground. So the ground is level under all four of its tiles, not only under the lower two: the upper ones count as a standing thing in the tile table, and a brown box stood behind each such gourd (`0x26` `0x38` `0x41`). Leaves of BG1 that hang over it (`M3dGourdBelow`) stay up in the air, as they do beside it, and the gourd is whole below them, also with the canopy hidden. The ground filled in under it is the word there is most of two cells away: its own cells and those next to it have its painted shadow, which made a dark square.
 
 **Named by a line of the room** ([world.md](world.md) §4), because no graphic tells it: a `Block` is a cuboid with the drawing on its top and front (the slab before the bridge in `0x1F`, the
@@ -109,7 +112,7 @@ a fan of light leaves 15.
 ## Tiny flowers
 
 `src/soe_maps3d_petals.c`. In the moss of the jungle, the grass of the swamp and the dark wood stand flowers of three to nine dots. The game paints them into the ground. Here each is a thing of its own (owner, 2026-12-30): its dots are cut out
-of the tile, by the few of the sixteen colours that are flowers (`kKinds`), and stand as a small head four pixels over the grass, turned to the sky; below it the nearest dot of grass goes on. A new kind is a hash and its colours.
+of the tile, by the few of the sixteen colours that are flowers (`kKinds`), and stand as a small head four pixels over the grass, turned to the sky; below it the nearest dot of grass goes on. A new kind is a hash and its colours. Where the land is drawn on both layers (`meant` 4, the swamp) the grass lies on the front sheet: the flower stands on that one, and the grass goes on there.
 
 - **They answer.** Whoever walks past within 13 pixels pushes them aside; whoever treads on one (7 pixels) presses it flat, darker, and it lies there for eight to twelve seconds, each for its own time, and then rises slowly within four: a trail through the meadow stays for a while (owner, 2026-12-30: after two seconds was too soon). A light gust runs over the meadow from the west. Only corners in the model move, nothing is built anew.
 - **They take the light of the ground.** A normal is measured between dots two apart, and of a thing four dots wide that is nothing but its edges: lit like that they were half as bright as painted. So such dots have a class of their own (`kM3dIsSmall`).
@@ -162,6 +165,7 @@ Known: in `0x5F`, where one lights the room bit by bit, a rod to a spike that is
 - Hedges: a few blades of grass between the leaves are the lawn's, not those painted there (1.6 to 1.7 % of the dots in `flat`).
 - `0x76`: the purple crowns that grow together into a wood still tear.
 
+- `0x65`: with the widgets hidden a square of water stays where the gourds at 192,176 and 288,272 stood.
 - `0x36`: a small dark green rectangle at the right edge of the paved ground.
 - Other small plants are not in the list and stay on the sheets. A new one is a hash in `src/soe_maps3d_plants.c` and a look at it in the game. The fans at the front of `0x07` are drawn on BG1 there and stay in the sheet.
 - `0x25`: in the small hedge at 292,304 a strip of the cliff's earth, 4 pixels high, shows between the tips and the leaves before it: the cliff's face takes the tips, and the thicket begins higher than it ends.
