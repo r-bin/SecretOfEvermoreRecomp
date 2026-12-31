@@ -58,6 +58,8 @@ wished by the owner on 2026-12-30. Who adds something that 2D does not show writ
 | `0x2E` `0x30` `0x64` | Side and southern walls as high as the northern one and in its paint; the drawn rim is their top, the ground goes on to their foot | Added | owner: all walls of a room the same height |
 | `0x30` `0x64` | The flat grey shade on rock and floor is gone, computed shadows instead | Left out | two shadows of one thing |
 | `0x30` | Green pots in the rims are whole; the cabins' side walls are of the northern wall's logs; black behind the caves' southern walls | Added | drawn cut off by the rim; 2D never shows the walls |
+| `0x3E` | Shadows painted on the floor beside pipes and walls | Left out | the light throws them |
+| `0x3C` | The ravine's walls go down upright from the painted rim; the caves' floor has no painted squares round the lava | Replaced | one depth all round; the squares were the lava's painted glow |
 | `0x34` | The southern wall is black and stands as far south of the floor as it is high | Added | 2D never shows it; the round end of the floor stays in sight |
 | `0x07` | Rock, way and bank go on past the eastern border, as in a mirror | Added | the drawing ends there, behind it stood water |
 | `0x1C` | The colonnade's columns have backs and sides, the first tree a trunk down to the ground; leaves and paving go on past the border | Added | bodies; the drawing ends there |
