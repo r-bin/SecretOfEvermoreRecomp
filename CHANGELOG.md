@@ -28,6 +28,7 @@ One section per release, newest first; the release page shows it. `VERSION` name
 - **3D maps: the room's left and right edge in *Widescreen*.** The picture goes over into black upright and softly, where 2D has its black bars. Before, the jungle's leaves ended in a slanted black wedge, and rock and leaves stood there several times over.
 - **3D maps: whoever slides through the green pipes sits in the water,** and the end of a whole pipe hides him exactly where it stands: before, he slid out over its shell (`0x3D` `0x3E` `0x3F`).
 - **3D maps: the village and the stepped temple.** The rock ledge between the huts is a wall (`0x25`), and the path in the south of the temple winds round its bank without a tear (`0x69`).
+- **3D maps: a wood goes on past the map's edge in *Widescreen*.** Its crowns ended in an upright cut, with bare ground and scraps of leaves beside it (`0x04` `0x2F` `0x05` `0x76`).
 - **3D maps: below a wood it is dark.** Behind the crowns a carpet of leaves with straight edges lay on the ground (`0x04`); now the ground goes on there in the shade.
 - **3D maps: gourds below leaves are round.** Where leaves hang over a gourd it was cut off in a straight line, with a dark square beside it (`0x26` `0x38` `0x41`).
 - **3D maps: flowers beside a hut stay when widgets are hidden** (`0x33`), and the throne room's floor grows bright from the arches inwards instead of at a hard line (`0x4D`).

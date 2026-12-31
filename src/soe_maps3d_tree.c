@@ -12,7 +12,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-enum { kMaxTrees = 120, kCell = 16, kFar = 12, kRim = 2, kOver = 32, kLeaf = 2, kGraphic = 0x3FF };      /* kRim: so near to its edge a wood shows the ground */
+enum { kMaxTrees = 120, kCell = 16, kFar = 12, kRim = 2, kOver = 32, kLeaf = 2, kGraphic = 0x3FF, kPast = 96 /* pixels past the border, as in Border */ };      /* kRim: so near to its edge a wood shows the ground */
 typedef struct Tree { int x0, y0, x1, y1, colours, wood, part, over; float ground; } Tree;      /* part: v below 0, one of several lines along a crown's outline; over: how far its leaves go on up there in another's */
 static Tree s_tree[kMaxTrees];
 static int s_trees, s_cells;
@@ -226,6 +226,12 @@ void M3dTreesModel(const M3dWorld *w, M3dModel *m)
                 for (int k = 0; k < (torn ? kCell / kLeaf : 1); k++) {
                     const float l = u0 + (float)(k * kLeaf), r = torn ? l + kLeaf : u1, d = first ? Ragged(x / kLeaf + k) : 0, e = last ? Ragged(x / kLeaf + k + 5) / 2 : 0;
                     M3dQuad(m, (M3dVertex){ l, a - d, z, l, v0 + d, 1 }, (M3dVertex){ r, a - d, z, r, v0 + d, 1 }, (M3dVertex){ r, b + e, z, r, v1 - e, 1 }, (M3dVertex){ l, b + e, z, l, v1 - e, 1 });
+                    /* Past the room's border the ground goes on as in a mirror (Border), and so does what stands on it: a wood ended there in an upright cut, with bare ground beside it. */
+                    for (int side = 0; side < 2; side++) {
+                        const float edge = (float)((side ? w->east : w->west) * kM3dNode), l2 = 2 * edge - r, r2 = 2 * edge - l, far = side ? edge - l : r - edge, k2 = 1 - far / kPast;
+                        if (w->flat || far <= 0 || far >= kPast) continue;
+                        M3dQuad(m, (M3dVertex){ l2, a - d, z, r, v0 + d, k2 }, (M3dVertex){ r2, a - d, z, l, v0 + d, k2 }, (M3dVertex){ r2, b + e, z, l, v1 - e, k2 }, (M3dVertex){ l2, b + e, z, r, v1 - e, k2 });
+                    }
                 }
             }
     }

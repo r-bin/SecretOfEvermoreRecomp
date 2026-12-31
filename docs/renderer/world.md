@@ -70,7 +70,7 @@ nobody described, where the wall rule already lifts it. A shaft is one tile over
 and pillars zigzagged.
 
 **Past the room's border** (`Border`) nobody painted anything, and with depth one looks there. The ground goes on at its height, mirrored, and
-ends 96 px further out; a layer that drifts goes on the same way (`Overhead`). In a wide picture it goes over into black where the 2D picture has its black bars (`M3dBars`): upright, within 56 px,
+ends 96 px further out; a layer that drifts goes on the same way (`Overhead`), and so do the crowns that stand at the border (`M3dTreesModel`): a wood ended there in an upright cut. In a wide picture it goes over into black where the 2D picture has its black bars (`M3dBars`): upright, within 56 px,
 whatever stands there, for the border itself is a slanting line in perspective and left a wedge. The endless desert has no bars. Only as much of it goes on as is of one kind with the border (`OneKind`): as high, as covered, and painted or plain (`FindPlain`: a cell of one
 colour but for a few dots). A short stretch goes there and back again. Before, a whole wall with its windows and torches stood outside once more (`0x75` `0x02`).
 In the north a cell drawn in part on BG1 with nothing on BG2 is a tip (`Tip`): it ends at the border. Mirrored, the peaks of `0x7A` stood on their own heads.
