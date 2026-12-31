@@ -20,6 +20,7 @@
   {"room":"13","rule":"border","at":[256,64,72,44],"why":"Undergrowth and grass are painted between the way and the rock's foot, up to 20 dots wide; the rock stands exactly on its drawn lower edge. Looked at beside 2D from 280,110."},
   {"room":"13","rule":"border","at":[336,128,16,16],"why":"The way out leads into the pipe, and the pipe into the rock: the game itself draws the rock over him there. Looked at beside 2D from 280,110 and 330,110."},
   {"room":"13","rule":"canopy","at":[0,112,368,272],"why":"The crowns are faces 40 to 64 above the ground; measured is the emptied upper sheet where a node falls between two leaves. He walks in below them: 40,190 and 216,340 beside 2D."},
+  {"room":"16","rule":"crooked","at":[128,1054,96,179],"why":"The western backbone is a round body that runs aslant: its back rises 14 over its flanks, so no plane fits it. Its eastern twin is the same body mirrored."},
   {"room":"17","rule":"part","at":[16,560,192,64],"why":"the bone legs carry the paths and stand still with them: they are the room, as room.json says; seen from three sides on 2026-12-30"},
   {"room":"17","rule":"part","at":[400,352,64,64],"why":"the six ends of the insect's legs are ways out one walks into, as 0x67's room.json counts the insect: the room, no thing in it"},
   {"room":"17","rule":"crooked","at":[128,0,208,60],"why":"the gate's carved brow and its roof are round bodies of bone; seen from six sides on 2026-12-30"},

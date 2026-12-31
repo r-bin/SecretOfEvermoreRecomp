@@ -22,6 +22,9 @@ One section per release, newest first; the release page shows it. `VERSION` name
 - **Whole sprites and 3D maps: bodies made of several parts are whole**, also beyond the old 4:3 picture: the swamp's boss and the skulls in the tar. In the 3D maps his tiles stay in order, and what he spits and the lantern enemies glow and light the
   ground (`0x01` `0x65` `0x66`).
 - **3D maps: the great insect's lair** (`0x18`): the boss no longer tears along a line when it moves, the insect's eyes and mouth look out at the day, its teeth lean towards each other, and the cocoon is one body.
+- **3D maps: the giant insect outside and inside.** Its legs are closed bodies one walks through (`0x67`); the two backbones are round slides, nuts and claws on the deck are whole, and the snakes of bones swing over the deck instead of below it (`0x16`).
+- **3D maps: the town's gate in the desert** (`0x1B`) has slim supports, one stone deep.
+- **3D maps: the palace is one house** (`0x0B`) with an upper storey, not one front behind another.
 - **3D maps: the volcano's summit** (`0x52`) stands where 2D shows it, with sky beside it, and the whirls in the desert (`0x59`) are whole funnels.
 - **3D maps: the village** (`0x25`): one sees the way in from the west again, and the banks behind the huts are whole. The plates in the floor of the rock temple (`0x69`) no longer bend what lies behind them.
 - **3D maps: the village and the pipe creature’s cave.** The bank behind the village’s hut is whole (`0x25`); the cave’s side walls are columns like the northern wall’s, with black outside (`0x3F`).

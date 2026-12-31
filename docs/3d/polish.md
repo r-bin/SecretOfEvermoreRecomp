@@ -45,10 +45,10 @@ The owner played act 1 (P1 to P15) and went on into the swamp, the volcano and N
 | P5 | `0x25` | too hidden now, a thicket stands before the entrance | **repaired** 12-31 from the village's side (`0x25`, 24,376): the leaves hang 26 above the way and rise, the earth goes on to the map's edge, a bright scrap is gone |
 | P6 | `0x25` | way better; a weird bulge, and what stands behind the hut looks weird | **repaired** 12-31: a height had leaked into the ground, and each bank was some sixty faces with a foot each; now one sheet behind the huts 344,240, 192,352 and 880,540 and round the western hollow |
 | P7 | `0x59` `0x5B` | the whirls in the sand have issues (one is cut in half) | **repaired** 12-31: an open pit is a shallow funnel in every state of its object, nothing cuts it in half; `0x5B` has no whirls |
-| P8 | `0x67` | the insect's legs have holes at the bottom | open |
-| P9 | `0x16` | the slide should be 3D and is broken | open |
-| P10 | `0x16` `0x17` | the snake of bones lies beneath the floor | open |
-| P11 | `0x67` | the Boy clips through the insect's legs | open |
+| P8 | `0x67` | the insect's legs have holes at the bottom | **repaired** 12-31: the six legs are hollow bodies, closed down to the mud, their feet on the rock |
+| P9 | `0x16` | the slide should be 3D and is broken | **repaired** 12-31: both backbones are one round body each, the back 14 above the flanks. The spine was missing because a piece of BG1 at exactly the height of the floor below it loses to that floor |
+| P10 | `0x16` `0x17` | the snake of bones lies beneath the floor | **repaired** 12-31: the roots of the six snakes have the deck's level (160), not the pit's. There are none in `0x17` |
+| P11 | `0x67` | the Boy clips through the insect's legs | **repaired** 12-31: one walks at 48 inside the leg, behind its hide. Open: at 1250,480 a tuft of his hair shows above the leg, where 2D hides him |
 | P12 | `0x18` | the boss clips | **repaired** 12-31: a rough `Face` line lay on the boss, and the program never reads such faces again, so its upper half kept its first picture. Open: its striking arms stand about 8 dots too far out |
 | P13 | `0x18` | faults in the cocoon's tiles. Eyes and mouth of the insect are windows: no complex mesh, but the teeth point a little out of the insect and towards each other | **repaired** 12-31: eyes and mouth are openings to the white day, the teeth lean out by up to 6 and towards each other, the cocoon is one round body |
 | P14 | `0x52` | looks worse than in 2D | **repaired** 12-31: the camera stands where 2D has it (`FindPlain`: a whole-room `Heaven` line lets no row more of the south in), sky beside the second mountain |
@@ -66,8 +66,8 @@ The owner played act 1 (P1 to P15) and went on into the swamp, the volcano and N
 | P26 | `0x3B` | the orange wall stands at 90 degrees | open |
 | P27 | `0x3B` | bad mesh at the western side, beside the gourd | open |
 | P28 | volcano | the camera of the scenes with the volcano's boss is bad | open |
-| P29 | `0x0B` | the palace is wrong: two fronts, one behind the other, where there is an upper storey | open |
-| P30 | `0x0A` and the town wall's other rooms | the triangles that support the wall are slim: no deeper than their one stone | open |
+| P29 | `0x0B` | the palace is wrong: two fronts, one behind the other, where there is an upper storey | **repaired** 12-31: one house; the lower storey is closed on all sides, the upper one rises out of it, 64 further back. Walked against both sides with real walls: the Boy stays whole |
+| P30 | `0x1B` | the triangles that support the wall are slim: no deeper than their one stone | **repaired** 12-31: it was the gate of the town in the desert, `0x1B`: the supports were wedges whose back came down 50 behind the front, now slabs one stone deep with a stone top. The other rooms' supports are slabs already |
 
 ## Rooms
 
@@ -130,7 +130,7 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 | `0x1E` | A brick holding room and a hidden chamber | 0 / 3; round | no (owner) | 12-30, all eight points | – | second round 12-30: only depth hides the Boy, torches throw shadows, the southern wall stands as high as the northern one; the owner’s verdict; review measures that wall as 0 high (it stands 64 further south than the collision); the floating slab in the upper corner was the front of the wing, missing on both sides: closed 12-31 |
 | `0x1D` | The arena | 5 / 22; apart | **works**, 5 / 4 (r17) | 12-30, all points of the owner | – | all the owner asked for is there, both ends go straight on in widescreen; the broken pillar’s stump has a body of its own (`f34`). Left (B): in widescreen a dark patch with a slanting edge on the ring’s floor east of 512; hidden things go on throwing shadows (C). The fight itself nobody looked at; waits for the owner |
 | `0x4C` | The gate court with six stone beasts | 2 / 11; upright carried | works, 4 / 5 (r17) | 12-31 | yes (r17) | works. The beasts cover the Boy. Left: with widgets hidden four squares of the white way among the cobbles (208..248,144..192), a bar of frieze; the open gate’s cheeks |
-| `0x0B` | The palace’s front with two pools | 5 / 27; upright carried | yes, 4 / 4 (r21) | 12-31 | – | the Boy is whole on the steps, up to the wall; the court is paved. Left (C): painted shadow of the spikes as dents when they are hidden, the northern gate half behind the southern wall, a scrap of mirror image in the pools at 160,195 and 1200,195. **For the owner: two cuboids, or one again?** |
+| `0x0B` | The palace’s front with two pools | 5 / 27; upright carried | yes, 4 / 4 (r21) | 12-31 | – | one house with an upper storey again (owner, 12-31); the Boy is whole on the steps, up to the wall. Left (C): painted shadow of the spikes as dents when they are hidden, the northern gate half behind the southern wall, a scrap of mirror image in the pools at 160,195 and 1200,195. |
 | `0x4D` | The throne room | 17 / 20; upright square height carried | no (owner) | 12-30 | – | **Third look (owner, 12-30):** the mirror image is poor (streaks), and a column’s is longer than the wall’s. **Repaired 12-30**: the hall is drawn once more upside down; waits for the owner. The lower floor does not mirror |
 | `0x3A` | A court with a launch ring | 0 / 2; upright | – | 12-31 | – | side walls 90 instead of 71 degrees, a southern wall, a doorway with a lintel. The ring is a hollow cylinder (`f27`). Left: a slanting jamb shows faintly in the doorway |
 | `0x0C` | An inn and a store, two houses on one map | 12 / 23; apart | – | 12-31 | – | northern walls flat, side walls upright, crates and barrels whole; review 114 -> 89. Left: white scraps under the windows, crates are cards |

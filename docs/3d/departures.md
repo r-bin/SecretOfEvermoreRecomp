@@ -9,8 +9,7 @@ wished by the owner on 2026-12-30. Who adds something that 2D does not show writ
 |---|---|---|---|
 | `0x08` `0x3A` | The side walls stand upright and their crown is three times as wide; they have the bricks of the northern wall instead of the slanting drawing | Replaced | owner: walls stand at about 90; drawn out over the whole height the slant looked like wood |
 | `0x0B` `0x4C` | The side walls stand upright and carry their own drawing, laid back on them: at height h it is h/3 further out | Replaced | stroke for stroke as in 2D, not drawn out |
-| `0x0B` | The palace stands in two bodies, the upper storey 128 further back with a court between | Replaced | one front 304 high was drawn twice as large above, and its corner swung over the steps |
-| `0x0B` | The court between the two bodies is paved with the forecourt's slabs, its floor behind the front has the balcony's stone | Added | the drawing has a wall there, nobody ever saw the court |
+| `0x0B` | The palace's upper storey stands 64 further back than the front, on a terrace behind the frieze, which is a parapet as deep as the drawn ledge | Added | owner: an upper storey, not a second front; one flat front 304 high was drawn twice as large above |
 | `0x0B` `0x4C` | Half a pilaster behind each buttress; paving up to the foot of the southern wall | Added | hidden parts of what is drawn |
 | `0x06` | The double crown at x 880 to 912 turns from one tree's foot to the other's; the porch roofs go back to the slope as one even surface | Replaced | two upright cards cut it in half |
 | Launch rings: `0x04` `0x2A` `0x2F` `0x36` `0x39` `0x3A` `0x5A` | The inner northern wall, the floor and the sides of the ring have its own stones; in `0x39` the southern parapet stands 16 high | Added | 2D shows the ring from one side only, and the parapet has to be as high as what it hides |
@@ -157,6 +156,10 @@ wished by the owner on 2026-12-30. Who adds something that 2D does not show writ
 | `0x25` | The way in the west goes on as earth below the leaves to the map's edge, and the leaves hang 26 above the ground there and round the gourd 432,208 | Added | with depth the leaves hid the way more than in 2D |
 | `0x25` | The banks behind the huts 344,240, 192,352 and 880,540 are whole, also where 2D shows the roof before them | Added | with depth the roofs stand lower and one sees behind them |
 | `0x01` | The lantern enemies and what the swamp's boss spits give light | Added | owner: they are a kind of fire |
+| `0x16` | The two backbones are round: their back lies 14 above their flanks, and whoever slides lies on it | Added | owner: the slide should be 3D |
+| `0x16` | The bone snakes’ roots have the deck’s level, not the pit’s | Replaced | owner: the snake was beneath the floor; in 2D it swings over the deck |
+| `0x67` | Undersides of the legs, ribs and floor inside their joints and the rock below their feet go on from what is painted beside them | Added | nobody painted them; one saw the mud through the leg |
+| `0x1B` | The supports at the corners of the town's gate are slabs 8 deep; their tops have the stone of the wall's crown, and the flanks go on behind them | Added | owner: a support is one stone deep |
 | Swamp | A bridge's shadow is stripes the light throws, not the painted band; the water shows the bridge from below | Changed | owner: shadows should be dynamic, and stripes |
 | Jungle, swamp, dark wood | The tiny flowers in the grass stir in the wind, make way and lie flat for a while when trodden on | Added | owner: decoration that answers |
 | Halls, huts, caves | Side walls and southern walls, with the paint of the wall one sees; black above the walls, up to the ceiling | Added | 2D never shows them; [halls.md](../renderer/halls.md) |

@@ -23,7 +23,7 @@ What a biome and a tag ask for: [biomes.md](../biomes.md). The room as one pictu
 | [`08`](08/README.md) | City square: a statue in a moat | town | water columns storeys | 96 74 44 | 0 |
 | [`09`](09/README.md) | The same square in a scene | town | water scene flat |  | 0 |
 | [`0A`](0a/README.md) | The market | town |  | 96 72 | 0 |
-| [`0B`](0b/README.md) | The palace’s front with two pools | town | water columns bridge | 158 304 | 0 16 -8 |
+| [`0B`](0b/README.md) | The palace’s front with two pools | town | water columns bridge | 158 144 240 | 0 16 -8 |
 | [`0C`](0c/README.md) | An inn and a store, two houses on one map | indoor | several windows | 64 | 0 |
 | [`0D`](0d/README.md) | Castle: a stair shaft and a ruined hall | indoor | several stairs storeys columns | 224 128 96 | 0 64 92 128 |
 | [`0E`](0e/README.md) | Castle: the dining hall | indoor | hall stairs windows | 160 | 0 |

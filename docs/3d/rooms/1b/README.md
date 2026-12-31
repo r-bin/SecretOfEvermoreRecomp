@@ -2,7 +2,7 @@
 
 Sand without an end: small stones, dry grass, low dunes, and an oasis with a well among bushes. In the north stand the dark gates of two temples.
 
-**Shape.** Open ground that starts over on all four sides. Dunes rise a little.
+**Shape.** Open ground that starts over on all four sides. Dunes rise a little. The two dark blocks in the north are the town's gate: battered walls, 76 high, open on top; the supports at their corners are slabs one stone deep, with a slanting stone top.
 
 **Look out for.** No border, no jump and no flat strip where the ground starts over. Each stone lies on its own row; nothing floats.
 

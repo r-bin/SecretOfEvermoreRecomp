@@ -172,7 +172,7 @@ What the owner asked of every room when the polish round began ([polish.md](poli
 | A large flower of the swamp pops out like a sprite (2026-12-31) | `0x65` `0x66` `0x01` |
 | The great stump stands in the middle of its platform: the platform was built round it (2026-12-31) | `0x65` |
 | **The palace is one house with an upper storey**, not two fronts, one behind the other (2026-12-31) | `0x0B` |
-| The triangles that support the town wall are slim: no deeper than the one stone they are drawn with (2026-12-31) | `0x0A`, the town wall's rooms |
+| The triangles that support the town wall are slim: no deeper than the one stone they are drawn with (2026-12-31) | `0x1B`, the town's gate in the desert; the same in the town wall's rooms |
 | At a crossing of two ways nobody is cut by an edge or a front: he is before it or in it (2026-12-31, the volcano; perhaps every crossing) | [tunnels.md](tunnels.md) |
 | Pillars are bodies, what decorates them is a flat plane before them | `0x1C`, `0x2B`, panels |
 | Walls look alike from all sides | `0x0C` |
