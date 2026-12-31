@@ -25,7 +25,7 @@ Grey says: he stands still because the game does not move him, and turns to colo
 4:3 picture ([../widescreen/enemies.md](../widescreen/enemies.md)); *Whole room alive* keeps all of them awake, so there only those are grey whom it still holds back.
 
 *Widescreen* has an option of its own for the margins, *Characters in the margins*. While *Whole sprites* is on, this one decides there; the
-dark silhouettes of enemies still to spawn stay with Widescreen's option. In the 3D maps only *Whole sprites* adds anybody.
+dark silhouettes of enemies still to spawn stay with Widescreen's option. In the 3D maps with depth everybody awake is there anyway, and *Whole sprites* adds the inactive ones.
 
 ## How it works
 
@@ -41,7 +41,10 @@ A sprite of memory and the picture on screen are a frame apart: both use the pos
 
 ## Whole in the 3D maps, always
 
-Another cause of pieces is no option but was a fault of the 3D maps: somebody behind a wall of the flat picture, whom the game hides but for a few
+With depth the 3D maps show more than the game's 4:3 picture, above all some fifteen rows more in the north, and a ferry ended there in a straight line. So with any depth everybody who is
+awake is drawn whole, in his colours, also while this mod is off (`Completes` in `src/soe_maps3d.c`). What is left to the mod there: those who are inactive, and the 3D maps with *Depth: None*.
+
+Another cause of pieces was a fault of the 3D maps too: somebody behind a wall of the flat picture, whom the game hides but for a few
 dots, was drawn as those dots where the wall stands elsewhere in 3D (a dog in Nobilia was a neck and a paw). Now it is decided for the whole figure: if
 one dot of him is seen, all of him is drawn, and only what stands before him in the 3D room covers him (`FindWhole`).
 

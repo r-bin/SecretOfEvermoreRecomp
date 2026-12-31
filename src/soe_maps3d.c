@@ -405,6 +405,9 @@ static int DrawnScroll(uint16_t reg, uint16_t shadow)
 
 static uint32_t Long(uint32_t a) { return W(a) | (uint32_t)g_ram[a + 2] << 16; }
 
+/* Is everybody drawn whole? With depth always: more of the room is seen than the game's screen holds, above all in the north, and there a boat ended in a straight line. */
+static int Completes(void) { return SoeWholeSprites() || Distance() > 0; }
+
 /* An entity: +$06 body, +$09 shadow (24-bit), +$18 its collision plane (bits 4 and 5), +$1A/+$1C x, y, +$1E height in 1/16 pixels,
  * +$60 its character record in bank $8E. */
 enum { kStandInRecord = 0xB678 + 25 * 74 };   /* the character without a body: teleporters, sparks */
@@ -412,8 +415,8 @@ static void AddEntity(Owners *o, uint32_t e, int asleep)
 {
     uint8_t priority = 0;
     if (o->count >= kMaxOwners) return;
-    if (SoeWholeSprites() && !SoeSpriteDepth(e, &priority)) priority = 0;
-    if (SoeWholeSprites() && SoeAliveHeld((uint16_t)e)) asleep = 2;
+    if (Completes() && !SoeSpriteDepth(e, &priority)) priority = 0;
+    if (Completes() && SoeAliveHeld((uint16_t)e)) asleep = 2;
     o->o[o->count++] = (Owner){ (int16_t)W(e + 0x1A), (int16_t)W(e + 0x1C), (int16_t)((int16_t)W(e + 0x1E) >> 4), asleep ? SoeSpriteOf(e) : Long(e + 0x06), Long(e + 0x09), 0, W(e + 0x18) >> 4 & 3,
                                 W(e + 0x60) == kStandInRecord, e, g_ram[e + 0x0C], priority, (uint8_t)(g_ram[e + 0x13] >> 7 | (g_ram[e + 0x13] >> 5 & 2)), (uint8_t)asleep };
 }
@@ -887,7 +890,7 @@ static void ReadBeyond(void)
 {
     static uint8_t dot[kSoeSpriteSide * kSoeSpriteSide];
     int order[kMaxOwners];
-    if (!SoeWholeSprites()) return;
+    if (!Completes()) return;
     for (int i = 0; i < s_now.owners.count; i++) {
         int k = i;
         for (; k > 0 && s_now.owners.o[order[k - 1]].y < s_now.owners.o[i].y; k--) order[k] = order[k - 1];
@@ -920,7 +923,7 @@ static void ReadSprites(int hud_line)
 {
     static const uint8_t kSizes[8][2] = { { 8, 16 }, { 8, 32 }, { 8, 64 }, { 16, 32 }, { 16, 64 }, { 32, 64 }, { 16, 32 }, { 16, 32 } };
     const uint32_t first = (uint32_t)(s_now.obsel & 7) << 13, second = first + ((uint32_t)((s_now.obsel & 0x18) + 8) << 9);
-    const int beside = SoeWholeSprites() ? kBeside : 0;      /* a sprite over the border has its other dots too */
+    const int beside = Completes() ? kBeside : 0;      /* a sprite over the border has its other dots too */
     NoSprites();
     memset(s_slack, 0, sizeof s_slack), memset(s_chunks, 0, sizeof s_chunks), memset(s_strange, 0, sizeof s_strange);
     if (!(s_now.main & 0x10)) return;
