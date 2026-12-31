@@ -97,16 +97,24 @@ static const M3dTile *Shown(const M3dWorld *w, int cell)
 static int Bank(const M3dWorld *w, int node, float surface) { return w->described && !w->cover[node] && !isnan(w->said[0][node]) && fabsf(w->low[node] - surface) < 8; }
 
 /* The commonest 2 x 2 cells of level floor: what a pool's floor looks like, if anything in the room says it. Where one walks on
- * a rock above the river only (0x5A), hardly any two pieces of floor are alike: then the ground at the water says it. */
-static void FindBed(const M3dWorld *w)
+ * a rock above the river only (0x5A), hardly any two pieces of floor are alike: then the ground at the water says it.
+ * Ground with something painted before it only if there is no other: the river of 0x2F had the cloth of an awning for its bed. */
+static int Painted(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, int cell)
+{
+    for (int k = 0; k < 64; k++) if (M3dWorldDot(vram, tiles1, w->bg1[cell], k % 8 * 2, k / 8 * 2)) return 1;
+    return 0;
+}
+
+static void FindBed(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1)
 {
     const int cw = w->cells_w, ch = w->cells_h;
     int best = 0;
     float surface = 1e9f;
     s.bed_x = -1;
     for (int c = 0; c < cw * ch; c++) if (IsWater(w->tile2[c]) || IsWater(w->tile1[c])) surface = fminf(surface, w->low[c / cw * 4 * w->nodes_w + c % cw * 4]);
-    for (int bank = 0; bank < 2 && best < 4; bank++) for (int cy = 0; cy + 1 < ch; cy++)
+    for (int pass = 0; pass < 4 && best < 4; pass++) for (int cy = 0; cy + 1 < ch; cy++)
         for (int cx = 0; cx + 1 < cw; cx++) {
+            const int bank = pass & 1;
             const uint16_t *a = &w->bg2[cy * cw + cx];
             int floor = 1, n = 0;
             for (int k = 0; k < 4 && floor; k++) {
@@ -116,6 +124,7 @@ static void FindBed(const M3dWorld *w)
                     const int node = ((cell / cw) * 4 + (q >> 2)) * w->nodes_w + (cell % cw) * 4 + (q & 3);
                     floor = bank ? Bank(w, node, surface) : w->ground[node] == kM3dFloor && !w->cover[node];
                 }
+                if (floor && pass < 2) floor = !Painted(w, vram, tiles1, cell);
             }
             if (!floor) continue;
             for (int y = cy; y + 1 < ch; y += 2)
@@ -248,7 +257,7 @@ void M3dWaterFind(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint
     if (s.tar) { memset(s.dots, 0, sizeof s.dots), s.dots[s.tar] = 1, s.bed_x = -1; return; }
     s_sort = SortOf(w->room);
     FillWaves();
-    FindBed(w);
+    FindBed(w, vram, tiles1);
     FindCurrent(w);
 }
 

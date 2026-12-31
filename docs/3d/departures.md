@@ -13,6 +13,9 @@ wished by the owner on 2026-12-30. Who adds something that 2D does not show writ
 | `0x0B` | The court between the two bodies is paved with the forecourt's slabs, its floor behind the front has the balcony's stone | Added | the drawing has a wall there, nobody ever saw the court |
 | `0x0B` `0x4C` | Half a pilaster behind each buttress; paving up to the foot of the southern wall | Added | hidden parts of what is drawn |
 | `0x06` | The double crown at x 880 to 912 turns from one tree's foot to the other's; the porch roofs go back to the slope as one even surface | Replaced | two upright cards cut it in half |
+| Launch rings: `0x04` `0x2A` `0x2F` `0x36` `0x39` `0x3A` `0x5A` | The inner northern wall, the floor and the sides of the ring have its own stones; in `0x39` the southern parapet stands 16 high | Added | 2D shows the ring from one side only, and the parapet has to be as high as what it hides |
+| `0x2F` | Sides, back and top of the statue's plinth; the awnings' cloths lie level on two posts each | Added | 2D shows their fronts only |
+| `0x2F` | The western way into the dry bed is a slope of 28° | Added | 2D draws shade there and lets one walk down; a bed lies below its banks |
 | `0x0B` `0x55` `0x56` `0x57` `0x5F` | The iron spikes and the rod between them have a back; behind them the stone of the coping goes on | Added | owner: the spikes should be 3D |
 | `0x0A` | Counters with their cloth on the open sides of the stalls (north, east, west), where the drawing has only one or two | Added | without them a stall looks like a hole (owner) |
 | `0x0A` | The stalls' poles go on, straight, from the ground to the awning; the cages have bars on all sides and on top; the southern houses have a roof with a slope | Added | the hidden part of a thing that is drawn |

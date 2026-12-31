@@ -64,6 +64,8 @@ Beside `faces`:
 | `hollow` | `{ at, h }`: above `h` nothing in there is solid for the light; what stands higher hangs in the air. The ship stands on posts, and without it lay in its own shadow down to the beach |
 | `sun` | the room has a sun. The program takes a drawing with much black for a night scene and lets nothing throw a shadow; the street and the mansion are black at their edges only |
 
+**See-through as in the game.** Where the game mixes a layer with the one behind it (colour math), a face mixes the same two dots: the blue stones over the ravine of `0x05` show the rock's edge through them. It holds for the layer in front, and in a fade it follows (`under` in `src/soe_maps3d_faces.c`).
+
 **Faces with the same paint share it** in the texture, but not with a face out of doors (`day`): that mark lies in the paint, and one of the two had the other's light (a pale strip in the passage of `0x1C`).
 
 **One picture, several depths** (`0x1D`). The arena's trench is a flat drawing: fence, fire and bricks at one place. Each is a face with the same paint at its own ground row, so from the south the picture stays as it is, and the layers part

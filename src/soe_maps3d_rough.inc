@@ -521,8 +521,11 @@
 { 0x19, kRoughFlat, 1024, 800, 1040, 832, 0 },
 { 0x19, kRoughSparks, 96, 496, 112, 560, 0 },   /* a square of grass beside the western bridge */
 { 0x2F, kRoughTree, 192, 576, 368, 684, 0, 1 << 3 },   /* autumn trees, and the woods round the camp */
-{ 0x2F, kRoughTree, 768, 608, 944, 700, 0, 1 << 3 },
+{ 0x2F, kRoughTree, 768, 608, 848, 700, -17, 1 << 3 },   /* three pieces of one crown: only its neck goes on further up, beside it a tip of the crown there came along and hung in the air */
+{ 0x2F, kRoughTree, 848, 608, 880, 700, -33, 1 << 3 },
+{ 0x2F, kRoughTree, 880, 608, 944, 700, -17, 1 << 3 },
 { 0x2F, kRoughTree, 688, 352, 704, 416, 0, 1 << 3 },   /* the edge of the next one that hangs over the river's bed: people walk below it down there */
+{ 0x2F, kRoughTree, 816, 416, 880, 496, 0, 1 << 3 },   /* before the next, which had its tip: that hung in the air */
 { 0x2F, kRoughTree, 688, 288, 880, 428, 0, 1 << 3 },
 { 0x2F, kRoughTree, 752, 496, 816, 568, 0, 1 << 3 },
 { 0x2F, kRoughTree, 0, 224, 600, 912, 64, 1 << 3 },
@@ -1437,29 +1440,20 @@
 { 0x2D, kRoughBlock, 384, 736, 512, 864, 104 },   /* the same niches further north */
 { 0x2D, kRoughBlock, 640, 736, 768, 864, 104 },
 { 0x2E, kRoughFlat, 64, 96, 128, 144, 0 },   /* the bed of embers lies on the floor: it leaned like a wall and lit one wedge with a hard edge */
-{ 0x2F, kRoughBlock, 720, 584, 736, 608, 16 },   /* a statue on its plinth */
-{ 0x2F, kRoughCard, 720, 544, 736, 592, 16, 0xFF },
-{ 0x2F, kRoughCard, 176, 284, 184, 320, 0 },   /* the posts of the awnings */
-{ 0x2F, kRoughCard, 232, 284, 240, 320, 0 },
-{ 0x2F, kRoughCard, 272, 236, 280, 272, 0 },
-{ 0x2F, kRoughCard, 360, 236, 368, 272, 0 },
-{ 0x2F, kRoughCard, 400, 252, 408, 288, 0 },
-{ 0x2F, kRoughCard, 472, 252, 480, 288, 0 },
-{ 0x2F, kRoughCard, 480, 288, 488, 318, 0 },
-{ 0x2F, kRoughCard, 536, 288, 544, 318, 0 },
 { 0x2F, kRoughFlat, 288, 176, 304, 192, 0 },   /* smooth bank behind west awning corner (42 px jump) */
 { 0x2F, kRoughFlat, 672, 80, 704, 176, 0 },   /* smooth east river bank below and above the bridge */
 { 0x2F, kRoughTree, 704, 432, 816, 512, 0, 1 << 3 },   /* the wood in the east, one line for each crown, down to where it ends: rows of 64 cut them straight across */
-{ 0x2F, kRoughTree, 816, 432, 880, 512, 0, 1 << 3 },
-{ 0x2F, kRoughTree, 816, 512, 896, 608, 0, 1 << 3 },
+{ 0x2F, kRoughTree, 816, 496, 896, 608, 0, 1 << 3 },
 { 0x2F, kRoughTree, 880, 368, 1040, 480, 0, 1 << 3 },
-{ 0x2F, kRoughTree, 880, 480, 976, 592, 0, 1 << 3 },
-{ 0x2F, kRoughTree, 928, 592, 976, 656, 0, 1 << 3 },
+{ 0x2F, kRoughTree, 928, 576, 976, 656, 0, 1 << 3 },   /* before the next, which had its top row */
+{ 0x2F, kRoughTree, 880, 480, 976, 592, -49, 1 << 3 },   /* 112 high: from above one looked over its top onto the ground at the foot of the last */
+{ 0x2F, kRoughTree, 976, 480, 1040, 592, -49, 1 << 3 },
 { 0x2F, kRoughTree, 912, 656, 1040, 752, 0, 1 << 3 },
 { 0x2F, kRoughTree, 832, 752, 1040, 816, 0, 1 << 3 },
 { 0x2F, kRoughTree, 704, 816, 1040, 848, 0, 1 << 3 },
-{ 0x2F, kRoughTree, 704, 848, 1040, 896, 0, 1 << 3 },
-{ 0x2F, kRoughTree, 704, 896, 1040, 944, 0, 1 << 3 },   /* the last wood in three rows, the last past the map's end (its lowest leaves are faces): as one row it lay as a strip, or slid out of the picture */
+{ 0x2F, kRoughTree, 704, 848, 1040, 864, 0, 1 << 3 },   /* two rows: in one its top lay so far south that sand showed between the crowns at 776,856 */
+{ 0x2F, kRoughTree, 704, 864, 1040, 896, 0, 1 << 3 },
+{ 0x2F, kRoughTree, 704, 896, 1040, 944, -49, 1 << 3 },   /* the last wood in three rows, the last past the map's end (its lowest leaves are faces): as one row it lay as a strip, or slid out of the picture */
 { 0x2F, kRoughTree, 0, 224, 112, 304, 0, 1 << 3 },   /* the wood in the west and the south the same way */
 { 0x2F, kRoughTree, 0, 304, 128, 400, 0, 1 << 3 },
 { 0x2F, kRoughTree, 0, 400, 128, 496, 0, 1 << 3 },
@@ -1470,7 +1464,7 @@
 { 0x2F, kRoughTree, 320, 736, 592, 816, 0, 1 << 3 },
 { 0x2F, kRoughTree, 0, 816, 608, 848, 0, 1 << 3 },
 { 0x2F, kRoughTree, 0, 848, 608, 896, 0, 1 << 3 },
-{ 0x2F, kRoughTree, 0, 896, 608, 944, 0, 1 << 3 },
+{ 0x2F, kRoughTree, 0, 896, 608, 944, -49, 1 << 3 },
 { 0x2F, kRoughSparks, 296, 336, 360, 352, 0 },   /* stones round the hearth lie on the sand: they hung in the air as splinters */
 { 0x2F, kRoughSparks, 296, 288, 304, 336, 0 },
 { 0x30, kRoughFlat, 16, 144, 80, 176, 0 },   /* hides on the floor */

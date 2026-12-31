@@ -82,6 +82,7 @@
   {"room":"30","rule":"gone","at":[304,208,64,80],"why":"the rock at the side is painted leaning, seen from above; its wall stands upright like the northern one, and beyond its edge lies the dark of the outside"},
   {"room":"30","rule":"gone","at":[0,256,368,176],"why":"the southern wall of the cave stands here with its black back; in the game this is the black between the rooms, and both are black in the picture"},
   {"room":"30","rule":"gone","at":[176,240,32,64],"why":"the pier's side is painted leaning; it stands upright like the walls, and its top is the dark rock of the outside"},
+  {"room":"36","rule":"part","at":[80,160,48,48],"why":"the ring of stones lies on BG1 over the painted bank: what is told as a thing is the ring, the bank below stays the room (f27)"},
   {"room":"4c","rule":"tile","at":[16,16,32,560],"why":"the inner side of the city wall is drawn leaning and stands upright here, so its paint is not where the game has it, and the crown is wider"},
   {"room":"4c","rule":"tile","at":[304,16,32,560],"why":"the inner side of the city wall is drawn leaning and stands upright here, so its paint is not where the game has it, and the crown is wider"},
   {"room":"4c","rule":"gone","at":[16,16,32,512],"why":"the inner side of the city wall is drawn leaning and stands upright here with its own drawing on it, so its paint is not where the game has it; the southern buttress is its own body and not meant"},

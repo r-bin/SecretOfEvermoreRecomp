@@ -23,6 +23,8 @@ described one, and a sea that moved in some tiles only was cut into squares:
 **Under the surface:** BG1 without priority behind BG2 water is mixed into it by the game: a slope one sees through the water, as at the foot of
 the pyramid (`0x06`). It is the bed there, bent like any bed, and no cover (`M3dSunken`).
 
+The floor it copies for the bed is the commonest one of the room with nothing painted before it; ground below an awning gave the river of `0x2F` a bed of cloth (`FindBed`).
+
 Another room gets living water when its water is described (`"form": "water"`) and the table is made again. Its water should be
 whole 16x16 tiles; a described tile that is half shore moves all over. A shore drawn on BG1 over whole water tiles is fine: it lies level with the water.
 

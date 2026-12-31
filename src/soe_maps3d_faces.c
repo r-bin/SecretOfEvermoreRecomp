@@ -28,6 +28,8 @@ static struct {
     Bar bar[kMaxBars];
     unsigned read;               /* w->measured when the dots were read */
     uint16_t *dot;               /* per dot of the texture: its colour, 0 none, and kDay, kFront */
+    uint8_t *under;              /* the same dots: the colour of the other layer behind it, where the game draws both, 0 none; kUnder1: that is BG1's */
+    int math;                    /* the game's colour maths when it was painted */
     size_t dots;
     uint8_t *takes;              /* two bits per dot of the room: it is no longer BG1's sheet's, BG2's */
     uint8_t *built;              /* the same two bits: a face shows it, at its place or elsewhere */
@@ -325,6 +327,7 @@ static uint32_t Look(const M3dWorld *w, const Face *f, const uint16_t *vram, uin
 }
 
 enum { kDay = 128, kFront = 256, kSmall = 512, kLeaves = 1024 };      /* in `s.dot`: beside the number of the colour. kFront: the game draws it over people */
+enum { kUnder1 = 128 };
 /* Which colours are air: their numbers, not the colours, for in a fade all are alike. */
 static void Airy(const M3dWorld *w, const M3dFaceSaid *d, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, uint8_t air[128])
 {
@@ -346,19 +349,27 @@ static void Read(const M3dWorld *w, const Face *f, const uint16_t *vram, uint32_
         const int py = f->y - f->dy + y, line = (py >> 4) * w->cells_w, one = Ahead(w, 0, py), two = Ahead(w, 1, py);
         for (int x = 0; x < f->w; x++) {
             const int px = f->x - f->dx + x, x1 = one ? ((px + one) % w->w + w->w) % w->w : px, x2 = two ? ((px + two) % w->w + w->w) % w->w : px;       /* its map goes round */
-            int dot = 0, front = 0, small = 0, leaves = 0;
+            int dot = 0, front = 0, small = 0, leaves = 0, first = 0, under = 0;
             if (px >= 0 && py >= 0 && px < w->w && py < w->h) {
                 if (how & 1) dot = M3dWorldDot(vram, tiles1, w->bg1[line + (x1 >> 4)], x1 & 15, py & 15), front = w->bg1[line + (x1 >> 4)] & 0x2000, leaves = w->hung[line + (x1 >> 4)] & 1;
                 /* Round a post in the water its tile has the water's colour: the game does not show that, and here one looks past the post. */
                 if (dot && dot == w->backing[line + (x1 >> 4)] && w->bg1[line + (x1 >> 4)]) dot = 0;
-                small = dot && s.blades && s.sedge[line + (x1 >> 4)];
+                small = dot && s.blades && s.sedge[line + (x1 >> 4)], first = dot != 0;
                 if ((!dot || through) && how & 2) {
                     const int below = M3dWorldDot(vram, tiles2, w->bg2[line + (x2 >> 4)], x2 & 15, py & 15);
                     if (through && below & 127 && air[below & 127]) dot = 0;
                     else if (!dot) dot = below, front = w->bg2[line + (x2 >> 4)] & 0x2000, leaves = w->hung[line + (x2 >> 4)] & 2;
                 }
                 if (air[dot & 127]) dot = 0;
+                /* What lies behind it in the other layer: the game may let it shine through (the stones over the ravine of 0x05). */
+                if (dot && !through) {
+                    const uint16_t t1 = w->bg1[line + (x1 >> 4)], t2 = w->bg2[line + (x2 >> 4)];
+                    const int mine = first, over = t1 & 0x2000 || !(t2 & 0x2000);
+                    if (mine && over) under = M3dWorldDot(vram, tiles2, t2, x2 & 15, py & 15) & 127;
+                    else if (!mine && !(how & 1) && !over) { under = M3dWorldDot(vram, tiles1, t1, x1 & 15, py & 15) & 127; under = under && under != w->backing[line + (x1 >> 4)] ? under | kUnder1 : 0; }
+                }
             }
+            s.under[(size_t)(f->v + y) * kM3dFacesWide + (size_t)(f->u + x)] = (uint8_t)under;
             s.dot[(size_t)(f->v + y) * kM3dFacesWide + (size_t)(f->u + x)] = (uint16_t)(dot & 127 ? (dot & 127) | (how & kFaceDay ? kDay : small ? kSmall : leaves ? kLeaves : front ? kFront : 0) : 0);
         }
     }
@@ -376,7 +387,7 @@ void M3dFacesPaint(const M3dWorld *w, M3dTexture *t, const uint16_t *vram, uint3
         if (d->how & kFaceBlades && !(had >> k & 1)) Airy(w, d, vram, tiles1, tiles2, s.airy[k]), had |= 1 << k;
     }
     if (fresh) {
-        if (n > s.dots) free(s.dot), s.dot = calloc(n, sizeof *s.dot), s.dots = s.dot ? n : 0;         /* no face covers all of it */
+        if (n > s.dots) free(s.dot), free(s.under), s.dot = calloc(n, sizeof *s.dot), s.under = calloc(n, 1), s.dots = s.dot && s.under ? n : 0;         /* no face covers all of it */
         if (!s.dots) { s.faces = s.bars = 0; return; }
         for (int i = 0; i < s.faces; i++) Read(w, &s.face[i], vram, tiles1, tiles2), s.look[i] = Look(w, &s.face[i], vram, tiles1, tiles2);
         s.read = w->measured;
@@ -386,8 +397,9 @@ void M3dFacesPaint(const M3dWorld *w, M3dTexture *t, const uint16_t *vram, uint3
         const uint32_t is = s.look[i] || w->bands ? Look(w, &s.face[i], vram, tiles1, tiles2) : 0;
         if (is != s.look[i]) Read(w, &s.face[i], vram, tiles1, tiles2), s.look[i] = is, news = 1;
     }
-    if (!fresh && !news && s.painted == t->argb && !memcmp(s.brightness, c->brightness, sizeof s.brightness) && !memcmp(s.cgram, c->cgram, sizeof s.cgram)) return;
-    memcpy(s.cgram, c->cgram, sizeof s.cgram), memcpy(s.brightness, c->brightness, sizeof s.brightness), s.painted = t->argb;
+    const int math = c->cgadsub << 8 | c->sub, mixes = (c->cgadsub & 1 && c->sub & 2) || (c->cgadsub & 2 && c->sub & 1);
+    if (!fresh && !news && s.painted == t->argb && s.math == math && !memcmp(s.brightness, c->brightness, sizeof s.brightness) && !memcmp(s.cgram, c->cgram, sizeof s.cgram)) return;
+    memcpy(s.cgram, c->cgram, sizeof s.cgram), memcpy(s.brightness, c->brightness, sizeof s.brightness), s.painted = t->argb, s.math = math;
     uint32_t colour[kLeaves + kDay] = { 0 };
     for (int i = 1; i < 128; i++) {
         const uint16_t v = c->cgram[i];
@@ -395,6 +407,13 @@ void M3dFacesPaint(const M3dWorld *w, M3dTexture *t, const uint16_t *vram, uint3
         colour[i] = M3dAs(0xFF000000u | (uint32_t)b[v & 31] << 16 | (uint32_t)b[v >> 5 & 31] << 8 | b[v >> 10 & 31], kM3dIsThing), colour[kDay + i] = M3dAs(colour[i], kM3dIsDay), colour[kFront + i] = M3dAs(colour[i], kM3dIsFront), colour[kSmall + i] = M3dAs(colour[i], kM3dIsSmall), colour[kLeaves + i] = M3dAs(colour[i], kM3dIsCrown);
     }
     for (size_t i = 0; i < n; i++) t->argb[i] = colour[s.dot[i]];
+    for (size_t i = 0; mixes && i < n; i++) if (s.under[i]) {
+        const uint16_t own = c->cgram[s.dot[i] & 127], below = c->cgram[s.under[i] & 127];
+        const uint16_t v = s.under[i] & kUnder1 ? M3dThrough(c, 2, own, below, 1) : M3dThrough(c, 1, own, below, 2);
+        const uint8_t *b = c->brightness;
+        /* Only its colour changes: what it is made of (alpha) stays. */
+        if (v != own) t->argb[i] = (t->argb[i] & 0xFF000000u) | (uint32_t)b[v & 31] << 16 | (uint32_t)b[v >> 5 & 31] << 8 | b[v >> 10 & 31];
+    }
 }
 
 /* Where to cut a side of this length: at every end of the paint, and nothing longer than kSpan. How many pieces; `at` their ends. */
