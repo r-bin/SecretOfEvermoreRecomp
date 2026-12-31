@@ -1526,15 +1526,17 @@ static int FacesHide(int sx, int sy)
  * shimmers through, while most of them is hidden (s_lost). A face painted with what the game draws over people (kM3dIsFront) is no such piece: it hides with its own edge. `rise`: so much higher the slope they stand on is in this column. */
 static struct Lost { int seen, hidden, covered, inside; float veil; } s_lost[2];         /* the Boy and the Dog: dots of the last picture one sees, those only the game shows, those the game hides too; pictures since he was inside a wall, counted down; how far they shimmer, 0 to 1 */
 /* Whoever's dot this is stands with nothing before him: no wall, no thing within a wall's height to the south in his own column. What covers him in the picture all the same is tall, stands beside him and
- * leans outwards as everything tall does; the game never draws that over anybody (the front of the palace over its steps, 0x0B). */
+ * leans outwards as everything tall does; the game never draws that over anybody (the front of the palace over its steps, 0x0B). A dot at his edge asks a little nearer to his middle: he goes
+ * right up to that wall, and what begins where he ends is beside him, not before him. */
+static float s_middle;                  /* of whom is being drawn, in the room */
 static int NothingBefore(const M3dCamera *c, float x, float y, float depth)
 {
-    enum { kTall = 112, kStep = 4, kWide = 6, kLow = 12 };
+    enum { kTall = 112, kStep = 4, kIn = 6, kLow = 12 };
     const float s = depth / (c->scale * c->distance), wx = c->x + (x + 0.5f - c->half_w) * s, q = c->z + (y + 0.5f - c->half_h) * s, sum = c->distance - depth + c->z + 2 * c->level;
     const float up = (sum - q) / 2, south = (sum + q) / 2, floor = fminf(up, fmaxf(M3dWorldAt(&s_world, s_world.top, wx, south), 0));
     for (int far = 2 * kStep; far <= kTall; far += kStep)
-        for (int side = -kWide; side <= kWide; side += kWide) {
-            const float px = wx + (float)side, pz = south + (float)far;
+        for (int in = kIn; in <= 2 * kIn; in += kIn) {
+            const float px = wx + fmaxf(-(float)in, fminf(s_middle - wx, (float)in)), pz = south + (float)far;
             if (fmaxf(M3dWorldAt(&s_world, s_world.top, px, pz), M3dWorldAt(&s_world, s_world.crown, px, pz)) > floor + kLow) return 0;
         }
     return 1;
@@ -1738,6 +1740,7 @@ static void DrawSprites(const M3dCamera *camera, int w, int h)
                 /* A bolt and its sparks shine. The rest is the picture itself, as light as what is painted round it: also an orange letter's foot, which is no flame. */
                 M3dProject(camera, x, up, row + up, &x0, &y0, &d);
                 M3dProject(camera, x + 1, up - 0.5f, row + up + 0.5f, &x1, &y1, &d);      /* as near as the dot above it: they join */
+                s_middle = x;
                 FillBehind(camera, Round(x0), Round(y0), Round(x1), Round(y1), colour, d, 0, s_sprites.priority[Dot(sx, sy)] == 3, shown, s_sprites.shines[Dot(sx, sy)] && s_now.cgram[s_sprites.dot[Dot(sx, sy)]] >> 10 >= 16 ? kM3dGlowing : kM3dRoom, 0, w, h);
                 continue;
             }
@@ -1749,6 +1752,7 @@ static void DrawSprites(const M3dCamera *camera, int w, int h)
             const float x = (float)(sx + s_now.scroll_x), row = (float)(sy + s_now.scroll_y), feet = s_now.owners.o[owner].y;
             const float wades = s_wades[owner], level = LevelOf(&s_now.owners.o[owner]) - wades, hangs = s_hangs[owner], z0 = hangs > 0 ? hangs : fmaxf(row, feet) + level, z1 = hangs > 0 ? hangs : fmaxf(row + 1, feet) + level, sinks = s_sinks[owner];
             float x0, y0, x1, y1, unused, d;
+            s_middle = s_now.owners.o[owner].x;
             if (wades > 0 && row >= feet) continue;             /* no shadow lies on the water where one breaks it */
             M3dProject(camera, x, z0 - row, z0 + sinks, &x0, &y0, &d);
             /* The right edge at the top edge's depth, so it is the next dot's left edge: else holes, a black grid. */

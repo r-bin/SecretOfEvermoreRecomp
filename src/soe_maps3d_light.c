@@ -395,7 +395,10 @@ void M3dLightsOfRoom(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, u
             const int near = node + (k % 3 - 1) + (k / 3 - 1) * w->nodes_w, at = near >= 0 && near < w->nodes_w * w->nodes_h && w->cover[near];
             if (at && w->high[near] + (float)((k / 3 - 1) * kM3dNode) > h) h = w->high[near] + (float)((k / 3 - 1) * kM3dNode);
         }
-        const int card = !window && !liquid && M3dFacesFlame(w, &x, &y, &h);
+        float at[3] = { x, y, h };
+        const int shown = window ? 0 : M3dFacesFlame(w, &at[0], &at[1], &at[2]), card = shown && !liquid;
+        if (shown < 0) continue;
+        if (card) x = at[0], y = at[1], h = at[2];
         if (card) node = (int)M3dClamp(y, 0, (float)w->h - 1) / kM3dNode * w->nodes_w + (int)M3dClamp(x, 0, (float)w->w - 1) / kM3dNode;
         if (e->kind == kEmitFlame) M3dPropsFlame(x, y, &h);
         if (!liquid) M3dBlockFront(x, y, &h);

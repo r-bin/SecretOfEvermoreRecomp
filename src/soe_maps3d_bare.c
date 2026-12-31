@@ -642,6 +642,7 @@ int M3dBareLine(const M3dRough *l)
 }
 
 int M3dBareWay(const M3dWorld *w, int cell) { return M3dBareCell(w, cell) ? s.was[cell].way : w->collision[cell]; }
+int M3dBareOff(const M3dWorld *w, int part) { return s.active && s.room == w->room && s.off >> part & 1; }
 int M3dBareFace(const M3dWorld *w, float x, float row)
 {
     const int cell = (int)floorf(row / 16) * w->cells_w + (int)floorf(x / 16);

@@ -120,8 +120,8 @@ Whom the game draws over everything (highest priority) is judged as before. In a
 as soon as it is seen more than 8 pixels off. Whom the game itself hides below leaves stays hidden.
 
 **What stands beside somebody does not cover him** (2026-12-31, `NothingBefore`). Whatever is tall leans outwards in the picture, away from the middle: 100 high and 60 beside the middle is 20 to the side. So the front of the palace
-lay over the Boy on its steps (`0x0B` 1008,200), though he stood before nothing and nothing before him. Who is seen in the game and has, in his own column (6 to either side), nothing higher than 12 above his floor
-for 112 to the south, is drawn whole. Behind a statue, a wall or a beast something does stand there, and the rules above hold.
+lay over the Boy on its steps (`0x0B` 1008,200), though he stood before nothing and nothing before him. Who is seen in the game and has, in his own column, nothing higher than 12 above his floor
+for 112 to the south, is drawn whole. Each of his dots asks 6 and 12 nearer to his middle: he goes right up to that wall, and with 6 to either side the last ten steps before it, just where one stops, still lay below it (`0x0B` 999,206; `0x2B` 903,170). Behind a statue, a wall or a beast something does stand there, and the rules above hold.
 
 A figure that hangs on a wall (the winged idol of `0x58`) has its place on top of it and its picture below: `Hang` in `src/soe_maps3d.c` stands it upright just before what it is drawn over.
 So does whom a scene throws into the middle of a wall (more than 48 px of it above his floor) while the game shows him whole: the Boy before the house front of `0x32`.

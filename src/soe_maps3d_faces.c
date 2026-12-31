@@ -48,6 +48,14 @@ static struct {
     uint32_t look[kMaxFaces];    /* of a face with animated tiles (a flame, a screen): the graphics it was read from; 0: nothing moves on it */
 } s = { .room = -1 };
 
+/* It belongs to a thing that is hidden: it throws no shadow and gives no light. */
+static int Hidden(const M3dWorld *w, const Face *f)
+{
+    const int is = f->said->how & (kFaceBone | kFaceAdorns);
+    if (is) return is != kFaceBone && M3dBareOff(w, is & kFaceBone ? kM3dWidget : kM3dAdorns);
+    return M3dBareFace(w, (float)(f->x - f->dx) + (float)f->w / 2, (float)(f->y - f->dy) + (float)f->h / 2);
+}
+
 static float Long(const int16_t *a, const int16_t *b)
 {
     const float x = (float)(b[0] - a[0]), y = (float)(b[1] - a[1]), z = (float)(b[2] - a[2]);
@@ -199,7 +207,7 @@ int M3dFacesFind(M3dWorld *w, int room)
         const int gone = (f->said->how & kFaceUnseen) == kFaceGone, own = !(f->said->how & kFaceUnseen) && !(f->said->paint[0] | f->said->paint[1] | f->said->paint[2]);
         if ((gone || own || f->said->how & kFaceTakes) && s.built_bytes >= bytes) Take(w, f, s.built, f->said->how & 3);
         if (f->said->how & kFaceHole && s.holes) Hole(w, f);
-        if (!(f->said->how & kFaceBars) || s.bars == kMaxBars) continue;
+        if (!(f->said->how & kFaceBars) || s.bars == kMaxBars || Hidden(w, f)) continue;
         Bar b = { .f = f };
         const int16_t (*p)[3] = f->said->at;
         for (int k = 0; k < 3; k++) { static const int kAxis[3] = { 0, 2, 1 }; const int c = kAxis[k]; b.a[k] = p[0][c], b.e[k] = (float)(p[1][c] - p[0][c]), b.g[k] = (float)(p[3][c] - p[0][c]); }
@@ -237,7 +245,7 @@ void M3dFacesStand(M3dWorld *w)
     for (int i = 0; i < s.faces; i++) if (s.face[i].said->how & kFaceHollow) Hollow(w, s.face[i].said);
     for (int i = 0; i < s.faces; i++) {
         const M3dFaceSaid *d = s.face[i].said;
-        if (!(d->how & (kFaceSolid | kFaceAir)) || M3dBareFace(w, (float)(d->at[0][0] + d->at[2][0]) / 2, (float)(d->at[0][1] + d->at[2][1] - d->at[0][2] - d->at[2][2]) / 2)) continue;
+        if (!(d->how & (kFaceSolid | kFaceAir)) || Hidden(w, &s.face[i]) || M3dBareFace(w, (float)(d->at[0][0] + d->at[2][0]) / 2, (float)(d->at[0][1] + d->at[2][1] - d->at[0][2] - d->at[2][2]) / 2)) continue;
         float *to = d->how & kFaceSolid ? w->top : w->crown, p[3];
         const int across = (int)(fmaxf(Long(d->at[0], d->at[1]), Long(d->at[3], d->at[2])) / 2) + 1, down = (int)(fmaxf(Long(d->at[0], d->at[3]), Long(d->at[1], d->at[2])) / 2) + 1;
         for (int k = 0; k <= across * down + across + down; k++) {
@@ -288,16 +296,19 @@ int M3dFaceHas(const M3dWorld *w, int x, int y, int layer)
 
 int M3dFacesFlame(const M3dWorld *w, float *x, float *row, float *h)
 {
-    int found = 0;
+    int found = 0, hidden = 0, gone = 0;
     const M3dFaceSaid *moved = NULL;
     for (int i = 0; i < s.faces; i++) {
-        const M3dFaceSaid *d = s.face[i].said;
+        const Face *f = &s.face[i];
+        const M3dFaceSaid *d = f->said;
+        gone = gone || (!(d->how & kFaceUnseen) && *x >= (float)(f->x - f->dx) && *x < (float)(f->x - f->dx + f->w) && *row >= (float)(f->y - f->dy) && *row < (float)(f->y - f->dy + f->h) && Hidden(w, f));
         const float up = (float)d->at[0][1] - *row;
         if (d->how & kFaceUnseen || !(d->how & 1) || d->paint[2] || d->at[0][2] <= d->at[3][2] || d->at[0][1] != d->at[3][1] || d->at[1][1] != d->at[2][1] || d->at[0][1] != d->at[1][1]) continue;
-        if (d->paint[0] | d->paint[1]) { if (!moved && Shows(d, *x - d->paint[0], *row - d->paint[1])) moved = d; continue; }
+        if (d->paint[0] | d->paint[1]) { if (!moved && Shows(d, *x - d->paint[0], *row - d->paint[1])) moved = d, hidden = hidden || Hidden(w, &s.face[i]); continue; }
         if (up <= *h || !Shows(d, *x, *row)) continue;
-        *h = up, found = 1;
+        *h = up, found = 1, hidden = Hidden(w, &s.face[i]);
     }
+    if (hidden || (gone && !found && !moved)) return -1;
     /* At its own place nothing shows it any more. */
     if (found || !moved || !M3dFaceTakes(w, (int)*x, (int)*row, 0)) return found;
     *x -= moved->paint[0], *row -= moved->paint[1], *h = (float)moved->at[0][1] - *row;

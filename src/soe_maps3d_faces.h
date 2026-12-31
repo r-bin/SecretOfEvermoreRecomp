@@ -48,7 +48,7 @@ int M3dFaceCovers(const M3dWorld *w, int x, int y, int layer);      /* the same,
 /* A face shows this dot, or replaces it: whom the game hides behind the drawing is hidden here by the body, or by nothing. */
 int M3dFaceHas(const M3dWorld *w, int x, int y, int layer);
 /* An upright face shows the flame drawn at (x, row), higher than the sheets say (h): they are bare there and tell only of the floor. Or it shows it elsewhere (`moved`:
- * a torch out on its wall's upright side), then all three say where. 0: none does. */
+ * a torch out on its wall's upright side), then all three say where. 0: none does; -1: it is hidden, and its fire with it. */
 int M3dFacesFlame(const M3dWorld *w, float *x, float *row, float *h);
 /* Faces build this node of the room, a trench or a stand: the sheets, which bend from its one height to the next, leave it out. */
 int M3dFacesHole(int node);
