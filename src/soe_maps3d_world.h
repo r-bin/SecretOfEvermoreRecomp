@@ -303,6 +303,7 @@ void M3dChanged(const uint8_t *wram, int cells_w, int cells_h, uint8_t *changed,
 void M3dShown(const uint8_t *wram, uint8_t shown[kM3dMostObjects]);
 void M3dShutToo(const M3dWorld *w, uint8_t *news);
 int M3dBareCell(const struct M3dWorld *w, int cell);      /* soe_maps3d_bare.c: something is hidden here, and the cell has other tiles for that */
+int M3dBareUp(const struct M3dWorld *w, int node);        /* and the ground there is a path or a rock's top lifted off the net */
 int M3dBareFace(const struct M3dWorld *w, float x, float row);      /* a hidden thing's face is seen there */
 void M3dBareShut(M3dWorld *w);       /* round what finds the floors' heights: they stay as they are with the thing, and where it stood it is as high as beside it */
 void M3dBareOpen(M3dWorld *w);

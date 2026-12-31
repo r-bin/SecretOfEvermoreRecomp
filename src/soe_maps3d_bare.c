@@ -33,6 +33,7 @@ static struct {
     uint8_t *ram, *shut;         /* the copy; per node: nobody could walk there; 2: now one could, but not yet */
     float *level;                /* per node: the height of its floor in the room with its things, also below a hut; NAN: none */
     int nodes;
+    uint8_t *up;                 /* per node, 1: the ground laid here is lifted off the net, as that beside it is */
     uint8_t *says[2];            /* per cell: what BG2's and BG1's graphic was (M3dSays) */
     uint16_t *place;             /* per cell: where its new stamp lies in the copy; 0: it keeps its own */
 } s = { .room = -1 };
@@ -376,7 +377,7 @@ static int NodeCell(const M3dWorld *w, int i) { return (i / w->nodes_w >> 2) * w
 static int Memory(int cells)
 {
     if (!s.ram && !(s.ram = malloc(kRam))) return 0;
-    if (cells * 16 > s.nodes) free(s.shut), free(s.level), s.shut = malloc((size_t)cells * 16), s.level = malloc((size_t)cells * 16 * sizeof *s.level), s.nodes = s.shut && s.level ? cells * 16 : 0;
+    if (cells * 16 > s.nodes) free(s.shut), free(s.level), free(s.up), s.shut = malloc((size_t)cells * 16), s.up = calloc((size_t)cells, 16), s.level = malloc((size_t)cells * 16 * sizeof *s.level), s.nodes = s.shut && s.level && s.up ? cells * 16 : 0;
     if (!s.nodes) return 0;
     if (cells <= s.cells) return 1;
     free(s.was), free(s.now), free(s.gone), free(s.place), free(s.says[0]), free(s.says[1]);
@@ -567,12 +568,13 @@ void M3dBareOpen(M3dWorld *w)
 
 void M3dBareShape(M3dWorld *w)
 {
-    enum { kFar = 64 /* nodes */ };
+    enum { kFar = 64 /* nodes */, kNoStep = 4 /* pixels a node: it climbs as a path does */ };
     const int gw = w->nodes_w, gh = w->nodes_h, cells = w->cells_w * w->cells_h;
     uint8_t *ground = s.active ? malloc((size_t)cells) : NULL;
     for (int c = 0; ground && c < cells; c++) ground[c] = M3dBareCell(w, c) ? 0 : (uint8_t)GroundOf(w, 1, c);
     for (int i = 0; ground && i < gw * gh; i++) {
         const int c = NodeCell(w, i), x0 = i % gw, y0 = i / gw, is = M3dBareCell(w, c) ? GroundOf(w, 1, c) : 0;
+        s.up[i] = 0;
         if (is != kFloorTile && is != kWetTile) continue;      /* a sign hung on its wall, which stays where it is */
         int best = -1, near = 4 * kFar;
         for (int y = y0 - kFar / 3; y <= y0 + kFar / 3; y++) for (int x = x0 - kFar; x <= x0 + kFar; x++) {
@@ -580,6 +582,8 @@ void M3dBareShape(M3dWorld *w)
             if (d < near && x >= 0 && y >= 0 && x < gw && y < gh && ground[NodeCell(w, o)] == is) near = d, best = o;
         }
         if (best < 0) continue;
+        /* On a path, a rock whose top is lifted off the net the ground is up there, and what lies below is what they stand on. */
+        if (w->meant[i] & w->meant[best] & 4 && fabsf(w->said[1][i] - w->said[1][best]) < kNoStep * (float)(1 + near)) { s.up[i] = 1; continue; }
         if (w->meant[i] & 8) w->cover[i] = 0;
         w->meant[i] = 0, w->beside[i] = 0, w->said[0][i] = w->said[1][i] = w->said[0][best];
         if (!w->terraces) w->level[i] = w->level[best];
@@ -590,6 +594,7 @@ void M3dBareShape(M3dWorld *w)
 /* The collision that is shown stays the game's. */
 void M3dBareWays(M3dWorld *w) { for (int c = 0; s.active && c < w->cells_w * w->cells_h && c < s.cells; c++) w->ways[c] = s.was[c].way; }
 
+int M3dBareUp(const M3dWorld *w, int node) { return M3dBareCell(w, NodeCell(w, node)) && s.up[node]; }
 int M3dBareCell(const M3dWorld *w, int cell) { return s.active && s.room == w->room && cell >= 0 && cell < s.cells && s.place[cell]; }
 /* A line that names a place where nearly all is hidden speaks of the thing: how high its porch is, that it is a ball. Lines of floors, slopes and cliffs speak of the room.
  * Asked often: remembered for each line. */

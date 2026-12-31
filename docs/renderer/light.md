@@ -187,6 +187,8 @@ rings that leave its foot. What stands before it covers it, who is carried stand
 **Acid** (an `Acid` line, `0x7E`) is the lava's rule in green: it glows and boils by itself and lights what is near from below (`M3dLavaGreen`). In the game's picture it looks like green lava (the owner's words).
 
 **Without 3D:** *Depth: None (2D)* draws the game's own flat picture. The heights still exist, so light and shadows are the same.
+Faces are not drawn then, but the light goes by them (`LightDepth` in `src/soe_maps3d.c`, `M3dFacesFlat`; 2026-12-30). Before, it saw a rock without its rim and its walls, only the lifted tops of the sheet, and between them and the drawn rim lay dark steps of four dots:
+the owner's "weird and blocky shadows all over the place" (`0x59`, and every room with faces). They are measured once for each dot of the game's picture, and anew only when the camera moves or the room changes.
 
 ## Next: what should shine
 

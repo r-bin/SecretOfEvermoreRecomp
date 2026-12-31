@@ -4,7 +4,8 @@ Pale sand between towers of grey rock. A stone path runs above the sand from cav
 
 **Shape.** Three levels: sand at 0, the stone path 48 above it, a plateau nobody reaches another 48 above that.
 
-**Look out for.** All cliffs are upright, flat on top and equally high. The arch is flat on top and level with the plateau. The sand goes on below the path’s edges.
+**Look out for.** All cliffs are upright, flat on top and equally high, each rock a closed body; the pillars in the sand stand alone. Where one walks north of a rock its back is a slope from the line where one stops, elsewhere it is upright.
+The arch is flat on top and level with the plateau. The sand goes on below the path’s edges. The dry weeds stand up; pebbles, skulls and ribs lie on the sand.
 
 <!-- facts: written from room.json by tools/renderer/rooms/pages.mts -->
 | | |

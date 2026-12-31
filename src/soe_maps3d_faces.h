@@ -34,6 +34,10 @@ void M3dFacesModel(const M3dWorld *w, M3dModel *m, int texture);
 void M3dBladesModel(const M3dWorld *w, M3dModel *m, int texture);
 int M3dFaceBlade(const M3dWorld *w, int x, int y, int dot);
 int M3dFaceSedge(const M3dWorld *w, int cell);      /* blades stand on this cell */
+/* Without depth (w->flat) they are not drawn: the game's own picture is there. But the light has to know where they stand, or every rock keeps only what the sheets say of it, and the
+ * strips between its lifted top and the drawn rim are dark steps of four dots. `paint`: the texture M3dFacesPaint has painted. `made`: another number
+ * whenever they were built anew. NULL: nothing to add. */
+const M3dModel *M3dFacesFlat(const M3dWorld *w, const M3dTexture *paint, int *made);
 /* `how` of the face a triangle belongs to, counted from the mesh's first. */
 int M3dFacesHow(int triangle);
 /* What a face of the room itself is painted from stays when the thing before it goes: 1 BG1, 2 BG2, per cell. */

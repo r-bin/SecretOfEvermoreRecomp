@@ -105,6 +105,7 @@ the tiles this room has in such a place, and the room is measured again. So heig
    **What touches the thing on both sides goes on behind it** (`Behind`): a thicket, a cliff, a wall, down to a straight line between the two places where it ends beside the thing (owner, 2026-12-30: the leaves behind the hut of `0x33` are not part of the hut). Ground one could walk on behind it stays ground.
 3. **Which tile:** of that kind the one that lies beside such neighbours elsewhere in the room, nearest first, from the border inwards; the more often it was laid already, the less (one flower stood there six times). A herb or a skull painted together with its ground gets the floor its own dots agree with.
 4. **The floors keep their heights.** A line that names a floor, a slope or a cliff holds although a thing stands on its point; a line that names the thing itself (how high its porch is) does not.
+   **On a path or a rock that a room's description lifts off the net** the new ground is up there too (`M3dBareUp`): like the lifted ground beside it, if it lies no higher or lower than a path would climb. Before, the cell fell to the net, 64 below the climb of `0x65`: black squares where pebbles had lain.
 
 A place that comes out wrong has, nearly always, a graphic with wrong words beside it. Only where nothing of the room fits is there a grey plug. `review.mts` measures all of it (rule `bare`, [reviewing.md](../3d/reviewing.md)).
 

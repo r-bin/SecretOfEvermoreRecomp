@@ -219,8 +219,15 @@ export function floating(b: Body, leaves: Leaves = () => false): Finding[] {
     const ground = see(b, above(HALF), gw, gh, k => k !== 1 && k !== 3 && k !== 5);
     // Blades stand on a mat, and that is BG1: grass over water.
     const blades = ofBlades(b), mat = b.meshOf.some((_, t) => blades(t)) ? see(b, above(HALF), gw, gh, k => k !== 3 && k !== 5) : ground;
-    const loose = (i: number): boolean => { const t = s.tri[i]; return t >= 0 && [1, 3, 5].includes(b.meshOf[t]) && low[i] > 2; }, seen = new Uint8Array(w * h);
+    // Water lies up to 24 below the floor (the swamp: 16), and what stands in it has its foot there, not at 0. Deeper is a pit or a shaft: what hangs on its wall is no plant.
+    const under = (i: number): number => { const at = Math.floor((Math.floor(i / w) + 0.5 + low[i]) / HALF) * gw + Math.floor(i % w / HALF); return mat.tri[at] >= 0 ? 8192 - mat.far[at] : NaN; };
+    const loose = (i: number): boolean => { const t = s.tri[i], g = under(i); return t >= 0 && [1, 3, 5].includes(b.meshOf[t]) && low[i] > (g < 0 && g >= -24 ? g : 0) + 2; }, seen = new Uint8Array(w * h);
     type Piece = { x0: number; y0: number; x1: number; y1: number; z0: number; z1: number; dots: number; gap: number; from: number; to: number; roof: number; pieces: number };
+    const floor = (e: Piece): boolean => {
+        for (let y = Math.max(0, Math.floor(e.y0 / NODE) - 4); y < Math.min(b.map.h, Math.ceil(e.y1 / NODE) + 4); y++) for (let x = Math.max(0, Math.floor(e.x0 / NODE) - 4); x < Math.min(b.map.w, Math.ceil(e.x1 / NODE) + 4); x++)
+            if (b.map.walk[y * b.map.w + x] && Math.abs(b.map.level[y * b.map.w + x] - e.from) <= 2) return true;
+        return false;
+    };
     const found: Piece[] = [], stand: Piece[] = [];
     for (let start = 0; start < seen.length; start++) {
         if (seen[start] || !loose(start)) continue;
@@ -245,6 +252,7 @@ export function floating(b: Body, leaves: Leaves = () => false): Finding[] {
         }
         e.dots = todo.length;
         if (e.dots < 10 || !feet) continue;
+        if (e.to - e.from < 3 && floor(e)) continue;      // the path below a bridge, seen between its planks: it lies as high as where one walks on beside it
         if (todo.filter(i => leaves(i % w, Math.floor(i / w))).length * 2 > todo.length) { stand.push(e); continue; }       // a frond over its own bed: it bows out of it
         if (e.gap < 5 || held >= rim * 0.12) stand.push(e); else found.push(e);
     }

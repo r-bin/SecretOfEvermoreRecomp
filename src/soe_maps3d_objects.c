@@ -88,8 +88,8 @@ void M3dShutToo(const M3dWorld *w, uint8_t *news)
     }
 }
 
-/* Somebody walks here now, and an object has changed the place: what stood here is gone. */
-int M3dCleared(const M3dWorld *w, int node) { return w->walk[node] && w->changed[(node / w->nodes_w >> 2) * w->cells_w + (node % w->nodes_w >> 2)]; }
+/* Somebody walks here now, and an object has changed the place: what stood here is gone. A herb that is hidden leaves the path it lay on as high as it was. */
+int M3dCleared(const M3dWorld *w, int node) { return w->walk[node] && w->changed[(node / w->nodes_w >> 2) * w->cells_w + (node % w->nodes_w >> 2)] && !M3dBareUp(w, node); }
 
 /* A shape says how high the wall is that stood here. */
 void M3dClearShape(M3dWorld *w)

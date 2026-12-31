@@ -4,7 +4,8 @@ Dark mud with brown paths, bones and thin plants, below a plateau of grey rock. 
 
 **Shape.** The mud is one level, the plateau 48 above it, a higher rock behind that along the north.
 
-**Look out for.** The insect stands out from the map; its legs are hollow. Cliffs are upright and equally high. Every thicket and bone is one thing on the ground.
+**Look out for.** The insect stands out from the map; its legs are hollow. Cliffs are upright and equally high, each rock a closed body. Every thicket and bone is one thing on the ground.
+Below the insect’s head nobody painted where the plateau ends: it goes on straight there.
 
 <!-- facts: written from room.json by tools/renderer/rooms/pages.mts -->
 | | |

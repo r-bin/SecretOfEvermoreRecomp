@@ -59,9 +59,9 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 | `0x25` | The village | 13 / 32; cliffs even canopy | no, 2 / 3 | 12-30 | – | **12-31:** the ledge at 540..700,430..535 is a wall, dark rectangles above the rims are gone, palms stand by their trunks. Left: behind the western hut (280,380) the bank stands a tile too far south when huts are hidden |
 | `0x51` | Inside nine huts | 12 / 39; there | no, 2 / 2 | – | – | nine huts: straight northern front, black gap, slabs instead of a round wall |
 | `0x26` | A small clearing with three gourds | 0 / 1; canopy | no, 3 / 3 | – | – | leaves missing round the southern gourd, 96,208 |
-| `0x5B` | Where the jungle ends in sand | 3 / 6; cliffs carried | no, 3 / 4 | 12-30 | – | from 656,632 a corner of rock pokes through the leaves; two dark slivers in the pool, 785,426; words (C) |
-| `0x59` | The canyon with sand pits | 3 / 17; cliffs carried | no, 2 / 3 | 12-30 | – | the gourd at 33,365 leaves the picture when one stands at 60,330 (camera); rock tops told as widgets (C) |
-| `0x67` | The mire with the giant insect | 11 / 36; even carried | no, 3 / 4 | 12-30 | – | the giant insect’s flanks are torn into black bands and its bones mirror (C); below its opened flaps a floor in 2 places without head room |
+| `0x5B` | Where the jungle ends in sand | 3 / 6; cliffs carried | no, 3 / 4 | 12-31 | – | **repaired 2026-12-31:** the same for the rocks in the southeast; the northern cliff as before (it leans); 1,115 dots see through at the western edge in widescreen; waits for a fresh reviewer |
+| `0x59` | The canyon with sand pits | 3 / 17; cliffs carried | no, 2 / 3 | 12-31 | – | **repaired 2026-12-31:** every rock a closed body with a flat top and upright walls, pillars of their own, dry weeds stand, no blocky shadows without depth; left: pebbles beside two side walls lose a few dots, widgets hidden leaves a piece of rock paint on the sand at 496..528,384..416; waits for a fresh reviewer |
+| `0x67` | The mire with the giant insect | 11 / 36; even carried | no, 3 / 4 | 12-31 | – | **repaired 2026-12-31:** the same for its plateaus; dark specks beside the bug's head (1057..1062,140); waits for a fresh reviewer |
 | `0x16` | A field of bones above a chasm | 10 / 63; closed carried apart | no, 3 / 3 | 12-30 | – | hidden, claws and vertebrae should leave black (now they stay: grey plugs otherwise, with O5); the black shells beside the brown ground lean |
 | `0x17` | Bone galleries in three storeys | 3 / 8; apart | 8 to 9 of 10 (owner) | 12-30, all four points | – | the owner’s verdict; a dotted triangle of light in a spine’s shadow, 128..150,240..272 (C); 4060 of 4096 faces used |
 | `0x18` | The lair of the great insect | 0 / 2; round apart | no, 2 / 4 | 12-30 | – | hidden, grey scraps stay where the insect was (C); the light of the two holes is yellow-green, white in 2D (C) |
@@ -234,10 +234,11 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 - 2026-12-31, 01:46: side and southern walls like the northern one in: `0x3E` `0x3B` `0x3C` `0x3F` `0x1E` `0x3A` `0x08` `0x0C`. All wait for a fresh reviewer. `StripSides` was suspected of the smear in 23 other rooms: counted in all 127, it draws in `0x3B` only (three pieces of 2 to 11 rows), so those rooms need a look each.
 - 2026-12-31, 01:59: `0x27` works for a fresh reviewer. The desert's odd shadows are gone (`0x1B`), and painted shade on sand gives way to the real shadow in seven rooms (`clean` in the tile library). Swamp (`f16`) handed over, comes next.
 - 2026-12-31, 02:12: swamp in: `0x65` `0x66` `0x01`. The flowers of the swamp stood 16 below the grass they grow in (land drawn on both layers), so only their tips showed; and the last two rows and columns of every lit picture were a little darker since 2026-12-25: both gone.
+- 2026-12-31, 02:27: rocks in: `0x59` `0x5B` `0x67` (`rooms/plateaus.mts` builds them). With Depth *None* the light knows faces too, in every room. `node tools/renderer/ledges.mts` measures strips nobody reaches before a southern wall: 27,692 dots in all rooms, 23,000 of them in three halls on purpose; outdoors `0x06` `0x65` `0x6C` `0x3B` `0x0A` are left. A flyer throws one shadow.
 
 ## Next
 
-1. Under way (each hands over `out/renderer/polish/f<n>-hand.md`): rocks `0x59` `0x5B` `0x67`; act 2 `0x1C` `0x07` `0x05`, `0x2F` `0x04`, `0x68` `0x4F`; the same
+1. Under way (each hands over `out/renderer/polish/f<n>-hand.md`): act 2 `0x1C` `0x07` `0x05`, `0x2F` `0x04`, `0x68` `0x4F`; `0x0B` `0x4C` `0x06` `0x1D` `0x26`; a reviewer in `0x65` `0x66` `0x01` `0x3E` `0x3B` `0x3C`; the same
    side and southern walls for the caves `0x2E` `0x30` `0x64` and every room whose side walls lean or smear.
 2. Repairs in C, one after the other where they share a file: the launch ring as a cylinder with a hollow; painted shade under a thing that has a real one; `0x34`’s baked dark, the bank behind the western hut of `0x25`; then what is left of `0x18` `0x41` `0x5A` `0x16`.
 3. Fresh reviewers for what was repaired, then act 2 on, by the reports in `out/renderer/polish/<room>.md`.

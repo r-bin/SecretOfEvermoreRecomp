@@ -12,14 +12,16 @@
 enum { kMaxPlants = 512, kMaxMasks = 250, kMost = 3 /* tiles one way */, kStep = 4, kEnds = kMost * 16 / kStep + 1, kEarth = 9 /* in the palette of the leaves they come first, earth and petals from here on */ };
 
 /* `is`: the tiles of each row; one of them, at (ax, ay), says that it is this plant. `gaps`: dots from this colour on lie between its leaves and stay below.
- * It stands on the row `foot` and rises by `rise`. `round`: only what lies in an ellipse is its own, for the leaves behind it have the same colours. */
-typedef struct Kind { uint8_t layer, cols, rows, ax, ay, gaps, round; float foot, rise; uint32_t is[kMost][6]; } Kind;
+ * It stands on the row `foot` and rises by `rise`. `round`: only what lies in an ellipse is its own, for the leaves behind it have the same colours. `stiff`: dry
+ * stalks, that do not bow: an upright cutout whose head leans a little towards us. */
+typedef struct Kind { uint8_t layer, cols, rows, ax, ay, gaps, round; float foot, rise; uint32_t is[kMost][6]; uint8_t stiff; } Kind;
 static const Kind kKinds[] = {
     { 1, 3, 3, 1, 0, 6, 1, 46, 24, { { 0x88014E26, 0xA8A9E7C2, 0x21FDF2B2 }, { 0xCAFF7658, 0xE1D72FCE, 0x6A2CE012 }, { 0x16A96E18, 0xFE8F4980, 0x58F9A207, 0x12D7B9DB, 0x7EBCB475, 0x5B5629E1 } } },     /* the crown of a great fern */
     { 1, 2, 2, 0, 0, 5, 1, 31, 15, { { 0x170F51D7, 0xA9F3F9F1 }, { 0x9EF1F580, 0x044231F8 } } },                                    /* a fan of light leaves */
     { 1, 2, 2, 0, 1, kEarth, 1, 30, 17, { { 0x2858B2B9, 0x57086AEA, 0xBD4E2FE2, 0x2818F0E5 }, { 0x92A5A29D, 0xFDD3ABAB } } },       /* the dark fern */
     { 0, 2, 2, 0, 0, 16, 0, 31, 20, { { 0x150AE03C, 0x6A03649E }, { 0x8B739D13, 0x5978104B } } },                                   /* a bush of broad leaves */
-    { 0, 1, 2, 0, 0, 16, 0, 31, 26, { { 0x575090D4 }, { 0xD10237DA } } } };                                                         /* a weed two tiles high */
+    { 0, 1, 2, 0, 0, 16, 0, 31, 26, { { 0x575090D4 }, { 0xD10237DA } } },                                                           /* a weed two tiles high */
+    { 0, 2, 2, 0, 1, 16, 0, 31, 34, { { 0x2B04349A, 0xE5DFB024 }, { 0x8F435640, 0x976A782F } }, 1 } };                              /* a dry weed: a few stalks with a head of seeds */
 enum { kKindsN = sizeof kKinds / sizeof *kKinds, kInFront = kKindsN, kInGround, kOnEarth };
 /* Weeds, a tile each: alone on the front layer, painted into the ground, or into a piece of earth on the front layer. */
 static const Kind kWeed[3] = { { 0, 1, 1, 0, 0, 16, 0, 15, 13, { { 0 } } }, { 1, 1, 1, 0, 0, kEarth, 0, 15, 13, { { 0 } } }, { 0, 1, 1, 0, 0, kEarth, 0, 15, 13, { { 0 } } } };
@@ -197,7 +199,7 @@ int M3dPlantDot(int cell, int x, int y)
     return s_mask[m].body[y & 15] >> (15 - (x & 15)) & 1 ? KindOf(s_mask[m].kind)->layer + 1 : 0;
 }
 
-int M3dPlantShades(int cell) { return s_cells && s_at[cell] && s_mask[s_at[cell] - 1].kind < kKindsN; }
+int M3dPlantShades(int cell) { return s_cells && s_at[cell] && s_mask[s_at[cell] - 1].kind < kKindsN && !kKinds[s_mask[s_at[cell] - 1].kind].stiff; }
 
 int M3dWeedAt(int cell) { return s_cells && s_at[cell] && s_mask[s_at[cell] - 1].kind > kInFront; }
 
@@ -212,7 +214,19 @@ static float Lift(const Plant *p, int i, int j)
 {
     const Kind *k = KindOf(p->kind);
     const float t = fmaxf(0, 1 - (float)(j * kStep) / k->foot), a = (float)(i * kStep) / ((float)k->cols * 8) - 1;
+    if (k->stiff) return 0.5f + p->rise * t;
     return 1.5f + p->rise * t * (2 - t) * (1 - 0.15f * a * a);
+}
+
+/* Is there enough of it round one of its corners to keep light off? Between dry stalks it goes through. */
+static int Dots(const M3dWorld *w, const Plant *p, int i, int j)
+{
+    int n = 0;
+    for (int q = 0; q < kStep * kStep; q++) {
+        const int x = p->x + i * kStep + q % kStep - kStep / 2, y = p->y + j * kStep + q / kStep - kStep / 2;
+        n += y >= p->y && M3dPlantDot(y / 16 * w->cells_w + x / 16, x & 15, y & 15);
+    }
+    return n * 4 >= kStep * kStep;
 }
 
 void M3dPlantsStand(M3dWorld *w)
@@ -226,12 +240,13 @@ void M3dPlantsStand(M3dWorld *w)
             const int x = (p->x + i * kStep) / kM3dNode, y = (p->y + j * kStep) / kM3dNode;
             top = fmaxf(top, p->ground[j][i] = w->low[(y < w->nodes_h ? y : w->nodes_h - 1) * gw + (x < gw ? x : gw - 1)]);
         }
+        for (int i = 0; k->stiff && i < kEnds * kEnds; i++) p->ground[i / kEnds][i % kEnds] = p->ground[down - 1][across / 2];      /* it stands on its foot alone */
         p->rise = k->rise;
         if (w->apart) p->rise = fmaxf(0, fminf(p->rise, w->high[p->y / kM3dNode * gw + p->x / kM3dNode] - 3 - top));      /* below the sheet of leaves over such a room */
         for (int j = 0; j < down; j++) for (int i = 1; i < across; i++) {
             const float h = p->ground[j][i] + Lift(p, i, j) - 1;
             const int z = (int)((float)(p->y + j * kStep) + h) / kM3dNode, x = p->x / kM3dNode + i;
-            if (z < 0 || z >= w->nodes_h || x >= gw) continue;
+            if (z < 0 || z >= w->nodes_h || x >= gw || (k->stiff && !Dots(w, p, i, j))) continue;
             w->top[z * gw + x] = fmaxf(w->top[z * gw + x], h), w->top_down[z * gw + x] = fmaxf(w->top_down[z * gw + x], h), w->tallest = fmaxf(w->tallest, h);
         }
     }

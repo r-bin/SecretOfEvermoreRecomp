@@ -25,14 +25,14 @@ A **face** is one piece of a real model: four corners in space, and the place of
 | `0x1D` the ring | four round pillars; the burning trench: near fence, a curtain of flames along its middle, far fence, brick wall ([light.md](light.md)); a flat stand in the south and a ramp in the north from which only the heads rise; the covered booths among them as pavilions, with a hipped roof, a frayed rim, posts, and the people on a floor cut into the ramp |
 | `0x1E` the holding room | all of it but the northern door: walls, bench, table, statues, jars, the step in the south, the hidden way with a top over it |
 | `0x19` the chess board | both railings of the western bridge |
-| `0x59` the canyon | every cliff, every rim, every side and the arch: see [Cliffs](#cliffs) |
+| `0x59` the canyon | every rock as a closed body: top, rim, walls, back, and the arch: see [Closed bodies](#closed-bodies-on-a-ground-plan) |
 | `0x52` the volcano's top | the mountain round the pot as one `relief`: back wall, flanks, teeth, and the cells it hides painted with lava and rock |
-| `0x5B` the jungle's edge | plateau 96, ledge 48, and the path that climbs to it from both ends |
+| `0x5B` the jungle's edge | in the north plateau 96, ledge 48, and the path that climbs to it from both ends ([Cliffs](#cliffs)); in the south-east the canyon's rocks as closed bodies |
 | `0x25` the village | its earth banks, also the pieces hidden behind the huts; everything else stays with the general rules ([Described in part](#described-in-part)) |
 | `0x65` `0x66` `0x01` the swamp | the banks below the grass, the sedge on them ([Blades](#blades)), planks and posts of the bridges, and in `0x65` the four hollow stumps with their ring of planks and round roots |
-| `0x67` Bugmuck | the same for its plateaus; the bug, the tar and the mud stay with their own rules ([giants.md](giants.md)) |
 | `0x1B` the endless desert | the temples in the north; the oasis: its pool is a box of stone with a box cut out of it for the water, its palm a trunk and seven leaves ([Palms](props.md#palms)). Both go round with the ground ([Endless ground](world.md#endless-ground)) |
 | `0x27` the bone yard | the pits as holes, the great skull as a body of [two nets](#a-body-from-one-drawing), every bone that lies about |
+| `0x67` Bugmuck | its plateaus as closed bodies; the bug, the tar and the mud stay with their own rules ([giants.md](giants.md)) |
 
 ## How a face is said
 
@@ -142,6 +142,23 @@ A river behind a rock: let `floors` name water for the cells under its northern 
 A cliff that begins and ends on what looks like one floor has two levels all the same: the step between them runs north and south, where nobody can see it (`0x67` at 270,65).
 Before building, colour the levels over the drawing and look: a wrong level shows at once.
 
+### Closed bodies on a ground plan
+
+**Why.** `cliffs.mts` follows the paint dot by dot, and a cliff's painted foot is no straight line: walls leaned by 5 to 15 degrees, corners stood open, a pillar was taken for a piece of the wall behind it, and the northern side was a row of single tiles with holes. The owner (2026-12-30): walls
+"90ish°", "a raised plateau, not holes". So here the drawing only says where a rock stands; the rock itself is calculated. `out/renderer/rooms/plateaus.mts` (`bodies`, on one machine only like all tracings) does it for `0x59` `0x5B` `0x67`:
+
+1. **The ground plan.** Each top, moved south by its height, is an area on the ground. Below its southern rim that is the foot of the drawn cliff. Its outline becomes a loop of straight pieces, corners shared. A pillar has a loop of its own, also where the drawing lets it touch a wall.
+2. **Walls stand on the loop,** 90 degrees, from the lower level to the top. A piece that faces south shows the drawn cliff, laid on from the rim down (`takes`); east and west get the room's own stone (`west`, `east`, `dark`), a piece of cliff with nothing else in it: look at that rectangle, for a leg of the bug in it stood in every eastern wall.
+3. **The back** is a slope from the line where one is stopped ([terraces.md](terraces.md#behind-a-rim)), or upright where nobody comes.
+4. **The rim** is a ring of the top, 12 wide, with the drawing's own paint, and closes the corner with the wall. Inside it the top is the lifted sheet.
+5. **The ground goes on below:** the net under a rock lies on the lower level, `clean` cells give it the paint of the ground at its foot. Never lend a cell from beyond the drawing (`drawn`): black.
+6. **People first** (`stand`). What is said later wins, so stairs and ways over something come after the bodies' own floors: before them one walked level over the first steps and dropped 20.
+
+- **One sheet or two.** A sheet's corner is the mean of its four nodes. With two sheets the top tears off the ground at the rim, and nothing shows. In a room under leaves (`apart`) there is only one: it climbs over four dots on both sides of every step, and in the plane of the slope it came through as spikes. There the rim is 20 wide and the net below it 5 lower.
+- **Something before the rock** (`thing`: the bug's legs, a gourd, bones) keeps its own dots. The rock behind it is read from BG2 (`layers` `"2"`), but only where BG2 has rock there (`lower`): else the mud behind the rock lay on its top as a dark plate. The outline is parted where the thing begins, so that only that piece is read so.
+- **Stones at a foot** stay on the ground, but the wall takes the ragged dots of its own outline along, up to 8: a pebble that touches a wall sideways loses that much.
+- **Count, do not guess:** the answer names tops without a piece, stray dots, walls, sides, slopes. The skeleton view should say `48 90` on every wall. `0x59` 2008 faces and 1159 `gone`, `0x67` 1114 and 768, `0x5B` 556 and 495.
+
 ### Described in part
 
 **Why.** The village `0x25` has huts, palms and bushes, all made by general rules, and banks of earth that these rules draw as slopes. A room that is described loses the rules: one would have to write down every hut.
@@ -237,11 +254,11 @@ the drawing's shade between two blades stood up with them.
 - **`void` hides a sheet only when it is deep** (`h` -250).
 - **Strips whose rows do not meet:** where a coping ends on a crown both need a corner there, or a black triangle stays open.
 - **Flat mode shows none of it:** with Depth *None* no face is drawn and no dot is taken, the picture is the game's. The sheet still had the slope it has below the faces, and where the two layers cross on it, dark bars lay on level grass (`0x66` at
-  310,235). So there it lies level wherever a face covers it (`M3dFaceCovers`): along the line of sight that is the same picture.
+  310,235). So there it lies level wherever a face covers it (`M3dFaceCovers`): along the line of sight that is the same picture. The light still knows the faces ([light.md](light.md), "Without 3D").
 
 ## Limits
 
 12288 faces a room, 24 of them with `bars`; paint 512 pixels wide, 2048 rows together. More of either is an error of `shapes.mts`. The tall paint is packed first, and paint within other paint is not kept twice
 (before, a room that was too full lost its last faces without a word). No measurable cost where a room has none; the ship, with 322,
 takes 3.2 ms a frame, the street 2.6, the mansion 2.5 (3x, one game at a time, 2026-12-26). The court `0x5D` with 439 takes 3.3, the yard of `0x62` with 318 takes 2.6.
-The canyon `0x59` with 3,600 takes 4.5. The swamp `0x65` has 9,700, most of them rows of blades, which are only drawn: 5 to 10 % more work a frame than before them (instructions counted, 2026-12-31).
+The canyon `0x59` had 3,600 and took 4.5; as closed bodies it has 3,167 with the `gone`. The swamp `0x65` has 9,700, most of them rows of blades, which are only drawn: 5 to 10 % more work a frame than before them (instructions counted, 2026-12-31).

@@ -114,7 +114,27 @@ where it is. In a room told by colour nothing of the rock is an animal, whatever
 ## Bare rock
 
 Grey rock on both layers, where neither walking nor a wall's colour of its own tells the plateau from its front: `0x59`, `0x5A`, `0x67` and the temple of `0x69`, whose moss keeps these rules. Its tops and cliffs are read off the paint and built from faces,
-see [faces.md](faces.md#cliffs). The rule of the first days (`soe_maps3d_stone.c`, light and dark nodes of 4 dots) is gone.
+see [faces.md](faces.md#cliffs); in `0x59` `0x67` and the south-east of `0x5B` as [closed bodies on a ground plan](faces.md#closed-bodies-on-a-ground-plan). The rule of the first days (`soe_maps3d_stone.c`, light and dark nodes of 4 dots) is gone.
+
+## Behind a rim
+
+**Why.** The owner (2026-12-30): walking up, one does not stop where one sees the rock begin, "in most rooms". The game draws a rock south of the way so that its rim lies right behind him. In space the rim stands 48 high, and near the lower edge of the
+picture one looks down steeper than the 45 degrees it was drawn for: behind an upright back a strip of ground opens that nobody can reach, 10 to 17 rows of it.
+
+**The rule: the back is a slope**, from the line where he stops up to the rim, 45 degrees at most. It lies in the line of sight of the drawing, so the flat picture does not change, and it is painted with the rock's own top. Upright is a back only where nobody ever stands behind it.
+The slopes of the general rules have always done this: the sheet climbs from the last free node to the rim. The strips were where a rock had been built from faces with an upright back.
+
+| `node tools/renderer/ledges.mts` | strips in the south, before | after | walls in the north that begin late, after |
+|---|---|---|---|
+| `0x59` | 2460 of 3524 pixels | 228 of 3172 | 300 of 2704 (was 244) |
+| `0x5B` | 420 of 1592 | 32 of 1600 | 236 of 1392 (was 236) |
+| `0x67` | 384 of 2156 | 248 of 2024 | 148 of 2180 (was 136) |
+| all 126 rooms | 30448 of 139844 | 27692 | 14264 of 136000 (was 14196) |
+
+It counts, for every place where the way ends at something higher, the rows of ground too much one sees with him at the lower edge of the picture, the farthest the camera leaves him (more than 4 rows are a fault); and the walls north of him that begin more than 16 rows after the line where he stops.
+
+**Not indoors.** 23,000 of what is left are halls (`0x12` `0x79` `0x48` first): the inner side of the southern wall. A room is a box (owner), and as a slope that wall would lean into it. What one sees there is floor before a wall, as in any room one looks into from above.
+Left outdoors: `0x06` (its pyramid), `0x65`, `0x6C`, `0x3B`, `0x0A` (walls of houses and stalls).
 
 ## Grass one can cut
 
@@ -141,4 +161,4 @@ room's list of cell kinds, where those of the grass come first. Rooms: `0x05` `0
 
 - `0x25` (2026-12-29): four-tier layout (`0` / `32` / `48` / `80`) with horizontal ramp H1 (`kRoughRampWest 628,512,680,600,32`), pure-BG2 dirt swatch `[596,462,24,28]`, smoothed V1 ramp nodes (`0` V1 steps), per-side non-inversion quad check, second upper-plateau BFS clamped to `<= 80` (`0` tears), and `w->meant` bit `64` darkening hidden non-walkable BG2 beneath lifted canopy. Minor follow-ups: bright vanilla BG2 rim leaves at the south-east border (tour panel 7) and sharp `0 <-> 32` cliff lip at `570,542`.
 - `0x07`: a thin dark hook on the sand at 390,390 and short ones at the bank; the rope sags a little beside the tuft at 345,48.
-- `0x59` and `0x67` are in [judged.md](../3d/judged.md).
+- `0x59` and `0x67` are in [judged.md](../3d/judged.md) and on their pages in [rooms/](../3d/rooms/README.md).

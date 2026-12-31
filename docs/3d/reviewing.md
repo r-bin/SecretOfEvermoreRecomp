@@ -24,6 +24,7 @@ the lab's states; with `EVERSCRIPT` set to a checkout with a door graph it knows
 | `review.mts show <room> whole` | the room from eight sides. **Look at this first:** what is a box, and what only looks like one, is plain at once |
 | `review.mts show <room> <n ...>` or `x,y,w,h` | finding n: the game's picture, the view of somebody who stands there, four sides |
 | `review.mts show <room> <x,y,w,h> --objects 12=1` | a place before and after object 12 goes into state 1: the broken wall, the open gate, the bridge that came down |
+| `ledges.mts [room ...]` | where one stops before a rock and still sees ground beyond the line, and where a wall begins later than one stops ([terraces.md](../renderer/terraces.md#behind-a-rim)) |
 | `objects.mts <room>`, `objects.mts check <room>` | what can change in a room, from the ROM; then each state in the running game ([objects.md](objects.md)) |
 | `tunnels.mts <room>` | where one walks over somebody or below something, and whether the body carries both ([tunnels.md](tunnels.md)) |
 | `tiles.mts <room>@<x>,<y>,<w>,<h>` | what each drawing there is, and how it has to stand ([tiles/](tiles/README.md)) |
@@ -60,7 +61,7 @@ A broken rule weighs as much as an A: it is about the room, a finding about a sp
 | What should be a cuboid: palace, house, wagon, crate, wall, podium? | `crooked` (a wall in crumbs), `lean` (an even slope) | `show whole`: does each building look like one from the southeast *and* the west? A wedge that is even is only found by eye |
 | Indoors: a hollow box cut into stone, two heights and nothing between? | `middle`, `south` | what stands between is furniture, or a fault |
 | Is the floor level, all of it the same? | `floor`, `way` (it jumps under who walks) | stairs, galleries and pits are exceptions; name them |
-| Does something hang in the air? | `float`: dot by dot, is there ground under its foot. A frond that bows out of its own thicket is none, and what [tiles/](tiles/README.md) calls a thicket is no rock and no wall: it is left out of `crooked` and `middle` too | a crown has a trunk, a lamp a wall, a bridge two ends |
+| Does something hang in the air? | `float`: dot by dot, is there ground under its foot. A frond that bows out of its own thicket is none, and what [tiles/](tiles/README.md) calls a thicket is no rock and no wall: it is left out of `crooked` and `middle` too. What stands in water has its foot on the water; a path seen between the planks of a bridge is floor | a crown has a trunk, a lamp a wall, a bridge two ends |
 | Should this have a body? | `flat` (one cannot walk there, and it lies in the floor), `card` (large, alone, thin as paper) | a throne, a statue, a machine: yes. People and animals: no, they are flat on purpose |
 | Is it still the game's picture? | `gone` (other colour or missing), `covered` | the 2D picture beside it: same mood, same things, nothing invented |
 | Does it hold from every side? | `smear` (paint drawn out), `hole` | the four sides: shards, fans, streaks, needles |

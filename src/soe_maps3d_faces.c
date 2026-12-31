@@ -464,11 +464,10 @@ void M3dBladesModel(const M3dWorld *w, M3dModel *m, int texture)
     m->now = kM3dUnsaid;
 }
 
-void M3dFacesModel(const M3dWorld *w, M3dModel *m, int texture)
+static void Model(const M3dWorld *w, M3dModel *m, int texture)
 {
     enum { kMostCuts = 256 };
     static const float kMargin = 48, kFar = 400, kEdge = 0.04f, kDim = 0.62f;        /* kFar: a far country below a balcony is drawn small, much more of it fits into the picture */
-    if (w->flat || !s.faces) return;
     M3dBeginMesh(m, texture, 0);
     m->mesh[m->meshes - 1].lit = 1;
     const int first = m->vertices;
@@ -509,6 +508,27 @@ void M3dFacesModel(const M3dWorld *w, M3dModel *m, int texture)
             }
     }
     m->now = kM3dUnsaid;
+}
+
+void M3dFacesModel(const M3dWorld *w, M3dModel *m, int texture)
+{
+    if (!w->flat && s.faces) Model(w, m, texture);
+}
+
+const M3dModel *M3dFacesFlat(const M3dWorld *w, const M3dTexture *paint, int *made)
+{
+    static M3dModel m;
+    static struct { int room, measured, x, y, w, h; } was = { .room = -1 };
+    static int times;
+    if (!w->flat || !s.faces || !paint->argb || paint->h < s.tall) return NULL;
+    if (was.room != w->room || was.measured != w->measured || was.x != w->x || was.y != w->y || was.w != w->view_w || was.h != w->view_h) {
+        was.room = w->room, was.measured = w->measured, was.x = w->x, was.y = w->y, was.w = w->view_w, was.h = w->view_h;
+        m.vertices = m.meshes = m.named = 0, m.failed = 0;
+        Model(w, &m, 0), times++;
+    }
+    *made = times;
+    m.texture[0] = *paint;      /* lent: m.textures stays 0, so nobody frees it */
+    return m.failed || !m.vertices ? NULL : &m;
 }
 
 int M3dFacesHow(int triangle)

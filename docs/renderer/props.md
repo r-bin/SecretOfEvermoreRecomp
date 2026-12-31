@@ -106,6 +106,8 @@ a fan of light leaves 15.
 - **What is below it** is a whole tile: the one that shows nothing but leaves and is most frequent near it (`Near`), at three quarters of its brightness below the big ones, for they stand in their own shade. Dots drawn out of the tile's own rows were the stripes under flowers.
 - **A weed** is one tile (`kWeeds`): alone on BG1, painted into BG2's ground, or painted on BG1 together with a piece of earth, which stays. It is no wall, also where the game shuts a way
   with it: the earth it is on stays level (after the raptors in `0x5C` one weed at the exit had become a wedge 70 pixels high).
+- **Dry weed** (`stiff`, 2026-12-30): the dry stalks of the desert's rocks, two by two tiles on BG1 (`0x59` `0x67`). It has no leaves that bow: an upright cutout, its head 3 pixels towards us, on the ground of its foot. Only where enough of its dots are does it keep light off, or a stalk threw the shadow of a board.
+  Not yet so: the great tussock of `0x06` and `0x2F` (eight tiles), the cattails of the swamp, the thorn thickets (`0x67` has its own cards).
 - They stand on the highest ground below them, keep light off like a body, and stay below a sheet of leaves over the room.
 - They are decoration, or a widget where they block the way: hidden (keys 3 and 4) they leave whole leaves or plain earth.
 

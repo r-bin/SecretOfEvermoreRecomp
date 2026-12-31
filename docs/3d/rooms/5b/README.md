@@ -5,6 +5,7 @@ Paths between thickets in the west, open sand in the east. A long cliff closes t
 **Shape.** Flat ground, a ledge at 48, a plateau at 96.
 
 **Look out for.** The cliff is upright, flat on top and equally high, 3 tiles a level. Leaves lie on the plateau where it is high.
+The rocks in the south-east are the canyon’s (`0x59`), 48 and 96, two flat terraces; the drawing ends at 880, beyond it is black.
 
 <!-- facts: written from room.json by tools/renderer/rooms/pages.mts -->
 | | |

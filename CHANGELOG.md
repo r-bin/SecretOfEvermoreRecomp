@@ -27,6 +27,10 @@ One section per release, newest first; the release page shows it. `VERSION` name
   every arch (`0x4D`).
 - **3D maps: the swamp's grass and bridges.** Sedge grows in rows of blades round every islet instead of a dark cushion. Bridges join the land at both ends, their planks throw striped shadows that move with the sun, and one sees through their
   posts. The water below a bridge shows it from below, then whoever stands on it, in one piece. Stumps have round roots and a hollow top, and the flat second gourd is gone (`0x65` `0x66` `0x01`).
+- **3D maps: rocks are rocks.** In the canyon, at the jungle's edge and in the mire every rock is a closed body now: a flat top, walls of 90 degrees, a back, no gaps, and pillars that stand alone. Behind a rock the way ends where one sees the rock begin (`0x59` `0x5B` `0x67`).
+  Dry weeds stand up instead of lying on the ground.
+- **3D maps: no more blocky shadows with *Depth: None*.** The light knew only the tops of rocks and houses there, not their rims and walls, and threw stepped shadows round them (`0x59` and every room with modelled bodies).
+- **3D maps: hidden decoration leaves the path whole.** On raised paths a hidden pebble left a black square (`0x65`).
 - **3D maps: the desert's false shadows are gone.** A tuft of dry grass beside another one threw a shadow far away from itself (`0x1B`, `0x05`).
 - **3D maps: flowers underfoot, leaves overhead.** The tiny flowers in the moss of the jungle, the swamp and the dark wood stand over the grass, stir in the wind and give way to whoever walks through them; trodden on, they lie flat for ten seconds or so, and a trail stays behind.
   The roof of leaves hangs lower, so a clearing stays open where 2D shows it (`0x41`, `0x38`, `0x5B`).

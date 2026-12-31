@@ -1367,6 +1367,37 @@ static void BurnOut(int w, int h)
 /* How bright grey smoke is: as the room, darker where fires are its only light. */
 static float s_grey = 0.6f;
 
+/* The depth the light goes by. Where the picture is the game's own (w->flat) the faces are not in it, and here they are: for the room's own dots, whoever stands there keeps his.
+ * One measure for each dot of the game, taken anew only when the camera has moved or the room has changed. */
+static const float *LightDepth(const M3dCamera *camera, int w, int h)
+{
+    static float *deep, *faces;
+    static uint32_t *px;
+    static size_t size;
+    static struct { M3dCamera c; int w, h, made; } was;
+    const int n = s_drawn_scale, small_w = w / n, small_h = h / n;
+    int made = 0;
+    const M3dModel *m = s_shown == &s_world_model && s_world.flat && s_world.room == s_now.room ? M3dFacesFlat(&s_world, &s_world_model.texture[7], &made) : NULL;
+    const size_t dots = (size_t)w * (size_t)h;
+    if (!m || small_w * n != w || small_h * n != h) return s_depth;
+    if (dots > size) free(deep), free(faces), free(px), deep = malloc(dots * sizeof *deep), faces = malloc(dots * sizeof *faces), px = malloc(dots * sizeof *px), size = deep && faces && px ? dots : 0, was.made = 0;
+    if (size < dots) return s_depth;
+    M3dCamera c = *camera;
+    c.scale /= (float)n, c.half_w /= (float)n, c.half_h /= (float)n;
+    if (was.made != made || was.w != small_w || was.h != small_h || memcmp(&was.c, &c, sizeof c)) {
+        if (!M3dLookAt(m, &c, small_w, small_h)) return s_depth;
+        M3dDraw(0, 0, px, faces);
+        was.c = c, was.w = small_w, was.h = small_h, was.made = made;
+    }
+    for (int y = 0; y < h; y++) {
+        const float *own = s_depth + (size_t)y * (size_t)w, *face = faces + (size_t)(y / n) * (size_t)small_w;
+        const uint8_t *who = s_id + (size_t)y * (size_t)w;
+        float *to = deep + (size_t)y * (size_t)w;
+        for (int x = 0; x < small_w; x++, own += n, who += n, to += n) for (int k = 0; k < n; k++) to[k] = who[k] || own[k] < face[x] ? own[k] : face[x];
+    }
+    return deep;
+}
+
 static void LightUp(const M3dCamera *camera, int w, int h)
 {
     static M3dLighting l;
@@ -1422,7 +1453,7 @@ static void LightUp(const M3dCamera *camera, int w, int h)
         l.caster[l.casters++] = (M3dCaster){ o->x, high - lift + level, (float)o->y + level, i + 1, s_sprites.box[i + 1].x0, s_sprites.box[i + 1].y0,
                                              s_sprites.box[i + 1].x1, s_sprites.box[i + 1].y1, lift };
     }
-    M3dTrace(&l, s_window, s_depth, s_id, w, h, s_drawn_scale);
+    M3dTrace(&l, s_window, LightDepth(camera, w, h), s_id, w, h, s_drawn_scale);
 }
 
 static void DrawSmoke(const M3dCamera *camera, int w, int h)
