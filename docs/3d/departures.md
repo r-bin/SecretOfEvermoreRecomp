@@ -81,8 +81,7 @@ wished by the owner on 2026-12-30. Who adds something that 2D does not show writ
 | `0x2C` | The side walls stand in the northern wall's rock, 128 high; each corner that steps in stands some 30 rows further south | Replaced | jagged black is drawn there; at its own row the corner stood between the camera and whoever comes in at the door |
 | `0x55` `0x56` | The corner behind a crouching idol is open down to the floor | Replaced | drawn behind it, the wall runs through |
 | `0x56` | The flights go on below the southern wall's rim | Added | they end at the rim |
-| `0x58` | Behind each statue the lower tier steps back 24, at the two northern steps its front is 24 shorter; the sockets reach the wall | Replaced | the wall's side leans down beside the statue and cuts it off |
-| `0x58` | The side walls stand in two tiers with upright sides, torches 14 further out | Replaced | 2D shows leaning sides; owner: side walls look like the northern one |
+| `0x58` | The fronts stand upright and only the walls between them slant; the southern wall stands in one plane, its low ledges at the way out are gone | Replaced | in 2D every wall leans; owner: diagonal walls between the ones at 90° |
 | `0x59` `0x5B` `0x67` | Rock walls to the west and east are one upright face in the southern rock's paint, with plain ground at their foot | Replaced | a dark leaning strip is drawn there |
 | `0x59` | Stones behind a rock are whole; rock goes on behind the rim at 608..700,1200 and beside the sand's ends at 656,416, 624,544 and 624,768 | Added | half hidden by its rim |
 | `0x67` | The insect's horns and spikes stand upright on its head; sand goes on behind the rock's top at 48..96,160..192 | Replaced | drawn flat, as seen from above |

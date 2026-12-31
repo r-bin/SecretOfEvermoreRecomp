@@ -2,9 +2,9 @@
 
 A hall whose northern wall comes forward in three steps on either side of a golden altar, over which a red jewel with wings hangs. Six crouching statues with fire bowls for heads sit in the corners of the steps, seven carved slabs lie in the floor, an eighth in the way out.
 
-**Shape.** Two tiers of 48 all round, both upright, a ledge between them; the torches hang on the upper one. Each step is a corner of 90 degrees. The way out runs between walls in two tiers of 24.
+**Shape.** Two tiers of 48 all round, a ledge between them; the torches hang on the upper one. The fronts stand upright; the walls that join them, and the long ones at the sides, are slanting faces in their own light drawing, as the game draws them. The southern wall stands in one plane, open where the way out begins, which runs between walls in two tiers of 24.
 
-**Look out for.** Each statue is one flat piece on a low socket of its own; behind it the lower tier steps back 24, or half the statue would stand in the stone. The altar is 16 high, no idol. The jewel is a sprite: it hangs before the wall, and a wall 96 high at the lower tier's foot swallowed it.
+**Look out for.** Each statue is one flat piece on a low socket of its own; the slanting side beside it runs out at the front's foot, so a front is drawn as long as that foot, or a dark triangle stays open. The altar is 16 high, no idol. The jewel is a sprite: it hangs before the wall, and a wall 96 high at the lower tier's foot swallowed it.
 
 <!-- facts: written from room.json by tools/renderer/rooms/pages.mts -->
 | | |

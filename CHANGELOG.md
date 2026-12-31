@@ -10,6 +10,7 @@ One section per release, newest first; the release page shows it. `VERSION` name
   hole in the paving any more, its fountains are closed bowls, and its pools lie still. The side walls of both courts stand upright. A stone beast covers whoever stands behind it altogether (`0x4C`). Outside the pyramid every flight of stairs is one clean cut, and the
   cracks go into the stone (`0x06`).
 - **3D maps: Nobilia’s walls and the palace.** The slanting supports of the town’s walls are slim slabs of stone, the same in all ten rooms (`0x08` `0x0A` `0x0B` `0x1B` `0x3A` `0x4C` `0x4E` `0x62` `0x7B` `0x7C`). The palace’s upper storey stands flush on the lower one (`0x0B`).
+- **3D maps: the hall of the statues** (`0x58`): slanting walls join the upright ones, as the game draws them, and the southern wall is whole.
 - **3D maps: the lava caves behind the volcano** (`0x3C`): the southern walls begin where the way ends and no longer swallow the Boy, and a fine crack marks both ends of the hidden way.
 - **3D maps: the second act's coast.** The camp's river lies below its banks and has a bed when it is dry, carts and graves are bodies (`0x2F`); the bay lies below its shore (`0x04`); the way over the ravine is a level causeway (`0x4F`);
   the cliff beside the ship is as high as it is drawn, and its crates and barrels are whole (`0x68`). The river with the broken bridge lies deep between upright banks (`0x07`), the autumn undergrowth has real trees and a ravine
