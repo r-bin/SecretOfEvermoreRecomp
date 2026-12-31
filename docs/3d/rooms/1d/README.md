@@ -15,7 +15,7 @@ A round fighting ground of scorched earth inside a burning trench. The stands wi
   dark beam, the lord's box on the balcony, six tiny awnings far up. What lies above the beam is only seen in the opening.
 - East of the ring the map has other things. The 3D camera sees past that edge, so wall, trench, fire, ring and crowd go on straight there, 192 dots far, painted from the arena's straight middle; in the west 80 dots, where the picture fades to black.
 - The front rows of heads drift faster than the ring as the camera moves (the game shifts these rows). A picture taken with the camera in the corner does not show it.
-- A script raises a gate in the south trench and breaks the right pillar: `--objects 0=1,1=1` shows both. In state 2 the pillar is gone whole: rubble lies flat in the ring, and two iron spikes stand at the trench's rim.
+- A script raises a gate in the south trench and breaks the right pillar: `--objects 0=1,1=1` shows both. In state 1 a stump is left, drawn a cell lower on both layers and a body of its own in `arena.mts`. In state 2 the pillar is gone whole: rubble lies flat in the ring, and two iron spikes stand at the trench's rim.
 - Heads, booths and fences are decoration (key 3 hides them), flames and the gate widgets (key 4); the bricks and both stands must stay whole.
 - How it is built: `out/renderer/rooms/1d/arena.mts` (on one machine only) writes `shape.json`; each face there says its part.
 

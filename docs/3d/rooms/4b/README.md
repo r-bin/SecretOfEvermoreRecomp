@@ -12,6 +12,6 @@ Eight chambers of brown rock on one map, crossed by a river of dark blue water. 
 | Biome | [cave](../../biomes.md#cave); several, water, maze |
 | Walls end at | 96 |
 | Floors at | 0 |
-| Widgets | stone at 896,64 |
+| Widgets | clay jar at 912,64 |
 | Decoration | pebbles<br>shore |
 <!-- end of facts -->

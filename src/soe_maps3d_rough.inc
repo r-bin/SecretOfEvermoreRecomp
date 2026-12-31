@@ -154,12 +154,7 @@
 { 0x6D, kRoughBody, 188, 398, 228, 440, 40, 1 << 1 },   /* and the head */
 { 0x6D, kRoughHall, 0, 0, 0, 0, 176 },   /* a shaft in the rock: its walls stand all round. They were a cloth over black fog */
 { 0x6D, kRoughSide, 80, 128, 176, 208, 0 },   /* its sides are rock like this, not the daylight painted in the north */
-{ 0x6D, kRoughFlat, 0, 580, 100, 656, 0 },   /* black beyond the rim in the south */
-{ 0x6D, kRoughFlat, 100, 640, 176, 656, 0 },
-{ 0x6D, kRoughFlat, 160, 608, 272, 656, 0 },
-{ 0x6D, kRoughFlat, 240, 580, 272, 656, 0 },
-{ 0x6D, kRoughFlat, 272, 608, 416, 656, 0 },
-{ 0x6D, kRoughFlat, 324, 588, 416, 608, 0 },
+{ 0x6D, kRoughFlat, 352, 592, 416, 656, 0 },   /* the black in the corner: without a flat piece at 0 the program paints the water a fifth brighter */
 { 0x75, kRoughDrop, 128, 144, 144, 450, 96 },   /* the shaft below the stairs, in steps as they go down: north of them is the wall */
 { 0x75, kRoughDrop, 144, 160, 160, 450, 96 },
 { 0x75, kRoughDrop, 160, 176, 176, 450, 96 },

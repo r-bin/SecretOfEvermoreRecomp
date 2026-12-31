@@ -102,12 +102,23 @@ wished by the owner on 2026-12-30. Who adds something that 2D does not show writ
 | `0x07` | Single dots of land that swam on the water beside the banks | Left out | with the river lower they hung in the air |
 | `0x05` | Crowns are thick and closed behind, trunks have sides; below the crowns the leaves, the lawn and the paths go on, guessed from the room's own drawings | Added | trees were cards; nobody painted that ground |
 | `0x05` | The ravine has a near wall, a floor 112 down and black below the painted 80; the low rocks have a flat top, sides and a back | Added | a ravine has two sides; bodies |
-| `0x05` | Trees that the border cuts through go on past it, as in a mirror; gravel lies behind the two rocks at the ravine | Added | the drawing ends there; nobody drew what lies behind the rocks |
+| `0x05` | Trees that the border cuts through go on past it, as in a mirror (at the western border a round tree stands instead, a copy of the one at 491); gravel lies behind the two rocks at the ravine | Added | the drawing ends there; nobody drew what lies behind the rocks |
 | `0x05` | The stones floating over the ravine are opaque | Replaced | a face has no half transparency |
 | `0x65` | Lit grass where the game paints a bridge's shadow on the land | Replaced | the computed shadow is there instead, and moves with the sun |
 | `0x65` | Sedge and grass go on below the planks; the posts' arms reach up to the deck and their wood goes on below it | Added | from the side one looks below the deck; flat on the water the arms were a second drawing |
 | `0x65` `0x66` | Bank, grass and sedge go on past the side of the room, turned round as in a mirror | Added | a wide picture sees past that edge |
 | `0x01` | The end of one more islet past the eastern border, which the map holds and the game never shows | Left out | it hung in the water |
+| `0x1C` | Capitals and slabs of the balcony three quarters as wide as drawn, the shaft tapers up to them | Replaced | the lens draws what is high larger; at full width they covered the Boy |
+| `0x1C` | Dark floor goes on behind the wall beside the gate; the eastern tree's trunk goes down to the ground | Added | nobody painted what lies behind |
+| `0x05` | All crowns lean back 28 over 48 rows | Replaced | the lens: upright they were much wider than drawn |
+| `0x65` | The rock at both ends of the path ends in pieces of the path's own sedge | Added | there the drawing goes on into the thicket |
+| `0x07` | The western bank between 192 and 262 wears the southern coast's rock | Replaced | its own few dots brought the water's edge along as blue hairs |
+| `0x1D` | Past the western border the fire burns lower and lower, to nothing at -80 | Added | widescreen; the wall fades to black there and the fire ended in an upright line |
+| `0x6D` | The southern rim lies 48 high, and the rock rises to 176 in the black behind it | Replaced | owner: nobody is hidden where 2D shows him |
+| `0x6D` | The soft strips of rock along the side walls | Left out | the wall itself stands there, in the northern wall's paint |
+| `0x6D` | Black ground below the bars beside the southern rim and in the way out | Replaced | the drawing has no water there |
+| `0x4B` `0x6D` | Side walls stand up to 9 further out than drawn | Replaced | he is 18 wide, and nearer the wall hid him |
+| `0x4B` | The jar is a round body with plain earth below it; thin rocks have tops in the wall's rock | Added | nobody painted backs and tops |
 | Swamp | A bridge's shadow is stripes the light throws, not the painted band; the water shows the bridge from below | Changed | owner: shadows should be dynamic, and stripes |
 | Jungle, swamp, dark wood | The tiny flowers in the grass stir in the wind, make way and lie flat for a while when trodden on | Added | owner: decoration that answers |
 | Halls, huts, caves | Side walls and southern walls, with the paint of the wall one sees; black above the walls, up to the ceiling | Added | 2D never shows them; [halls.md](../renderer/halls.md) |
