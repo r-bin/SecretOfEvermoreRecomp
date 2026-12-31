@@ -4,7 +4,7 @@ A paved square with a raised platform in a moat. A great seated beast of stone l
 
 **Shape.** The square and the platform are level, the moat lies below them. The town wall in the east is a wall with buttresses.
 
-**Look out for.** The statue stands on a solid block. Trees are one thing, trunk and crown. Buttresses belong to the wall. The bridges over the moat have an underside.
+**Look out for.** The statue stands on a solid block. Trees are one thing, trunk and crown. Buttresses belong to the wall. The bridges over the moat have an underside. The town wall is drawn as a slanting strip because the camera looks down; it stands upright, and stone slabs lie on its top.
 
 <!-- facts: written from room.json by tools/renderer/rooms/pages.mts -->
 | | |

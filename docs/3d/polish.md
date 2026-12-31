@@ -74,11 +74,11 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 | `0x66` | Where the jungle ends in the swamp | 1 / 7; canopy | no, 2 / 4 | 12-30 | – | the shore lies at -12, the page names only 0; words and the thickets at the border (C) |
 | `0x65` | The swamp’s maze of paths | 1 / 9; carried there | no, 2 / 4 | 12-30 | – | the two great trees at the western edge lie flat; rock below high paths a third darker than 2D (C) |
 | `0x01` | Swamp: a hut on stilts and grass islets | 7 / 6; apart | no, 3 / 5 | 12-30 | – | the hut leans back (the program’s round body); the hump at 176,224 lower at its front edge than drawn |
-| `0x3C` | Caves of the volcano | 10 / 61; height | no, 2 / 5 | 12-30 | – | walls on all sides, 94 high. Left: the ravine 1648..1760,736..1200 is a flat picture, the bays in its eastern sides are lumps |
-| `0x3B` | The volcano’s lake of lava | 12 / 20; carried apart | no, 4 / 5 | 12-30 in part | – | southern and side walls, 112 high. Left: three mouths of tunnels are paint on a wall; the southern way out drops; dark notches on the rim |
+| `0x3C` | Caves of the volcano | 10 / 61; height | no, 2 / 5 | 12-31 | – | walls on all sides upright, 94 high, in the northern wall's paint, no slits; review 152 -> 75. Left: the ravine 1648..1760,736..1200 is a flat picture, a thin rim south of row 900 |
+| `0x3B` | The volcano’s lake of lava | 12 / 20; carried apart | no, 4 / 5 | 12-31 | – | upright, 112 high, the floor goes on to the southern wall; review 140 -> 99. Left: a slot of lava at 1000,1370, the Dog in two pieces behind the rim there |
 | `0x3D` | Green pipes above the lava | 26 / 57 | no, 4 / 5 | 12-30 | – | crossings, hollow pipes (O3); second look of the owner repaired: ripples know their storey, the mirror image before a whole pipe is in one piece, the odd object is water that goes on. Third look: perfect in play, a little clipping at the whole pipe; **repaired 12-31**: his edge is the ring of the pipe, and he sits in the water |
-| `0x3E` | Four caves with pipes | 5 / 25; cliffs apart | no, 3 / 5 | 12-30 | – | double pipes are two tubes (O3); southern and side walls, 64 high. Left: the side walls lean 14 degrees |
-| `0x3F` | The pipe creature’s cave | 0 / 1; apart | no, 4 / 5 | 12-30 | – | the floor shows the rounds of its pipes, southern wall 72 high, bursts lie on the creature. Left: small red slits at some joints, a black triangle beside the pipes at the way out |
+| `0x3E` | Four caves with pipes | 5 / 25; cliffs apart | no, 3 / 5 | 12-31 | – | upright all round, 64 high; the gate's hole is dark with its bars in it; review 59 -> 36 |
+| `0x3F` | The pipe creature’s cave | 0 / 1; apart | no, 4 / 5 | 12-31 | – | upright, 72 high, corners closed; review 29 -> 6. Left: red slits |
 | `0x36` | The first clearing, with a launch ring | 1 / 2 | no, 3 / 5 | 12-30 | – | thickets and herbs stand by themselves now; the ring has no wall in the east; five lines of sparks to try without |
 
 ### Act 2: the sea, the city, the pyramid
@@ -88,15 +88,15 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 | `0x53` | A still picture | – | – | 12-30, 4 / 4 by its builder | – | the ferns hang low; the painted mirror of the cliff lies level |
 | `0x6A` | A still picture | – | – | 12-30, 4 / 4 by its builder | – | wide: a bank where 2D has a black bar |
 | `0x0A` | The market | 1 / 43; upright apart | no (owner) | 12-30, all six points | – | the owner’s verdict; hidden, stalls, cages and carts go, but the awnings stay (with O5) |
-| `0x08` | City square: a statue in a moat | 2 / 20; upright | – | – | – | |
+| `0x08` | City square: a statue in a moat | 2 / 20; upright | – | 12-31 | – | side walls upright like the northern one. Left: buttresses end at half height |
 | `0x09` | The same square in a scene | 0 / 5 | – | – | – | |
-| `0x1E` | A brick holding room and a hidden chamber | 0 / 3; round | no (owner) | 12-30, all eight points | – | second round 12-30: only depth hides the Boy, torches throw shadows, the southern wall stands as high as the northern one; the owner’s verdict; review measures that wall as 0 high (it stands 64 further south than the collision) |
+| `0x1E` | A brick holding room and a hidden chamber | 0 / 3; round | no (owner) | 12-30, all eight points | – | second round 12-30: only depth hides the Boy, torches throw shadows, the southern wall stands as high as the northern one; the owner’s verdict; review measures that wall as 0 high (it stands 64 further south than the collision); the floating slab in the upper corner was the front of the wing, missing on both sides: closed 12-31 |
 | `0x1D` | The arena | 5 / 22; apart | pillars good (owner) | 12-30, all points of the owner | – | **Third look (owner, 12-30):** the fire had corners and hung on the back wall; as many lights as fire; the covered boxes in the audience stood out too little. **Repaired 12-31:** one curtain of living flames in the middle of the trench, 24 lamps, booths with roof, posts and people behind; waits for the owner. A pillar broken by a script differs by some 370 dots |
 | `0x4C` | The gate court with six stone beasts | 2 / 11; upright carried | no, yes for the beasts (owner) | 12-31 | – | the beasts cover the Boy altogether, side walls upright. Left: white squares and a bar of frieze where gate and plinth are hidden; are bricks right for the side walls (owner)? |
 | `0x0B` | The palace’s front with two pools | 5 / 27; upright carried | no (owner) | 12-31 | – | slit and hole closed, round spikes, calm water, closed bowls. Left: columns thin from the side, comb of the roof flat, hidden: jets, basins and two pads stay; spikes twice as large as in 2D, as the wall is as high as drawn (owner?) |
 | `0x4D` | The throne room | 17 / 20; upright square height carried | no (owner) | 12-30 | – | **Third look (owner, 12-30):** the mirror image is poor (streaks), and a column’s is longer than the wall’s. **Repaired 12-30**: the hall is drawn once more upside down; waits for the owner. The lower floor does not mirror |
-| `0x3A` | A court with a launch ring | 0 / 2; upright | – | – | – | |
-| `0x0C` | An inn and a store, two houses on one map | 12 / 23; apart | – | – | – | |
+| `0x3A` | A court with a launch ring | 0 / 2; upright | – | 12-31 | – | side walls 90 instead of 71 degrees, a southern wall, a doorway with a lintel. Left: the ring is no cylinder, a slanting jamb shows faintly in the doorway |
+| `0x0C` | An inn and a store, two houses on one map | 12 / 23; apart | – | 12-31 | – | northern walls flat, side walls upright, crates and barrels whole; review 114 -> 89. Left: white scraps under the windows, crates are cards |
 | `0x1C` | A court with a colonnade and a fountain | 4 / 21 | – | – | – | |
 | `0x1B` | The endless desert | 0 / 28; carried apart | – | 12-30 | – | **Owner, 12-30:** the dark spots were cloud shadows: gone from the desert. The oasis was bad. **Repaired 12-31:** a box of stone with the water below its rim, a palm with its leaves before the trunk; waits for the owner |
 | `0x6B` | Autumn rocks and a waterfall, pieces of a scene | 1 / 23; cliffs | no, 1 / 4 | – | – | all rock of the west, the chasm and the fall are flat: build anew. It is the gorge from `0x2F`’s northern way out, no mere kit; its eastern half needs a state from the right scene first |
@@ -231,11 +231,12 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 - 2026-12-31, 01:26: `0x2F` `0x04` `0x4F` `0x6B` `0x68` `0x2E` `0x30` `0x64` reviewed (r11), none works. Causes in several: caves without a southern wall (`0x2E` `0x30` `0x64`), painted shade left as slabs beside the real shadow (`0x2F` `0x04` `0x4F` `0x68` `0x30` `0x64`),
   cells of a crown left on the ground (`0x2F` `0x04` `0x6B`), water level with its bank (`0x2F` `0x04`), rock past the map’s edge in widescreen (`0x2E` `0x64` `0x59` `0x5B`: the rooms’ own side walls, an outline mends them; `0x04` was its wood, repaired). For the library: boar on the ground, dug grave, rainbow. For the owner: near the southern border the camera shows less of the north (`Follow`).
 - 2026-12-31, 01:34: below a wood there is dark ground instead of a carpet of leaves (`0x04` `0x2F` `0x06` `0x76`). The launch ring looks right from the front in all five rooms; from the side it has a second rim: a body of its own, by its graphics, is still to be made.
+- 2026-12-31, 01:46: side and southern walls like the northern one in: `0x3E` `0x3B` `0x3C` `0x3F` `0x1E` `0x3A` `0x08` `0x0C`. All wait for a fresh reviewer. The smear in caves without a shape has one cause, `StripSides`: that comes next, and mends many of 23 rooms at once.
 
 ## Next
 
-1. Under way (each hands over `out/renderer/polish/f<n>-hand.md`): swamp `0x65` `0x66` `0x01`; rocks `0x59` `0x5B` `0x67`; act 2 `0x1C` `0x07` `0x05`, `0x2F` `0x04`, `0x68` `0x4F`; side and
-   southern walls like the northern one, `0x3E` `0x3B` `0x3C` `0x3F` `0x1E` `0x3A` `0x08` `0x0C`, then the same for the caves `0x2E` `0x30` `0x64` and every room whose side walls lean.
+1. Under way (each hands over `out/renderer/polish/f<n>-hand.md`): swamp `0x65` `0x66` `0x01`; rocks `0x59` `0x5B` `0x67`; act 2 `0x1C` `0x07` `0x05`, `0x2F` `0x04`, `0x68` `0x4F`; the same
+   side and southern walls for the caves `0x2E` `0x30` `0x64` and every room whose side walls lean or smear (`StripSides`).
 2. Repairs in C, one after the other where they share a file: the launch ring as a cylinder with a hollow; painted shade under a thing that has a real one; `0x34`’s baked dark, the bank behind the western hut of `0x25`; then what is left of `0x18` `0x41` `0x5A` `0x16`.
 3. Fresh reviewers for what was repaired, then act 2 on, by the reports in `out/renderer/polish/<room>.md`.
 4. Two repairs in C at once need two working copies: `out/renderer/polish/mktree.sh <name>` makes one with a build of its own.

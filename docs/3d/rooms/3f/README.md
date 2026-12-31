@@ -4,7 +4,7 @@ A cave full of lava. A huge green machine with a face hangs in its north, arms l
 
 **Shape.** Lava and crust are one level. The grid of pipes lies level above it at 24, and one stands on it. The wall is 4 to 5 tiles high.
 
-**Look out for.** The creature and its arms are round bodies. The platform is made of round pipes with gaps between them and glowing lava below.
+**Look out for.** The creature and its arms are round bodies. The platform is made of round pipes with gaps between them and glowing lava below. The rock drawn at both sides is the wall’s top; below it the wall stands upright, painted like the northern one.
 
 <!-- facts: written from room.json by tools/renderer/rooms/pages.mts -->
 | | |

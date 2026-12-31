@@ -4,7 +4,7 @@ Some fourteen small caves with pools of lava, joined by narrow tunnels, and one 
 
 **Shape.** Hollows of one depth on one floor; the pools are small pits, nearly full.
 
-**Look out for.** The wall goes round every cave. The pools have upright edges. Tunnels are ways through the rock, open at both ends.
+**Look out for.** The wall goes round every cave. The pools have upright edges. Tunnels are ways through the rock, open at both ends. The narrow strip of rock drawn beside a floor, and the rim drawn south of it, are the wall’s top: below them it stands upright, as high as in the north.
 
 <!-- facts: written from room.json by tools/renderer/rooms/pages.mts -->
 | | |

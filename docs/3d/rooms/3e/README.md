@@ -4,7 +4,7 @@ Four caves of brown rock where green pipes come out of the wall, cross the floor
 
 **Shape.** Four hollows of one depth. The pipes’ beds lie 8 below the floor.
 
-**Look out for.** The wall goes round each cave. A pipe leaves the wall as a round thing and lies in the floor as a trough. Falling water has one colour and stands free.
+**Look out for.** The wall goes round each cave. A pipe leaves the wall as a round thing and lies in the floor as a trough. Falling water has one colour and stands free. The narrow strip of rock drawn beside a floor, and the rim drawn south of it, are the wall’s top: below them it stands upright, as high as in the north.
 
 <!-- facts: written from room.json by tools/renderer/rooms/pages.mts -->
 | | |

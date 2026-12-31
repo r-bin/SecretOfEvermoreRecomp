@@ -4,7 +4,7 @@ A wide lake of glowing lava with islands of dark crust. Ways of grey rock climb 
 
 **Shape.** Crust and lava are one level. The grey rock stands 48 above it, upright. The back wall is 4 to 5 tiles high.
 
-**Look out for.** Cracked grey rock is a ramp, the brown beside it an upright wall. One walks through the tunnels, not over them.
+**Look out for.** Cracked grey rock is a ramp, the brown beside it an upright wall. One walks through the tunnels, not over them. Beside the crust the wall of red rock stands upright, 112 high; the narrow strip of rock drawn at a side is its top.
 
 <!-- facts: written from room.json by tools/renderer/rooms/pages.mts -->
 | | |

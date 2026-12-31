@@ -1583,6 +1583,10 @@
 { 0x00, kRoughFlat, 480, 848, 592, 1088, -2 },
 { 0x00, kRoughFlat, 256, 464, 288, 688, 0 },   /* left red floor hatches */
 { 0x00, kRoughFlat, 448, 464, 480, 688, 0 },   /* right red floor hatches */
+{ 0x0C, kRoughFlat, 64, 80, 144, 128, 0 },
+{ 0x0C, kRoughCard, 352, 48, 464, 128, 0, 1 << 5 },     /* three stacks of crates and barrels: they stand before the wall */
+{ 0x0C, kRoughCard, 464, 32, 512, 96, 0, 1 << 5 },
+{ 0x0C, kRoughCard, 640, 48, 704, 128, 0, 1 << 5 },
 { 0x0C, kRoughHall, 0, 0, 0, 0, 64 },   /* warehouse: full-height box walls, eliminates 1166 wall-top jumps */
 { 0x0D, kRoughHall, 0, 0, 0, 0, 96 },   /* a hall and its stair tower of stone */
 { 0x10, kRoughTree, 0, 0, 48, 240, 0, 1 << 1 },   /* the curtains hang straight, one piece each */

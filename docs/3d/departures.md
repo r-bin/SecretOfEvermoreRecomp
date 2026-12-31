@@ -7,7 +7,7 @@ wished by the owner on 2026-12-30. Who adds something that 2D does not show writ
 
 | Room | What | Kind | Why |
 |---|---|---|---|
-| `0x0B` `0x4C` | The side walls stand upright and their crown is three times as wide; they have the bricks of the northern wall instead of the slanting drawing | Replaced | owner: walls stand at about 90; drawn out over the whole height the slant looked like wood |
+| `0x0B` `0x4C` `0x08` `0x3A` | The side walls stand upright and their crown is three times as wide; they have the bricks of the northern wall instead of the slanting drawing | Replaced | owner: walls stand at about 90; drawn out over the whole height the slant looked like wood |
 | `0x0B` `0x55` `0x56` `0x57` `0x5F` | The iron spikes and the rod between them have a back; behind them the stone of the coping goes on | Added | owner: the spikes should be 3D |
 | `0x0A` | Counters with their cloth on the open sides of the stalls (north, east, west), where the drawing has only one or two | Added | without them a stall looks like a hole (owner) |
 | `0x0A` | The stalls' poles go on, straight, from the ground to the awning; the cages have bars on all sides and on top; the southern houses have a roof with a slope | Added | the hidden part of a thing that is drawn |
@@ -27,7 +27,9 @@ wished by the owner on 2026-12-30. Who adds something that 2D does not show writ
 | `0x3D` `0x3E` | Where a whole pipe and a half pipe cross without room for both, the whole one goes straight on through the other, and nothing of it shows inside | Replaced | owner: the cheat looks better than the bend |
 | `0x3D` `0x3E` | Whole pipes are hollow, and whoever is inside is seen at their ends | Replaced | owner; 2D paints the opening black |
 | `0x3D` | Once object 2 has turned the way at 400,384 the water of the half pipe runs on over the crossing. The game forgets five cells there and shows a bright strip with orange squares | Replaced | a gap in the game's data; the other eight crossings keep their water. The flat picture still shows it |
-| `0x3B` `0x3C` `0x3E` `0x3F` | Southern and side walls as high as the wall at the back; before the southern one the floor, its pipes and the lava go on to the wall's foot | Added | owner: walls have their authentic size |
+| `0x3B` `0x3C` `0x3E` `0x3F` | Southern and side walls as high as the wall at the back and in its paint, the drawn strip and rim are their top; before the southern one the floor, its pipes and the lava go on to the wall's foot | Added | owner: walls have their authentic size |
+| `0x3A` | 96 rows of paving and a southern wall behind the row where the way ends | Added | the drawing ends at the wall's coping |
+| `0x0C` | Side walls in plain bricks, and the wall behind the stacks of crates and barrels, completed from the wall beside it | Added | hidden, or never drawn |
 | `0x3F` | The pipes of the floor are round, with dark grooves between them | Replaced | owner; one walks on their tops, which lie level |
 | `0x25` | The ledge 532..672,430..535 and the bank beside the northern hut rise up to 24 above the floors behind them and slope down to them; so does the rock round the eastern palm | Added | the wall is painted taller than the two floors lie apart |
 | `0x25` | The trunks of two palms stand nearer than their crowns | Replaced | whoever stands on the terrace stands before the leaves, as in 2D |
