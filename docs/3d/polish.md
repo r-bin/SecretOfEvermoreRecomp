@@ -59,9 +59,9 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 | `0x25` | The village | 13 / 32; cliffs even canopy | no, 2 / 3 | 12-30 | – | **12-31:** the ledge at 540..700,430..535 is a wall, dark rectangles above the rims are gone, palms stand by their trunks. Left: behind the western hut (280,380) the bank stands a tile too far south when huts are hidden |
 | `0x51` | Inside nine huts | 12 / 39; there | no, 2 / 2 | – | – | nine huts: straight northern front, black gap, slabs instead of a round wall |
 | `0x26` | A small clearing with three gourds | 0 / 1; canopy | no, 3 / 3 | 12-31 | – | No black holes under the southern leaves any more. Waits for a fresh reviewer |
-| `0x5B` | Where the jungle ends in sand | 3 / 6; cliffs carried | no, 3 / 4 | 12-31 | – | **repaired 2026-12-31:** the same for the rocks in the southeast; the northern cliff as before (it leans); 1,115 dots see through at the western edge in widescreen; waits for a fresh reviewer |
-| `0x59` | The canyon with sand pits | 3 / 17; cliffs carried | no, 2 / 3 | 12-31 | – | **repaired 2026-12-31:** every rock a closed body with a flat top and upright walls, pillars of their own, dry weeds stand, no blocky shadows without depth; left: pebbles beside two side walls lose a few dots, widgets hidden leaves a piece of rock paint on the sand at 496..528,384..416; waits for a fresh reviewer |
-| `0x67` | The mire with the giant insect | 11 / 36; even carried | no, 3 / 4 | 12-31 | – | **repaired 2026-12-31:** the same for its plateaus; dark specks beside the bug's head (1057..1062,140); waits for a fresh reviewer |
+| `0x5B` | Where the jungle ends in sand | 3 / 6; cliffs carried | nearly, 4 / 3 (r15) | 12-31 | – | Left: two bright oblongs of sand on the plateau (832..848,390..425; 735..760,525..540), the northern ledge very dark, grey sheets at its north-western end |
+| `0x59` | The canyon with sand pits | 3 / 17; cliffs carried | nearly, 4 / 4 (r15) | 12-31 | – | Tops flat, pillars, stairs, both levels of paths good. Left: at 660,1200 the southern plateau’s back lies as a dark slope with brown boards across the path; walls to the west and east in slats with black slits; darker squares on the sand |
+| `0x67` | The mire with the giant insect | 11 / 36; even carried | nearly, 4 / 4 (r15) | 12-31 | – | Legs, gate, plateau good. Left: from the northern path the insect’s head loses a horn, its flanks are smeared, bones in the tar have a mirror image as bright as they are (C); rock faces to the east in slabs |
 | `0x16` | A field of bones above a chasm | 10 / 63; closed carried apart | no, 3 / 3 | 12-30 | – | hidden, claws and vertebrae should leave black (now they stay: grey plugs otherwise, with O5); the black shells beside the brown ground lean |
 | `0x17` | Bone galleries in three storeys | 3 / 8; apart | 8 to 9 of 10 (owner) | 12-30, all four points | – | the owner’s verdict; a dotted triangle of light in a spine’s shadow, 128..150,240..272 (C); 4060 of 4096 faces used |
 | `0x18` | The lair of the great insect | 0 / 2; round apart | no, 2 / 4 | 12-30 | – | hidden, grey scraps stay where the insect was (C); the light of the two holes is yellow-green, white in 2D (C) |
@@ -110,11 +110,11 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 | `0x2F` | A camp at a river in autumn | 3 / 33 | nearly, 3 / 4 (r14) | 12-31 | – | Full, the water lies 8 below its banks, dry, the bed 32; carts and graves are bodies. Left: a statue 1.5 times as tall as drawn, the western way into the dry bed reads as a dark wall, the fire ring bent, leaves cut off in strips |
 | `0x06` | A great stepped pyramid in a lake | 5 / 18; height carried | no (owner) | 12-31 | – | Each flight of stairs one cut, cracks go in; crowns no longer cut people in two; the thicket at the pit is whole. Waits for a fresh reviewer |
 | `0x64` | A cave with four small pyramids | 0 / 7; round height there | no (r15) | 12-31 | – | upright all round, columns round and free. Left: the southern walls as in `0x2E`; both piers hide him at 102,270; stripes in the east |
-| `0x55` | Pyramid: the maze with the canal | 7 / 77; upright apart there | – | – | – | |
-| `0x56` | Pyramid: the maze with the sarcophagi | 4 / 80; upright apart | – | – | – | |
-| `0x57` | Pyramid: the maze with the round plates | 1 / 44; upright | – | – | – | |
-| `0x58` | Pyramid: the hall of the statues | 4 / 7; there | – | – | – | |
-| `0x2B` | The temple’s front | 6 / 23; carried | – | – | – | |
+| `0x55` | Pyramid: the maze with the canal | 7 / 77; upright apart there | no, 2 / 4 (r16) | – | – | all side walls are ramps from 0 to 48 (248 in the three mazes), torches lie on them; the canal is a flat bright sheet; one statue hides him at 1734,150 |
+| `0x56` | Pyramid: the maze with the sarcophagi | 4 / 80; upright apart | no, 2 / 4 (r16) | – | – | all side walls are ramps from 0 to 48 (248 in the three mazes), torches lie on them; the stairs down in the south-east are torn; strips stay under hidden beasts |
+| `0x57` | Pyramid: the maze with the round plates | 1 / 44; upright | no, 2 / 4 (r16) | – | – | all side walls are ramps from 0 to 48 (248 in the three mazes), torches lie on them; the passage at 640..704,672..728 climbs; barrier flat, torches of the free gate float |
+| `0x58` | Pyramid: the hall of the statues | 4 / 7; there | no, 3 / 2 (r16) | – | – | the six statues are folded round the corners, the red jewel stands inside the wall, side walls streaked, the upper tier lies flat on the top |
+| `0x2B` | The temple’s front | 6 / 23; carried | no, 3 / 4 (r16) | – | – | plays well. Left: both southern statues doubled, the great plinths are tables without sides, a black slot beside the eastern one, trees are single cards |
 | `0x29` | Temple ruins: a hall round a shaft | 5 / 34; height | – | – | – | |
 | `0x23` | Temple ruins: cells with torches | 1 / 16; height apart | – | – | – | |
 | `0x24` | Temple ruins: two halves above a chasm | 12 / 68; carried apart | – | – | – | |
@@ -248,6 +248,8 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
   ground borrowed for below a crown is the one in the light; indoors the picture is held up half as far at the southern border, so columns and machines keep their tops (`0x64` `0x46` `0x42`, eight rooms looked at beside 2D); faces out of doors no longer share their light (`0x1C`). The replays passed at `61132fd`.
 - 2026-12-31, 04:19: six rooms of the coast work for a fresh eye (`r14`): `0x04` `0x4F` `0x68` `0x1C` `0x07` `0x05`; `0x2F` nearly. The caves `0x2E` `0x30` `0x64` do not (`r15`): **bare floor goes on past the line that stops him, for near the map’s southern edge the camera draws the rim of a wall 94 high some 15 dots further south than it is drawn, out of the picture.
   The rule for every southern wall: whoever stands at that line sees the rim where 2D draws it** (docs/renderer/halls.md). `0x0B` `0x4C` `0x06` `0x1D` `0x26` `0x27` in (`f24`), `0x34` repaired. In C, for all rooms: leaves hide nobody whom the game shows (`kM3dIsCrown`), open ground below a crown keeps its light, the ground past the map’s edge keeps out of holes.
+- 2026-12-31, 04:37: replays 01 and 02 pass at `a0e6d4b`, plain and in 3D. Reviewed: `0x59` `0x5B` `0x67` nearly (`r15`), `0x55` `0x56` `0x57` `0x58` `0x2B` no (`r16`); **the three mazes are one description, and all their side walls are ramps**. At work: mazes and `0x58` (`f29`), caves (`f28`), `0x2F` and one stone ring for all rooms (`f27`).
+  Out of doors shade takes a third as much light from people as from the ground ([light.md](../renderer/light.md)).
 
 ## Next
 

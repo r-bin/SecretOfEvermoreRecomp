@@ -1512,6 +1512,8 @@ static void Gather(int band, int bands, void *data)
     const M3dLighting *l = j->l;
     const int n = j->scale;
     const float by = s_lift.room == l->world->room ? s_lift.by : 0;
+    /* Whom one plays and fights is seen in the shade of a cliff, too: out of doors a shadow takes a third as much from people as from the ground. The game draws them as bright there as anywhere. */
+    const float level = l->world->outdoors && l->sun > 0 ? fminf(1, l->ambient * l->sky_rgb[1] + 0.975f * l->sun * l->sun_rgb[1]) : 0;
     float drawn = 0, all = 0, more = 0;
     M3dAir air[kMostWide];
     for (int y = j->gh * band / bands; y < j->gh * (band + 1) / bands; y++) {
@@ -1527,6 +1529,10 @@ static void Gather(int band, int bands, void *data)
             const float k = most <= kEasy ? 1 : id != kM3dRoom ? (most > 1.45f ? 1.45f / most : 1) : (kEasy + (kMost - kEasy) * (1 - expf((kEasy - most) / (kMost - kEasy)))) / most;
             const float room = id == kM3dRoom && k * most > l->ambient && !M3dIsBody(j->px[(size_t)(y * n + n / 2) * (size_t)j->w + (size_t)(x * n + n / 2)]) ? Room(l->world, j->x[i], j->z[i] - j->y[i]) : 1;
             for (int c = 0; c < 3; c++) { const float base = l->ambient * l->sky_rgb[c]; lit[c] = base + (v[c] * k - base) * room; }
+            if (id != kM3dRoom) {
+                const float much = 0.30f * lit[0] + 0.59f * lit[1] + 0.11f * lit[2];
+                if (much < level && much > 0.01f) for (int c = 0; c < 3; c++) lit[c] *= (much + 2 * level) / (3 * much);
+            }
             if (id == kM3dRoom) {
                 const uint32_t dot = j->px[(size_t)(y * n + n / 2) * (size_t)j->w + (size_t)(x * n + n / 2)];
                 if (dot >> 24 == kM3dIsDay) { for (int c = 0; c < kParts; c++) lit[c] = c < 3 ? kDaylight : 0; continue; }
