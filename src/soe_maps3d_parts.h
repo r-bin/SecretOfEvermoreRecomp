@@ -22,7 +22,7 @@ void M3dPartsFind(const M3dWorld *w, M3dModel *m, M3dShow show);
 /* The colour each triangle gets over its paint. bones: all of them, by how they lie; else only what is marked. */
 void M3dPartsTone(const M3dWorld *w, M3dModel *m, int bones, M3dShow show, uint64_t stamp);
 /* Which cells such parts are drawn in, all of the room's: 1 BG1, 2 BG2, kM3dGoneFace: one is a face somebody made, kM3dGoneOwn: the drawing on BG2 is a hidden face's own, though its tile says floor or wall; stands: a widget is among them; drawn1: where BG1 draws anything. After M3dPartsFind with a model of the whole room; `off`: 1 << kM3dWidget and so on. */
-enum { kM3dGoneFace = 16, kM3dGoneOwn = 32 };
+enum { kM3dGoneFace = 16, kM3dGoneOwn = 32, kM3dGoneBefore = 64 /* a face that stays is seen there: the roof behind the pennants of 0x62 */ };
 void M3dPartsGone(const M3dWorld *w, const M3dModel *m, unsigned off, const uint8_t *drawn1, uint8_t *gone, uint8_t *stands);
 uint32_t M3dSlantColour(M3dSlant slant);
 enum { kM3dAdornsColour = 0xA868E8, kM3dWidgetColour = 0xF08A24, kM3dRoofsColour = 0x24D3C0 };

@@ -1,0 +1,25 @@
+{
+  "says": "Lit bricks round a torch on the temple’s wall, three tiles wide and three high: a round dark hollow behind the flame, warm bricks about it, over it mostly a frieze of small teeth between two curls",
+  "is": "ground",
+  "material": "stone",
+  "use": "wall",
+  "form": "wall",
+  "widget": "lamp niche",
+  "with": ["antique/torch","antique/temple-wall"],
+  "biomes": ["indoor","scaffold"],
+  "rooms": "1a 23 24 28 29 2a 2d",
+  "tiles": {
+    "0037bf7d": {"says":"left end of the frieze: a curl, the edge of the torchlight","no":[3279],"game":"back layer, shut","beside":["dd5b522a","4bf9ed27"]},
+    "084726b6": {"says":"round dark hollow behind a torch, bright stone below it","no":[2735],"game":"back layer, shut","beside":["f989e6fd","4bf9ed27","678d56bb","dd5b522a"]},
+    "206ed48c": {"says":"edge of the torchlight on the wall, lower corner, a short joint","no":[2739],"game":"back layer, shut","beside":["678d56bb","f989e6fd","f8c8626a"]},
+    "44345a19": {"says":"edge of the torchlight on the wall, lower corner","no":[2737],"game":"back layer, shut","beside":["4bf9ed27","f989e6fd","95260df1"]},
+    "4bf9ed27": {"says":"torchlight on the wall beside a torch, brightest at one edge","no":[2734],"game":"back layer, shut","beside":["44345a19","084726b6","0037bf7d"]},
+    "678d56bb": {"says":"torchlight on the wall beside a torch, joints of the blocks","no":[2736],"game":"back layer, shut","beside":["206ed48c","084726b6","74e5358f"]},
+    "74e5358f": {"says":"right end of the frieze: a curl, the edge of the torchlight","no":[3281],"game":"back layer, shut","beside":["dd5b522a","678d56bb"]},
+    "7ad6ae1d": {"says":"end of the frieze and the edge of the torchlight","no":[3236],"game":"both layers, shut"},
+    "c755ed1e": {"says":"middle of the frieze over a torch, brightly lit","no":[3282],"game":"back layer, over people, shut","beside":["fc740425"]},
+    "dd5b522a": {"says":"frieze of small teeth over the torch, the dark hollow below","no":[3280],"game":"back layer, shut","beside":["0037bf7d","74e5358f","084726b6"]},
+    "f989e6fd": {"says":"torchlight on the wall below a torch, joints of the blocks","no":[2738],"game":"back layer, shut","beside":["084726b6","44345a19","206ed48c","260f61b2"]},
+    "fc740425": {"says":"right curl of the ornament and the edge of the torchlight","no":[3283],"game":"back layer, over people, shut","beside":["c755ed1e"]}
+  }
+}

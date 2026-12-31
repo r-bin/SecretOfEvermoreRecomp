@@ -488,6 +488,14 @@ static int Twin(const M3dWorld *w, int c)
     return to >= 0 && to < w->cells_w * w->cells_h ? to : c;
 }
 
+/* Somebody named the ground below the thing that stands here, and only for that (`under`). It counts where a widget stood and no other face is seen there: an adornment hangs before a roof
+ * or a wall, and that stays (the pennants before the houses of 0x62). */
+static int Named(const M3dWorld *w, int c)
+{
+    const int i = (c / w->cells_w * w->nodes_w + c % w->cells_w) * 4;
+    return w->beside[i] && !(w->meant[i] & (4 | 16 | 128)) && !(s.gone[c] & kM3dGoneBefore);
+}
+
 void M3dBareFind(const M3dWorld *w, const M3dModel *m, unsigned off, const uint8_t *ram, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, const uint16_t *cgram)
 {
     const int cw = w->cells_w, ch = w->cells_h, n = cw * ch;
@@ -507,10 +515,10 @@ void M3dBareFind(const M3dWorld *w, const M3dModel *m, unsigned off, const uint8
         for (int i = 0; i < 16 * n; i++) { const int hut = w->hutted[NodeCell(w, i)]; s.shut[i] = isnan(s.level[i]) || hut; if (hut) s.level[i] = w->level[i]; }
         /* Where the description names the ground below the thing (`clean`), that ground lies there: nothing has to be guessed. */
         for (int c = 0; c < n; c++) {
-            const int from = s.gone[c] & (kGone2 | kM3dGoneOwn) && !(kept[c] & kGone2) ? Twin(w, c) : c;
+            const int from = (s.gone[c] & (kGone2 | kM3dGoneOwn) || (s.gone[c] && stands[c] && Named(w, c))) && !(kept[c] & kGone2) ? Twin(w, c) : c;
             if (from != c && !(s.gone[from] & (kGone2 | kM3dGoneOwn))) s.now[c].word[1] = s.was[from].word[1], s.gone[c] |= kGone2 | kLaid2;
         }
-        for (int c = 0; c < n; c++) s.gone[c] &= (uint8_t)~kM3dGoneOwn;
+        for (int c = 0; c < n; c++) s.gone[c] &= (uint8_t)~(kM3dGoneOwn | kM3dGoneBefore);
         const int bare1 = Empty(vram, tiles1, &empty);
         for (int layer = 1; layer >= 0; layer--) {
             Job j = { w, layer, cw, ch, unknown, mute, kept, word, ground };

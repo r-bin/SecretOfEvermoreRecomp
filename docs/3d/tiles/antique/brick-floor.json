@@ -1,5 +1,5 @@
 {
-  "says": "Floor of loose reddish bricks lying in rows over a chasm; it breaks away row by row",
+  "says": "Floor of loose reddish bricks lying in rows over a chasm; it breaks away piece by piece, two tiles wide each, under whoever crosses it",
   "is": "ground",
   "material": "brick",
   "use": "floor",

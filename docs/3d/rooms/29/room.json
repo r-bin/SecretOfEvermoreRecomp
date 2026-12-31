@@ -2,8 +2,8 @@
   "says": "Temple ruins: a hall round a shaft",
   "biome": "indoor",
   "tags": ["hall","columns","pit"],
-  "walls": [138],
-  "floors": [24,36],
+  "walls": [98,114,88,34],
+  "floors": [24,34],
   "widgets": [
     {"what":"great round column","at":[[184,480,48,169],[440,480,48,169],[184,688,48,169],[312,688,48,169],[440,688,48,169]]},
     {"what":"fire bowl","at":[[176,336,48,96],[448,336,48,96]]},

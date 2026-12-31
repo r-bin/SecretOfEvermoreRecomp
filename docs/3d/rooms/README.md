@@ -47,13 +47,13 @@ What a biome and a tag ask for: [biomes.md](../biomes.md). The room as one pictu
 | [`20`](20/README.md) | A clearing in the dark wood | forest | canopy | 94 46 | 0 |
 | [`21`](21/README.md) | A cave beside a waterfall | forest | cliffs water cave canopy | 142 | 0 |
 | [`22`](22/README.md) | The wood as a kit of pieces | forest | maze canopy several | 150 119 83 | 0 |
-| [`23`](23/README.md) | Temple ruins: cells with torches | indoor | maze columns | 94 64 | 0 16 |
-| [`24`](24/README.md) | Temple ruins: two halves above a chasm | indoor | maze stairs storeys columns pit | 216 64 | 0 152 |
+| [`23`](23/README.md) | Temple ruins: cells with torches | indoor | maze columns | 112 96 64 | 0 16 |
+| [`24`](24/README.md) | Temple ruins: two halves above a chasm | indoor | maze stairs storeys columns pit | 216 64 152 96 | 0 152 |
 | [`25`](25/README.md) | The village | jungle | canopy hut stairs storeys cliffs night | 128 80 48 32 | 0 32 48 80 |
 | [`26`](26/README.md) | A small clearing with three gourds | jungle | canopy |  | 0 |
 | [`27`](27/README.md) | The bone yard | jungle | canopy pit bones |  | 0 |
 | [`28`](28/README.md) | Temple ruins: halls round a corridor | indoor | maze columns stairs | 112 | 0 |
-| [`29`](29/README.md) | Temple ruins: a hall round a shaft | indoor | hall columns pit | 138 | 24 36 |
+| [`29`](29/README.md) | Temple ruins: a hall round a shaft | indoor | hall columns pit | 98 114 88 34 | 24 34 |
 | [`2A`](2a/README.md) | Temple ruins: a hall with four shrines | indoor | hall columns | 90 123 | 0 8 16 |
 | [`2B`](2b/README.md) | The temple’s front | town | stairs columns storeys | 128 45 | 0 16 32 48 64 |
 | [`2C`](2c/README.md) | Temple ruins: the hall of four great columns | indoor | hall columns | 128 | 0 |

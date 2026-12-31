@@ -336,30 +336,11 @@
 { 0x3D, kRoughLow, 0, 0, 0, 0, 0, 1 << 4 | 1 << 7 },
 { 0x3D, kRoughRock, 0, 0, 0, 0, 16, 1 << 2 | 1 << 3 | 1 << 6 },
 /* The swamp of wooden walkways on dead trees: wood, treetops and ladders have a palette of their own, all else is grass and water below. */
-{ 0x24, kRoughHall, 0, 0, 1136, 592, 64 },   /* halls stamped into stone; between them a chasm under open sky */
-{ 0x24, kRoughHall, 0, 736, 1136, 1600, 64 },
-{ 0x24, kRoughGap, 144, 624, 1136, 736, 250 },
-{ 0x24, kRoughGap, 352, 736, 528, 776, 250 },
-{ 0x24, kRoughGap, 544, 736, 624, 776, 250 },
-{ 0x24, kRoughGap, 736, 736, 1008, 776, 250 },
+{ 0x24, kRoughGap, 0, 624, 1136, 776, 250 },
 { 0x24, kRoughLevel, 620, 600, 0, 0, 152 },   /* the halls above the chasm: a wall as tall as the way one falls */
-{ 0x24, kRoughCard, 784, 1088, 800, 1164, 1, 1 << 7 },   /* a column at the wall's end in one piece: its foot stood beside the shaft */
 { 0x24, kRoughCard, 800, 576, 832, 600, 0, 1 << 7 },   /* a stone plate, as in 0x29: it was a box with a curled rim */
-{ 0x24, kRoughFlat, 800, 608, 832, 624, 152 },   /* and the edge of the floor before it */
-{ 0x24, kRoughCard, 384, 320, 400, 414, 1, 1 << 7 },   /* five more columns that stand free */
-{ 0x24, kRoughCard, 448, 320, 464, 414, 1, 1 << 7 },
-{ 0x24, kRoughCard, 736, 832, 752, 910, 1, 1 << 7 },
-{ 0x24, kRoughCard, 864, 832, 880, 910, 1, 1 << 7 },
-{ 0x24, kRoughCard, 864, 1456, 880, 1550, 1, 1 << 7 },
-{ 0x29, kRoughHall, 0, 288, 672, 1120, 104 },
-{ 0x23, kRoughHall, 0, 0, 0, 0, 94 },    /* pyramid stone maze: box walls (288->96 px low south, jumps 64->2, hidden 35->21%) */
+{ 0x29, kRoughGap, 112, 144, 560, 264, 250 },   /* the shaft: its walls are described (rooms/29) */
 { 0x78, kRoughHall, 0, 0, 0, 0, 160 },   /* gothic castle hall: box walls at existing 160 height (772->316 px, jumps 1243->17) */
-{ 0x29, kRoughGap, 112, 144, 192, 196, 250 },   /* down to a ledge, */
-{ 0x29, kRoughGap, 112, 196, 192, 216, 0 },
-{ 0x29, kRoughGap, 112, 216, 192, 276, 250 },   /* and on */
-{ 0x29, kRoughGap, 192, 144, 288, 276, 250 },
-{ 0x29, kRoughGap, 288, 172, 384, 276, 250 },
-{ 0x29, kRoughGap, 384, 144, 560, 276, 250 },
 { 0x2D, kRoughHall, 0, 0, 0, 0, 104 },
 { 0x2D, kRoughGap, 240, 604, 304, 712, 250 },   /* two shafts, down which one falls from the galleries into the halls below */
 { 0x2D, kRoughGap, 952, 604, 1000, 718, 250 },
@@ -484,8 +465,6 @@
 { 0x19, kRoughCard, 408, 400, 468, 503, 24, 1 << 4 },
 { 0x19, kRoughBlock, 720, 576, 800, 624, 24 },
 { 0x19, kRoughCard, 732, 496, 788, 599, 24, 1 << 5 },
-{ 0x29, kRoughCard, 528, 768, 577, 844, 0, 1 << 1 },   /* two more, one behind the other */
-{ 0x29, kRoughCard, 528, 848, 577, 924, 0, 1 << 1 },
 { 0x2D, kRoughCard, 288, 1264, 306, 1328, 0, 1 << 6 | 1 << 7 },   /* a warrior beside the passage, */
 { 0x2D, kRoughCard, 1360, 1200, 1392, 1264, 0, 1 << 3 },   /* a woman behind the balustrade */
 { 0x37, kRoughCard, 176, 912, 208, 969, 0, 1 << 6 },   /* prisoners under the planks */
@@ -1397,25 +1376,10 @@
 { 0x28, kRoughCard, 1120, 608, 1136, 640, 64, 1 << 6 },
 { 0x28, kRoughCard, 1184, 608, 1200, 640, 64, 1 << 6 },
 { 0x28, kRoughCard, 1280, 608, 1296, 640, 64, 1 << 6 },
-{ 0x29, kRoughHall, 240, 0, 432, 144, 104 },   /* the gate in the north, between straight walls; the galleries beside it stay as they are, or spikes rise */
-{ 0x29, kRoughBlock, 176, 336, 224, 424, 56 },   /* two shrines with a torch */
-{ 0x29, kRoughBlock, 448, 336, 496, 424, 56 },
-{ 0x29, kRoughCard, 112, 224, 144, 343, 1, 1 << 1 | 1 << 7 },   /* the two great columns at the parapet, each in one piece: head, shaft and foot were torn apart over the chasm */
-{ 0x29, kRoughCard, 528, 224, 560, 343, 1, 1 << 1 | 1 << 7 },
 { 0x29, kRoughCard, 112, 0, 128, 103, 1, 1 << 1 | 1 << 7 },   /* and the two half ones in the corners of the galleries */
 { 0x29, kRoughCard, 544, 0, 560, 103, 1, 1 << 1 | 1 << 7 },
-{ 0x29, kRoughFlat, 240, 272, 272, 288, 34 },   /* the parapet goes on behind the two plates, */
-{ 0x29, kRoughFlat, 400, 272, 432, 288, 34 },
 { 0x29, kRoughCard, 240, 288, 272, 312, 0, 1 << 7 },   /* and they stand before it */
 { 0x29, kRoughCard, 400, 288, 432, 312, 0, 1 << 7 },
-{ 0x29, kRoughGap, 288, 160, 320, 276, 250 },   /* the landing's front falls from its edge: it rose in ragged steps first */
-{ 0x29, kRoughGap, 352, 160, 384, 276, 250 },
-{ 0x29, kRoughPost, 144, 224, 176, 256, 160 },   /* cracks in the chasm's wall lie in it: they hung before it as black scraps */
-{ 0x29, kRoughPost, 256, 144, 288, 176, 138 },
-{ 0x29, kRoughPost, 384, 144, 416, 176, 138 },
-{ 0x29, kRoughPost, 112, 208, 192, 224, 154 },   /* the broken edge of the ledge down there */
-{ 0x29, kRoughPost, 128, 144, 144, 208, 154 },   /* and the two columns that stand on it */
-{ 0x29, kRoughPost, 160, 144, 176, 208, 154 },
 { 0x2D, kRoughBlock, 912, 976, 960, 1072, 68 },   /* the block with a statue before it */
 { 0x2D, kRoughBlock, 384, 1200, 512, 1328, 104 },   /* two niches with torches and skulls, each one upright front: they lay deeper than the beam over them, so the hall's wall stood before them */
 { 0x2D, kRoughBlock, 640, 1200, 768, 1328, 104 },
@@ -1697,7 +1661,6 @@
 { 0x31, kRoughHeaven, 480, 48, 640, 96, 1 },     /* the same board, years before */
 { 0x02, kRoughHeaven, 160, 272, 416, 384, 0 },   /* the glass of the high windows keeps its painted light */
 { 0x03, kRoughHeaven, 32, 272, 288, 384, 0 },    /* the same */
-{ 0x23, kRoughHeaven, 480, 0, 496, 672, 0 },   /* the black outside in the east: lamps lit it, so it was a brown band */
 { 0x4E, kRoughBlock, 124, 524, 128, 528, 0 },   /* two broken carts, each one piece: they lay in three slices. The dots of ground leave the wall behind them as it is */
 { 0x4E, kRoughBlock, 52, 1020, 56, 1024, 0 },
 { 0x4E, kRoughCard, 124, 464, 188, 528, 0, 1 << 1 },
@@ -1816,7 +1779,6 @@
 /* 0x04: the row between two crowns has the fringe of both: cut at its border, one crown ended square. */
 { 0x04, kRoughTree, 144, 224, 320, 256, 32, 1 << 2 },
 /* 0x29: the chasm's wall under the half column: its foot ended the floor there, the wall lay 32 pixels too far back, and a pale disc hung in the chasm. */
-{ 0x29, kRoughFlat, 528, 100, 560, 144, 34 },
 /* Furniture before a wall: what is drawn stands as a card, and the wall goes on behind it down to its own foot (Face). Before, the wall came forward to the front of each crate and
  * jar, in spikes as high as the room. 0x30: crates, barrels and jars; */
 { 0x30, kRoughCard, 464, 464, 528, 544, 4, 1 << 3 },

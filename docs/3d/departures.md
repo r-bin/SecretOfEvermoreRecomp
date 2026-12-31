@@ -72,6 +72,13 @@ wished by the owner on 2026-12-30. Who adds something that 2D does not show writ
 | `0x30` | The end of the tavern's counter stands up against the wall, with its jar before it | Replaced | the drawing leads the board 16 rows up the wall |
 | `0x2E` | The stone beast stands up to 8 out of its boards | Replaced | owner: a slight 3D effect; it is drawn over them |
 | `0x55` `0x56` `0x57` | Walls from north to south are blocks with upright sides and square ends; torches hang on those sides, 14 further out | Replaced | 2D shows leaning sides, slanted and rounded ends; owner: side walls look like the northern one |
+| `0x23` `0x24` `0x29` | Between the last row one gets to and the southern wall's foot 64 rows of plain floor | Added | the wall is a box 64 high; 2D hides that floor |
+| `0x23` `0x24` `0x29` | Backs and sides of the walls in the plain stone of the northern wall; shafts below pillar heads of which 2D shows only head and neck | Added | hidden parts of what is drawn |
+| `0x23` `0x24` `0x29` | Torches on side walls hang on an arm that comes out of the wall | Replaced | drawn in profile beside the wall they hung in the air |
+| `0x24` | The chasm's wall leans out by 8 over its 152 | Replaced | its foot goes back so far that the southern hall's edge is seen whole |
+| `0x24` `0x29` | Pieces of glass lie at the floor's height and hide what lies below; their dark triangles are left out | Replaced | the game adds them to the picture, a face can only cover |
+| `0x29` | Walls 64 over their floor instead of 104 to 138 | Replaced | so high they are drawn |
+| `0x29` | Lower parts of the ram-headed columns behind walls and block; roofs and lintels behind the two gates; low plinths under statues and skeletons; bright cobbles below the fire blocks | Added | hidden parts of what is drawn |
 | `0x2C` | The side walls stand in the northern wall's rock, 128 high; each corner that steps in stands some 30 rows further south | Replaced | jagged black is drawn there; at its own row the corner stood between the camera and whoever comes in at the door |
 | `0x55` `0x56` | The corner behind a crouching idol is open down to the floor | Replaced | drawn behind it, the wall runs through |
 | `0x56` | The flights go on below the southern wall's rim | Added | they end at the rim |

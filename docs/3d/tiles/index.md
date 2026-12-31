@@ -196,7 +196,7 @@ Every thing of this folder, set by set. What the columns mean: [README.md](READM
 | Thing | What | Class, material, use | In 3D | Graphics |
 |---|---|---|---|---|
 | [block-steps](antique/block-steps.json) | Low steps of dark stone blocks, two to a tile, across the whole width of a hall or down between two walls | ground, stone, stairs | stairs | 6 |
-| [brick-floor](antique/brick-floor.json) | Floor of loose reddish bricks lying in rows over a chasm; it breaks away row by row | ground, brick, floor | level | 4 |
+| [brick-floor](antique/brick-floor.json) | Floor of loose reddish bricks lying in rows over a chasm; it breaks away piece by piece, two tiles wide each, under whoever crosses it | ground, brick, floor | level | 4 |
 | [bricked-gate](antique/bricked-gate.json) | Rows of small rough stones that wall up a gate between two pillars, two tiles high, in the shade of the lintel; they burst and fall to the ground, then the gate is open | fixture, stone, wall | wall | 8 |
 | [brink-stones](antique/brink-stones.json) | A row of loose pale blocks along the brink of a chasm in the temple, darkness beyond them; what is left of a parapet | ground, stone, edge | box | 2 |
 | [broken-edge](antique/broken-edge.json) | Where the temple floor breaks off over the chasm: two courses of coloured bricks, the black depth below | ground, brick, edge | wall | 4 |
@@ -206,7 +206,7 @@ Every thing of this folder, set by set. What the columns mean: [README.md](READM
 | [carved-post](antique/carved-post.json) | A small upright post of three carved square blocks, a face on the upper one, in the middle of a way; its other state is antique/idol-block, the same stone turned corner forward | fixture, stone, statue | wall | 2 |
 | [cobble-floor](antique/cobble-floor.json) | Dark cobbled floor of the temple halls, in places under smooth old plaster | ground, stone, floor | level | 13 |
 | [colonnade-wall](antique/colonnade-wall.json) | The dark rear wall of the temple's colonnade, small grey bricks in the shade | ground, brick, wall | wall | 3 |
-| [column](antique/column.json) | Tall column of the temple halls: a square slab on top, dark in its upper part, fluted and lit further down | fixture, stone, support | round | 10 |
+| [column](antique/column.json) | Tall column of the temple halls: a square slab on top, dark in its upper part, fluted and lit further down. Of one that stands south of a wall only the slab and its carved band show | fixture, stone, support | round | 10 |
 | [crystal-plates](antique/crystal-plates.json) | A way of round plates of blue crystal, two by two tiles each, that float over an abyss; they are there only after a change, one walks from one to the next | ground, crystal, bridge | top | 8 |
 | [figure-relief](antique/figure-relief.json) | A large picture carved in the pale front of a podium, four by four tiles: three people in long robes, standing side by side in a frame | ground, stone, ornament | wall | 16 |
 | [gallery-statue](antique/gallery-statue.json) | A pale stone figure in the dark gap between two columns of a gallery; one sees it only from the knees down, one half mirrored | fixture, stone, statue | card | 2 |
@@ -214,6 +214,7 @@ Every thing of this folder, set by set. What the columns mean: [README.md](READM
 | [great-column](antique/great-column.json) | A great round column, three tiles wide and ten high: a black round top seen from above, a fluted shaft with golden light on it, torches held out near its foot, a foot of thick rings; people pass behind it | fixture, stone, support | round | 21 |
 | [idol-block](antique/idol-block.json) | Carved square block of stone as high as a child, standing corner forward, an eye on its slanting top | fixture, stone, statue | box | 2 |
 | [jar-bearer](antique/jar-bearer.json) | A pale statue of a woman in a long robe, a folded wing at her back, twice as high as a man, who steadies a jar on her shoulder with one hand; she stands on a framed square base. Mirrored for the other side | fixture, stone, statue | round | 10 |
+| [lamp-niche](antique/lamp-niche.json) | Lit bricks round a torch on the temple’s wall, three tiles wide and three high: a round dark hollow behind the flame, warm bricks about it, over it mostly a frieze of small teeth between two curls | ground, stone, wall | wall | 12 |
 | [long-necked-beast](antique/long-necked-beast.json) | A mossy stone beast with a small head on a long upright neck, lying in profile on a fluted plinth, three tiles wide and six high; one of them has lost its neck | fixture, stone, statue | card | 20 |
 | [moulded-beam](antique/moulded-beam.json) | A beam of grey stone, one tile high, small worn leaves carved between two mouldings: the lintel over the temple's door, the rim of its podiums, the block under a statue | ground, stone, wall | wall | 2 |
 | [niche-statue](antique/niche-statue.json) | A worn stone figure of a bearded man in a long robe, one tile wide and three high, on a pedestal before the temple's walls and in niches | fixture, stone, statue | round | 7 |
@@ -231,7 +232,7 @@ Every thing of this folder, set by set. What the columns mean: [README.md](READM
 | [rising-gate](antique/rising-gate.json) | Gate of upright stone slabs under a beam with a row of triangles; it sinks into the floor to open. The same drawing stands for good before a long wall of skulls | fixture, stone, door | card | 6 |
 | [ruined-wall](antique/ruined-wall.json) | Broken piece of a temple wall: slanting bricks and splinters below a gap in its head | ground, brick, wall | wall | 3 |
 | [shouting-idol](antique/shouting-idol.json) | A crouching stone giant before a wall, three tiles wide and six high: a huge head in profile with an open mouth, its flat crown glowing, arms drawn up, both hands on a broad socket with carved signs | fixture, stone, statue | card | 20 |
-| [sign-frieze](antique/sign-frieze.json) | A band of dark grey stone with carved picture signs, two rows of them, between two pale mouldings, high on a wall; golden, it is the long side of a stone coffin | ground, stone, ornament | wall | 10 |
+| [sign-frieze](antique/sign-frieze.json) | Carved picture signs in two rows between pale mouldings. Grey, a band high on the palace’s wall; golden, the level lid of a coffin or an altar in the pyramid; dull green, a slab in the floor | ground, stone, ornament | wall | 10 |
 | [skull-wall](antique/skull-wall.json) | A band of rough grey stones with skulls and ribs between them, in and at the foot of the temple's walls | ground, bone, wall | wall | 5 |
 | [sliding-bridge](antique/sliding-bridge.json) | A dark stone way, two slabs wide, that pushes itself out from the broken edge over the chasm | ground, stone, bridge | level | 4 |
 | [spiked-chain](antique/spiked-chain.json) | Tall green metal spikes with a chain from one to the next, standing in a row on a wall: only their upper halves, the floor behind the wall shows between them | decoration, metal, fence | lattice | 6 |
@@ -240,7 +241,7 @@ Every thing of this folder, set by set. What the columns mean: [README.md](READM
 | [stepping-stones](antique/stepping-stones.json) | Round stone drums, two tiles wide, standing in a canal one before the other: one steps on them to cross. Some lie under the water, seen only as a dull blue shape, until they come up | ground, stone, bridge | top | 10 |
 | [sunken-stairs](antique/sunken-stairs.json) | Stairs that go down into the floor in a shaft two tiles deep: a pale rim, a fringe of carved points along its far wall, tall steps down to one side into the black | ground, stone, stairs | stairs | 6 |
 | [temple-door](antique/temple-door.json) | The wide door of the temple behind the colonnade: paving runs in from the porch, black below the lintel, a dark thin edge at each side | ground, stone, door | opening | 3 |
-| [temple-wall](antique/temple-wall.json) | Dark wall of the temple halls: hardly any joints, a frieze and curled ornaments under its head, bright only round the torches | ground, stone, wall | wall | 26 |
+| [temple-wall](antique/temple-wall.json) | Dark wall of the temple halls: hardly any joints, a pale ledge along its foot, carved friezes and mouldings where a lower storey or a niche begins; bright only round the torches | ground, stone, wall | wall | 14 |
 | [temple-wall-top](antique/temple-wall-top.json) | Level top of the temple's walls, all dark, with a thin pale edge | ground, stone, wall top | top | 6 |
 | [tiny-pyramid](antique/tiny-pyramid.json) | A little pyramid of brown stone, two by two tiles, on the corners of a great one or alone in the sand; one has to walk round it | fixture, stone, ornament | bank | 10 |
 | [torch](antique/torch.json) | Large burning torch of the temple halls, in a cup on the wall or in a bracket that leans out from a side wall | decoration, fire, light | card | 30 |
@@ -259,7 +260,7 @@ Every thing of this folder, set by set. What the columns mean: [README.md](READM
 | [dark-undergrowth](woods/dark-undergrowth.json) | Dense dark ferns and blades with single light tips that cover the ground of the wood beside the paths; nobody walks in it, nobody is hidden by it | ground, leaves, undergrowth | bank | 22 |
 | [dead-body](woods/dead-body.json) | A dark body with shaggy black clothes, pale face and hands, that lies slanting in an open pit | decoration, flesh, remains | ball | 2 |
 | [dead-branch](woods/dead-branch.json) | A dead bleached branch that has fallen into the undergrowth, forked, three tiles long | decoration, wood, undergrowth | pipe | 6 |
-| [dug-pit](woods/dug-pit.json) | A pit dug into the ground of the camp, a square standing on its corner, five tiles wide, deep dark walls in the north-west, scrap and bones on its floor | ground, earth, void | hole | 11 |
+| [dug-pit](woods/dug-pit.json) | A grave dug into the ground of the camp, a square standing on its corner, up to five tiles wide, deep dark walls in the north-west, scrap, stones and bones on its floor | ground, earth, void | hole | 11 |
 | [far-trunks](woods/far-trunks.json) | Bare pale violet trunks and saplings that stand in the dark behind the undergrowth, only the last tree or two one can still see | fixture, bark, tree | card | 10 |
 | [garden-lawn](woods/garden-lawn.json) | A lawn of a castle garden, green speckled with yellow and brown, plain and darker under trees; its edges lie ragged over path and rock | ground, grass, floor | level | 20 |
 | [great-trunk](woods/great-trunk.json) | A mighty old tree, three or four tiles thick, bark in long furrows, roots like buttresses lit from one side; bare branches reach out into the dark | fixture, bark, tree | round | 22 |
@@ -374,7 +375,7 @@ Every thing of this folder, set by set. What the columns mean: [README.md](READM
 
 | Thing | What | Class, material, use | In 3D | Graphics |
 |---|---|---|---|---|
-| [barricade](works/barricade.json) | Boulders heaped up in a pipe and held by a triangle of pale beams; it blocks the way until it is broken | fixture, rock, rubble | cliff | 10 |
+| [barricade](works/barricade.json) | Boulders heaped up and held by a triangle of pale beams. One blocks a pipe or a passage until it is broken; two side by side, a stone more between them, are the scaffold that carries a road | fixture, rock, rubble | cliff | 10 |
 | [basin-lamp](works/basin-lamp.json) | A small ringed lamp of glowing pale green glass on the inner wall of one basin; its light flickers | decoration, glass, light | wall | 1 |
 | [closed-pipe](works/closed-pipe.json) | A great rusty pipe, closed all round, three tiles high, lying across the ground; a half pipe runs into it, and whoever wades on inside is hidden by its shell | canopy, metal, pipe | pipe | 22 |
 | [copper-boiler](works/copper-boiler.json) | A squat copper stove with a lobed top, a grate in front and short feet; its lower half also serves as the cabin of a flying machine | fixture, metal, machine | round | 4 |
@@ -554,7 +555,7 @@ Every thing of this folder, set by set. What the columns mean: [README.md](READM
 | [round-carved-plate](cave/round-carved-plate.json) | A round plate of pale stone in the floor, three by three tiles, notched at both sides: signs carved along its upper rim, two linked rings in a frame in the middle | ground, stone, floor | level | 18 |
 | [round-hollows](cave/round-hollows.json) | Oval hollows of all sizes, close together like a honeycomb, each with a thin pale rim, on the rock deep in a well and on old metal | ground, rock, ornament | wall | 7 |
 | [sand-floor](cave/sand-floor.json) | Pale sand with a grid of fine dots, the trodden middle of a cave's floor | ground, sand, floor | level | 1 |
-| [shaft-rope](cave/shaft-rope.json) | Two thin ropes hanging down a deep shaft before the rock; they run when somebody is let down | fixture, rope, support | card | 2 |
+| [shaft-rope](cave/shaft-rope.json) | Two thin ropes hanging down a deep shaft before the rock; they run when somebody is let down, and one climbs out along them | fixture, rope, support | card | 2 |
 | [shelled-creature](cave/shelled-creature.json) | A creature as large as a hut, seen from the front: a ribbed dome of a shell with ragged thorns, below it a small face with two pale eyes, tusks and thick claws lying on the ground | sprite, chitin, animal | ball | 23 |
 | [spiny-pod](cave/spiny-pod.json) | An oval grey-green pod, three tiles high, wound round with thorny tendrils, that sits in the middle of the white spikes once the great insect is gone | fixture, chitin, remains | ball | 6 |
 | [stone-face](cave/stone-face.json) | The face of a beast carved in dark stone, four tiles wide, on a slab with level grooves let into the cave wall: round ears, hollow eyes, an open mouth with pointed teeth | fixture, stone, statue | wall | 6 |
@@ -605,7 +606,7 @@ Every thing of this folder, set by set. What the columns mean: [README.md](READM
 | [inn-sign](common/inn-sign.json) | A name board over the door of an inn, two tiles wide: letters and a small burning candle in a frame | decoration, wood, letters | wall | 2 |
 | [large-barrel](common/large-barrel.json) | A large upright barrel, two tiles wide and two high, its lid open to the dark inside, broad pale metal hoops round the staves; one half mirrored | decoration, wood, container | round | 2 |
 | [loose-stones](common/loose-stones.json) | Rounded grey stones lying at the foot of a cliff | decoration, rock, rubble | ball | 16 |
-| [low-boulder](common/low-boulder.json) | A low rounded boulder like a sleeping animal, two tiles long, small stones along its foot; one has to walk round it | decoration, rock, rubble | ball | 2 |
+| [low-boulder](common/low-boulder.json) | A low rounded boulder like a sleeping animal, two tiles long, small stones along its foot; one has to walk round it. One lies on the floor of a dug grave | decoration, rock, rubble | ball | 2 |
 | [low-table](common/low-table.json) | A long low table on short thick feet, a dark gap below; its top is of level planks or covered with a brown patterned cloth | decoration, wood, furniture | top | 10 |
 | [lying-barrel](common/lying-barrel.json) | A small barrel lying on its side, its round head to the viewer or its hoops upright; they lie in rows and piles | decoration, wood, container | pipe | 10 |
 | [old-bones](common/old-bones.json) | Bleached bones of large animals lying about: a rib cage, a long skull, loose ribs | decoration, bone, remains | ball | 23 |

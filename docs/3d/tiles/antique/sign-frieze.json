@@ -1,5 +1,5 @@
 {
-  "says": "A band of dark grey stone with carved picture signs, two rows of them, between two pale mouldings, high on a wall; golden, it is the long side of a stone coffin",
+  "says": "Carved picture signs in two rows between pale mouldings. Grey, a band high on the palace’s wall; golden, the level lid of a coffin or an altar in the pyramid; dull green, a slab in the floor",
   "is": "ground",
   "material": "stone",
   "use": "ornament",
@@ -10,7 +10,7 @@
   "tiles": {
     "0e02567c": {"says":"lower half: a framed sign, pale moulding","no":[1536],"game":"back layer, open and shut","beside":["5d296084","c2926194","fac39408"]},
     "5d296084": {"says":"upper half: pale moulding, a row of small signs","no":[1533],"game":"both layers, open and shut","beside":["0e02567c","8e9f4266","99ca9191"]},
-    "5e91621f": {"says":"end of the band, upper half: the frame turns down, a sign; golden, the band is a stone coffin in the pyramid","no":[1531],"game":"both layers, open and shut","beside":["64bd2ef8","8e9f4266"]},
+    "5e91621f": {"says":"end, upper half: the frame turns down, a sign; mirrored it is the other end","no":[1531],"game":"both layers, open and shut","beside":["64bd2ef8","8e9f4266"]},
     "64bd2ef8": {"says":"end of the band, lower half: the frame turns, a standing sign","no":[1534],"game":"both layers, open and shut","beside":["5e91621f","c2926194"]},
     "8e9f4266": {"says":"upper half: pale moulding, a lying beast","no":[1532],"game":"both layers, open and shut","beside":["c2926194","5d296084","5e91621f","cc4f937a"]},
     "99ca9191": {"says":"upper half: pale moulding, the upper signs, an eye","no":[1539],"game":"both layers, open and shut","beside":["fac39408","cc4f937a","5d296084"]},
