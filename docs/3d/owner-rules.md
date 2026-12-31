@@ -132,7 +132,7 @@ What the owner asked of every room when the polish round began ([polish.md](poli
 | **The holding room** (2026-12-30, `0x1E`): the bright bricks are a bench of blocks, each 1 x 1 x 1 tile; 1 x 1 x 3 and 1 x 1 x 1 together make an L. The corners in the southwest and southeast have that bench too | `0x1E` |
 | `0x1E`: the western wall has a wall's pattern, no drawn-out beams; mesh and collision are the same line, and no wall stands before the Boy where 2D shows him | `0x1E` |
 | `0x1E`: the armour in the south stands on the ground, also when it can then hardly be seen; the same in the hidden room. Its gourd is a widget | `0x1E` |
-| **A hidden passage hides whoever walks in it, as in 2D.** Its entrance may be hinted at in the wall, as an opening (2026-12-30, `0x1E`) | `0x1E`, [tunnels.md](tunnels.md) |
+| **A hidden passage hides whoever walks in it, as in 2D.** Its entrance may be hinted at in the wall, as an opening (2026-12-30, `0x1E`). The hint is a very subtle crack in the wall: with none nobody would know the way, with a plain one it is no secret (2026-12-31, `0x3C`) | `0x1E`, [tunnels.md](tunnels.md) |
 | **The throne room** (2026-12-30, `0x4D`): the banners hang inside, before the windows, not outside. The white houses go on behind the windows, so that one never looks past them (above all in the west). No painted reflection on the floor: the floor itself reflects | `0x4D`, [water.md](../renderer/water.md) |
 | `0x4D`: the red cloth at the left and right border is a curtain in the foreground, not the side of the room (2026-12-30) | `0x4D` |
 | **`0x4D`, second look** (2026-12-30): *really good now*. The drapes go on far to the left and the right in plain black, like a canopy. The whole arch shows in the floor, as in the game's paint. The railing is a row of cubes in the background, the upper part of its tile seen from above and the lower from the front | `0x4D` |
@@ -171,7 +171,10 @@ What the owner asked of every room when the polish round began ([polish.md](poli
 | **A way in is seen at least as well as in 2D** (2026-12-31): no thicket before the entrance to `0x26`; the hidden way in the volcano can be found, and the room behind it lies on the level of its entrance | `0x25`, `0x3C` |
 | A large flower of the swamp pops out like a sprite (2026-12-31) | `0x65` `0x66` `0x01` |
 | The great stump stands in the middle of its platform: the platform was built round it (2026-12-31) | `0x65` |
-| **The palace is one house with an upper storey**, not two fronts, one behind the other (2026-12-31) | `0x0B` |
+| **The palace is one house with an upper storey**, not two fronts, one behind the other; the upper storey is the ground floor copied on top of itself, flush with it, no setback (2026-12-31) | `0x0B` |
+| **What lies beneath a bridge is modelled without the bridge**: take it away, make the ground and water look good on their own, bring it back (2026-12-31) | `0x65`, every bridge |
+| The hall of the pyramid's boss has diagonal walls between the ones at 90° (2026-12-31) | `0x58` |
+| The tower in the sky is three towers, joined by slanting bridges, as seen from the world map (2026-12-31) | `0x37` |
 | The triangles that support the town wall are slim: no deeper than the one stone they are drawn with (2026-12-31) | `0x1B`, the town's gate in the desert; the same in the town wall's rooms |
 | At a crossing of two ways nobody is cut by an edge or a front: he is before it or in it (2026-12-31, the volcano; perhaps every crossing) | [tunnels.md](tunnels.md) |
 | Pillars are bodies, what decorates them is a flat plane before them | `0x1C`, `0x2B`, panels |
