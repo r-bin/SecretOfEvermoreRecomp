@@ -99,17 +99,17 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 | `0x0C` | An inn and a store, two houses on one map | 12 / 23; apart | – | – | – | |
 | `0x1C` | A court with a colonnade and a fountain | 4 / 21 | – | – | – | |
 | `0x1B` | The endless desert | 0 / 28; carried apart | – | 12-30 | – | **Owner, 12-30:** the dark spots were cloud shadows: gone from the desert. The oasis was bad. **Repaired 12-31:** a box of stone with the water below its rim, a palm with its leaves before the trunk; waits for the owner |
-| `0x6B` | Autumn rocks and a waterfall, pieces of a scene | 1 / 23; cliffs | – | – | – | |
+| `0x6B` | Autumn rocks and a waterfall, pieces of a scene | 1 / 23; cliffs | no, 1 / 4 | – | – | all rock of the west, the chasm and the fall are flat: build anew. It is the gorge from `0x2F`’s northern way out, no mere kit; its eastern half needs a state from the right scene first |
 | `0x05` | Autumn undergrowth between a cliff and the sea | 3 / 21; carried | – | – | – | |
 | `0x07` | A river between a wood and grey rock | 1 / 8; cliffs apart there | – | – | – | |
-| `0x4F` | A ledge above the beach | 4 / 14; even | – | – | – | |
-| `0x2E` | A cave with a stone face | 1 / 0; round height there | – | – | – | |
-| `0x68` | A ship before the cliff | 1 / 25; height carried | – | – | – | |
-| `0x30` | Three caves and two cabins | 3 / 30; round | – | – | – | |
-| `0x04` | A paved place above the sea, with a launch ring | 0 / 7; height | – | – | – | |
-| `0x2F` | A camp at a river in autumn | 3 / 33 | – | – | – | |
+| `0x4F` | A ledge above the beach | 4 / 14; even | no, 3 / 4 | – | – | the causeway over the ravine falls from 96 to 6 instead of lying level; eastern gap torn; side walls in streaks |
+| `0x2E` | A cave with a stone face | 1 / 0; round height there | no, 3 / 4 | – | – | no southern wall, side walls in facets |
+| `0x68` | A ship before the cliff | 1 / 25; height carried | no, 4 / 4 | – | – | a crate torn in two; rock drawn 231 to 276 high is built 195 and leans |
+| `0x30` | Three caves and two cabins | 3 / 30; round | no, 3 / 4 | – | – | no southern wall in the three caves, torn crates, black corners in the cabins |
+| `0x04` | A paved place above the sea, with a launch ring | 0 / 7; height | no, 3 / 4 | – | – | the crowns’ cells lie a second time on the ground; the ring is no cylinder (also `0x36` `0x5A` `0x3A` `0x1C`) |
+| `0x2F` | A camp at a river in autumn | 3 / 33 | no, 2 / 4 | – | – | the dried-up river bed is level with its banks, their rock stands as loose slabs; carts with holes |
 | `0x06` | A great stepped pyramid in a lake | 5 / 18; height carried | no (owner) | 12-31 | – | each flight of stairs one cut, cracks go in. Left: a torn thicket at the pit’s south-eastern corner |
-| `0x64` | A cave with four small pyramids | 0 / 7; round height there | – | – | – | |
+| `0x64` | A cave with four small pyramids | 0 / 7; round height there | no, 3 / 4 | – | – | no southern wall, the two columns bend with the rock |
 | `0x55` | Pyramid: the maze with the canal | 7 / 77; upright apart there | – | – | – | |
 | `0x56` | Pyramid: the maze with the sarcophagi | 4 / 80; upright apart | – | – | – | |
 | `0x57` | Pyramid: the maze with the round plates | 1 / 44; upright | – | – | – | |
@@ -228,11 +228,13 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 - 2026-12-31, 00:27: the arena's fire, lights and booths in. Open there: hidden fences still throw shadows; two spikes are missing once the right pillar is gone (a face with `when: [1, 2]`); is the middle pillar's broad shadow missed?
 - 2026-12-31, 00:37: gourds under leaves are whole, with and without the canopy (`0x26` `0x38` `0x41`). Open: with widgets hidden the southern gourd of `0x26` leaves a strip of dark earth with straight sides.
 - 2026-12-31, 01:21: pyramid, palace, gate court in, and round spikes in `0x55` `0x56` `0x57` `0x5F`. Three to six in a hundred more instructions a frame; the time by the clock is still to be taken on a quiet machine.
+- 2026-12-31, 01:26: `0x2F` `0x04` `0x4F` `0x6B` `0x68` `0x2E` `0x30` `0x64` reviewed (r11), none works. Causes in several: caves without a southern wall (`0x2E` `0x30` `0x64`), painted shade left as slabs beside the real shadow (`0x2F` `0x04` `0x4F` `0x68` `0x30` `0x64`),
+  cells of a crown left on the ground (`0x2F` `0x04` `0x6B`), water level with its bank (`0x2F` `0x04`), rock past the map’s edge in widescreen (`0x04` `0x2E` `0x64` `0x59` `0x5B`). For the library: boar on the ground, dug grave, rainbow. For the owner: near the southern border the camera shows less of the north (`Follow`).
 
 ## Next
 
-1. Under way (each hands over `out/renderer/polish/f<n>-hand.md`): swamp `0x65` `0x66` `0x01`; rocks `0x59` `0x5B` `0x67`; act 2 `0x1C` `0x07` `0x05`; side and
-   southern walls like the northern one, `0x3E` `0x3B` `0x3C` `0x3F` `0x1E` `0x3A` `0x08` `0x0C`, then the same for every room whose side walls lean.
-2. Repairs in C, one after the other where they share a file: `0x34`’s baked dark, the bank behind the western hut of `0x25`; then what is left of `0x18` `0x41` `0x5A` `0x16`.
+1. Under way (each hands over `out/renderer/polish/f<n>-hand.md`): swamp `0x65` `0x66` `0x01`; rocks `0x59` `0x5B` `0x67`; act 2 `0x1C` `0x07` `0x05`, `0x2F` `0x04`, `0x68` `0x4F`; side and
+   southern walls like the northern one, `0x3E` `0x3B` `0x3C` `0x3F` `0x1E` `0x3A` `0x08` `0x0C`, then the same for the caves `0x2E` `0x30` `0x64` and every room whose side walls lean.
+2. Repairs in C, one after the other where they share a file: the launch ring as a cylinder with a hollow; leaves of a crown that lie on the ground; painted shade under a thing that has a real one; `0x34`’s baked dark, the bank behind the western hut of `0x25`; then what is left of `0x18` `0x41` `0x5A` `0x16`.
 3. Fresh reviewers for what was repaired, then act 2 on, by the reports in `out/renderer/polish/<room>.md`.
 4. Two repairs in C at once need two working copies: `out/renderer/polish/mktree.sh <name>` makes one with a build of its own.
