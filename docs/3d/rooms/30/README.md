@@ -2,9 +2,9 @@
 
 Five rooms on one map: three caves used as stores, with crates, barrels, jars and torches, and two cabins of planks with a counter, shelves and tables.
 
-**Shape.** Five boxes of one depth. The caves are round, the cabins square.
+**Shape.** Five boxes of one depth, 96. The caves are round, the cabins square. The second and the third cave are one drawing; the third has a fold more behind the barrels.
 
-**Look out for.** Goods stand in rows before a straight wall. The cabins have upright plank walls all round, the caves may be uneven.
+**Look out for.** Goods stand in rows before a straight wall. The cabins have upright log walls all round. The caves' rock leans in the drawing, seen from above; it is one upright wall all round, and outside it the game draws dark rock. The pier in the first cave is as high as the walls. The green pots are one drawing, whole only at 66,528: the rims and the shade cover the others. The flat grey on the rock and the floor is the shade of the 2D picture.
 
 <!-- facts: written from room.json by tools/renderer/rooms/pages.mts -->
 | | |

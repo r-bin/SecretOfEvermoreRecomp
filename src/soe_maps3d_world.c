@@ -3303,8 +3303,9 @@ static void Paint(int band, int bands, void *data)
                 continue;
             }
             const int block = M3dBlockDot(w, vram, tiles1, tiles2, rx, ry, one, two, &fill);
-            /* Without depth no block has walls to carry its paint: it stays on its own layer. On the ground's sheet the water of 0x01 ran over the hut that stands in it. */
-            if (block && !(block == 2 && w->flat)) {
+            /* Without depth no block has walls to carry its paint: where the layer in front has a mesh it stays on that. On the ground's sheet the water of 0x01 ran over the hut that stands in it;
+             * the bench of 0x30 has no mesh in front, and was gone. */
+            if (block && !(block == 2 && w->flat && rx >= 0 && ry >= 0 && rx < w->w && ry < w->h && w->cover[ry / kM3dNode * w->nodes_w + rx / kM3dNode])) {
                 const uint32_t seen = over ? cover : ground;
                 /* The painted glow round a flame lies on what is behind it: cut out it hung there as a disc, on the wall itself it stays. The lamp has its own glow. */
                 const int glow = block > 2 && seen != colour[two] && !(colour[two] & 0x808080);

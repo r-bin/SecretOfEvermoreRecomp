@@ -1299,7 +1299,6 @@
 { 0x60, kRoughHall, 0, 0, 0, 0, 96 },
 { 0x63, kRoughHall, 0, 0, 0, 0, 64 },
 { 0x64, kRoughHall, 0, 0, 0, 0, 128 },
-{ 0x64, kRoughSide, 224, 40, 256, 92, 0 },   /* clean cave rock for both west and east side walls */
 { 0x6F, kRoughHall, 0, 0, 0, 0, 160 },
 { 0x6F, kRoughFlat, 0, 352, 496, 464, 0 },   /* floor, rim and black in the south: it stood as a stair with floor behind it */
 { 0x6F, kRoughBlock, 160, 240, 320, 304, 16 },   /* the table */
@@ -1453,7 +1452,6 @@
 { 0x2D, kRoughFlat, 1520, 1392, 1600, 1536, 34 },
 { 0x2D, kRoughBlock, 384, 736, 512, 864, 104 },   /* the same niches further north */
 { 0x2D, kRoughBlock, 640, 736, 768, 864, 104 },
-{ 0x2E, kRoughFlat, 0, 160, 288, 240, 0 },   /* the rim in the south lies level: it was a stair with floor behind it */
 { 0x2E, kRoughFlat, 64, 96, 128, 144, 0 },   /* the bed of embers lies on the floor: it leaned like a wall and lit one wedge with a hard edge */
 { 0x2F, kRoughBlock, 720, 584, 736, 608, 16 },   /* a statue on its plinth */
 { 0x2F, kRoughCard, 720, 544, 736, 592, 16, 0xFF },
@@ -1491,13 +1489,6 @@
 { 0x2F, kRoughTree, 0, 896, 608, 944, 0, 1 << 3 },
 { 0x2F, kRoughSparks, 296, 336, 360, 352, 0 },   /* stones round the hearth lie on the sand: they hung in the air as splinters */
 { 0x2F, kRoughSparks, 296, 288, 304, 336, 0 },
-{ 0x30, kRoughFlat, 0, 228, 224, 336, 0 },   /* first cave: what lies south of a rim is level with the floor, */
-{ 0x30, kRoughFlat, 160, 208, 192, 228, 0 },
-{ 0x30, kRoughFlat, 192, 300, 368, 336, 0 },
-{ 0x30, kRoughFlat, 512, 228, 816, 288, 0 },   /* second cave, */
-{ 0x30, kRoughFlat, 672, 184, 816, 228, 0 },
-{ 0x30, kRoughFlat, 0, 676, 304, 736, 0 },   /* third cave */
-{ 0x30, kRoughFlat, 160, 628, 304, 676, 0 },
 { 0x30, kRoughFlat, 16, 144, 80, 176, 0 },   /* hides on the floor */
 { 0x30, kRoughFlat, 128, 160, 192, 192, 0 },
 { 0x30, kRoughFlat, 592, 108, 656, 144, 0 },
@@ -1506,9 +1497,6 @@
 { 0x30, kRoughBlock, 64, 160, 128, 192, 16 },
 { 0x30, kRoughCard, 64, 560, 160, 620, 4, 1 << 3 },   /* a pile of crates, painted on both layers */
 { 0x30, kRoughCard, 176, 528, 240, 592, 0, 1 << 3 },   /* a pile of barrels */
-{ 0x30, kRoughCard, 144, 128, 176, 160, 0, 0xFD },   /* green cauldrons; palette 1 is the rock behind them */
-{ 0x30, kRoughCard, 720, 112, 752, 144, 0, 0xFD },
-{ 0x30, kRoughCard, 736, 144, 768, 176, 0, 0xFD },
 { 0x30, kRoughBlock, 944, 496, 1008, 544, 16 },   /* the tavern: two tables, */
 { 0x30, kRoughBlock, 944, 560, 1008, 608, 16 },
 { 0x30, kRoughBlock, 720, 496, 848, 544, 16 },   /* the counter, its arm to the wall, */
@@ -1523,9 +1511,6 @@
 { 0x30, kRoughFlat, 64, 544, 80, 560, 0, 1 << 1 },
 { 0x30, kRoughFlat, 112, 544, 144, 560, 0, 1 << 1 },
 { 0x30, kRoughFlat, 16, 560, 48, 640, 0, 1 << 1 },
-{ 0x30, kRoughSide, 144, 16, 160, 96, 0 },   /* bare rock without that shade for the sides of each cave, it was painted on them as flat grey plates; */
-{ 0x30, kRoughSide, 656, 16, 672, 96, 0 },
-{ 0x30, kRoughSide, 144, 464, 160, 544, 0 },
 { 0x30, kRoughSide, 536, 472, 616, 500, 0 },   /* logs for the two cabins */
 { 0x30, kRoughSide, 864, 428, 960, 448, 0 },
 { 0x35, kRoughTall, 0, 0, 0, 0, 48 },   /* the walls end evenly; higher up their paint fades and the tops were teeth */
@@ -1611,7 +1596,6 @@
 { 0x05, kRoughFlat, 272, 224, 304, 288, 0 },   /* the gap in the low wall and the pebbles before it */
 /* ---- f ---- */
 { 0x60, kRoughFlat, 32, 240, 288, 272, 0 },   /* what lies south of the cellar's floor is level with it: the rim stood as a row of blocks */
-{ 0x64, kRoughFlat, 0, 224, 336, 288, 0 },   /* the rim in the south: it stood as a stair with black holes and floor behind it */
 { 0x60, kRoughFlat, 144, 144, 208, 160, 0 },   /* the wall goes straight on behind the barrels: it stood nearer there, with a slit beside the stairs */
 { 0x60, kRoughFlat, 0, 0, 16, 272, 0 },   /* the black outside in the west lies low all along: half of it stood as a second wall with planks before it */
 { 0x61, kRoughHeaven, 0, 0, 768, 144, 1 },   /* the sky and the logo on it: no lamp on them, the lightning lit the foot of a letter */

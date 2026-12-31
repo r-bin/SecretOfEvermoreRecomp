@@ -1,7 +1,7 @@
 {
   "says": "Inside the hut",
   "biome": "indoor",
-  "tags": ["hut","cut-away"],
+  "tags": ["hut"],
   "walls": [76],
   "floors": [0],
   "widgets": [

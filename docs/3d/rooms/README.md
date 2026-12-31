@@ -58,13 +58,13 @@ What a biome and a tag ask for: [biomes.md](../biomes.md). The room as one pictu
 | [`2B`](2b/README.md) | The temple’s front | town | stairs columns storeys | 128 45 | 0 16 32 48 64 |
 | [`2C`](2c/README.md) | Temple ruins: the hall of four great columns | indoor | hall columns | 168 | 0 |
 | [`2D`](2d/README.md) | Temple ruins: the great maze | indoor | maze columns stairs storeys pit | 138 294 | 52 80 |
-| [`2E`](2e/README.md) | A cave with a stone face | cave |  | 128 | 0 |
+| [`2E`](2e/README.md) | A cave with a stone face | cave |  | 94 | 0 |
 | [`2F`](2f/README.md) | A camp at a river in autumn | forest | water cliffs canopy bridge camp | 96 | 0 |
 | [`30`](30/README.md) | Three caves and two cabins | cave | several | 96 | 0 |
 | [`31`](31/README.md) | The street of the first scene | town | scene night canopy | 146 104 132 | 0 |
 | [`32`](32/README.md) | The same street years later | town | scene | 132 96 | 4 |
 | [`33`](33/README.md) | A hut in the jungle | jungle | canopy hut night |  | 0 |
-| [`34`](34/README.md) | Inside the hut | indoor | hut cut-away | 76 | 0 |
+| [`34`](34/README.md) | Inside the hut | indoor | hut | 76 | 0 |
 | [`35`](35/README.md) | Five small caves | cave | several maze | 46 | 0 |
 | [`36`](36/README.md) | The first clearing, with a launch ring | jungle | canopy ring |  | 0 |
 | [`37`](37/README.md) | A tower of ropes and scrap in the sky | scaffold | storeys tower stairs |  | 0 |
@@ -112,7 +112,7 @@ What a biome and a tag ask for: [biomes.md](../biomes.md). The room as one pictu
 | [`61`](61/README.md) | The front of a tower of machines and the skyline of the title | picture | scene night tower machines pipes parallax |  |  |
 | [`62`](62/README.md) | The fair in a walled yard | town | stairs storeys | 95 185 47 | 0 48 |
 | [`63`](63/README.md) | Inside two wagons | indoor | several stairs | 64 | 0 |
-| [`64`](64/README.md) | A cave with four small pyramids | cave | boss columns | 128 110 | 0 |
+| [`64`](64/README.md) | A cave with four small pyramids | cave | boss columns | 96 | 0 |
 | [`65`](65/README.md) | The swamp’s maze of paths | swamp | maze bridge water |  | 0 64 |
 | [`66`](66/README.md) | Where the jungle ends in the swamp | swamp | canopy water |  | 0 |
 | [`67`](67/README.md) | The mire with the giant insect | swamp | cliffs storeys giant bones | 48 96 | 0 48 |

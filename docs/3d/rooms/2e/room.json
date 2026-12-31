@@ -2,7 +2,7 @@
   "says": "A cave with a stone face",
   "biome": "cave",
   "tags": [],
-  "walls": [128],
+  "walls": [94],
   "floors": [0],
   "widgets": [
     {"what":"gourd","at":[[176,96,32,32],[208,112,32,32]],"states":["full","looted"]},

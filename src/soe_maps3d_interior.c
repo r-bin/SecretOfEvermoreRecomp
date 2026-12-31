@@ -139,15 +139,13 @@ static void Floor(M3dModel *m, const M3dScene *s, const Shell *sh, const M3dProf
                     FloorPoint(sh, feet, n_feet, x1, b1 + (f1 - b1) * b), FloorPoint(sh, feet, n_feet, x0, b0 + (f0 - b0) * b));
         }
     }
-    /* Extend the outer void floor down to the bottom of the room so nothing south of the cutaway wall ever falls through to empty depth. */
+    /* South of where one walks the picture goes on, its rim and the black round it, and beyond the picture's end black as far as the southern wall. */
     M3dBeginMesh(m, t, 0);
     for (int i = 0; i + 1 < sh->n; i++) {
-        const int x = sh->x0 + i;
-        if (x >= p->door0 && x < p->door1) continue;
-        const float f0 = sh->front[i], f1 = sh->front[i + 1];
-        const M3dVertex v0 = { (float)x, 0, f0, 0, 0, 0 }, v1 = { (float)(x + 1), 0, f1, 0, 0, 0 };
-        const M3dVertex v2 = { (float)(x + 1), 0, (float)s->h, 0, 0, 0 }, v3 = { (float)x, 0, (float)s->h, 0, 0, 0 };
-        M3dQuad(m, v0, v1, v2, v3);
+        const float x0 = (float)(sh->x0 + i), x1 = x0 + 1, h = (float)s->h, f0 = sh->front[i], f1 = sh->front[i + 1];
+        if (x0 < p->door0 || x0 >= p->door1) M3dQuad(m, (M3dVertex){ x0, 0, f0, x0, f0, 1 }, (M3dVertex){ x1, 0, f1, x1, f1, 1 }, (M3dVertex){ x1, 0, h, x1, h, 1 }, (M3dVertex){ x0, 0, h, x0, h, 1 });
+        const float to = fmaxf(f0, f1) + (float)sh->height + 2;
+        if (to > h) M3dQuad(m, (M3dVertex){ x0, 0, h, 0, 0, 0 }, (M3dVertex){ x1, 0, h, 0, 0, 0 }, (M3dVertex){ x1, 0, to, 0, 0, 0 }, (M3dVertex){ x0, 0, to, 0, 0, 0 });
     }
 }
 
@@ -166,7 +164,15 @@ static M3dVertex WallPoint(const Shell *sh, const Stretch *w, float t, float y)
     return (M3dVertex){ x, y, z, (float)sh->x0 + c, sh->back[(int)roundf(c)] - y, light };
 }
 
-/* The wall all the way round. The game shows only the back of it; the rest repeats a clean stretch of that. */
+static void Black(M3dModel *m, float xa, float za, float xb, float zb, float cap)
+{
+    for (float y = 0; y < cap; y += 8) {
+        const float hi = fminf(y + 8, cap);
+        M3dQuad(m, (M3dVertex){ xa, y, za, 0.5f, 0.5f, 0 }, (M3dVertex){ xa, hi, za, 0.5f, 0.5f, 0 }, (M3dVertex){ xb, hi, zb, 0.5f, 0.5f, 0 }, (M3dVertex){ xb, y, zb, 0.5f, 0.5f, 0 });
+    }
+}
+
+/* The wall all the way round. The game shows the back of it only, painted; in the south one looks over it into the hut. */
 static void Wall(M3dModel *m, const M3dScene *s, const Shell *sh, const M3dProfile *p)
 {
     static float ring[kRingMax][2];
@@ -185,11 +191,10 @@ static void Wall(M3dModel *m, const M3dScene *s, const Shell *sh, const M3dProfi
     if (t < 0) return;
     const int32_t clean = (int32_t)(kM3dClean * M3dPixels(s));
     for (int32_t o = 0; o < s->w * s->h; o++) m->texture[t].source[o] = clean + o;
-    /* Dedicated opaque black texture for the southern cutaway wall so its depth writes ALWAYS occlude sprites behind it. */
+    /* Black that covers whoever stands behind it. */
     const int tb = M3dAddTexture(m, 0, 0, 2, 2);
     if (tb >= 0) {
         const int32_t bg2 = (int32_t)(kM3dBg2 * M3dPixels(s));
-        /* Use pixel (0,0) in kM3dClean (opaque floor dot? no, use a solid dark pixel from s->dots2 by scanning for any nonzero dot). */
         int32_t solid_o = bg2 + 16;
         for (int32_t o = 0; o < s->w * s->h; o++) if (s->dots2[o]) { solid_o = bg2 + o; break; }
         for (int k = 0; k < 4; k++) m->texture[tb].source[k] = solid_o;
@@ -200,8 +205,7 @@ static void Wall(M3dModel *m, const M3dScene *s, const Shell *sh, const M3dProfi
         Stretch w = { ring[i][0], ring[i][1], ring[i + 1][0], ring[i + 1][1], along, 0, 0 };
         w.length = hypotf(w.xb - w.xa, w.zb - w.za);
         along += w.length;
-        const float mid = (w.xa + w.xb) / 2;
-        if (w.length <= 0 || i >= seen) continue;
+        if (w.length <= 0 || (i >= seen && i != points - 2)) continue;      /* the last one closes the ring in the west */
         const int c0 = i * 2 < n ? i * 2 : n - 1, c1 = i * 2 + 2 < n ? i * 2 + 2 : n - 1;
         w.drawn = i + 1 < seen && w.length < 5 && sh->whole[c0] && sh->whole[c1];
         const int steps = w.drawn ? 1 : (int)fmaxf(1, ceilf(w.length / 4));
@@ -213,37 +217,16 @@ static void Wall(M3dModel *m, const M3dScene *s, const Shell *sh, const M3dProfi
             }
         }
     }
-    /* Southern cutaway wall (opaque dark exterior matching the 2D surround, strictly outside collision, open at doorway). */
-    if (tb >= 0) M3dBeginMesh(m, tb, 0);
-    else M3dBeginMesh(m, t, 0);
-    for (int i = seen; i + 1 < points; i++) {
-        Stretch w = { ring[i][0], ring[i][1], ring[i + 1][0], ring[i + 1][1], 0, 0, 0 };
-        w.length = hypotf(w.xb - w.xa, w.zb - w.za);
-        const float mid = (w.xa + w.xb) / 2;
-        if (w.length <= 0 || (mid >= (float)p->door0 && mid <= (float)p->door1)) continue;
-        w.za += 1.0f;
-        w.zb += 1.0f;
-        const float dx = w.xb - w.xa, dz = w.zb - w.za;
-        if (fabsf(dz) > 0.25f && fabsf(dx) > 0.01f) {
-            const float nx = -dz / w.length, nz = dx / w.length;
-            if (nz > 0) { w.xa += nx * 1.5f; w.xb += nx * 1.5f; w.za += nz * 1.5f; w.zb += nz * 1.5f; }
-            else { w.xa -= nx * 1.5f; w.xb -= nx * 1.5f; w.za -= nz * 1.5f; w.zb -= nz * 1.5f; }
-        }
-        const float cap = 32.0f;
-        for (float y = 0; y < cap; y += 8) {
-            const float lo = y, hi = y + 8 < cap ? y + 8 : cap;
-            const M3dVertex v0 = { w.xa, lo, w.za, 0.5f, 0.5f, 0 }, v1 = { w.xa, hi, w.za, 0.5f, 0.5f, 0 };
-            const M3dVertex v2 = { w.xb, hi, w.zb, 0.5f, 0.5f, 0 }, v3 = { w.xb, lo, w.zb, 0.5f, 0.5f, 0 };
-            M3dQuad(m, v0, v1, v2, v3);
-        }
-        if (fabsf(w.xa - (float)p->door0) < 2 || fabsf(w.xb - (float)p->door0) < 2 || fabsf(w.xa - (float)p->door1) < 2 || fabsf(w.xb - (float)p->door1) < 2) {
-            const float jx = fabsf(w.xa - (float)p->door0) < 2 || fabsf(w.xa - (float)p->door1) < 2 ? w.xa : w.xb;
-            const float jz = jx == w.xa ? w.za : w.zb;
-            const M3dVertex a0 = { jx, 0, jz, 0.5f, 0.5f, 0 }, a1 = { jx, cap, jz, 0.5f, 0.5f, 0 };
-            const M3dVertex a2 = { jx, cap, jz + 2, 0.5f, 0.5f, 0 }, a3 = { jx, 0, jz + 2, 0.5f, 0.5f, 0 };
-            M3dQuad(m, a0, a1, a2, a3);
-        }
+    /* The southern wall: as high as the others and black, for nobody drew it. It stands as far south of the way's end as it is high, so its upper edge lies in the picture where the floor
+     * ends. Right at the way's end it was 32 high, and cut the round floor off in two straight steps beside the way out. */
+    M3dBeginMesh(m, tb >= 0 ? tb : t, 0);
+    const float cap = (float)sh->height, turn[2][2] = { { ring[seen][0], ring[seen][1] }, { ring[points - 2][0], ring[points - 2][1] } };
+    for (int i = seen; i + 1 < points - 1; i++) {
+        const float xa = ring[i][0], za = ring[i][1] + cap, xb = ring[i + 1][0], zb = ring[i + 1][1] + cap;
+        if ((xa + xb) / 2 >= (float)p->door0 && (xa + xb) / 2 <= (float)p->door1) continue;
+        Black(m, xa, za, xb, zb, cap);
     }
+    for (int k = 0; k < 2; k++) Black(m, turn[k][0], turn[k][1], turn[k][0], turn[k][1] + cap, cap);
 }
 
 /* The part's own pixels, and one pixel around them so a rounded side never samples a hole. */

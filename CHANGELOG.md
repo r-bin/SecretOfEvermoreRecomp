@@ -16,7 +16,8 @@ One section per release, newest first; the release page shows it. `VERSION` name
 - **3D maps: one shadow for whoever flies or leaps**, where the game draws it, instead of a second one beside him.
 - **3D maps: a desert without odd shadows.** The dark bars west of the temples and the brown fields painted round them are gone (`0x1B`); sand in six more rooms has only the shadows the light throws.
 - **3D maps: side walls that are walls.** In the volcano's caves, in two courts of the castle and in the inn's store the walls in the east, west and south stand upright, are as high as the one in the north and have its rock or bricks instead of streaks, and their
-  corners are closed (`0x3E` `0x3B` `0x3C` `0x3F` `0x1E` `0x3A` `0x08` `0x0C`).
+  corners are closed (`0x3E` `0x3B` `0x3C` `0x3F` `0x1E` `0x3A` `0x08` `0x0C`). So are the caves with the stone face, with the pyramids and with the cabins (`0x2E` `0x64` `0x30`), and the inside of the hut is as high in the south as in the north (`0x34`).
+- **3D maps: hidden things leave the right ground behind.** No triangles of path where a weed stood, no grey squares where mushrooms stood among leaves (`0x05` `0x07` and others).
 - **3D maps: the title, the river and the waterfall have depth.** The last four pictures that were shown flat (`0x50` `0x53` `0x61` `0x6A`) are in 3D: pipes and towers on the title, a cliff with trees before the river, rocks and an arch over the fall.
 - **3D maps: bridges and tunnels, and rooms that change.** Whoever walks below a bridge or a rock keeps his own floor and no longer leaps onto the roof for a step; a dot of him shows only where something really stands before him.
   When a wall breaks, a gate opens or a rock sinks, the ground takes the wall's place at once instead of leaving a hump, and a room looks the same for whoever comes back to it: a paved court no longer stands in folds,

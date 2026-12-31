@@ -264,22 +264,30 @@ static void Lay(Job *j, const uint8_t *stands)
 
 /* A herb, a stain, a skull drawn with the ground round it was painted over a tile of plain floor, dot for dot: the room's floor that agrees with most of what is left of it. 0: too little is,
  * or it is one colour only: a dark board is no asphalt. */
-static int Below(const uint16_t *vram, uint32_t tiles, const uint16_t *cgram, uint16_t thing, uint16_t *word)
+static int Below(const Job *j, int c, const uint16_t *vram, uint32_t tiles, const uint16_t *cgram, uint16_t *word)
 {
-    enum { kLeft = 12 /* dots of 64 */, kOthers = 6 /* of them in other colours than the first */ };
-    int most = kLeft - 1;
+    enum { kLeft = 12 /* dots of 64 */, kOthers = 6 /* of them in other colours than the first */, kNever = 8 /* so many dots does a neighbour cost that such a tile never has: the rim of
+                                                                                                             * a path agreed with a few more dots of a weed than the plain earth all round it */ };
+    const uint16_t thing = s.was[c].word[1];
+    int most = kLeft - 1, best = -1 << 20;
     for (int i = 0; i < s_tiles; i++) {
         int open = s_tile[i].is == kFloorTile;
         for (int d = 0; d < 4; d++) open &= s_tile[i].by[d][kFloorTile] > 0;      /* the dark streak at a cliff's foot has no floor behind it anywhere */
         if (!open) continue;
         int same = 0, first = -1, others = 0;
-        for (int k = 0; k < 64 && same + 64 - k > most; k++) {
+        for (int k = 0; k < 64 && same + 64 - k >= kLeft; k++) {
             const int x = k % 8 * 2 + (k >> 3 & 1), y = k / 8 * 2, a = M3dWorldDot(vram, tiles, thing, x, y), b = M3dWorldDot(vram, tiles, s_tile[i].word, x, y);
             if (!a || !b || cgram[a] != cgram[b]) continue;
             if (first < 0) first = cgram[a];
             same++, others += cgram[a] != first;
         }
-        if (same > most && others >= kOthers) most = same, *word = s_tile[i].word;
+        if (same < kLeft || others < kOthers) continue;
+        int suits = same;
+        for (int d = 0; d < 4; d++) {
+            const int o = Beside(j, c, d);
+            if (o >= 0 && !j->unknown[o] && !j->mute[o] && !*PairAt(d >> 1, d & 1 ? s_tile[i].word : j->word[o], d & 1 ? j->word[o] : s_tile[i].word)) suits -= kNever;
+        }
+        if (suits > best) best = suits, most = same, *word = s_tile[i].word;
     }
     return most >= kLeft;
 }
@@ -363,6 +371,21 @@ static void Unpainted(const Job *j, const uint8_t *over, uint16_t empty, int can
         if (full * 2 <= ring) for (int k = 0; k < end; k++) s.now[todo[k]].word[0] = empty, s.gone[todo[k]] |= kLaid1, j->unknown[todo[k]] = 0, j->mute[todo[k]] = 1;
     }
     free(todo), free(done);
+}
+
+/* A mushroom among leaves of the layer in front: the artist left a gap in them and painted it with its leaves on the layer behind (0x07). All that lies round it behind is covered, so nothing
+ * is known there; the leaves close over it, and below them it is as below the others. */
+static void Leaves(const Job *j, int c, const uint8_t *over)
+{
+    int covered = 0, sides = 0, from = -1;
+    for (int d = 0; d < 4; d++) {
+        const int o = Beside(j, c, d);
+        if (o < 0) continue;
+        sides++;
+        if (!j->unknown[o] && !(s.gone[o] & kGone1) && over[o] > 32) covered++, from = o;
+    }
+    if (covered < 2 || covered * 4 < sides * 3) return;
+    j->word[c] = s.was[from].word[1] & kNoOrder, s.gone[c] |= kGone1;
 }
 
 /* A word whose tile draws nothing. */
@@ -492,10 +515,11 @@ void M3dBareFind(const M3dWorld *w, const M3dModel *m, unsigned off, const uint8
             Learn(&j);
             for (int c = 0; layer && c < n; c++) {
                 uint16_t below;
-                if (unknown[c] && s.gone[c] & kGone2 && w->says[0][c] >= kSaysAdorns && w->says[0][c] != kSaysShade && KindOf(&j, c, stands[c]) == kFloorTile && Below(vram, tiles2, cgram, s.was[c].word[1], &below)) word[c] = below, s.now[c].word[1] = below, s.gone[c] |= kLaid2, unknown[c] = 0;
+                if (unknown[c] && s.gone[c] & kGone2 && w->says[0][c] >= kSaysAdorns && w->says[0][c] != kSaysShade && KindOf(&j, c, stands[c]) == kFloorTile && Below(&j, c, vram, tiles2, cgram, &below)) word[c] = below, s.now[c].word[1] = below, s.gone[c] |= kLaid2, unknown[c] = 0;
             }
             Lay(&j, stands);
             for (int turn = 0; layer && turn < 4 && Squares(&j, over); turn++) Lay(&j, stands);
+            for (int c = 0; layer && bare1 && c < n; c++) if (unknown[c] && word[c] == 0xFFFF && !over[c]) Leaves(&j, c, over);
             for (int c = 0; c < n; c++) if (unknown[c] && word[c] != 0xFFFF) s.now[c].word[layer] = word[c], s.gone[c] |= layer ? kLaid2 : kLaid1;
             if (!layer) continue;
             for (int c = 0; c < n; c++) {      /* the way over it is the one such ground has */
@@ -585,7 +609,11 @@ void M3dBareShape(M3dWorld *w)
         /* On a path, a rock whose top is lifted off the net the ground is up there, and what lies below is what they stand on. */
         if (w->meant[i] & w->meant[best] & 4 && fabsf(w->said[1][i] - w->said[1][best]) < kNoStep * (float)(1 + near)) { s.up[i] = 1; continue; }
         if (w->meant[i] & 8) w->cover[i] = 0;
-        w->meant[i] = 0, w->beside[i] = 0, w->said[0][i] = w->said[1][i] = w->said[0][best];
+        /* Where the description says which ground lies here in the light (`clean`), that one: what was laid may have shade painted on it, from a thing that is no longer there. */
+        const int clean = w->meant[i] & 16 && w->beside[i] && !M3dBareCell(w, NodeCell(w, i + w->beside[i]));
+        w->meant[i] = clean ? 16 : 0;
+        if (!clean) w->beside[i] = 0;
+        w->said[0][i] = w->said[1][i] = w->said[0][best];
         if (!w->terraces) w->level[i] = w->level[best];
     }
     free(ground);

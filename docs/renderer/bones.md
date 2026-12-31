@@ -104,6 +104,8 @@ the tiles this room has in such a place, and the room is measured again. So heig
 2. **Which ground:** that of the nearest cell beside the thing, floor, liquid, wall, or a piece of something larger. Sideways is nearer than up and down, for what stands before a wall is wall in its rows and floor at its feet.
    **What touches the thing on both sides goes on behind it** (`Behind`): a thicket, a cliff, a wall, down to a straight line between the two places where it ends beside the thing (owner, 2026-12-30: the leaves behind the hut of `0x33` are not part of the hut). Ground one could walk on behind it stays ground.
 3. **Which tile:** of that kind the one that lies beside such neighbours elsewhere in the room, nearest first, from the border inwards; the more often it was laid already, the less (one flower stood there six times). A herb or a skull painted together with its ground gets the floor its own dots agree with.
+   A neighbour such a tile never has elsewhere costs it 8 of those dots: the rim of a path agreed with a weed's dots better than the plain earth all round it, and lay there as triangles (`0x05`).
+   A mushroom among leaves of the layer in front leaves a gap in them; the leaves close over it (`Leaves`, the grey squares of `0x07`).
 4. **The floors keep their heights.** A line that names a floor, a slope or a cliff holds although a thing stands on its point; a line that names the thing itself (how high its porch is) does not.
    **On a path or a rock that a room's description lifts off the net** the new ground is up there too (`M3dBareUp`): like the lifted ground beside it, if it lies no higher or lower than a path would climb. Before, the cell fell to the net, 64 below the climb of `0x65`: black squares where pebbles had lain.
 

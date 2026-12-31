@@ -169,7 +169,7 @@ The makers’ own test. Nature.
 | several | several rooms on one map | `several` |  | 22 |
 | garden | a garden before the house |  |  | 2 |
 | hut | a round straw hut, from outside or inside |  | `square` | 5 |
-| cut-away | the southern wall is cut away on purpose, to look inside |  | `height` `round` | 1 |
+| cut-away | the southern wall is cut away on purpose, to look inside |  | `height` `round` | 0 |
 | stairs | floors joined by stairs or ramps | `stairs` |  | 34 |
 | storeys | two floors or more, one above or beside the other | `storeys` `floors` |  | 34 |
 | tower | far higher than wide |  |  | 4 |

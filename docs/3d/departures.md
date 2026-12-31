@@ -50,6 +50,10 @@ wished by the owner on 2026-12-30. Who adds something that 2D does not show writ
 | `0x1C` | The northern wall goes up to 128, the way in below the balcony is a dark corridor; columns and blocks have backs and sides; the basins' water lies below the paving, its banks are upright | Added | the drawing ends there; bodies |
 | `0x07` | The river lies 64 below the banks; the banks' eastern and western sides have the paint of the southern coast and lean in under the rim where fewer than 64 rows are painted | Added | one depth all round, walls at about 90 |
 | `0x07` | The wood in the west is 32 high with a level top; the bridge has a vault, northern pillars and undersides; posts and rope have a back | Added | the drawing shows them from above or from the front only |
+| `0x2E` `0x30` `0x64` | Side and southern walls as high as the northern one and in its paint; the drawn rim is their top, the ground goes on to their foot | Added | owner: all walls of a room the same height |
+| `0x30` `0x64` | The flat grey shade on rock and floor is gone, computed shadows instead | Left out | two shadows of one thing |
+| `0x30` | Green pots in the rims are whole; the cabins' side walls are of the northern wall's logs; black behind the caves' southern walls | Added | drawn cut off by the rim; 2D never shows the walls |
+| `0x34` | The southern wall is black and stands as far south of the floor as it is high | Added | 2D never shows it; the round end of the floor stays in sight |
 | `0x07` | Single dots of land that swam on the water beside the banks | Left out | with the river lower they hung in the air |
 | `0x05` | Crowns are thick and closed behind, trunks have sides; below the crowns the leaves, the lawn and the paths go on, guessed from the room's own drawings | Added | trees were cards; nobody painted that ground |
 | `0x05` | The ravine has a near wall, a floor 112 down and black below the painted 80; the low rocks have a flat top, sides and a back | Added | a ravine has two sides; bodies |

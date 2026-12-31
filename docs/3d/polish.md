@@ -54,7 +54,7 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 |---|---|---|---|---|---|---|
 | `0x38` | The jungle’s maze of thickets | 2 / 14 | no, 2 / 4 | – | – | thickets and rooty banks nearly flat; weeds flat; crowns of palms |
 | `0x33` | A hut in the jungle | 1 / 1 | no, 3 / 4 | 12-30 | – | **Owner, 12-30:** floor good; hidden, the thicket behind the hut goes too and leaves a straight edge. **Repaired 12-30**, waits for the owner |
-| `0x34` | Inside the hut | – | no, 3 / 4 | – | – | the northern wall 76 high, the others 32 |
+| `0x34` | Inside the hut | – | no, 3 / 4 | 12-31 | – | the wall 76 high all round, the floor ends round as it is drawn. Left: the hide leaves a grey-blue patch with decoration hidden |
 | `0x5C` | The raptors’ clearing | 0 / 5 | no, 3 / 4 | – | – | a weed becomes a wedge when the fight shuts the way out; thickets flat |
 | `0x25` | The village | 13 / 32; cliffs even canopy | no, 2 / 3 | 12-30 | – | **12-31:** the ledge at 540..700,430..535 is a wall, dark rectangles above the rims are gone, palms stand by their trunks. Left: behind the western hut (280,380) the bank stands a tile too far south when huts are hidden |
 | `0x51` | Inside nine huts | 12 / 39; there | no, 2 / 2 | – | – | nine huts: straight northern front, black gap, slabs instead of a round wall |
@@ -103,13 +103,13 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 | `0x05` | Autumn undergrowth between a cliff and the sea | 3 / 21; carried | – | 12-31 | – | trees with thick crowns and trunks, a ravine with two sides, closed rocks, paths go on below the crowns; 84 -> 74. Left: crowns cut straight at the picture’s western and eastern edge; the undergrowth is 20 to 30 high now, as props.md asks (one A `form`) |
 | `0x07` | A river between a wood and grey rock | 1 / 8; cliffs apart there | – | 12-31 | – | the river lies 64 below upright banks, the wood is a mass, the bridge a body with vaults; badness 50 -> 87, for the review counts every new bank: a fresh eye has to say. Left: past the eastern border the rock ends in a cut |
 | `0x4F` | A ledge above the beach | 4 / 14; even | no, 3 / 4 | 12-31 | – | the causeway is a level body with upright sides, also fallen; side walls in their own paint. Left: a jag at 200..210,150..158; nobody walked over the causeway yet |
-| `0x2E` | A cave with a stone face | 1 / 0; round height there | no, 3 / 4 | – | – | no southern wall, side walls in facets |
+| `0x2E` | A cave with a stone face | 1 / 0; round height there | no, 3 / 4 | 12-31 | – | upright all round, 94 high as drawn. Left: the bed of embers has no depth |
 | `0x68` | A ship before the cliff | 1 / 25; height carried | no, 4 / 4 | 12-31 | – | rock upright and as high as drawn, crates and barrels whole, no painted shade; badness 87 -> 47. Left: 690,350 he is nearly hidden by the porch’s post (2D: half); the garland turns into a grey band with widgets hidden |
-| `0x30` | Three caves and two cabins | 3 / 30; round | no, 3 / 4 | – | – | no southern wall in the three caves, torn crates, black corners in the cabins |
+| `0x30` | Three caves and two cabins | 3 / 30; round | no, 3 / 4 | 12-31 | – | three caves upright all round, 96 high; crates one pile, eight pots whole, cabins with side walls of logs. Left: table legs without depth; two scraps of rock where the crates stood, with widgets hidden |
 | `0x04` | A paved place above the sea, with a launch ring | 0 / 7; height | no, 3 / 4 | 12-31 | – | the bay lies below its shore, painted shade gone, the crowns no longer lie on the ground. Left: the ring is no cylinder (also `0x36` `0x5A` `0x3A` `0x1C`) |
 | `0x2F` | A camp at a river in autumn | 3 / 33 | no, 2 / 4 | 12-31 | – | full, the water lies 8 below its banks, dry, the bed 32 (by object state); carts closed, seven graves with four straight walls, woods without slits; badness 112 -> 74. Left: the cliffs end where the picture ends; waits for a fresh reviewer |
 | `0x06` | A great stepped pyramid in a lake | 5 / 18; height carried | no (owner) | 12-31 | – | each flight of stairs one cut, cracks go in. Left: a torn thicket at the pit’s south-eastern corner |
-| `0x64` | A cave with four small pyramids | 0 / 7; round height there | no, 3 / 4 | – | – | no southern wall, the two columns bend with the rock |
+| `0x64` | A cave with four small pyramids | 0 / 7; round height there | no, 3 / 4 | 12-31 | – | upright all round, 96 high; columns round and free. Left: the camera stands 28 to 34 too far south; a pale stone and a bright patch (148,262) with widgets hidden |
 | `0x55` | Pyramid: the maze with the canal | 7 / 77; upright apart there | – | – | – | |
 | `0x56` | Pyramid: the maze with the sarcophagi | 4 / 80; upright apart | – | – | – | |
 | `0x57` | Pyramid: the maze with the round plates | 1 / 44; upright | – | – | – | |
@@ -242,11 +242,13 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
   (ravine and small caves: walls behind the painted rim, mud cones torn into the wall). Causes of several rooms: `clean` takes a shadow away in cells, not as one area (`0x65` `0x3E`); an open corner where a side wall meets black steps of the northern one (`0x3E` `0x3C`);
   a wall that begins at the next black cell instead of the painted rim (`0x3B` `0x3C`). Sent on to fixers. For the library, once no room is in work: dug grave with finds, handcart with bones, boar on the ground (all `0x2F`).
 - 2026-12-31, 03:13: `0x1C` `0x07` `0x05` in. Fixers at work: swamp (`f25`), volcano (`f26`), caves (`f23`), `0x0B` `0x4C` `0x06` `0x1D` `0x26` `0x27` (`f24`). Finished rooms are staged with `out/renderer/polish/stage-rooms.py`, which tests them in a clean copy.
+- 2026-12-31, 03:38: `0x2E` `0x30` `0x64` `0x34` in. Hidden things leave the right ground: neighbours count (`0x05`), leaves close over a gap (`0x07`), a described `clean` ground stays. **The rule of last night that a block's paint stays on its own layer without depth lost benches that have no mesh in front (`0x30`)**:
+  it holds only where there is one. Since then `lab.mts flat` ran over all 127 rooms: 112 at 0.5 % or less, the largest (`0x4B` `0x16` `0x52` `0x6C`, 2 to 4 %) are edges of tree cards, stalactites and the lamp's soft circle.
 
 ## Next
 
-1. Under way (each hands over `out/renderer/polish/f<n>-hand.md`): `0x0B` `0x4C` `0x06` `0x1D` `0x26`; the swamp `0x65` `0x66` `0x01`; the volcano’s caves `0x3B` `0x3C` `0x3E`; the same
-   side and southern walls for the caves `0x2E` `0x30` `0x64` and every room whose side walls lean or smear.
-2. Repairs in C, one after the other where they share a file: the launch ring as a cylinder with a hollow; painted shade under a thing that has a real one; `0x34`’s baked dark, the bank behind the western hut of `0x25`; then what is left of `0x18` `0x41` `0x5A` `0x16`.
+1. Under way (each hands over `out/renderer/polish/f<n>-hand.md`): `0x0B` `0x4C` `0x06` `0x1D` `0x26`; the swamp `0x65` `0x66` `0x01`; the volcano’s caves `0x3B` `0x3C` `0x3E`; then side and southern walls like the northern one
+   for every room whose side walls lean or smear.
+2. Repairs in C, one after the other where they share a file: the launch ring as a cylinder with a hollow; painted shade under a thing that has a real one; the bank behind the western hut of `0x25`; then what is left of `0x18` `0x41` `0x5A` `0x16`.
 3. Fresh reviewers for what was repaired, then act 2 on, by the reports in `out/renderer/polish/<room>.md`.
 4. Two repairs in C at once need two working copies: `out/renderer/polish/mktree.sh <name>` makes one with a build of its own.
