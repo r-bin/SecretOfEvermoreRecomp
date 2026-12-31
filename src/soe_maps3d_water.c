@@ -1004,6 +1004,13 @@ static void Show(int band, int bands, void *data)
         }
 }
 
+/* A swamp's bed: the water's own colour, darker, in slanting streaks that go on from square to square. */
+static uint32_t Mud(const Painting *p, int x, int y)
+{
+    const float turn = 2 * 3.14159265f / kBed, wave = sinf(turn * (float)(3 * x - y) + 1.4f * sinf(turn * (float)(x + 2 * y))), dark = 0.55f + 0.30f * wave * wave * wave;
+    return 0xFF000000u | (uint32_t)(p->mean[0] * dark) << 16 | (uint32_t)(p->mean[1] * dark) << 8 | (uint32_t)(p->mean[2] * dark);
+}
+
 void M3dWaterPaint(const M3dWorld *w, M3dModel *m, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, const M3dColours *c, const uint8_t *seen)
 {
     if (!s.any || w->w != s.w || w->h != s.h) return;
@@ -1043,8 +1050,10 @@ void M3dWaterPaint(const M3dWorld *w, M3dModel *m, const uint16_t *vram, uint32_
     Tint(&p);
     /* Slime is yellow and green, with hardly any blue; a swamp's water has no more red than blue. */
     s.murk = p.bright > 0.5f ? M3dSmoothstep(((fminf(p.mean[0], p.mean[1]) - p.mean[2]) / fmaxf(p.mean[1], 1) - 0.08f) / 0.12f) : s.murk;
+    /* A swamp's bed is mud, as dark as its water. The commonest floor of 0x65 was the bark of a stump, and with the stumps hidden it was grass: all its water turned bright. */
+    const int swamp = M3dPlaceOf(s.room) == kPlaceSwamp || M3dPlaceOf(s.room) == kPlaceBog;
     for (int y = 0; y < kBed; y++)
-        for (int x = 0; x < kBed; x++) p.bed[y * kBed + x] = s.bed_x < 0 ? 0xFF303830u : Art(&p, s.bed_x + x, s.bed_y + y);
+        for (int x = 0; x < kBed; x++) p.bed[y * kBed + x] = swamp ? Mud(&p, x, y) : s.bed_x < 0 ? 0xFF303830u : Art(&p, s.bed_x + x, s.bed_y + y);
     Even(p.bed);
     M3dParallel(Show, &p);
 }

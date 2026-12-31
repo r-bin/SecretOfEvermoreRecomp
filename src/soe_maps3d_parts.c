@@ -500,8 +500,9 @@ void M3dPartsTone(const M3dWorld *w, M3dModel *m, int bones, M3dShow show, uint6
         const M3dSlant slant = M3dSlantOf(angle);
         float k = slant == kM3dLevel ? 1 : light;
         if (slant == kM3dLevel && w && part != kM3dPlug && part != kM3dLaid) {      /* ground nobody walks on is darker than a floor, the top of a wall black */
-            const int at = NodeAt(w, (v[0].x + v[1].x + v[2].x) / 3, (v[0].z - v[0].y + v[1].z - v[1].y + v[2].z - v[2].y) / 3);
-            if (at < 0 || !w->walk[at]) k = at >= 0 && (v[0].y + v[1].y + v[2].y) / 3 > w->level[at] + 8 ? 0.28f : 0.68f;
+            const float x = (v[0].x + v[1].x + v[2].x) / 3, y = (v[0].y + v[1].y + v[2].y) / 3, z = (v[0].z + v[1].z + v[2].z) / 3;
+            const int at = NodeAt(w, x, z - y), high = y > (at >= 0 ? w->level[at] : 0) + 8;       /* what is drawn over a floor and lies high above it is no floor: the black lid beside a cave had grey teeth (0x35) */
+            if (high || at < 0 || !w->walk[at]) k = high ? 0.28f : 0.68f;
         }
         s.tone[i] = Shaded(part == kM3dPlug ? M3dSlantColour(kM3dLevel) : M3dSlantColour(slant), k) | 0xFF000000u;
     }

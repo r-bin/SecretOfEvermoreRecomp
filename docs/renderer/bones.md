@@ -27,7 +27,7 @@ Surfaces are coloured by how they lie, whatever they are made of:
 | **red** | 65 to 84° | a wall that leans: in a built room a fault |
 | **amber** | 25 to 65° | a slope: a bank or stairs; as a wall of a built room a fault |
 | olive | 6 to 25° | gently uneven ground |
-| grey | level | floor; darker where nobody can walk, **black** on top of a wall |
+| grey | level | floor; darker where nobody can walk, **black** on top of a wall, also where that is drawn over a floor |
 | **orange** | any | a widget |
 | **purple** | any | decoration |
 | **turquoise**, seen through | any | canopy: what hangs over our heads. The ground beneath it shows as if it were not there |
@@ -111,7 +111,7 @@ the tiles this room has in such a place, and the room is measured again. So heig
    A neighbour such a tile never has elsewhere costs it 8 of those dots: the rim of a path agreed with a weed's dots better than the plain earth all round it, and lay there as triangles (`0x05`).
    A mushroom among leaves of the layer in front leaves a gap in them; the leaves close over it (`Leaves`, the grey squares of `0x07`).
 4. **No light and no shadow of it stays either** (2026-12-31, `M3dBareOff`): the bars of a hidden gate and the posts of a hidden awning throw none, and the fire of a hidden brazier or torch is out. The faces are asked for that, for the picture's own
-   grid no longer holds the thing (`Hidden` in `src/soe_maps3d_faces.c`, `M3dFacesFlame`).
+   grid no longer holds the thing (`Hidden` in `src/soe_maps3d_faces.c`, `M3dFacesFlame`). Nor does it take dots of the lower sheet: new ground lies there (`Take`).
 5. **The floors keep their heights.** A line that names a floor, a slope or a cliff holds although a thing stands on its point; a line that names the thing itself (how high its porch is) does not.
    **On a path or a rock that a room's description lifts off the net** the new ground is up there too (`M3dBareUp`): like the lifted ground beside it, if it lies no higher or lower than a path would climb. Before, the cell fell to the net, 64 below the climb of `0x65`: black squares where pebbles had lain.
 

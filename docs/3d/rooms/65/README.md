@@ -8,7 +8,9 @@ Winding grass paths in green swamp water, joined by many plank bridges; a stair 
 
 **Built** ([faces.md](../../../renderer/faces.md#blades)). The sedge is a level mat with rows of blades, on a bank of its own drawing. Each bridge ends on land: its planks go on below the sedge that is drawn up to them. Its shadow is thrown by the planks, stripe by stripe, and the painted one is gone from grass and water. The posts are cut out, and one sees the water between their branches. Trunk, torn top and roots of the four stumps are round.
 
-**Left.** With widgets hidden a square of water shows where the gourds at 192,176 and 288,272 stood. At 412,830 a narrow dark side of the land stands beside the bank.
+Below each gourd lies a square of grass of its own, on the level of the path.
+
+**Left.** At 412,830 a narrow dark side of the land stands beside the bank.
 
 <!-- facts: written from room.json by tools/renderer/rooms/pages.mts -->
 | | |

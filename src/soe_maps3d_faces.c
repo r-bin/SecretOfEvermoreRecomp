@@ -75,10 +75,11 @@ static int Shows(const M3dFaceSaid *d, float x, float y)
 
 static void Take(const M3dWorld *w, const Face *f, uint8_t *to, int bits)
 {
+    const int off = bits == 2 && Hidden(w, f);      /* it shows nothing: the ground laid in its place keeps its dots, or no water moved there and a dark square lay in the swamp of 0x65 */
     for (int y = f->y > 0 ? f->y : 0; y < f->y + f->h && y < w->h; y++)
         for (int x = f->x > 0 ? f->x : 0; x < f->x + f->w && x < w->w; x++) {
             const size_t i = (size_t)y * (size_t)w->w + (size_t)x;
-            if (f->said->how & (kFaceHole | kFaceAdorns) && M3dBareFace(w, (float)x, (float)y)) continue;      /* what stood over the hole is hidden: there is ground again. So it is where a thing's own face is (a basin in a pool, 0x0B) */
+            if ((off || f->said->how & (kFaceHole | kFaceAdorns)) && M3dBareFace(w, (float)x, (float)y)) continue;      /* what stood over the hole is hidden: there is ground again. So it is where a thing's own face is (a basin in a pool, 0x0B) */
             if (f->said->paint[2] || Shows(f->said, (float)x + 0.5f, (float)y + 0.5f)) to[i >> 2] |= (uint8_t)(bits << (i & 3) * 2);
         }
 }
