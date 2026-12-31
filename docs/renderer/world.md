@@ -120,6 +120,10 @@ Whom the game draws over everything (highest priority) is judged as before. In a
 as soon as it is seen more than 8 pixels off. Whom the game itself hides below leaves stays hidden.
 
 **What stands beside somebody does not cover him** (2026-12-31, `NothingBefore`). Whatever is tall leans outwards in the picture, away from the middle: 100 high and 60 beside the middle is 20 to the side. So the front of the palace
+
+**A cloud is one thing and hangs in one piece** (2026-12-31, `JoinLoose`, `Floats` in `src/soe_maps3d.c`). A dot above its owner's feet stands upright, one below them is a shadow and lies on the ground. That is wrong for what has no feet, and it tore every cloud and burst in two halves. Two rules:
+- *Loose pieces that touch are one thing* (at most eight slots apart in OAM, the same palette, not the HUD's): they get one owner, the nearest of all their pieces. Each used to look for the nearest feet by itself, so of the six sprites of a storm's cloud three were flat on the screen and three lay beside the Dog.
+- *A third or more below the feet is no shadow.* Such a thing stands upright on its lowest row: loose pieces always, a figure of the game only when it throws no shadow and is at most 48 high (the stings that burst in `0x6D`). It does not wade either. The body of a great beast may lie.
 lay over the Boy on its steps (`0x0B` 1008,200), though he stood before nothing and nothing before him. Who is seen in the game and has, in his own column, nothing higher than 12 above his floor
 for 112 to the south, is drawn whole. Each of his dots asks 6 and 12 nearer to his middle: he goes right up to that wall, and with 6 to either side the last ten steps before it, just where one stops, still lay below it (`0x0B` 999,206; `0x2B` 903,170). Behind a statue, a wall or a beast something does stand there, and the rules above hold.
 

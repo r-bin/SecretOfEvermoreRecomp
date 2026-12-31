@@ -100,7 +100,7 @@ What a biome and a tag ask for: [biomes.md](../biomes.md). The room as one pictu
 | [`55`](55/README.md) | Pyramid: the maze with the canal | indoor | maze columns water | 48 80 96 | 0 |
 | [`56`](56/README.md) | Pyramid: the maze with the sarcophagi | indoor | maze columns | 48 64 80 112 | 0 |
 | [`57`](57/README.md) | Pyramid: the maze with the round plates | indoor | maze several | 48 | 0 |
-| [`58`](58/README.md) | Pyramid: the hall of the statues | indoor | hall boss | 96 | 0 |
+| [`58`](58/README.md) | Pyramid: the hall of the statues | indoor | hall boss | 48 96 | 0 |
 | [`59`](59/README.md) | The canyon with sand pits | desert | cliffs storeys pit | 96 48 | 0 48 |
 | [`5A`](5a/README.md) | A ledge above a river | desert | cliffs water storeys ring | 48 104 | 48 |
 | [`5B`](5b/README.md) | Where the jungle ends in sand | jungle | canopy cliffs storeys | 96 48 | 0 48 |

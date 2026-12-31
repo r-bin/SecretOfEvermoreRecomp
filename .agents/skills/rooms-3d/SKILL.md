@@ -24,7 +24,7 @@ They are traced from the game's maps, so they stay on **one machine**, out of gi
 5. **Model.** Persona `map-modeller`, then `rooms.mts build` and open `player.png` and `model-<part>.png` yourself.
 6. **Tables.** In this order; read the diff: a line that vanished is a room that got worse.
    ```sh
-   node tools/renderer/rooms/tiles.mts --from <everscript>     # also names drawings that two rooms describe differently
+   node tools/renderer/rooms/tiles.mts --from <everscript> --write     # also names drawings that two rooms describe differently
    node tools/renderer/rooms/shapes.mts --from <everscript>
    node tools/renderer/lab.mts build
    ```

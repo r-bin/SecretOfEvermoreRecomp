@@ -27,8 +27,11 @@ One section per release, newest first; the release page shows it. `VERSION` name
 - **3D maps: the palace** (`0x0B`): the court behind its front is paved, and with widgets or decoration hidden the fountains, their jets and the lily pads are gone altogether.
 - **3D maps: launch rings are rings**, level, closed and hollow, with an upright fire (`0x04` `0x2A` `0x2F` `0x36` `0x39` `0x3A` `0x5A`). The autumn camp's awnings, statue and wood are whole (`0x2F`).
 - **3D maps: what one sees through in 2D one sees through in 3D**: the blue stones over the ravine (`0x05`).
-- **3D maps: the pyramid's mazes have walls** instead of ramps from north to south, with torches that hang on them and light the way (`0x55` `0x56` `0x57`). The caves with the stone face, with the pyramids and with the cabins end in the south where 2D ends them (`0x2E` `0x64` `0x30`).
+- **3D maps: the pyramid's mazes have walls** instead of ramps from north to south, with torches that hang on them and light the way (`0x55` `0x56` `0x57`); in the hall of the statues each statue sits in one piece on its socket, before walls in two tiers (`0x58`). The caves with the stone face, with the pyramids and with the cabins end in the south where 2D ends them (`0x2E` `0x64` `0x30`).
 - **3D maps: what is hidden throws no shadow and gives no light** (*Widgets* and *Decoration*, keys 3 and 4): bars, awnings, torches.
+- **3D maps: rock has upright sides** in its own paint where dark slats leaned, and no squares lie in the sand (`0x59` `0x5B` `0x67`). The giant insect's horns stand.
+- **3D maps: clouds of spells and bursts hang in one piece**; one half of them lay on the ground.
+- **3D maps: water in caves.** The river shines blue in the lamp's light (`0x4B`), and daylight lies on the well's pool as a soft round without dark squares (`0x6D`).
 - **3D maps: nobody is lost in the shade.** Beside a cliff people keep most of their light, as in 2D (`0x59` `0x5B` `0x68`).
 - **3D maps: trees throw round, soft shadows** instead of dark slabs, and the ground below their crowns has no grey squares (`0x2F` `0x4F` `0x04` and others). Near the southern border of a cave or a hall one sees as much of the northern wall as in 2D (`0x64` `0x46` `0x42`).
 - **3D maps: hidden things leave the right ground behind.** No triangles of path where a weed stood, no grey squares where mushrooms stood among leaves (`0x05` `0x07` and others).

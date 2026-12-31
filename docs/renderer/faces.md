@@ -152,6 +152,8 @@ Before building, colour the levels over the drawing and look: a wrong level show
 "90ish°", "a raised plateau, not holes". So here the drawing only says where a rock stands; the rock itself is calculated. `out/renderer/rooms/plateaus.mts` (`bodies`, on one machine only like all tracings) does it for `0x59` `0x5B` `0x67`:
 
 1. **The ground plan.** Each top, moved south by its height, is an area on the ground. Below its southern rim that is the foot of the drawn cliff. Its outline becomes a loop of straight pieces, corners shared. A pillar has a loop of its own, also where the drawing lets it touch a wall.
+   **A side nobody painted** gets the southern face's rock at its own size, not stretched, and goes on round every bend; short folds between two fronts keep their drawn dark (`plateaus.mts`, option `rock`, 2026-12-31).
+   Ground a rock uncovers is the lower layer's own where that has something on it (`under` from the cell itself), else plain ground of the kind beside it.
 2. **Walls stand on the loop,** 90 degrees, from the lower level to the top. A piece that faces south shows the drawn cliff, laid on from the rim down (`takes`); east and west get the room's own stone (`west`, `east`, `dark`), a piece of cliff with nothing else in it: look at that rectangle, for a leg of the bug in it stood in every eastern wall.
 3. **The back** is a slope from the line where one is stopped ([terraces.md](terraces.md#behind-a-rim)), or upright where nobody comes.
 4. **The rim** is a ring of the top, 12 wide, with the drawing's own paint, and closes the corner with the wall. Inside it the top is the lifted sheet.

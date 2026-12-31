@@ -142,7 +142,24 @@
 { 0x67, kM3dBone, 276, 48, 400, 80 },
 { 0x67, kM3dBone, 0, 352, 64, 496 },
 { 0x67, kM3dBone, -4, 516, 76, 760 },
-{ 0x67, kM3dBone, 600, 100, 1376, 1000 },   /* the giant insect is a house one enters, legs and all */
+{ 0x67, kM3dBone, 848, 80, 1040, 144 },   /* the giant insect is a house one enters, legs and all; the gourds, bones, weeds and eggs between its legs are not */
+{ 0x67, kM3dBone, 1040, 128, 1056, 144 },
+{ 0x67, kM3dBone, 848, 144, 1136, 176 },
+{ 0x67, kM3dBone, 1088, 128, 1136, 144 },
+{ 0x67, kM3dBone, 880, 176, 1104, 368 },
+{ 0x67, kM3dBone, 608, 368, 880, 544 },
+{ 0x67, kM3dBone, 736, 544, 880, 576 },
+{ 0x67, kM3dBone, 720, 560, 736, 576 },
+{ 0x67, kM3dBone, 624, 576, 880, 640 },
+{ 0x67, kM3dBone, 624, 640, 816, 672 },
+{ 0x67, kM3dBone, 608, 672, 688, 720 },
+{ 0x67, kM3dBone, 1104, 368, 1264, 448 },
+{ 0x67, kM3dBone, 1104, 448, 1312, 544 },
+{ 0x67, kM3dBone, 1104, 544, 1280, 576 },
+{ 0x67, kM3dBone, 1104, 576, 1296, 624 },
+{ 0x67, kM3dBone, 880, 368, 1104, 624 },
+{ 0x67, kM3dBone, 816, 624, 1168, 912 },
+{ 0x67, kM3dBone, 848, 912, 1136, 976 },
 { 0x69, kM3dBone, 160, 214, 256, 288 },   /* a rock of its own beside the hill */
 { 0x70, kM3dBone, -4, 304, 384, 348 },   /* the parapets of both bridges */
 { 0x70, kM3dBone, 752, 304, 1072, 348 },

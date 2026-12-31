@@ -392,7 +392,7 @@ static void Name(const M3dWorld *w, M3dModel *m)
 
 void M3dPartsGone(const M3dWorld *w, const M3dModel *m, unsigned off, const uint8_t *drawn1, uint8_t *gone, uint8_t *stands)
 {
-    enum { kSome = 2 /* nodes of a cell's 16: less than that is a body's edge */, kItself = 0x80 /* a face that says so itself, and its layers from bit 4 on */ };
+    enum { kSome = 2 /* nodes of a cell's 16: less than that is a body's edge */, kItself = 0x80 /* a face that says so itself, and its layers from bit 4 on */, kTakes = 0x40 /* the drawing is its own */ };
     const int cw = w->cells_w, gw = w->nodes_w, speaks = Speaks(w->room);
     uint8_t *body = calloc((size_t)(gw * w->nodes_h), 1), *face = calloc((size_t)(gw * w->nodes_h), 1);      /* of what stays, too: a pipe keeps its paint */
     memset(gone, 0, (size_t)(cw * w->cells_h)), memset(stands, 0, (size_t)(cw * w->cells_h));
@@ -401,11 +401,11 @@ void M3dPartsGone(const M3dWorld *w, const M3dModel *m, unsigned off, const uint
         if (texture != 3 && texture != 5 && texture != 7 && texture != 8) continue;
         for (int k = m->mesh[i].first; k < m->mesh[i].first + m->mesh[i].count; k += 3) {
             const int how = texture == 7 ? M3dFacesHow((k - m->mesh[i].first) / 3) : 0, itself = how & (kFaceBone | kFaceAdorns) ? kItself | (how & 3) << 4 : 0;
-            if (off >> m->part[k / 3] & 1 || texture == 8) Covers(w, &m->vertex[k], texture == 7, (uint8_t)(m->part[k / 3] | itself), texture == 7 ? face : body);
+            if (off >> m->part[k / 3] & 1 || texture == 8) Covers(w, &m->vertex[k], texture == 7, (uint8_t)(m->part[k / 3] | itself | (texture == 7 && how & kFaceTakes && how & 2 ? kTakes : 0)), texture == 7 ? face : body);
         }
     }
     for (int cell = 0; body && face && cell < cw * w->cells_h; cell++) {
-        int drawn[2] = { 0 }, hidden[2] = { 0 }, bodies = 0, widgets = 0, faced = 0, itself = 0, from = 0, stays = 0;
+        int drawn[2] = { 0 }, hidden[2] = { 0 }, bodies = 0, widgets = 0, faced = 0, itself = 0, from = 0, stays = 0, taken = 0;
         for (int k = 0; k < 16; k++) {
             const int x = cell % cw * 4 + (k & 3), y = cell / cw * 4 + (k >> 2), at = y * gw + x;
             const int said = speaks ? Said(w->room, (float)(x * kM3dNode + 2), (float)(y * kM3dNode + 2)) : 0;
@@ -419,7 +419,7 @@ void M3dPartsGone(const M3dWorld *w, const M3dModel *m, unsigned off, const uint
             }
             if (body[at] == kM3dBone && !face[at]) stays++;
             else if (body[at] || face[at]) bodies++, widgets += body[at] == kM3dWidget || (face[at] & 15) == kM3dWidget;
-            faced += face[at] != 0, itself += face[at] >= kItself, from |= face[at] >> 4 & 3;
+            faced += face[at] != 0, itself += face[at] >= kItself, from |= face[at] >> 4 & 3, taken += (face[at] & kTakes) != 0;
         }
         if (stays > 8) continue;
         /* Too little is painted there for a sheet (the foot of a stilt in the water), or it sank below the other: its words are all there is. */
@@ -434,6 +434,7 @@ void M3dPartsGone(const M3dWorld *w, const M3dModel *m, unsigned off, const uint
             else if (from == 1 || from == 2) gone[cell] |= (uint8_t)from;      /* a flame has moments when it is not there */
             else if (drawn1[cell] && (itself || !(w->hung[cell] & 1))) gone[cell] |= 1;      /* an awning is no crown over somebody's head once its stall is gone */
             else if (two < kSaysFloor || two > kSaysRoots) gone[cell] |= 2;      /* what is told as the room's own only lies behind it: the leaves round a hut's roof, with their flowers */
+            if (taken == 16 && !(gone[cell] & 2)) gone[cell] |= kM3dGoneOwn;      /* unless it is the thing's own drawing, whatever its tile says elsewhere: a band that is a wall's foot, and here a coffin's (0x56) */
         }
         if (faced && gone[cell]) gone[cell] |= kM3dGoneFace;
         stands[cell] = widgets > 0;

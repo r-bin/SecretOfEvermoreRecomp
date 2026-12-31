@@ -797,9 +797,9 @@ static int IsPortrait(int tile, int size) { return size == 16 && (tile == kBoyPo
 static int s_slack[kMaxOwners], s_chunks[kMaxOwners], s_strange[kMaxOwners];     /* lines the drawn camera is off each one's; how many of his chunks the game has drawn, and others that are only near him */
 /* Whose sprite this is: by the sprite records the game drew it from, the previous slot's owner first (an entity's sprites
  * lie side by side in OAM); else the one whose feet are nearest below its middle. -1: the HUD's, a menu's. */
-static int OwnerOf(int tile, int x, int y, int size, int before, int *sure)
+static int OwnerOf(int tile, int x, int y, int size, int before, int *sure, int *near)
 {
-    *sure = 1;
+    *sure = 1, *near = 0;
     for (int k = before >= 0 ? -1 : 0; k < s_now.owners.count; k++) {
         const int i = k < 0 ? before : k;
         const Owner *o = &s_now.owners.o[i];
@@ -821,6 +821,7 @@ static int OwnerOf(int tile, int x, int y, int size, int before, int *sure)
         if (d < best_d) best = i, best_d = d;
     }
     if (best >= 0) s_strange[best]++;
+    *near = best_d;
     return best;
 }
 
@@ -838,7 +839,7 @@ static void NameRoom(void)
 enum { kBeside = 384, kAbove = 96, kBelow = 64, kPitch = 256 + 2 * kBeside, kRows = kAbove + kLines + kBelow };
 static struct {
     uint8_t dot[kRows * kPitch], priority[kRows * kPitch], owner[kRows * kPitch];
-    uint8_t loose[kRows * kPitch];  /* no character's: an effect, a number */
+    uint8_t loose[kRows * kPitch];  /* no character's: an effect, a number. 1 + how many of its rows lie below its owner's feet and stand upright all the same (JoinLoose) */
     uint8_t shines[kRows * kPitch]; /* an effect's or a projectile's bright dot: a light, not lit */
     struct { int from, to; } row[kRows];                      /* the dots in use, `to` not one of them */
     struct { int x0, y0, x1, y1; } box[kMaxOwners + 1];
@@ -919,6 +920,34 @@ static void ReadBeyond(void)
     }
 }
 
+/* A sprite of the picture, and whose it is. */
+typedef struct Piece { int x, y, size, attr, owner, sure, near, thing, below; } Piece;
+
+/* What belongs to nobody and touches is one thing, with one owner: a cloud of a spell is six sprites, and each looked for the nearest feet by itself, so one half hung on the screen and the
+ * other lay on the ground beside the Dog. And when a good part of it lies below those feet (a third) it is no shadow: all of it stands upright, on its lowest row. */
+static void JoinLoose(Piece *p, int n, int hud_line)
+{
+    enum { kApart = 8 };        /* slots: the pieces of one thing lie side by side in OAM */
+    for (int i = 0; i < n; i++) p[i].thing = i;
+    for (int i = 0; i < n; i++) for (int k = i + 1; k < n && k <= i + kApart; k++) {
+        const Piece *a = &p[i], *b = &p[k];
+        if (a->sure || b->sure || a->y >= hud_line || b->y >= hud_line || ((a->attr ^ b->attr) & 0x0E00) || a->x > b->x + b->size || b->x > a->x + a->size || a->y > b->y + b->size || b->y > a->y + a->size) continue;
+        const int from = p[k].thing, to = p[i].thing;
+        for (int j = 0; j < n; j++) if (p[j].thing == from) p[j].thing = to;
+    }
+    for (int i = 0; i < n; i++) {
+        if (p[i].thing != i || p[i].sure) continue;
+        int best = -1, top = 999, end = -999;
+        for (int j = 0; j < n; j++) if (p[j].thing == i) {
+            top = p[j].y < top ? p[j].y : top, end = p[j].y + p[j].size > end ? p[j].y + p[j].size : end;
+            if (p[j].owner >= 0 && (best < 0 || p[j].near < p[best].near)) best = j;
+        }
+        if (best < 0) continue;
+        const int owner = p[best].owner, below = end - (s_now.owners.o[owner].y - s_now.scroll_y), stands = top < hud_line && below * 3 >= end - top && below < 255;
+        for (int j = 0; j < n; j++) if (p[j].thing == i) p[j].owner = owner, p[j].below = stands ? below : 0;
+    }
+}
+
 static void ReadSprites(int hud_line)
 {
     static const uint8_t kSizes[8][2] = { { 8, 16 }, { 8, 32 }, { 8, 64 }, { 16, 32 }, { 16, 64 }, { 32, 64 }, { 16, 32 }, { 16, 32 } };
@@ -927,15 +956,24 @@ static void ReadSprites(int hud_line)
     NoSprites();
     memset(s_slack, 0, sizeof s_slack), memset(s_chunks, 0, sizeof s_chunks), memset(s_strange, 0, sizeof s_strange);
     if (!(s_now.main & 0x10)) return;
-    int owner = -1, sure = 0;
+    Piece piece[128];
+    int owner = -1, n = 0;
     for (int i = 0; i < 128; i++) {
         const uint16_t pos = s_now.oam[2 * i], attr = s_now.oam[2 * i + 1];
         const int hi = s_now.high[i >> 2] >> ((i & 3) * 2), size = kSizes[s_now.obsel >> 5][hi >> 1 & 1], tile = attr & 0x1FF;
-        const int x = (pos & 255) - (hi & 1 ? 256 : 0), y = pos >> 8;
-        if (y >= kLines && y < 240) continue;
-        owner = OwnerOf(tile, x, y >= 240 ? y - 256 : y, size, owner, &sure);
+        const int x = (pos & 255) - (hi & 1 ? 256 : 0), y = pos >> 8 >= 240 ? (pos >> 8) - 256 : pos >> 8;
+        if (y >= kLines) continue;
+        Piece *p = &piece[n];
+        *p = (Piece){ .x = x, .y = y, .size = size, .attr = attr };
+        p->owner = owner = OwnerOf(tile, x, y, size, owner, &p->sure, &p->near);
         /* The HUD mod took the portraits: it draws them itself. */
         if (owner < 0 && y >= hud_line && IsPortrait(tile, size)) continue;
+        n++;
+    }
+    JoinLoose(piece, n, hud_line);
+    for (int i = 0; i < n; i++) {
+        const Piece *p = &piece[i];
+        const int x = p->x, y = p->y, size = p->size, attr = p->attr, tile = attr & 0x1FF;
         for (int row = 0; row < size; row++) {
             const int sy = (y + row) & 255, r = attr & 0x8000 ? size - 1 - row : row;
             if (sy >= kLines) continue;
@@ -947,7 +985,7 @@ static void ReadSprites(int hud_line)
                 const int lo = s_now.vram[a & 0x7FFF], up = s_now.vram[(a + 8) & 0x7FFF];
                 const int dot = (lo >> bit & 1) | (lo >> (bit + 8) & 1) << 1 | (up >> bit & 1) << 2 | (up >> (bit + 8) & 1) << 3;
                 if (!dot) continue;
-                PutDot(sx, sy, 0x80 + 16 * (attr >> 9 & 7) + dot, attr >> 12 & 3, owner, !sure);
+                PutDot(sx, sy, 0x80 + 16 * (attr >> 9 & 7) + dot, attr >> 12 & 3, p->owner, p->sure ? 0 : 1 + p->below);
             }
         }
     }
@@ -995,15 +1033,25 @@ static void FindHole(void)
 }
 
 /* How deep everyone stands in water: they go in and come out step by step. As a rule they go down where the picture has them, a little to the back of it. In a pipe that runs east that
- * is the wall of it, so there they sink straight down into its water: s_sinks. */
-static float s_wades[kMaxOwners], s_sinks[kMaxOwners];
+ * is the wall of it, so there they sink straight down into its water: s_sinks.
+ * What bursts has no feet: its place is its middle, a third of it or more is drawn below that row, and it throws no shadow (the stings of 0x6D). It stands upright in one piece, on its lowest
+ * row (s_floats: so many rows lie below its place), else its lower half lay on the ground as a shadow does. Nothing large: the body of a great beast may lie. */
+static float s_wades[kMaxOwners], s_sinks[kMaxOwners], s_floats[kMaxOwners];
+static float Floats(int owner)
+{
+    enum { kSmall = 48 };
+    const Owner *o = &s_now.owners.o[owner];
+    const int high = s_sprites.box[owner + 1].y1 - s_sprites.box[owner + 1].y0 + 1, below = s_sprites.box[owner + 1].y1 + 1 + s_now.scroll_y - o->y;
+    return owner >= 2 && !o->shot && !o->z && !o->shadow && Has(owner + 1) && high <= kSmall && below * 3 >= high ? (float)below : 0;
+}
 static void Wade(void)
 {
     static int room = -1;
     for (int i = 0; i < kMaxOwners; i++) {
         const Owner *o = &s_now.owners.o[i];
         const int here = i < s_now.owners.count && !o->shot && !o->z && Water() && s_shown == &s_world_model && Distance() > 0;
-        const float to = here ? M3dWaterWade(&s_world, o->x, o->y, o->plane, i < 2) : 0;
+        s_floats[i] = i < s_now.owners.count && s_shown == &s_world_model && Distance() > 0 ? Floats(i) : 0;
+        const float to = here && !s_floats[i] ? M3dWaterWade(&s_world, o->x, o->y, o->plane, i < 2) : 0;
         const float sinks = here && M3dGutterEast(&s_world, o->x, o->y) ? to : 0;
         s_wades[i] = room != s_now.room || !here ? to : s_wades[i] + M3dClamp(to - s_wades[i], -1.5f * (float)Every(), 1.5f * (float)Every());
         s_sinks[i] = room != s_now.room || !here ? sinks : s_sinks[i] + M3dClamp(sinks - s_sinks[i], -1.5f * (float)Every(), 1.5f * (float)Every());
@@ -1021,7 +1069,7 @@ static void FindFigures(void)
     for (int i = 0x80; i < 0x100; i++) f.colour[0][i] = Colour(s_now.cgram[i]), f.colour[1][i] = Greyed(f.colour[0][i]);
     for (int i = 0; i < s_now.owners.count && f.count < kM3dMaxWaders; i++)
         if (!s_now.owners.o[i].shot && Has(i + 1) && !M3dWaterOver(&s_world, s_now.owners.o[i].x, s_now.owners.o[i].y, s_now.owners.o[i].plane))
-            f.figure[f.count++] = (M3dFigure){ i + 1, s_sprites.box[i + 1].x0, s_sprites.box[i + 1].y0, s_sprites.box[i + 1].x1, s_sprites.box[i + 1].y1, s_now.owners.o[i].y, s_wades[i], s_sprites.grey[i + 1], LevelOf(&s_now.owners.o[i]) };
+            f.figure[f.count++] = (M3dFigure){ i + 1, s_sprites.box[i + 1].x0, s_sprites.box[i + 1].y0, s_sprites.box[i + 1].x1, s_sprites.box[i + 1].y1, s_now.owners.o[i].y + (int)s_floats[i], s_wades[i], s_sprites.grey[i + 1], LevelOf(&s_now.owners.o[i]) };
     M3dWaterFigures(&f);
 }
 
@@ -1749,8 +1797,9 @@ static void DrawSprites(const M3dCamera *camera, int w, int h)
                 continue;
             }
             /* Above the feet the dot stands upright there; below them (a shadow) it lies on the ground. */
-            const float x = (float)(sx + s_now.scroll_x), row = (float)(sy + s_now.scroll_y), feet = s_now.owners.o[owner].y;
-            const float wades = s_wades[owner], level = LevelOf(&s_now.owners.o[owner]) - wades, hangs = s_hangs[owner], z0 = hangs > 0 ? hangs : fmaxf(row, feet) + level, z1 = hangs > 0 ? hangs : fmaxf(row + 1, feet) + level, sinks = s_sinks[owner];
+            const int apart = s_sprites.loose[Dot(sx, sy)] - 1, below = s_floats[owner] > 0 ? (int)s_floats[owner] : apart > 0 ? apart : 0;
+            const float x = (float)(sx + s_now.scroll_x), row = (float)(sy + s_now.scroll_y), feet = (float)(s_now.owners.o[owner].y + below);
+            const float wades = below ? 0 : s_wades[owner], level = LevelOf(&s_now.owners.o[owner]) - wades, hangs = s_hangs[owner], z0 = hangs > 0 ? hangs : fmaxf(row, feet) + level, z1 = hangs > 0 ? hangs : fmaxf(row + 1, feet) + level, sinks = s_sinks[owner];
             float x0, y0, x1, y1, unused, d;
             s_middle = s_now.owners.o[owner].x;
             if (wades > 0 && row >= feet) continue;             /* no shadow lies on the water where one breaks it */

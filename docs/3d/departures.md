@@ -74,6 +74,12 @@ wished by the owner on 2026-12-30. Who adds something that 2D does not show writ
 | `0x55` `0x56` `0x57` | Walls from north to south are blocks with upright sides and square ends; torches hang on those sides, 14 further out | Replaced | 2D shows leaning sides, slanted and rounded ends; owner: side walls look like the northern one |
 | `0x55` `0x56` | The corner behind a crouching idol is open down to the floor | Replaced | drawn behind it, the wall runs through |
 | `0x56` | The flights go on below the southern wall's rim | Added | they end at the rim |
+| `0x58` | Behind each statue the lower tier steps back 24, at the two northern steps its front is 24 shorter; the sockets reach the wall | Replaced | the wall's side leans down beside the statue and cuts it off |
+| `0x58` | The side walls stand in two tiers with upright sides, torches 14 further out | Replaced | 2D shows leaning sides; owner: side walls look like the northern one |
+| `0x59` `0x5B` `0x67` | Rock walls to the west and east are one upright face in the southern rock's paint, with plain ground at their foot | Replaced | a dark leaning strip is drawn there |
+| `0x59` | Stones behind a rock are whole; rock goes on behind the rim at 608..700,1200 and beside the sand's ends at 656,416, 624,544 and 624,768 | Added | half hidden by its rim |
+| `0x67` | The insect's horns and spikes stand upright on its head; sand goes on behind the rock's top at 48..96,160..192 | Replaced | drawn flat, as seen from above |
+| `0x5B` | Dark faces close the ledge's north-western end | Added | nothing is drawn there |
 | `0x3E` | Shadows painted on the floor beside pipes and walls | Left out | the light throws them |
 | `0x3C` | The ravine's walls go down upright from the painted rim; the caves' floor has no painted squares round the lava | Replaced | one depth all round; the squares were the lava's painted glow |
 | `0x34` | The southern wall is black and stands as far south of the floor as it is high | Added | 2D never shows it; the round end of the floor stays in sight |

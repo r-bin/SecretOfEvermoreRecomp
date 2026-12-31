@@ -134,7 +134,7 @@
 { 0x67, kRoughLow, 0, 180, 1376, 1168, 0 },   /* the ground among the tar */
 { 0x67, kRoughTar, 0, 0, 0, 0, 1 },
 { 0x67, kRoughGiant, 7, 1 << 4 | 1 << 6, 1, 1, 48 },   /* the great bug: */
-{ 0x67, kRoughShell, 912, 72, 1072, 192, 76 },   /* its head, */
+{ 0x67, kRoughShell, 912, 112, 1072, 192, 76 },   /* its head; horns and spikes stand on it, panels of the room’s description, */
 { 0x67, kRoughShell, 864, 192, 1136, 640, 104 },   /* what bears the legs, */
 { 0x67, kRoughShell, 816, 640, 1168, 976, 128 },   /* and the rest */
 { 0x67, kRoughLeg, 624, 368, 928, 464, 48 },
@@ -354,7 +354,6 @@
 { 0x29, kRoughHall, 0, 288, 672, 1120, 104 },
 { 0x23, kRoughHall, 0, 0, 0, 0, 94 },    /* pyramid stone maze: box walls (288->96 px low south, jumps 64->2, hidden 35->21%) */
 { 0x2C, kRoughHall, 0, 0, 0, 0, 168 },   /* pyramid column hall: full-height box walls (216->0 px low south, jumps 321->7) */
-{ 0x58, kRoughHall, 0, 0, 0, 0, 96 },    /* golden eagle temple: full-height box walls (228->0 px low south, jumps 810->3) */
 { 0x78, kRoughHall, 0, 0, 0, 0, 160 },   /* gothic castle hall: box walls at existing 160 height (772->316 px, jumps 1243->17) */
 { 0x29, kRoughGap, 112, 144, 192, 196, 250 },   /* down to a ledge, */
 { 0x29, kRoughGap, 112, 196, 192, 216, 0 },

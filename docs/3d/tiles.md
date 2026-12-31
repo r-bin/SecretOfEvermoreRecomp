@@ -41,7 +41,7 @@ from the folder it takes two things more: what hangs over our heads (`src/soe_ma
 
 ## Making it
 
-`node tools/renderer/rooms/tiles.mts --from <everscript>` reads every `out/renderer/rooms/<room>/things.json` on this machine and writes the
+`node tools/renderer/rooms/tiles.mts --from <everscript> --write` reads every `out/renderer/rooms/<room>/things.json` on this machine and writes the
 table; then build. A graphic used for different things in different places (less than 65 % agreement by dots) is left out: there the
 general rule decides. Where a room's shapes say what stands there (`"rest": "form"` in its `things.json`: the bushes of the
 street `0x31`), a tile no thing covers says nothing about ground; else those bushes would unmake the forest's trees. **The table is made from the descriptions of one machine: run it where all of them are**, or entries get lost.

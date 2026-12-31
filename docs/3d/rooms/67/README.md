@@ -15,5 +15,5 @@ Below the insect’s head nobody painted where the plateau ends: it goes on stra
 | Floors at | 0, 48 |
 | Widgets | giant insect at 690,100<br>thicket or bones ×7 at 176,176; 208,176; 400,224; 480,528 … |
 | Decoration | weeds<br>eggs |
-| Parts said by hand | bone: the higher rock<br>bone: the giant insect is a house one enters, legs and all |
+| Parts said by hand | bone: the higher rock<br>bone: the giant insect is a house one enters, legs and all; the gourds, bones, weeds and eggs between its legs are not |
 <!-- end of facts -->

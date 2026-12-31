@@ -2,11 +2,11 @@
   "says": "Pyramid: the hall of the statues",
   "biome": "indoor",
   "tags": ["hall","boss"],
-  "walls": [96],
+  "walls": [48,96],
   "floors": [0],
   "widgets": [
-    {"what":"crouching statue with a fire bowl","at":[[174,95,42,81],[328,95,42,81]]},
-    {"what":"golden idol","at":[[255,100,40,50]]}
+    {"what":"crouching statue with a fire bowl","at":[[174,95,42,81],[110,159,42,81],[46,223,42,81],[328,95,42,81],[392,159,42,81],[456,223,42,81]]},
+    {"what":"golden altar, 16 high; the jewel above it is a sprite","at":[[256,112,32,48]]}
   ],
   "decoration": [
     {"what":"carved slabs in the floor"},

@@ -821,6 +821,12 @@ static int SamePane(const M3dLight *a, const M3dLight *b)
 }
 
 static struct { float *part; int nodes; } s_lit_room;
+/* Water is no nothing, however dark and plain its tile is: lit, the pool of 0x6D had black squares. */
+static int Drawn(const M3dWorld *w, int node)
+{
+    const int cell = (node / w->nodes_w >> 2) * w->cells_w + (node % w->nodes_w >> 2);
+    return (w->tile1[cell] && w->tile1[cell]->stands == kWater) || (w->tile2[cell] && w->tile2[cell]->stands == kWater) || !(w->ground[node] == kM3dVoid || w->plain[node] & (kM3dPlainBlack | kM3dBlackNode));
+}
 /* How far each node is from anything drawn (Room), there and back through the room. */
 static void FindRoom(const M3dWorld *w)
 {
@@ -829,7 +835,7 @@ static void FindRoom(const M3dWorld *w)
     if (n > s_lit_room.nodes) free(s_lit_room.part), s_lit_room.part = malloc((size_t)n * sizeof *s_lit_room.part), s_lit_room.nodes = s_lit_room.part ? n : 0;
     float *far = s_lit_room.part;
     if (!far) return;
-    for (int i = 0; i < n; i++) far[i] = w->ground[i] == kM3dVoid || w->plain[i] & (kM3dPlainBlack | kM3dBlackNode) ? 2 * kFade : 0;
+    for (int i = 0; i < n; i++) far[i] = Drawn(w, i) ? 0 : 2 * kFade;
     for (int back = 0; back < 2; back++)
         for (int k = 0; k < n; k++) {
             const int i = back ? n - 1 - k : k, x = i % gw, to = back ? 1 : -1, row = i + to * gw, in = row >= 0 && row < n;
@@ -1155,8 +1161,8 @@ static void Shines(const Job *j, Run *r, int which)
         if (own == kM3dRoom && a->roof > 0 && p.y > a->roof - 8) continue;       /* carried through a tunnel: nothing of it reaches the rock above */
         float clear = Sees(which, (dx[k] <= 0 ? 1 + way[k] : 3 - way[k]) * (kWays / 4), flat[k], rise[k], r->skin[k] > kRing ? OwnWall(r, k, a, flat[k]) : r->skin[k]);
         if (clear > 0 && between[0]) clear *= PastCasters(l, between, p, own, a->carrier, dx[k], dy[k], dz[k], away[k], 0.15f);
-        /* What falls on water goes into it, for the most part. As bright as on sand, every bay by a torch was a sheet of ice. */
-        Arrives(r, k, r->water[k] ? s * kInWater : s, clear, a->r, a->g, a->b);
+        /* What falls on water goes into it, for the most part. As bright as on sand, every bay by a torch was a sheet of ice. The lamp of a dark cave is all there is to see by: the river shines blue in it, and says where the way ends (0x4B). */
+        Arrives(r, k, r->water[k] && a->id != kCaveLamp ? s * kInWater : s, clear, a->r, a->g, a->b);
         if (clear > 0 && r->water[k] && a->id != kCaveLamp) {
             /* A mirror does not fade with the distance as a matt floor does, only where the light's reach ends. */
             const float back = l->power * fminf(1, (1 - away[k] * over) * 1.6f) * clear * Glint(r->across[k], r->down[k], dx[k], dy[k], dz[k]) * (a->carrier ? 0.22f * dim : 1);
@@ -1173,7 +1179,7 @@ static void Falls(const Job *j, Run *r, const M3dLight *a)
         const Point p = { j->x[r->i + k], M3dMost(j->y[r->i + k], 0), j->z[r->i + k] };
         const float power = j->l->power, mist = Mist(a, p) * power * 0.30f, at = Shaft(a, r->fx[k], r->fz[k]);
         r->back[0][k] += mist * a->r, r->back[1][k] += mist * a->g, r->back[2][k] += mist * a->b;
-        if (at > 0) Arrives(r, k, power * 1.9f * at * (0.18f + 0.82f * M3dClamp(r->ny[k] + 0.6f * r->nz[k], 0, 1)), 1, a->r, a->g, a->b);
+        if (at > 0) Arrives(r, k, power * (r->water[k] ? 1.9f * kInWater : 1.9f) * at * (0.18f + 0.82f * M3dClamp(r->ny[k] + 0.6f * r->nz[k], 0, 1)), 1, a->r, a->g, a->b);
     }
 }
 

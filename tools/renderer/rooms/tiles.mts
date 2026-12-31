@@ -1,5 +1,6 @@
 // What every described tile is and how high it stands (docs/3d/tiles.md): from all things.json to src/soe_maps3d_tiles.inc.
-//   node tools/renderer/rooms/tiles.mts --from <everscript>
+//   node tools/renderer/rooms/tiles.mts --from <everscript> --write
+// Without --write it does nothing: it was taken for `tools/renderer/tiles.mts`, which says what a tile is, and wrote a table nobody had checked into everybody's next build.
 // A tile is named by a hash of its dots, as the running game sees them; no room, place or picture is written down.
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -8,6 +9,10 @@ import { loadRoom } from './room.mts';
 import { buildModel } from './shape.mts';
 import type { ThingsFile } from './shape.mts';
 
+if (!process.argv.includes('--write')) {
+    console.error('This writes src/soe_maps3d_tiles.inc anew from all described rooms: add --write if you mean it. What a tile is: node tools/renderer/tiles.mts <room>@<x>,<y>');
+    process.exit(2);
+}
 const ROOT = resolve(import.meta.dirname, '../../..'), OUT = join(ROOT, 'out/renderer/rooms'), TARGET = join(ROOT, 'src/soe_maps3d_tiles.inc');
 const { maps, rom, ...rest } = openDecoder();
 const hash = (tile: number): number => { let h = 0x811C9DC5; for (const b of maps.decompressTile16x16(rom, tile) as Uint8Array) h = Math.imul(h ^ b, 0x01000193) >>> 0; return h; };
