@@ -266,6 +266,8 @@ What the owner asked of every room when the polish round began ([polish.md](poli
 | Who stands in water stands a little below its surface, and the mirror image shows nothing of what is under water | [water.md](../renderer/water.md) |
 | In the pipes it rushes as fast as it carries the Boy | [water.md](../renderer/water.md), *A current streams* |
 | Water knows storeys: whoever walks through a tunnel or a whole pipe makes no ripples on the water that lies above or below that way, and the mirror image in a whole pipe follows its round (2026-12-30, `0x3D` `0x3E`) | [water.md](../renderer/water.md), [pipes.md](../renderer/pipes.md) |
+| **The spirit of the original fluid stays; the new one takes its properties from it.** Where 2D shows tiles inside the water, so does ours. **No tiles are invented under water** (2026-12-31; not carried out yet: Living Water still copies a floor there) | [fluids/target.md](../fluids/target.md) |
+| Snow comes from the snowy weather only; ice waits until liquids look 10 of 10 (2026-12-31) | the same |
 
 ## How we work
 

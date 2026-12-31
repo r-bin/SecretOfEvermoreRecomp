@@ -33,23 +33,23 @@ it is, the palette in CGRAM what colour, the collision word where it runs.** Nev
 
 ## 2. What each has to do
 
-*Mirror*: how much of the things north of it one sees in it. *Under*: what one sees through it. Flat means: one level surface; it never becomes a mesh with hills, only its light tells of waves.
+*Mirror*: how much of the things north of it one sees in it. *What 2D shows in it*: looked at in the game's own picture, and **the whole of what may be seen in ours** (the owner: no invented tiles under water; what 2D shows must stay). Flat means: one level surface; it never becomes a mesh with hills, only its light tells of waves.
 
-| Kind | Flat? | Mirror | Under the surface | On it | Current | When somebody touches it |
+| Kind | Flat? | Mirror | What 2D shows in it | On it | Current | When somebody touches it |
 |---|---|---|---|---|---|---|
-| River, lake | yes | half, torn by waves | shelf, sunken cliff (`06`), legs | a few crests, rare glints | along the bed, slow; 3 is its fast middle | a ring and a wake that the current carries off |
-| Coast | yes, its rim moves | weak | sand near the rim | swell towards the shore, foam that breaks up | none, but in and out | a ring; foam gives way |
-| World sea | yes | the sky only | – | swell far out, surf at every shore | none | – |
-| Waterfall | no: a sheet | none | the rock behind thin places | strands, clumps, spray at the foot | down, faster the lower | whoever stands in it parts it |
-| Pool, moat | yes | strong and whole | the wall going on, dim | lily pads, petals | none | clear rings that come back from the rim |
+| River, lake | yes | half, torn by waves | bright even shelf by the bank, dark depth with small crescents; the sunken cliff (`06` `2F`); mirror images of the pillars, painted (`07`) | a few crests, rare glints | along the bed, slow; 3 is its fast middle | a ring and a wake that the current carries off |
+| Coast | yes, its rim moves | weak | the same shelf and crescents, no sand | swell towards the shore, foam that breaks up | none, but in and out | a ring; foam gives way |
+| World sea | yes | the sky only | not looked at | swell far out, surf at every shore | none | – |
+| Waterfall | no: a sheet | none | white-blue grain; rock through the thin strip at its left; dots of foam at its foot (`21`) | strands, clumps, spray at the foot | down, faster the lower | whoever stands in it parts it |
+| Pool, moat | yes | strong and whole | a dark net of tiny waves, nothing below it | lily pads, petals | none | clear rings that come back from the rim |
 | Fountain | jet: a body; basin: rings | weak in the basin | – | drops | up and out | the jet bends round a body |
-| Canal | yes | the clearest of all | the top row of the wall, then nothing | the light of torches as long streaks | none | slow wide rings; a stone going under leaves a splash |
-| Shaft | yes | dim, bars and boss | nothing | daylight as one patch | none | thick rings, tentacles leave a wake |
-| Swamp | yes | dim, dark things only | nothing | duckweed, leaves, lilies that rock | hardly | the leaves open and close again behind him |
-| Tar | nearly: slow folds | strong but oily | nothing | domes that swell and burst | creeps | a dent that closes slowly, no ring |
-| Lava | nearly | none: it *gives* light | nothing | skin that cools at the rim, tears and sinks; blisters | creeps | a scorch, sparks |
-| Pipe | yes, round bed | torn, hardly any | the metal | long streaks, foam at joints | as fast as it carries him (2 px a frame), round corners | a bow wave |
-| Slime | yes, a little arched | none, a wet shine | nothing | lumps, thick streaks | half the pipe's speed | strings that close |
+| Canal | yes | the clearest of all | the blocks of the wall going down, then black | the light of torches as long streaks | none | slow wide rings; a stone going under leaves a splash |
+| Shaft | yes | dim, bars and boss | black patches on green, no ground | daylight as one patch | none | thick rings, tentacles leave a wake |
+| Swamp | yes | dim, dark things only | one black-green, thin rings, the bridge's shadow | duckweed, leaves, lilies that rock | hardly | the leaves open and close again behind him |
+| Tar | nearly: slow folds | strong but oily | one flat black, a few bubbles | domes that swell and burst | creeps | a dent that closes slowly, no ring |
+| Lava | nearly | none: it *gives* light | one flat orange, a few bubbles | skin that cools at the rim, tears and sinks; blisters | creeps | a scorch, sparks |
+| Pipe | yes, round bed | torn, hardly any | the metal, and the legs of whoever wades | long streaks, foam at joints | as fast as it carries him (2 px a frame), round corners | a bow wave |
+| Slime | yes, a little arched | none, a wet shine | the metal and the legs, half through it | lumps, thick streaks | half the pipe's speed | strings that close |
 
 ## 3. Which creatures
 
@@ -68,10 +68,12 @@ From the rooms' enter scripts (first visit; a `×` is how many stand in the scri
 | Coast, river | Rogue, Mad Monk, Sand Spider, Son of Set | wade, mirror |
 | Falls | Mad Monk ×2, Mosquito (`6B`) | – |
 
-**Ours, that nobody can touch** (`src/soe_maps3d_fauna.c`): dragonflies at swamp and coast, gnats over the swamp. Worth adding, drawn as light and dots only (the owner: *sprites only from the original game*): a dragonfly that dips and
-leaves one small ring; water striders on pool and canal, seen by four dimples; a dark shape that glides below the river's surface and is gone when somebody wades in. They leave before rain, as the others do.
+**Ours, that nobody can touch** (`src/soe_maps3d_fauna.c`): dragonflies at swamp and coast, gnats over the swamp. Nothing more is planned: no fish, no
+shapes below the surface; the game shows none.
 
 ## 4. Weather and cold
+
+**Later.** The owner, 2026-12-31: snow comes from the snowy weather only, and ice waits until the picture itself is 10 of 10. The columns on rain and wind count now, the one on cold is a store of ideas.
 
 What there is: rain makes rings, wind raises waves, fronts take the mirror's sky. **Snow does nothing at all to a liquid** (`Water, lava: none` in [weather.md](../renderer/weather.md) §2a).
 
@@ -87,6 +89,6 @@ What there is: rain makes rings, wind raises waves, fronts take the mirror's sky
 | Tar | drops lie on it as beads | none | snow lies on it a while, goes grey and sinks |
 | Lava | steam, one short puff a drop | bends the sparks | never lies; flakes are gone a hand above it |
 | Slime (`7A`) | thins at the rim | none | steams: it is warm; the snow beside it has a melted, green edge |
-| World sea | grey, no sun in it | whitecaps | grey-blue; ice at the northern shores is a question for the owner |
+| World sea | grey, no sun in it | whitecaps | grey-blue |
 
 Ice is a liquid that stands still: the same map of distances to the shore, one number for how cold it is, nothing that has to be drawn by hand.
