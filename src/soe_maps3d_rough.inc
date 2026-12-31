@@ -1326,6 +1326,8 @@
 { 0x7A, kRoughFace, 168, 124, 176, 148, 0 },
 { 0x7A, kRoughFace, 124, 164, 128, 192, 0 },
 { 0x28, kRoughGap, 320, 1008, 880, 1088, 250 },   /* the chasm under the brick floor */
+{ 0x2A, kRoughFlat, 84, 648, 88, 652, 600 },   /* the squares that carry the level of the last two great columns: nobody walks there, and a shape sets a level only where somebody does */
+{ 0x2A, kRoughFlat, 884, 648, 888, 652, 600 },
 { 0x29, kRoughCard, 112, 0, 128, 103, 1, 1 << 1 | 1 << 7 },   /* and the two half ones in the corners of the galleries */
 { 0x29, kRoughCard, 544, 0, 560, 103, 1, 1 << 1 | 1 << 7 },
 { 0x29, kRoughCard, 240, 288, 272, 312, 0, 1 << 7 },   /* and they stand before it */

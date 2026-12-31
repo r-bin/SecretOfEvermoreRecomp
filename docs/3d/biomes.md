@@ -170,12 +170,12 @@ The makers’ own test. Nature.
 | garden | a garden before the house |  |  | 2 |
 | hut | a round straw hut, from outside or inside |  | `square` | 5 |
 | cut-away | the southern wall is cut away on purpose, to look inside |  | `height` `round` | 0 |
-| stairs | floors joined by stairs or ramps | `stairs` |  | 34 |
-| storeys | two floors or more, one above or beside the other | `storeys` `floors` |  | 35 |
+| stairs | floors joined by stairs or ramps | `stairs` |  | 35 |
+| storeys | two floors or more, one above or beside the other | `storeys` `floors` |  | 36 |
 | tower | far higher than wide |  |  | 4 |
 | cliffs | rock faces | `cliffs` `height` `relief` | `inclines` | 24 |
 | cave | a cave in it, or caves only |  |  | 5 |
-| pit | holes, a shaft or a chasm | `pit` |  | 13 |
+| pit | holes, a shaft or a chasm | `pit` |  | 14 |
 | canopy | leaves or crowns overhead | `canopy` |  | 19 |
 | parallax | something far away that moves slower | `parallax` |  | 5 |
 | endless | the map starts over at its borders | `endless` | `relief` | 1 |

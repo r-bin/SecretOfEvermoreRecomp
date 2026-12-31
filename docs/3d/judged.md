@@ -85,9 +85,9 @@ Coordinates are room pixels. "(code)" and "(shape)" say where the cause was foun
 | `0x25` | 3 | 4 | All banks from faces, also behind the huts; all 6 palms converted from `kRoughPost` to detached glued BG1 `faces` (`takes: true`, `casts: 'bars'`) casting ray-traced frond shadows with intact BG2 behind them and zero hut foliage shift (2026-12-27, worst jump `69→53 px`, tall `90→87`, `flat` `0.17%`, 0 tears, `5.3 ms/f`). Left: minor bush tuft at `610,690` |
 | `0x26` | 3 | 4 | The brown box behind the lower gourd is gone, in every room with a gourd on BG2 (2026-12-28). A leaf tip lies over the western gourd, as in the flat picture |
 | `0x27` | 3 | 4 | The great skull is a body, the ground below its tusks level, no black squares beside it (2026-12-27). Left: dark bar 416,545 to 600 is the pit's eastern wall, painted black |
-| `0x28` | 2 | 4 | Both upper flames burn whole before the wall (2026-12-28). Left: the hind columns' shafts end 32 px above the steps |
+| `0x28` | 2 | 4 | Built anew 2026-12-31 ([polish.md](polish.md)): the mark is of the old room |
 | `0x29` | 2 | 4 | The pale disc in the chasm is gone (2026-12-28). Left: ledge 112 to 192,144 to 216 dim and ragged |
-| `0x2A` | 2 | 4 | Stacked columns no longer stretch orange flame curtains over hidden lower shafts (`ColumnLimit`/`ColumnFold` in `src/soe_maps3d_props.c`, 2026-12-26, `flat` 0.73%); 4 north-wall statues already detached `panels` |
+| `0x2A` | 2 | 4 | Built anew 2026-12-31 ([polish.md](polish.md)): the mark is of the old room |
 | `0x2B` | 2 | 4 | NW autumn wood `0..96,16..224` now `kRoughTree` and `ground-west` widened to `x=0` under `pillar-slab-32-277` (no black plank, 2026-12-27): jumps 1487→888 (−40%), tall 91→22 (−76%), `flat` 0.00%. Left: P6 `1102,382` glare under `LAMPS=on`, border crowns `0`/`1104`, black strip `830,0..200` |
 | `0x2C` | 4 | – | Rubble beside the floor plate repeated three times in a row, 200 to 260,260; small black shreds at the great columns' feet |
 | `0x2D` | 2 | 4 | Looked at again, no fault worth work (2026-12-28). Three storeys and two shafts, so who falls from the galleries falls (2026-12-27). Striped brown patches below the rims further north, 384 to 416,1184 to 1210 and 830 to 870,1184; the walls between the halls are streaked; small black squares beside the heads at 160, 336 and 912 |

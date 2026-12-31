@@ -127,6 +127,13 @@ wished by the owner on 2026-12-30. Who adds something that 2D does not show writ
 | `0x13` | The coping's top, the sides of the beams, and rubble behind the beams where they cover it | Added | they stand free of the wall (owner: scaffolds are bodies) |
 | `0x40` | Sides, tops and backs of the rocks on both shores, in the rock's own drawing | Added | 2D shows their fronts only |
 | `0x40` | A nick of leaves in the lake between two southern peaks is water | Left out | a leftover behind the rock; in 3D one sees all of its square |
+| `0x2A` | Side walls, southern wall and the upper part of the northern one are 144 high in the northern wall's masonry | Added | owner: every wall looks like the northern one; 2D cuts the northern wall off at the map's edge and shows the others' tops only |
+| `0x2A` | The towers have sides and a back, the pits four upright walls and a black bottom 144 below | Added | owner: a pit has upright walls and is black at the bottom; 2D shows northern walls and fronts only |
+| `0x2A` | The gallery under the hall's floor goes on 17 further north under the edge, dimmed | Added | in 3D one looks under the edge |
+| `0x2A` | The great columns have round feet from their crown's rim, eight of them a lower shaft from the last of the row | Added | 2D hides them behind the next column |
+| `0x2A` | The statues have a back and stand on sockets with sides | Added | 2D shows their front only |
+| `0x2A` | The parapet goes on behind the broken columns, and the corner posts have a whole foot | Added | the hidden part of what is drawn |
+| `0x2A` | The floor goes on behind the southern wall's rim up to its foot | Added | a wall whose rim lies where it is drawn stands that far back |
 | Swamp | A bridge's shadow is stripes the light throws, not the painted band; the water shows the bridge from below | Changed | owner: shadows should be dynamic, and stripes |
 | Jungle, swamp, dark wood | The tiny flowers in the grass stir in the wind, make way and lie flat for a while when trodden on | Added | owner: decoration that answers |
 | Halls, huts, caves | Side walls and southern walls, with the paint of the wall one sees; black above the walls, up to the ceiling | Added | 2D never shows them; [halls.md](../renderer/halls.md) |

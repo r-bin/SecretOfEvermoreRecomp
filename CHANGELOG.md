@@ -37,6 +37,7 @@ One section per release, newest first; the release page shows it. `VERSION` name
 - **3D maps: the autumn coast, second look.** Columns no longer cover who walks behind them (`0x1C`), tree crowns are nearly as wide as drawn and no box of leaves stands at the border (`0x05` `0x1C`), the western bank has one closed edge and a hidden bridge leaves plain
   water (`0x07`), the pit beside the pyramid has a clean side (`0x06`), and the broken pillar's stump in the arena no longer burns as a block (`0x1D`).
 - **3D maps: the hall of skulls** (`0x28`): the brick floor breaks away over a real pit, stairs rise from hall to hall, altar, pillars and columns are whole, and walls stand all round.
+- **3D maps: the hall with the great columns** (`0x2A`): round columns, towers in deep pits, walls all round and statues on their sockets.
 - **3D maps: the clearing before the sewers** (`0x13`): upright rocks, a scaffold with leaning beams, and one walks in below the trees.
 - **3D maps: rocks a script takes away** leave level ground instead of blocks of sand (`0x06`), and a lawn that climbs has no dark patch any more (`0x65`).
 - **3D maps: the crossing between cliffs** (`0x40`): the rocks on both shores of the lake stand upright, peak behind peak.

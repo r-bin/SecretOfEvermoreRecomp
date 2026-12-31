@@ -54,7 +54,7 @@ What a biome and a tag ask for: [biomes.md](../biomes.md). The room as one pictu
 | [`27`](27/README.md) | The bone yard | jungle | canopy pit bones |  | 0 |
 | [`28`](28/README.md) | Temple ruins: hall of skulls | indoor | maze columns stairs storeys pit | 80 112 128 368 | 0 32 48 |
 | [`29`](29/README.md) | Temple ruins: a hall round a shaft | indoor | hall columns pit | 98 114 88 34 | 24 34 |
-| [`2A`](2a/README.md) | Temple ruins: a hall with four shrines | indoor | hall columns | 90 123 | 0 8 16 |
+| [`2A`](2a/README.md) | Temple ruins: a hall with four towers in pits | indoor | hall columns stairs storeys pit | 144 48 8 | 0 16 |
 | [`2B`](2b/README.md) | The temple’s front | town | stairs columns storeys | 128 45 | 0 16 32 48 64 |
 | [`2C`](2c/README.md) | Temple ruins: the hall of four great columns | indoor | hall columns | 128 | 0 |
 | [`2D`](2d/README.md) | Temple ruins: the great maze | indoor | maze columns stairs storeys pit | 138 294 | 52 80 |
