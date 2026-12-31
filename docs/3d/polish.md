@@ -102,12 +102,12 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 | `0x6B` | Autumn rocks and a waterfall, pieces of a scene | 1 / 23; cliffs | no, 1 / 4 | – | – | all rock of the west, the chasm and the fall are flat: build anew. It is the gorge from `0x2F`’s northern way out, no mere kit; its eastern half needs a state from the right scene first |
 | `0x05` | Autumn undergrowth between a cliff and the sea | 3 / 21; carried | – | – | – | |
 | `0x07` | A river between a wood and grey rock | 1 / 8; cliffs apart there | – | – | – | |
-| `0x4F` | A ledge above the beach | 4 / 14; even | no, 3 / 4 | – | – | the causeway over the ravine falls from 96 to 6 instead of lying level; eastern gap torn; side walls in streaks |
+| `0x4F` | A ledge above the beach | 4 / 14; even | no, 3 / 4 | 12-31 | – | the causeway is a level body with upright sides, also fallen; side walls in their own paint. Left: a jag at 200..210,150..158; nobody walked over the causeway yet |
 | `0x2E` | A cave with a stone face | 1 / 0; round height there | no, 3 / 4 | – | – | no southern wall, side walls in facets |
-| `0x68` | A ship before the cliff | 1 / 25; height carried | no, 4 / 4 | – | – | a crate torn in two; rock drawn 231 to 276 high is built 195 and leans |
+| `0x68` | A ship before the cliff | 1 / 25; height carried | no, 4 / 4 | 12-31 | – | rock upright and as high as drawn, crates and barrels whole, no painted shade; badness 87 -> 47. Left: 690,350 he is nearly hidden by the porch’s post (2D: half); the garland turns into a grey band with widgets hidden |
 | `0x30` | Three caves and two cabins | 3 / 30; round | no, 3 / 4 | – | – | no southern wall in the three caves, torn crates, black corners in the cabins |
-| `0x04` | A paved place above the sea, with a launch ring | 0 / 7; height | no, 3 / 4 | – | – | the crowns’ cells lie a second time on the ground; the ring is no cylinder (also `0x36` `0x5A` `0x3A` `0x1C`) |
-| `0x2F` | A camp at a river in autumn | 3 / 33 | no, 2 / 4 | – | – | the dried-up river bed is level with its banks, their rock stands as loose slabs; carts with holes |
+| `0x04` | A paved place above the sea, with a launch ring | 0 / 7; height | no, 3 / 4 | 12-31 | – | the bay lies below its shore, painted shade gone, the crowns no longer lie on the ground. Left: the ring is no cylinder (also `0x36` `0x5A` `0x3A` `0x1C`) |
+| `0x2F` | A camp at a river in autumn | 3 / 33 | no, 2 / 4 | 12-31 | – | full, the water lies 8 below its banks, dry, the bed 32 (by object state); carts closed, seven graves with four straight walls, woods without slits; badness 112 -> 74. Left: the cliffs end where the picture ends; waits for a fresh reviewer |
 | `0x06` | A great stepped pyramid in a lake | 5 / 18; height carried | no (owner) | 12-31 | – | each flight of stairs one cut, cracks go in. Left: a torn thicket at the pit’s south-eastern corner |
 | `0x64` | A cave with four small pyramids | 0 / 7; round height there | no, 3 / 4 | – | – | no southern wall, the two columns bend with the rock |
 | `0x55` | Pyramid: the maze with the canal | 7 / 77; upright apart there | – | – | – | |
@@ -237,10 +237,14 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 - 2026-12-31, 02:27: rocks in: `0x59` `0x5B` `0x67` (`rooms/plateaus.mts` builds them). With Depth *None* the light knows faces too, in every room. `node tools/renderer/ledges.mts` measures strips nobody reaches before a southern wall: 27,692 dots in all rooms, 23,000 of them in three halls on purpose; outdoors `0x06` `0x65` `0x6C` `0x3B` `0x0A` are left. A flyer throws one shadow.
 - 2026-12-31, 02:41: `lab.mts sync` at `4748198`: replays 01 and 02 in step, plain and in widescreen with 3D. With depth everybody awake is drawn whole, no mod needed (the ferry of `0x1B`).
 - 2026-12-31, 03:05: two faults of the light in all rooms ([light.md](../renderer/light.md)): rock lay in the shadow of its own lip, grass at a flower's foot looked down. The reviewer's reports on `0x65` `0x66` `0x01` `0x3E` are in: what is left there is shapes, not light.
+- 2026-12-31, 03:25: act 2: `0x2F` `0x04` `0x4F` `0x68` in. One described shape anywhere put shelves into a cliff nobody described (`Trodden`), and `clean` counts below crowns now; all 127 rooms compared, only these four changed.
+  Reviewer (`r13`): `0x3E` and `0x01` work, `0x66` works in 4:3 (wide: the grass at the eastern way out ends in a slant), `0x65` close (three posts with a flat double, notches, two rails too long), `0x3B` one hole beside the north-western arch, `0x3C` not
+  (ravine and small caves: walls behind the painted rim, mud cones torn into the wall). Causes of several rooms: `clean` takes a shadow away in cells, not as one area (`0x65` `0x3E`); an open corner where a side wall meets black steps of the northern one (`0x3E` `0x3C`);
+  a wall that begins at the next black cell instead of the painted rim (`0x3B` `0x3C`). Sent on to fixers. For the library, once no room is in work: dug grave with finds, handcart with bones, boar on the ground (all `0x2F`).
 
 ## Next
 
-1. Under way (each hands over `out/renderer/polish/f<n>-hand.md`): act 2 `0x1C` `0x07` `0x05`, `0x2F` `0x04`, `0x68` `0x4F`; `0x0B` `0x4C` `0x06` `0x1D` `0x26`; a reviewer in `0x65` `0x66` `0x01` `0x3E` `0x3B` `0x3C`; the same
+1. Under way (each hands over `out/renderer/polish/f<n>-hand.md`): act 2 `0x1C` `0x07` `0x05`, `0x0B` `0x4C` `0x06` `0x1D` `0x26`; the swamp `0x65` `0x66` `0x01`; the volcano’s caves `0x3B` `0x3C` `0x3E`; the same
    side and southern walls for the caves `0x2E` `0x30` `0x64` and every room whose side walls lean or smear.
 2. Repairs in C, one after the other where they share a file: the launch ring as a cylinder with a hollow; painted shade under a thing that has a real one; `0x34`’s baked dark, the bank behind the western hut of `0x25`; then what is left of `0x18` `0x41` `0x5A` `0x16`.
 3. Fresh reviewers for what was repaired, then act 2 on, by the reports in `out/renderer/polish/<room>.md`.

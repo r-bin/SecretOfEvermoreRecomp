@@ -4,7 +4,7 @@ A wide ledge of rock with a great nest-like bush, a few pots and three caves beh
 
 **Shape.** Two levels: the beach at 0, the ledge at 96, and rock up to 192 behind it.
 
-**Look out for.** The cliff between ledge and beach is upright and equally high. The ravine is deep and steep. Caves are openings on the level of the floor before them.
+**Look out for.** The cliff between ledge and beach is upright and equally high. The ravine is deep and steep, and black below. The causeway through it is a body of rock with upright sides, level with the ledges at both ends. Caves are openings on the level of the floor before them.
 
 <!-- facts: written from room.json by tools/renderer/rooms/pages.mts -->
 | | |

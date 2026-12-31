@@ -164,7 +164,14 @@ int M3dTreeDot(const M3dWorld *w, const uint16_t *vram, uint32_t tiles2, int x, 
     if (!M3dTreeAt(cell)) return 0;
     const Tree *t = &s_tree[s_of[cell] - 1];
     if (!(one ? t->colours >> (one >> 4) & 1 : two && t->colours >> (two >> 4) & 1)) return 0;
-    const int from = s_ground[cell], dot = from < 0 ? 0 : M3dWorldDot(vram, tiles2, w->bg2[from], x & 15, y & 15);
+    int from = s_ground[cell], dx = x & 15, dy = y & 15;
+    /* Shade painted on that ground: the description says where the same ground lies in the light (`clean`). */
+    const int node = y / kM3dNode * w->nodes_w + x / kM3dNode;
+    if (w->described && !w->flat && w->meant[node] & 16 && w->beside[node]) {
+        const int to = node + w->beside[node], cx = to % w->nodes_w, cy = to / w->nodes_w;
+        from = (cy >> 2) * w->cells_w + (cx >> 2), dx = (cx & 3) * kM3dNode + x % kM3dNode, dy = (cy & 3) * kM3dNode + y % kM3dNode;
+    }
+    const int dot = from < 0 ? 0 : M3dWorldDot(vram, tiles2, w->bg2[from], dx, dy);
     *under = dot ? dot : two ? two : one;
     return 1;
 }

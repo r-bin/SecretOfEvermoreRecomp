@@ -1364,7 +1364,7 @@ static void Trodden(M3dWorld *w, int room, const uint8_t *liquid, const uint16_t
     const int gw = w->nodes_w, cw = w->cells_w, n = cw * w->cells_h;
     static uint8_t free_here[0x10000];
     int ground[128] = { 0 }, all = 0;
-    const int known = M3dShapeKnown(room);
+    const int known = M3dShapeKnown(room) && !M3dShapePartly(room);      /* in part: what he left out he said nothing about. One shape anywhere put shelves into the cliff of 0x04 */
     if (!w->outdoors || w->apart) return;
     memset(free_here, 0, sizeof free_here);
     for (int pass = 0; pass < 2; pass++)

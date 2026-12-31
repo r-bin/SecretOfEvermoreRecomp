@@ -2,8 +2,8 @@
   "says": "A ship before the cliff",
   "biome": "coast",
   "tags": ["cliffs","water","storeys","bridge","ship"],
-  "walls": [482,211],
-  "floors": [0,100,196,332],
+  "walls": [607,557,395,250,215],
+  "floors": [0,105,215,250,395],
   "widgets": [
     {"what":"crow’s nest","at":[[321,-8,78,83]]},
     {"what":"ropes with pulleys","at":[[230,0,82,160],[408,0,82,160]]},

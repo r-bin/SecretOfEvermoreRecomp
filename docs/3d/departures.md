@@ -36,6 +36,15 @@ wished by the owner on 2026-12-30. Who adds something that 2D does not show writ
 | `0x69` | The wall between the two arms of the path is a ridge with a back; steps between two walls have sides | Added | 2D shows only the front |
 | `0x17` | The ways out at the sides lie on legs of the giant insect, a gate stands before its lair | Replaced | owner; the drawing hints at both |
 | `0x31` `0x32` | The houses at both ends of the street go on | Added | the picture ends in the middle of a house |
+| `0x2F` | Rock sides of the river's banks, 32 deep when it is dry, 8 above the water when it is full; a beam below both bridges | Added | the drawing shows the bed from above only; a bed lies below its banks |
+| `0x2F` | The hidden walls of seven graves and the earth of their ground; floor and hidden boards of the two handcarts | Added | owner: a pit has one depth all round; a cart is a closed box |
+| `0x2F` | Leaves go on behind crowns, above the dry bed and past the map's southern end | Added | else one sees sand where 2D has leaves |
+| `0x2F` `0x04` `0x68` | Shadows painted on sand | Left out | the light throws them |
+| `0x04` | The bay lies 8 below its shore, the drawn dark rim is the bank's side | Replaced | water is a sheet below its rim |
+| `0x4F` | The causeway and the rock's sides are upright bodies, black below, gravel up to the line where one is stopped, and a strip over the gap once the causeway has fallen | Replaced | owner: rock stands at 90 degrees; 2D slants the sides |
+| `0x68` | The rock is as high as it is drawn, so the way beside the ship falls by 35 to the east | Replaced | owner; the western cliff is drawn 258 high, the eastern one 210 |
+| `0x68` | Crates, barrels, kegs and porches are whole bodies, also where another one hides them in 2D | Added | they are seen from more sides |
+| `0x68` | The stern is tucked in below the gallery, the props go up into the hull, the cabin is 9 narrower in the west | Replaced | the Boy must be seen beside the cabin; the hull hid the beach |
 | Swamp | A bridge's shadow is stripes the light throws, not the painted band; the water shows the bridge from below | Changed | owner: shadows should be dynamic, and stripes |
 | Jungle, swamp, dark wood | The tiny flowers in the grass stir in the wind, make way and lie flat for a while when trodden on | Added | owner: decoration that answers |
 | Halls, huts, caves | Side walls and southern walls, with the paint of the wall one sees; black above the walls, up to the ceiling | Added | 2D never shows them; [halls.md](../renderer/halls.md) |
