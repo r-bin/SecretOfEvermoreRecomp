@@ -12,6 +12,8 @@ Asked for by the owner on 2026-12-23: from the 2D picture, tell apart what a dot
 
 The first question answered with yes decides, from bottom to top: `sprite`, then `canopy`, `decoration`, `fixture`, and what is left is `ground`.
 
+What the player may hide goes by another line: a *widget* stops one, *decoration* does not. The lists in [library/](library/README.md) say which is which; a chest is `decoration` here and a widget there.
+
 **The skin of the ground stays ground:** grass, sprouts and flowers in the undergrowth, stains, cobbles, roots, moss. They have no outline of their
 own and no height worth showing. A bush or plant counts as a thing when it stands free and is a tile high or more.
 

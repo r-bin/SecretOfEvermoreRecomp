@@ -28,5 +28,6 @@ An entry, by the thing's name in `tiles/`; `also` names other things of `tiles/`
 - **collision**: `solid` (nobody walks through any of it), `foot` (only where it touches the ground; one walks behind and is hidden), `passable` (one walks over or through it), `hangs` (one walks beneath it), `wall` (set into a wall, which stops one).
 - **hidden**: what one sees where it was. Of a tuft in the sand that is sand: only the grass is the thing.
 - **What the game does and what we recommend can differ.** Where a chair can be walked through in the game, say so in `note`: the mod changes no collision, a new room should.
+- **The program reads the collision of the widgets.** What is `solid` or `foot` there stands in every room as a widget, whole, also in a corner nobody gets to; after a change `node tools/renderer/tiles.mts index` and a build. Decoration on neither list becomes what the collision of its place says.
 
 `node tools/renderer/library.mts missing [set]` names things of `tiles/` nobody has described yet. A thing found while reviewing a room goes in at once.

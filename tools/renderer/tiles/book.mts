@@ -37,13 +37,22 @@ export type Entry = Said & { tile: string; thing: string; file: ThingFile; own: 
 export const formsIn = (form: string): string[] => form.split(',').map(f => f.trim());
 const LOOKS = /^(n|s|e|w|ne|nw|se|sw)$/, NAME = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
+let stopping: Set<string> | null = null;
+/** The things on the list of widgets that stop one, all of them or their foot. */
+function stops(): Set<string> {
+    if (stopping) return stopping;
+    const list = JSON.parse(readFileSync(join(FOLDER, '../library/widgets.json'), 'utf8')) as Record<string, { collision?: string }>;
+    return stopping = new Set(Object.keys(list).filter(k => ['solid', 'foot'].includes(list[k].collision ?? '')));
+}
+
 /** What the program takes a graphic for when it says what is wall, what adorns and what stands in the room (src/soe_maps3d_parts.c). Water, hedges, bridges and what one steps on are the room's own shape,
- * whatever class they have; a painted shadow goes with what throws it, and with a patch of light it adorns. Decoration that stops one is a widget: the program asks the collision of the place. */
-export function saysOf(e: Pick<Entry, 'is' | 'form' | 'use' | 'material'>): Says | null {
+ * whatever class they have; a painted shadow goes with what throws it, and with a patch of light it adorns. Decoration that stops one is a widget: the list of widgets says which does
+ * (docs/3d/library/widgets.json), so that a pile of crates is whole in a corner nobody gets to as well. Of what is on no list the program asks the collision of the place. */
+export function saysOf(e: Pick<Entry, 'is' | 'form' | 'use' | 'material'> & { thing?: string }): Says | null {
     const f = formsIn(e.form), shade = f.every(k => k === 'shade');
     if (e.is === 'canopy') return null;
     if (shade) return 'kSaysShade';
-    if (e.is === 'decoration') return 'kSaysAdorns';
+    if (e.is === 'decoration') return e.thing && stops().has(e.thing) ? 'kSaysStands' : 'kSaysAdorns';
     if (e.is !== 'ground' && !f.some(k => k === 'water' || k === 'fall') && !['water', 'hedge', 'bridge', 'path', 'floor', 'stairs'].includes(e.use)) return 'kSaysStands';
     if (e.use === 'undergrowth' && e.material === 'leaves' && !f.every(k => k === 'level')) return 'kSaysLeaves';
     if (e.use === 'edge' && e.material === 'earth' && f.every(k => k === 'bank')) return 'kSaysRoots';

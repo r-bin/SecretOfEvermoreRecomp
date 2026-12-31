@@ -265,6 +265,7 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 - 2026-12-31, 07:52: the hall of the four great columns `0x2C` (`f36`): door, side walls, boulder, torch.
 - 2026-12-31, 08:16: the temple halls `0x23` `0x24` `0x29` have walls all round, columns, statues and fire blocks with bodies (`f31`); the lists of widgets and decoration are complete for what the books of tiles name (`f37`). In C for all rooms: named ground also lies where a widget stood on the front layer alone, but not behind a face that stays ([bones.md](../renderer/bones.md)). All described rooms compared with their things hidden: gone are the dark patches of `0x2B` and the planks in the sea of `0x07`.
 - 2026-12-31, 08:19: the volcano's caves `0x3C` and `0x3B` third round in (`f33`): the burning channel is one deep bed under the hall, southern rims and narrow ways are 48 high so that nobody is hidden. For the owner: side walls as high as the northern one, or nobody hidden in a way 48 wide; both together do not work.
+- 2026-12-31, 08:37: the lists of widgets and decoration decide what the two switches hide ([library](library/README.md)): 53 things such as chests, gourds, beds, tables and candlesticks went with *Decoration* or fell apart where nobody gets to them. All 127 rooms compared as they are (nothing changed), with widgets hidden (25 changed) and with decoration hidden (44). Left: under the hidden tables of `0x0E` and `0x6F` the floor has black squares.
 
 ## Next
 
