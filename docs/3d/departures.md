@@ -134,6 +134,10 @@ wished by the owner on 2026-12-30. Who adds something that 2D does not show writ
 | `0x2A` | The statues have a back and stand on sockets with sides | Added | 2D shows their front only |
 | `0x2A` | The parapet goes on behind the broken columns, and the corner posts have a whole foot | Added | the hidden part of what is drawn |
 | `0x2A` | The floor goes on behind the southern wall's rim up to its foot | Added | a wall whose rim lies where it is drawn stands that far back |
+| `0x25` | The bank behind the hut 600,268 is whole, 32 tall, also where 2D shows the roof before it | Added | with depth the roof stands lower and one sees behind it |
+| `0x3F` | The side walls are columns like those of the northern wall, one behind the other, and the crust, the lava and five pipes go on between them | Added | the drawing has only a slanting strip there; laid flat it was streaks |
+| `0x3F` | Outside the map lies black at the walls' height | Added | 2D shows nothing there |
+| `0x3F` | The burst beside the head hangs in the air before the shoulder | Replaced | in 2D it is painted over it; on the ground the shoulder hid it |
 | Swamp | A bridge's shadow is stripes the light throws, not the painted band; the water shows the bridge from below | Changed | owner: shadows should be dynamic, and stripes |
 | Jungle, swamp, dark wood | The tiny flowers in the grass stir in the wind, make way and lie flat for a while when trodden on | Added | owner: decoration that answers |
 | Halls, huts, caves | Side walls and southern walls, with the paint of the wall one sees; black above the walls, up to the ceiling | Added | 2D never shows them; [halls.md](../renderer/halls.md) |

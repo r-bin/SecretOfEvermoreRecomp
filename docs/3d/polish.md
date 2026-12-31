@@ -56,7 +56,7 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 | `0x33` | A hut in the jungle | 1 / 1 | **works**, 4 / 5 (r24) | 12-30 | – | hidden: behind the hut the thicket ends in a straight line (C). Waits for the owner |
 | `0x34` | Inside the hut | – | **works**, 5 / 4 (r17) | 12-31, all four points | – | nothing. Waits for the owner (also with keys 3 and 4) |
 | `0x5C` | The raptors’ clearing | 0 / 5 | **works**, 4 / 5 (r24), scene and fight played | – | – | left (C): two black lumps of bark south of the rooty bank; clover goes with the widgets instead of the decoration |
-| `0x25` | The village | 13 / 32; cliffs even canopy | very close, 4 / 4 (r24) | 12-30 | – | left (B): a rectangle of patched bark behind the hut 600,268 on the way to the northern exit; a yellow bar at 892..915,490 in widescreen; hidden: scraps where a palm and the fire pits stood. At work (`f42`) |
+| `0x25` | The village | 13 / 32; cliffs even canopy | very close, 4 / 4 (r24) | 12-30 | – | repaired since (`f42`): bank behind the hut whole, no bar in widescreen, no scraps under palms. The owner, playing (12-31): a bulge and odd meshes behind a hut, see *Played by the owner* |
 | `0x51` | Inside nine huts | 12 / 39; there | no, 3 / 2 (r24) | – | – | the walls beside the straight front are a post, a black gap and a slab; two black rectangles on the floor. At work (`f41`): the description of `0x34`, the same hut |
 | `0x26` | A small clearing with three gourds | 0 / 1; canopy | **works**, 4 / 5 (r24) | 12-31 | – | left (C): a dark crescent beside the southern gourd. Waits for the owner |
 | `0x5B` | Where the jungle ends in sand | 3 / 6; cliffs carried | nearly, 4 / 3 (r15); repaired since (f30) | 12-31 | – | sides are upright rock, the ledge's end is closed. Left: a small dark triangle beside that end, from 600,150 |
@@ -78,7 +78,7 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 | `0x3B` | The volcano’s lake of lava | 12 / 20; carried apart | very close, 5 / 4 (r22) | 12-31 | – | at work (`f40`): lava-coloured sheets on the ridge’s edge 880..928,848..896 |
 | `0x3D` | Green pipes above the lava | 26 / 57 | **works**, 5 / 5 (r24) | 12-30 | – | the crossings are one pipe. Waits for the owner |
 | `0x3E` | Four caves with pipes | 5 / 25; cliffs apart | **works**, 5 / 4 (r18) | 12-31 | – | nothing one meets; hidden: a pale strip beside the eastern arch (1228,110..150). Waits for the owner |
-| `0x3F` | The pipe creature’s cave | 0 / 1; apart | very close, 4 / 4 (r24) | 12-31 | – | left (B): side walls are streaked bark; an orange scrap outside the western wall in widescreen; one of the five bursts hides behind the shoulder. At work (`f42`) |
+| `0x3F` | The pipe creature’s cave | 0 / 1; apart | very close, 4 / 4 (r24) | 12-31 | – | repaired since (`f42`): side walls are columns like the northern one, black outside, the burst hangs before the shoulder. Left: with the creature hidden the crust ends in a straight line |
 | `0x36` | The first clearing, with a launch ring | 1 / 2 | no, 3 / 5 | 12-30 | – | thickets and herbs stand by themselves now; the ring is a closed cylinder (2026-12-31, `f27`); five lines of sparks to try without |
 
 ### Act 2: the sea, the city, the pyramid
@@ -274,6 +274,7 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 - 2026-12-31, 09:58: the crossing between cliffs (`0x40`, `f39`) is in, `flat` 0.00 %. At work: `0x4B` `0x35` (`f43`), `0x25` `0x3F` (`f42`), `0x51` (`f41`), `0x23` `0x29` `0x3C` `0x3B` (`f40`), `0x2A` (`f38`), `0x2C` `0x2D` (`f36`); a fresh look at act 2: `0x2E` `0x30` `0x64` `0x55` to `0x58` (`r25`).
 - 2026-12-31, 10:06: in C for all rooms: whoever stands behind somebody else is whole where one sees past him (`DrawCovered`, the lift of `0x07`).
 - 2026-12-31, 10:25: the hall with the great columns and the pits (`0x2A`, `f38`) is in, and the light beside the stairs of `0x28` is whole; `flat` 0.00 % in both.
+- 2026-12-31, 10:34: the village (`0x25`) and the pipe creature’s cave (`0x3F`) are in (`f42`), `flat` 0.03 % and 0.00 %.
 
 ## Next
 

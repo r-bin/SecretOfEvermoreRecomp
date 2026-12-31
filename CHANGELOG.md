@@ -15,6 +15,7 @@ One section per release, newest first; the release page shows it. `VERSION` name
 - **3D maps: nobody is cut off at the picture's edge.** Boats, people and enemies are whole there without the mod *Whole sprites* (`0x1B`: the ferry).
 - **3D maps: one shadow for whoever flies or leaps**, where the game draws it, instead of a second one beside him.
 - **3D maps: a desert without odd shadows.** The dark bars west of the temples and the brown fields painted round them are gone (`0x1B`); sand in six more rooms has only the shadows the light throws.
+- **3D maps: the village and the pipe creature’s cave.** The bank behind the village’s hut is whole (`0x25`); the cave’s side walls are columns like the northern wall’s, with black outside (`0x3F`).
 - **3D maps: side walls that are walls.** In the volcano's caves, in two courts of the castle and in the inn's store the walls in the east, west and south stand upright, are as high as the one in the north and have its rock or bricks instead of streaks, and their
   corners are closed (`0x3E` `0x3B` `0x3C` `0x3F` `0x1E` `0x3A` `0x08` `0x0C`). So are the caves with the stone face, with the pyramids and with the cabins (`0x2E` `0x64` `0x30`), and the inside of the hut is as high in the south as in the north, its walls end in the dark, and straw lies below the hide (`0x34`).
 - **3D maps: a tree's crown no longer cuts people in two.** Whom the game shows before the leaves is whole (`0x06` most of all), and no black patches lie on the ground below leaves (`0x26` `0x27` `0x6C` `0x33`).
