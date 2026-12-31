@@ -166,8 +166,8 @@ int M3dTreeDot(const M3dWorld *w, const uint16_t *vram, uint32_t tiles2, int x, 
     if (!(one ? t->colours >> (one >> 4) & 1 : two && t->colours >> (two >> 4) & 1)) return 0;
     int from = s_ground[cell], dx = x & 15, dy = y & 15;
     /* Shade painted on that ground: the description says where the same ground lies in the light (`clean`). */
-    const int node = y / kM3dNode * w->nodes_w + x / kM3dNode;
-    if (w->described && !w->flat && w->meant[node] & 16 && w->beside[node]) {
+    const int of = from < 0 ? cell : from, node = (of / w->cells_w * 4 + dy / kM3dNode) * w->nodes_w + of % w->cells_w * 4 + dx / kM3dNode;      /* the cell it is borrowed from may lie in shade, too */
+    if (!w->flat && w->beside[node] && ((w->described && w->meant[node] & 16) || (w->shadows && w->meant[node] & 128 /* a room described in part */))) {
         const int to = node + w->beside[node], cx = to % w->nodes_w, cy = to / w->nodes_w;
         from = (cy >> 2) * w->cells_w + (cx >> 2), dx = (cx & 3) * kM3dNode + x % kM3dNode, dy = (cy & 3) * kM3dNode + y % kM3dNode;
     }
@@ -176,23 +176,49 @@ int M3dTreeDot(const M3dWorld *w, const uint16_t *vram, uint32_t tiles2, int x, 
     return 1;
 }
 
-void M3dTreesStand(M3dWorld *w)
+/* What a tree that stands alone keeps off the light: a round crown over a thin trunk. As thin as its card it threw a slab of level stripes. `from`..`to`: one strip of it, so high. */
+static void Crown(M3dWorld *w, const Tree *t, int from, int to, float high)
+{
+    enum { kTrunk = 4, kDeepest = 28 };
+    const float mid = (float)(t->x0 + t->x1) / 2, rx = (float)(t->x1 - t->x0) / 2 - 4, rz = fminf(rx * 0.7f, kDeepest), z0 = (float)t->y1 + t->ground, low = t->ground + (high - t->ground) * 0.45f;
+    for (int z = (int)(z0 - rz) / kM3dNode; z <= (int)(z0 + rz) / kM3dNode; z++)
+        for (int x = from / kM3dNode; x < (to + kM3dNode - 1) / kM3dNode; x++) {
+            if (z < 0 || z >= w->nodes_h || x < 0 || x >= w->nodes_w) continue;
+            const float dx = ((float)(x * kM3dNode + 2) - mid) / rx, dz = ((float)(z * kM3dNode + 2) - z0) / rz, in = 1 - dx * dx - dz * dz;
+            float *to_top = &w->crown[z * w->nodes_w + x];
+            if (in > 0) *to_top = fmaxf(*to_top, low + (high - low) * sqrtf(in));
+        }
+    w->tallest = fmaxf(w->tallest, high);
+    if (mid + kTrunk > (float)from && mid - kTrunk < (float)to) M3dBlockShade(w, (int)mid - kTrunk, (int)mid + kTrunk, z0 - 4, z0, low);
+}
+
+void M3dTreesFoot(M3dWorld *w)
 {
     for (int n = 0; n < s_trees; n++) {
         Tree *t = &s_tree[n];
         t->ground = M3dWorldLevel(w, (t->x0 + t->x1) / 2, t->y1 + 2 < w->h ? t->y1 + 2 : w->h - 1);
+    }
+    for (int i = 0; s_trees && i < w->nodes_w * w->nodes_h; i++) {
+        const int tree = s_of[(i / w->nodes_w >> 2) * w->cells_w + (i % w->nodes_w >> 2)];
+        if (tree) w->low[i] = w->high[i] = w->level[i] = s_tree[tree - 1].ground;
+    }
+}
+
+void M3dTreesStand(M3dWorld *w)
+{
+    for (int n = 0; n < s_trees; n++) {
+        Tree *t = &s_tree[n];
         /* Shadow only where it is painted: the rows of a wood cross clearings and paths, too. */
         for (int x = t->x0 & -kCell; x < t->x1; x += kCell) {
             int y = t->y0 & -kCell;
             while (y < t->y1 && (x < 0 || y < 0 || x >= w->w || y >= w->h || s_of[(y >> 4) * w->cells_w + (x >> 4)] != n + 1)) y += kCell;
             if (y >= t->y1) continue;
             const int from = x > t->x0 + 8 ? x : t->x0 + 8, to = x + kCell < t->x1 - 8 ? x + kCell : t->x1 - 8;
-            if (from < to) M3dBlockShade(w, from, to, (float)t->y1 + t->ground - 4, (float)t->y1 + t->ground, t->ground + (float)(t->y1 - y) * 0.8f);
+            if (from >= to) continue;
+            const float high = t->ground + (float)(t->y1 - y) * 0.8f;
+            if (t->wood) M3dBlockShade(w, from, to, (float)t->y1 + t->ground - 4, (float)t->y1 + t->ground, high);
+            else Crown(w, t, from, to, high);
         }
-    }
-    for (int i = 0; s_trees && i < w->nodes_w * w->nodes_h; i++) {
-        const int tree = s_of[(i / w->nodes_w >> 2) * w->cells_w + (i % w->nodes_w >> 2)];
-        if (tree) w->low[i] = w->high[i] = w->level[i] = s_tree[tree - 1].ground;
     }
 }
 

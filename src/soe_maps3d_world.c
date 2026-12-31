@@ -425,7 +425,8 @@ static void FindPlain(M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32
     int drawn = 0, all = 0;
     for (int y = w->nodes_h > kStrip ? w->nodes_h - kStrip : 0; y < w->nodes_h; y++)
         for (int x = 0; x < w->nodes_w; x++, all++) drawn += !(w->plain[y * w->nodes_w + x] & (kM3dPlainBlack | kM3dBlackNode | kM3dOutsideNode));
-    w->south = all ? M3dSmoothstep(((float)drawn / (float)all - 0.5f) / 0.25f) : 0;
+    /* In a cave or a house the last rows are the rim of the wall, and what they cost the north is the top of its wall: there half of it. */
+    w->south = all ? M3dSmoothstep(((float)drawn / (float)all - 0.5f) / 0.25f) * (w->outdoors ? 1 : 0.5f) : 0;
 }
 
 /* What faces took off BG1, and the picture of a mirror painted there, is not there: below a painted shade lies ground, and the light must not end at it as at the dark round a room (the arena's floor, 0x1D). */
@@ -1799,6 +1800,7 @@ static int Measure(M3dWorld *w, int room, const uint16_t *vram, uint32_t tiles1,
     M3dPropsRings(w);
     M3dGiant(w, room, vram, tiles1, tiles2, cgram, hangs);
     M3dShapePart(w);
+    M3dTreesFoot(w);
     FindLedges(w, ledge);
     Occupy(w, hangs, ledge);
     OccupyHuts(w);

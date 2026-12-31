@@ -610,8 +610,8 @@ void M3dBareShape(M3dWorld *w)
         if (w->meant[i] & w->meant[best] & 4 && fabsf(w->said[1][i] - w->said[1][best]) < kNoStep * (float)(1 + near)) { s.up[i] = 1; continue; }
         if (w->meant[i] & 8) w->cover[i] = 0;
         /* Where the description says which ground lies here in the light (`clean`), that one: what was laid may have shade painted on it, from a thing that is no longer there. */
-        const int clean = w->meant[i] & 16 && w->beside[i] && !M3dBareCell(w, NodeCell(w, i + w->beside[i]));
-        w->meant[i] = clean ? 16 : 0;
+        const int clean = w->beside[i] && !M3dBareCell(w, NodeCell(w, i + w->beside[i])) ? w->meant[i] & (16 | 128) : 0;
+        w->meant[i] = (uint8_t)clean;
         if (!clean) w->beside[i] = 0;
         w->said[0][i] = w->said[1][i] = w->said[0][best];
         if (!w->terraces) w->level[i] = w->level[best];

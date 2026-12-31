@@ -111,8 +111,8 @@ static void Pack(void)
         const Face *in = NULL;
         for (int k = 0; k < i && !in; k++) {
             const Face *o = &s.face[order[k]];
-            const int x = f->x - f->dx - (o->x - o->dx), y = f->y - f->dy - (o->y - o->dy);      /* a copy has the very paint of the first */
-            if (x >= 0 && y >= 0 && x + f->w <= o->w && y + f->h <= o->h && !((o->said->how ^ f->said->how) & (3 | kFaceOutline)) && !memcmp(o->said->air, f->said->air, sizeof f->said->air)) in = o, f->u = o->u + x, f->v = o->v + y;
+            const int x = f->x - f->dx - (o->x - o->dx), y = f->y - f->dy - (o->y - o->dy);      /* a copy has the very paint of the first, and kFaceDay is a mark in the paint: shared, one of the two had the other's light */
+            if (x >= 0 && y >= 0 && x + f->w <= o->w && y + f->h <= o->h && !((o->said->how ^ f->said->how) & (3 | kFaceOutline | kFaceDay)) && !memcmp(o->said->air, f->said->air, sizeof f->said->air)) in = o, f->u = o->u + x, f->v = o->v + y;
         }
         if (in) continue;
         if (across + f->w > kM3dFacesWide) s.tall += shelf, shelf = across = 0;

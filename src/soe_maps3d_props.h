@@ -143,6 +143,7 @@ void M3dHiddenFind(M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32_t 
 void M3dHiddenFloor(const M3dWorld *w, M3dModel *m, int texture);
 int M3dHiddenDot(const M3dWorld *w, const uint16_t *vram, uint32_t tiles2, int x, int y);
 int M3dHiddenFree(const M3dWorld *w, int cell, int x);
+void M3dTreesFoot(M3dWorld *w);       /* before anything asks how high the room is: below a tree lies the ground of its foot */
 void M3dTreesStand(M3dWorld *w);
 void M3dTreesModel(const M3dWorld *w, M3dModel *m);
 int M3dBlockNode(const M3dWorld *w, int node);      /* 0: none; 2: floor below it; 3: it hangs, and what is behind it goes on */

@@ -64,6 +64,8 @@ Beside `faces`:
 | `hollow` | `{ at, h }`: above `h` nothing in there is solid for the light; what stands higher hangs in the air. The ship stands on posts, and without it lay in its own shadow down to the beach |
 | `sun` | the room has a sun. The program takes a drawing with much black for a night scene and lets nothing throw a shadow; the street and the mansion are black at their edges only |
 
+**Faces with the same paint share it** in the texture, but not with a face out of doors (`day`): that mark lies in the paint, and one of the two had the other's light (a pale strip in the passage of `0x1C`).
+
 **One picture, several depths** (`0x1D`). The arena's trench is a flat drawing: fence, fire and bricks at one place. Each is a face with the same paint at its own ground row, so from the south the picture stays as it is, and the layers part
 as soon as one walks. What a layer hides of the one behind it is painted from a piece of the same drawing where it lies open. A face with holes throws its shadow through them (`casts` `"bars"`).
 A fire follows no corner of its trench: its line in plan is the trench's middle, smoothed over 48 dots, and each 16 dots of it are a face that leans a little (`fit` `"stretch"`). A second row stands 6 dots behind it, 5 lower, for whoever looks from beside.

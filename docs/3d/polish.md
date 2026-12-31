@@ -109,7 +109,7 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 | `0x04` | A paved place above the sea, with a launch ring | 0 / 7; height | no, 3 / 4 | 12-31 | – | the bay lies below its shore, painted shade gone, the crowns no longer lie on the ground. Left: the ring is no cylinder (also `0x36` `0x5A` `0x3A` `0x1C`) |
 | `0x2F` | A camp at a river in autumn | 3 / 33 | no, 2 / 4 | 12-31 | – | full, the water lies 8 below its banks, dry, the bed 32 (by object state); carts closed, seven graves with four straight walls, woods without slits; badness 112 -> 74. Left: the cliffs end where the picture ends; waits for a fresh reviewer |
 | `0x06` | A great stepped pyramid in a lake | 5 / 18; height carried | no (owner) | 12-31 | – | each flight of stairs one cut, cracks go in. Left: a torn thicket at the pit’s south-eastern corner |
-| `0x64` | A cave with four small pyramids | 0 / 7; round height there | no, 3 / 4 | 12-31 | – | upright all round, 96 high; columns round and free. Left: the camera stands 28 to 34 too far south; a pale stone and a bright patch (148,262) with widgets hidden |
+| `0x64` | A cave with four small pyramids | 0 / 7; round height there | no, 3 / 4 | 12-31 | – | upright all round, 96 high; columns round and free. Left: a pale stone and a bright patch (148,262) with widgets hidden |
 | `0x55` | Pyramid: the maze with the canal | 7 / 77; upright apart there | – | – | – | |
 | `0x56` | Pyramid: the maze with the sarcophagi | 4 / 80; upright apart | – | – | – | |
 | `0x57` | Pyramid: the maze with the round plates | 1 / 44; upright | – | – | – | |
@@ -244,6 +244,8 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 - 2026-12-31, 03:13: `0x1C` `0x07` `0x05` in. Fixers at work: swamp (`f25`), volcano (`f26`), caves (`f23`), `0x0B` `0x4C` `0x06` `0x1D` `0x26` `0x27` (`f24`). Finished rooms are staged with `out/renderer/polish/stage-rooms.py`, which tests them in a clean copy.
 - 2026-12-31, 03:38: `0x2E` `0x30` `0x64` `0x34` in. Hidden things leave the right ground: neighbours count (`0x05`), leaves close over a gap (`0x07`), a described `clean` ground stays. **The rule of last night that a block's paint stays on its own layer without depth lost benches that have no mesh in front (`0x30`)**:
   it holds only where there is one. Since then `lab.mts flat` ran over all 127 rooms: 112 at 0.5 % or less, the largest (`0x4B` `0x16` `0x52` `0x6C`, 2 to 4 %) are edges of tree cards, stalactites and the lamp's soft circle.
+- 2026-12-31, 03:58: reviewed by a fresh eye (`r14`): `0x04` and `0x4F` work (picture 5 of 5), `0x2F` needs one more round (a statue twice as tall as drawn, the bent fire ring, a strip of leaves cut off its crown). Repaired in C from it, for all rooms: a single tree throws a round shadow instead of a slab;
+  ground borrowed for below a crown is the one in the light; indoors the picture is held up half as far at the southern border, so columns and machines keep their tops (`0x64` `0x46` `0x42`, eight rooms looked at beside 2D); faces out of doors no longer share their light (`0x1C`). The replays passed at `61132fd`.
 
 ## Next
 
