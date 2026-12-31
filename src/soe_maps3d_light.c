@@ -386,15 +386,17 @@ void M3dLightsOfRoom(const M3dWorld *w, const uint16_t *vram, uint32_t tiles1, u
         const float dots = n * (float)(step * step);
         if (dots < (liquid ? 200 : window ? 24 : 6)) continue;
         if (w->outdoors && cold > n * 0.4f) continue;         /* red and yellow beside blue and green: pennants in the wind */
-        const float x = sx / n, y = sy / n, k = liquid ? fminf(1, dots / 1600) * 0.55f : M3dClamp(sqrtf(dots / 90), 0.5f, 1.3f);
-        const int node = ((int)y / kM3dNode) * w->nodes_w + (int)x / kM3dNode;
+        float x = sx / n, y = sy / n;
+        const float k = liquid ? fminf(1, dots / 1600) * 0.55f : M3dClamp(sqrtf(dots / 90), 0.5f, 1.3f);
+        int node = ((int)y / kM3dNode) * w->nodes_w + (int)x / kM3dNode;
         float h = w->cover[node] && !w->apart ? w->high[node] : w->low[node];
         /* Between two flames one sees the wall behind them: the light is where they are, not there. */
         for (int k = 0; k < 9 && !window && !w->apart && !w->described; k++) {
             const int near = node + (k % 3 - 1) + (k / 3 - 1) * w->nodes_w, at = near >= 0 && near < w->nodes_w * w->nodes_h && w->cover[near];
             if (at && w->high[near] + (float)((k / 3 - 1) * kM3dNode) > h) h = w->high[near] + (float)((k / 3 - 1) * kM3dNode);
         }
-        const int card = !window && !liquid && M3dFacesFlame(x, y, &h);
+        const int card = !window && !liquid && M3dFacesFlame(w, &x, &y, &h);
+        if (card) node = (int)M3dClamp(y, 0, (float)w->h - 1) / kM3dNode * w->nodes_w + (int)M3dClamp(x, 0, (float)w->w - 1) / kM3dNode;
         if (e->kind == kEmitFlame) M3dPropsFlame(x, y, &h);
         if (!liquid) M3dBlockFront(x, y, &h);
         /* A fire in a bowl or a ring of stones shines over its rim. */

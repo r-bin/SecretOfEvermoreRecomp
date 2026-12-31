@@ -2,9 +2,9 @@
 
 The third of the pyramid’s mazes: corridors round a chapel with round floor plates, three glowing niches and many gates. A small chamber lies apart in the west.
 
-**Shape.** Straight blocks 48 high on one floor.
+**Shape.** Straight blocks 48 high on one floor, as in [0x55](../55/README.md).
 
-**Look out for.** As in 0x55. The free-standing gate in the south has pillars, a lintel and torches that hang on it.
+**Look out for.** As in 0x55. The free-standing gate in the south has pillars, a lintel and torches that hang on it: one thing. The heap of rubble in the north-east is 24 high, its planks lean on it.
 
 <!-- facts: written from room.json by tools/renderer/rooms/pages.mts -->
 | | |
@@ -12,7 +12,7 @@ The third of the pyramid’s mazes: corridors round a chapel with round floor pl
 | Biome | [indoor](../../biomes.md#indoor); maze, several |
 | Walls end at | 48 |
 | Floors at | 0 |
-| Widgets | gate ×6 (shut, open), in the wall at 1024,448; 848,560; 1024,560; 1184,560 … |
+| Widgets | gate ×6 (shut, open), in the wall at 1024,448; 848,560; 1024,560; 1184,560 …<br>gate that stands free, a torch on each post at 976,676<br>barrier of planks and rubble at 1584,208 |
 | Decoration | torches<br>spiked chains<br>round floor plates |
 | Parts said by hand | widget: a gate that stands open stops nobody |
 <!-- end of facts -->

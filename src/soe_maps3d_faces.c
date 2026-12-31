@@ -286,17 +286,22 @@ int M3dFaceHas(const M3dWorld *w, int x, int y, int layer)
     return i >> 2 < s.built_bytes && s.built[i >> 2] >> ((i & 3) * 2 + (size_t)layer) & 1;
 }
 
-int M3dFacesFlame(float x, float row, float *h)
+int M3dFacesFlame(const M3dWorld *w, float *x, float *row, float *h)
 {
     int found = 0;
+    const M3dFaceSaid *moved = NULL;
     for (int i = 0; i < s.faces; i++) {
         const M3dFaceSaid *d = s.face[i].said;
-        const float up = (float)d->at[0][1] - row;
-        if (d->how & kFaceUnseen || !(d->how & 1) || d->paint[0] | d->paint[1] | d->paint[2] || d->at[0][2] <= d->at[3][2] || d->at[0][1] != d->at[3][1] || d->at[1][1] != d->at[2][1] || d->at[0][1] != d->at[1][1]) continue;
-        if (up <= *h || !Shows(d, x, row)) continue;
+        const float up = (float)d->at[0][1] - *row;
+        if (d->how & kFaceUnseen || !(d->how & 1) || d->paint[2] || d->at[0][2] <= d->at[3][2] || d->at[0][1] != d->at[3][1] || d->at[1][1] != d->at[2][1] || d->at[0][1] != d->at[1][1]) continue;
+        if (d->paint[0] | d->paint[1]) { if (!moved && Shows(d, *x - d->paint[0], *row - d->paint[1])) moved = d; continue; }
+        if (up <= *h || !Shows(d, *x, *row)) continue;
         *h = up, found = 1;
     }
-    return found;
+    /* At its own place nothing shows it any more. */
+    if (found || !moved || !M3dFaceTakes(w, (int)*x, (int)*row, 0)) return found;
+    *x -= moved->paint[0], *row -= moved->paint[1], *h = (float)moved->at[0][1] - *row;
+    return 1;
 }
 
 /* How far ahead the room has shifted this row of a layer by itself: the front rows of a crowd pass by faster than the ring. */

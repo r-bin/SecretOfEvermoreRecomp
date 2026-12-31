@@ -66,7 +66,14 @@ wished by the owner on 2026-12-30. Who adds something that 2D does not show writ
 | `0x07` | The wood in the west is 32 high with a level top; the bridge has a vault, northern pillars and undersides; posts and rope have a back | Added | the drawing shows them from above or from the front only |
 | `0x2E` `0x30` `0x64` | Side and southern walls as high as the northern one and in its paint; the drawn rim is their top, the ground goes on to their foot | Added | owner: all walls of a room the same height |
 | `0x30` `0x64` | The flat grey shade on rock and floor is gone, computed shadows instead | Left out | two shadows of one thing |
-| `0x30` | Green pots in the rims are whole; the cabins' side walls are of the northern wall's logs; black behind the caves' southern walls | Added | drawn cut off by the rim; 2D never shows the walls |
+| `0x30` | Green pots in the rims are whole, the tavern's too; the cabins' side and southern walls are of the northern wall's logs, 64 high as it is, with beams on top and corners aslant | Added | drawn cut off by the rim; 2D never shows the walls |
+| `0x30` | The caves' northern walls go on in rock above their drawn rim, up to 96 all round; outside lies the dark rock as far as it is drawn, black beyond | Added | owner: all walls of a room the same height |
+| `0x2E` `0x30` `0x64` | The side walls stand upright and 9 further out than they are drawn; beside them the rim goes on in the wide view | Replaced | owner: walls stand at 90; nearer, they cut him, who is 18 wide |
+| `0x30` | The end of the tavern's counter stands up against the wall, with its jar before it | Replaced | the drawing leads the board 16 rows up the wall |
+| `0x2E` | The stone beast stands up to 8 out of its boards | Replaced | owner: a slight 3D effect; it is drawn over them |
+| `0x55` `0x56` `0x57` | Walls from north to south are blocks with upright sides and square ends; torches hang on those sides, 14 further out | Replaced | 2D shows leaning sides, slanted and rounded ends; owner: side walls look like the northern one |
+| `0x55` `0x56` | The corner behind a crouching idol is open down to the floor | Replaced | drawn behind it, the wall runs through |
+| `0x56` | The flights go on below the southern wall's rim | Added | they end at the rim |
 | `0x3E` | Shadows painted on the floor beside pipes and walls | Left out | the light throws them |
 | `0x3C` | The ravine's walls go down upright from the painted rim; the caves' floor has no painted squares round the lava | Replaced | one depth all round; the squares were the lava's painted glow |
 | `0x34` | The southern wall is black and stands as far south of the floor as it is high | Added | 2D never shows it; the round end of the floor stays in sight |

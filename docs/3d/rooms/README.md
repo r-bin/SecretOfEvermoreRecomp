@@ -60,7 +60,7 @@ What a biome and a tag ask for: [biomes.md](../biomes.md). The room as one pictu
 | [`2D`](2d/README.md) | Temple ruins: the great maze | indoor | maze columns stairs storeys pit | 138 294 | 52 80 |
 | [`2E`](2e/README.md) | A cave with a stone face | cave |  | 94 | 0 |
 | [`2F`](2f/README.md) | A camp at a river in autumn | forest | water cliffs canopy bridge camp | 96 | 0 |
-| [`30`](30/README.md) | Three caves and two cabins | cave | several | 96 | 0 |
+| [`30`](30/README.md) | Three caves and two cabins | cave | several | 96 64 | 0 |
 | [`31`](31/README.md) | The street of the first scene | town | scene night canopy | 146 104 132 | 0 |
 | [`32`](32/README.md) | The same street years later | town | scene | 132 96 | 4 |
 | [`33`](33/README.md) | A hut in the jungle | jungle | canopy hut night |  | 0 |

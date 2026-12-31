@@ -10,7 +10,7 @@ The game has no lights, only bright pixels. Each frame the tracker collects them
 
 | Kind | Found by | Id | State |
 |---|---|---|---|
-| Flame | small clusters of tiles that change by 8 or more dots at a time and have fire colours (inside also other bright colours: displays, teleporters). Across all rooms real flames change 33 dots or more, guards shifting their weight 4 or fewer | the cluster | seen: torches, campfire, candles |
+| Flame | small clusters of tiles that change by 8 or more dots at a time and have fire colours (inside also other bright colours: displays, teleporters). Across all rooms real flames change 33 dots or more, guards shifting their weight 4 or fewer | the cluster | seen: torches, campfire, candles A flame a face shows elsewhere (`moved`: the torches on the mazes' side walls) takes its lamp along (`M3dFacesFlame`) |
 | Liquid | large moving patches in fire colours that are no lava, one light per 3x3 cells. Lava has a rule of its own: *Lava* below | the block | |
 | Spark | the yellow marks of the makers' test map `0x15` (`Sparks` in [world §4](world.md)), one per 2x2 cells. They burn nothing: no smoke | the block | seen |
 | Shot | the projectile pool `$7E6387`, 8 slots of 44 bytes: position, height, sprite | the slot | seen: the Bazooka's shell, 8 px a frame |

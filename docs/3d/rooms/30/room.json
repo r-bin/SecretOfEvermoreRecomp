@@ -2,7 +2,7 @@
   "says": "Three caves and two cabins",
   "biome": "cave",
   "tags": ["several"],
-  "walls": [96],
+  "walls": [96, 64],
   "floors": [0],
   "widgets": [
     {"what":"crates and barrels","at":[[528,125,68,52],[532,176,60,16],[720,414,96,66],[464,462,64,82],[720,496,128,80]]},
