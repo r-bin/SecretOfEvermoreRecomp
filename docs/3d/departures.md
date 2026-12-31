@@ -90,6 +90,11 @@ wished by the owner on 2026-12-30. Who adds something that 2D does not show writ
 | `0x5B` | Dark faces close the ledge's north-western end | Added | nothing is drawn there |
 | `0x3E` | Shadows painted on the floor beside pipes and walls | Left out | the light throws them |
 | `0x3C` | The ravine's walls go down upright from the painted rim; the caves' floor has no painted squares round the lava | Replaced | one depth all round; the squares were the lava's painted glow |
+| `0x3B` `0x3C` | The southern rims and the walls of narrow ways lie 48 high, and the rock rises to its full height (112, 94) in the black behind them | Replaced | owner: nobody is hidden where 2D shows him; at full height they stood over the way |
+| `0x3C` | The burning channel lies 94 below the hall; its two long sides have the northern wall's rock, and the hall is a bridge over its northern end | Added | 2D shows no sides; the hall is walked over, the channel under it |
+| `0x3C` | Beside a way's mouth the last painted column slopes from 94 to 48 | Replaced | without it the low walls of the way begin with a torn corner |
+| `0x3B` | A narrow slanting face, 8 wide, closes the corners between columns of the northern wall that stand 10 to 26 dots apart in depth | Added | nobody painted those sides; they were black slits and wood grain |
+| `0x3B` | The two arches in the north stand upright with the dark in them, the tip of the way painted on it | Replaced | they stood 40 dots behind their columns, which hid half of the opening |
 | `0x34` | The southern wall is black and stands as far south of the floor as it is high | Added | 2D never shows it; the round end of the floor stays in sight |
 | `0x07` | Rock, way and bank go on past the eastern border, as in a mirror | Added | the drawing ends there, behind it stood water |
 | `0x1C` | The colonnade's columns have backs and sides, the first tree a trunk down to the ground; leaves and paving go on past the border | Added | bodies; the drawing ends there |

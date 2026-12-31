@@ -307,6 +307,9 @@
 { 0x3C, kRoughLow, 1632, 656, 1712, 704, 1, 0 },   /* the crack where the lava of the northern channel goes under the floor */
 { 0x3C, kRoughLow, 1648, 736, 1760, 1200, 1, 0 },   /* the ravine south of it, a picture of one */
 { 0x3C, kRoughLow, 1632, 928, 1648, 1136, 1, 0 },   /* the bays in its western side */
+{ 0x3C, kRoughPlane, 1664, 704, 1712, 752, -47, 2 },   /* under the hall, half way down from the northern channel (0) to the bed of the southern one (-94) */
+{ 0x3C, kRoughPlane, 1584, 1008, 1664, 1072, -47, 2 },   /* the hidden way from the little cave of lava down to it, too */
+{ 0x3C, kRoughPlane, 1664, 752, 1744, 1216, -94, 2 },   /* who walks in the burning channel, 94 below the hall */
 { 0x3C, kRoughLow, 1040, 448, 1072, 512, 1, 0 },   /* two ways out go on in the dark, on the floor: as rock he stood before it, much too near */
 { 0x3C, kRoughLow, 1248, 448, 1280, 512, 1, 0 },
 { 0x3C, kRoughCard, 544, 240, 576, 272, 0, 1 << 6 },   /* bones */
