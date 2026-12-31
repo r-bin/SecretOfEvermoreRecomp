@@ -2,6 +2,12 @@
 
 How *Secret of Evermore* draws liquids and hazard surfaces across its 127 rooms, and how the standalone **Fluids** mod (`soe.enhancement.fluids`, [docs/mods/fluids.md](../mods/fluids.md)) lets you choose the look of every fluid category in the launcher dropdowns — both natively inside **3D maps** ([light.md](../renderer/light.md), [water.md](../renderer/water.md)) and standalone in **2D / Widescreen**.
 
+| Read | For |
+|---|---|
+| **[kinds.md](kinds.md)** | every kind of liquid: rooms, tiles, properties, creatures, weather and cold. Counted from the tiles; **it wins where a table below or in the four preset guides says otherwise** |
+| **[target.md](target.md)** | marks for what we have, faults, how a 10 looks, order of work |
+| [water](water.md), [falls](waterfalls-and-rapids.md), [lava](lava.md), [swamp](swamp-and-sludge.md) | the presets of the mod as they are |
+
 ## 1. How Evermore Encodes Fluids
 
 Evermore does not have a dedicated "water" or "lava" engine layer. Every fluid surface is built from three standard SNES systems:
@@ -17,10 +23,10 @@ Measured from the US ROM:
 
 | Category | Priority | Dominant Tile Families | Representative Rooms | Doc |
 |---|---|---|---|---|
-| **Water** | Highest (most occurrences) | `31`, `56`, `137`, `253`, `308`, `325` | `0x04`, `0x05`, `0x06`, `0x07`, `0x0b`, `0x1f`, `0x21`, `0x2f`, `0x4c`, `0x4f`, `0x53`, `0x5a`, `0x68`, `0x69`, `0x6b`, `0x6d` | [water.md](water.md) |
+| **Water** | Highest (most occurrences) | `31`, `56`, `137`, `253`, `308`, `325` | `0x04`, `0x05`, `0x06`, `0x07`, `0x0b`, `0x1f`, `0x21`, `0x2f`, `0x40`, `0x4b`, `0x4c`, `0x4f`, `0x53`, `0x55`, `0x5a`, `0x68`, `0x6b`, `0x6d` | [water.md](water.md) |
 | **Lava** | High (iconic Volcano Core) | `198`, `200`, `208` | `0x3b`, `0x3c`, `0x3d`, `0x3f`, `0x52` | [lava.md](lava.md) |
-| **Waterfalls & Rapids** | Medium | `316`, `311`, `312`, `253`, `308` | `0x6b`, `0x6a`, `0x4c`, `0x69`, `0x0b` | [waterfalls-and-rapids.md](waterfalls-and-rapids.md) |
-| **Swamp / Mud / Quicksand / Sludge** | Medium | `10`, `216`, `8`, `277`, `359`, `84` | `0x65`, `0x66`, `0x40`, `0x59`, `0x5a`, `0x12`, `0x79` | [swamp-and-sludge.md](swamp-and-sludge.md) |
+| **Waterfalls & Rapids** | Medium | `316`, `311`, `312`, `253`, `308` | `0x6b`, `0x6a`, `0x4c`, `0x21`, `0x53`, `0x0b` | [waterfalls-and-rapids.md](waterfalls-and-rapids.md) |
+| **Swamp / Mud / Quicksand / Sludge** | Medium | `10`, `216`, `8`, `277`, `359`, `84` | `0x65`, `0x66`, `0x01` (swamp), `0x59` (sand pits, no liquid), `0x12`, `0x79` (slime) | [swamp-and-sludge.md](swamp-and-sludge.md) |
 
 ## 3. Architecture in SecretOfEvermoreRecomp
 

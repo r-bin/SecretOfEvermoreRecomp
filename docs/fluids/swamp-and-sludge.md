@@ -6,9 +6,9 @@ Non-blue, non-lava hazardous and stagnant fluids across Prehistoria, Antiqua, an
 
 Measured from the US ROM:
 
-- **Swamp bogs** — Prehistoria Swamp (`0x65`, `0x66`; `fam 10`, `216`, `7`, `8`) and Gothica Swamp (`0x40`; `fam 216`, `8`, `57`):
+- **Swamp bogs** — Prehistoria Swamp (`0x01`, `0x65`, `0x66`; `fam 10`, `216`, `7`, `8`). The lake of `0x40` is clear blue water, no swamp ([kinds.md](kinds.md)):
   - Dark pine-jade to murky moss-green ramp: `#002900 → #004218 → #005221 → #006329 → #007339 → #318442 → #4a9c4a`.
-- **Quicksand Field** — rooms `0x59`, `0x5a` (`fam 277`, `33`):
+- **Sand pits** — room `0x59` (`fam 277`, `33`): dry sand that opens, no liquid; `0x5a` is a river:
   - Warm sandy-ochre tan ramp: `#4a4231 → #6b634a → #8c846b → #ada57b → #d6b58c`.
 - **Ebon Keep & Ivor Tower Sewers** — rooms `0x12`, `0x79` (`fam 359`, `84`):
   - Olive-chartreuse sludge ramp: `#425229 → #525221 → #5a6b42 → #63845a → #6ba54a → #7bc642`.
