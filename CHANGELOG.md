@@ -8,6 +8,7 @@ One section per release, newest first; the release page shows it. `VERSION` name
 - **3D maps: the palace, the gate court and the pyramid.** The iron spikes on the palace's wall and in the pyramid's mazes are round and pointed, with a rod from one to the next (`0x0B` `0x55` `0x56` `0x57` `0x5F`). The palace has no slit beside it and no
   hole in the paving any more, its fountains are closed bowls, and its pools lie still. The side walls of both courts stand upright. A stone beast covers whoever stands behind it altogether (`0x4C`). Outside the pyramid every flight of stairs is one clean cut, and the
   cracks go into the stone (`0x06`).
+- **3D maps: rock faces in daylight** show their stone instead of black, and no black dots lie at the feet of small flowers (`0x65` most of all). With *Depth: 2D* the hut in the swamp `0x01` stands above its water again.
 - **3D maps: nobody is cut off at the picture's edge.** Boats, people and enemies are whole there without the mod *Whole sprites* (`0x1B`: the ferry).
 - **3D maps: one shadow for whoever flies or leaps**, where the game draws it, instead of a second one beside him.
 - **3D maps: a desert without odd shadows.** The dark bars west of the temples and the brown fields painted round them are gone (`0x1B`); sand in six more rooms has only the shadows the light throws.

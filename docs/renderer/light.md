@@ -221,6 +221,13 @@ ground, roof, thing or day. The fade towards places nobody painted and the waves
 
 Shadows the artists painted stay beside the computed ones unless the room says where the same floor lies in the light: `clean` cells without `under` in its `shape.json`. They count while the mod computes shadows, now also in a room described in part.
 
+## Rock below its own lip, and the ground at a flower's foot (2026-12-31)
+
+- **Rock faces were black in the swamp** (`0x65`, half as bright as drawn). The land on top reaches 12 to 15 pixels further south than the rock that carries it, so in the heights that stop rays the face lay inside its own land. Lamps had an allowance for that
+  (`skin`), the sun had none. `PastLip` in `src/soe_maps3d_light.c` starts the sun's ray before the lip, at most 20 pixels out. And land drawn on both layers (`meant` 4) counts as solid, not as a crown with air below it (`Occupy` in `src/soe_maps3d_world.c`).
+- **Black dots at the feet of small flowers.** Which way a surface looks is measured to the dot two further on, on the side whose depth is nearer. A flower's head two rows above can be nearer than the grass two rows below, and then the grass looks down.
+  `Towards` now asks whether the dot between lies in line, and takes the dot next to it where neither side does. Seen in every room as cleaner edges; all 127 rooms were compared at three places each.
+
 ## Known faults
 
 - Window glow and indoor fire light (2026-12-29): `M3dLightOver` keeps `floor = w->level[node]` for low indoor still emitters (eliminating square shadows around fire bowls and letting stump tables cast shadows); indoor `kEmitStill` reach is `230` for a torch that hangs alone (*Many torches*); `PastCasters` dims window rays more softly (`0.05f`) and `Dust` fades horizontally over `kEdge` so shafts never end in hard vertical slices; sunlit rooms (`kLightWindow`/`kLightWell`) brighten `mood.dark` to `0.35f`.

@@ -1291,7 +1291,9 @@ static void Occupy(M3dWorld *w, const uint8_t *hangs, const uint8_t *ledge)
                 if (h > w->tallest) w->tallest = h;
                 if (h < 2 || (k && (!w->cover[i] || hangs[i] == kM3dHangs || hangs[i] == kM3dSmall))) continue;   /* a canopy with nothing under it lets light through */
                 const int z = y + (int)(h / kM3dNode);
-                if (k && ((w->outdoors && !w->edges && Overhangs(w, i)) || (w->beneath && w->thick && w->edged[i] == 3 && h > w->low[i] + kM3dNode))) { for (int r = z; r <= z + 1 && r < gh; r++) w->crown[r * gw + x] = fmaxf(w->crown[r * gw + x], h); continue; }
+                /* Ground that is drawn on both layers is a raised path, solid down to what lies below it: taken for a crown it kept the light off the rock that carries it (0x65). */
+                const int solid = w->outdoors && w->described && w->meant[i] & 4;
+                if (k && !solid && ((w->outdoors && !w->edges && Overhangs(w, i)) || (w->beneath && w->thick && w->edged[i] == 3 && h > w->low[i] + kM3dNode))) { for (int r = z; r <= z + 1 && r < gh; r++) w->crown[r * gw + x] = fmaxf(w->crown[r * gw + x], h); continue; }
                 /* Going north a slope moves two rows a node: fill the row between. */
                 for (int r = z; r <= z + 1 && r < gh; r++) {
                     if (w->top[r * gw + x] < top) w->top[r * gw + x] = top;
@@ -3301,7 +3303,8 @@ static void Paint(int band, int bands, void *data)
                 continue;
             }
             const int block = M3dBlockDot(w, vram, tiles1, tiles2, rx, ry, one, two, &fill);
-            if (block) {
+            /* Without depth no block has walls to carry its paint: it stays on its own layer. On the ground's sheet the water of 0x01 ran over the hut that stands in it. */
+            if (block && !(block == 2 && w->flat)) {
                 const uint32_t seen = over ? cover : ground;
                 /* The painted glow round a flame lies on what is behind it: cut out it hung there as a disc, on the wall itself it stays. The lamp has its own glow. */
                 const int glow = block > 2 && seen != colour[two] && !(colour[two] & 0x808080);

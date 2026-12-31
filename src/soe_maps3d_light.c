@@ -868,6 +868,19 @@ static void Keep(const M3dLighting *l, const M3dLight *light, int lights)
     }
 }
 
+/* Where the light meets a rock face outdoors: before the lip above it. The land on top reaches a few pixels further than the rock that carries it, so in the heights that
+ * stop rays the face lay inside its own land and was black. */
+static Point PastLip(const M3dWorld *w, Point p, Point from, Point looks)
+{
+    enum { kLip = 20 };
+    if (!w->outdoors || looks.y > 0.6f || M3dWorldTop(w, from.x, from.z) <= p.y + 2) return from;
+    for (int d = 2; d <= kLip; d += 2) {
+        const float x = from.x + looks.x * d, z = from.z + looks.z * d;
+        if (fmaxf(M3dWorldTop(w, x, z), M3dWorldAt(w, w->crown, x, z)) <= p.y + 2) return (Point){ x, from.y, z };
+    }
+    return from;
+}
+
 /* What of a place never changes, for the sun and the light from everywhere. `from`: just off its surface. */
 static const Kept *KeptAt(const M3dLighting *l, Point p, Point from, Point looks, int x, int row, Kept *spare)
 {
@@ -878,11 +891,12 @@ static const Kept *KeptAt(const M3dLighting *l, Point p, Point from, Point looks
     Kept *k = in ? &s_keep.kept[SlotOf(w, x, row, p.y)] : spare;
     const int same = in && k->tag == tag && fabsf(k->y - p.y) < kSameHeight;
     if (same && (k->turn == turn || l->sun <= 0)) return k;
+    const Point out = PastLip(w, p, from, looks);
     if (!same) {
         /* Corners get less of the light that comes from everywhere. */
         static const float kAround[4][2] = { { 7, 0 }, { -7, 0 }, { 0, 7 }, { 0, -7 } };
         k->shut = 0;
-        for (int i = 0; i < 4; i++) k->shut += M3dClamp((M3dWorldTop(w, from.x + kAround[i][0], from.z + kAround[i][1]) - p.y) / 24, 0, 1);
+        for (int i = 0; i < 4; i++) k->shut += M3dClamp((M3dWorldTop(w, out.x + kAround[i][0], out.z + kAround[i][1]) - p.y) / 24, 0, 1);
         k->what = (uint8_t)((M3dWorldTop(w, from.x, from.z) > p.y + 2 ? kInWall : 0) | (M3dWorldShines(w, p.x, (float)row) ? kIsLit : 0) | (M3dWorldMark(w, p.x, (float)row, kM3dShining) && !M3dBlockBehindLight(p.x, (float)row, p.y) ? kIsLamp : 0) |
                             (M3dWorldMark(w, p.x, (float)row, IsOver(w, x, row, p.y) ? kM3dHeavenOver : kM3dHeaven) ? kIsHeaven : 0) | (M3dWorldMark(w, p.x, (float)row, kM3dMaybeHeaven) ? kMaybeHeaven : 0));
         if (k->what & kIsHeaven && IsLevel(w, x, row) && !M3dWorldMark(w, p.x, (float)row, kM3dHeavenOver)) k->what ^= kIsHeaven | kMaybeHeaven, k->what |= kMaybeHeaven;
@@ -896,7 +910,7 @@ static const Kept *KeptAt(const M3dLighting *l, Point p, Point from, Point looks
     k->turn = (uint8_t)(turn - 1);
     if (l->sun > 0) {
         const float *sun = s_keep.sun[late];
-        k->clear = (uint8_t)(Clear(w, from, sun[0], sun[1], sun[2], 130) * M3dRodsClear(NULL, p.x, p.y, p.z, sun[0], sun[1], sun[2], 130) * 255 + 0.5f), k->turn = turn;
+        k->clear = (uint8_t)(Clear(w, out, sun[0], sun[1], sun[2], 130) * M3dRodsClear(NULL, p.x, p.y, p.z, sun[0], sun[1], sun[2], 130) * 255 + 0.5f), k->turn = turn;
         const float bars = (w->faced && M3dFacesBar() ? M3dFacesClear(~0u, p.x, p.y, p.z, sun[0], sun[1], sun[2], 130) : 1) * (M3dSpikesAny() ? M3dSpikesClear(p.x, p.y, p.z, sun[0], sun[1], sun[2], 130) : 1);
         k->what = (uint8_t)((k->what & (kBars - 1)) | (int)((1 - bars) * 7 + 0.5f) * kBars);
     }
@@ -954,17 +968,21 @@ typedef struct Run {
     Point a, b;                  /* the box they all lie in */
 } Run;
 
-/* From one neighbour to the next on the same surface: of the two, `back` and `on` pixels away, the one whose depth is nearer to this one's. */
+/* From one neighbour to the next on the same surface: of the two, `back` and `on` pixels away, the one whose depth is nearer to this one's and in line with the pixel
+ * between them. Without that a flower's head two rows above passed for the grass below it: a black dot at its foot. Where neither is (grass between two flowers) the
+ * pixel right beside this one must do. */
 static void Towards(const Job *j, int i, int n, int back, int on, float *x, float *y, float *z)
 {
     const float *d = j->sample_depth + i, *px = j->x + i, *py = j->y + i, *pz = j->z + i;
     /* At the picture's right and lower edge both are the one behind. Taken for the one ahead, the ground looked down there: its last two rows and columns lay in the dark. */
     const float last = on < 0 ? 1 : 0;
+    const int back1 = back / 2, on1 = on / 2;
     for (int k = 0; k < n; k++) {
-        const float a = fabsf(d[k + back] - d[k]), b = fabsf(d[k + on] - d[k]) + last;
-        x[k] = a < b ? px[k] - px[k + back] : px[k + on] - px[k];
-        y[k] = a < b ? py[k] - py[k + back] : py[k + on] - py[k];
-        z[k] = a < b ? pz[k] - pz[k + back] : pz[k + on] - pz[k];
+        const float a1 = fabsf(d[k + back1] - d[k]), b1 = fabsf(d[k + on1] - d[k]) + last;
+        const float a = fabsf(d[k + back] - d[k]) + fabsf(d[k + back] - 2 * d[k + back1] + d[k]), b = fabsf(d[k + on] - d[k]) + fabsf(d[k + on] - 2 * d[k + on1] + d[k]) + last;
+        const int near = 2 * M3dLeast(a1, b1) + 1 < M3dLeast(a, b), before = near ? a1 < b1 : a < b, to = before ? (near ? back1 : back) : near ? on1 : on;
+        const float way = before ? -1 : 1;
+        x[k] = (px[k + to] - px[k]) * way, y[k] = (py[k + to] - py[k]) * way, z[k] = (pz[k + to] - pz[k]) * way;
     }
 }
 

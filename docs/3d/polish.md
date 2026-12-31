@@ -236,6 +236,7 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 - 2026-12-31, 02:12: swamp in: `0x65` `0x66` `0x01`. The flowers of the swamp stood 16 below the grass they grow in (land drawn on both layers), so only their tips showed; and the last two rows and columns of every lit picture were a little darker since 2026-12-25: both gone.
 - 2026-12-31, 02:27: rocks in: `0x59` `0x5B` `0x67` (`rooms/plateaus.mts` builds them). With Depth *None* the light knows faces too, in every room. `node tools/renderer/ledges.mts` measures strips nobody reaches before a southern wall: 27,692 dots in all rooms, 23,000 of them in three halls on purpose; outdoors `0x06` `0x65` `0x6C` `0x3B` `0x0A` are left. A flyer throws one shadow.
 - 2026-12-31, 02:41: `lab.mts sync` at `4748198`: replays 01 and 02 in step, plain and in widescreen with 3D. With depth everybody awake is drawn whole, no mod needed (the ferry of `0x1B`).
+- 2026-12-31, 03:05: two faults of the light in all rooms ([light.md](../renderer/light.md)): rock lay in the shadow of its own lip, grass at a flower's foot looked down. The reviewer's reports on `0x65` `0x66` `0x01` `0x3E` are in: what is left there is shapes, not light.
 
 ## Next
 
