@@ -182,23 +182,6 @@
 { 0x25, kRoughRamp, 456, 432, 560, 484, 16 },
 { 0x25, kRoughRampWest, 628, 512, 680, 600, 32 },
 { 0x5B, kRoughFlat, 264, 200, 356, 256, 0 },   /* a bank of roots: painted low, nothing lies on top of it */
-{ 0x07, kRoughCliff, 0, 0, 0, 0, 48 },   /* sand on both banks of the river, rock and jungle above it */
-{ 0x07, kRoughLevel, 100, 304, 0, 0, 0 },
-{ 0x07, kRoughLevel, 464, 184, 0, 0, 0 },
-{ 0x07, kRoughLevel, 336, 0, 0, 0, 0 },   /* gaps of the path under the edge of the rock */
-{ 0x07, kRoughLevel, 368, 240, 0, 0, 0 },
-{ 0x07, kRoughLevel, 352, 272, 0, 0, 0 },
-{ 0x07, kRoughLevel, 464, 192, 0, 0, 0 },
-{ 0x07, kRoughLevel, 560, 160, 0, 0, 0 },
-{ 0x07, kRoughFlat, 336, 368, 352, 400, 0 },   /* sand beside the rock's corner */
-{ 0x07, kRoughTube, 112, 32, 416, 48, 64 },
-{ 0x07, kRoughFlat, 184, 0, 356, 56, 0 },   /* the river and the stones of its banks: no cliffs */
-{ 0x07, kRoughFlat, 160, 48, 336, 400, 0 },
-{ 0x07, kRoughFlat, 160, 400, 392, 416, 0 },
-{ 0x07, kRoughFlat, 160, 416, 440, 448, 0 },
-{ 0x07, kRoughFlat, 160, 448, 464, 512, 0 },
-{ 0x07, kRoughFlat, 192, 512, 448, 672, 0 },
-{ 0x07, kRoughFlat, 400, 536, 592, 672, 0 },
 { 0x69, kRoughCliff, 0, 0, 0, 0, 48 },   /* a path that winds up a hill, and the temple on top in steps */
 { 0x69, kRoughLevel, 400, 1100, 0, 0, 0 },
 { 0x69, kRoughRamp, 224, 896, 256, 960, 48 },   /* the ladder */
@@ -574,19 +557,6 @@
 { 0x76, kRoughFace, 400, 0, 624, 128, 0 },   /* the castle's wall stands: it lay on the ground like paving */
 { 0x76, kRoughFace, 0, 0, 304, 128, 0 },
 { 0x76, kRoughCard, 304, 0, 400, 80, 48, 1 << 5 | 1 << 6 },   /* the wall over the gate, one piece on the row of its foot */
-{ 0x05, kRoughTree, 416, 256, 544, 380, 0, 1 << 4 },
-{ 0x05, kRoughTree, 544, 0, 672, 90, 0, 1 << 4 },
-{ 0x05, kRoughTree, 704, 0, 768, 80, 0, 1 << 4 },
-{ 0x05, kRoughTree, 560, 192, 640, 280, 0, 1 << 4 },
-{ 0x05, kRoughTree, 656, 320, 768, 428, 0, 1 << 4 },
-{ 0x05, kRoughTree, 624, 176, 768, 320, 0, 1 << 4 },
-{ 0x05, kRoughTree, 0, 400, 92, 522, 0, 1 << 4 },
-{ 0x05, kRoughTree, 144, 416, 272, 538, 0, 1 << 4 },
-{ 0x05, kRoughTree, 368, 592, 500, 712, 0, 1 << 4 },
-{ 0x05, kRoughTree, 0, 656, 110, 826, 0, 1 << 4 },
-{ 0x05, kRoughTree, 110, 704, 210, 810, 0, 1 << 4 },
-{ 0x05, kRoughTree, 608, 688, 768, 872, 0, 1 << 4 },
-{ 0x05, kRoughTree, 704, 432, 768, 546, 0, 1 << 4 },
 { 0x5D, kRoughTree, 16, 288, 112, 400, 0, 1 << 7 },   /* four trees at the gate; north pair root in the planters' centre (z 400) */
 { 0x5D, kRoughTree, 224, 288, 310, 400, 0, 1 << 7 },
 { 0x5D, kRoughTree, 32, 432, 112, 512, 0, 1 << 7 },
@@ -1639,22 +1609,6 @@
 { 0x10, kRoughCard, 320, 208, 352, 256, 0, 1 << 3 },
 { 0x05, kRoughFlat, 0, 0, 768, 144, 0 },   /* the ground behind the ravine is as high as the one before it */
 { 0x05, kRoughFlat, 272, 224, 304, 288, 0 },   /* the gap in the low wall and the pebbles before it */
-{ 0x07, kRoughFlat, 448, 512, 480, 544, 0 },   /* stones of the bank beside the bridge */
-{ 0x07, kRoughFlat, 352, 224, 384, 240, 0 },   /* the thin edge of the great rock over the sand */
-{ 0x07, kRoughFlat, 352, 240, 368, 272, 0 },
-{ 0x07, kRoughFlat, 336, 272, 352, 304, 0 },
-{ 0x07, kRoughFlat, 480, 176, 496, 192, 48 },   /* black ground under the rock's rim: no hole */
-{ 0x07, kRoughTube, 80, 32, 96, 112, 0, 1 << 7 },   /* the western post is a pipe, and the bent end of the rope hangs beside it as high as the rest: its top was missing */
-{ 0x07, kRoughTube, 96, 32, 112, 48, 64, 1 << 7 },
-{ 0x07, kRoughTube, 432, 32, 448, 112, 0, 1 << 7 },   /* and the eastern one the same way */
-{ 0x07, kRoughTube, 416, 32, 432, 48, 64, 1 << 7 },
-{ 0x05, kRoughFace, 208, 224, 272, 272, 0 },   /* the low rocks, each one front */
-{ 0x05, kRoughFace, 304, 224, 432, 272, 0 },
-{ 0x05, kRoughFace, 464, 448, 576, 496, 0 },
-{ 0x05, kRoughTree, 80, 208, 176, 312, 0, 1 << 4 },   /* the trees in the north-west over the undergrowth, */
-{ 0x05, kRoughTree, 0, 176, 80, 312, 0, 1 << 4 },
-{ 0x05, kRoughTube, 0, 144, 80, 208, 18, 1 << 4 },   /* the crown before the cliff: as a pipe it leaves the cliff behind it whole, a tree made it flat */
-{ 0x05, kRoughEdge, 0, 144, 768, 144, 250 },   /* the rock fades to black: the far side of a ravine, no cliff with a plateau on top */
 /* ---- f ---- */
 { 0x60, kRoughFlat, 32, 240, 288, 272, 0 },   /* what lies south of the cellar's floor is level with it: the rim stood as a row of blocks */
 { 0x64, kRoughFlat, 0, 224, 336, 288, 0 },   /* the rim in the south: it stood as a stair with black holes and floor behind it */

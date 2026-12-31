@@ -2,7 +2,7 @@
   "says": "A court with a colonnade and a fountain",
   "biome": "town",
   "tags": ["columns","water"],
-  "walls": [76,92,128],
+  "walls": [56,128],
   "floors": [0],
   "widgets": [
     {"what":"column","at":[[116,32,56,112],[852,32,56,112],[244,48,56,112],[340,48,56,112],[436,48,56,112],[532,48,56,112],[628,48,56,112],[724,48,56,112]]},

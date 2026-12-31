@@ -6,7 +6,7 @@
   "floors": [0],
   "widgets": [
     {"what":"rope between two posts","at":[[80,32,368,80]]},
-    {"what":"remains of the stone bridge","at":[[608,430,300,130]]}
+    {"what":"remains of the stone bridge","at":[[144,448,296,132]]}
   ],
   "decoration": [
     {"what":"dry grass"},

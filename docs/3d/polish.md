@@ -97,11 +97,11 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 | `0x4D` | The throne room | 17 / 20; upright square height carried | no (owner) | 12-30 | – | **Third look (owner, 12-30):** the mirror image is poor (streaks), and a column’s is longer than the wall’s. **Repaired 12-30**: the hall is drawn once more upside down; waits for the owner. The lower floor does not mirror |
 | `0x3A` | A court with a launch ring | 0 / 2; upright | – | 12-31 | – | side walls 90 instead of 71 degrees, a southern wall, a doorway with a lintel. Left: the ring is no cylinder, a slanting jamb shows faintly in the doorway |
 | `0x0C` | An inn and a store, two houses on one map | 12 / 23; apart | – | 12-31 | – | northern walls flat, side walls upright, crates and barrels whole; review 114 -> 89. Left: white scraps under the windows, crates are cards |
-| `0x1C` | A court with a colonnade and a fountain | 4 / 21 | – | – | – | |
+| `0x1C` | A court with a colonnade and a fountain | 4 / 21 | – | 12-31 | – | walls 56 high, awnings, plinths and basins are bodies; badness 97 -> 44. Left: the columns are flat cards, the camera at the southern edge |
 | `0x1B` | The endless desert | 0 / 28; carried apart | – | 12-30 | – | **Owner, 12-30:** the dark spots were cloud shadows: gone from the desert. The oasis was bad. **Repaired 12-31:** a box of stone with the water below its rim, a palm with its leaves before the trunk. **The odd shadows, found 12-31:** a ladder of dark bars west of the temples (the map's first column is full of holes) and the brown field painted round the temples; both gone. Waits for the owner. Left: whoever flies throws two shadows, the boat is cut at the old picture's edge (C) |
 | `0x6B` | Autumn rocks and a waterfall, pieces of a scene | 1 / 23; cliffs | no, 1 / 4 | – | – | all rock of the west, the chasm and the fall are flat: build anew. It is the gorge from `0x2F`’s northern way out, no mere kit; its eastern half needs a state from the right scene first |
-| `0x05` | Autumn undergrowth between a cliff and the sea | 3 / 21; carried | – | – | – | |
-| `0x07` | A river between a wood and grey rock | 1 / 8; cliffs apart there | – | – | – | |
+| `0x05` | Autumn undergrowth between a cliff and the sea | 3 / 21; carried | – | 12-31 | – | trees with thick crowns and trunks, a ravine with two sides, closed rocks, paths go on below the crowns; 84 -> 74. Left: crowns cut straight at the picture’s western and eastern edge; the undergrowth is 20 to 30 high now, as props.md asks (one A `form`) |
+| `0x07` | A river between a wood and grey rock | 1 / 8; cliffs apart there | – | 12-31 | – | the river lies 64 below upright banks, the wood is a mass, the bridge a body with vaults; badness 50 -> 87, for the review counts every new bank: a fresh eye has to say. Left: past the eastern border the rock ends in a cut |
 | `0x4F` | A ledge above the beach | 4 / 14; even | no, 3 / 4 | 12-31 | – | the causeway is a level body with upright sides, also fallen; side walls in their own paint. Left: a jag at 200..210,150..158; nobody walked over the causeway yet |
 | `0x2E` | A cave with a stone face | 1 / 0; round height there | no, 3 / 4 | – | – | no southern wall, side walls in facets |
 | `0x68` | A ship before the cliff | 1 / 25; height carried | no, 4 / 4 | 12-31 | – | rock upright and as high as drawn, crates and barrels whole, no painted shade; badness 87 -> 47. Left: 690,350 he is nearly hidden by the porch’s post (2D: half); the garland turns into a grey band with widgets hidden |
@@ -241,10 +241,11 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
   Reviewer (`r13`): `0x3E` and `0x01` work, `0x66` works in 4:3 (wide: the grass at the eastern way out ends in a slant), `0x65` close (three posts with a flat double, notches, two rails too long), `0x3B` one hole beside the north-western arch, `0x3C` not
   (ravine and small caves: walls behind the painted rim, mud cones torn into the wall). Causes of several rooms: `clean` takes a shadow away in cells, not as one area (`0x65` `0x3E`); an open corner where a side wall meets black steps of the northern one (`0x3E` `0x3C`);
   a wall that begins at the next black cell instead of the painted rim (`0x3B` `0x3C`). Sent on to fixers. For the library, once no room is in work: dug grave with finds, handcart with bones, boar on the ground (all `0x2F`).
+- 2026-12-31, 03:13: `0x1C` `0x07` `0x05` in. Fixers at work: swamp (`f25`), volcano (`f26`), caves (`f23`), `0x0B` `0x4C` `0x06` `0x1D` `0x26` `0x27` (`f24`). Finished rooms are staged with `out/renderer/polish/stage-rooms.py`, which tests them in a clean copy.
 
 ## Next
 
-1. Under way (each hands over `out/renderer/polish/f<n>-hand.md`): act 2 `0x1C` `0x07` `0x05`, `0x0B` `0x4C` `0x06` `0x1D` `0x26`; the swamp `0x65` `0x66` `0x01`; the volcano’s caves `0x3B` `0x3C` `0x3E`; the same
+1. Under way (each hands over `out/renderer/polish/f<n>-hand.md`): `0x0B` `0x4C` `0x06` `0x1D` `0x26`; the swamp `0x65` `0x66` `0x01`; the volcano’s caves `0x3B` `0x3C` `0x3E`; the same
    side and southern walls for the caves `0x2E` `0x30` `0x64` and every room whose side walls lean or smear.
 2. Repairs in C, one after the other where they share a file: the launch ring as a cylinder with a hollow; painted shade under a thing that has a real one; `0x34`’s baked dark, the bank behind the western hut of `0x25`; then what is left of `0x18` `0x41` `0x5A` `0x16`.
 3. Fresh reviewers for what was repaired, then act 2 on, by the reports in `out/renderer/polish/<room>.md`.

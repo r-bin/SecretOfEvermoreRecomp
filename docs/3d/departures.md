@@ -45,6 +45,15 @@ wished by the owner on 2026-12-30. Who adds something that 2D does not show writ
 | `0x68` | The rock is as high as it is drawn, so the way beside the ship falls by 35 to the east | Replaced | owner; the western cliff is drawn 258 high, the eastern one 210 |
 | `0x68` | Crates, barrels, kegs and porches are whole bodies, also where another one hides them in 2D | Added | they are seen from more sides |
 | `0x68` | The stern is tucked in below the gallery, the props go up into the hull, the cabin is 9 narrower in the west | Replaced | the Boy must be seen beside the cabin; the hull hid the beach |
+| `0x1C` | The white walls between the stalls have sides, stand 56 high and end in a slant in the north | Added | walls are bodies as high as the others |
+| `0x1C` | Awnings slope to straight poles and have a back; awnings and baskets go on past the picture's edge | Added | the hidden part of a thing that is drawn |
+| `0x1C` | The northern wall goes up to 128, the way in below the balcony is a dark corridor; columns and blocks have backs and sides; the basins' water lies below the paving, its banks are upright | Added | the drawing ends there; bodies |
+| `0x07` | The river lies 64 below the banks; the banks' eastern and western sides have the paint of the southern coast and lean in under the rim where fewer than 64 rows are painted | Added | one depth all round, walls at about 90 |
+| `0x07` | The wood in the west is 32 high with a level top; the bridge has a vault, northern pillars and undersides; posts and rope have a back | Added | the drawing shows them from above or from the front only |
+| `0x07` | Single dots of land that swam on the water beside the banks | Left out | with the river lower they hung in the air |
+| `0x05` | Crowns are thick and closed behind, trunks have sides; below the crowns the leaves, the lawn and the paths go on, guessed from the room's own drawings | Added | trees were cards; nobody painted that ground |
+| `0x05` | The ravine has a near wall, a floor 112 down and black below the painted 80; the low rocks have a flat top, sides and a back | Added | a ravine has two sides; bodies |
+| `0x05` | The stones floating over the ravine are opaque | Replaced | a face has no half transparency |
 | Swamp | A bridge's shadow is stripes the light throws, not the painted band; the water shows the bridge from below | Changed | owner: shadows should be dynamic, and stripes |
 | Jungle, swamp, dark wood | The tiny flowers in the grass stir in the wind, make way and lie flat for a while when trodden on | Added | owner: decoration that answers |
 | Halls, huts, caves | Side walls and southern walls, with the paint of the wall one sees; black above the walls, up to the ceiling | Added | 2D never shows them; [halls.md](../renderer/halls.md) |
