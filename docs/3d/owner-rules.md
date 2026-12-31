@@ -56,6 +56,7 @@ What the owner asked of every room when the polish round began ([polish.md](poli
 | Stones, skulls and rocks lie on the ground, nothing of the decoration floats; stones are bodies, dunes rise a little (2026-12-28) | *Loose stones* in [props.md](../renderer/props.md) |
 | The desert has no end in 3D either: no black border, no jump, no flat picture where the game starts it over (2026-12-28) | *Endless ground* in [world.md](../renderer/world.md) |
 | A tree is one thing, trunk and crown together | `map-separator` |
+| Rooms that share a map are not joined: the collision says what is connected, and between two places nobody can walk between there is no wall and no common lid (2026-12-31, `0x35`) | [biomes.md](biomes.md), tag `several` |
 
 ## Walls and buildings
 

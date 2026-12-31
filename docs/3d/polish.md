@@ -74,6 +74,7 @@ The owner played act 1 (P1 to P15) and went on into the swamp, the volcano and N
 | P34 | `0x37` | three towers, joined by slanting bridges, as the world map shows it from outside. "About 10 % there" | open |
 | P35 | `0x0B` | the upper storey stands flush with the lower one: the ground floor copied once more on top of itself. The setback of 64 is wrong | **repaired** 12-31: one front from the paving to the roof, no terrace. Not judged again |
 | P36 | `0x0B` `0x4C` | the supports beside the steps are weird: a slanting row of posts, a thin leaning strip, side walls in dark bark (`own1231c/0b-support.png`) | **repaired** 12-31: every support of Nobilia (ten rooms: `08 0A 0B 1B 3A 4C 4E 62 7B 7C`) is one upright triangle, one stone thick. The tiles carry the mesh (`docs/3d/tiles/nobilia/wall-support.json`), one tool builds it (`tools/renderer/rooms/supports.mts`). Not on it: a shorter one in `70` and single tiles of it inside other things in `5D` `37` |
+| P37 | `0x35`, and every map with the tag `several` | "Don't connect the caves on the same map, use the collision to judge if they are connected" | repaired 2026-12-31: the steps of black wall from cave to cave are gone, each cave has a rim of its own. The other 21 maps were asked for their separate places and 15 of them looked at in the skeleton view: none has such a wall (not looked at: `0x0F` and `0x6F`, one place each by collision, and `0x22` `0x4B` `0x63` `0x6E`); he has not judged it yet |
 
 ## Rooms
 

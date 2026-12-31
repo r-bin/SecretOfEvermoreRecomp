@@ -4,7 +4,7 @@ Five caves in a row that look nearly alike: a round floor, a fire, hides, bones 
 
 **Shape.** Five hollows, one depth, one floor.
 
-**Look out for.** The wall goes round each cave and is equally high; the backs do not slope. All fires are the same thing.
+**Look out for.** The wall goes round each cave and is equally high; the backs do not slope. All fires are the same thing. Nobody can walk from one cave to the next: each is a shell by itself, its black rim 48 wide, and only level black ground lies between them.
 
 <!-- facts: written from room.json by tools/renderer/rooms/pages.mts -->
 | | |

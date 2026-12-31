@@ -240,7 +240,7 @@ The makers’ own test. Nature.
 | `beam` | A lifting beam is light that stands free, no part of the wall behind it. | the eye |
 | `bridge` | A bridge has a floor, an underside and posts or arches, and one looks through below it. | the eye |
 | `parallax` | What is far away stands behind the room and moves slower: sky, clouds, the town below. | the eye |
-| `several` | Each room of the map is whole by itself; between them lies the black. | the eye |
+| `several` | Each room of the map is whole by itself. The collision says which places are one room: where nobody can walk from one to the other, no wall and no lid joins them, only the level black ground of the map lies between. | the eye |
 | `boss` | The creature stands out from the room in several depths, and the ground one fights on is clear. | the eye |
 | `dark` | It is as dark as in 2D and no darker: one still sees where a wall stands. | the eye |
 <!-- end of tables -->
