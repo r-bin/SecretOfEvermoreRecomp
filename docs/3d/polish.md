@@ -264,18 +264,18 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 
 | Room | What it is | Before | Reviewed | Repaired | Works | What is left |
 |---|---|---|---|---|---|---|
-| `0x46` | The laboratory | 7 / 19; height carried apart there | – | – | – | |
-| `0x48` | Under the dome: walkways on legs | 36 / 106; carried | – | – | – | |
-| `0x44` | Station: the dark greenhouse | 3 / 24; apart stands there | – | – | – | |
-| `0x00` | Station: a hall of floor hatches between two lifting beams | 3 / 19; apart there | – | – | – | |
-| `0x43` | Station: the console room | 3 / 5; apart | – | – | – | |
-| `0x45` | Station: the dark control room | 1 / 13; apart there | – | – | – | |
-| `0x47` | Station: a dark store | 4 / 12; apart there | – | – | – | |
-| `0x42` | Station: the furnace hall | 3 / 24; apart there | – | – | – | |
-| `0x54` | Station: two halls with podiums | 9 / 31; apart stands there | – | – | – | |
-| `0x7E` | Station: the hydroponics hall | 6 / 36; round upright there | – | – | – | |
-| `0x49` | Station: the scrap yard | 4 / 24; round carried | – | – | – | |
-| `0x4A` | Station: the arena of pipes | 0 / 3; round | – | – | – | |
+| `0x46` | The laboratory | 7 / 19; height carried apart there | no (b1) | 2027-01-01 | – | repaired (`46/gen.mts`, hollow 90° box 144 high, floating podium, consoles, beam bay, state-aware ruined crates/bushes; `flat` 0.00%, `boxes` 1/1); waits for a fresh reviewer. Left: 1 seam hole `672..680,658..672`, podium stair edge `0↔11`, `objects`/`apart`/`there` |
+| `0x48` | Under the dome: walkways on legs | 36 / 106; carried | no (b1) | 2027-01-01 | – | repaired (`48/gen.mts`, closed 3D cabin hulls, glass walkways with railings, collars, leg struts, continuous 128 decks; 7/7 rules PASS, `flat` 0.00%, `boxes` 1/1, `tunnels` 100% floor/90–91% head, 0 `A:float`); waits for a fresh reviewer. Left: paint-reuse `gone`/`smear` diffs |
+| `0x44` | Station: the dark greenhouse | 3 / 24; apart stands there | no (b1) | 2027-01-01 | – | repaired (`44/gen.mts`, hollow 96-high box, closed cuboid planters, 3D blue pipes, unbroken beam pipes, ball stand; `flat` 0.00%, `boxes` 1/1, `tunnels` 95–100% head); waits for a fresh reviewer. Left: 4 small seam holes, `round`, 1 B `border` (`obj 4=1`) |
+| `0x00` | Station: a hall of floor hatches between two lifting beams | 3 / 19; apart there | no (b1) | 2027-01-01 | – | repaired (`00/gen.mts`, hollow 96-high boxes, upright laser gates, globe stand, continuous beam pipes, flat red hatches; `flat` 0.00%, `boxes` 1/1, `objects` 0/38, 0 holes); waits for a fresh reviewer. Left: `there` on live `kRoughBeam` at `432,0` |
+| `0x43` | Station: the console room | 3 / 5; apart | no (b1) | 2027-01-01 | – | repaired (`43/gen.mts`, hollow 96-high box, closed beam alcove + 4 pipes, 3 freestanding cuboid consoles; 11/11 rules PASS, `flat` 0.00%, `boxes` 1/1, `objects` 0/25); waits for a fresh reviewer |
+| `0x45` | Station: the dark control room | 1 / 13; apart there | no (b1) | 2027-01-01 | – | repaired (`45/gen.mts`, hollow 96-high boxes, flush screens, 3D lamps, stepped podium/seat, upright laser gate; 11/11 rules PASS, `flat` 0.00%, `boxes` 1/1, `objects` 0/19); waits for a fresh reviewer |
+| `0x47` | Station: a dark store | 4 / 12; apart there | no (b1) | 2027-01-01 | – | repaired (`47/gen.mts`, hollow 96-high box, upright cuboid robots, shelf/crates/consoles, closed beam bay; 10/11 rules PASS, `flat` 0.00%, `boxes` 1/1, `objects` 0/19, `tunnels` 100%); waits for a fresh reviewer. Left: `there` on live `kRoughBeam` |
+| `0x42` | Station: the furnace hall | 3 / 24; apart there | no (b1) | 2027-01-01 | – | repaired (`42/gen.mts`, hollow 64-high box, 17 solid cuboid furnaces, great machine, beam bays; 11/11 rules PASS, `flat` 0.00%, `boxes` 1/1, `objects` 0/33, `tunnels` 3/3 100%); waits for a fresh reviewer |
+| `0x54` | Station: two halls with podiums | 9 / 31; apart stands there | no (b1) | 2027-01-01 | – | repaired (`54/gen.mts`, hollow 72-high boxes, horizontal cuboid planters, enclosed corridor/fan door, upright INN door, standalone bent pipes; `flat` 0.00%, `boxes` 1/1); waits for a fresh reviewer. Left: 5 small holes, 3 object faults |
+| `0x7E` | Station: the hydroponics hall | 6 / 36; round upright there | no (b1) | 2027-01-01 | – | repaired (`7e/gen.mts`, dual 80/64 hollow boxes, closed hanging machines over intact acid, recessed fan door, console, upright laser gates; `upright` 100%, `apart` 0%, `there` 5/5, `flat` 0.00%, `boxes` 1/1); waits for a fresh reviewer. Left: 5 small seam holes, `round`, 2 B `border` (`obj 3=8`) |
+| `0x49` | Station: the scrap yard | 4 / 24; round carried | no (b1) | 2027-01-01 | – | repaired (`49/gen.mts`, hollow 112-high box with full south wall, closed machine cuboids + pipes, rocket plinth `when:[4,0]`; 9/11 rules PASS, `flat` 0.00%, `boxes` 1/1); waits for a fresh reviewer. Left: 2 object faults (`1=1`), `round` clipped at `y=b.h` |
+| `0x4A` | Station: the arena of pipes | 0 / 3; round | no (b1) | 2027-01-01 | – | repaired (`4a/gen.mts`, enclosed 94-high box on all 4 sides, recessed fan chamber, 3D side pipes/stairs/tanks, `4a/things.json` marked `faces: true`; 9/9 rules PASS, `flat` 0.00%, `boxes` 1/1, `objects` 0/6); waits for a fresh reviewer |
 
 ## Log
 
@@ -371,9 +371,15 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 - 2027-01-01: the owner's points P38 to P81 are worked through; each row says what a fresh eye found. New for all rooms: hidden bridges glow by their stones, the rope lift and the ferry are bodies, bursts, core and sparks shine, enemies outside a torch's light are not seen, water lies below its banks, who falls is not held by stones above him, `black` is 0,0,0. The pyramid's mazes come out of one program (`rooms/pyramid/maze.mts`).
   Learnt: `shapes.mts` without `--out` overwrote the game's table with half-done rooms (it refuses unknown words now); `lab.mts` compiled bound C without `SOE_COST` and the program aborted in fades, and built through a worktree's linked `build/` into the owner's game (both repaired); a camera fix is judged in the scene, not in the room. The owner winds the round down. All 23 tests pass at `e59cacf`, and replays 01 and 02 stay in step in widescreen with 3D.
 
+- 2027-01-01: **Act 4 batch 1 (all 12 station rooms)** reviewed by 4 parallel reviewers (baseline saved in `out/renderer/review-before-act34`) and rebuilt with per-room `gen.mts` cuboid `faces` generators (170 obsolete `kRoughHall`/`kRoughFlat`/`kRoughBlock`/`kRoughCard`/`kRoughTube` lines removed from `src/soe_maps3d_rough.inc`; all `kRoughBeam`, `kRoughShine`, and `kRoughAcid` kept). All 12 pass `boxes.mts` (1/1 without low south side) and `lab.mts flat` (`0.00 %`). `0x48` passes 7/7 rules, `0x42` `0x43` `0x45` 11/11, `0x4A` 9/9, `0x47` 10/11, `0x00` 10/11; wound down before fresh reviewer pass and Act 3.
+
 ## Next
 
-The round rests since 2027-01-01, wound down by the owner. Start here:
+Wound down cleanly on 2027-01-01 (usage limit) after merging all 12 Act 4 rooms. Start here:
+
+- **Act 4 follow-up:** run a fresh `map-3d-reviewer` pass on all 12 station rooms (`00 42 43 44 45 46 47 48 49 4a 54 7e`, `--against out/renderer/review-before-act34`) and close the small residual seam holes noted in the Act 4 table (`0x44` 4, `0x46` 1, `0x54` 5, `0x7E` 5, `0x49` `obj 1=1`), check `tour.mts` live beams in `0x46` `0x47` `0x48` `0x49` `0x4A` `0x54`, and check `heights.mts`. Also check `kM3dFacesWide = 512` silent skip in `tools/renderer/rooms/shapes.mts`, `station/*` tile-book tags, `0x42/room.json` (17 furnaces vs 12 listed), and `bones.mts` `around()` scanning `y >= b.h` (for `0x49` south wall at `y=816`).
+- **Act 3 next:** review and fix all 41 Act 3 rooms in 4 batches (`12 79 13 40 37 20 1f 22 21 6c 76 19`; `7b 7c 4e 7d 62 63`; `1a 74 0d 0f 11 10 14 39 0e 5d 5e 5f 60`; `6e 6f 70 71 72 73 75 7a 78 77`).
+- Also note the earlier 2027-01-01 wind-down items below:
 
 0. **Left by the judges on 2027-01-01**, in this order (pictures `out/renderer/polish/judge*-*.png`, hand-overs `*-hand.md` there):
    - `0x6B`: the chasm at 240..300,150..300 (one wide black gulf in 2D, here steps of several blacks, and water seen where 2D shows none); holes in the mossy pier at the end of the fall. No recorded scene: walk onto the trigger at 208..240,240..304.
