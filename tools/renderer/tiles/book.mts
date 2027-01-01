@@ -33,7 +33,12 @@ export type Said = { says: string; is: Class; material: string; form: string; us
 export type Tile = Partial<Said> & { says: string; clean?: string; no?: number[]; game?: string; beside?: string[] };
 /** How a thing stands in 3D wherever it is drawn, for the program that builds it. `support`: a thin triangle square to a wall, `high` at the wall, its foot `reach` before it, `deep` from front to back; `drawn`: its
  *  graphics, row by row from the highest at the wall, the first at the wall's edge (tools/renderer/rooms/supports.mts). */
-export type Mesh = { kind: 'support'; high: number; reach: number; deep: number; drawn: (string | null)[][] };
+export type SupportMesh = { kind: 'support'; high: number; reach: number; deep: number; drawn: (string | null)[][] };
+/** `model`: a body of its own, tools/renderer/models/<model>.mts, explained in docs/3d-models/<model>.md. `poses`: in which pose each room that draws it builds it; `not`: rooms that draw a few of its graphics
+ *  for something else, and why. A room in neither is a fault (`unmodelled`). */
+export type ModelMesh = { kind: 'model'; model: string; poses: Record<string, string>; not?: Record<string, string> };
+export type Mesh = SupportMesh | ModelMesh;
+export const modelFiles = (m: ModelMesh): { code: string; page: string } => ({ code: `tools/renderer/models/${m.model}.mts`, page: `docs/3d-models/${m.model}.md` });
 export type ThingFile = Said & { widget?: string; mesh?: Mesh; with?: string[]; rooms?: string; biomes?: string[]; tiles: Record<string, Tile>; frames?: Record<string, string> };
 export type Entry = Said & { tile: string; thing: string; file: ThingFile; own: Tile; frameOf?: string };
 
@@ -107,7 +112,10 @@ export function faults(folder = FOLDER): string[] {
         say(wrong(t, true));
         for (const w of t.with ?? []) if (!all.has(w)) say([`"with": there is no ${w}`]);
         if (!Object.keys(t.tiles).length) say(['no graphics']);
-        for (const g of t.mesh?.drawn.flat() ?? []) if (g && !(g in t.tiles)) say([`"mesh": ${g} is not in this file`]);
+        if (t.mesh?.kind === 'model') {
+            for (const f of Object.values(modelFiles(t.mesh))) if (!existsSync(join(FOLDER, '../../..', f))) say([`"mesh": there is no ${f}`]);
+            if (!Object.keys(t.mesh.poses).length) say(['"mesh": no pose']);
+        } else for (const g of t.mesh?.drawn.flat() ?? []) if (g && !(g in t.tiles)) say([`"mesh": ${g} is not in this file`]);
         for (const [tile, own] of Object.entries(t.tiles)) {
             if (!/^[0-9a-f]{8}$/.test(tile)) say(['no hash of a graphic'], ` ${tile}`);
             say(wrong(own, false), ` ${tile}`);
@@ -115,6 +123,19 @@ export function faults(folder = FOLDER): string[] {
             if (at.has(tile)) say([`is in ${at.get(tile)} too`], ` ${tile}`); else at.set(tile, thing);
         }
         for (const [tile, first] of Object.entries(t.frames ?? {})) if (!(first in t.tiles)) say([`a frame of ${first}, which is not here`], ` ${tile}`);
+    }
+    return out;
+}
+
+/** Rooms that draw a thing which has a model, and are not said to build it. `rooms`: in which rooms the game draws a graphic, in any state of their map objects. */
+export function unmodelled(rooms: (tile: string) => string[], folder = FOLDER): string[] {
+    const out: string[] = [];
+    for (const thing of paths(folder)) {
+        const t = read(thing, folder);
+        if (t.mesh?.kind !== 'model') continue;
+        const drawn = new Set(Object.keys(t.tiles).flatMap(rooms)), said = new Set([...Object.values(t.mesh.poses).flatMap(r => r.split(' ')), ...Object.keys(t.mesh.not ?? {})]);
+        for (const r of [...drawn].filter(r => !said.has(r)).sort()) out.push(`${thing}: room ${r} draws it and is in no pose of "mesh": build it with ${modelFiles(t.mesh).code}`);
+        for (const r of [...said].filter(r => !drawn.has(r)).sort()) out.push(`${thing}: "mesh" names room ${r}, which draws none of it`);
     }
     return out;
 }

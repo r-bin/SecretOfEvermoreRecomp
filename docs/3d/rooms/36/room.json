@@ -6,6 +6,7 @@
   "floors": [0],
   "widgets": [
     {"what":"launch ring","at":[[88,164,56,44]],"states":["asleep","awake"]},
+    {"what":"great seated beast","at":[[176,80,64,80]],"states":["not there","there"]},
     {"what":"palm","at":[[16,112,48,48],[304,320,48,48]]}
   ],
   "decoration": [

@@ -44,7 +44,7 @@ Skills are `.agents/skills/<name>/SKILL.md`, personas `.agents/agents/<name>.md`
 | the 3D maps mod | `maps3d` |
 | describe a room for it | `rooms-3d`, personas `map-separator`, `map-3d-judge`, `map-modeller`; `docs/3d/rooms/` |
 | faults of 3D rooms | state: `docs/3d/polish.md`; how: `docs/3d/reviewing.md`, personas `map-3d-reviewer`, `map-3d-fixer`; `map-3d-tester` plays: `docs/3d/bugs.md` |
-| what a tile or widget is, what changes, who walks over whom | `docs/3d/` `tiles/`, `library/`, `objects.md`, `tunnels.md` |
+| what a tile or widget is, what changes, who walks over whom | `docs/3d/` `tiles/`, `library/`, `objects.md`, `tunnels.md`, `../3d-models/` |
 | a version | `release`; `release-manager` judges it |
 
 ## Where things are

@@ -219,7 +219,7 @@ wished by the owner on 2026-12-30. Who adds something that 2D does not show writ
 | `0x55` `0x56` `0x57` | Stones that wall up a gate have a back; in `0x56` so has the piece that breaks | Added | closed body |
 | `0x56` | The flights go on below the southern wall, the drawing once more | Added | they end at the rim |
 | `0x58` | The northern slope of the southern wall; the first course of the way out comes from one period further down | Added | the strips' ends are drawn over |
-| `0x09` | Back, flanks and lid of the beast and its throne, and Aegis' back, painted with dark pieces of the same drawing | Added | nobody drew them; a body is closed |
+| `0x09` | Back of the throne, and Aegis' back, painted with dark pieces of the same drawing | Added | nobody drew them; a body is closed |
 | `0x09` | The cheeks of the stairs, three dots of thickness under the planks | Added | the same |
 | `0x09` | Black behind the cracks while the statue breaks | Added | the game's cracks are black; else the ground shows |
 | `0x09` | The light stands upright behind the throne and lies inside the shell; six dots of it beside each flank are missing | Replaced | it is one flat column in 2D; the throne's foot leans outward there |
@@ -237,7 +237,7 @@ wished by the owner on 2026-12-30. Who adds something that 2D does not show writ
 | `0x29` `0x2D` | Nothing above the carving of the ram-headed columns | Left out | owner: the black part is a hallucination |
 | `0x09` | A black floor inside the throne while it breaks | Added | else paving shows through |
 | `0x09` | The light stands upright behind the throne and lies inside the shell | Replaced | it is one flat column in 2D |
-| `0x09` | The beast is flatter than a seated one would be: its skull lies level | Replaced | high parts are drawn larger and left the scene's picture |
+| `0x08` `0x09` `0x36` and the world map | Flanks, back, nape and tail of the stone dog: plain stone with the drawn joints continued | Added | nobody drew them ([stone-dog.md](../3d-models/stone-dog.md)) |
 | Swamp | A bridge's shadow is stripes the light throws, not the painted band; the water shows the bridge from below | Changed | owner: shadows should be dynamic, and stripes |
 | Jungle, swamp, dark wood | The tiny flowers in the grass stir in the wind, make way and lie flat for a while when trodden on | Added | owner: decoration that answers |
 | Halls, huts, caves | Side walls and southern walls, with the paint of the wall one sees; black above the walls, up to the ceiling | Added | 2D never shows them; [halls.md](../renderer/halls.md) |

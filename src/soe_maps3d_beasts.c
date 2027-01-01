@@ -1,7 +1,7 @@
 /*
  * 3D maps, the flights: the two beasts (docs/renderer/flight.md, *Landmarks*), the great bug in its tar and the stone dog of Nobilia. Both have a body one can fly
- * round, made to the measure of their rooms' drawing: a point (x, row z, height h) of a room is painted at (x, z - h), so the picture laid back over the body is what
- * one sees in the game. Where the room never shows them, from behind and below, they have their own scales and stone.
+ * round. The dog is its room's own model. The bug is made to the measure of its room's drawing: a point (x, row z, height h) of a room is painted at (x, z - h), so the
+ * picture laid back over the body is what one sees in the game. Where the room never shows it, from behind and below, it has scales of its own.
  */
 #include "soe_maps3d_mason.h"
 
@@ -92,67 +92,12 @@ void M3dBug(M3dLand *l, float x, float z)
 
 /* ---- the stone dog of Nobilia ---- */
 
-enum { kDogMiddle = 352, kDogRow = 330 };
-#define kDogPer 12.5f
-
-static M3dRib DogRib(float x, float z, float h, float wide, float tall) { return (M3dRib){ { (x - kDogMiddle) / kDogPer, h / kDogPer, (z - kDogRow) / kDogPer }, wide / kDogPer, tall / kDogPer }; }
-
-/* It crouches on a throne, its hind feet on the two walls and its knees up beside its back, leans forward on its straight fore legs and holds its long head
- * low between them, the ears up. Places and heights are dots of its room, 0x08: what lies on row y there is at z - h = y. */
+/* The very model of its square, 0x08, a twelfth as large: plinth, stairs and dog out of the rooms' table (docs/3d-models/stone-dog.md). Its middle line there is 352, and the middle of its plinth row 330. */
 void M3dStoneDog(M3dMason *m, float up)
 {
-    static const M3dStuff kStone = kMadeOf(kCutStrataTop, 122, 8), kPale = kMadeOf(kCutStrataTop, 184, 8), kDim = kMadeOf(kCutStrataTop, 70, 8), kSocket = kPainted(kBlacks + 1, 90), kBricks = kMadeOf(kCutPink, 104, 14), kSide = kMadeOf(kCutWallNobilia, 74, 14), kTread = kMadeOf(kCutPink, 128, 14);
     M3dMason own = *m;
     own.up += up;
-#define X(x) (((float)(x) - kDogMiddle) / kDogPer)
-#define Z(z) (((float)(z) - kDogRow) / kDogPer)
-#define U(h) ((float)(h) / kDogPer)
-#define Limb(rib, sides, of) M3dLimb(&own, rib, (int)(sizeof(rib) / sizeof *(rib)), sides, of)
-    /* The seat, the platform before it, the steps up to it. */
-    const M3dStep plinth[] = { { 0, -0.4f, NULL }, { 0.12f, U(10), &kSide }, { 0.12f, U(12), &kBricks } };
-    M3dStepped(&own, X(302), Z(272), X(402), Z(372), plinth, 3, &kBricks);
-    M3dBox(&own, X(318), Z(280), X(386), Z(338), 0, U(26), &kSide, &kBricks);
-    for (int i = 0; i < 5; i++) M3dBox(&own, X(337), Z(368), X(367), Z(392.0f - (float)i * 5), -0.4f, U(2.4f * (float)(i + 1)), &kSide, &kTread);
-    for (int side = -1; side <= 1; side += 2) {
-        const float s = (float)side;
-#define S(x) ((float)kDogMiddle + s * (float)(x))
-        /* A wall beside it, its top falling to the front, and the block it ends in. */
-        const float back = X(S(48)), back_in = X(S(30)), low_out = X(S(50));
-        const float a[3] = { back, U(50), Z(276) }, b[3] = { back_in, U(50), Z(276) }, c[3] = { back_in, U(27), Z(360) }, d[3] = { back, U(27), Z(360) }, e[3] = { low_out, U(10), Z(274) }, f[3] = { back_in, U(10), Z(276) }, g[3] = { back_in, U(10), Z(366) }, h[3] = { low_out, U(10), Z(368) };
-        const M3dHide bricks = { .other = kBricks }, dark = { .other = kSide };
-        M3dHideSided(&own, a, b, c, d, (const float[3]){ 0, 1, 0 }, &bricks), M3dHideSided(&own, a, d, h, e, (const float[3]){ s, 0, 0 }, &dark), M3dHideSided(&own, b, c, g, f, (const float[3]){ -s, 0, 0 }, &dark);
-        M3dHideSided(&own, a, b, f, e, (const float[3]){ 0, 0, -1 }, &dark), M3dHideSided(&own, d, c, g, h, (const float[3]){ 0, 0, 1 }, &bricks);
-        /* Hind leg: the thigh from the hip up to the knee, the shin down behind it, a foot with three claws on the wall. */
-        const M3dRib thigh[] = { DogRib(S(8), 290, 42, 9, 13), DogRib(S(16), 300, 56, 11, 15), DogRib(S(21), 316, 72, 10, 12), DogRib(S(23), 330, 82, 8, 9), DogRib(S(24), 337, 82, 4, 5) };
-        const M3dRib shin[] = { DogRib(S(24), 334, 80, 5, 6), DogRib(S(26), 328, 66, 7, 8), DogRib(S(28), 320, 52, 5, 6), DogRib(S(30), 317, 44, 4, 5), DogRib(S(31), 324, 41, 6, 4), DogRib(S(32), 334, 38, 6, 3) };
-        Limb(thigh, 10, &kStone), Limb(shin, 8, &kStone);
-        for (int i = -1; i <= 1; i++) { const M3dRib claw[] = { DogRib(S(32.0f + (float)i * 4), 332, 38, 2.2f, 2.6f), DogRib(S(33.0f + (float)i * 5), 339, 37, 1.9f, 2.2f), DogRib(S(33.0f + (float)i * 5.5f), 345, 32, 0.4f, 0.5f) }; Limb(claw, 5, &kPale); }
-        /* Fore leg: shoulder, elbow, a ring of pale stone round the shin, the paw. */
-        const M3dRib fore[] = { DogRib(S(9), 330, 84, 9, 11), DogRib(S(17), 341, 82, 10, 12), DogRib(S(21), 348, 68, 8, 9), DogRib(S(22), 352, 56, 6.5f, 7), DogRib(S(23), 356, 46, 5.5f, 5.5f), DogRib(S(23), 359, 30, 5, 5), DogRib(S(23), 361, 18, 6, 6), DogRib(S(23), 362, 13, 6, 5) };
-        const M3dRib ring[] = { DogRib(S(22.8f), 356, 48, 6.6f, 6.6f), DogRib(S(23), 358, 36, 6.4f, 6.4f) }, cuff[] = { DogRib(S(23), 359.4f, 31, 6.8f, 6.8f), DogRib(S(23), 360, 27, 6.8f, 6.8f) }, paw[] = { DogRib(S(23), 356, 16, 5, 4), DogRib(S(23), 364, 17, 8, 5), DogRib(S(23), 370, 15, 8, 3.5f) };
-        const M3dHide pale = { .other = kPale };
-        Limb(fore, 10, &kStone), M3dSleeve(&own, ring, 2, 10, &pale), M3dSleeve(&own, cuff, 2, 10, &pale), Limb(paw, 8, &kStone);
-        for (int i = -1; i <= 1; i++) { const M3dRib claw[] = { DogRib(S(23.0f + (float)i * 5), 366, 16, 2.4f, 2.8f), DogRib(S(23.0f + (float)i * 5.4f), 374, 15.5f, 2, 2.2f), DogRib(S(23.0f + (float)i * 5.6f), 379, 12, 0.4f, 0.4f) }; Limb(claw, 5, &kPale); }
-        /* An ear: three faces, pale outside, hollow and dark to the front. */
-        const float tip[3] = { X(S(12)), U(117), Z(344) }, in[3] = { X(S(3.5f)), U(97), Z(350) }, out[3] = { X(S(13)), U(92), Z(352) }, rear[3] = { X(S(8)), U(94), Z(340) }, hollow[3] = { X(S(8.4f)), U(97), Z(349) };
-        const float front[3] = { 0, 0.2f, 1 }, outer[3] = { s, 0, -0.5f }, inner[3] = { -s, 0, -0.5f };
-        const M3dHide pale_ear = { .other = kPale }, dim = { .other = kDim };
-        M3dHideSided(&own, tip, in, hollow, tip, front, &dim), M3dHideSided(&own, tip, hollow, out, tip, front, &dim), M3dHideSided(&own, tip, out, rear, tip, outer, &pale_ear), M3dHideSided(&own, tip, rear, in, tip, inner, &pale_ear);
-        /* Brow, the eye under it, the cheek. */
-        const M3dRib brow[] = { DogRib(S(2), 366, 96, 2, 1.6f), DogRib(S(6), 364.5f, 99, 3, 2.4f), DogRib(S(11), 359, 98, 2.4f, 2.4f), DogRib(S(14), 353, 95, 1, 1) }, eye[] = { DogRib(S(4), 366.5f, 92.5f, 1.4f, 1.6f), DogRib(S(7), 366, 93.5f, 2.4f, 2.2f), DogRib(S(10), 363, 93.5f, 1, 1) };
-        Limb(brow, 6, &kPale), Limb(eye, 6, &kSocket);
-#undef S
-    }
-    /* The back, high between the knees; the chest, deep and narrow below; neck and head; the tail round the seat. */
-    const M3dRib body[] = { DogRib(352, 282, 34, 8, 10), DogRib(352, 292, 46, 16, 18), DogRib(352, 306, 62, 18, 20), DogRib(352, 320, 74, 18, 19), DogRib(352, 334, 82, 17, 16), DogRib(352, 345, 84, 12, 12) };
-    const M3dRib chest[] = { DogRib(352, 336, 80, 15, 12), DogRib(352, 346, 66, 14, 11), DogRib(352, 349, 50, 11, 9), DogRib(352, 347, 36, 7, 7), DogRib(352, 343, 26, 3, 4) };
-    const M3dRib head[] = { DogRib(352, 336, 88, 10, 10), DogRib(352, 346, 93, 12, 9), DogRib(352, 355, 94, 12.5f, 8), DogRib(352, 362, 92, 10.5f, 7.4f), DogRib(352, 369, 88.5f, 7.6f, 6.6f), DogRib(352, 377, 84, 6, 5.6f), DogRib(352, 384, 80, 5.4f, 4.6f), DogRib(352, 387, 78, 3.4f, 3) };
-    const M3dRib nose[] = { DogRib(352, 381, 85, 2.4f, 1.6f), DogRib(352, 386, 82, 4, 2.6f), DogRib(352, 389.5f, 78.6f, 3, 2.4f), DogRib(352, 391, 77, 1, 1) }, jaw[] = { DogRib(352, 362, 83, 6.4f, 3.4f), DogRib(352, 374, 77.6f, 4.6f, 2.8f), DogRib(352, 383, 74, 3.4f, 2) };
-    const M3dRib tail[] = { DogRib(352, 284, 36, 4, 4), DogRib(353, 276, 30, 3.6f, 3.6f), DogRib(359, 271, 20, 3.2f, 3.2f), DogRib(368, 268, 14, 2.8f, 2.8f), DogRib(380, 267, 13, 1, 1) };
-    Limb(body, 14, &kStone), Limb(chest, 12, &kDim), Limb(head, 12, &kStone), Limb(nose, 8, &kPale), Limb(jaw, 8, &kDim), Limb(tail, 7, &kStone);
-#undef Limb
-#undef X
-#undef Z
-#undef U
+    const M3dLoan b = M3dBorrow(&own, kCutStoneDog, 352, 330, 0, 12.5f, 176);
+    M3dLoanFaces(&b, (M3dSpan){ 300, 268, 404, 392 }, 0);
     m->first = own.first;
 }

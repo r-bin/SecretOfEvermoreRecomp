@@ -245,6 +245,8 @@ What the owner asked of every room when the polish round began ([polish.md](poli
 | Models the rooms already have are used (2026-12-27) | `src/soe_maps3d_borrow.c` |
 | The tower beside Ebon Keep's fire pit is a rocket launching station (2026-12-27) | `M3dLaunchTower` |
 | The dog of Nobilia is a whole body, the great bug looks as in the game (2026-12-27) | `src/soe_maps3d_beasts.c` |
+| The dog is a greyhound that lies as a sphinx, with the drawing's stones, dark lines, crest and snout; the same model in `0x08`, `0x09`, `0x36` and here (2027-01-01) | [stone-dog.md](../3d-models/stone-dog.md) |
+| A new model is shown as a concept first, and built after he agrees (2027-01-01) | [3d-models](../3d-models/README.md) |
 | Crustacia lives inside the wall, not on the ground, and its cliff is closed (2026-12-27) | `src/soe_maps3d_homes.c`, *The land*, the same |
 | The river that has dried up is carved into the land, just without water (2026-12-27) | `IsDry`, *The land*, the same |
 | Trees do not pop in; the picture leans the way the game does (2026-12-27) | *Trees*, *The camera*, the same |

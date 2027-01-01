@@ -14,7 +14,8 @@ A **face** is one piece of a real model: four corners in space, and the place of
 | `0x02` `0x03` the mansion's front | the stepped wall, buttresses, gate pillars, railing, and in `0x02` the gate, bar by bar |
 | `0x68` the ship before the cliff | all of it: hull, stern and rudder, cabin, railings, mast with spar and crow's nest, props and cradle |
 | `0x62` the show's yard | three wagons: roof, front, sides, chassis, wheels with a tread and planks, stairs with beams, pennants from roof to roof; the stage on its frames, with poles and stairs |
-| `0x08` the square | the winged statue on its throne, from the drawing itself (`relief`), with its steps; both railings of each bridge |
+| `0x08` `0x09` `0x36` | the great stone dog, one model in two poses ([stone-dog.md](../3d-models/stone-dog.md)), with its throne and steps |
+| `0x08` the square | both railings of each bridge |
 | `0x08` `0x0A` `0x0B` `0x3A` `0x4C` `0x4E` `0x62` the city wall | every slanting buttress as a slab square to its wall; the openings of the side gates with a jamb, a lintel and a floor; in `0x0B` the front wall with battlements and iron spikes |
 | `0x5D` the ruined court | all of its walls with battlements, rims and dark inner sides, both ways out, the two stone beasts (`relief`) |
 | `0x1C` the arena | the balcony over the northern side: it steps out over every pair of columns, with a carved frieze and a dark underside |

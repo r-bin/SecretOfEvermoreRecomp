@@ -8,6 +8,7 @@
   "with": ["nobilia/shaded-paving","nobilia/seated-beast-bursting","nobilia/moat"],
   "biomes": ["town","jungle"],
   "rooms": "08 09 2b 36",
+  "mesh": {"kind":"model","model":"stone-dog","poses":{"throne":"08 09","folded":"36"},"not":{"2b":"one narrow strip of the base's side, laid over something else"}},
   "tiles": {
     "0228d77f": {"says":"steps, light treads and dark risers","is":"ground","use":"stairs","form":"stairs","no":[1134],"game":"both layers, people stand before it, open and shut","beside":["9a6cf8b7","de3d057f","bf5313eb"]},
     "2520ce9a": {"says":"foreleg, upper part, between chest and bricks","no":[1112],"game":"both layers, people stand before it, open and shut","beside":["a45466c3","724b7f62","b8175637","fb3d6019"]},

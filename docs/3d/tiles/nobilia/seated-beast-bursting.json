@@ -8,6 +8,7 @@
   "with": ["nobilia/seated-beast","nobilia/pillar-of-fire"],
   "biomes": ["town"],
   "rooms": "08 09 36",
+  "mesh": {"kind":"model","model":"stone-dog","poses":{"throne":"08 09","folded":"36"}},
   "tiles": {
     "03b55a3c": {"says":"brow and ears with a crack down the middle","no":[1274],"game":"front layer, people stand before it, open"},
     "1393c186": {"says":"stump of the left shoulder","no":[1103],"game":"front layer, people stand before it, open and shut"},

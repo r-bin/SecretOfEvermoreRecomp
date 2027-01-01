@@ -46,6 +46,7 @@ The owner drew these; the full list with places is [owner-rules.md](../../../doc
 - **Doors, arches, crossings and hidden ways keep their floor** from one side to the other: `stand` floors first, then what is over them. `passages.mts` finds the ones that do not.
 - **A room is all its states.** A stamp turns tiles into others and the room is made of tiles: describe the ground behind a gate and under a bridge as well, and never say with a wall of `shape.json` alone what an object can take away ([objects.md](../../../docs/3d/objects.md)).
 - **Tunnels are in the data,** not in the eye: plane and *pass through* of each cell ([tunnels.md](../../../docs/3d/tunnels.md)). Over: a deck and a floor below it, 24 dots apart. Below: one level floor from mouth to mouth.
+- **Statues and figures may have a model:** `tiles.mts <room>@<x>,<y>` prints *HAS A MODEL*. Use it, never build the thing anew; a new one begins with a concept the owner agrees to ([3d-models](../../../docs/3d-models/README.md)).
 - **Canopy** is what one walks beneath and is hidden by. Look with `--canopy hidden`, then `marked`: what is gone or turquoise must be exactly that, and the ground beneath it whole.
 - **A walled place is two outlines:** the inner one is the floor, the outer one the walls' top. Side walls are trapezoids between them.
 - **The southern wall and every house have `lift`,** so the floor goes on behind and whoever stands there is hidden.

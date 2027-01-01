@@ -1,7 +1,7 @@
 // The slanting supports of Nobilia's town wall, in every room. Their graphics say how they stand (`mesh` in docs/3d/tiles/nobilia/wall-support.json); here they are found by those graphics, and built.
 import type { Decoder } from '../decoder.mts';
 import { graphicOf } from '../scene.mts';
-import { read, type Mesh } from '../tiles/book.mts';
+import { read, type SupportMesh } from '../tiles/book.mts';
 import { namer } from '../tiles/facts.mts';
 import type { Corner, Face, Gone, Rect } from './shape.mts';
 import { face } from './solids.mts';
@@ -12,7 +12,7 @@ const CELL = 16, MIRROR = 0x4000;
 export interface Support { x: number; dir: 1 | -1; t: number; rows: [number, number][]; whole: boolean }
 
 /** All supports of a room, by their highest two rows: a piece may be cut by the picture's edge or covered. */
-export function supportsIn(decoder: Decoder, id: number, mesh: Mesh = read(THING).mesh!): Support[] {
+export function supportsIn(decoder: Decoder, id: number, mesh: SupportMesh = read(THING).mesh as SupportMesh): Support[] {
     const room = decoder.maps.decodeRoom(decoder.rom, id), words: number[][] = room.layer1VramWords, name = namer(decoder), out: Support[] = [];
     for (let cy = 0; cy < words.length; cy++) for (let cx = 0; cx < words[0].length; cx++) {
         const first = words[cy][cx], dir = first & MIRROR ? -1 : 1;
@@ -30,7 +30,7 @@ export interface Place { base?: number; wall: 'upright' | 'leans' | number }
 
 /** One support as faces. The drawing is an upright triangle as the game's camera sees it: a dot at height h lies h further up and h / 3 further out, like the wall behind it (uprightwall.mts). Laid back that way it
  *  begins at the wall's foot and is as wide as it was drawn there. `like`: a whole one of the same side, for the paint. */
-export function support({ x, dir, t, rows }: Support, like: Support, { base = 0, wall }: Place, mesh: Mesh = read(THING).mesh!): { faces: Face[]; gone: Gone[] } {
+export function support({ x, dir, t, rows }: Support, like: Support, { base = 0, wall }: Place, mesh: SupportMesh = read(THING).mesh as SupportMesh): { faces: Face[]; gone: Gone[] } {
     const { high, reach, deep, drawn } = mesh, tall = drawn.length * CELL, foot = t + tall + base, id = `butt-${x}-${t}`, faces: Face[] = [], gone: Gone[] = [];
     const wide = drawn.at(-1)!.length * CELL, lip = CELL * high / tall, inFront = typeof wall === 'number', more = { layers: '1' as const, casts: 'solid' as const };
     /* (dots from the wall's edge, height in the drawing) to its place in the room: the wall's foot stays, its top comes to 32, the outer end keeps its place. */

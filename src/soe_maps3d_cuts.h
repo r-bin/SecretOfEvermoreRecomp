@@ -18,7 +18,7 @@ typedef enum M3dCut {
     kCutWallGreen, kCutWallTown, kCutWallIvor, kCutWallEbon, kCutWallNobilia, kCutPlaster, kCutWallPalace, kCutRoofOrange, kCutRoofBrown, kCutRoofGold, kCutBrickPyramid, kCutTopPyramid,
     kCutHedge, kCutPlanks, kCutShip, kCutStraw, kCutThatchRim, kCutHutWall, kCutKerb, kCutIvory, kCutEbony, kCutAwningPlum, kCutAwningWhite, kCutAwningLeaf, kCutBoards, kCutCrowd, kCutArena, kCutArenaWall, kCutTimber, kCutCrate, kCutScales, kCutLog, kCutPillars, kCutBridge,
     /* pictures of whole things, to hang over them */
-    kCutPyramid, kCutPalace, kCutHalls, kCutHouse, kCutLaunch, kCutDoorway, kCutPane, kCutGate, kCutGateEbon, kCutIvorFront, kCutShipAll, kCutBug, kCutGomi, kCutWindow, kCutHutDoor,
+    kCutPyramid, kCutPalace, kCutHalls, kCutHouse, kCutLaunch, kCutDoorway, kCutPane, kCutGate, kCutGateEbon, kCutIvorFront, kCutShipAll, kCutBug, kCutStoneDog, kCutGomi, kCutWindow, kCutHutDoor,
     /* trees and what else always looks at us */
     kCutPalm, kCutPalm2, kCutFernBush, kCutFernTree, kCutFernFlower, kCutRound, kCutPlum, kCutPlum2, kCutPlum4, kCutOlive, kCutOlive2, kCutShrub, kCutShrub2, kCutAutumn, kCutAutumn2, kCutStump, kCutStump2,
     kCutCone, kCutTuft, kCutTuftJ,

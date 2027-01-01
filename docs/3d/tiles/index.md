@@ -168,8 +168,8 @@ Every thing of this folder, set by set. What the columns mean: [README.md](READM
 | [ram-head-column](nobilia/ram-head-column.json) | A great round fluted column with a capital like a bearded face with ram's horns, on a square plinth, four tiles wide; it carries the balcony, people walk behind it | fixture, stone, support | round | 11 |
 | [robed-statue](nobilia/robed-statue.json) | A stone figure of a bald thinker in a long robe, one hand at his chin, twice as high as a man, on a plinth in the middle of a pool | fixture, stone, statue | round | 10 |
 | [round-tree](nobilia/round-tree.json) | A tree with a round clipped crown on a thin leaning trunk | fixture, bark, tree | round | 6 |
-| [seated-beast](nobilia/seated-beast.json) | A great seated beast of stone with a long muzzle and pointed ears, on a block of bricks with steps between its forelegs | fixture, stone, statue | round | 25 |
-| [seated-beast-bursting](nobilia/seated-beast-bursting.json) | The seated beast as it cracks and falls to pieces from the top down, fire behind it; black gaps are cracks | fixture, stone, statue | round | 54 |
+| [seated-beast](nobilia/seated-beast.json) | A great seated beast of stone with a long muzzle and pointed ears, on a block of bricks with steps between its forelegs | fixture, stone, statue | round; [model](../../3d-models/stone-dog.md) | 25 |
+| [seated-beast-bursting](nobilia/seated-beast-bursting.json) | The seated beast as it cracks and falls to pieces from the top down, fire behind it; black gaps are cracks | fixture, stone, statue | round; [model](../../3d-models/stone-dog.md) | 54 |
 | [shaded-paving](nobilia/shaded-paving.json) | Paving before the seated beast, darkened by its shadow | ground, stone, floor | level | 5 |
 | [square-paving](nobilia/square-paving.json) | Paving of large pale slabs, brownish and grey, with fine joints; on squares and on bridges | ground, stone, floor | level | 25 |
 | [stall-keepers](nobilia/stall-keepers.json) | Traders who stand behind the counters of the market, painted: hooded women, a woman with a tall blue head-cloth, an old man with a white beard, a man in green | sprite, cloth, person | card | 9 |

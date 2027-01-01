@@ -15,7 +15,7 @@
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { openDecoder } from './decoder.mts';
-import { FOLDER, FORMS, SETS, entries, faults, formsIn, move, paths, read, resolveCodes, say, write, type Entry, type Said, type ThingFile, type Written, saysOf } from './tiles/book.mts';
+import { FOLDER, FORMS, SETS, entries, faults, formsIn, modelFiles, move, paths, read, resolveCodes, say, write, type Entry, type Said, type ThingFile, type Written, saysOf, unmodelled } from './tiles/book.mts';
 import { CELL, askEditor, scenesOf, words, type Editor, type Fact, type Scene } from './tiles/facts.mts';
 import { draw, packages, pieces, seenAt, told, under, type Piece } from './tiles/sheets.mts';
 
@@ -44,6 +44,9 @@ export function tell(tile: string, e: Entry | undefined, f: Fact | undefined): s
         out.push(`${tile}  ${e.thing}${e.frameOf ? `, a picture of ${e.frameOf} while it moves` : ''}`, `  ${e.file.says}${e.own.says && e.own.says !== e.file.says ? `: ${e.own.says}` : ''}`,
             `  ${e.is}, ${e.material}, ${e.use}. In 3D: ${formsIn(e.form).map(k => `${k} (${FORMS[k as keyof typeof FORMS]?.says})`).join(', below it ')}${e.looks ? `, looks ${e.looks}` : ''}`);
         if (e.file.widget) out.push(`  a piece of: ${e.file.widget}`);
+        const m = e.file.mesh;
+        if (m?.kind === 'model') out.push(`  HAS A MODEL, use it: ${modelFiles(m).code}, ${modelFiles(m).page}. Poses: ${Object.entries(m.poses).map(([p, r]) => `${p} (${r})`).join(', ')}`);
+        else if (m) out.push(`  has a mesh in docs/3d/tiles/${e.thing}.json: ${m.kind}`);
         if (e.file.with?.length) out.push(`  goes with: ${e.file.with.join(', ')}`);
         if (e.own.beside?.length) out.push(`  always beside: ${e.own.beside.join(' ')}`);
     }
@@ -165,7 +168,7 @@ export function table(): string {
         const all = paths().filter(p => p.startsWith(`${set}/`));
         if (!all.length) continue;
         out.push(`### ${set}: ${says}`, '', '| Thing | What | Class, material, use | In 3D | Graphics |', '|---|---|---|---|---|');
-        for (const p of all) { const t = read(p); out.push(`| [${p.split('/')[1]}](${p}.json) | ${t.says.replaceAll('|', '/')} | ${t.is}, ${t.material}, ${t.use} | ${t.form}${t.looks ? `, looks ${t.looks}` : ''} | ${Object.keys(t.tiles).length} |`); }
+        for (const p of all) { const t = read(p); out.push(`| [${p.split('/')[1]}](${p}.json) | ${t.says.replaceAll('|', '/')} | ${t.is}, ${t.material}, ${t.use} | ${t.form}${t.looks ? `, looks ${t.looks}` : ''}${t.mesh?.kind === 'model' ? `; [model](../../3d-models/${t.mesh.model}.md)` : ''} | ${Object.keys(t.tiles).length} |`); }
         out.push('');
     }
     return out.join('\n');
@@ -194,6 +197,7 @@ function check(): void {
     if (!existsSync(SAYS) || readFileSync(SAYS, 'utf8') !== says(entries())) bad.push('src/soe_maps3d_says.inc is old (tiles.mts index)');
     const book = entries(), { facts } = editor(), missing = [...facts.values()].filter(f => f.colours && !book.has(f.tile)), strange = [...book.keys()].filter(t => !facts.has(t));
     if (missing.length) bad.push(`${missing.length} graphics have no words: ${missing.slice(0, 8).map(f => `${f.tile} (${roomsOf(f)})`).join(', ')}`);
+    bad.push(...unmodelled(t => facts.get(t)?.rooms.map(hex) ?? []));
     if (strange.length) bad.push(`${strange.length} are no graphics of this ROM: ${strange.slice(0, 8).join(' ')}`);
     for (const b of bad) console.error(b);
     console.log(`${paths().length} things, ${book.size} graphics, ${bad.length} faults`);

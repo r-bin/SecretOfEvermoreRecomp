@@ -26,6 +26,7 @@ The game's own dots are the paint, read anew each frame; nothing of the art is s
 | [tiles.md](tiles.md) | How the descriptions reach the running game: a table by tile graphic |
 | [tiles/](tiles/README.md) | **What every drawing is:** contents, material, use, the whole it belongs to, and how it has to stand in 3D: wall, half pipe, canopy. Asked with `tools/renderer/tiles.mts` |
 | [library/](library/README.md) | **Every widget and every decoration:** description, colour, form, size, the collision it should have, what is left when it is hidden |
+| [3d-models](../3d-models/README.md) | **Statues and figures modelled as bodies:** how to make one, and a page for each. Look here before you build a thing anew |
 | [polish.md](polish.md) | **The round through all rooms**, begun 2026-12-30: which rooms work, what comes next |
 | [departures.md](departures.md) | **What we show that the game does not draw:** added counters, floors that mirror, pipes that cross. A row for each |
 | [objects.md](objects.md) | **What changes in a room:** gates, bridges, walls that break. Every state is another room; how to look at them |
