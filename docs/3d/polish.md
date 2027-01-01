@@ -376,6 +376,8 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 
 ## Next
 
+**Stopped 2027-01-01 (quota).** Act 4 Round 2 is pushed for `0x46` `0x47` `0x4A` `0x42` (`95f0f22`). `0x54` and `0x48` Round 2 fixers were cut off mid-work: their `out/renderer/rooms/{54,48}/gen.mts` may hold unfinished edits (check `shapes.mts --out` before trusting them; findings are in the table rows). Open from `scenes.mts record newgame`: room `46`, frames 16955-17099, the middle is drawn 1.87x and the Boy is hidden for 14 frames at `496,367` (the `corr-nl` lintel at z=144 over the corridor as the camera pans north). Not yet freshly reviewed: `00 43 44 45 49 7e`. Act 3 is untouched by this round (another job, `act3-castles`, works on the castles and sewers).
+
 Wound down cleanly on 2027-01-01 (usage limit) after documenting fresh Act 4 findings (committed on `develop`, clean tree). Start here:
 
 - **Act 4 Round 2 fixes (first):** fix the verified Round 2 findings in the table above: `0x47` (`+96` south wall/lid offset, robot console height), `0x4A` (`+94` south wall/lid offset, `pipe-elbow` stretch), `0x42` (floating exterior scraps, `~336,416` slit, coil slivers, corridor fans), `0x48` (octagonal cabins, glass walkways, single unified legs, soil-corner smear, ring-door lintels, bare walkways), `0x54` (8 holes, trees in planters, lifting beam stairs, stair cheeks/pipes), `0x46` (corridor arch/fan door, east beam upright + seam, north-wall smears, podium stairs, consoles, object states).
