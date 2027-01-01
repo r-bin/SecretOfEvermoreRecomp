@@ -496,6 +496,7 @@
 { 0x72, kRoughHall, 0, 0, 0, 0, 160 },
 { 0x73, kRoughHall, 0, 0, 0, 0, 40 },
 { 0x7D, kRoughHall, 0, 0, 0, 0, 56 },   /* as high as its walls are painted, with their rim */
+{ 0x43, kRoughHall, 0, 0, 0, 0, 96 },
 { 0x12, kRoughHall, 0, 0, 0, 0, 48 },    /* one walks in the pipes, between blocks of stone */
 { 0x12, kRoughFlat, 0, 0, 0x710, 0x5A0, 0, 1 << 3 },
 { 0x12, kRoughFlat, 976, 272, 1056, 304, 0 },    /* where a pipe has caved in */
@@ -513,6 +514,11 @@
 { 0x12, kRoughCard, 1600, 944, 1648, 1008, 0, 1 << 4 },
 { 0x12, kRoughCard, 896, 1104, 944, 1168, 0, 1 << 4 },
 { 0x12, kRoughBlock, 960, 0, 992, 144, 48, 64 },   /* the arch over the northern door stands on its pillars, not behind them */
+{ 0x7E, kRoughHall, 0, 0, 0, 0, 80 },
+{ 0x7E, kRoughHall, 1216, 0, 1520, 480, 64 },   /* the rooms in the east: every front there is 64 high, and with 80 the gratings beside the machines rose out of them */
+{ 0x7E, kRoughHall, 1520, 128, 1648, 480, 64 },
+{ 0x7E, kRoughHall, 1008, 336, 1216, 480, 64 },
+{ 0x7E, kRoughLow, 192, 240, 960, 416, 10 },   /* the lake: no block of stone, a little below its edge */
 { 0x79, kRoughHall, 0, 0, 0, 0, 48 },   /* sewer: blocks of stone, */
 { 0x79, kRoughFlat, 0, 256, 0x700, 0x590, 0, 1 << 3 },   /* and gutters as floors between them */
 { 0x79, kRoughFlat, 288, 272, 368, 304, 0 },   /* where the gutters have fallen in: the black lies on them, or bright water showed through */
@@ -525,6 +531,9 @@
 { 0x42, kRoughBeam, 336, 0, 368, 112, 0 },   /* lifting beams */
 { 0x42, kRoughBeam, 640, 0, 672, 112, 0 },
 { 0x42, kRoughBeam, 480, 352, 512, 480, 0 },
+{ 0x43, kRoughTube, 624, 16, 640, 158, 0, 1 << 1 },   /* the outer pipes beside the beam: they were cut above their feet */
+{ 0x43, kRoughSide, 592, 72, 624, 128, 0 },   /* plain metal for the sides nobody painted, no ribs of a machine */
+{ 0x43, kRoughTube, 704, 16, 720, 158, 0, 1 << 1 },
 { 0x43, kRoughBeam, 656, 0, 688, 160, 0 },   /* lifting beams */
 { 0x44, kRoughBeam, 592, 0, 624, 176, 0 },
 { 0x44, kRoughBeam, 96, 656, 128, 848, 0 },
@@ -640,6 +649,25 @@
 { 0x75, kRoughSlit, 230, 100, 266, 155, 98, 11 },
 { 0x75, kRoughSlit, 374, 180, 410, 235, 98, 11 },
 { 0x7E, kRoughAcid, 192, 240, 960, 416, 0 },   /* the lake of acid */
+{ 0x7E, kRoughCard, 304, 256, 368, 288, 73, 1 << 1 | 1 << 4 },   /* the first machine in the lake: its eyes are painted on BG2, */
+{ 0x7E, kRoughCard, 224, 208, 416, 272, 89, 1 << 1 },   /* it stands upright, one piece on one foot, */
+{ 0x7E, kRoughCard, 224, 272, 448, 352, 9, 1 << 1 | 1 << 3 },
+{ 0x7E, kRoughFlat, 224, 352, 448, 400, 0, 1 << 1 | 1 << 3 },   /* and what goes down into the acid lies level */
+{ 0x7E, kRoughCard, 528, 256, 592, 288, 73, 1 << 1 | 1 << 4 },   /* the second */
+{ 0x7E, kRoughCard, 448, 208, 640, 272, 89, 1 << 1 },
+{ 0x7E, kRoughCard, 448, 272, 672, 352, 9, 1 << 1 | 1 << 3 },
+{ 0x7E, kRoughFlat, 448, 352, 672, 400, 0, 1 << 1 | 1 << 3 },
+{ 0x7E, kRoughCard, 752, 256, 816, 288, 73, 1 << 1 | 1 << 4 },   /* the third */
+{ 0x7E, kRoughCard, 672, 208, 864, 272, 89, 1 << 1 },
+{ 0x7E, kRoughCard, 672, 272, 896, 352, 9, 1 << 1 | 1 << 3 },
+{ 0x7E, kRoughFlat, 672, 352, 896, 400, 0, 1 << 1 | 1 << 3 },
+{ 0x7E, kRoughCard, 1248, 336, 1296, 400, 0, 1 << 2 },   /* laser gates: they stand between the machines */
+{ 0x7E, kRoughFlat, 1248, 384, 1296, 400, 0 },
+{ 0x7E, kRoughCard, 1424, 336, 1472, 400, 0, 1 << 2 },
+{ 0x7E, kRoughFlat, 1424, 384, 1472, 400, 0 },
+{ 0x7E, kRoughCard, 1424, 224, 1472, 288, 0, 1 << 2 },
+{ 0x7E, kRoughFlat, 1424, 272, 1472, 288, 0 },
+{ 0x7E, kRoughSide, 1216, 224, 1248, 288, 0 },   /* plain plates for all sides: the vents of the wall ran round the corners */
 { 0x6E, kRoughCard, 208, 544, 240, 592, -1, 1 << 4 },   /* flags, just before the wall */
 { 0x6E, kRoughCard, 320, 544, 352, 592, -1, 1 << 4 },
 { 0x6E, kRoughCard, 368, 544, 400, 592, -1, 1 << 4 },
@@ -1021,6 +1049,11 @@
 { 0x14, kRoughCard, 160, 476, 176, 512, 9, 1 << 3 },   /* the candlestick beside the desk */
 { 0x2E, kRoughHall, 0, 0, 0, 0, 128 },
 { 0x30, kRoughHall, 0, 0, 0, 0, 96 },
+{ 0x4A, kRoughHall, 0, 0, 0, 0, 96 },
+{ 0x4A, kRoughFlat, 96, 416, 224, 448, 0 },   /* the stairs down in the south */
+{ 0x4A, kRoughFlat, 0, 160, 32, 448, 0 },   /* the pipes along both sides run to the north, as one sees them from above: level with the floor. As upright pieces they were leaning stubs before bare boards */
+{ 0x4A, kRoughFlat, 288, 160, 320, 448, 0 },
+{ 0x4A, kRoughFlat, 32, 380, 288, 448, 0 },   /* the coils, bends and tanks beside the stairs in the south lie as in the flat picture */
 { 0x4B, kRoughHall, 0, 0, 0, 0, 96 },
 { 0x4B, kRoughSide, 336, 1184, 392, 1228, 0 },   /* what the rock is made of at its sides: its finest front. They were flat striped boards */
 { 0x5E, kRoughHall, 0, 0, 0, 0, 96 },
