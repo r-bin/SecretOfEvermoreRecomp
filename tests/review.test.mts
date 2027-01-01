@@ -12,10 +12,10 @@ import { batches, broken, changesOf, statesOf, toggle, type Change, type Decoded
 import { STEP, behind, closed as shutFor, crossings, enter, everywhere, flood as onPlanes, form, passes, type Crossing } from '../tools/renderer/review/planes.mts';
 import { borders } from '../tools/renderer/review/border.mts';
 import { ravines } from '../tools/renderer/review/ravine.mts';
-import { asked, canopies, marked, mistagged, otherwise, thickets, type Book } from '../tools/renderer/review/tiles.mts';
+import { asked, canopies, ceilings, marked, mistagged, otherwise, thickets, type Book } from '../tools/renderer/review/tiles.mts';
 import { plugs, remains } from '../tools/renderer/review/bare.mts';
 import { plumb, tunnels, type Measured } from '../tools/renderer/review/tunnels.mts';
-import type { Entry } from '../tools/renderer/tiles/book.mts';
+import type { Entry, Entry as BookEntry } from '../tools/renderer/tiles/book.mts';
 
 let failed = 0;
 function test(name: string, fn: () => void): void { try { fn(); console.log(`ok   ${name}`); } catch (e) { failed++; console.error(`FAIL ${name}\n     ${(e as Error).message}`); } }
@@ -244,6 +244,16 @@ test('rock that fades to black is a ravine: it falls, and the ground on both sid
     assert.equal(more.length, 0); assert.deepEqual([f?.rule, f?.severity, f?.at[0], f?.at[2]], ['ravine', 'A', 0, W]); assert.match(f.says, /stands 6\d above the ground beside it/);
     assert.equal(room(falls()).length, 0, 'the far side of a ravine');
     assert.equal(room(wall(), 60).length, 0, 'a cliff that ends on lit ground rises');
+});
+test('what marks the ceiling lies at the upper bound, on the floor it is told', () => {
+    const told = (up: number, e: Partial<BookEntry> = {}): Finding[] => {
+        const b = { ...Room.sound().level4(3, 128, 112 + up, 192, 144 + up, up).body(), outdoors: false };
+        for (let y = 7; y < 9; y++) for (let x = 8; x < 12; x++) b.cells.hash[0][y * b.cells.w + x] = 9;
+        return ceilings(b, new Map([entry(9, { form: 'top', marks: 'ceiling', file: {} as BookEntry['file'], ...e })]), 0, 96);
+    };
+    assert.equal(told(96).length, 0, told(96).map(f => f.says).join()); assert.match(told(0)[0]?.says ?? '', /8 of 8 cells of .* mark the room's upper bound, 96 high, and lie at 0/);
+    assert.equal(told(0, { marks: undefined }).length, 0);
+    assert.equal(told(0, { file: { mesh: { kind: 'slope-wall' } } as BookEntry['file'] }).length, 0, 'a sloped wall says itself how high it is');
 });
 test('leaves over a way hang a head above it, or they are told', () => {
     const book: Book = new Map([entry(9, { is: 'canopy', form: 'hang' })]), room = (high: number, drifts = false): Finding[] => {

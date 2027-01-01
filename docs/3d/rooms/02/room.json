@@ -4,6 +4,7 @@
   "tags": ["stairs","garden","night"],
   "walls": [516,350],
   "floors": [0,64],
+  "twin": {"of": "03", "by": "as is", "unlike": {"tags": "one scene is at night", "walls": "the gable was measured with and without its ornament"}},
   "widgets": [
     {"what":"winged stone figures between the windows"},
     {"what":"cage of glowing globes"},

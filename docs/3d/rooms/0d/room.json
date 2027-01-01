@@ -4,6 +4,7 @@
   "tags": ["several","stairs","storeys","columns"],
   "walls": [224,128,96],
   "floors": [0,64,92,128],
+  "twin": {"of": "6e", "by": "mirrored", "unlike": {"walls": "each measured by itself so far; to be made one when their walls are built by one program", "floors": "each measured by itself so far; to be made one when their walls are built by one program"}},
   "widgets": [
     {"what":"suit of armour","at":[[112,606,32,50],[384,606,32,50],[448,606,32,50]]},
     {"what":"heap of rubble","at":[[208,608,128,192]]},

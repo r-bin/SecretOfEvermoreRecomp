@@ -4,6 +4,7 @@
   "tags": ["water","scene","flat"],
   "walls": [],
   "floors": [0],
+  "twin": {"of": "08", "by": "as is", "unlike": {"tags": "0x09 is a scene, seen only once and without its columns", "walls": "0x09 shows no house"}},
   "widgets": [
     {"what":"great seated beast","at":[[208,144,96,144]]}
   ],

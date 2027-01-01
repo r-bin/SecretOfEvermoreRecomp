@@ -282,6 +282,15 @@ nothing to do with it. Found by a build with `-fsanitize=address`; then the line
 - **A lid or south wall goes at the rim's row plus its height.** A black lid at z = H drawn at the rim's own row projects H rows north and paints over the southern floor and whoever stands there (`0x47`, `0x4A`). Put the foot at rim + H, as `halls.md` says, and lay floor under it.
 - **Check a swatch's alpha before using it.** `[0,0,16,16]` on BG2 is transparent in several rooms, and a transparent wall rim shows as a purple slit from above (`0x46`). Pick a cell that is opaque on the layer you name.
 - **`Border()` mirrors up to 96 px inward from the map's edge** where the floor is uniform, so furnaces, beams and scraps of a hollow room show up outside its lid. Mark the outer margin `hole: true` and lay a flat floor pad inside (`0x42`, `0x47`, `0x4A`).
-- **Faces wider than 512 px are skipped without a word** (`kM3dFacesWide`), and a room's paint may not exceed 2048 rows (`kMaxTall`). One bad `shape.json` stops `shapes.mts --out` for every fixer, so run it right after each `gen.mts`.
+- **Faces wider than 512 px are skipped without a word** (`kM3dFacesWide`), and a room's paint may not exceed 4096 rows (`kMaxTall`). One bad `shape.json` stops `shapes.mts --out` for every fixer, so run it right after each `gen.mts`.
 - **Do not make a console taller than what stands behind it.** Boxes of z = 48 hid the robots' faces in `0x47`; z = 16 left them whole.
 - **Look at the live tour beside 2D before merging.** Numbers passed in rooms whose lab was clearly worse than 2D (`0x46`); `scenes.mts record newgame` found a camera fault there afterwards.
+
+## Castles and sewers (2027-01-02, Act 3)
+
+- **Close the walls first, furnish later.** Tables and candlesticks made the pictures look finished while 28 holes stood open between the walls.
+- **Never move the corners of a wall one by one.** Where two chambers share a narrow strip of black, the upper one's southern wall moves as a whole and its side walls end there. Each corner by itself turned straight walls into fans and blades.
+- **A stair railing is no wall.** It stands on the steps and belongs to the floor's outline, or the stairs get a southern wall in the middle of the hall (`rails` in `castle.mts`).
+- **Pieces side by side with different feet need a flank between them** up to the one behind, or one looks through (the rock columns in `sewers.mts`).
+- **A strip of walkable dots along a wall's foot is its border, no hidden way.** As one it sank the floor there.
+- **Score and eye can disagree both ways.** Dining halls built whole scored better and had lost the glass of their windows; sloped walls score worse and are right.

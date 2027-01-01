@@ -4,6 +4,7 @@
   "material": "metal",
   "use": "wall top",
   "form": "top",
+  "marks": "ceiling",
   "with": ["station/riveted-wall"],
   "biomes": ["indoor"],
   "rooms": "00 42 44 45 46 49 54",

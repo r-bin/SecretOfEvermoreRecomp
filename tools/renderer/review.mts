@@ -33,7 +33,7 @@ import { gotTo, standing } from './review/reach.mts';
 import { tunnels, tunnelsOf } from './review/tunnels.mts';
 import { borders } from './review/border.mts';
 import { ravines } from './review/ravine.mts';
-import { canopies, marked, mistagged, otherwise, thickets, type Book } from './review/tiles.mts';
+import { canopies, ceilings, marked, mistagged, otherwise, thickets, type Book } from './review/tiles.mts';
 import { plugs, remains } from './review/bare.mts';
 import { entries } from './tiles/book.mts';
 import { objectsOf, statesOf, toggle, type Decoded } from './review/objects.mts';
@@ -90,7 +90,7 @@ async function one(room: string, objects = Number(process.env.SOE_REVIEW_OBJECTS
     const flat = await bodyOf(room, 60, { SOE_MAPS3D_DEPTH: '2d' }).catch(() => null), p = C.planOf(b, gotTo(b)), page = pageOf(room), findings = measure(b, flat, made(page)), as = objects ? decodedOf(room) : null;
     const seen = as ? await objectsOf(room, as, { body: b, findings }, (o, f, near) => measure(o, f, made(page), 160, near), objects, together) : null, more = seen ? { changes: seen.changes.length, looked: seen.changes.length - seen.left.length - seen.missed.length } : {};
     const cells = formsOf(b), bare = await bodyOf(room, 60, { SOE_MAPS3D_DECORATION: 'hidden', SOE_MAPS3D_WIDGETS: 'hidden' }).catch(() => null);
-    findings.push(...seen?.findings ?? [], ...marked(b, book()), ...mistagged(b, book()), ...bare ? [...plugs(bare), ...remains(b, bare)] : [], ...otherwise(b, cells, book(), new Set(read<Named[]>(NAMES, []).flatMap(n => n.tiles))));
+    findings.push(...seen?.findings ?? [], ...marked(b, book()), ...mistagged(b, book()), ...ceilings(b, book(), p.floor, p.wall), ...bare ? [...plugs(bare), ...remains(b, bare)] : [], ...otherwise(b, cells, book(), new Set(read<Named[]>(NAMES, []).flatMap(n => n.tiles))));
     const leaves = thickets(b, book());      // a palm painted as part of a thicket stands up from it, and stays with it when the widgets are hidden
     return { room, outdoors: b.outdoors, floor: p.floor, wall: p.wall, w: b.w, h: b.h, findings, meant: 0, ...more, tunnels: tunnelsOf(b).length, cells: { w: b.cells.w, h: b.cells.h }, forms: cells, ...page ? { biome: page.biome, tags: page.tags, rules: judge(bonesOf(b, gotTo(b), placedAt(page).filter(r => !leaves(r[0] + r[2] / 2, r[1] + r[3] / 2))), findings, page, more) } : {} };
 }

@@ -10,6 +10,7 @@ The third of the pyramid’s mazes: corridors round a chapel with round floor pl
 | | |
 |---|---|
 | Biome | [indoor](../../biomes.md#indoor); maze, several |
+| Walls built by | `tools/renderer/rooms/sloped-walls.mts` |
 | Walls end at | 24, 48 |
 | Floors at | 0, 24 |
 | Widgets | gate ×6 (shut, open), in the wall at 1024,448; 848,560; 1024,560; 1184,560 …<br>gate that stands free, a torch on each post at 976,676<br>barrier of planks and rubble at 1584,208 |

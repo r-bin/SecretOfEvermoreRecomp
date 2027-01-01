@@ -13,6 +13,7 @@ upright card with a shadow (`bars`), kept at the place where he is drawn; the ce
 | | |
 |---|---|
 | Biome | [town](../../biomes.md#town); water, columns, storeys |
+| Nearly the same room | [09](../09/README.md), as is: what is found here holds there; other tags: 0x09 is a scene, seen only once and without its columns; other walls: 0x09 shows no house |
 | Walls end at | 96, 74, 44 |
 | Floors at | 0 |
 | Widgets | column with a ram head ×7 at 80,0; 128,0; 176,0; 496,0 …<br>great seated beast at 320,240<br>guard ×4 at 304,16; 272,320; 400,320; 368,688<br>round tree ×3 at 592,226; 592,498; 592,674 |

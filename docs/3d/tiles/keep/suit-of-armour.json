@@ -7,6 +7,7 @@
   "widget": "suit of armour",
   "biomes": ["indoor"],
   "rooms": "0d 0e 0f 10 11 6e 71 78",
+  "mesh": {"kind":"built","by":"tools/renderer/rooms/furnish.mts","as":"an upright cut-out; what a southern wall hides comes from a whole one in the room","in":"0f"},
   "tiles": {
     "49543f65": {"says":"breast with a bent arm","no":[1830],"game":"front layer, hides people, open and shut","beside":["6a276b20","6b4a2a31","6a1ace59","615787c1"]},
     "615787c1": {"says":"breast with a bent arm","no":[1831],"game":"front layer, open and shut","beside":["e9b0b636","49543f65","6a1ace59"]},

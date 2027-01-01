@@ -10,6 +10,7 @@ Five rooms on one map: three caves used as stores, with crates, barrels, jars an
 | | |
 |---|---|
 | Biome | [cave](../../biomes.md#cave); several |
+| Walls built by | `tools/renderer/rooms/walls.mts` |
 | Walls end at | 96, 64 |
 | Floors at | 0 |
 | Widgets | crates and barrels ×5 at 528,125; 532,176; 720,414; 464,462 …<br>table ×3 at 848,446; 944,496; 944,560<br>pile of barrels ×2 at 992,414; 176,526<br>jars at 704,110<br>crates ×2 at 144,96; 64,558<br>chest ×2 at 48,112; 64,160 |

@@ -4,6 +4,7 @@
   "tags": ["several","stairs","storeys","columns"],
   "walls": [298,133],
   "floors": [0,48,128],
+  "twin": {"of": "0d", "by": "mirrored", "unlike": {"walls": "each measured by itself so far; to be made one when their walls are built by one program", "floors": "each measured by itself so far; to be made one when their walls are built by one program"}},
   "widgets": [
     {"what":"suit of armour","at":[[176,606,32,50],[240,606,32,50],[448,606,32,50],[512,606,32,50]]},
     {"what":"great pillar","at":[[304,608,112,192]]},

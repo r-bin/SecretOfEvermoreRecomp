@@ -4,6 +4,7 @@
   "material": "stone",
   "use": "wall top",
   "form": "top",
+  "marks": "ceiling",
   "with": ["keep/stone-floor","keep/dark-rim"],
   "biomes": ["indoor","town"],
   "rooms": "0d 0e 0f 11 14 39 5e 60 6e 6f 71 72 75 77 78",

@@ -4,6 +4,7 @@
   "material": "nothing",
   "use": "void",
   "form": "hole",
+  "marks": "ceiling",
   "with": ["village/hut-floor"],
   "biomes": ["indoor"],
   "rooms": "34 51",

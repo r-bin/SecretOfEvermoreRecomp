@@ -64,6 +64,7 @@ A broken rule weighs as much as an A: it is about the room, a finding about a sp
 | Does something hang in the air? | `float`: dot by dot, is there ground under its foot. A frond that bows out of its own thicket is none, and what [tiles/](tiles/README.md) calls a thicket is no rock and no wall: it is left out of `crooked` and `middle` too. What stands in water has its foot on the water; a path seen between the planks of a bridge is floor | a crown has a trunk, a lamp a wall, a bridge two ends |
 | Should this have a body? | `flat` (one cannot walk there, and it lies in the floor), `card` (large, alone, thin as paper) | a throne, a statue, a machine: yes. People and animals: no, they are flat on purpose |
 | Is it still the game's picture? | `gone` (other colour or missing), `covered` | the 2D picture beside it: same mood, same things, nothing invented |
+| Is what 2D cuts off whole here? | – | a candlestick or armour behind a southern wall is drawn as its upper half: here it stands on its feet |
 | Does it hold from every side? | `smear` (paint drawn out), `hole` | the four sides: shards, fans, streaks, needles |
 | Walk through it | all of the above are measured from each place one gets to | start where the finding says, then the doors, the ways behind walls |
 | Does it carry whoever walks on top, and leave room for whoever walks beneath? | `tunnel`: each place where the game's own levels cross, with a deck, a floor below it and 24 dots for a head | the Boy on both levels: `look <room>@x,y,1` and `,2` |
@@ -71,6 +72,7 @@ A broken rule weighs as much as an A: it is about the room, a finding about a sp
 | Is what hangs over us the canopy, all of it and nothing else? | `canopy`: leaves that lie on the way beneath them; pieces the program misses, or takes for canopy against the words in [tiles/](tiles/README.md) | `look … --canopy hidden`, then `marked`: what is gone or turquoise is what the program takes for canopy |
 | Is it what the drawing is? | `tile`: a wall that lies, a floor that stands, a half pipe that is flat, against the words in [tiles/](tiles/README.md) | which of the two is wrong, the body or the words? Correct that one |
 | Do the shadows make sense? | `shadow` (light stopped where nothing stands), `unlit` | lead each shadow back to what throws it |
+| Do the marks of the ceiling lie at the ceiling? | `ceiling`: drawings with `"marks": "ceiling"` in [tiles/](tiles/README.md) that lie lower than three quarters of the walls | a rim on the floor is the top of a southern wall that is missing; a ledge over a door lies flat on the wall, over the door's middle |
 | Is the same drawing the same thing everywhere? | `form`: what it is in most rooms, or what its name says | would somebody who saw it in the other room recognise it? |
 | Is each piece tagged as what it is? | `part`: a wall, a floor or stairs taken for decoration or a widget, or the other way round, against [tiles/](tiles/README.md) | look at the purple and the orange of the skeleton: would somebody call that a decoration? |
 | Does the wall stand where the way ends? | `border`: somebody walks on the mesh of a wall, or a strip lies between the end of the way and the wall's foot, in the south above all | the Boy pushed against each wall (`look <room>@x,y`), and `--collision on`: green up to the white line, red behind it |
@@ -135,3 +137,14 @@ The round through all rooms ([polish.md](polish.md)) works so, and stops at any 
 - **A script moves things back.** Some objects are held by the room itself (a lamp that blinks, a boss): the check says so and does not judge them.
 - **The words can be wrong, too.** A `tile` finding is a contradiction, not a verdict. It measures a drawing by its own dots: a statue before it, or a railing one sees it through, does not count. Look at the drawing (`tiles.mts sheet <thing>`), then correct the body or the file, and say which.
 - **Whoever built it does not judge it.** The fixer never says that a map works; a fresh reviewer does.
+
+## Old beside new, before anything is merged
+
+A room built anew is not better because it is new: in act 4 three rebuilt rooms were worse than what they replaced and went back (2027-01-01).
+
+1. Keep the old table (`git show HEAD:src/soe_maps3d_shapes.inc`) and a copy of `out/renderer/review`.
+2. Look at the same five places in 2D, old and new. Each thing that was better before is a fault of the new one.
+3. `review.mts <room> --against <folder>`: explain every new finding, or repair it. **Numbers can mislead:** walls with a batter are low on purpose, and the estimate of the room's height takes the rocks in `0x12` and `0x79` for walls
+   (48, then 96), so their totals rose from 122 to 220 and 205 while the rooms got better. The pyramid's `0x55`, with the same walls, has 197.
+4. The rule `hole` counts first: no more than before, whatever the total says. The total misleads the other way too: built whole, the dining halls scored better and had lost the glass of their windows.
+5. Only then merge that one room.

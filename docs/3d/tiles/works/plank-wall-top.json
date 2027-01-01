@@ -4,6 +4,7 @@
   "material": "wood",
   "use": "wall top",
   "form": "top",
+  "marks": "ceiling",
   "with": ["works/plank-wall"],
   "biomes": ["cave"],
   "rooms": "30",

@@ -3,7 +3,9 @@
   "biome": "indoor",
   "tags": ["hall","stairs","windows"],
   "walls": [160],
-  "floors": [0],
+  "floors": [0,32],
+  "twin": {"of": "6f", "by": "as is"},
+  "mesh": "castle",
   "widgets": [
     {"what":"long table","at":[[192,240,160,79]]},
     {"what":"chair","at":[[208,222,16,18],[240,222,16,18]]},

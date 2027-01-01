@@ -15,7 +15,7 @@
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { openDecoder } from './decoder.mts';
-import { FOLDER, FORMS, SETS, entries, faults, formsIn, modelFiles, move, paths, read, resolveCodes, say, write, type Entry, type Said, type ThingFile, type Written, saysOf, unmodelled } from './tiles/book.mts';
+import { FOLDER, FORMS, SETS, entries, faults, formsIn, meshes, modelFiles, move, paths, read, resolveCodes, say, write, type Entry, type Said, type ThingFile, type Written, saysOf, unmodelled } from './tiles/book.mts';
 import { CELL, askEditor, scenesOf, words, type Editor, type Fact, type Scene } from './tiles/facts.mts';
 import { draw, packages, pieces, seenAt, told, under, type Piece } from './tiles/sheets.mts';
 
@@ -43,9 +43,12 @@ export function tell(tile: string, e: Entry | undefined, f: Fact | undefined): s
     else {
         out.push(`${tile}  ${e.thing}${e.frameOf ? `, a picture of ${e.frameOf} while it moves` : ''}`, `  ${e.file.says}${e.own.says && e.own.says !== e.file.says ? `: ${e.own.says}` : ''}`,
             `  ${e.is}, ${e.material}, ${e.use}. In 3D: ${formsIn(e.form).map(k => `${k} (${FORMS[k as keyof typeof FORMS]?.says})`).join(', below it ')}${e.looks ? `, looks ${e.looks}` : ''}`);
+        if (e.marks === 'ceiling') out.push('  MARKS THE CEILING: the upper bound of an indoor room. It lies flat on the walls\' top at their full height, never on the floor; its line is the outline of the chamber');
         if (e.file.widget) out.push(`  a piece of: ${e.file.widget}`);
         const m = e.file.mesh;
         if (m?.kind === 'model') out.push(`  HAS A MODEL, use it: ${modelFiles(m).code}, ${modelFiles(m).page}. Poses: ${Object.entries(m.poses).map(([p, r]) => `${p} (${r})`).join(', ')}`);
+        else if (m?.kind === 'slope-wall') out.push(`  HAS A MESH, use it: tools/renderer/rooms/sloped-walls.mts, the ${m.part} of ${m.part === 'front' ? `a wall ${m.high} high, its sides ${m.side} wide` : m.of}, in every room that draws it`);
+        else if (m?.kind === 'built') out.push(`  HAS A MESH, use it: ${m.by}, ${m.as}. Built so in ${m.in}`);
         else if (m) out.push(`  has a mesh in docs/3d/tiles/${e.thing}.json: ${m.kind}`);
         if (e.file.with?.length) out.push(`  goes with: ${e.file.with.join(', ')}`);
         if (e.own.beside?.length) out.push(`  always beside: ${e.own.beside.join(' ')}`);
@@ -148,7 +151,7 @@ function take(name: string, only: boolean): void {
     for (const [n, t] of things) {
         // A thing that is there already gets the new graphics; where the two say different things of the whole, the new ones carry their own words.
         const old = paths().includes(n) ? read(n) : null;
-        if (old) for (const [tile, own] of Object.entries(t.tiles)) old.tiles[tile] = { ...Object.fromEntries((['is', 'material', 'form', 'use', 'looks'] as const).filter(k => t[k] !== undefined && t[k] !== old[k]).map(k => [k, t[k]])), ...own } as typeof own;
+        if (old) for (const [tile, own] of Object.entries(t.tiles)) old.tiles[tile] = { ...Object.fromEntries((['is', 'material', 'form', 'use', 'looks', 'marks'] as const).filter(k => t[k] !== undefined && t[k] !== old[k]).map(k => [k, t[k]])), ...own } as typeof own;
         write(n, counted(old ?? t, facts));
     }
 }
@@ -214,7 +217,7 @@ if (import.meta.main) {
     else if (command === 'move' && rest.length > 1) console.log(`${move(rest.at(-1)!, rest.slice(0, -1))} graphics`);
     else if (command === 'say' && rest.length > 1) { const w = rest.filter(a => a.includes('=')); console.log(`${say(rest.filter(a => !a.includes('=')), Object.fromEntries(w.map(a => [a.slice(0, a.indexOf('=')), a.slice(a.indexOf('=') + 1)])) as Partial<Said>)} graphics`); }
     else if (command === 'sheet' && rest.length) sheet(rest);
-    else if (command === 'index') { writeFileSync(LIST, withTable(readFileSync(LIST, 'utf8'), table())); writeFileSync(INC, canopy(entries())); writeFileSync(SAYS, says(entries())); console.log(`${paths().length} things`); }
+    else if (command === 'index') { writeFileSync(LIST, withTable(readFileSync(LIST, 'utf8'), table())); writeFileSync(join(FOLDER, 'meshes.md'), meshes()); writeFileSync(INC, canopy(entries())); writeFileSync(SAYS, says(entries())); console.log(`${paths().length} things`); }
     else if (command && names.every(n => /^[0-9a-f]{8}$|@/i.test(n))) show(names);
     else { console.error('tiles.mts <hash ...> | <room>@<x>,<y> | find | check | index | renew | say | move | sheet | pack | take (see the head of this file)'); process.exit(2); }
 }

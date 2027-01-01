@@ -4,6 +4,7 @@
   "material": "nothing",
   "use": "void",
   "form": "hole",
+  "marks": "ceiling",
   "with": ["volcano/scaled-cliff"],
   "biomes": ["indoor","cave","volcano"],
   "rooms": "12 35 3b 3c 3e 3f 79",

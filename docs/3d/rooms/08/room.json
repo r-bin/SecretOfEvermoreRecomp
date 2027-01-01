@@ -4,6 +4,7 @@
   "tags": ["water","columns","storeys"],
   "walls": [96,74,44],
   "floors": [0],
+  "twin": {"of": "09", "by": "as is", "unlike": {"tags": "0x09 is a scene, seen only once and without its columns", "walls": "0x09 shows no house"}},
   "widgets": [
     {"what":"column with a ram head","at":[[80,0,32,68],[128,0,32,68],[176,0,32,68],[496,0,32,68],[544,0,32,68],[592,0,32,68],[640,0,32,68]]},
     {"what":"great seated beast","at":[[320,240,64,128]]},

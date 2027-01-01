@@ -4,6 +4,7 @@
   "material": "stone",
   "use": "wall top",
   "form": "top",
+  "marks": "ceiling",
   "with": ["antique/temple-wall"],
   "biomes": ["indoor"],
   "rooms": "23 24 28 29 2a 2d",

@@ -27,7 +27,11 @@ export type Class = (typeof CLASSES)[number];
 export type Form = keyof typeof FORMS;
 /** What is said of a thing holds for each of its graphics, unless that says otherwise. `form`: what one sees in a tile from its top row down, `top wall`: two, joined by a comma. `looks`: which way a
  *  face looks, by the points of the compass (the viewer stands in the south). */
-export type Said = { says: string; is: Class; material: string; form: string; use: string; looks?: string };
+export type Said = { says: string; is: Class; material: string; form: string; use: string; looks?: string; marks?: Marks };
+/** What a drawing tells of the whole room, beyond its own body. `ceiling`: it is used at the upper bound of an indoor room alone: the edge of the black above the walls, and the ledges over doors in it. So it lies flat on
+ *  the walls' top, at their full height, one level for the whole chamber, and its line is the chamber's outline. Never on the floor, never upright (review.mts, `ceiling`). */
+export const MARKS = ['ceiling'] as const;
+export type Marks = (typeof MARKS)[number];
 /** From the map editor, put in by the tool: `no`, its number for the graphic; `game`, what the game does with it; `beside`, what is always drawn next to it.
  *  `clean`: this ground has a painted shade; that graphic is the same ground in full light, and takes its place while there is real light (tools/renderer/rooms/shapes.mts). */
 export type Tile = Partial<Said> & { says: string; clean?: string; no?: number[]; game?: string; beside?: string[] };
@@ -37,7 +41,25 @@ export type SupportMesh = { kind: 'support'; high: number; reach: number; deep: 
 /** `model`: a body of its own, tools/renderer/models/<model>.mts, explained in docs/3d-models/<model>.md. `poses`: in which pose each room that draws it builds it; `not`: rooms that draw a few of its graphics
  *  for something else, and why. A room in neither is a fault (`unmodelled`). */
 export type ModelMesh = { kind: 'model'; model: string; poses: Record<string, string>; not?: Record<string, string> };
-export type Mesh = SupportMesh | ModelMesh;
+/** `slope-wall`: a wall with one cross-section, `side` from its foot to its rim and `high` up, its top level, its drawing going on after `period` dots. The thing with `part` `front` holds the numbers, the others name
+ *  it with `of`: its side faces and its top (tools/renderer/rooms/sloped-walls.mts builds them, in every room that draws them). */
+export type SlopeMesh = { kind: 'slope-wall'; part: 'front'; high: number; side: number; period: number; of?: undefined } | { kind: 'slope-wall'; part: 'side' | 'top'; of: string; high?: undefined; side?: undefined; period?: undefined };
+/** `built`: a program finds the thing by its graphics and builds it, the same body in every room. `by`: that program, `as`: what it makes of it, `in`: the rooms that have it so. The other rooms that draw it still show what the
+ *  general rules make: work to do, listed in docs/3d/tiles/meshes.md. */
+export type BuiltMesh = { kind: 'built'; by: string; as: string; in: string };
+export type Mesh = SupportMesh | ModelMesh | SlopeMesh | BuiltMesh;
+/** Which program makes a thing's body, and in which rooms. */
+export function meshes(folder = FOLDER): string {
+    const row = (p: string): string => {
+        const t = read(p, folder), m = t.mesh!, all = (t.rooms ?? '').split(' ').filter(Boolean), up = (r: string[]): string => r.map(q => q.toUpperCase()).join(' ');
+        const [what, by, done] = m.kind === 'built' ? [m.as, m.by, m.in.split(' ')] : m.kind === 'model' ? ['a model', modelFiles(m).code, Object.values(m.poses).flatMap(r => r.split(' '))]
+            : m.kind === 'slope-wall' ? [m.part === 'front' ? `a wall ${m.high} high, its sides ${m.side} wide` : `the ${m.part} of ${m.of}`, 'tools/renderer/rooms/sloped-walls.mts', null] : [`a support ${m.high} high`, 'tools/renderer/rooms/supports.mts', null];
+        const not = m.kind === 'model' ? Object.keys(m.not ?? {}) : [], left = done ? all.filter(r => !done.includes(r) && !not.includes(r)) : [];
+        return `| [${p}](${p}.json) | ${what} | \`${by}\` | ${done ? up(done) : 'all that draw it'} | ${up(left)} |`;
+    };
+    return `# Which drawing has which body\n\nWritten by \`tools/renderer/tiles.mts index\` from \`mesh\` in each thing's file. **Ask here before you build a shape: what the same graphics draw gets the same body, from the same program, in every room.**\n\n`
+        + `| Drawing | Body | Program | Has it in | Draws it, without that body yet |\n|---|---|---|---|---|\n${paths(folder).filter(p => read(p, folder).mesh).map(row).join('\n')}\n`;
+}
 export const modelFiles = (m: ModelMesh): { code: string; page: string } => ({ code: `tools/renderer/models/${m.model}.mts`, page: `docs/3d-models/${m.model}.md` });
 export type ThingFile = Said & { widget?: string; mesh?: Mesh; with?: string[]; rooms?: string; biomes?: string[]; tiles: Record<string, Tile>; frames?: Record<string, string> };
 export type Entry = Said & { tile: string; thing: string; file: ThingFile; own: Tile; frameOf?: string };
@@ -75,6 +97,7 @@ export function wrong(s: Partial<Said>, whole: boolean): string[] {
     one('is', CLASSES), one('material', MATERIALS), one('use', USES);
     if (s.form === undefined) { if (whole) out.push('no "form"'); } else { const f = formsIn(s.form); if (f.length > 3) out.push('"form": three at most, from the top down'); for (const k of f) if (!(k in FORMS)) out.push(`"form": ${JSON.stringify(k)} is none of ${Object.keys(FORMS).join(', ')}`); }
     if (s.looks !== undefined && !LOOKS.test(s.looks)) out.push(`"looks": ${JSON.stringify(s.looks)} is no point of the compass`);
+    if (s.marks !== undefined && !MARKS.includes(s.marks)) out.push(`"marks": ${JSON.stringify(s.marks)} is none of ${MARKS.join(', ')}`);
     return out;
 }
 
@@ -94,8 +117,8 @@ export function write(thing: string, t: ThingFile, folder = FOLDER): void { cons
 export function entries(folder = FOLDER): Map<string, Entry> {
     const out = new Map<string, Entry>();
     for (const thing of paths(folder)) {
-        const file = read(thing, folder), { says, is, material, form, use, looks } = file;
-        for (const [tile, own] of Object.entries(file.tiles)) out.set(tile, { says, is, material, form, use, ...(looks ? { looks } : {}), ...own, tile, thing, file, own });
+        const file = read(thing, folder), { says, is, material, form, use, looks, marks } = file;
+        for (const [tile, own] of Object.entries(file.tiles)) out.set(tile, { says, is, material, form, use, ...(looks ? { looks } : {}), ...(marks ? { marks } : {}), ...own, tile, thing, file, own });
         for (const [tile, first] of Object.entries(file.frames ?? {})) { const f = out.get(first); if (f) out.set(tile, { ...f, tile, frameOf: first }); }
     }
     return out;
@@ -115,6 +138,12 @@ export function faults(folder = FOLDER): string[] {
         if (t.mesh?.kind === 'model') {
             for (const f of Object.values(modelFiles(t.mesh))) if (!existsSync(join(FOLDER, '../../..', f))) say([`"mesh": there is no ${f}`]);
             if (!Object.keys(t.mesh.poses).length) say(['"mesh": no pose']);
+        } else if (t.mesh?.kind === 'built') {
+            const m = t.mesh, all = (t.rooms ?? '').split(' ');
+            if (!existsSync(join(FOLDER, '../../..', m.by)) || !m.as) say([`"mesh": there is no ${m.by}, or it does not say "as"`]);
+            for (const r of m.in.split(' ')) if (!all.includes(r)) say([`"mesh": room ${r} draws none of it`]);
+        } else if (t.mesh?.kind === 'slope-wall') {
+            if (t.mesh.part === 'front' ? ![t.mesh.high, t.mesh.side, t.mesh.period].every(n => n > 0) : !all.has(t.mesh.of) || read(t.mesh.of, folder).mesh?.kind !== 'slope-wall') say(['"mesh": a front needs high, side and period, its side and its top name it with "of"']);
         } else for (const g of t.mesh?.drawn.flat() ?? []) if (g && !(g in t.tiles)) say([`"mesh": ${g} is not in this file`]);
         for (const [tile, own] of Object.entries(t.tiles)) {
             if (!/^[0-9a-f]{8}$/.test(tile)) say(['no hash of a graphic'], ` ${tile}`);
@@ -160,8 +189,8 @@ export function move(to: string, what: string[], folder = FOLDER): number {
     for (const [thing, tiles] of from) {
         const old = read(thing, folder);
         for (const t of tiles) {
-            const kept = Object.fromEntries((['is', 'material', 'form', 'use', 'looks'] as const).filter(k => old[k] !== undefined && old[k] !== target[k]).map(k => [k, old[k]])), own = { ...kept, ...old.tiles[t] } as Tile;
-            for (const k of ['is', 'material', 'form', 'use', 'looks'] as const) if (own[k] === target[k]) delete own[k];
+            const kept = Object.fromEntries((['is', 'material', 'form', 'use', 'looks', 'marks'] as const).filter(k => old[k] !== undefined && old[k] !== target[k]).map(k => [k, old[k]])), own = { ...kept, ...old.tiles[t] } as Tile;
+            for (const k of ['is', 'material', 'form', 'use', 'looks', 'marks'] as const) if (own[k] === target[k]) delete own[k];
             target.tiles[t] = own, delete old.tiles[t], n++;
             for (const [f, first] of Object.entries(old.frames ?? {})) if (first === t) (target.frames ??= {})[f] = t, delete old.frames![f];
         }

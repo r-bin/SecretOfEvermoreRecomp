@@ -4,6 +4,7 @@
   "material": "plaster",
   "use": "wall top",
   "form": "top",
+  "marks": "ceiling",
   "with": ["keep/timbered-wall"],
   "biomes": ["indoor"],
   "rooms": "0c 7d",

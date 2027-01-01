@@ -10,6 +10,7 @@ A wide maze of brown stone blocks with spiked chains on their rims and torches o
 | | |
 |---|---|
 | Biome | [indoor](../../biomes.md#indoor); maze, columns, water |
+| Walls built by | `tools/renderer/rooms/sloped-walls.mts` |
 | Walls end at | 24, 48, 56, 72 |
 | Floors at | 0, 24 |
 | Widgets | statue on a socket ×7 at 16,208; 16,352; 1832,508; 16,640 …<br>shouting idol on a socket ×11 at 1566,127; 990,399; 670,559; 830,559 …<br>barred gate ×4 (shut, open), in the wall at 400,590; 608,880; 880,880; 1808,1024<br>golden sarcophagus ×4 at 1104,480; 1104,640; 272,816; 384,816 |

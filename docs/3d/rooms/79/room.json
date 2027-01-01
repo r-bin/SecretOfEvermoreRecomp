@@ -2,10 +2,13 @@
   "says": "Sewers: pipes full of green slime",
   "biome": "indoor",
   "tags": ["maze","pipes","water"],
-  "walls": [48],
+  "walls": [24,72,96],
   "floors": [0,-8],
+  "twin": {"of": "12", "by": "mirrored", "unlike": {"tags": "here the pipes are dry, there full of slime", "floors": "the slime lies higher than a dry bed"}},
+  "mesh": "sloped-walls",
   "widgets": [
-    {"what":"chest or crate","at":[[1632,160,32,32],[1696,160,32,32],[960,832,64,32],[256,1184,96,32],[1248,1312,32,32]]}
+    {"what":"chest or crate","at":[[1632,160,32,32],[1696,160,32,32],[960,832,64,32],[256,1184,96,32],[1248,1312,32,32]]},
+    {"what":"plank door under a stone arch","at":[[784,64,64,64]],"states":["shut","open"],"wall":true}
   ],
   "decoration": [
     {"what":"slime down the walls"},

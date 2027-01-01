@@ -43,6 +43,30 @@ export function otherwise(b: { cells: { w: number; h: number } }, cells: Cell[],
     });
 }
 
+/** Drawings that bound an indoor room at the top (`marks: ceiling`): do they lie up there, flat, on the walls' top? One finding a thing, at its largest place. `floor`, `wall`: the room's, as planOf measures them. */
+export function ceilings(b: Body, book: Book, floor: number, wall: number): Finding[] {
+    if (b.outdoors || b.drifts || wall < CELL) return [];
+    const { low } = asDrawn(b), w = b.cells.w, name = (h: number): string => h.toString(16).padStart(8, '0'), wrong = new Map<number, { thing: string; up: number }>(), all = new Map<string, number>();
+    for (let c = 0; c < w * b.cells.h; c++) {
+        const front = b.cells.hash[0][c], e = book.get(name(front === EMPTY ? b.cells.hash[1][c] : front)), x0 = c % w * CELL, y0 = Math.floor(c / w) * CELL;
+        if (e?.marks !== 'ceiling' || e.file.mesh?.kind === 'slope-wall' /* its own description says how high it is */) continue;
+        const up: number[] = [];
+        for (let y = y0 + 2; y < y0 + CELL && y < b.h; y += NODE) for (let x = x0 + 2; x < x0 + CELL && x < b.w; x += NODE) if (!Number.isNaN(low[y * b.w + x])) up.push(low[y * b.w + x]);
+        if (up.length < 4) continue;
+        up.sort((p, q) => p - q), all.set(e.thing, (all.get(e.thing) ?? 0) + 1);
+        const middle = up[up.length >> 1];
+        if (middle < floor + wall * 0.75) wrong.set(c, { thing: e.thing, up: middle });
+    }
+    const told = new Map<string, number[][]>();
+    for (const p of patches(w, b.cells.h, i => wrong.has(i), (i, k) => wrong.get(i)!.thing === wrong.get(k)!.thing)) { const t = wrong.get(p[0])!.thing; told.set(t, [...told.get(t) ?? [], p]); }
+    return [...told].map(([thing, list]) => {
+        list.sort((p, q) => q.length - p.length);
+        const n = list.reduce((s, p) => s + p.length, 0), r = around(list[0], w), up = list[0].map(i => wrong.get(i)!.up).sort((p, q) => p - q)[list[0].length >> 1];
+        return { rule: 'ceiling', at: r, ground: r, size: n * CELL * CELL, from: floor + wall, to: Math.round(up), severity: n >= 4 && n * 4 >= all.get(thing)! ? 'B' : 'C',
+            says: `${n} of ${all.get(thing)} cells of ${thing} mark the room's upper bound, ${floor + wall} high, and lie at ${Math.round(up)}${list.length > 1 ? `; in ${list.length - 1} more places: ${list.slice(1, 6).map(p => around(p, w).slice(0, 2).join(',')).join(' ')}` : ''}` } as Finding;
+    });
+}
+
 /** Where BG2 is leaves of a thicket. */
 export function thickets(b: { cells: Body['cells'] }, book: Book): Leaves {
     const { w, h, hash } = b.cells, is = Uint8Array.from(hash[1], n => { const e = book.get(n.toString(16).padStart(8, '0')); return e && saysOf(e) === 'kSaysLeaves' ? 1 : 0; });

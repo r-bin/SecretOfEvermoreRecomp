@@ -8,6 +8,7 @@
   "with": ["works/sewer-wall","works/sewer-wall-top","works/half-pipe"],
   "biomes": ["indoor"],
   "rooms": "12 55 56 57 58 79",
+  "mesh": {"kind":"slope-wall","part":"side","of":"works/sewer-wall"},
   "tiles": {
     "08251d7d": {"says":"outer half with a slanting joint and a dark gap at the foot; mirrored it is the eastern face","no":[2010],"game":"back layer, shut","beside":["d21252ae","1a7c69ec","da663d9a"]},
     "1a7c69ec": {"says":"outer half, plain; mirrored it is the eastern face","no":[2005],"game":"back layer, shut","beside":["be3a9e80","da663d9a","08251d7d"]},

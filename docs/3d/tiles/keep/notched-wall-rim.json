@@ -4,6 +4,7 @@
   "material": "wood",
   "use": "wall top",
   "form": "top",
+  "marks": "ceiling",
   "with": ["keep/timbered-wall","keep/board-floor"],
   "biomes": ["indoor"],
   "rooms": "63 7d",

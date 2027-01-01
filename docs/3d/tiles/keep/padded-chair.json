@@ -8,6 +8,7 @@
   "with": ["keep/laid-table"],
   "biomes": ["indoor","cave"],
   "rooms": "0e 6f 71 72 74",
+  "mesh": {"kind":"built","by":"tools/renderer/rooms/furnish.mts","as":"a seat 8 high, its back to 24","in":"0e 6f 71 72"},
   "tiles": {
     "26f2d289": {"says":"from behind: lower edge of the back, feet, dark below","no":[1872],"game":"front layer, hides people, cut across","beside":["40d773ad"]},
     "40d773ad": {"says":"from behind: high plain back; it stands before the table","no":[1869],"game":"front layer, hides people, open and shut","beside":["26f2d289","21550278"]},

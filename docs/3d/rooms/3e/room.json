@@ -4,6 +4,7 @@
   "tags": ["cave","several","pipes"],
   "walls": [60],
   "floors": [0,-8],
+  "mesh": "walls",
   "widgets": [
     {"what":"grating","at":[[1200,96,36,64]],"wall":true}
   ],

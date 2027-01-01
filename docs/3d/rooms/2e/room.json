@@ -4,6 +4,7 @@
   "tags": [],
   "walls": [94],
   "floors": [0],
+  "mesh": "walls",
   "widgets": [
     {"what":"gourd","at":[[176,96,32,32],[208,112,32,32]],"states":["full","looted"]},
     {"what":"fire bowl of rock","at":[[68,95,60,45]]}

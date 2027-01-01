@@ -10,6 +10,7 @@ The twin of 0x0D in a castle that is whole: a narrow shaft with stairs that clim
 | | |
 |---|---|
 | Biome | [indoor](../../biomes.md#indoor); several, stairs, storeys, columns |
+| Nearly the same room | [0D](../0d/README.md), mirrored: what is found here holds there; other walls: each measured by itself so far; to be made one when their walls are built by one program; other floors: each measured by itself so far; to be made one when their walls are built by one program |
 | Walls end at | 298, 133 |
 | Floors at | 0, 48, 128 |
 | Widgets | suit of armour ×4 at 176,606; 240,606; 448,606; 512,606<br>great pillar at 304,608<br>statue ×2 at 80,126; 176,126 |

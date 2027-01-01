@@ -10,6 +10,7 @@ Five caves in a row that look nearly alike: a round floor, a fire, hides, bones 
 | | |
 |---|---|
 | Biome | [cave](../../biomes.md#cave); several, maze |
+| Walls built by | `tools/renderer/rooms/walls.mts` |
 | Walls end at | 46 |
 | Floors at | 0 |
 | Widgets | hide on its frame at 416,96 |

@@ -13,7 +13,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-enum { kMaxFaces = 12288, kMaxTall = 2048, kMaxBars = 64 /* the bits of M3dFacesBetween */ };
+enum { kMaxFaces = 12288, kMaxTall = 4096 /* 0x71, seventeen chambers on one map, needs 3100 */, kMaxBars = 64 /* the bits of M3dFacesBetween */ };
 #define kSpan 16.0f              /* no edge is longer: the camera's depth bends a long one */
 
 typedef struct Face { const M3dFaceSaid *said; int x, y, w, h, u, v, end, dx, dy; } Face;      /* the paint's place in the drawing, and in the texture; how many triangles the model has up to its last; a copy (M3dEndlessPlaces): how far it is moved */

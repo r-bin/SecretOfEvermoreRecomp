@@ -4,6 +4,7 @@
   "material": "nothing",
   "use": "void",
   "form": "hole",
+  "marks": "ceiling",
   "with": ["nobilia/brick-wall"],
   "biomes": ["indoor"],
   "rooms": "1e",

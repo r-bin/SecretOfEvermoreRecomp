@@ -1,9 +1,10 @@
 {
-  "says": "The darkness round a castle room with the ragged outer edge of its side walls",
+  "says": "The black top of the walls round a castle room, with the ragged upper edge of its side walls",
   "is": "ground",
   "material": "nothing",
   "use": "void",
   "form": "hole",
+  "marks": "ceiling",
   "with": ["keep/wall-columns","keep/stone-wall"],
   "biomes": ["indoor"],
   "rooms": "0d 0e 0f 11 14 5e 6e 6f 71 72 75 77 78",

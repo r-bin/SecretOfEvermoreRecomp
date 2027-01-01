@@ -10,6 +10,7 @@ A cave full of lava. A huge green machine with a face hangs in its north, arms l
 | | |
 |---|---|
 | Biome | [volcano](../../biomes.md#volcano); cave, boss, pipes, lava |
+| Walls built by | `tools/renderer/rooms/walls.mts` |
 | Walls end at | 72 |
 | Floors at | 24 |
 | Widgets | pipe creature at 112,40 |

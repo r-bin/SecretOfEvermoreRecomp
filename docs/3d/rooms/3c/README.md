@@ -12,6 +12,7 @@ A side wall is a row of columns like the northern wall, each with its front to t
 | | |
 |---|---|
 | Biome | [volcano](../../biomes.md#volcano); cave, several, lava, maze |
+| Walls built by | `tools/renderer/rooms/walls.mts` |
 | Walls end at | 78, 94, 62 |
 | Floors at | 0 |
 | Decoration | cracks<br>bones<br>glow of the lava |

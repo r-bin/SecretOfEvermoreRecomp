@@ -22,6 +22,7 @@ of his body: one node of the room's heights is 48 high there and has no picture,
 | | |
 |---|---|
 | Biome | [town](../../biomes.md#town); water, scene, flat |
+| Nearly the same room | [08](../08/README.md), as is: what is found here holds there; other tags: 0x09 is a scene, seen only once and without its columns; other walls: 0x09 shows no house |
 | Floors at | 0 |
 | Widgets | great seated beast at 208,144 |
 | Decoration | rubble of the pit |

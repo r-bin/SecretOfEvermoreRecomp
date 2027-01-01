@@ -4,6 +4,7 @@
   "tags": ["cave","several","lava","maze"],
   "walls": [78,94,62],
   "floors": [0],
+  "mesh": "walls",
   "widgets": [],
   "decoration": [
     {"what":"cracks"},

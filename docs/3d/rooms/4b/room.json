@@ -4,6 +4,7 @@
   "tags": ["several","water","maze"],
   "walls": [64],
   "floors": [0],
+  "mesh": "walls",
   "widgets": [
     {"what":"clay jar","at":[[912,64,32,32]]}
   ],

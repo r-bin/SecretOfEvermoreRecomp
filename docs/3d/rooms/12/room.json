@@ -1,11 +1,15 @@
 {
-  "says": "Sewers: red pipes over still water",
+  "says": "Sewers: dry red pipes between stone blocks",
   "biome": "indoor",
-  "tags": ["maze","pipes","water"],
-  "walls": [48],
+  "tags": ["maze","pipes"],
+  "walls": [24,72,96],
   "floors": [0,-12],
+  "twin": {"of": "79", "by": "mirrored", "unlike": {"tags": "here the pipes are dry, there full of slime", "floors": "the slime lies higher than a dry bed"}},
+  "mesh": "sloped-walls",
   "widgets": [
-    {"what":"barricade of planks and rubble","at":[[896,320,48,64],[1600,496,48,64],[896,672,48,64],[1168,768,48,64],[1600,944,48,64],[896,1104,48,64]],"states":["whole","broken"]}
+    {"what":"barricade of planks and rubble","at":[[896,320,48,64],[1600,496,48,64],[896,672,48,64],[1168,768,48,64],[1600,944,48,64],[896,1104,48,64],[208,800,48,64],[480,640,48,64]],"states":["whole","broken"]},
+    {"what":"plank door under a stone arch","at":[[944,64,64,64]],"states":["shut","open"],"wall":true},
+    {"what":"chest or crate","at":[[1440,1184,96,32],[768,832,64,32]]}
   ],
   "decoration": [
     {"what":"slime down the walls"}

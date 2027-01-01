@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { BIOMES, RULES, TAGS, judge, questions, rulesOf, type Page } from '../tools/renderer/review/biomes.mts';
 import { PART, type Body, type Wall } from '../tools/renderer/review/body.mts';
 import { bonesOf, closedBy, type Bones } from '../tools/renderer/review/bones.mts';
-import { ROOMS, faults, follows, kinds, pages } from '../tools/renderer/rooms/pages.mts';
+import { ROOMS, faults, follows, kinds, pages, twins } from '../tools/renderer/rooms/pages.mts';
 import { canopy, says, table, withTable } from '../tools/renderer/tiles.mts';
 import * as book from '../tools/renderer/tiles/book.mts';
 import * as library from '../tools/renderer/library.mts';
@@ -25,6 +25,19 @@ test('each says in words what the place is, its shape and what to look out for',
         assert.ok(text.startsWith(`# ${p.room.toUpperCase()}: ${p.says}\n`), `${p.room}: the title is not what room.json says`);
         assert.ok(text.includes('**Shape.**') && text.includes('**Look out for.**'), `${p.room}: shape, look out for`);
     }
+});
+test('nearly equal rooms share biome, tags, walls, floors and program, or say why not', () => {
+    assert.deepEqual(twins(all), []);
+    const room = (r: string, of: string, more: object = {}) => ({ ...all[0], room: r, mesh: undefined, twin: { of, by: 'as is' as const }, ...more }), told = (...l: Parameters<typeof twins>[0]): string[] => twins(l);
+    assert.deepEqual(told(room('01', '02'), room('02', '01')), []);
+    assert.match(told(room('01', '02'), room('02', '03')).join(), /01: its twin 02 does not say so/);
+    assert.match(told(room('01', '02', { walls: [1] }), room('02', '01', { walls: [2] }))[0], /"walls" is not as in its twin/);
+    assert.deepEqual(told(room('01', '02', { walls: [1], twin: { of: '02', by: 'as is', unlike: { walls: 'a storey more' } } }), room('02', '01', { walls: [2] })), []);
+});
+test('the list of bodies is up to date, and drawings of the ceiling lie (node tools/renderer/tiles.mts index)', () => {
+    assert.equal(readFileSync(join(book.FOLDER, 'meshes.md'), 'utf8'), book.meshes());
+    const marks = [...book.entries().values()].filter(e => e.marks === 'ceiling'); assert.ok(marks.length > 60);
+    for (const e of marks) assert.ok(book.formsIn(e.form).some(f => ['top', 'hole', 'round', 'level'].includes(f)), `${e.thing} ${e.tile}: ${e.form}`);
 });
 test('index, facts, tables and the parts in C are up to date (node tools/renderer/rooms/pages.mts)', () => assert.deepEqual(follows(all).filter(([f, s]) => !existsSync(f) || readFileSync(f, 'utf8') !== s).map(([f]) => f), []));
 test('rules are known, and each is asked somewhere', () => {

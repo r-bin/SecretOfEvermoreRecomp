@@ -8,6 +8,7 @@
   "with": ["keep/stone-floor"],
   "biomes": ["indoor"],
   "rooms": "0e 11 6f 78",
+  "mesh": {"kind":"built","by":"tools/renderer/rooms/furnish.mts","as":"a throne, 32 high","in":"0e 6f"},
   "tiles": {
     "255bd125": {"says":"foot of the chair, half of it, floor round it","no":[1953],"game":"front layer, cut across","beside":["da2fd149"]},
     "319bca70": {"says":"pointed end of the pierced back, one half, open above","no":[1865],"game":"front layer, hides people, open and shut","beside":["da2fd149"]},

@@ -4,6 +4,7 @@
   "tags": ["maze","several"],
   "walls": [24,48],
   "floors": [0,24],
+  "mesh": "sloped-walls",
   "widgets": [
     {"what":"gate","at":[[1024,448,32,48],[848,560,32,48],[1024,560,32,48],[1184,560,32,48],[432,496,32,48],[1472,640,32,48]],"states":["shut","open"],"wall":true},
     {"what":"gate that stands free, a torch on each post","at":[[976,676,112,76]]},

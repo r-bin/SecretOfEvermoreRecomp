@@ -9,7 +9,8 @@ The entrance hall. Two flights of stairs climb to a gallery with curtains, a boo
 <!-- facts: written from room.json by tools/renderer/rooms/pages.mts -->
 | | |
 |---|---|
-| Biome | [indoor](../../biomes.md#indoor); hall, stairs, storeys, windows |
+| Biome | [indoor](../../biomes.md#indoor); hall, stairs, storeys, windows, columns |
+| Nearly the same room | [78](../78/README.md), as is: what is found here holds there; other walls: each measured by itself so far; to be made one when their walls are built by one program |
 | Walls end at | 324, 110 |
 | Floors at | 0, 44, 80, 152 |
 | Widgets | curtain ×4 at 48,96; 112,96; 288,96; 352,96<br>bookshelf at 188,96<br>suit of armour at 160,462<br>candlestick at 256,400 |

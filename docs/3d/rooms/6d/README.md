@@ -10,6 +10,7 @@ A round shaft of dark rock above green water. One stands on a rusty grating; a c
 | | |
 |---|---|
 | Biome | [cave](../../biomes.md#cave); boss, water |
+| Walls built by | `tools/renderer/rooms/walls.mts` |
 | Walls end at | 176 |
 | Floors at | 12 |
 | Widgets | creature with a shell at 160,320 |

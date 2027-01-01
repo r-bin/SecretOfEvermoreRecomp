@@ -8,6 +8,7 @@
   "with": ["keep/door-arch"],
   "biomes": ["indoor","town"],
   "rooms": "0d 0f 11 4e 62 6e 71 72 78",
+  "mesh": {"kind":"built","by":"tools/renderer/rooms/furnish.mts","as":"a cloth with folds, before its wall","in":"0f"},
   "tiles": {
     "73b4718b": {"says":"upper half with the bar it hangs from","no":[1820],"game":"front layer, hides people, open and shut, moves","beside":["f99a97fd"]},
     "b8b4e939": {"says":"pointed lower end with the fringe, open below","no":[1829],"game":"front layer, hides people, open and shut, moves","beside":["f99a97fd"]},

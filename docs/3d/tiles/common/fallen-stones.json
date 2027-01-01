@@ -6,6 +6,7 @@
   "form": "ball",
   "biomes": ["town","indoor"],
   "rooms": "03 0d 0e 0f 11 14 23 24 28 29 2a 2c 2d 32 5d 5e 6e 6f 71 72 75",
+  "mesh": {"kind":"built","by":"tools/renderer/rooms/furnish.mts","as":"a little picture that stands","in":"0e 0f"},
   "tiles": {
     "17e0b5cf": {"says":"round cracked lump with splinters around it, one has to walk round it","no":[459],"game":"front layer, shut"},
     "41ad467f": {"says":"loose heap of small grey stones","no":[4112],"game":"front layer, people stand before it, open"},

@@ -4,6 +4,7 @@
   "tags": ["hall","stairs","storeys","windows","columns"],
   "walls": [312,202,238],
   "floors": [0,44,80,152],
+  "twin": {"of": "11", "by": "as is", "unlike": {"walls": "each measured by itself so far; to be made one when their walls are built by one program"}},
   "widgets": [
     {"what":"curtain","at":[[80,94,32,94],[144,94,32,94],[320,94,32,94],[384,94,32,94]]},
     {"what":"bookshelf","at":[[224,96,52,66]]},

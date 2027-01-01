@@ -10,6 +10,7 @@ A long corridor with a red carpet and six fluted pillars. Three chambers lie nor
 | | |
 |---|---|
 | Biome | [indoor](../../biomes.md#indoor); hall, columns, several |
+| Walls built by | `tools/renderer/rooms/castle.mts` |
 | Walls end at | 88 |
 | Floors at | 0 |
 | Widgets | fluted pillar ×6 at 160,288; 288,288; 432,288; 560,288 …<br>suits of armour at 96,238<br>suit of armour at 624,190<br>shelf at 524,60<br>chest at 160,544 |

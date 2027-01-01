@@ -10,6 +10,7 @@ Two rooms on one map. The northern one is a narrow shaft in which stairs climb f
 | | |
 |---|---|
 | Biome | [indoor](../../biomes.md#indoor); several, stairs, storeys, columns |
+| Nearly the same room | [6E](../6e/README.md), mirrored: what is found here holds there; other walls: each measured by itself so far; to be made one when their walls are built by one program; other floors: each measured by itself so far; to be made one when their walls are built by one program |
 | Walls end at | 224, 128, 96 |
 | Floors at | 0, 64, 92, 128 |
 | Widgets | suit of armour ×3 at 112,606; 384,606; 448,606<br>heap of rubble at 208,608<br>great pillar ×2 at 64,672; 480,672 |

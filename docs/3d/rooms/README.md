@@ -26,11 +26,11 @@ What a biome and a tag ask for: [biomes.md](../biomes.md). The room as one pictu
 | [`0B`](0b/README.md) | The palace’s front with two pools | town | water columns bridge | 158 144 240 | 0 16 -8 |
 | [`0C`](0c/README.md) | An inn and a store, two houses on one map | indoor | several windows | 64 | 0 |
 | [`0D`](0d/README.md) | Castle: a stair shaft and a ruined hall | indoor | several stairs storeys columns | 224 128 96 | 0 64 92 128 |
-| [`0E`](0e/README.md) | Castle: the dining hall | indoor | hall stairs windows | 160 | 0 |
+| [`0E`](0e/README.md) | Castle: the dining hall | indoor | hall stairs windows | 160 | 0 32 |
 | [`0F`](0f/README.md) | Castle: a corridor with six pillars and its chambers | indoor | hall columns several | 88 | 0 |
 | [`10`](10/README.md) | Castle: the council hall | indoor | hall windows scene | 158 175 | 0 |
-| [`11`](11/README.md) | Castle: the entrance hall on four levels | indoor | hall stairs storeys windows | 324 110 | 0 44 80 152 |
-| [`12`](12/README.md) | Sewers: red pipes over still water | indoor | maze pipes water | 48 | 0 -12 |
+| [`11`](11/README.md) | Castle: the entrance hall on four levels | indoor | hall stairs storeys windows columns | 324 110 | 0 44 80 152 |
+| [`12`](12/README.md) | Sewers: dry red pipes between stone blocks | indoor | maze pipes | 24 72 96 | 0 -12 |
 | [`13`](13/README.md) | A clearing before the sewers | forest | cliffs stairs pipes night storeys | 46 130 | 0 48 |
 | [`14`](14/README.md) | A workshop above the roofs | indoor | hall stairs storeys pipes machines windows | 230 196 | 52 88 |
 | [`15`](15/README.md) | The makers’ test map | test | flat |  | 0 |
@@ -123,7 +123,7 @@ What a biome and a tag ask for: [biomes.md](../biomes.md). The room as one pictu
 | [`6C`](6c/README.md) | A garden with a well | garden | canopy water | 22 63 | 0 |
 | [`6D`](6d/README.md) | The bottom of the well | cave | boss water | 176 | 12 |
 | [`6E`](6e/README.md) | The bright castle: stair shaft and hall | indoor | several stairs storeys columns | 298 133 | 0 48 128 |
-| [`6F`](6f/README.md) | The same castle hall in the dark | indoor | several stairs storeys columns dark | 298 133 | 0 48 128 |
+| [`6F`](6f/README.md) | The bright castle: the dining hall | indoor | hall stairs windows | 160 | 0 32 |
 | [`70`](70/README.md) | A bridge between two castles | town | bridge storeys pit | 46 72 104 | 0 -144 |
 | [`71`](71/README.md) | The bright castle: corridors and seventeen chambers | indoor | several maze columns stairs | 138 128 202 | 28 |
 | [`72`](72/README.md) | The bright castle: two galleries | indoor | several hall columns windows | 178 160 | 0 12 20 |
@@ -133,7 +133,7 @@ What a biome and a tag ask for: [biomes.md](../biomes.md). The room as one pictu
 | [`76`](76/README.md) | A castle garden on a cliff | garden | canopy cliffs | 96 80 124 | 0 |
 | [`77`](77/README.md) | A theatre | indoor | hall stairs columns dark | 112 56 | 0 48 |
 | [`78`](78/README.md) | The bright castle: the entrance hall | indoor | hall stairs storeys windows columns | 312 202 238 | 0 44 80 152 |
-| [`79`](79/README.md) | Sewers: pipes full of green slime | indoor | maze pipes water | 48 | 0 -8 |
+| [`79`](79/README.md) | Sewers: pipes full of green slime | indoor | maze pipes water | 24 72 96 | 0 -8 |
 | [`7A`](7a/README.md) | A rock ledge in the dark | cave | cliffs storeys pipes night | 98 26 56 | 0 8 20 28 |
 | [`7B`](7b/README.md) | A town street on two levels | town | stairs storeys | 66 128 | 0 68 |
 | [`7C`](7c/README.md) | The town below the castle | town | stairs storeys | 300 160 198 | 24 92 156 |

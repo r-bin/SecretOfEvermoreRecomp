@@ -1,9 +1,10 @@
 {
   "says": "Castle: the entrance hall on four levels",
   "biome": "indoor",
-  "tags": ["hall","stairs","storeys","windows"],
+  "tags": ["hall","stairs","storeys","windows","columns"],
   "walls": [324,110],
   "floors": [0,44,80,152],
+  "twin": {"of": "78", "by": "as is", "unlike": {"walls": "each measured by itself so far; to be made one when their walls are built by one program"}},
   "widgets": [
     {"what":"curtain","at":[[48,96,32,88],[112,96,32,88],[288,96,32,88],[352,96,32,88]]},
     {"what":"bookshelf","at":[[188,96,56,48]]},

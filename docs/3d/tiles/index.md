@@ -321,7 +321,7 @@ Every thing of this folder, set by set. What the columns mean: [README.md](READM
 | [coloured-window](keep/coloured-window.json) | Tall window of small coloured panes in stone tracery: a round light above, two pointed ones below | ground, glass, window | opening | 5 |
 | [creature-in-crate](keep/creature-in-crate.json) | A small dark creature with two white eyes and a wide pink grin that looks out of a wooden crate, shown on a stage | sprite, flesh, animal | card | 4 |
 | [curtain](keep/curtain.json) | Heavy red curtain in long folds, gathered at the side of a hall or a stage | decoration, cloth, ornament | card | 13 |
-| [dark-rim](keep/dark-rim.json) | The darkness round a castle room with the ragged outer edge of its side walls | ground, nothing, void | hole | 3 |
+| [dark-rim](keep/dark-rim.json) | The black top of the walls round a castle room, with the ragged upper edge of its side walls | ground, nothing, void | hole | 3 |
 | [dinner-guests](keep/dinner-guests.json) | People who sit at a long table for a meal, painted: one with a yellow padded hat and a blue hood, a bald old man with a white beard; the near ones are seen from behind, only their hats | sprite, cloth, person | card | 9 |
 | [door-arch](keep/door-arch.json) | Round arch of wedge stones with a keystone over a doorway of the castle; whoever goes through is hidden by its upper half | canopy, stone, door | hang | 6 |
 | [figure-window](keep/figure-window.json) | A very tall window of the council hall, bright patterned glass with large figures of monsters in it | ground, glass, window | opening | 18 |
@@ -351,7 +351,7 @@ Every thing of this folder, set by set. What the columns mean: [README.md](READM
 | [rubble](keep/rubble.json) | Heap of broken grey masonry on a castle floor, as high as a man, with single lumps lying round it | fixture, stone, rubble | ball | 9 |
 | [shop-counter](keep/shop-counter.json) | A long counter of grey wood in a shop or inn, nobody gets behind it | decoration, wood, furniture | top | 4 |
 | [shopkeeper](keep/shopkeeper.json) | A bearded man with a green cap and a white shirt who stands behind the counter, painted | sprite, cloth, person | card | 3 |
-| [side-door](keep/side-door.json) | A doorway in a side wall seen edge on: only its pale outline on the darkness outside the room | ground, stone, door | opening, looks w | 3 |
+| [side-door](keep/side-door.json) | The ledge over a doorway in a side wall, seen from above: a pale outline on the black of the wall’s top. It lies flat up there, over the middle of its door | ground, stone, door | top, looks w | 3 |
 | [south-door](keep/south-door.json) | A doorway in the southern wall, seen from inside the room: the pale edge of the floor steps down, the round head of the arch rises before it, darkness below; who goes out vanishes beneath it | canopy, stone, door | hang | 2 |
 | [spear-gate](keep/spear-gate.json) | A gate of thin upright iron bars with spear points, held by crossbars, in an arch of a castle's wall | fixture, metal, door | lattice | 5 |
 | [stage-monster](keep/stage-monster.json) | The head of a huge monster as scenery on a stage, four tiles wide and four high: a bald grey skull, green eyes, a gaping jaw with tusks, claws and horns spread at both sides; mirrored in the middle | decoration, bone, scenery | card | 10 |

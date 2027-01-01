@@ -8,6 +8,7 @@
   "with": ["keep/laid-table","keep/plank-table"],
   "biomes": ["indoor"],
   "rooms": "0e 0f 6f 71 7d",
+  "mesh": {"kind":"built","by":"tools/renderer/rooms/furnish.mts","as":"a little picture that stands on the table","in":"0e 0f 6f 71"},
   "tiles": {
     "059a5d28": {"says":"dish with red fruit, grapes and yellow ones","no":[6553],"game":"front layer, shut","beside":["618362a1"]},
     "618362a1": {"says":"green bottle half full, a blue mug, open behind","material":"glass","use":"container","form":"round","no":[1874],"game":"front layer, shut","beside":["a88d6298","059a5d28","b8661e9e"]},

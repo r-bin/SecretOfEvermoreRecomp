@@ -10,6 +10,7 @@ The same mansion as in 0x02, fallen into ruin: broken panes, plaster that has co
 | | |
 |---|---|
 | Biome | [town](../../biomes.md#town); stairs, garden |
+| Nearly the same room | [02](../02/README.md), as is: what is found here holds there; other tags: one scene is at night; other walls: the gable was measured with and without its ornament |
 | Walls end at | 506, 350 |
 | Floors at | 0, 64 |
 | Widgets | winged stone figures between the windows<br>cage of glowing globes<br>garden gate (shut, open) |

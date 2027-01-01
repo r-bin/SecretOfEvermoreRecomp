@@ -8,6 +8,7 @@
   "with": ["keep/padded-chair","keep/stone-chair","common/food-and-drink","keep/dinner-guests"],
   "biomes": ["indoor"],
   "rooms": "0e 6f 71",
+  "mesh": {"kind":"built","by":"tools/renderer/rooms/furnish.mts","as":"a table 16 high under its cloth","in":"6f 71"},
   "tiles": {
     "21550278": {"says":"a place laid at the near side: dish, knife, fork, goblet","no":[6550],"game":"both layers, open and shut","beside":["3155e2ab","40d773ad","cb0368e3"]},
     "3155e2ab": {"says":"plain cloth, inside","no":[6551],"game":"both layers, shut","beside":["21550278","cb0368e3","a7ec8b8a"]},

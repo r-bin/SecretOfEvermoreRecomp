@@ -10,6 +10,7 @@ A maze like that of 0x55. Six pairs of long-necked stone beasts, each before a b
 | | |
 |---|---|
 | Biome | [indoor](../../biomes.md#indoor); maze, columns |
+| Walls built by | `tools/renderer/rooms/sloped-walls.mts` |
 | Walls end at | 24, 48, 56, 72 |
 | Floors at | 0, 24 |
 | Widgets | pair of long-necked beasts before a block of wall ×6 at 200,579; 424,579; 200,675; 424,675 …<br>shouting idol on a socket ×5 at 830,47; 1000,143; 1070,143; 1256,143 …<br>golden sarcophagus at 880,112<br>gate ×2 (walled up, open), in the wall at 624,288; 480,160 |

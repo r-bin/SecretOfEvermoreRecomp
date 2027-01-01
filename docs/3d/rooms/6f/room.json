@@ -1,17 +1,20 @@
 {
-  "says": "The same castle hall in the dark",
+  "says": "The bright castle: the dining hall",
   "biome": "indoor",
-  "tags": ["several","stairs","storeys","columns","dark"],
-  "walls": [298,133],
-  "floors": [0,48,128],
+  "tags": ["hall", "stairs", "windows"],
+  "walls": [160],
+  "floors": [0, 32],
+  "mesh": "castle",
+  "twin": {"of": "0e", "by": "as is"},
   "widgets": [
-    {"what":"suit of armour","at":[[176,606,32,50],[240,606,32,50],[448,606,32,50],[512,606,32,50]]},
-    {"what":"great pillar","at":[[304,608,112,192]]},
-    {"what":"statue","at":[[80,126,32,50],[176,126,32,50]]}
+    {"what":"long table","at":[[160,240,160,79]]},
+    {"what":"chair","at":[[176,222,16,18],[208,222,16,18],[256,222,16,18],[288,222,16,18]]},
+    {"what":"curtain","at":[[112,16,52,197],[320,16,48,160]],"wall":true},
+    {"what":"candlestick","at":[[112,256,16,48],[352,256,16,48]]},
+    {"what":"chest","at":[[400,96,32,32]]}
   ],
   "decoration": [
     {"what":"red carpet"},
-    {"what":"flags"},
-    {"what":"torches"}
+    {"what":"coloured light of the windows"}
   ]
 }

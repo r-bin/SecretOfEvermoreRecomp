@@ -4,6 +4,7 @@
   "material": "rock",
   "use": "wall top",
   "form": "top",
+  "marks": "ceiling",
   "with": ["cave/rock-wall","common/grey-gravel"],
   "biomes": ["cave"],
   "rooms": "30",

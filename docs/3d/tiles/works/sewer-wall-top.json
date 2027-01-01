@@ -4,9 +4,11 @@
   "material": "stone",
   "use": "wall top",
   "form": "top",
+  "marks": "ceiling",
   "with": ["works/sewer-wall","works/sewer-wall-side"],
   "biomes": ["indoor"],
   "rooms": "05 07 12 1c 21 2f 4f 55 68 79",
+  "mesh": {"kind":"slope-wall","part":"top","of":"works/sewer-wall"},
   "tiles": {
     "05c58e95": {"says":"narrow top, plain","no":[2029],"game":"both layers, over people, open and shut","beside":["a5f4413d"]},
     "1cff4265": {"says":"top, faint speckles at one side","no":[2012],"game":"both layers, hides people here and there, shut"},

@@ -10,6 +10,7 @@ Four caves of brown rock where green pipes come out of the wall, cross the floor
 | | |
 |---|---|
 | Biome | [volcano](../../biomes.md#volcano); cave, several, pipes |
+| Walls built by | `tools/renderer/rooms/walls.mts` |
 | Walls end at | 60 |
 | Floors at | 0, -8 |
 | Widgets | grating, in the wall at 1200,96 |

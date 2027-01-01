@@ -4,6 +4,7 @@
   "tags": ["hall","columns","several"],
   "walls": [88],
   "floors": [0],
+  "mesh": "castle",
   "widgets": [
     {"what":"fluted pillar","at":[[160,288,32,104],[288,288,32,104],[432,288,32,104],[560,288,32,104],[688,288,32,104],[816,288,32,104]]},
     {"what":"suits of armour","at":[[96,238,64,50]]},

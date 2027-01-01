@@ -8,6 +8,7 @@
   "with": ["keep/plank-table"],
   "biomes": ["indoor"],
   "rooms": "0f 14 63 71 77 7d",
+  "mesh": {"kind":"built","by":"tools/renderer/rooms/furnish.mts","as":"a seat 8 high, its back to 24","in":"0f 71"},
   "tiles": {
     "0f62d025": {"says":"from the front: high back, two posts with knobs and two boards between them","form":"card","no":[1912],"game":"front layer, open and shut","beside":["81745101"]},
     "12363304": {"says":"from the side: post of the back with its knobs, the seat's rim along the bottom, open behind","form":"card","no":[1913],"game":"front layer, open and shut","beside":["421708d0"]},

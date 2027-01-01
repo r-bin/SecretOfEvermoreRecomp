@@ -4,6 +4,7 @@
   "tags": ["several","maze"],
   "walls": [46],
   "floors": [0],
+  "mesh": "walls",
   "widgets": [
     {"what":"hide on its frame","at":[[416,96,144,16]]}
   ],

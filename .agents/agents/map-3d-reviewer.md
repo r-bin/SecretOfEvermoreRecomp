@@ -39,7 +39,7 @@ One map, in this order. Write your answer to each question down before you go on
    `look <room@x,y ...> --decoration hidden --widgets hidden`: plain ground where each thing stood. Then with `marked`: is all that is purple decoration, all that is orange a widget? A piece of a wall or of stairs is neither.
    Is anything flat that nobody walks on? Say what it is and how thick it should be.
 8. **Shadows.** Under `SOE_MAPS3D_LIGHT=dramatic` lead every shadow back to what throws it. One without a body, a body without one, a square or a bar on open ground: faults.
-9. **Known drawings.** What each drawing is stands in `docs/3d/tiles/` (`tile` and `form` findings; `tools/renderer/review/forms.json`): a wall there is a wall here, a half pipe is round. Body and words disagree: look (`tiles.mts sheet <thing>`), and say which is wrong.
+9. **Known drawings.** What each drawing is stands in `docs/3d/tiles/` (`tile` and `form` findings; `tools/renderer/review/forms.json`): a wall there is a wall here, a half pipe is round. The same drawing has the same mesh as in other rooms (`docs/3d/tiles/meshes.md`), the room is like its twin (`room.json`), and what marks the ceiling lies there (`ceiling`). A candlestick or armour cut off as in 2D is a fault: here it has feet. Body and words disagree: look (`tiles.mts sheet <thing>`), and say which is wrong.
 
 **Verdict:** `works` only if no A is left, no B you cannot defend, and the eight sides would tell a stranger what the place is. In doubt it does not work. Do not lower a fault because it is hard to repair.
 

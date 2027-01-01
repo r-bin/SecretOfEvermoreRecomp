@@ -32,10 +32,27 @@ export function faults(p: Page): string[] {
     return out;
 }
 
+/** Rooms that are nearly the same share what is said of them, or say why not. */
+export function twins(all: Page[]): string[] {
+    const out: string[] = [], by = new Map(all.map(p => [p.room, p]));
+    for (const p of all) {
+        if (p.mesh && !existsSync(join(import.meta.dirname, `${p.mesh}.mts`))) out.push(`${p.room}: there is no program ${p.mesh}`);
+        if (!p.twin) continue;
+        const q = by.get(p.twin.of);
+        if (!q || q.twin?.of !== p.room || q.twin.by !== p.twin.by) { out.push(`${p.room}: its twin ${p.twin.of} does not say so`); continue; }
+        for (const k of ['biome', 'tags', 'walls', 'floors', 'mesh'] as const) {
+            const same = JSON.stringify(k === 'tags' ? [...p.tags].sort() : p[k]) === JSON.stringify(k === 'tags' ? [...q.tags].sort() : q[k]), why = p.twin.unlike?.[k] ?? q.twin.unlike?.[k];
+            if (!same && !why) out.push(`${p.room}: "${k}" is not as in its twin ${q.room}: make them one, or say why under "unlike"`);
+            if (same && p.twin.unlike?.[k]) out.push(`${p.room}: "unlike" ${k}, and it is the same as in ${q.room}`);
+        }
+    }
+    return out;
+}
+
 const place = (r: number[]): string => r.slice(0, 2).join(','), some = (t: Placed): string => `${t.what}${(t.at?.length ?? 0) > 1 ? ` ×${t.at!.length}` : ''}${t.states ? ` (${t.states.join(', ')})` : ''}${t.wall ? ', in the wall' : ''}${t.at ? ` at ${t.at.slice(0, 4).map(place).join('; ')}${t.at.length > 4 ? ' …' : ''}` : ''}`;
 export function facts(p: Page): string {
     const row = (a: string, b: string): string => b ? `| ${a} | ${b} |\n` : '';
-    return `${FROM}\n| | |\n|---|---|\n${row('Biome', `[${p.biome}](../../biomes.md#${p.biome})${p.tags.length ? `; ${p.tags.join(', ')}` : ''}`)}${row('Walls end at', p.walls.join(', '))}${row('Floors at', p.floors.join(', '))}${row('Widgets', p.widgets.map(some).join('<br>'))}${row('Decoration', p.decoration.map(some).join('<br>'))}`
+    return `${FROM}\n| | |\n|---|---|\n${row('Biome', `[${p.biome}](../../biomes.md#${p.biome})${p.tags.length ? `; ${p.tags.join(', ')}` : ''}`)}${row('Nearly the same room', p.twin ? `[${p.twin.of.toUpperCase()}](../${p.twin.of}/README.md), ${p.twin.by}: what is found here holds there${Object.entries(p.twin.unlike ?? {}).map(([k, why]) => `; other ${k}: ${why}`).join('')}` : '')}${row('Walls built by', p.mesh ? `\`tools/renderer/rooms/${p.mesh}.mts\`` : '')}${row('Walls end at', p.walls.join(', '))}${row('Floors at', p.floors.join(', '))}${row('Widgets', p.widgets.map(some).join('<br>'))}${row('Decoration', p.decoration.map(some).join('<br>'))}`
         + `${row('Parts said by hand', (p.parts ?? []).map(q => `${q.is}${q.at ? '' : ' except what is named'}: ${q.why}`).join('<br>'))}${row('Not held to', (p.except ?? []).map(e => `*${e.rule}*: ${e.why}`).join('<br>'))}${TO}`;
 }
 export function readme(old: string, p: Page): string {
@@ -105,7 +122,7 @@ export function follows(all = pages()): [string, string][] {
 }
 
 function main(argv: string[]): void {
-    const all = pages(), wrong = all.flatMap(p => faults(p).map(f => `${p.room}: ${f}`)), old = follows(all).filter(([f, s]) => !existsSync(f) || readFileSync(f, 'utf8') !== s);
+    const all = pages(), wrong = [...all.flatMap(p => faults(p).map(f => `${p.room}: ${f}`)), ...twins(all)], old = follows(all).filter(([f, s]) => !existsSync(f) || readFileSync(f, 'utf8') !== s);
     for (const w of wrong) console.error(w);
     if (argv.includes('--check')) { for (const [f] of old) console.error(`out of date: ${f}`); process.exitCode = wrong.length || old.length ? 1 : 0; return; }
     if (wrong.length) { process.exitCode = 1; return; }

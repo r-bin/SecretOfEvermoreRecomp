@@ -6,6 +6,7 @@ and used in every room that draws it. This folder has a page for each, and below
 | Model | What | Code | Used in |
 |---|---|---|---|
 | [stone-dog](stone-dog.md) | The great stone dog of Nobilia, a greyhound that lies as a sphinx does | `tools/renderer/models/stone-dog.mts` | `0x08` `0x09` `0x36`, the world map |
+| [furniture](furniture.md) | Bookcase, table, chair, throne, crate, barrel, banner; small things that stand up as little pictures | `tools/renderer/models/furniture.mts` | [meshes.md](../3d/tiles/meshes.md) says where, and where not yet |
 
 **You found a thing that may have a model?** Ask its tiles: `node tools/renderer/tiles.mts <room>@<x>,<y>` prints *HAS A MODEL* with the code, the page and the poses. `tiles.mts check` finds a room that draws such a
 thing and does not say it builds the model.

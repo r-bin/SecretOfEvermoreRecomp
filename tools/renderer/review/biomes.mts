@@ -9,6 +9,8 @@ export type Page = {
     room: string; says: string; biome: string; tags: string[];
     /** Where its walls end, and the floors one walks on: heights above the room's zero. */
     walls: number[]; floors: number[]; widgets: Placed[]; decoration: Placed[];
+    /** The program that builds its walls (tools/renderer/rooms/<mesh>.mts), and the room that is nearly the same: both have the same biome, tags, walls, floors and program. `unlike`: what differs all the same, and why. */
+    mesh?: string; twin?: { of: string; by: 'mirrored' | 'as is'; unlike?: Partial<Record<'biome' | 'tags' | 'walls' | 'floors' | 'mesh', string>> };
     /** Where the mod takes a piece of the room for the wrong part, and rules this room is not held to. */
     parts?: { is: 'bone' | 'decoration' | 'widget' | 'roof'; at?: Rect[]; why: string }[]; except?: { rule: string; why: string }[];
 };

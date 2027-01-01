@@ -20,6 +20,7 @@ Per room:
    right: 5 to 30 shapes for most rooms, outlines within 4 pixels, no detail under 8. Edges that meet share their coordinates.
    **Indoors, model a hollow box:** all four walls are equally high. The strip of 16 to 32 rows south of the floor is the *top* of the southern wall seen from above, no low front: give that wall the northern one's height, with `lift`.
    **Ask before you guess:** `node tools/renderer/tiles.mts <room>@<x>,<y>,<w>,<h>` says of each drawing whether it is an upright wall, a raised top, a half pipe, a bank (`docs/3d/tiles/`); `tunnels.mts <room>` who walks over whom;
+   *HAS A MESH* or *HAS A MODEL* there: use that program, never draw the shape again (`docs/3d/tiles/meshes.md`); `rooms/kin.mts <room>` finds the twin whose description you take over. *MARKS THE CEILING*: level, as high as the walls end.
    `objects.mts <room>` which walls and bridges can go. What an object takes away is a thing or a tile, never a `wall` of yours alone, and the ground behind it is described, too.
    **A way under something** (door, arch, bridge, hidden passage) keeps its floor: say it first as `floor` with `stand`, on one level through to the other side, and only then the thing over it.
    Ask of every upright thing: can someone stand behind it? Then `lift`. Has it a depth (podium, house, gatehouse)? Then `deep` with `lid` or `ridge`.

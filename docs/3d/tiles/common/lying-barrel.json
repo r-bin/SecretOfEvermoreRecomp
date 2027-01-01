@@ -8,6 +8,7 @@
   "with": ["common/barrel","common/crate"],
   "biomes": ["indoor","cave","coast","town"],
   "rooms": "30 32 47 60 68 6f 71 72 74 77 7b 7c 7d",
+  "mesh": {"kind":"built","by":"tools/renderer/rooms/furnish.mts","as":"a barrel on its side, single or piled","in":"60 71 72"},
   "tiles": {
     "29746ba3": {"says":"lowest row of a pile: round end of the outer barrel","no":[3865],"game":"both layers, shut","beside":["395c3b1f","3ed2a83e"]},
     "395c3b1f": {"says":"side of a pile: rounded barrel, open beside it","no":[3863],"game":"front layer, open and shut","beside":["29746ba3","7cfcadc9"]},

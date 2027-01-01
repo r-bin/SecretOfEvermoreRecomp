@@ -1,14 +1,16 @@
 {
-  "says": "A doorway in a side wall seen edge on: only its pale outline on the darkness outside the room",
+  "says": "The ledge over a doorway in a side wall, seen from above: a pale outline on the black of the wall’s top. It lies flat up there, over the middle of its door",
   "is": "ground",
   "material": "stone",
   "use": "door",
-  "form": "opening",
+  "form": "top",
+  "marks": "ceiling",
   "widget": "side door",
   "looks": "w",
   "with": ["keep/dark-rim"],
   "biomes": ["indoor"],
   "rooms": "0d 0e 0f 11 14 5e 60 6e 6f 71 72 77 78",
+  "mesh": {"kind":"built","by":"tools/renderer/rooms/furnish.mts","as":"the ledge flat on the black top of the walls, over the middle of its door","in":"0e 0f 6f 71 72"},
   "tiles": {
     "7f703860": {"says":"lower end of the outline","no":[1803],"game":"front layer, hides people, open and shut","beside":["97843c90"]},
     "97843c90": {"says":"middle of the outline, two upright lines","no":[1798],"game":"front layer, hides people, open and shut","beside":["bba604d0","7f703860"]},

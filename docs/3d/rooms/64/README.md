@@ -10,6 +10,7 @@ A cave of dark rock with a paved floor. A round carved plate lies in the middle,
 | | |
 |---|---|
 | Biome | [cave](../../biomes.md#cave); boss, columns |
+| Walls built by | `tools/renderer/rooms/walls.mts` |
 | Walls end at | 96 |
 | Floors at | 0 |
 | Widgets | small pyramid ×4 at 81,130; 241,130; 97,162; 225,162<br>column ×2 at 144,104; 192,104<br>green pot at 272,158 |

@@ -9,7 +9,7 @@ import { above, camera, drawn, see, type Seen } from './see.mts';
 export type Rect = [number, number, number, number];
 /** `at`: x, y, wide, high in the room's own picture. `ground`: the same on the ground. `stand`: where one sees it best. `size`: ground dots it covers, or dots of a picture. */
 export type Finding = { rule: Rule; at: Rect; ground: Rect; stand?: [number, number]; size: number; from: number; to: number; says: string; severity: 'A' | 'B' | 'C' };
-export type Rule = 'crooked' | 'lean' | 'middle' | 'flat' | 'card' | 'floor' | 'float' | 'smear' | 'hole' | 'gone' | 'covered' | 'shadow' | 'unlit' | 'south' | 'way' | 'form' | 'tile' | 'canopy' | 'part' | 'border' | 'bare' | 'tunnel' | 'object' | 'ravine';
+export type Rule = 'crooked' | 'lean' | 'middle' | 'flat' | 'card' | 'floor' | 'float' | 'smear' | 'hole' | 'gone' | 'covered' | 'shadow' | 'unlit' | 'south' | 'way' | 'form' | 'tile' | 'canopy' | 'part' | 'border' | 'bare' | 'tunnel' | 'object' | 'ravine' | 'ceiling';
 
 const WALL = 40, SPOT = 16;
 

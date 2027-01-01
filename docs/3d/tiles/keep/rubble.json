@@ -8,6 +8,7 @@
   "with": ["keep/stone-floor"],
   "biomes": ["indoor","town","jungle"],
   "rooms": "03 0d 0e 0f 11 14 24 27 28 29 2a 2c 2d 5d 5e 6e 6f 71 72 74 75",
+  "mesh": {"kind":"built","by":"tools/renderer/rooms/furnish.mts","as":"a mound, each dot where it is drawn","in":"0e 0f"},
   "tiles": {
     "3a28eb5e": {"says":"inside of the heap, dark lumps close together","no":[1807],"game":"back layer, open and shut","beside":["cc339718"]},
     "5c730f72": {"says":"a single broken lump, also lying alone","is":"decoration","no":[462],"game":"front layer, open and shut"},

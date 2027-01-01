@@ -7,6 +7,7 @@
   "with": ["works/sewer-wall-top","works/sewer-wall-side","works/slime-spout","works/half-pipe"],
   "biomes": ["indoor"],
   "rooms": "12 55 56 57 58 79",
+  "mesh": {"kind":"slope-wall","part":"front","high":24,"side":24,"period":48},
   "tiles": {
     "0458eecb": {"says":"upper course, its last block cut off by the slanting joint of the side face","no":[1993],"game":"back layer, shut","beside":["3b7428b3","e58bd899","db8cfd4b"]},
     "10985863": {"says":"upper course, a block that ends in a dark edge beside a walled-up gate","no":[5583],"game":"back layer, shut","beside":["d34b13cb"]},

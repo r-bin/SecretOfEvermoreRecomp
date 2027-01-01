@@ -12,6 +12,7 @@ The sides of a ridge that nobody painted are upright and of dark rock, not of th
 | | |
 |---|---|
 | Biome | [volcano](../../biomes.md#volcano); lava, cliffs, stairs, storeys |
+| Walls built by | `tools/renderer/rooms/walls.mts` |
 | Walls end at | 112, 48 |
 | Floors at | 0, 48 |
 | Widgets | gourd (full, looted) at 652,464 |

@@ -7,6 +7,7 @@
   "widget": "candlestick",
   "biomes": ["indoor"],
   "rooms": "0e 0f 10 11 14 60 6f 71 72 77 78 7d",
+  "mesh": {"kind":"built","by":"tools/renderer/rooms/furnish.mts","as":"an upright cut-out; the foot a southern wall hides comes from a whole one in the room","in":"0e 6f"},
   "tiles": {
     "58aaf5ce": {"says":"four burning candles on their arms, second kind","no":[1899],"game":"front layer, hides people, open and shut, moves","beside":["a3deae24"]},
     "7d798577": {"says":"end of the rod and the round foot on the floor","no":[1880],"game":"front layer, shut","beside":["a3deae24"]},

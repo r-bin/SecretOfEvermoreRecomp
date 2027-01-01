@@ -10,6 +10,7 @@ A round cave with a floor of sand. A stone face with an open mouth is set into t
 | | |
 |---|---|
 | Biome | [cave](../../biomes.md#cave) |
+| Walls built by | `tools/renderer/rooms/walls.mts` |
 | Walls end at | 94 |
 | Floors at | 0 |
 | Widgets | gourd ×2 (full, looted) at 176,96; 208,112<br>fire bowl of rock at 68,95 |

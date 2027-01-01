@@ -568,6 +568,17 @@ Found during Wave 3 of the 127-room walk audit (`2026-12-28`).
 - **Proof:** the rule `tile`, "here it stands upright"; `review.mts show 54 135,85,80,50`, `review.mts show 68 20,0,80,50`
 - **Likely cause:** nobody gets there, so the wall's rule runs over it: the graphic says that it is level
 
+### 178. The sewers after their new walls: what is left  (B)
+- **Where:** `0x12` 976,290 and `0x79` 368,290 (stand at 1642,398 and 150,398 for the same at the map's edge): a dark slit where a pipe goes on behind a stump of rock. `0x79` 479,85: a small gap beside a column. Headroom in the hidden ways 45 to 47 %. `0x12` 166,946: the Boy's head shows over the wall
+- **2D shows / 3D shows:** the pipe ends at the rock / a black gap between the pipe's open end and the rock
+- **Proof:** `review.mts 12 79`: rules `hole`, `tunnel`
+- **Likely cause:** the pipe's end cap in `src/soe_maps3d_gutter.c` (`End`); the way's depth (`HIDDEN` in `tools/renderer/rooms/sewers.mts`)
+
+### 179. The bright dining hall with its depth turned off is not quite the 2D picture  (B)
+- **Where:** `0x6F`, picture 32,73 to 255,183: 2.45 % of the dots differ (0.44 % before 2027-01-02, at most 1 % is wanted)
+- **Proof:** `lab.mts flat 6f`; with the table of commit `dcb100d` 0.44 %. Its twin `0x0E`, built the same way, has 0.00 %
+- **Likely cause:** not looked at yet. Something of `castle.mts` in `0x6F` only: the laid table, the curtains, the coloured light
+
 ## Repaired
 
 | Bug | Commit |

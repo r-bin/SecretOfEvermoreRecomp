@@ -10,6 +10,7 @@ The tall front of a mansion in its good days, in the green of an old film: whole
 | | |
 |---|---|
 | Biome | [town](../../biomes.md#town); stairs, garden, night |
+| Nearly the same room | [03](../03/README.md), as is: what is found here holds there; other tags: one scene is at night; other walls: the gable was measured with and without its ornament |
 | Walls end at | 516, 350 |
 | Floors at | 0, 64 |
 | Widgets | winged stone figures between the windows<br>cage of glowing globes<br>garden gate (shut, open) |

@@ -7,6 +7,7 @@
   "widget": "table",
   "biomes": ["indoor"],
   "rooms": "0e 0f 11 14 39 45 63 6e 6f 71 74 77 78 7b 7c 7d",
+  "mesh": {"kind":"built","by":"tools/renderer/rooms/furnish.mts","as":"a table 16 high on legs","in":"0e 0f 71"},
   "tiles": {
     "2b3db291": {"says":"planks of the top, three to a tile","no":[1911],"game":"both layers, shut","beside":["4f0dd179","5f563911"]},
     "4f0dd179": {"says":"planks of the top towards the front, the dark edge at one end","no":[1914],"game":"back layer, shut","beside":["2b3db291","976e1079"]},

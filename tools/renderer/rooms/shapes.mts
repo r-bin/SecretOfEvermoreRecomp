@@ -1,5 +1,6 @@
 // The described space of every room (shape.json: floors, walls, ramps) for the running game: src/soe_maps3d_shapes.inc.
 //   node tools/renderer/rooms/shapes.mts --from <everscript>
+//   node tools/renderer/rooms/shapes.mts --from <everscript> --out <file> --only 0f,6e   a trial table with nothing but these rooms, in seconds (never without --out)
 //   node tools/renderer/rooms/shapes.mts --from <everscript> --out <file>   for SOE_MAPS3D_SHAPES=<file>: tried without a build; several may do so at once, each with a file of their own
 // With it every upright thing of these rooms (things.json) with its own foot: the table of tiles knows only the usual one.
 // Outlines and heights only, as the game's table of tiles: no name, no text, no picture.
@@ -15,8 +16,10 @@ import type { Room } from './room.mts';
 import type { Face, Model, Point, Rect, Shape, ShapeFile, Thing, ThingsFile } from './shape.mts';
 
 /* Without --out it writes the game's own table: a word it does not know must not do that. */
-const unknown = process.argv.slice(2).find((a, i, all) => !['--from', '--out'].includes(a) && !['--from', '--out'].includes(all[i - 1]));
-if (unknown) throw new Error(`${unknown}: unknown. shapes.mts --from <everscript> [--out <file>]`);
+const unknown = process.argv.slice(2).find((a, i, all) => !['--from', '--out', '--only'].includes(a) && !['--from', '--out', '--only'].includes(all[i - 1]));
+if (unknown) throw new Error(`${unknown}: unknown. shapes.mts --from <everscript> [--out <file> [--only <room,room>]]`);
+const ONLY = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1].toLowerCase().split(',') : null;
+if (ONLY && !process.argv.includes('--out')) throw new Error('--only makes a trial table: say --out <file>, or every other room is gone from the game');
 const ROOT = resolve(import.meta.dirname, '../../..'), OUT = join(ROOT, 'out/renderer/rooms'), TARGET = process.argv.includes('--out') ? resolve(process.argv[process.argv.indexOf('--out') + 1]) : join(ROOT, 'src/soe_maps3d_shapes.inc');
 const KIND: Record<Shape['kind'], string> = { floor: 'kFloorAt', liquid: 'kPoolAt', wall: 'kWallOn', ramp: 'kRampAlong', bank: 'kBankUp', dome: 'kDomeOver', cone: 'kConeOver', void: 'kEmpty' };
 /** The stones of the hidden bridges that the Revealer shows. A face painted with them is magical by itself, whatever the room says (docs/renderer/faces.md). */
@@ -138,7 +141,7 @@ type Kept = { points: number[]; lines: string[]; clean: string[]; faces: string[
 const moved = (line: string, by: number): string => line.replace(/^(\{ \w+, \w+, \d+, )(\d+), (\d+), (\d+), (\d+)/, (_, a, area, areas, foot, feet) => `${a}${line.includes('kBackOn') || line.includes('kSideOn') ? area : +area + by}, ${areas}, ${USES_FOOT.test(line) ? +foot + by : foot}, ${feet}`);
 const USES_FOOT = /, k(FloorAt|PoolAt|WallOn|RampAlong|BankUp|DomeOver|ConeOver|Empty), /;
 
-for (const id of readdirSync(OUT).filter(d => existsSync(join(OUT, d, 'shape.json'))).sort()) {
+for (const id of readdirSync(OUT).filter(d => existsSync(join(OUT, d, 'shape.json')) && (!ONLY || ONLY.includes(d))).sort()) {
     const text = readFileSync(join(OUT, id, 'shape.json'), 'utf8'), things_ = join(OUT, id, 'things.json');
     const key = createHash('sha256').update(toolsHash).update(JSON.stringify([...lit])).update(decoder.rom).update(text).update(existsSync(things_) ? readFileSync(things_) : '').digest('hex'), kept = join(CACHE, `${id}-${key.slice(0, 16)}.json`);
     rooms++;
@@ -259,8 +262,8 @@ for (const room of new Set(faces.map(l => l.slice(2, 6)))) {
     const own = faces.filter(l => l.startsWith(`{ ${room},`)), bars = own.filter(l => +l.split(', ')[1] & 16).length;
     if (own.length > kMaxFaces || bars > kMaxBars) throw new Error(`room ${room}: ${own.length} faces, ${bars} of them with bars; the program keeps ${kMaxFaces} and ${kMaxBars}`);
     const tall = tallness(own);
-    if (tall > 2048) throw new Error(`room ${room}: the paint of its faces is ${tall} rows high, the program keeps 2048 (kMaxTall)`);
-    if (tall > 1024) console.log(`room ${room}: the paint of its ${own.length} faces takes ${tall} of 2048 rows`);
+    if (tall > 4096) throw new Error(`room ${room}: the paint of its faces is ${tall} rows high, the program keeps 4096 (kMaxTall)`);
+    if (tall > 1024) console.log(`room ${room}: the paint of its ${own.length} faces takes ${tall} of 4096 rows`);
 }
 const rows: string[] = [];
 for (let i = 0; i < points.length; i += 24) rows.push(points.slice(i, i + 24).join(', ') + ',');

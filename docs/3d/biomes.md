@@ -163,14 +163,14 @@ The makers’ own test. Nature.
 
 | Tag | Means | Adds | Takes away | Rooms |
 |---|---|---|---|---|
-| hall | one large room rather than many small ones |  |  | 23 |
+| hall | one large room rather than many small ones |  |  | 24 |
 | maze | many ways between blocks of the same height |  |  | 22 |
-| several | several rooms on one map | `several` |  | 22 |
+| several | several rooms on one map | `several` |  | 21 |
 | garden | a garden before the house |  |  | 2 |
 | hut | a round straw hut, from outside or inside |  | `square` | 5 |
 | cut-away | the southern wall is cut away on purpose, to look inside |  | `height` `round` | 0 |
 | stairs | floors joined by stairs or ramps | `stairs` |  | 35 |
-| storeys | two floors or more, one above or beside the other | `storeys` `floors` |  | 36 |
+| storeys | two floors or more, one above or beside the other | `storeys` `floors` |  | 35 |
 | tower | far higher than wide |  |  | 4 |
 | cliffs | rock faces | `cliffs` `height` `relief` | `inclines` | 24 |
 | cave | a cave in it, or caves only |  |  | 5 |
@@ -178,13 +178,13 @@ The makers’ own test. Nature.
 | canopy | leaves or crowns overhead | `canopy` |  | 19 |
 | parallax | something far away that moves slower | `parallax` |  | 5 |
 | endless | the map starts over at its borders | `endless` | `relief` | 1 |
-| water | a river, a lake, a basin, the sea | `water` |  | 29 |
+| water | a river, a lake, a basin, the sea | `water` |  | 28 |
 | lava | lava | `lava` |  | 5 |
 | bridge | a bridge or planks one walks on | `bridge` |  | 12 |
 | pipes | pipes one walks in or beside | `pipes` |  | 16 |
 | columns | pillars or columns | `columns` |  | 27 |
 | machines | machines, consoles, screens | `machines` |  | 13 |
-| windows | windows that throw light | `windows` |  | 9 |
+| windows | windows that throw light | `windows` |  | 10 |
 | beam | a lifting beam | `beam` |  | 10 |
 | ring | a launch ring |  |  | 5 |
 | bones | bones, ribs and skulls |  |  | 5 |
@@ -193,7 +193,7 @@ The makers’ own test. Nature.
 | camp | tents and seats |  |  | 1 |
 | boss | the place of one great fight | `boss` |  | 8 |
 | scene | seen in a scene only: one place to stand, one view |  |  | 10 |
-| dark | nearly black in 2D too | `dark` |  | 10 |
+| dark | nearly black in 2D too | `dark` |  | 9 |
 | night | by night: no sun |  |  | 11 |
 | flat | flat on purpose | `flat` | `upright` `square` `height` `round` `relief` `inclines` `even` `doors` | 3 |
 
