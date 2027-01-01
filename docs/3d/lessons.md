@@ -276,3 +276,12 @@ nothing to do with it. Found by a build with `-fsanitize=address`; then the line
   the 2D picture thing by thing.
 - **After a change that touches every picture look at places in the middle of tall rooms, not only at the place it was made for** (2026-12-30). The shift at the southern border was right at ten borders and turned every tall room black elsewhere: it asked for the place of a row behind the camera.
   `tools/renderer/dark.mts` asks that now.
+
+## Rebuilding indoor rooms as cuboids (2027-01-01, Act 4)
+
+- **A lid or south wall goes at the rim's row plus its height.** A black lid at z = H drawn at the rim's own row projects H rows north and paints over the southern floor and whoever stands there (`0x47`, `0x4A`). Put the foot at rim + H, as `halls.md` says, and lay floor under it.
+- **Check a swatch's alpha before using it.** `[0,0,16,16]` on BG2 is transparent in several rooms, and a transparent wall rim shows as a purple slit from above (`0x46`). Pick a cell that is opaque on the layer you name.
+- **`Border()` mirrors up to 96 px inward from the map's edge** where the floor is uniform, so furnaces, beams and scraps of a hollow room show up outside its lid. Mark the outer margin `hole: true` and lay a flat floor pad inside (`0x42`, `0x47`, `0x4A`).
+- **Faces wider than 512 px are skipped without a word** (`kM3dFacesWide`), and a room's paint may not exceed 2048 rows (`kMaxTall`). One bad `shape.json` stops `shapes.mts --out` for every fixer, so run it right after each `gen.mts`.
+- **Do not make a console taller than what stands behind it.** Boxes of z = 48 hid the robots' faces in `0x47`; z = 16 left them whole.
+- **Look at the live tour beside 2D before merging.** Numbers passed in rooms whose lab was clearly worse than 2D (`0x46`); `scenes.mts record newgame` found a camera fault there afterwards.
