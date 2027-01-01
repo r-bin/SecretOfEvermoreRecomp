@@ -369,7 +369,7 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 - 2026-12-31, 12:40: the last hand-over (`f40`): the volcano's caves `0x3C` `0x3B` and the temple halls `0x23` `0x29`. No helper runs any more.
 - 2026-12-31, evening: the owner's answers P17, P23, P31 to P37 are done, last the three towers of `0x37`. The round rests again, on his word.
 - 2027-01-01: the owner's points P38 to P81 are worked through; each row says what a fresh eye found. New for all rooms: hidden bridges glow by their stones, the rope lift and the ferry are bodies, bursts, core and sparks shine, enemies outside a torch's light are not seen, water lies below its banks, who falls is not held by stones above him, `black` is 0,0,0. The pyramid's mazes come out of one program (`rooms/pyramid/maze.mts`).
-  Learnt: `shapes.mts` without `--out` overwrote the game's table with half-done rooms (it refuses unknown words now); `lab.mts` compiled bound C without `SOE_COST` and the program aborted in fades, and built through a worktree's linked `build/` into the owner's game (both repaired); a camera fix is judged in the scene, not in the room. The owner winds the round down.
+  Learnt: `shapes.mts` without `--out` overwrote the game's table with half-done rooms (it refuses unknown words now); `lab.mts` compiled bound C without `SOE_COST` and the program aborted in fades, and built through a worktree's linked `build/` into the owner's game (both repaired); a camera fix is judged in the scene, not in the room. The owner winds the round down. All 23 tests pass at `e59cacf`, and replays 01 and 02 stay in step in widescreen with 3D.
 
 ## Next
 
