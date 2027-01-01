@@ -4,7 +4,7 @@ A round shaft of dark rock above green water. One stands on a rusty grating; a c
 
 **Shape.** One hollow, 176 deep. The grating lies level above the water.
 
-**Look out for.** The grating has holes and the water lies below it. The creature stands out from it in several depths. The wall goes all the way round.
+**Look out for.** The grating has holes and the water lies below it. The creature is one closed round body, the crown of its shell the top. The wall goes all the way round.
 
 <!-- facts: written from room.json by tools/renderer/rooms/pages.mts -->
 | | |

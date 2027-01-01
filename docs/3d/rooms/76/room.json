@@ -2,7 +2,7 @@
   "says": "A castle garden on a cliff",
   "biome": "garden",
   "tags": ["canopy","cliffs"],
-  "walls": [96,80,126],
+  "walls": [96,80,124],
   "floors": [0],
   "widgets": [
     {"what":"red tree","at":[[320,272,176,192],[480,624,144,144]]},

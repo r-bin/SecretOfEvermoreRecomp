@@ -153,6 +153,25 @@ static const M3dFaceSaid *Copy(const M3dFaceSaid *d, int dx, int dy, M3dFaceSaid
     return to;
 }
 
+void M3dFacesNoWindow(const M3dWorld *w, int room, uint8_t *mark)
+{
+    const M3dFaceSaid *d;
+    for (int next = 0; (d = M3dShapeFace(room, &next)) != NULL;) {
+        if (!(d->how & kFaceMagic) || !M3dShapeNow(w, d->when)) continue;
+        int x0 = d->paint[0], y0 = d->paint[1], x1 = x0 + d->paint[2], y1 = y0 + d->paint[3];
+        if (!d->paint[2]) {
+            x0 = y0 = 1 << 20, x1 = y1 = -(1 << 20);
+            for (int k = 0; k < 4; k++) {
+                const int x = d->at[k][0] + d->paint[0], y = d->at[k][1] - d->at[k][2] + d->paint[1];
+                x0 = x < x0 ? x : x0, x1 = x > x1 ? x : x1, y0 = y < y0 ? y : y0, y1 = y > y1 ? y : y1;
+            }
+        }
+        /* Every cell with its middle on it. */
+        for (int y = y0 > 8 ? (y0 + 7) / 16 : 0; y * 16 + 8 < y1 && y < w->cells_h; y++)
+            for (int x = x0 > 8 ? (x0 + 7) / 16 : 0; x * 16 + 8 < x1 && x < w->cells_w; x++) mark[y * w->cells_w + x] = 0;
+    }
+}
+
 int M3dFacesFind(M3dWorld *w, int room)
 {
     s.faces = s.bars = s.holes = s.blades = 0, s.tall = 0, s.room = room, s.read = w->measured - 1, s.painted = NULL;

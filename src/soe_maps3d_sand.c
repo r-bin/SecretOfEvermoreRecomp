@@ -164,6 +164,25 @@ void M3dSandTread(const M3dWorld *w, int who, float x, float row, int paws)
     s.who[who].x = x, s.who[who].row = row, s.who[who].known = 1;
 }
 
+/* Something broad and heavy was dragged from one map pixel to another: a trough `half` wide on either side, deepest along its middle, and a rim of what it pushed out. */
+void M3dSandFurrow(const M3dWorld *w, float x0, float row0, float x1, float row1, float half)
+{
+    if (!s.any || w->w != s.w || w->h != s.h) return;
+    const float ex = x1 - x0, ey = row1 - row0, long2 = fmaxf(ex * ex + ey * ey, 1e-3f), edge = fminf(half * 0.45f, 4), out = half + edge;
+    const int left = (int)floorf(fminf(x0, x1) - out), right = (int)ceilf(fmaxf(x0, x1) + out), top = (int)floorf(fminf(row0, row1) - out), end = (int)ceilf(fmaxf(row0, row1) + out);
+    for (int y = top; y <= end; y++) for (int x = left; x <= right; x++) {
+        if (!SandAt(x, y)) continue;
+        const float dx = (float)x + 0.5f - x0, dy = (float)y + 0.5f - row0, t = (dx * ex + dy * ey) / long2;
+        if (t < 0 || t > 1) continue;                   /* nothing before it and nothing behind it: the next stretch begins there */
+        const float ox = dx - t * ex, oy = dy - t * ey, off = sqrtf(ox * ox + oy * oy);
+        float *h = &s.high[y * s.w + x];
+        /* The flat bottom and in it, a few pixels wide, the keel. */
+        if (off < half) *h = fminf(*h, -0.62f * M3dClamp((half - off) / edge * 1.4f, 0, 1) - 1.0f * M3dClamp(1 - off / fminf(half, 3.5f), 0, 1));
+        else if (off < out) *h = fmaxf(*h, 1.1f * (1 - (off - half) / edge));
+    }
+    for (int y = top; y <= end + kBlock; y += kBlock) for (int x = left; x <= right + kBlock; x += kBlock) Wake(x, y);
+}
+
 static float RippleAt(int x, int y) { return s_ripple[(y & (kRipple - 1)) * kRipple + (x & (kRipple - 1))]; }
 
 int M3dSandSlope(float x, float row, float *across, float *down, float *deep)

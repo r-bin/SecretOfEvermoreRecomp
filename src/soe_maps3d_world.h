@@ -107,7 +107,7 @@ int M3dShapeBack(int room, int *next, float v[6]);
  * A piece of a chasm between two floors: from its upper edge the wall falls, by so much at most; 0: it goes on level, a ledge down there.
  * A window or an opening with daylight behind it: its panes. v: how far its light reaches, 0 as usual.
  * A cuboid: the drawing of its top and, below that, its front, v rows high; below 0: people walk on it; `colours` rows from its foot: a doorway. A cutout that stands upright, its foot v above the ground.
- * A part of a creature that stands upright on the foot of its lowest part, swollen by v towards us (soe_maps3d_boss.c); a grating so high over the
+ * A grating (soe_maps3d_boss.c) so high over the
  * water that is painted with `colours`; a round opening in the ceiling with daylight over it: the place on the floor right below.
  * A pipe on BG1 in the colours of `colours`, straight or bent: round, cut out along its outline, its lowest row v above the ground.
  * Rooms stamped into a block of stone, so deep (soe_maps3d_hall.c); where such a block shows best what its sides are made of (soe_maps3d_side.c).
@@ -126,12 +126,13 @@ int M3dShapeBack(int room, int *next, float v[6]);
  * A picture that faces the camera, not a room one walks in: all sprites lie on it as one sheet, a dot of row r so high: v - r / 2 (DrawSprites). For the whole room.
  * A level floor that mirrors, v hundredths strong (soe_maps3d_mirror.c); 0: a carpet on it, which does not. `colours` 1: BG1 has a mirror image
  * painted there: it goes, and the shade that lies on the rest of the floor lies there too.
+ * A point of the way of a lift that goes up a cliff (soe_maps3d_rides.c), between the columns x0 and x1: its boards hang v high while the game has it in row y0; evenly from one point to the next.
  * `colours`: the line speaks only of cells painted with these palettes, bit 0 the first; 0: of all. */
 enum { kRoughTall, kRoughDrop, kRoughLow, kRoughFace, kRoughPicture, kRoughSky, kRoughSparks, kRoughFlat,
        kRoughCliff, kRoughLevel, kRoughRamp, kRoughRampEast, kRoughRampWest, kRoughGrass, kRoughRock, kRoughThing, kRoughRampNorthWest, kRoughRampNorthEast,
-       kRoughPipe, kRoughFoot, kRoughTar, kRoughPost, kRoughPlane, kRoughShade, kRoughPit, kRoughHall, kRoughSide, kRoughCut, kRoughEdge, kRoughGap, kRoughWindow, kRoughBlock, kRoughCard, kRoughBody, kRoughGrate, kRoughWell, kRoughTube,
+       kRoughPipe, kRoughFoot, kRoughTar, kRoughPost, kRoughPlane, kRoughShade, kRoughPit, kRoughHall, kRoughSide, kRoughCut, kRoughEdge, kRoughGap, kRoughWindow, kRoughBlock, kRoughCard, kRoughGrate, kRoughWell, kRoughTube,
        kRoughGiant, kRoughShell, kRoughLeg, kRoughLimb,
-       kRoughShine, kRoughBeam, kRoughAcid, kRoughTree, kRoughHeaven, kRoughLit, kRoughSlit, kRoughBall, kRoughRod, kRoughSlab, kRoughBlaze, kRoughEndless, kRoughScreen, kRoughMirror };      /* soe_maps3d_body.c */
+       kRoughShine, kRoughBeam, kRoughAcid, kRoughTree, kRoughHeaven, kRoughLit, kRoughSlit, kRoughBall, kRoughRod, kRoughSlab, kRoughBlaze, kRoughEndless, kRoughScreen, kRoughMirror, kRoughRide };      /* soe_maps3d_body.c */
 typedef struct M3dRough { uint8_t room, kind; int16_t x0, y0, x1, y1, v; uint8_t colours; } M3dRough;
 const M3dRough *M3dRoughOf(int room, int *next);      /* the next line of this room after *next (start at 0), or NULL */
 enum { kM3dMostObjects = 80 };       /* a room's map objects */
@@ -161,6 +162,7 @@ typedef struct M3dWorld {
     float tallest;               /* the highest top */
     float *low, *high;           /* per node: height of BG2 and of BG1 */
     float *own[4];               /* per node: the floor of whoever is on that plane, where it is not `level` (soe_maps3d_tunnel.c); NULL: nowhere */
+    float *unheld;               /* per node: the floor below a top a scene puts someone on (M3dShapeStands), for whoever is beneath it; NAN: there is none. NULL: nowhere in the room */
     float *said[2];              /* per node: what somebody said these are; NAN: nobody did */
     uint8_t *meant;              /* per node, 1 for BG1 and 2 for BG2: that entry knows better than the tile; 4: BG2 is drawn with BG1;
                                   * 8: only for that is there a cover here; 16: a shadow is painted here; 32: black lies below; 128: 16 in a room described in part */
@@ -192,7 +194,6 @@ typedef struct M3dWorld {
     struct { int x, n, tall; int16_t foot[64]; } face;       /* in such a room: the columns of nodes where the largest wall shows its front, and the
                                   * row of its foot in each: what the sides nobody painted look like */
     uint8_t *tinted;             /* per node of a described room: a coloured detail, not a wall's plain stone */
-    int creature;                /* somebody rises from the water: behind its back the sheet is cut */
     int pipes;                   /* one walks on pipes there, over what BG2 paints below them */
     uint8_t *grass;              /* per cell: grass that can be cut, and is not */
     uint8_t *changed;            /* per cell: an object of the room has other tiles here than when it was made (soe_maps3d_objects.c) */
@@ -326,8 +327,8 @@ void M3dPaintLevels(M3dWorld *w, int room, uint8_t *paint);      /* the floors' 
 void M3dPaintSheets(M3dWorld *w, int room, const uint8_t *paint, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, const uint16_t *cgram);      /* the heights of both layers, at the end */
 /* The dark wood: round trunks, and undergrowth with volume (soe_maps3d_wood.c). */
 void M3dWood(M3dWorld *w, const uint16_t *vram, uint32_t tiles2, const uint16_t *cgram);
-/* A creature in the water and the grating around it (soe_maps3d_boss.c). */
-void M3dBoss(M3dWorld *w, int room, const uint16_t *vram, uint32_t tiles1, const uint16_t *cgram, uint8_t *hangs);
+/* The grating over the water (soe_maps3d_boss.c). */
+void M3dBoss(M3dWorld *w, int room, const uint16_t *vram, uint32_t tiles1, uint8_t *hangs);
 void M3dGrassBumps(M3dWorld *w, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, const uint16_t *cgram);
 void M3dClassify(M3dWorld *w, const uint8_t *liquid, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, const uint16_t *cgram);
 int M3dGiant(M3dWorld *w, int room, const uint16_t *vram, uint32_t tiles1, uint32_t tiles2, const uint16_t *cgram, uint8_t *hangs);      /* soe_maps3d_body.c */

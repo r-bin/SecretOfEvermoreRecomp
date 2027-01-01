@@ -908,18 +908,18 @@ static uint32_t Dot(const Painting *p, int x, int y)
     if (s.rim[i] > 3) lens = s.run ? (4 * s.z[i] - s.z[i - 3] - s.z[i + 3] - s.z[i - 3 * wide] - s.z[i + 3 * wide]) * 0.55f
                                          : (4 * s.high[i] - s.high[i - 3] - s.high[i + 3] - s.high[i - 3 * wide] - s.high[i + 3 * wide]) * 0.55f;      /* waves something made; the wind's have the net */
     const float half = M3dClamp(0.5f + lens * 4.2f, 0, 1), rings = half * half * half * 2.4f - 0.30f;
-    const float rim = (float)(s_sort.foam > 0 ? s.beach[i] : s.rim[i]), deep = fminf(1, rim / kDeep), abyss = M3dSmoothstep((rim - 10) / 70), from_shore = (float)(y - s.shore[i]);
-    const float dark = Mix(s_sort.foam > 0 ? 0.80f : 0.42f, 1, M3dClamp((rim - 0.5f) / 7, 0, 1)) * Mix(s_sort.foam > 0 ? 0.85f : 0.6f, 1, fminf(1, from_shore / 11));
+    const float rim = (float)(s_sort.foam > 0 ? s.beach[i] : s.rim[i]), deep = fminf(1, rim / kDeep), abyss = M3dSmoothstep((rim - 10) / 70), from_shore = (float)(y - s.shore[i] - (s.shore[i] ? s.sunk[i] : 0));   /* its bank hides the first rows of a sunken pool */
+    const float dark = Mix(s_sort.foam > 0 ? 0.80f : 0.42f, 1, M3dClamp((rim - 0.5f) / 7, 0, 1)) * Mix(s_sort.foam > 0 ? 0.85f : 0.6f, 1, M3dClamp(from_shore / 11, 0, 1));
     const int bx = x + (int)floorf(gx * 30 + 0.5f), by = y + (int)floorf(gy * 30 + 0.5f) - 2;
     const uint32_t slope = Below(p, bx, by), bed = slope ? slope : p->bed[(by & (kBed - 1)) * kBed + (bx & (kBed - 1))];
     /* The net is of the shallows; and wind that comes and goes over deep water makes broad patches of it a little lighter and darker, without an edge. */
     const float shallow = 1 - M3dSmoothstep((rim - 6) / 50), wind = Soft((float)x * 0.013f + (float)s.time * 0.0009f, (float)y * 0.024f - (float)s.time * 0.0006f) + 0.6f * Soft((float)x * 0.031f - (float)s.time * 0.0012f + 9, (float)y * 0.055f + 5);
     const float net = NetAt(x + (int)floorf(gx * 46 + 0.5f), y + (int)floorf(gy * 46 + 0.5f)) - 0.95f, light = 0.97f + s_sort.net * (0.30f + 0.70f * shallow) * 0.34f * M3dClamp(net, -0.45f, 1.4f) + 0.40f * fmaxf(rings, -0.2f) + 0.07f * wind;
     /* The mirror: a slope of a few degrees moves what one sees in it by many pixels, more the further away it stands. */
-    const float reach = 30 + from_shore * 0.6f;
+    const float reach = 30 + M3dMost(0, from_shore) * 0.6f;
     /* The shore it stands on is looked for where the slope leads to, or its picture would end in a straight line. */
     const int aside = (int)floorf(gx * reach * 1.6f + 0.5f), there = x + aside >= 0 && x + aside < wide && s.pool[i + aside] ? i + aside : i, shore = s.shore[there];
-    const float off = (float)(y - shore), up = (float)shore - 1 - off * 0.85f - gy * reach;
+    const float off = (float)(y - shore - s.sunk[there]), up = (float)shore - 1 - off * 0.85f - gy * reach;
     float clear = 1, far;
     const uint32_t planks = Planks(p, x, y, gx, gy, &far), figure = Figure(p->w, x, y, gx, gy, far, &clear);
     const uint32_t art = figure ? figure : planks ? planks : shore && off >= 0 /* below what stands there itself it hung as a second one, upright */ && up < (float)shore && !(s.tall && s.tall[there] && up < (float)(shore - s.tall[there]))      /* level ground behind the bank's edge is not to be seen from down there */ ? Art(p, x + (int)floorf(gx * reach + 0.5f), (int)floorf(up)) : 0;

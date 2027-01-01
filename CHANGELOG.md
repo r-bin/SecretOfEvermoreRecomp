@@ -7,7 +7,15 @@ One section per release, newest first; the release page shows it. `VERSION` name
 - **New mod: Fluids.** Standalone presentation-only mod (`Display`) with dropdown selectors for **Lava** (default **V20: Painterly HD-2D Volcanic Lake**, replacing blown-out circular rings with calm `#C86E2C` terracotta, subtle threads, and top-left ledge shadows; includes `V11–V19`, Round-1 dramatic variants, `Vanilla`, and `3D Maps Classic Glow`), **Water**, **Waterfalls & rapids**, and **Swamp, quicksand & sludge**, plus *Shoreline shadows & foam* and *Animate fluids*. Works natively inside 3D maps (keeping Living Water reflections, wader ripples, and ambient lava heat lighting) and standalone in 2D/Widescreen.
 - **The game no longer quits when colours fade.** Now and then a fade ended the program, for example at the Revealer spell that shows hidden bridges.
 - **The game no longer freezes while a script calculates.** Rarely, all characters stopped for good while the picture went on; seen in the desert (`0x1B`) with *Whole room alive* on.
-- **3D maps: the hidden bridge glows** (`0x05`): once the Revealer shows it, its stones shine, shimmer and light the ravine.
+- **3D maps: hidden bridges glow**, every one of them: once the Revealer shows them, their stones shine, shimmer and light what is near.
+- **3D maps: the rope lift and the skeleton's ferry are bodies** (`0x07` `0x68` `0x1B`). The lift's shadow lies on the river far below it; the ferry leaves a furrow and the marks of its oars, and its riders leave no prints.
+- **3D maps: bursts, the open energy core and living sparks glow** and light what is near.
+- **3D maps: Rimsala** (`0x58`) no longer sinks into the walls or vanishes for a frame.
+- **3D maps: the pyramid's mazes** (`0x55` `0x56` `0x57`): every wall has the same straight shape, wider at its foot; corners, ends and gates are closed.
+- **3D maps: the square of Aegis** (`0x09`): the great statue is one closed body in every state, Aegis is whole, and the planks reach from bank to bank.
+- **3D maps: the well** (`0x6C`) is a closed ring of stones with a dark shaft under its winch; **Ivor's gate** (`0x76`) has a whole wall behind the trees and a clear passage.
+- **3D maps: the gorge at the waterfall** (`0x6B`) has level ground, upright rock and a chasm behind the fall. **The Oglin tunnel** (`0x4B`) has whole walls and a river below the floor, and enemies outside the torch's light are not seen.
+- **3D maps: water with depth.** The pyramid's lake (`0x06`) and the river at the camp (`0x2F`) lie well below upright banks, full or dry; the ravine (`0x05`) has its plateau. **Aquagoth** (`0x6D`) is a closed, round body.
 - **3D maps: Nobilia's crowd stands up.** The 39 people painted into the market's ground are whole figures with shadows (`0x08`). The arena is in 3D from the first picture of its scene, with the stands behind it (`0x1D`).
 - **3D maps: the arena's cells** (`0x1E`): the southern bench runs along the wall, all torches hang at one height, and the hidden chamber has its bench.
 - **3D maps: the columns with rams' heads** (`0x1C`) are round with square feet and tops; **the inn** (`0x0C`) has real beds, vases and a counter with a whole plate.

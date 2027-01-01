@@ -22,7 +22,7 @@ described one, and a sea that moved in some tiles only was cut into squares:
 - **A fall is no pond.** The foam of a waterfall is blue as well, but pale: a colour whose red is more than 3 above the reddest one the known water uses is none. The white falls of `0x21` and `0x6B` lay there as blue ponds before.
 
 **Under the surface:** BG1 without priority behind BG2 water is mixed into it by the game: a slope one sees through the water, as at the foot of
-the pyramid (`0x06`). It is the bed there, bent like any bed, and no cover (`M3dSunken`).
+the pyramid (`0x06`). It is the bed there, bent like any bed, and no cover (`M3dSunken`). The shore's shade and the mirror begin where the surface comes out from under its bank (`sunk` rows below the drawn shore), not at the drawn shore itself.
 
 **The bed has to go** (the owner, 2026-12-31: *we don't invent tiles under water*). Only what 2D shows in the water stays, as the cliff above does. Not done yet: [fluids/target.md](../fluids/target.md) §6.
 

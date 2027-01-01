@@ -1,15 +1,16 @@
 {
   "says": "Autumn rocks and a waterfall, pieces of a scene",
   "biome": "forest",
-  "tags": ["several","water","cliffs","canopy"],
-  "walls": [37],
-  "floors": [0],
+  "tags": ["several","scene","water","cliffs","canopy"],
+  "walls": [20,48,76,156],
+  "floors": [0,20,26,34,40,48,64,76,156],
   "widgets": [
-    {"what":"autumn tree","at":[[128,0,240,64],[60,16,180,160],[224,80,80,96],[0,96,84,80],[0,224,64,160],[304,336,112,112],[240,432,112,96]]},
-    {"what":"rock","at":[[96,224,32,48],[96,336,16,48],[16,414,16,50],[160,416,32,80]]}
+    {"what":"autumn tree","at":[[16,0,96,60],[0,98,48,74],[0,273,64,104],[128,0,74,48],[185,0,80,65],[252,0,116,58],[160,50,72,76],[222,79,82,92],[320,208,92,74],[352,253,64,64],[416,158,64,124],[305,336,110,108],[241,432,110,100]]},
+    {"what":"rock like a boar","at":[[160,336,32,16],[96,464,32,16]]}
   ],
   "decoration": [
-    {"what":"red plants"},
-    {"what":"dry grass"}
+    {"what":"crests on the edge of the rock"},
+    {"what":"boulders"},
+    {"what":"rainbow"}
   ]
 }

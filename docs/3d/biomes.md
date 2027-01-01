@@ -192,7 +192,7 @@ The makers’ own test. Nature.
 | ship | a ship |  |  | 1 |
 | camp | tents and seats |  |  | 1 |
 | boss | the place of one great fight | `boss` |  | 8 |
-| scene | seen in a scene only: one place to stand, one view |  |  | 9 |
+| scene | seen in a scene only: one place to stand, one view |  |  | 10 |
 | dark | nearly black in 2D too | `dark` |  | 10 |
 | night | by night: no sun |  |  | 11 |
 | flat | flat on purpose | `flat` | `upright` `square` `height` `round` `relief` `inclines` `even` `doors` | 3 |

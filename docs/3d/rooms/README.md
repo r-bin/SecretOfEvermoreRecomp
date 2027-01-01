@@ -48,7 +48,7 @@ What a biome and a tag ask for: [biomes.md](../biomes.md). The room as one pictu
 | [`21`](21/README.md) | A cave beside a waterfall | forest | cliffs water cave canopy | 142 | 0 |
 | [`22`](22/README.md) | The wood as a kit of pieces | forest | maze canopy several | 150 119 83 | 0 |
 | [`23`](23/README.md) | Temple ruins: cells with torches | indoor | maze columns | 112 96 64 | 0 16 |
-| [`24`](24/README.md) | Temple ruins: two halves above a chasm | indoor | maze stairs storeys columns pit | 216 64 152 96 | 0 152 |
+| [`24`](24/README.md) | Temple ruins: two halves above a chasm | indoor | maze stairs storeys columns pit | 216 248 | 152 |
 | [`25`](25/README.md) | The village | jungle | canopy hut stairs storeys cliffs night | 128 80 48 32 | 0 32 48 80 |
 | [`26`](26/README.md) | A small clearing with three gourds | jungle | canopy |  | 0 |
 | [`27`](27/README.md) | The bone yard | jungle | canopy pit bones |  | 0 |
@@ -57,7 +57,7 @@ What a biome and a tag ask for: [biomes.md](../biomes.md). The room as one pictu
 | [`2A`](2a/README.md) | Temple ruins: a hall with four towers in pits | indoor | hall columns stairs storeys pit | 144 48 8 | 0 16 |
 | [`2B`](2b/README.md) | The temple’s front | town | stairs columns storeys | 128 45 | 0 16 32 48 64 |
 | [`2C`](2c/README.md) | Temple ruins: the hall of four great columns | indoor | hall columns | 128 | 0 |
-| [`2D`](2d/README.md) | Temple ruins: the great maze | indoor | maze columns stairs storeys pit | 64 98 116 130 142 210 236 245 254 263 | 52 78 |
+| [`2D`](2d/README.md) | Temple ruins: the great maze | indoor | maze columns stairs storeys pit | 64 98 130 162 210 226 236 245 252 254 263 | 0 16 34 98 162 172 181 188 190 199 |
 | [`2E`](2e/README.md) | A cave with a stone face | cave |  | 94 | 0 |
 | [`2F`](2f/README.md) | A camp at a river in autumn | forest | water cliffs canopy bridge camp | 96 | 0 |
 | [`30`](30/README.md) | Three caves and two cabins | cave | several | 96 64 | 0 |
@@ -97,9 +97,9 @@ What a biome and a tag ask for: [biomes.md](../biomes.md). The room as one pictu
 | [`52`](52/README.md) | Snow mountains with a crater | picture | scene cliffs lava parallax | 60 | 0 |
 | [`53`](53/README.md) | A river that carries a boat to its fall | picture | scene water cliffs | 66 | 0 -80 |
 | [`54`](54/README.md) | Station: two halls with podiums | indoor | hall several stairs storeys machines pipes beam | 72 98 | 0 28 |
-| [`55`](55/README.md) | Pyramid: the maze with the canal | indoor | maze columns water | 48 80 96 | 0 |
-| [`56`](56/README.md) | Pyramid: the maze with the sarcophagi | indoor | maze columns | 48 64 80 112 | 0 |
-| [`57`](57/README.md) | Pyramid: the maze with the round plates | indoor | maze several | 48 | 0 |
+| [`55`](55/README.md) | Pyramid: the maze with the canal | indoor | maze columns water | 24 48 56 72 | 0 24 |
+| [`56`](56/README.md) | Pyramid: the maze with the sarcophagi | indoor | maze columns | 24 48 56 72 | 0 24 |
+| [`57`](57/README.md) | Pyramid: the maze with the round plates | indoor | maze several | 24 48 | 0 24 |
 | [`58`](58/README.md) | Pyramid: the hall of the statues | indoor | hall boss | 48 96 | 0 |
 | [`59`](59/README.md) | The canyon with sand pits | desert | cliffs storeys pit | 96 48 | 0 48 |
 | [`5A`](5a/README.md) | A ledge above a river | desert | cliffs water storeys ring | 48 104 | 48 |
@@ -119,7 +119,7 @@ What a biome and a tag ask for: [biomes.md](../biomes.md). The room as one pictu
 | [`68`](68/README.md) | A ship before the cliff | coast | cliffs water storeys bridge ship | 607 557 395 250 215 | 0 105 215 250 395 |
 | [`69`](69/README.md) | The stepped rock temple in the jungle | jungle | cliffs storeys stairs maze | 48 95 144 192 248 304 352 376 | 0 24 48 96 144 304 |
 | [`6A`](6a/README.md) | A waterfall the Boy and the Dog fall down | picture | scene water |  | 500 |
-| [`6B`](6b/README.md) | Autumn rocks and a waterfall, pieces of a scene | forest | several water cliffs canopy | 37 | 0 |
+| [`6B`](6b/README.md) | Autumn rocks and a waterfall, pieces of a scene | forest | several scene water cliffs canopy | 20 48 76 156 | 0 20 26 34 40 48 64 76 156 |
 | [`6C`](6c/README.md) | A garden with a well | garden | canopy water | 22 63 | 0 |
 | [`6D`](6d/README.md) | The bottom of the well | cave | boss water | 176 | 12 |
 | [`6E`](6e/README.md) | The bright castle: stair shaft and hall | indoor | several stairs storeys columns | 298 133 | 0 48 128 |
@@ -130,7 +130,7 @@ What a biome and a tag ask for: [biomes.md](../biomes.md). The room as one pictu
 | [`73`](73/README.md) | A black maze of brick | indoor | maze dark | 40 | 0 |
 | [`74`](74/README.md) | Caves below the castle | cave | columns pipes dark stairs | 96 | 0 |
 | [`75`](75/README.md) | A stair along a tall wall | indoor | stairs storeys pipes windows | 256 160 96 | 0 76 160 |
-| [`76`](76/README.md) | A castle garden on a cliff | garden | canopy cliffs | 96 80 126 | 0 |
+| [`76`](76/README.md) | A castle garden on a cliff | garden | canopy cliffs | 96 80 124 | 0 |
 | [`77`](77/README.md) | A theatre | indoor | hall stairs columns dark | 112 56 | 0 48 |
 | [`78`](78/README.md) | The bright castle: the entrance hall | indoor | hall stairs storeys windows columns | 312 202 238 | 0 44 80 152 |
 | [`79`](79/README.md) | Sewers: pipes full of green slime | indoor | maze pipes water | 48 | 0 -8 |

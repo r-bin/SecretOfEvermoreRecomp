@@ -2,7 +2,7 @@
 
 Traders camp beside a river: striped tents and awnings, a fire, two handcarts with bones in them, seven dug graves. A red autumn wood surrounds them, two plank bridges cross the water, grey cliffs close the north.
 
-**Shape.** A flat bank on both sides of a river that runs below it.
+**Shape.** A flat bank on both sides of a river in a basin: the bed 32 below the banks, the full river's water 16 below them, with the banks' rock above it.
 
 **Look out for.** Tents and awnings are bodies on posts. A handcart is a closed box of boards on the ground with its load inside. A grave has four straight walls and one depth, its finds lie on its ground. The river lies below its banks, full or dry (objects 0 and 1 change together). Trees are bodies whose crowns end in leaves, never in a straight line.
 

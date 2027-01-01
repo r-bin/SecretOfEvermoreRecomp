@@ -5,12 +5,12 @@
   "walls": [],
   "floors": [0],
   "widgets": [
-    {"what":"great seated beast","at":[[235,165,110,160]]}
+    {"what":"great seated beast","at":[[208,144,96,144]]}
   ],
   "decoration": [
     {"what":"rubble of the pit"}
   ],
   "parts": [
-    {"is":"widget","at":[[235,165,110,160]],"why":"nobody gets to it, so the collision cannot tell"}
+    {"is":"widget","at":[[208,144,96,144]],"why":"nobody gets to it, so the collision cannot tell"}
   ]
 }

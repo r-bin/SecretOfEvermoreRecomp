@@ -92,7 +92,7 @@ static int ReadLines(const char *file)
     static const char *const kName[] = {
     "Tall", "Drop", "Low", "Face", "Picture", "Sky", "Sparks", "Flat", "Cliff", "Level", "Ramp", "RampEast", "RampWest", "Grass", "Rock", "Thing",
     "RampNorthWest", "RampNorthEast", "Pipe", "Foot", "Tar", "Post", "Plane", "Shade", "Pit", "Hall", "Side", "Cut", "Edge", "Gap", "Window",
-    "Block", "Card", "Body", "Grate", "Well", "Tube", "Giant", "Shell", "Leg", "Limb", "Shine", "Beam", "Acid", "Tree", "Heaven", "Lit", "Slit", "Ball", "Rod", "Slab", "Blaze", "Endless", "Screen", "Mirror"
+    "Block", "Card", "Grate", "Well", "Tube", "Giant", "Shell", "Leg", "Limb", "Shine", "Beam", "Acid", "Tree", "Heaven", "Lit", "Slit", "Ball", "Rod", "Slab", "Blaze", "Endless", "Screen", "Mirror"
     };
     _Static_assert(sizeof kName / sizeof *kName == kRoughMirror + 1, "kName has the kinds of the enum, in its order");
     static M3dRough tried[kLines + kTried];
@@ -528,6 +528,7 @@ void M3dShapePart(M3dWorld *w)
 
 void M3dShapeStands(M3dWorld *w, int room)
 {
+    const int nodes = w->nodes_w * w->nodes_h;
     LinkLines();
     for (size_t k = 0; k < s_space.saids; k++) {
         const Described *d = &s_space.said[k];
@@ -542,7 +543,12 @@ void M3dShapeStands(M3dWorld *w, int room)
                     const float h = HeightAt(d, (float)(x * kM3dNode + kM3dNode / 2 - by[more][0]), (float)(y * kM3dNode + kM3dNode / 2 - by[more][1]));
                     if (isnan(h)) continue;
                     const int gone = M3dBareCell(w, (y >> 2) * w->cells_w + (x >> 2));
-                    if (!turn) in++, bare += gone; else if (!gone || bare * 4 <= in * 3) w->level[y * w->nodes_w + x] = h;
+                    if (!turn) { in++, bare += gone; continue; }
+                    if (gone && bare * 4 > in * 3) continue;
+                    const int i = y * w->nodes_w + x;
+                    if (!w->unheld && (w->unheld = malloc((size_t)nodes * sizeof *w->unheld)) != NULL) for (int k = 0; k < nodes; k++) w->unheld[k] = NAN;
+                    if (w->unheld && isnan(w->unheld[i])) w->unheld[i] = w->level[i];
+                    w->level[i] = h;
                 }
         }
     }

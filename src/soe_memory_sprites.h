@@ -16,6 +16,9 @@ int SoeSpriteChunks(uint32_t sprite, int x, int y);
 /* The record as a picture: per dot its CGRAM entry (0x80 to 0xFF), 0 transparent; *x, *y where its corner lies from the origin. `dot` holds
  * kSoeSpriteSide x kSoeSpriteSide. 0 when there is nothing to draw. */
 int SoeSpriteDots(uint32_t sprite, uint8_t palette_slot, uint8_t *dot, int *x, int *y, int *w, int *h);
+/* The same into a picture of `most` x `most`: no record is larger than kSoeSpriteMost (the idol that carries Rimsala is 128 x 160). */
+enum { kSoeSpriteMost = 272 };
+int SoeSpriteDotsIn(uint32_t sprite, uint8_t palette_slot, uint8_t *dot, int most, int *x, int *y, int *w, int *h);
 /* Whether the game draws the entity where it stands, and with which OBJ priority: 3 over the canopy, 2 under it. */
 int SoeSpriteDepth(uint32_t entity, uint8_t *priority);
 /* Whether the entity, asleep, never wakes again: an enemy who has burst and whom a script still counts. His sprite is the last ring of smoke. */

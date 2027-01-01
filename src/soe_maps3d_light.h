@@ -36,8 +36,11 @@ typedef struct M3dLight {
 typedef struct M3dCaster { float x, y, z; int id, x0, y0, x1, y1; float lift; } M3dCaster;   /* feet, or the place on the ground below; the screen box of its dots; so high above that place they are */
 
 /* What a dot of the picture belongs to. */
-enum { kM3dRoom = 0, kM3dGlowing = 254, kM3dUnlit = 255 };      /* 1..253: caster id; glowing: shines itself, with a halo */
+enum { kM3dRoom = 0, kM3dRide = 253, kM3dGlowing = 254, kM3dUnlit = 255 };      /* 1..252: caster id; ride: a body that carries people (soe_maps3d_rides.c), lit as the room is, but it moves; glowing: shines itself, with a halo */
 
+/* The round halo of what is brighter than anything else in the room (a burst, a living spark): where in the room, how far in its pixels, the colour added in its middle, 0 to 255. */
+enum { kM3dMaxAuras = 8 };
+typedef struct M3dAura { float x, y, z, reach, rgb[3]; } M3dAura;
 typedef struct M3dLighting {
     float ambient;               /* without any light */
     float sun;                   /* added where the sun reaches; 0: none */
@@ -48,7 +51,7 @@ typedef struct M3dLighting {
     float wet, snow;             /* the ground is wet; snow lies on it */
     float relief;                /* how much form the drawing gives to what is flat, 0: none */
     int air;                     /* fog and the like are to be laid over it (soe_maps3d_air.c) */
-    float people;                /* so much light people have two thirds of wherever they are: in a dark cave one sees who comes; 0: none */
+    float people;                /* so much light people have two thirds of where the torch of a dark cave reaches, and less toward its end; 0: none */
     float power;                 /* of every light */
     float sheen;                 /* what even a black surface gives back; less in a fade */
     float white;                 /* how far a flash has turned all colours to white: what shines by its bright dots alone shines no more */
@@ -59,6 +62,8 @@ typedef struct M3dLighting {
     int casters;
     const uint8_t *owner;        /* caster id of the sprite dot at a screen dot, 0 none; within every caster's box */
     int pitch;                   /* from one row of them to the next */
+    M3dAura aura[kM3dMaxAuras];
+    int auras;
 } M3dLighting;
 
 /* The lamp that stands for a dark cave's hole in the darkness: one by hand throws no mirror image on the water right below it. */

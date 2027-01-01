@@ -11,6 +11,10 @@ wished by the owner on 2026-12-30. Who adds something that 2D does not show writ
 | `0x0B` `0x4C` | The side walls stand upright and carry their own drawing, laid back on them: at height h it is h/3 further out | Replaced | stroke for stroke as in 2D, not drawn out |
 | `0x0B` `0x4C` | Half a pilaster behind each buttress; paving up to the foot of the southern wall | Added | hidden parts of what is drawn |
 | `0x06` | The double crown at x 880 to 912 turns from one tree's foot to the other's; the porch roofs go back to the slope as one even surface | Replaced | two upright cards cut it in half |
+| `0x06` | The lake lies 16 below its banks and its bed 32, with upright rock banks | Added | owner: depth even when full; 2D draws no height between water and bank |
+| `0x06` | Ground beside the shore has the room's sand where leaves hang over it | Replaced | the drawing has water or leaves there |
+| `0x06` | Left-over cells of water behind the rock of the dry bed | Left out | hidden in 2D, blue specks in 3D |
+| `0x06` | The hidden bridge's stones lie level, and the rock falls away below them | Added | owner: the glow belongs to the stones |
 | Launch rings: `0x04` `0x2A` `0x2F` `0x36` `0x39` `0x3A` `0x5A` | The inner northern wall, the floor and the sides of the ring have its own stones; in `0x39` the southern parapet stands 16 high | Added | 2D shows the ring from one side only, and the parapet has to be as high as what it hides |
 | `0x2F` | Sides, back and top of the statue's plinth; the awnings' cloths lie level on two posts each | Added | 2D shows their fronts only |
 | `0x2F` | The western way into the dry bed is a slope of 28° | Added | 2D draws shade there and lets one walk down; a bed lies below its banks |
@@ -54,6 +58,7 @@ wished by the owner on 2026-12-30. Who adds something that 2D does not show writ
 | `0x2F` | The hidden walls of seven graves and the earth of their ground; floor and hidden boards of the two handcarts | Added | owner: a pit has one depth all round; a cart is a closed box |
 | `0x2F` | Leaves go on behind crowns, above the dry bed and past the map's southern end | Added | else one sees sand where 2D has leaves |
 | `0x2F` `0x04` `0x68` | Shadows painted on sand | Left out | the light throws them |
+| `0x2F` | The full river lies 16 below upright banks | Replaced | owner: depth even when full |
 | `0x2B` | The great plinths, the blocks on their columns, the statues' blocks and the free columns have sides and backs in their own plain stone; a pale pier stands behind each great column | Added | bodies; the game draws the front only |
 | `0x2B` | Crowns are thick and closed behind, trunks stand below them, and at both borders they close round with leaves of the one crown drawn whole | Added | trees were cards; the border cuts them |
 | `0x2B` | The rock is a wall up to 76 with a level top in the north, a rim 16 high in the south | Added | the drawing ends at the border |
@@ -64,6 +69,7 @@ wished by the owner on 2026-12-30. Who adds something that 2D does not show writ
 | `0x68` | The rock is as high as it is drawn, so the way beside the ship falls by 35 to the east | Replaced | owner; the western cliff is drawn 258 high, the eastern one 210 |
 | `0x68` | Crates, barrels, kegs and porches are whole bodies, also where another one hides them in 2D | Added | they are seen from more sides |
 | `0x68` | The stern is tucked in below the gallery, the props go up into the hull, the cabin is 9 narrower in the west | Replaced | the Boy must be seen beside the cabin; the hull hid the beach |
+| `0x68` | The lift goes straight up before the cliff, then in over the way to the upper ledge | Replaced | 2D moves it north over the drawing |
 | `0x1C` | The white walls between the stalls have sides, stand 56 high and end in a slant in the north | Added | walls are bodies as high as the others |
 | `0x1C` | Awnings slope to straight poles and have a back; awnings and baskets go on past the picture's edge | Added | the hidden part of a thing that is drawn |
 | `0x1C` | The northern wall goes up to 128, the way in below the balcony is a dark corridor; columns and blocks have backs and sides; the basins' water lies below the paving, its banks are upright | Added | the drawing ends there; bodies |
@@ -121,6 +127,7 @@ wished by the owner on 2026-12-30. Who adds something that 2D does not show writ
 | `0x6D` | The southern rim lies 48 high, and the rock rises to 176 in the black behind it | Replaced | owner: nobody is hidden where 2D shows him |
 | `0x6D` | The soft strips of rock along the side walls | Left out | the wall itself stands there, in the northern wall's paint |
 | `0x6D` | Black ground below the bars beside the southern rim and in the way out | Replaced | the drawing has no water there |
+| `0x6D` | The creature is a closed body of its own dots; its back, which the game's camera never sees, shows the front's | Added | owner: partly 3D; nobody drew a back |
 | `0x4B` `0x6D` | Side walls stand up to 9 further out than drawn | Replaced | he is 18 wide, and nearer the wall hid him |
 | `0x4B` | The jar is a round body with plain earth below it; thin rocks have tops in the wall's rock | Added | nobody painted backs and tops |
 | `0x35` | Southern and slanting rims lie 48 high, and the rock rises to 96 in the black behind them; the soft strips of rock beside the side walls are the walls themselves | Replaced | owner: nobody is hidden where 2D shows him |
@@ -151,7 +158,16 @@ wished by the owner on 2026-12-30. Who adds something that 2D does not show writ
 | `0x4B` | Rims that slant or run north to south stand up to 9 further out where he walks | Replaced | he is 18 wide, and on the drawn line the rim hid half of him |
 | `0x4B` | Thin tips of rock at the walls' feet are low stones with a back nobody sees | Replaced | as high as the wall they were spikes, and he is stopped by a triangle there |
 | `0x4B` | The fronts of the narrow piers are 64 high like all others, drawn 47; the southern walls stand up to 20 back under the edge of the black | Replaced | the wall is of one height, and its inner sides showed as lit wedges |
-| `0x4B` | Rims beyond leaning rock at 1264,720, 1488,656 and 112,128 lie at the wall's edge; the scrap of a nook at 1216,512 is left out | Replaced | the walls are upright, and they floated in the black |
+| `0x4B` | The drawn strips of rim along the side walls | Left out | they floated in the black |
+| `0x4B` | The river lies 8 below the floor between upright banks of dark earth, and the walls beside it go on down to it | Replaced | owner: lower; 2D has no height |
+| `0x4B` | Two arms of the river at 560..608,176 and 528..608,368 are plain water | Replaced | the drawing there did not fit the lower river |
+| `0x4B` | A single drop of water on the way at 1184,1328..1360 | Left out | it would be a hole in the way |
+| `0x4B` | 45 fronts drawn lower than the wall reach its top | Replaced | one saw through under the lid |
+| `0x4B` | Enemies outside the torch's light, rats and skeletons too | Left out | owner: they should be invisible there |
+| `0x6B` | Sides and backs of the rock, and the rock behind leaves and boulders, from the rock's own drawing | Added | 2D never shows them |
+| `0x6B` | The black gash at the foot of the north-western wall (48..128, 224..312) is rock | Replaced | upright it was loose black slabs |
+| `0x6B` | The chasm has a black ground 160 below the path, and the fall goes on down to it | Added | 2D paints only black; without it one looks through |
+| `0x6B` | The crown over the pool has no trunk | Left out | it would stand in the water |
 | `0x18` | The eyes and the mouth are openings with a white plane behind them; the teeth lean out by up to 6 and towards each other | Replaced | owner: they are windows, seen from inside |
 | `0x18` | The cocoon is a round body in front of the mouth; behind the red insect it is black | Added | the hidden part of what is drawn |
 | `0x18` | The red insect takes less of the lamps' light than the room | Changed | it is drawn lit already |
@@ -170,6 +186,7 @@ wished by the owner on 2026-12-30. Who adds something that 2D does not show writ
 | `0x3C` | A fine crack in the rock at both ends of the hidden way | Added | owner: with no hint nobody would know the way |
 | `0x0B` | The palace's upper storey stands flush on the lower one | Changed | owner: it is the ground floor once more |
 | `0x05` | The bridge the Revealer shows glows, shimmers and lights the rock; 2D only adds its blue to the rock | Added | owner: a magical bridge, glowing and transparent |
+| `0x05` | The ledge north-west of the cleft has a rim and a rock face that falls into the black | Added | owner: the plateau was missing; the collision map puts it level with the middle way |
 | `0x4F` | The two blunt rocks are closed bodies with rounded corners, sides and a back; the painted shade beside the southern one is gone | Replaced | owner: the rock should be 3D and look like the other rocks |
 | `0x4F` | The cleft before the pots has straight edges, two upright walls of one rock and a black bottom | Replaced | owner's picture 8: torn triangles at its end |
 | `0x07` | The bridge's kerb, railings and rails are deeper than drawn, balusters and pillars are round, the broken ends have a rough stone core, the slab and arches an underside | Added | the drawing shows one side of each; as cards they read flat (owner, 10.png) |
@@ -186,6 +203,41 @@ wished by the owner on 2026-12-30. Who adds something that 2D does not show writ
 | `0x3C` | The little cave of lava and its hidden way lie as deep as the channel | Changed | owner: on one level with the entrance |
 | `0x23` `0x29` | Black openings with a lintel at the ways out; the southern great columns end as low posts | Changed | nobody is hidden behind them |
 | `0x65` | The water lilies stand upright in the water | Added | owner: large flowers pop out like sprites |
+| `0x0C` | The painted shadow under the four beds | Left out | in depth it lies before the legs and the bed hovers |
+| `0x0C` | The brown of the walls' top goes on past the drawing | Added | no hard edge to black behind the rim |
+| everywhere | Explosions, the open energy core and the living sparks shine, have a halo and light what is near | Added | owner, 2026-12-31 |
+| `0x58` | The idol hangs in one upright plane before the walls and comes out a little larger than in 2D | Replaced | it is nearer than the wall; 2D has no depth |
+| `0x07` `0x68` | The rope lift is a body: round boards, posts, beam, braces, a wheel on the rope; backs and undersides repeat the nearest drawn dot | Added | owner: 3D, to drop a proper shadow |
+| `0x1B` | The skeleton's ferry is a body with a hollow hull, oars and a gangway; the skeleton stays flat | Added | owner: the boat should be 3D |
+| `0x1B` | The ferry leaves a furrow and oar marks in the sand, its riders leave no prints | Added | owner: boat footprints, not the boys' |
+| `0x07` `0x68` | Someone at the back edge of the lift stands on its boards; 2D hides his feet behind them | Changed | the boards are a floor |
+| `0x07` | Shadows of rope, lift and people on the river lie where the light from above meets the water 64 below | Changed | they lay as if the water were at 0 |
+| `0x55` `0x56` `0x57` | The northern slope of every wall, in the bricks of a front | Added | seen edge-on in 2D; owner: trapezoids, the same everywhere |
+| `0x55` `0x56` `0x57` | The round ends of the side strips and the stone at a wall's northern end are straight, in the next courses' paint | Replaced | one cross-section for every wall |
+| `0x55` `0x56` `0x57` | A gate is 48 high in a wall of 24, with piers, an underside and the wall's cut in its passage | Replaced | the Boy has to fit under it |
+| `0x55` `0x56` | The crouching figures stand up to 12 further from a side wall; their sockets have sides, a back and a top | Replaced | owner: they clipped into the wall |
+| `0x55` `0x56` `0x57` | Stones that wall up a gate have a back; in `0x56` so has the piece that breaks | Added | closed body |
+| `0x56` | The flights go on below the southern wall, the drawing once more | Added | they end at the rim |
+| `0x58` | The northern slope of the southern wall; the first course of the way out comes from one period further down | Added | the strips' ends are drawn over |
+| `0x09` | Back, flanks and lid of the beast and its throne, and Aegis' back, painted with dark pieces of the same drawing | Added | nobody drew them; a body is closed |
+| `0x09` | The cheeks of the stairs, three dots of thickness under the planks | Added | the same |
+| `0x09` | Black behind the cracks while the statue breaks | Added | the game's cracks are black; else the ground shows |
+| `0x09` | The light stands upright behind the throne and lies inside the shell; six dots of it beside each flank are missing | Replaced | it is one flat column in 2D; the throne's foot leans outward there |
+| `0x6C` | the rope hangs straight | Replaced | drawn with bends that jump with its two states |
+| `0x6C` | painted shadows beside the posts and the steps | Left out | the light throws its own |
+| `0x76` | the castle's wall, its plinth and the lower part of the western bundle behind the trees | Added | 2D shows leaves there; the same wall goes on, from its own stones |
+| `0x76` | side walls, vault and end of the passage, in the dark of its own floor, 32 dots more of it | Added | 2D shows only the floor; brick looked at along the wall became streaks |
+| `0x76` | the wall east of x 560 goes on upright below row 128, down to -128 | Replaced | drawn as if it lay flat |
+| `0x29` | The parts of four statues that stand behind the wall | Added | owner: we can infer how the statue looks behind the wall |
+| `0x24` `0x2D` | The ravine's far wall, its depth and the bridge's sides | Added | owner: the bridge is flat and this is a ravine |
+| `0x24` `0x29` `0x2D` | The wall behind a shining hidden stone is black | Replaced | its dots are the stone's then |
+| `0x23` `0x24` `0x28` `0x29` `0x2D` | Heads at a wall's northern end are low posts | Changed | owner: the wall does not match the collision |
+| `0x2D` | The eastern halls stand one and two storeys higher, the hidden crossing is level over the ravine | Changed | owner: both sides of the bridge have the same height |
+| `0x2D` | The ram's-head column at 150,1270 is half as high and leans back | Replaced | at its full height it hid the statue and an enemy behind it, both seen in 2D |
+| `0x29` `0x2D` | Nothing above the carving of the ram-headed columns | Left out | owner: the black part is a hallucination |
+| `0x09` | A black floor inside the throne while it breaks | Added | else paving shows through |
+| `0x09` | The light stands upright behind the throne and lies inside the shell | Replaced | it is one flat column in 2D |
+| `0x09` | The beast is flatter than a seated one would be: its skull lies level | Replaced | high parts are drawn larger and left the scene's picture |
 | Swamp | A bridge's shadow is stripes the light throws, not the painted band; the water shows the bridge from below | Changed | owner: shadows should be dynamic, and stripes |
 | Jungle, swamp, dark wood | The tiny flowers in the grass stir in the wind, make way and lie flat for a while when trodden on | Added | owner: decoration that answers |
 | Halls, huts, caves | Side walls and southern walls, with the paint of the wall one sees; black above the walls, up to the ceiling | Added | 2D never shows them; [halls.md](../renderer/halls.md) |

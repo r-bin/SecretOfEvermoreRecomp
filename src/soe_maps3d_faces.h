@@ -41,6 +41,8 @@ int M3dFaceSedge(const M3dWorld *w, int cell);      /* blades stand on this cell
 const M3dModel *M3dFacesFlat(const M3dWorld *w, const M3dTexture *paint, int *made);
 /* The light its magical faces give, near what is seen; once a frame. Whether there are any. */
 int M3dFacesMagic(const M3dWorld *w, int scroll_x, int scroll_y, const uint16_t *cgram);
+/* Cells magical faces are painted from lose their mark: BG1 is added behind them as behind a window's daylight, and it is none. Before M3dFacesFind. */
+void M3dFacesNoWindow(const M3dWorld *w, int room, uint8_t *mark);
 /* `how` of the face a triangle belongs to, counted from the mesh's first. */
 int M3dFacesHow(int triangle);
 /* What a face of the room itself is painted from stays when the thing before it goes: 1 BG1, 2 BG2, per cell. */

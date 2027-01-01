@@ -63,6 +63,7 @@ static void Release(M3dWorld *w)
     free(w->bg1); free(w->bg2); free(w->collision); free(w->ways); free(w->first); free(w->moving);
     free(w->level); free(w->ground); free(w->over);
     for (int p = 0; p < 4; p++) free(w->own[p]);
+    free(w->unheld);
     free(w->tile1); free(w->tile2); free(w->hung); free(w->says[0]); free(w->says[1]); free(w->said[0]); free(w->said[1]); free(w->meant); free(w->beside); free(w->pit); free(w->pit_over); free(w->solid); free(w->edged); free(w->relief); free(w->gloom); free(w->marks); free(w->grass); free(w->changed); free(w->rays); free(w->unlit); free(w->tinted); free(w->roofed); free(w->hutted); free(w->backing); free(w->plain); free(w->hut_bare);
     free(w->walk); free(w->cover); free(w->low); free(w->high); free(w->top); free(w->top_down); free(w->crown); free(w->near_top);
     /* What the caller chose stays, or a room of another size is measured without its water and once more in the next frame. The count goes on: whoever keeps
@@ -1621,6 +1622,7 @@ static int Measure(M3dWorld *w, int room, const uint16_t *vram, uint32_t tiles1,
     uint8_t *mark = calloc((size_t)(cw * w->cells_h), 1);
     if (mark) {
         for (int i = 0; i < cw * w->cells_h; i++) mark[i] = (uint8_t)(Shines(w, i) ? kEmitStill : !w->outdoors && Daylight(w, vram, tiles1, tiles2, i, 6) ? kEmitWindow : 0);
+        M3dFacesNoWindow(w, room, mark);
         FindStill(w, mark, kEmitStill);
         /* A room has a window or two (0x18, 0x34). Where the rule finds more, BG1 is added to BG2 for something else (0x0E, 0x30, 0x64). */
         const int before = w->emitters;
@@ -1814,7 +1816,7 @@ static int Measure(M3dWorld *w, int room, const uint16_t *vram, uint32_t tiles1,
     M3dLavaBehind(w);
     M3dGrassBumps(w, vram, tiles1, tiles2, cgram);
     M3dWood(w, vram, tiles2, cgram);
-    M3dBoss(w, room, vram, tiles1, cgram, hangs);
+    M3dBoss(w, room, vram, tiles1, hangs);
     M3dPropsRings(w);
     M3dGiant(w, room, vram, tiles1, tiles2, cgram, hangs);
     M3dShapePart(w);
@@ -1849,6 +1851,7 @@ static int Measure(M3dWorld *w, int room, const uint16_t *vram, uint32_t tiles1,
     free(laid);
     free(leaves);
     free(paint);
+    free(w->unheld), w->unheld = NULL;      /* the last measuring's, or the last room's */
     if (w->described || w->partly) M3dShapeStands(w, room);
     M3dTunnels(w);
     w->measured++;
@@ -2771,7 +2774,6 @@ static void Sheet(const M3dWorld *w, M3dModel *m, int texture, const float *heig
             const int pit = !w->flat && w->pits && w->pit[gy * w->nodes_w + gx] && (w->pits != 2 || !only || w->pit_over[gy * w->nodes_w + gx]);
             for (int k = 0; pit && k < 4; k++) v[k].y -= Depth(w, gx, gy, k), v[k].z = v[k].v + v[k].y;
             if (pit && !only) PitSides(w, m, gx, gy, v);
-            if (only && w->creature && !w->flat && v[0].y + v[1].y < v[2].y + v[3].y - 24) continue;
             /* The side of a house, seen from beside it: nobody drew it. Dark, so its stretched dots do not show. */
             if (w->described && fabsf(v[0].y - v[1].y) > 16 && fabsf(v[3].y - v[2].y) > 16) for (int k = 0; k < 4; k++) v[k].light = 0.6f;
             /* A cliff's side is no paint either: beside a rim it would be the sand of the floor below, stretched. */

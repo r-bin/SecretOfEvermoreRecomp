@@ -95,8 +95,8 @@ the meadow one walks on stays 3 pixels high, or the bank would look low. A bank 
 Bark that runs on for more than a screen's height has no foot (a tree cut off by a maze piece's edge): a round ridge, 36 pixels high. The palette tells bark from leaves (flowers have the bark's too, but one can walk on them), and in the leaves' palette the first six
 colours are undergrowth, the others the grass one walks on. In `0x1F` all of these share one palette: there only the bark's own graphics count.
 
-**Who lives in the well** (`0x6D`, `src/soe_maps3d_boss.c`). The boss is a drawing on BG1. It stands upright on its lowest row, and each of its parts (`Body`: shell, neck, claws, head) swells out by
-itself, bright paint a little more. The parts share one trunk that runs from the middle of one to the middle of the next, so no water shows between them. Behind its back the sheet is cut. The `Grate` lies level, 12 pixels above the water, and who walks there walks on it.
+**Who lives in the well** (`0x6D`). The boss is a drawing on BG1. It is a closed body of faces in the room's own shape file (front and back nets that meet on the drawing's outline, like the skull of `0x27`); the front shows live what the game draws
+there, so eyes, foam, hurt colours and the fade are the game's. It stands while object 1 has state 0. The `Grate` (`src/soe_maps3d_boss.c`) lies level, 12 pixels above the water, and who walks there walks on it.
 
 ## Leaves that stand out
 
@@ -164,6 +164,18 @@ folder; a card that a `shape.json` still has for a row of them is dropped (`Spik
 - **Hidden decoration:** the spikes go, the coping stays (`M3dSpikesFoot`).
 
 Known: in `0x5F`, where one lights the room bit by bit, a rod to a spike that is still dark appears only with that spike.
+
+## Rides
+
+`soe_maps3d_rides.c`, 2027-01-01: what carries people is a body, though the game draws it as a sprite: the rope lift (`0x07`, and the same one in `0x68`) and the skeleton's ferry (`0x1B`).
+
+- **Known by its sprite** (`kKinds`), never by a room.
+- **Made of the sprite's own dots.** A body is a list of parts: boards, walls, round wood, flat cards. A point (x, z, h) takes the sprite's dot at (x, z - h); what the drawing does not show takes the nearest dot of the same part
+  in the same row. The lift has round boards 4 high, posts, beam, braces and a wheel on the rope; the ferry a hollow hull 13 high with boards at 4, oars and a gangway. The skeleton is taken out of the sprite by the colours of bone and stays flat.
+- **Riders** (`M3dRideCarries`) stand on the boards, do not wade and leave no prints. A bush or stone under the boards is covered, as in 2D.
+- **How high a lift hangs** where the game moves it up by moving it north (`0x68`): the room's `kRoughRide` lines, points of its way, evenly in between (`M3dRideLevel`). The camera and the ropes take the same height; the floor painted behind it gave jumps and put it into the cliff.
+- **Shadow**: the parts stop sun and lamps themselves (`M3dRidesClear`), asked anew each frame. A small grid says which parts can shade a place (`M3dRidesAim`), or the ferry cost 13 % more a frame; now 4 %. With widgets hidden body and shadow go, the riders stay.
+- Left: the two are no longer mirrored in water; in one rowing frame the skull covers the bow's tip.
 
 ## Known faults
 

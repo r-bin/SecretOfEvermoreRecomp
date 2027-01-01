@@ -12,10 +12,15 @@ import { buildModel, offsets, spotsOf } from './shape.mts';
 import { entries } from '../tiles/book.mts';
 import { namer } from '../tiles/facts.mts';
 import type { Room } from './room.mts';
-import type { Model, Point, Rect, Shape, ShapeFile, Thing, ThingsFile } from './shape.mts';
+import type { Face, Model, Point, Rect, Shape, ShapeFile, Thing, ThingsFile } from './shape.mts';
 
+/* Without --out it writes the game's own table: a word it does not know must not do that. */
+const unknown = process.argv.slice(2).find((a, i, all) => !['--from', '--out'].includes(a) && !['--from', '--out'].includes(all[i - 1]));
+if (unknown) throw new Error(`${unknown}: unknown. shapes.mts --from <everscript> [--out <file>]`);
 const ROOT = resolve(import.meta.dirname, '../../..'), OUT = join(ROOT, 'out/renderer/rooms'), TARGET = process.argv.includes('--out') ? resolve(process.argv[process.argv.indexOf('--out') + 1]) : join(ROOT, 'src/soe_maps3d_shapes.inc');
 const KIND: Record<Shape['kind'], string> = { floor: 'kFloorAt', liquid: 'kPoolAt', wall: 'kWallOn', ramp: 'kRampAlong', bank: 'kBankUp', dome: 'kDomeOver', cone: 'kConeOver', void: 'kEmpty' };
+/** The stones of the hidden bridges that the Revealer shows. A face painted with them is magical by itself, whatever the room says (docs/renderer/faces.md). */
+const BRIDGE = new Set([622, 623, 627, 628, 632, 633, 639, 640]);
 const kColumn = 100;     // as in src/soe_maps3d_panel.c
 const points: number[] = [], lines: string[] = [], faces: string[] = [];
 const decoder = openDecoder();
@@ -151,7 +156,37 @@ for (const id of readdirSync(OUT).filter(d => existsSync(join(OUT, d, 'shape.jso
     writeFileSync(kept, JSON.stringify({ points: points.slice(from.points), lines: lines.slice(from.lines).map(l => moved(l, -from.points / 2)), clean: clean.slice(from.clean), faces: faces.slice(from.faces), unmatched: unmatched - from.unmatched } satisfies Kept));
 }
 
+/** The cells of BG2 that are such stones, as `x,y`, for every state of an object (`object,state`) and for the room as it is entered (''). */
+function stones(id: string): Map<string, Set<string>> {
+    const plain = decoder.maps.decodeRoom(decoder.rom, parseInt(id, 16)), out = new Map<string, Set<string>>();
+    const look = (m: typeof plain, when: string): void => {
+        const all = m.tilePalette as number[];
+        if (!all.some(g => BRIDGE.has(g))) return;
+        const own = new Set<string>();
+        (m.layer2VramWords as number[][]).forEach((row, y) => row.forEach((c, x) => { const slot = c & 0x3FF; if (BRIDGE.has(all[(slot >> 5) * 8 + ((slot & 15) >> 1)])) own.add(`${x},${y}`); }));
+        if (own.size) out.set(when, own);
+    };
+    look(plain, '');
+    for (const o of plain.objects as { objectIndex: number; maxState: number }[]) for (let s = 1; s <= o.maxState; s++) look(decoder.maps.applyObjectStates(decoder.rom, plain, { [o.objectIndex]: s }), `${o.objectIndex},${s}`);
+    return out;
+}
+
 function describe(id: string, file: ShapeFile): void {
+    const bridge = stones(id), bare = new Set([...bridge.values()].flatMap(q => [...q]));
+    const magical = (f: Face): boolean => {
+        // Without a paint of its own it shows what is drawn where it stands: a dot's row less its height.
+        const xs = f.corners.map(c => c[0]), ys = f.corners.map(c => c[1] - c[2]), [dx, dy] = f.moved ?? [0, 0];
+        const [px, py, w, h] = f.paint ?? [Math.min(...xs) + dx, Math.min(...ys) + dy, Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)];
+        let own = 0;
+        // Only what it shows while it is there: the rock in the same place before the spell is rock.
+        if (f.layers !== '1') for (const at of bridge.get(f.when?.join() ?? '') ?? []) {
+            const [x, y] = at.split(',').map(v => +v * 16), wide = Math.min(px + w, x + 16) - Math.max(px, x), tall = Math.min(py + h, y + 16) - Math.max(py, y);
+            if (wide <= 0 || tall <= 0) continue;
+            own += wide * tall;
+            if (wide * tall >= 100) bare.delete(at);
+        }
+        return !!f.magic || own * 2 > w * h;
+    };
     for (const s of file.shapes) {
         const area: Point[] = s.poly ?? (s.at ? corners(s.at) : []);
         const line = [...(s.foot ?? [])].sort((a, b) => a[0] - b[0]);
@@ -176,9 +211,10 @@ function describe(id: string, file: ShapeFile): void {
     for (const f of file.faces ?? []) {
         if (f.corners?.length !== 4 || f.corners.flat().some(v => !Number.isFinite(v))) throw new Error(`room ${id}, face ${f.id}: it needs four corners [x, row, height]`);
         if (f.moved && (f.paint || f.takes)) throw new Error(`room ${id}, face ${f.id}: moved is for a face without paint, and it takes nothing`);
-        const how = +({ 1: 1, 2: 2, 12: 3 })[f.layers ?? '12']! + (f.fit === 'stretch' ? 4 : f.fit === 'straight' ? 8 : 0) + (f.casts ? { bars: 16, solid: 32, air: 64 }[f.casts] : 0) + (f.takes ? 128 : 0) + (f.air ? 1024 : 0) + (f.day || f.black ? 2048 : 0) + (f.dim || f.black ? 8192 : 0) + (f.part ? { bone: 16384, decoration: 32768, widget: 49152 }[f.part] : 0) + (f.blades ? 65536 : 0) + (f.magic ? 131072 : 0);
+        const how = +({ 1: 1, 2: 2, 12: 3 })[f.layers ?? '12']! + (f.fit === 'stretch' ? 4 : f.fit === 'straight' ? 8 : 0) + (f.casts ? { bars: 16, solid: 32, air: 64 }[f.casts] : 0) + (f.takes ? 128 : 0) + (f.air ? 1024 : 0) + (f.day || f.black ? 2048 : 0) + (f.dim || f.black ? 8192 : 0) + (f.part ? { bone: 16384, decoration: 32768, widget: 49152 }[f.part] : 0) + (f.blades ? 65536 : 0) + (magical(f) ? 131072 : 0);
         faces.push(`{ 0x${id.toUpperCase()}, ${how}, { ${f.corners.map(c => `{ ${c.map(Math.round).join(', ')} }`).join(', ')} }, { ${(f.paint ?? [...(f.moved ?? [0, 0]), 0, 0]).map(Math.round).join(', ')} }${f.air ? `, { ${[0, 1, 2, 3, 4].flatMap(k => f.air![k] ?? f.air![0]).join(', ')} }` : f.when ? NO_AIR : ''}${held(f.when)} },`);
     }
+    if (bare.size) console.log(`room ${id}: ${bare.size} stones of a hidden bridge have no face, so they do not glow: ${[...bare].slice(0, 4).join(' ')} (cells)`);
     for (const { layers, poly, when } of file.gone ?? []) if (poly)
         faces.push(`{ 0x${id.toUpperCase()}, ${256 + { 1: 1, 2: 2, 12: 3 }[layers]}, { ${poly.map(([x, y]) => `{ ${x}, ${y}, 0 }`).join(', ')} }, { 0, 0, 0, 0 }${when ? NO_AIR + held(when) : ''} },`);
     for (const { layers, at, hole, part, when } of file.gone ?? []) if (at) for (const [x, y, w, h] of [at])

@@ -1,10 +1,15 @@
 # 6C: A garden with a well
 
-A path of round stones between round bushes and hedges leads to a stone well with a wooden roof and a few steps beside it. Behind the bushes lies the dark.
+A path of round stones between round bushes and hedges leads to a stone well with a winch on two posts and a few steps beside it. Behind the bushes lies the dark.
 
 **Shape.** A flat lawn; bushes and hedges of one height.
 
-**Look out for.** The bushes are round, each like the next. The well is a perfect cylinder with a dark hollow, and its frame stands on two posts.
+**Look out for.** The bushes are round, each like the next. The well is one calculated body (`gen.mts`, 2026-12-31): a closed ring 68 by 32 and 16 high whose shaft goes down into the dark, two upright posts,
+a round beam with the winch's drum, a straight rope down into the dark of the shaft (2D draws nothing on its end), a crank, and the steps as a closed block 11 high with three treads; whoever stands on top stands on the top board.
+The shadows painted beside posts and steps are left out, the light throws its own.
+
+**Its states.** Object 0 turns the crank half round (arm down, arm up), 1 and 2 move the dots of drum and rope. Object 3 draws the ground south of the ring over people: nobody is seen there then, so they sink below the ground (`well-sink`).
+Objects 4 and 5 change nothing one sees.
 
 <!-- facts: written from room.json by tools/renderer/rooms/pages.mts -->
 | | |

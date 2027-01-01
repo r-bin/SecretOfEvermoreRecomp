@@ -100,6 +100,7 @@ void M3dSandStep(const M3dSky *sky, const M3dWorld *w, const M3dCamera *c, const
 /* Someone (`who`) stands at a map pixel; paws: four small feet instead of two. */
 void M3dSandMoved(int x, int y, int wide, int high, int dx, int dy);
 void M3dSandTread(const M3dWorld *w, int who, float x, float row, int paws);
+void M3dSandFurrow(const M3dWorld *w, float x0, float row0, float x1, float row1, float half);      /* dragged from here to there */
 /* The slope of the sand at a map pixel and how deep it is pressed in; 0 where there is none. */
 int M3dSandSlope(float x, float row, float *across, float *down, float *deep);
 

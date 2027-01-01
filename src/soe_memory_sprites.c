@@ -212,13 +212,13 @@ uint32_t SoeSpriteOf(uint32_t e)
     return !main && !shadow && W(e + 0x60) >= 0x8000 ? SoeSpriteStanding(W(e + 0x60), g_ram[e + 0x22]) : main;
 }
 
-int SoeSpriteDots(uint32_t sprite, uint8_t palette_slot, uint8_t *dot, int *x, int *y, int *w, int *h)
+int SoeSpriteDotsIn(uint32_t sprite, uint8_t palette_slot, uint8_t *dot, int most, int *x, int *y, int *w, int *h)
 {
     int x0, y0, x1, y1;
     const int count = SoeSpriteBox(sprite, &x0, &y0, &x1, &y1), first = RomU8(sprite + 1);
     if (!count) return 0;
     *x = x0, *y = y0, *w = x1 - x0, *h = y1 - y0;
-    if (*w <= 0 || *h <= 0 || *w > kSoeSpriteSide || *h > kSoeSpriteSide) return 0;
+    if (*w <= 0 || *h <= 0 || *w > most || *h > most) return 0;
     memset(dot, 0, (size_t)(*w) * (size_t)(*h));
     /* The first chunk ends up in front (lower OAM index): paint the last first. Within one
      * sprite the character's priority applies to every chunk (mask $CC). */
@@ -236,4 +236,9 @@ int SoeSpriteDots(uint32_t sprite, uint8_t palette_slot, uint8_t *dot, int *x, i
             }
     }
     return 1;
+}
+
+int SoeSpriteDots(uint32_t sprite, uint8_t palette_slot, uint8_t *dot, int *x, int *y, int *w, int *h)
+{
+    return SoeSpriteDotsIn(sprite, palette_slot, dot, kSoeSpriteSide, x, y, w, h);
 }

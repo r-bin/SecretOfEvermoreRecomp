@@ -141,10 +141,6 @@
 { 0x6D, kRoughTall, 0, 0, 0, 0, 176 },   /* the bottom of a well, */
 { 0x6D, kRoughWell, 128, 276, 304, 452, 0 },   /* its mouth high above, */
 { 0x6D, kRoughGrate, 0, 216, 416, 656, 12, 1 << 3 },   /* a grating over the water, */
-{ 0x6D, kRoughBody, 162, 320, 254, 378, 40, 1 << 1 },   /* and who lives there: the shell, */
-{ 0x6D, kRoughBody, 174, 368, 242, 412, 22, 1 << 1 },   /* the neck, */
-{ 0x6D, kRoughBody, 160, 394, 256, 442, 30, 1 << 1 },   /* the claws */
-{ 0x6D, kRoughBody, 188, 398, 228, 440, 40, 1 << 1 },   /* and the head */
 { 0x6D, kRoughHall, 0, 0, 0, 0, 176 },   /* a shaft in the rock: its walls stand all round. They were a cloth over black fog */
 { 0x6D, kRoughSide, 80, 128, 176, 208, 0 },   /* its sides are rock like this, not the daylight painted in the north */
 { 0x6D, kRoughFlat, 352, 592, 416, 656, 0 },   /* the black in the corner: without a flat piece at 0 the program paints the water a fifth brighter */
@@ -497,29 +493,6 @@
 { 0x4F, kRoughFlat, 272, 272, 312, 304, 96 },   /* under a flower */
 { 0x4F, kRoughFlat, 384, 256, 416, 288, 96 },   /* a dry bush at the foot of the ledge */
 { 0x4F, kRoughFlat, 408, 200, 432, 224, 96 },
-{ 0x6B, kRoughTree, 16, 0, 112, 58, 0, 1 << 2 },   /* crowns over the ravine */
-{ 0x6B, kRoughTree, 160, 50, 232, 126, 0, 1 << 2 },
-{ 0x6B, kRoughTree, 224, 80, 304, 170, 0, 1 << 2 },
-{ 0x6B, kRoughTree, 128, 0, 368, 60, 0, 1 << 2 },
-{ 0x6B, kRoughTree, 0, 96, 48, 172, 0, 1 << 2 },
-{ 0x6B, kRoughTree, 0, 272, 64, 376, 0, 1 << 2 | 1 << 5 },   /* with the sand's palette, or sand is taken for the ground behind the leaves: a brown square */
-{ 0x6B, kRoughTree, 320, 208, 416, 282, 0, 1 << 2 },
-{ 0x6B, kRoughTree, 352, 256, 416, 316, 0, 1 << 2 },
-{ 0x6B, kRoughTree, 416, 160, 480, 282, 0, 1 << 2 },
-{ 0x6B, kRoughTree, 304, 336, 416, 444, 0, 1 << 2 },
-{ 0x6B, kRoughTree, 240, 432, 352, 528, 0, 1 << 2 },
-{ 0x6B, kRoughLow, 0, 176, 480, 544, 0 },   /* the rock on both sides of the ravine's path is level, only its boulders stand: it was torn into slabs and black slits */
-{ 0x6B, kRoughFlat, 228, 366, 248, 440, 0 },   /* seams of the side path, painted on BG1 */
-{ 0x6B, kRoughFlat, 224, 476, 244, 544, 0 },
-{ 0x6B, kRoughFlat, 12, 460, 32, 544, 0 },
-{ 0x6B, kRoughFlat, 32, 436, 64, 480, 0 },
-{ 0x6B, kRoughPost, 256, 336, 316, 396, 396 },
-{ 0x6B, kRoughPost, 48, 480, 80, 512, 512 },
-{ 0x6B, kRoughFlat, 64, 272, 128, 428, 0 },
-{ 0x6B, kRoughFlat, 0, 380, 112, 544, 0 },
-{ 0x6B, kRoughFlat, 160, 336, 256, 544, 0 },
-{ 0x6B, kRoughCard, 16, 416, 32, 464, 0, 1 << 7 },
-{ 0x6B, kRoughFlat, 224, 160, 256, 192, 0 },   /* a loose scrap over the abyss */
 { 0x04, kRoughTree, 144, 32, 368, 112, 80, 1 << 2 },   /* the wood round the ring of stone: one row for each cluster of the drawing, cut where a wider one begins below */
 { 0x04, kRoughTree, 144, 112, 368, 176, 64, 1 << 2 },
 { 0x04, kRoughTree, 144, 176, 336, 224, 48, 1 << 2 },
@@ -1309,8 +1282,6 @@
 { 0x28, kRoughGap, 320, 1008, 880, 1088, 250 },   /* the chasm under the brick floor */
 { 0x2A, kRoughFlat, 84, 648, 88, 652, 600 },   /* the squares that carry the level of the last two great columns: nobody walks there, and a shape sets a level only where somebody does */
 { 0x2A, kRoughFlat, 884, 648, 888, 652, 600 },
-{ 0x29, kRoughCard, 112, 0, 128, 103, 1, 1 << 1 | 1 << 7 },   /* and the two half ones in the corners of the galleries */
-{ 0x29, kRoughCard, 544, 0, 560, 103, 1, 1 << 1 | 1 << 7 },
 { 0x29, kRoughCard, 240, 288, 272, 312, 0, 1 << 7 },   /* and they stand before it */
 { 0x29, kRoughCard, 400, 288, 432, 312, 0, 1 << 7 },
 { 0x2E, kRoughFlat, 64, 96, 128, 144, 0 },   /* the bed of embers lies on the floor: it leaned like a wall and lit one wedge with a hard edge */
@@ -1675,6 +1646,10 @@
 { 0x04, kRoughShade, 0, 0, 0, 0, 0x1F, 0 },
 { 0x2F, kRoughShade, 0, 0, 0, 0, 0x1F, 0 },
 { 0x68, kRoughShade, 0, 0, 0, 0, 0x1F, 0 },
+{ 0x68, kRoughRide, 232, 672, 264, 0, 0 },   /* the lift: from the sand, */
+{ 0x68, kRoughRide, 232, 640, 264, 0, 42 },   /* a little out from the cliff, */
+{ 0x68, kRoughRide, 232, 432, 264, 0, 250 },   /* straight up past the way beside the ship, */
+{ 0x68, kRoughRide, 232, 182, 264, 0, 400 },   /* and in over it to the upper ledge */
 { 0x64, kRoughShade, 0, 0, 0, 0, 0x5F, 0 },
 /* 0x04: the row between two crowns has the fringe of both: cut at its border, one crown ended square. */
 { 0x04, kRoughTree, 144, 224, 320, 256, 32, 1 << 2 },

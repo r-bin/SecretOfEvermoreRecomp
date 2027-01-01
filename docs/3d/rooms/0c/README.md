@@ -4,11 +4,11 @@ Two buildings: in the north a store in three rooms with crates, barrels and a co
 
 **Shape.** Boxes stamped into the dark, all 64 deep, joined by narrow ways.
 
-**The inn, piece by piece** (2026-12-31, all but the northern wall are faces). Its walls stand on x 16 and 272, 64 high, the northern foot on row 368. On top lies the drawn rim, 8 wide, and then plain black. The southern wall stands at row 543, so that its rim is seen where 2D draws it, at row 496;
+**The inn, piece by piece** (2026-12-31, all but the northern wall are faces). Its walls stand on x 16 and 272, 64 high, the northern foot on row 368. On top lies the drawn rim, 16 wide in the south, and then its plain brown without an end; at the way out the level rim goes over into the upright one with the drawn round corner. The southern wall stands at row 543, so that its rim is seen where 2D draws it, at row 496;
 the way out is x 64 to 112. The counter is a box 64 by 16 and 16 high, with a round plate whole on its western end; the innkeeper is painted and stands right behind it. Four beds alike: 48 by 16, the mattress 13 high, its western end rounded, the pillow in the east 3 higher, four legs 4 high.
-Seven vases of one form, six here and one in the store: a turned body 17 high on a narrow foot, two flat handles. Shadows of beds and counter are the game's own paint; under each vase lies a small oval of the same paint, for no lamp hangs in the inn and only the windows' beams throw shadows.
+Seven vases of one form, six here and one in the store: a turned body 17 high on a narrow foot, two flat handles. The counter's shadow is the game's own paint. The beds have none: the painted one lay before their legs, and they seemed to hover. Centred under each vase lies a small oval of the same paint, for no lamp hangs in the inn and only the windows' beams throw shadows.
 
-**Look out for.** Crates and barrels stand before the wall in rows, each a body. Beds are cuboids; without them the floor below is plain planks, the painted shadow goes along. The posts between the windows belong to the wall.
+**Look out for.** Crates and barrels stand before the wall in rows, each a body. Beds are cuboids; without them the floor below is plain planks, and both windows still shine. The posts between the windows belong to the wall.
 
 <!-- facts: written from room.json by tools/renderer/rooms/pages.mts -->
 | | |

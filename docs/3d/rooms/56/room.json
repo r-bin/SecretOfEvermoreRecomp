@@ -2,8 +2,8 @@
   "says": "Pyramid: the maze with the sarcophagi",
   "biome": "indoor",
   "tags": ["maze","columns"],
-  "walls": [48,64,80,112],
-  "floors": [0],
+  "walls": [24,48,56,72],
+  "floors": [0,24],
   "widgets": [
     {"what":"pair of long-necked beasts before a block of wall","at":[[200,579,112,49],[424,579,112,49],[200,675,112,49],[424,675,112,49],[200,771,112,49],[424,771,112,49]]},
     {"what":"shouting idol on a socket","at":[[830,47,42,81],[1000,143,42,81],[1070,143,42,81],[1256,143,42,81],[1326,143,42,81]]},

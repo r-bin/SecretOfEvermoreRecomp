@@ -6,7 +6,7 @@
 { 0x08, kM3dBone, 688, 240, 752, 352 },
 { 0x08, kM3dBone, 688, 480, 752, 592 },
 { 0x08, kM3dBone, 688, 734, 752, 848 },
-{ 0x09, kM3dWidget, 235, 165, 345, 325 },   /* nobody gets to it, so the collision cannot tell */
+{ 0x09, kM3dWidget, 208, 144, 304, 288 },   /* nobody gets to it, so the collision cannot tell */
 { 0x0A, kM3dBone, 16, -34, 80, 80 },   /* buttresses of the town wall */
 { 0x0A, kM3dBone, 16, 222, 96, 336 },
 { 0x0A, kM3dBone, 16, 784, 100, 928 },

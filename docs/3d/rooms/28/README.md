@@ -8,6 +8,8 @@ One comes down a rope in a high shaft in the north. A short corridor leads south
 - The bricks between x 320 and 880 are a lid of 15 pieces (objects 17 to 31). Below lies a pit with upright walls and a black bottom, 80 deep.
 - A hidden way leads out of the long hall westwards, in the dark, into a small chamber of rock with a jar. 2D shows whoever walks there all the time, on plain black: so there is black ground, no wall.
 - Two free pieces of wall with a torch stand in the middle hall; the skulls sit in the altar behind its bars, sunk into it.
+- The torches beside the last columns of the great stairs hang on their niches, once.
+- The heads at the northern end of a wall are low posts, 22 high, on the first ground one cannot enter: their shafts are lost in the black, and a tall wall there would stand beside its own collision. A low step of the wall joins them to it.
 - Five gates (objects 2, 3, 14, 15, 16) sink into the floor in steps of 16.
 
 <!-- facts: written from room.json by tools/renderer/rooms/pages.mts -->

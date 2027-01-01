@@ -92,6 +92,8 @@ shadows; fireflies only while fewer than 17 lights burn, five at most.
 smaller. Where two pixels differ by more than 0.42 the sand slides. The wind levels everything in about a minute, in a storm in a few seconds, and drives long
 ripples along. Only the slope is used: the light tilts the surface, and a hollow is darker. The game's own dunes are drawn in the picture and stay.
 
+A ferry presses a furrow and the marks of its oars (`M3dSandFurrow`); who rides leaves no print.
+
 ## 5. Animals
 
 `src/soe_maps3d_fauna.c`. Nobody can touch them, and they are gone in rain, snow and sandstorms.

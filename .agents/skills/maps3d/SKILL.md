@@ -38,7 +38,7 @@ Never write a room number into the C code to repair one room. The only two rooms
 | `src/soe_maps3d_tunnel.c`, `src/soe_maps3d_objects.c` | a floor for each level where people walk over each other; what a gate, a bridge, a wall that breaks turns the room into | [tunnels.md](../../../docs/3d/tunnels.md), [objects.md](../../../docs/3d/objects.md) |
 | `src/soe_maps3d_terrace.c` | floors, ramps and cliffs without stairs, heights by colour, grass one can cut | [terraces.md](../../../docs/renderer/terraces.md) |
 | `src/soe_maps3d_body.c` | the giant bug of `0x67` and the rocks round it, by colour | [giants.md](../../../docs/renderer/giants.md) |
-| `src/soe_maps3d_props.c`, `_plants.c`, `_petals.c`, `_spikes.c` | gourds, flowers, mushrooms, fire pits; ferns, fans of leaves, weeds; tiny flowers that bend: drawings taken off the sheets; iron spikes on walls with their rod | [props.md](../../../docs/renderer/props.md) |
+| `src/soe_maps3d_props.c`, `_plants.c`, `_petals.c`, `_spikes.c`, `src/soe_maps3d_rides.c` | gourds, flowers, mushrooms, fire pits; ferns, fans of leaves, weeds; tiny flowers that bend: drawings taken off the sheets; iron spikes on walls with their rod; the rope lift and the ferry | [props.md](../../../docs/renderer/props.md) |
 | `src/soe_maps3d_stones.c` | loose stones, skulls, rocks as bodies on their own row; dunes | [props.md](../../../docs/renderer/props.md), *Loose stones* |
 | `src/soe_maps3d_endless.c` | the desert that goes round | [world.md](../../../docs/renderer/world.md), *Endless ground* |
 | `src/soe_maps3d_gutter.c`, `src/soe_maps3d_basin.c` | half pipes, whole pipes, basins: known by tile (`src/soe_maps3d_forms.inc`, generated) | [pipes.md](../../../docs/renderer/pipes.md) |
@@ -99,7 +99,7 @@ wish; never in git). Commit by path, push, then `node tools/renderer/lab.mts pla
 
 ## 5. Traps
 
-- **A failed build leaves the old program,** and its pictures look as if the change did nothing. Read the last line of `build`.
+- **A failed build leaves the old program,** and its pictures look as if the change did nothing. Read the last line of `build`. Nor may a generator run without `--out` beside others' half-done rooms: it writes the game's table.
 - **`CMakeLists.txt` touched = everything compiled again,** many minutes. A new file of the mod is worth it, a rename is not.
 - **Compare with a run without the mod** (`flat` does), never with the shot named `game`: it can hold our own picture. Fast-forward moves animations by a frame or two: `flat` runs without it.
 - **Bridges, stairs or cabins over black** need a description, no rule: [panels.md](../../../docs/renderer/panels.md) has the recipe. At most 1024 raised pieces a room.

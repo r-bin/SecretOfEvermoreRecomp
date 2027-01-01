@@ -226,6 +226,7 @@ What the owner asked of every room when the polish round began ([polish.md](poli
 | What the swamp's boss spits glows, and so do the lantern enemies: they are a kind of fire (2026-12-31) | *Where the lights are*, the same |
 | The teleporter's animation glows | *Where the lights are* in [light.md](../renderer/light.md) |
 | In the Oglin tunnel `0x4B` the Boy has the light of a torch; it shows roughly as much of the floor as the bright circle of 2D (2026-12-31; before: "a little more" than that) | *Torch in the dark*, the same |
+| In the Oglin tunnel `0x4B` nobody is seen outside the light, also those 2D shows there (2027-01-01) | *Torch in the dark*, the same |
 
 ## Flights
 

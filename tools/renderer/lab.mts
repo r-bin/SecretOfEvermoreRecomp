@@ -19,7 +19,7 @@
 //   Where two ways cross, x,y,1 or x,y,2 says on which collision plane; elsewhere the place itself does.
 //   No weather, nothing that flies or drifts, no smoke: pictures show the maps. SOE_MAPS3D_WEATHER=changing (or storm, …): all of it, as players see it.
 import { execFileSync, spawn } from 'node:child_process';
-import { constants, copyFileSync, cpSync, existsSync, linkSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, symlinkSync, utimesSync, writeFileSync } from 'node:fs';
+import { constants, copyFileSync, cpSync, existsSync, linkSync, mkdirSync, readFileSync, readdirSync, realpathSync, renameSync, rmSync, statSync, symlinkSync, utimesSync, writeFileSync } from 'node:fs';
 import { cpus } from 'node:os';
 import { basename, join, resolve } from 'node:path';
 import { REPO, defaultRom } from '../compare/paths.mts';
@@ -94,7 +94,8 @@ export function doorScript(wram: Uint8Array, address: number, frames = 700): str
 const clone = (from: string, to: string): void => cpSync(from, to, { recursive: true, verbatimSymlinks: true, mode: constants.COPYFILE_FICLONE });
 
 function build(): void {
-    const whole = join(REPO, 'build'), linked = (dir: string): string[] => existsSync(join(dir, OBJECTS, 'link.txt')) ? [...readFileSync(join(dir, OBJECTS, 'link.txt'), 'utf8').matchAll(/\/src\/(soe_(?!maps3d)\w+\.c)\.o/g)].map(m => m[1]) : [];
+    /* In a worktree build/ is a link to the main one: copied as a link, the lab built into the owner's game (2026-12-31, 2027-01-01). */
+    const at = join(REPO, 'build'), whole = existsSync(at) ? realpathSync(at) : at, linked = (dir: string): string[] => existsSync(join(dir, OBJECTS, 'link.txt')) ? [...readFileSync(join(dir, OBJECTS, 'link.txt'), 'utf8').matchAll(/\/src\/(soe_(?!maps3d)\w+\.c)\.o/g)].map(m => m[1]) : [];
     // The whole build gained a source file that is not the mod's (a new plugin): the copy could not link its caller, so it is made anew.
     const lacks = existsSync(BUILD) && existsSync(join(whole, GAME)) && linked(whole).some(f => !linked(BUILD).includes(f));
     const fresh = lacks || !existsSync(BUILD);     // its objects are as new as the copy, and still made from older sources
@@ -109,7 +110,9 @@ function build(): void {
     const flags = readFileSync(join(BUILD, OBJECTS, 'flags.make'), 'utf8'), flag = (k: string): string => flags.match(new RegExp(`^${k} = (.*)$`, 'm'))?.[1] ?? '';
     // What CMakeLists.txt adds for a single file stands apart: without it the lab once measured, and drew, with -O1.
     const told = (f: string): string | undefined => flags.match(new RegExp(`/src/${f.replace('.', '\\.')}\\.o_OPTIONS = (.*)$`, 'm'))?.[1];
-    const own = (f: string): string => (told(f) ?? (flags.includes(`/src/${f}.o`) || !ours.includes(f) ? '' : told('soe_maps3d.c')) ?? '').replaceAll(';', ' ');     // a file newer than the copy: as its neighbours
+    // Bound C without its SOE_COST has no marks: a fade in 0x3F ended the program (2027-01-01).
+    const named = (f: string): string => (flags.match(new RegExp(`/src/${f.replaceAll('.', '\\.')}\\.o_DEFINES = (.*)$`, 'm'))?.[1] ?? '').split(';').filter(Boolean).map(d => ` -D${d}`).join('');
+    const own = (f: string): string => named(f) + ' ' + (told(f) ?? (flags.includes(`/src/${f}.o`) || !ours.includes(f) ? '' : told('soe_maps3d.c')) ?? '').replaceAll(';', ' ');     // a file newer than the copy: as its neighbours
     const src = join(REPO, 'src'), ours = readdirSync(src).filter(f => f.startsWith('soe_maps3d')), time = (f: string): number => existsSync(f) ? statSync(f).mtimeMs : 0;
     // A header concerns every file, a table (.inc) only the one that includes it.
     const shared = Math.max(...ours.filter(f => f.endsWith('.h')).map(f => time(join(src, f)))), tables = ours.filter(f => f.endsWith('.inc'));

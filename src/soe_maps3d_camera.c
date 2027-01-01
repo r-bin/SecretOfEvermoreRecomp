@@ -226,7 +226,9 @@ static void Follow(const M3dFilm *f, M3dCamera *c)
     }
     if (c->distance > 0 && f->boy && f->seen) {
         const float x = f->x - c->x, v = f->y - c->z, half = c->half_w / c->scale;
-        const float out = fmaxf(fmaxf(fabsf(x) - half, fabsf(v) - kLines / 2) - kPast, 0), counts = fmaxf(0, 1 - out / kFade);
+        /* A script that holds the camera and leaves him outside the picture wants something else to be seen (the head of the statue in 0x09): a little outside he counts no more. */
+        const int held = f->to_x >= 0;
+        const float out = fmaxf(fmaxf(fabsf(x) - half, fabsf(v) - kLines / 2) - (held ? 0 : kPast), 0), counts = fmaxf(0, 1 - out / (held ? kPast : kFade));
         const float s = c->distance / (c->distance - fminf(v, c->distance / 2)), edge = fmaxf(half - kSide, fabsf(x));
         if (fabsf(x) * s > edge) to_x = (x - copysignf(edge / s, x)) * counts;
         /* His feet stay above the status bar wherever the picture ends, unless 2D has them behind it, too: then as far as there. */

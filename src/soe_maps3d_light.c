@@ -6,6 +6,7 @@
  * through the characters' silhouettes. How narrowly a ray clears an edge makes the shadow's edge soft.
  */
 #include "soe_maps3d_light.h"
+#include "soe_maps3d_rides.h"
 #include "soe_maps3d_faces.h"
 #include "soe_maps3d_props.h"
 #include "soe_maps3d_lava.h"
@@ -772,6 +773,14 @@ static float SeesWindow(const M3dLighting *l, const uint8_t *near, const M3dLigh
     return sum / 5;
 }
 
+/* The height a place on water that lies deep below the floor (the river of 0x07, at -64) is asked from for what hangs free or walks over it: as if it lay at 0, the shadow of a rope was a line far
+ * from where it falls. Everything else stays at the floor's height: shallow pools, whose rim is near, and rock faces, which would change in every other room. The flat picture as ever. */
+#define kDeep 24.0f
+static float SunkenAt(const Job *j, float y, int water) { return water && y < -kDeep && j->l->camera->distance > 0 ? y : M3dMost(y, 0); }
+
+/* What is built, not somebody: the room, and a body that carries people. It looks where its surface looks. */
+static int IsBuilt(int id) { return id == kM3dRoom || id == kM3dRide; }
+
 /* ---- what stays ---- */
 
 /* Most of a room never moves, and so what the sun and the windows reach of it never changes. It is asked once for a map pixel and kept, in a table that
@@ -900,7 +909,7 @@ static Point PastLip(const M3dWorld *w, Point p, Point from, Point looks)
 }
 
 /* What of a place never changes, for the sun and the light from everywhere. `from`: just off its surface. */
-static const Kept *KeptAt(const M3dLighting *l, Point p, Point from, Point looks, int x, int row, Kept *spare)
+static const Kept *KeptAt(const M3dLighting *l, Point p, float true_y, Point from, Point looks, int x, int row, Kept *spare)
 {
     const M3dWorld *w = l->world;
     const int in = s_keep.kept && x >= 0 && row >= 0 && x < w->w && row < w->h, late = (row & (kTurns - 1)) >= s_keep.turned;
@@ -922,14 +931,14 @@ static const Kept *KeptAt(const M3dLighting *l, Point p, Point from, Point looks
         float round = 0;
         for (int i = 0; i < 6; i++) round += M3dClamp((TopSoft(w, from.x + kFar[i][0], from.z + kFar[i][1]) - p.y - 3) / 36, 0, 1);
         k->round = (uint8_t)(round * 42 + 0.5f);
-        k->hang = M3dRodsAny() ? (uint8_t)(M3dRodsHang(p.x, p.y, p.z, looks.x, looks.y, looks.z) * 255 + 0.5f) : 0;
+        k->hang = M3dRodsAny() ? (uint8_t)(M3dRodsHang(p.x, true_y, p.z, looks.x, looks.y, looks.z) * 255 + 0.5f) : 0;
         k->y = p.y, k->tag = tag;
     }
     k->turn = (uint8_t)(turn - 1);
     if (l->sun > 0) {
-        const float *sun = s_keep.sun[late];
-        k->clear = (uint8_t)(Clear(w, out, sun[0], sun[1], sun[2], 130) * M3dRodsClear(NULL, p.x, p.y, p.z, sun[0], sun[1], sun[2], 130) * 255 + 0.5f), k->turn = turn;
-        const float bars = (w->faced && M3dFacesBar() ? M3dFacesClear(~(uint64_t)0, p.x, p.y, p.z, sun[0], sun[1], sun[2], 130) : 1) * (M3dSpikesAny() ? M3dSpikesClear(p.x, p.y, p.z, sun[0], sun[1], sun[2], 130) : 1);
+        const float *sun = s_keep.sun[late], far = 130 - (true_y < 0 ? true_y / sun[1] : 0);
+        k->clear = (uint8_t)(Clear(w, out, sun[0], sun[1], sun[2], 130) * M3dRodsClear(NULL, p.x, true_y, p.z, sun[0], sun[1], sun[2], far) * 255 + 0.5f), k->turn = turn;
+        const float bars = (w->faced && M3dFacesBar() ? M3dFacesClear(~(uint64_t)0, p.x, true_y, p.z, sun[0], sun[1], sun[2], far) : 1) * (M3dSpikesAny() ? M3dSpikesClear(p.x, true_y, p.z, sun[0], sun[1], sun[2], far) : 1);
         k->what = (uint8_t)((k->what & (kBars - 1)) | (int)((1 - bars) * 7 + 0.5f) * kBars);
     }
     return k;
@@ -984,6 +993,7 @@ typedef struct Run {
     int lights;
     uint8_t light[kM3dMaxLights], pane[kM3dMaxLights], beam[kM3dMaxLights], sun[kM3dMaxCasters + 1];
     Point a, b;                  /* the box they all lie in */
+    float pit;                   /* and the deepest of them so far below the floor */
 } Run;
 
 /* From one neighbour to the next on the same surface: of the two, `back` and `on` pixels away, the one whose depth is nearer to this one's and in line with the pixel
@@ -1054,7 +1064,7 @@ static void FindNear(const Job *j, Run *r)
     for (int k = 0; k < l->casters; k++) {
         const M3dCaster *c = &l->caster[k];
         const float along = (c->x - mx) * ux + (c->z - mz) * uz, side = (c->x - mx) * uz - (c->z - mz) * ux;
-        if (along + wide < 2 || along - wide > 130 * flat || fabsf(side) > 33 + wide) continue;
+        if (along + wide < 2 || along - wide > (130 + r->pit / l->sun_y) * flat || fabsf(side) > 33 + wide) continue;
         r->sun[++r->sun[0]] = (uint8_t)k;
     }
 }
@@ -1117,6 +1127,20 @@ static int BlockedBelow(const M3dWorld *w, const M3dLight *a, float px, float py
     return 0;
 }
 
+/* A ride has its shadow where the place really is, however deep. */
+static float PastRides(const M3dLight *a, float x, float y, float z)
+{
+    const float dx = a->x - x, dy = a->y - y, dz = a->z - z, far = sqrtf(dx * dx + dy * dy + dz * dz) + 1e-3f;
+    return M3dRidesClear(x, y, z, dx / far, dy / far, dz / far, far - 4);
+}
+
+/* So much of a torch in the dark is left at a place: all of it near him, nothing beyond the round the game cuts into its darkness. */
+static float TorchLeft(const M3dLight *a, float x, float z)
+{
+    const float dx = a->x - x, dz = a->z - kTorchNorth - z, at = M3dClamp((sqrtf(dx * dx + dz * dz) / a->wide - kTorchFull) / (kTorchEnd - kTorchFull), 0, 1);
+    return 1 - at * at * (3 - 2 * at);
+}
+
 /* The light of a lamp, a fire, a spell on a run. */
 static void Shines(const Job *j, Run *r, int which)
 {
@@ -1151,31 +1175,41 @@ static void Shines(const Job *j, Run *r, int which)
     uint64_t bars = 0;
     if (l->world->faced && M3dFacesBar()) {
         /* The box lies just off the surface; the rays start on it. */
-        const float lo[3] = { r->a.x - 4, r->a.y - 4, r->a.z - 6 }, hi[3] = { r->b.x + 4, r->b.y + 4, r->b.z + 6 }, to[3] = { ax, ay, az };
+        const float lo[3] = { r->a.x - 4, r->a.y - 4 - r->pit, r->a.z - 6 }, hi[3] = { r->b.x + 4, r->b.y + 4, r->b.z + 6 }, to[3] = { ax, ay, az };
         bars = M3dFacesBetween(lo, hi, to);
     }
     M3dRods rods = { 0 };
-    if (M3dRodsAny()) M3dRodsBetween((r->a.x + r->b.x) / 2, (r->a.y + r->b.y) / 2, (r->a.z + r->b.z) / 2, a->x, a->y, a->z, 2 + (fabsf(r->b.x - r->a.x) + fabsf(r->b.y - r->a.y) + fabsf(r->b.z - r->a.z)) / 2, &rods);
+    if (M3dRodsAny()) M3dRodsBetween((r->a.x + r->b.x) / 2, (r->a.y + r->b.y) / 2, (r->a.z + r->b.z) / 2, a->x, a->y, a->z, 2 + r->pit + (fabsf(r->b.x - r->a.x) + fabsf(r->b.y - r->a.y) + fabsf(r->b.z - r->a.z)) / 2, &rods);
+    const int rides = M3dRidesAny();
     uint8_t between[kM3dMaxCasters + 1];
     Between(j, r, a, j->near[which], between);
     for (int k = 0; k < r->n; k++) {
         float s = much[k];
         if (s * colour < 0.01f) continue;
-        const float true_y = j->y[r->i + k];
+        const float true_y = j->y[r->i + k], low_y = SunkenAt(j, true_y, r->water[k]);
         if (lamp && true_y < a->floor - 12.0f) {
             const float rdy = ay - true_y;
             if (flat[k] * flat[k] + rdy * rdy >= reach || BlockedBelow(l->world, a, j->x[r->i + k], true_y, j->z[r->i + k])) continue;
         }
         const Point p = { j->x[r->i + k], M3dMost(true_y, 0), j->z[r->i + k] };
-        if (bars) s *= M3dFacesClear(bars, p.x, p.y, p.z, dx[k], dy[k], dz[k], away[k] - 4);
-        if (rods.n) s *= M3dRodsClear(&rods, p.x, p.y, p.z, dx[k], dy[k], dz[k], away[k] - 4);
+        /* What hangs free is asked from where the place really is, also in a pit. */
+        Point low = p, to = { dx[k], dy[k], dz[k] };
+        float far = away[k];
+        if (low_y < 0) {
+            const float x = ax - p.x, y = ay - low_y, z = az - p.z;
+            far = sqrtf(x * x + y * y + z * z) + 1e-3f, low.y = low_y, to = (Point){ x / far, y / far, z / far };
+        }
+        if (bars) s *= M3dFacesClear(bars, low.x, low.y, low.z, to.x, to.y, to.z, far - 4);
+        if (rods.n) s *= M3dRodsClear(&rods, low.x, low.y, low.z, to.x, to.y, to.z, far - 4);
         const int own = id[k * j->scale];
         if (own == kM3dRoom && a->roof > 0 && p.y > a->roof - 8) continue;       /* carried through a tunnel: nothing of it reaches the rock above */
         float clear = Sees(which, (dx[k] <= 0 ? 1 + way[k] : 3 - way[k]) * (kWays / 4), flat[k], rise[k], r->skin[k] > kRing ? OwnWall(r, k, a, flat[k]) : r->skin[k]);
-        if (clear > 0 && between[0]) clear *= PastCasters(l, between, p, own, a->carrier, dx[k], dy[k], dz[k], away[k], 0.15f);
+        if (clear > 0 && between[0]) clear *= PastCasters(l, between, low, own, a->carrier, to.x, to.y, to.z, far, 0.15f);
+        if (clear > 0 && rides) clear *= PastRides(a, p.x, true_y, p.z);
         /* What falls on water goes into it, for the most part. As bright as on sand, every bay by a torch was a sheet of ice. The lamp of a dark cave is all there is to see by: the river shines blue in it, and says where the way ends (0x4B). */
         Arrives(r, k, r->water[k] && a->id != kCaveLamp ? s * kInWater : s, clear, a->r, a->g, a->b);
-        if (clear > 0 && r->water[k] && a->id != kCaveLamp) {
+        /* A spell, a spark: small, and right over the water. Its mirror image, cut up by the pipes of 0x6D, was a row of hard white squares; the thing itself is mirrored as a picture already. */
+        if (clear > 0 && r->water[k] && a->id != kCaveLamp && a->kind != kLightEffect) {
             /* A mirror does not fade with the distance as a matt floor does, only where the light's reach ends. */
             const float back = l->power * fminf(1, (1 - away[k] * over) * 1.6f) * clear * Glint(r->across[k], r->down[k], dx[k], dy[k], dz[k]) * (a->carrier ? 0.22f * dim : 1);
             r->back[0][k] += back * a->r, r->back[1][k] += back * a->g, r->back[2][k] += back * a->b;
@@ -1183,11 +1217,30 @@ static void Shines(const Job *j, Run *r, int which)
     }
 }
 
-/* Daylight through a round hole in the ceiling. */
+/* How much of what falls from straight above is kept off a place by what juts out over it: claws under a shell. */
+static float Under(const M3dWorld *w, Point p)
+{
+    enum { kBeside = 5 };
+    static const int at[5][2] = { { 0, 0 }, { kBeside, 0 }, { -kBeside, 0 }, { 0, kBeside }, { 0, -kBeside } };
+    float sum = 0;
+    for (int k = 0; k < 5; k++) sum += M3dClamp((M3dWorldAt(w, w->crown, p.x + (float)at[k][0], p.z + (float)at[k][1]) - p.y - 6) / 14, 0, 1);
+    return sum / 5;
+}
+
+/* Daylight through a round hole in the ceiling. It falls steeply: what stands in it as a body of its own gets it on top, little on its flanks and none below what juts out. Its drawing has light and
+ * shade already, so it takes only a part of it (kPainted); as much as the floor, the creature of 0x6D was twice as bright as drawn, and its dark ribs were washed out. */
 static void Falls(const Job *j, Run *r, const M3dLight *a)
 {
+    static const float kPainted = 0.42f;
+    const size_t dot = (size_t)(r->i / j->gw * j->scale + j->scale / 2) * (size_t)j->w + (size_t)(r->i % j->gw * j->scale + j->scale / 2);
     for (int k = 0; k < r->n; k++) {
         if (!r->live[k]) continue;
+        if (j->id[dot + (size_t)(k * j->scale)] == kM3dRoom && M3dIsBody(j->px[dot + (size_t)(k * j->scale)])) {
+            const Point p = { r->fx[k], r->fy[k], r->fz[k] };
+            const float at = Shaft(a, p.x, p.z), up = M3dClamp(r->ny[k], 0, 1);
+            if (at > 0 && up > 0) Arrives(r, k, 1.9f * kPainted * j->l->power * at * up * up, 1 - Under(j->l->world, p), a->r, a->g, a->b);
+            continue;
+        }
         const Point p = { j->x[r->i + k], M3dMost(j->y[r->i + k], 0), j->z[r->i + k] };
         const float power = j->l->power, mist = Mist(a, p) * power * 0.30f, at = Shaft(a, r->fx[k], r->fz[k]);
         r->back[0][k] += mist * a->r, r->back[1][k] += mist * a->g, r->back[2][k] += mist * a->b;
@@ -1298,7 +1351,7 @@ static void LightRun(const Job *j, int x, int y, int n)
         plain[0] = -1;                           /* `lit` says it all */
         memset(j->way + kWayParts * i, 0, kWayParts * sizeof *j->way);
         j->lies[i] = 0, j->steep[i] = 0;
-        j->kind[i] = id == kM3dRoom ? kLoneDot : kPersonDot;
+        j->kind[i] = IsBuilt(id) ? kLoneDot : kPersonDot;
         if (j->sample_depth[i] >= 1e8f || id >= kM3dGlowing) continue;
         Point p = { j->x[i], j->y[i], j->z[i] };
         if (id == kM3dRoom && (j->px[dot + (size_t)(k * scale)] | 0xFF000000u) == 0xFF000000u && M3dWorldOutside(l->world, p.x, p.z)) continue;      /* black, whatever shines */
@@ -1309,7 +1362,7 @@ static void LightRun(const Job *j, int x, int y, int n)
             if (glow > 0 && green) { lit[0] = 0.05f + glow * glow * 0.80f, lit[1] = 0.22f + glow, lit[2] = glow * 0.8f; continue; }
             if (glow > 0) { lit[0] = 0.30f + glow, lit[1] = 0.05f + glow * glow * 0.86f, lit[2] = glow; continue; }
             if (j->px[dot + (size_t)(k * scale)] >> 24 == kM3dIsSmall) r.nx[k] = 0, r.ny[k] = 1, r.nz[k] = 0;
-        } else r.nx[k] = 0, r.ny[k] = 0.6f, r.nz[k] = 0.8f;      /* a character faces us */
+        } else if (id != kM3dRide) r.nx[k] = 0, r.ny[k] = 0.6f, r.nz[k] = 0.8f;      /* a character faces us */
         r.live[k] = 1, any = 1;
         col[k] = id == kM3dRoom ? M3dFloor(p.x) : -1, row[k] = M3dFloor(p.z - p.y);      /* the map pixel */
         /* A body before water is painted where the water would be, and is none. */
@@ -1330,13 +1383,15 @@ static void LightRun(const Job *j, int x, int y, int n)
         }
         const float up = r.ny[k];
         M3dSnow snow = { 0 };
-        const int dry = id == kM3dRoom && !r.water[k];
+        const int dry = IsBuilt(id) && !r.water[k];
         j->steep[i] = (uint8_t)(dry ? 255 * M3dClamp((0.6f - up) * 2.5f, 0, 1) : 0);
-        const int white = dry && l->snow > 0 && M3dSnowAt(l->world, p.x, p.y, p.z, up, M3dReliefBright(x + k, y), &snow);
-        /* What lies below the floor (a sunken pool) gets the light of its rim: the heights that stop rays know no pits. */
+        const int white = dry && id == kM3dRoom && l->snow > 0 && M3dSnowAt(l->world, p.x, p.y, p.z, up, M3dReliefBright(x + k, y), &snow);
+        /* What lies below the floor (a sunken pool) gets the light of its rim: the heights that stop rays know no pits. What hangs free throws its shadow where the place really is. */
+        const float true_y = SunkenAt(j, p.y, r.water[k]);
+        r.pit = M3dMost(r.pit, -true_y);
         p.y = M3dMost(p.y, 0);
         r.fx[k] = p.x + r.nx[k] * 3, r.fy[k] = p.y + r.ny[k] * 2 + 1, r.fz[k] = p.z + r.nz[k] * 5;
-        still[k] = KeptAt(l, p, (Point){ r.fx[k], r.fy[k], r.fz[k] }, (Point){ r.nx[k], r.ny[k], r.nz[k] }, col[k], row[k], &spare[k]);
+        still[k] = KeptAt(l, p, true_y, (Point){ r.fx[k], r.fy[k], r.fz[k] }, (Point){ r.nx[k], r.ny[k], r.nz[k] }, col[k], row[k], &spare[k]);
         const int sky = l->world->heaven && j->px[dot + (size_t)(k * scale)] >> 24 == kM3dIsDay;      /* a sky of faces, far behind the room (0x37) */
         if (id == kM3dRoom && (sky || still[k]->what & (kIsHeaven | kMaybeHeaven)) && (sky || still[k]->what & kIsHeaven || SkyBlue(j->px[dot + (size_t)(k * scale)], l->sheen / 18))) {
             /* As bright as the hour: the sun is always on it. */
@@ -1347,7 +1402,8 @@ static void LightRun(const Job *j, int x, int y, int n)
         /* The face of a wall lies a little inside what blocks the way: that much of the wall does not darken itself. */
         r.skin[k] = id == kM3dRoom && ((r.ny[k] < 0.6f && still[k]->shut > 0) || still[k]->what & kInWall) ? 40 : kRing;
         /* Only now: how far a place lies off its surface goes by the mesh, or nothing could be kept of it. */
-        const float form = dry && (l->relief > 0 || snow.much > 0) && j->px[dot + (size_t)(k * scale)] >> 24 != kM3dIsSmall ? Form(j, &r, k, x + k, y, &snow, (float)still[k]->round * (1 / 42.0f)) : 1;
+        const float shaped = dry && (l->relief > 0 || snow.much > 0) && j->px[dot + (size_t)(k * scale)] >> 24 != kM3dIsSmall ? Form(j, &r, k, x + k, y, &snow, (float)still[k]->round * (1 / 42.0f)) : 1;
+        const float form = shaped + (1 - shaped) * l->white;      /* a flash burns the shades away as well: a body whose colours were all but white was a model of chalk */
         const float ambient = l->ambient * (1 - 0.07f * still[k]->shut) * (1 - (float)still[k]->hang * (1 / 255.0f)) * (sand[k] >= 0 ? sand[k] : 1) * form * (j->lava && id == kM3dRoom ? 1 - M3dLavaDark(p.x, p.z) : 1), heat = j->lava ? M3dLavaHeat(p.x, p.y, p.z) * l->power * 0.75f : 0;
         base[0][k] = ambient * l->sky_rgb[0] + heat * (green ? 0.40f : 1), base[1][k] = ambient * l->sky_rgb[1] + heat * (green ? 0.9f : 0.42f), base[2][k] = ambient * l->sky_rgb[2] + heat * 0.10f;
         own[0][k] = own[1][k] = own[2][k] = 0;
@@ -1371,6 +1427,15 @@ static void LightRun(const Job *j, int x, int y, int n)
         }
     }
     if (!any) return;
+    int rides = l->sun > 0 && M3dRidesAny();
+    if (rides) {
+        float x0 = 1e9f, z0 = 1e9f, x1 = -1e9f, z1 = -1e9f;
+        for (int k = 0; k < n; k++) if (r.live[k]) {
+            const float y = j->y[first + k], x = j->x[first + k] - y * lean_x, z = j->z[first + k] - y * lean_z;
+            x0 = fminf(x0, x), x1 = fmaxf(x1, x), z0 = fminf(z0, z), z1 = fmaxf(z1, z);
+        }
+        rides = M3dRidesShade(x0, z0, x1, z1);
+    }
     FindNear(j, &r);
     if (l->sun > 0)
         for (int k = 0; k < n; k++) {
@@ -1381,7 +1446,9 @@ static void LightRun(const Job *j, int x, int y, int n)
             const float cloud = l->clouds > 0 ? 1 - l->clouds * Cloud(p.x - p.y * lean_x + l->wind_x, p.z - p.y * lean_z + l->wind_z) : 1;
             /* The shadow of bars is kept out of what is blurred (Soften): it would run together. */
             const float s = l->sun * cloud * fminf(sand[k] >= 0 ? 1.4f : 1, facing * 1.25f) * (1 - (float)(still[k]->what / kBars) * (1 / 7.0f));
-            const float clear = (float)still[k]->clear * (1 / 255.0f) * PastCasters(l, r.sun, p, j->id[dot + (size_t)(k * scale)], 0, sx, sy, sz, 130, 0.15f);
+            const Point low = { p.x, SunkenAt(j, j->y[first + k], r.water[k]), p.z };      /* in a pit: what moves throws its shadow down there */
+            const float clear = (float)still[k]->clear * (1 / 255.0f) * PastCasters(l, r.sun, low, j->id[dot + (size_t)(k * scale)], 0, sx, sy, sz, 130 - (low.y < 0 ? low.y / sy : 0), 0.15f) *
+                                (rides ? M3dRidesClear(p.x, j->y[first + k], p.z, sx, sy, sz, 160 - M3dLeast(j->y[first + k], 0) / sy) : 1);
             Arrives(&r, k, s, clear, l->sun_rgb[0], l->sun_rgb[1], l->sun_rgb[2]);
             if (r.water[k]) {
                 const float back = s * clear * Glint(r.across[k], r.down[k], sx, sy, sz) * 0.5f;
@@ -1549,7 +1616,10 @@ static void Gather(int band, int bands, void *data)
     const int n = j->scale;
     const float by = s_lift.room == l->world->room ? s_lift.by : 0;
     /* Whom one plays and fights is seen in the shade of a cliff, too: out of doors a shadow takes a third as much from people as from the ground. The game draws them as bright there as anywhere. */
-    const float level = l->world->outdoors && l->sun > 0 ? fminf(1, l->ambient * l->sky_rgb[1] + 0.975f * l->sun * l->sun_rgb[1]) : 0, people = fmaxf(level, l->people);
+    const float level = l->world->outdoors && l->sun > 0 ? fminf(1, l->ambient * l->sky_rgb[1] + 0.975f * l->sun * l->sun_rgb[1]) : 0;
+    /* In a dark cave one sees somebody as far as the torch shows the ground, and no further. */
+    const M3dLight *torch = NULL;
+    for (int i = 0; l->people > 0 && i < j->lights; i++) if (j->light[i].id == kCaveLamp) torch = &j->light[i];
     float drawn = 0, all = 0, more = 0;
     M3dAir air[kMostWide];
     for (int y = j->gh * band / bands; y < j->gh * (band + 1) / bands; y++) {
@@ -1562,24 +1632,27 @@ static void Gather(int band, int bands, void *data)
             for (int c = 0; c < 3; c++) v[c] = M3dMost(plain[c] + full[c] * (way[3 + c] > 1e-4f ? way[c] / way[3 + c] : 1), plain[3 + c]), most = M3dMost(most, v[c]);
             /* A face has bright colours already: too much light would wash it out.
              * The room takes more, but never without end: where many lights meet it nears kMost and keeps its drawing. */
-            const float k = most <= kEasy ? 1 : id != kM3dRoom ? (most > 1.45f ? 1.45f / most : 1) : (kEasy + (kMost - kEasy) * (1 - expf((kEasy - most) / (kMost - kEasy)))) / most;
+            const float k = most <= kEasy ? 1 : !IsBuilt(id) ? (most > 1.45f ? 1.45f / most : 1) : (kEasy + (kMost - kEasy) * (1 - expf((kEasy - most) / (kMost - kEasy)))) / most;
             const float room = id == kM3dRoom && k * most > l->ambient && !M3dIsBody(j->px[(size_t)(y * n + n / 2) * (size_t)j->w + (size_t)(x * n + n / 2)]) ? Room(l->world, j->x[i], j->z[i] - j->y[i]) : 1;
             for (int c = 0; c < 3; c++) { const float base = l->ambient * l->sky_rgb[c]; lit[c] = base + (v[c] * k - base) * room; }
-            if (id != kM3dRoom) {
+            if (!IsBuilt(id)) {
                 const float much = 0.30f * lit[0] + 0.59f * lit[1] + 0.11f * lit[2];
+                const float left = torch ? TorchLeft(torch, j->x[i], j->z[i]) : 1, people = fmaxf(level, l->people * left);
                 if (much < people && much > 0.01f) for (int c = 0; c < 3; c++) lit[c] *= (much + 2 * people) / (3 * much);
+                /* Nor by the trace of light that lies everywhere: a pale skull showed in it. What a spell or a burst throws on somebody stays. */
+                if (torch) for (int c = 0; c < 3; c++) lit[c] = M3dMost(0, lit[c] - l->ambient * l->sky_rgb[c] * (1 - left));
             }
-            if (id == kM3dRoom) {
+            if (IsBuilt(id)) {
                 const uint32_t dot = j->px[(size_t)(y * n + n / 2) * (size_t)j->w + (size_t)(x * n + n / 2)];
                 /* The artist gave rock, planks and roofs their dark side already: a shadow takes half as much from what stands upright as from the ground. */
                 const float dark = 0.30f * lit[0] + 0.59f * lit[1] + 0.11f * lit[2];
                 if (j->steep[i] && dark < level && dark > 0.01f) for (int c = 0; c < 3; c++) lit[c] *= 1 + (level - dark) / (2 * dark) * (float)j->steep[i] * (1 / 255.0f);
                 /* What is all but black on a wall or on its top is the nothing behind it, or a doorway: no lamp makes it brown (the two torches of 0x29). Ground is, at night. */
                 if ((j->steep[i] > 128 || j->y[i] > kOverhead) && (dot >> 16 & 255) <= kBlack && (dot >> 8 & 255) <= kBlack && (dot & 255) <= kBlack) for (int c = 0; c < 3; c++) lit[c] = fminf(lit[c], 1), lit[3 + c] = 0;
-                if (dot >> 24 == kM3dIsDay && !l->world->heaven) { for (int c = 0; c < kParts; c++) lit[c] = c < 3 ? kDaylight : 0; continue; }
+                if (dot >> 24 == kM3dIsDay && !l->world->heaven) { for (int c = 0; c < kParts; c++) lit[c] = c < 3 ? (dot & 0xFFFFFF ? kDaylight : 1) : 0; continue; }     /* black stays black: what is more than 1 adds to it */
                 const float is = (0.30f * (float)(dot >> 16 & 255) + 0.59f * (float)(dot >> 8 & 255) + 0.11f * (float)(dot & 255)) * (1 / 255.0f), much = 0.30f * lit[0] + 0.59f * lit[1] + 0.11f * lit[2], less = 1 - much;
-                drawn += is, all += is * much;
-                if (less > 0) { more += is * much * less; for (int c = 0; c < 3; c++) lit[c] *= 1 + by * less; }
+                if (id == kM3dRoom) drawn += is, all += is * much, more += is * much * fmaxf(less, 0);
+                if (less > 0) { for (int c = 0; c < 3; c++) lit[c] *= 1 + by * less; }
                 Lies(l, j->lies[i], j->x[i], j->z[i], lit);
             }
             if (l->air) M3dAirOver(&air[x], j->x[i], j->y[i], j->z[i], l->sun <= 0 ? 0.8f : full[1] > 1e-3f ? way[1] / fmaxf(way[4], 1e-3f) : 0, j->lies[i] == kOnWater, lit);
@@ -1748,6 +1821,38 @@ static void Halo(uint32_t *px, const uint8_t *id, int w, int gw, int gh, int n)
         }
 }
 
+/* The halo of a burst or a living spark, only as much of it as is seen of the thing itself: nothing shines through a wall. */
+static void Aura(const M3dLighting *l, uint32_t *px, const uint8_t *id, int w, int h)
+{
+    for (int k = 0; k < l->auras; k++) {
+        const M3dAura *a = &l->aura[k];
+        float cx, cy, depth, edge, unused;
+        M3dProject(l->camera, a->x, a->y, a->z, &cx, &cy, &depth);
+        M3dProject(l->camera, a->x + a->reach, a->y, a->z, &edge, &unused, &depth);
+        const float reach = edge - cx, near = reach / 4;
+        int seen = 0, of = 0;
+        for (int y = (int)(cy - near); y <= (int)(cy + near); y += 2) for (int x = (int)(cx - near); x <= (int)(cx + near); x += 2) {
+            of++;
+            if (x >= 0 && y >= 0 && x < w && y < h) seen += id[(size_t)y * (size_t)w + (size_t)x] == kM3dGlowing;
+        }
+        if (reach < 1 || !seen) continue;
+        const float strong = fminf(1, 4 * (float)seen / (float)of) * (1 - l->white);
+        const int x0 = (int)fmaxf(0, cx - reach), x1 = (int)fminf((float)w - 1, cx + reach), y1 = (int)fminf((float)h - 1, cy + reach);
+        for (int y = (int)fmaxf(0, cy - reach); y <= y1; y++) for (int x = x0; x <= x1; x++) {
+            const size_t o = (size_t)y * (size_t)w + (size_t)x;
+            const float dx = ((float)x + 0.5f - cx) / reach, dy = ((float)y + 0.5f - cy) / reach, in = 1 - sqrtf(dx * dx + dy * dy);
+            if (in <= 0) continue;
+            const float much = strong * in * in * (id[o] >= kM3dGlowing ? 0.5f : 1);       /* the thing itself is bright already, but no less than what is round it */
+            uint32_t out = 0xFF000000u;
+            for (int c = 0; c < 3; c++) {
+                const int v = (int)(px[o] >> (16 - 8 * c) & 255) + (int)(a->rgb[c] * much);
+                out |= (uint32_t)(v > 255 ? 255 : v) << (16 - 8 * c);
+            }
+            px[o] = out;
+        }
+    }
+}
+
 static int CarrierBlocked(const M3dLighting *l, const M3dLight *a)
 {
     if (!a->carrier || a->id == kCaveLamp || a->floor <= -1e5f) return 0;
@@ -1806,6 +1911,7 @@ void M3dTrace(const M3dLighting *l, uint32_t *px, const float *depth, const uint
     M3dParallel(Places, &j);
     if (l->relief > 0 || l->snow > 0) M3dReliefRead(px, depth, w, j.gw, j.gh, scale);
     if (fresh) M3dParallel(LookRound, &j);
+    if (M3dRidesAny()) M3dRidesAim(l->sun_x, l->sun_y, l->sun_z);
     j.odd = 0, M3dParallel(Rays, &j);
     j.odd = 1, M3dParallel(Rays, &j);
     Dim(&j);
@@ -1815,4 +1921,5 @@ void M3dTrace(const M3dLighting *l, uint32_t *px, const float *depth, const uint
     Lift(l);
     M3dParallel(Apply, &j);
     if (SDL_AtomicGet(&j.glows)) Halo(px, id, w, j.gw, j.gh, scale);
+    Aura(l, px, id, w, h);
 }
