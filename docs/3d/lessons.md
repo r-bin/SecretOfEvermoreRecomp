@@ -306,3 +306,10 @@ nothing to do with it. Found by a build with `-fsanitize=address`; then the line
 - **A landing is as wide as its floor, not as its stairs**, and a door's vault ends where the floor of the next chamber ends, or it comes up through it.
 - **Foot of a railing, free in the room, is no rock.** The outline walled it 160 high (`0x0E`): a wall of a few dots that stands alone is a mistake, look for it in the plan.
 - **One game draws on four cores.** Several agents with one worker each were a load of 16: `SOE_LAB_GATE=2` lets so many games run at once, whoever starts them.
+- **A wall he walks along is lower than one he walks up to.** At 128 a dividing wall stood before him as soon as the camera lagged to the other side, and the game's own picture shows only black there. Between two rooms side by side 70 is enough, just over the arch of a side door (`LOWS` in the program of `0x72`); higher rock beside it gets a side of its own down to that.
+- **All lids of one strip of rock lie on one line of sight.** Lids that each began at their own wall ended in teeth (`over` in `blocks.mts`).
+- **What moves leaves a gap behind.** A wall on a landing moves south by its height, so every dot stays in place, and one looked in between it and the wall behind. It needs a side at either end and a lid (`close-` in `castle.mts`).
+- **An open chest takes the back layer with it.** Two cells of wall and two of floor are empty in its second state (`behind-`).
+- **A passage under an arch is one trench with a bridge over it.** As two rooms with a wall between them its mouths were black boxes. The back layer shows it: paving all the way but for one row of cells under the arch.
+- **Paint for a narrow side comes from the middle of its source.** The edge of a tile is its dark joint, and stretched over a side it reads as a slit.
+- **Steps drawn at a slant to the side are as high as their slant:** one dot up for each dot to the west (`0x71`).
