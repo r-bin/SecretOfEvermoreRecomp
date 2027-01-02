@@ -294,3 +294,7 @@ nothing to do with it. Found by a build with `-fsanitize=address`; then the line
 - **Pieces side by side with different feet need a flank between them** up to the one behind, or one looks through (the rock columns in `sewers.mts`).
 - **A strip of walkable dots along a wall's foot is its border, no hidden way.** As one it sank the floor there.
 - **Score and eye can disagree both ways.** Dining halls built whole scored better and had lost the glass of their windows; sloped walls score worse and are right.
+- **Stairs and their landing are one piece.** `leave` in `castle.mts` had cut the landing away and kept the ramp: a step of 31 under whoever came up.
+- **A rebuilt room drops its old lines in `src/soe_maps3d_rough.inc`.** `kRoughHall` and `kRoughFlat` were written for the old walls: in the trial of `0x72` they lifted whole galleries to 18 and opened steps at every door.
+- **`0x72` by `castle.mts` measured better (166 to 154, no hole, no jump) and plays worse:** its southern walls stand as black blocks over the floor, and the side door hides the Boy. Look at `lab.mts look`, at doors and at the southern edge, before believing the total.
+- **One game draws on four cores.** Several agents with one worker each were a load of 16: `SOE_LAB_GATE=2` lets so many games run at once, whoever starts them.

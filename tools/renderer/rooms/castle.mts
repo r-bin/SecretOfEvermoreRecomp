@@ -223,7 +223,8 @@ export function castle(d: Decoder, { room: text, high, paint, black, more = {}, 
         const inside = (x: number, y: number): boolean => leave.some(([a, t, lw, lh]) => x > a && y > t && x < a + lw && y < t + lh);
         b.faces = b.faces.filter(f => { const n = f.corners.length, x = f.corners.reduce((q, c) => q + c[0], 0) / n, y = f.corners.reduce((q, c) => q + c[1], 0) / n, z = f.corners.reduce((q, c) => q + c[2], 0) / n; return !inside(x, y) && !inside(x, y - z); });
         b.gone = b.gone.flatMap((g): Gone[] => without(g.at as Rect, leave).map(at => ({ ...g, at })));
-        b.shapes = b.shapes.flatMap((q): Shape[] => q.kind === 'floor' ? without(q.at as Rect, leave).map((at, n) => ({ ...q, at, id: n ? `${q.id}-${n}` : q.id } as Shape)) : inside((q.at as Rect)[0] + 1, (q.at as Rect)[1] + 1) ? [] : [q]);
+        /* Stairs and the landing at their head stay one piece: half of them by another rule was a step of 31 under whoever came up (0x0E). */
+        b.shapes = b.shapes.flatMap((q): Shape[] => /^(flight|landing)-/.test(q.id) ? [q] : q.kind === 'floor' ? without(q.at as Rect, leave).map((at, n) => ({ ...q, at, id: n ? `${q.id}-${n}` : q.id } as Shape)) : inside((q.at as Rect)[0] + 1, (q.at as Rect)[1] + 1) ? [] : [q]);
     }
     console.log(`${text}: ${b.faces.length} faces, ${b.gone.length} gone, ${plan.pillars.length} pillars ${JSON.stringify(plan.pillars.map(p => [...p.at, p.head]))}; ${b.log.slice(0, 6).join(' | ')}; open: ${b.ends.join(' ')}`);
     return { room: text, partly: true, notes: ['Made by gen.mts beside it out of tools/renderer/rooms/castle.mts.'], clean: [...b.clean, ...(also.clean ?? [])], gone: b.gone, shapes: b.shapes, faces: b.faces };

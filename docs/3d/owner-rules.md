@@ -288,6 +288,10 @@ What the owner asked of every room when the polish round began ([polish.md](poli
 | The outline 2D draws on top of the walls tells the room's form. Side walls take the pattern of the northern wall, of which we know the most (2026-12-31) | [halls.md](../renderer/halls.md), *The four walls* |
 | Of some things 2D shows the upper half only, for a wall stands before them: candlesticks, armour, much decoration in acts 2 and 3. It is the same widget as the whole one, and in 3D one sees its lower half (2026-12-31) | [furniture.md](../3d-models/furniture.md) |
 | Furniture is a model: bookcase, banner, table, chair, crate, barrel. Small things on a table stand up as little pictures; rubble is a body or such pictures (2026-12-31) | [furniture.md](../3d-models/furniture.md) |
+| **A castle wall is cobbled where no column is drawn** (2027-01-02, `0x72`): the sides nobody painted take `keep/stone-wall`, never the stripes of `keep/wall-columns` | `paint` in `castle.mts` |
+| The greenery on a castle's wall is no part of it: a small stone balcony with a tiny tree in it, and it stands out from the wall. So do the two trees in their trough (2027-01-02, `0x72`) | `woods/ragged-crown`, `nobilia/round-tree` |
+| A door in a side wall looks and works like one in a northern wall: arch, two pillars, planks with iron bands. Open, it shows the game's own open door (2027-01-02, `0x72`) | `keep/plank-door`, `keep/door-arch`; objects 0 to 5 of `0x72` |
+| A way down into a cellar is a stone cuboid with smaller cuboids cut out of it: the opening, and the gap one walks in at (2027-01-02, `0x72`) | `shaft` in `tools/renderer/models/furniture.mts` |
 | A door's frame is hollow: one walks through it. The mark over a door is level, on the wall's top, over the middle of its door (2026-12-31) | `castle.mts`, `furnish.mts` |
 | No tile hangs loose or flies, in act 3 above all (2026-12-31) | `float`, `ceiling` in [reviewing.md](reviewing.md) |
 | A rebuilt room that is worse than its old version goes back to that (2027-01-01) | [reviewing.md](reviewing.md), *Old beside new* |

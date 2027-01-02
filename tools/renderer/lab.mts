@@ -17,6 +17,7 @@
 //   SOE_LAB=<name> node tools/renderer/lab.mts freeze        # a lab of one's own: keeps today's program; look, flat and go with the same SOE_LAB use it
 //   x,y: where the Boy is put, in room pixels (God mode is on: he may stand anywhere). SOE_MAPS3D_* pass through.
 //   Where two ways cross, x,y,1 or x,y,2 says on which collision plane; elsewhere the place itself does.
+//   SOE_LAB_GATE=2: at most so many games at once on this machine, of all who set it. For several agents side by side
 //   No weather, nothing that flies or drifts, no smoke: pictures show the maps. SOE_MAPS3D_WEATHER=changing (or storm, …): all of it, as players see it.
 import { execFileSync, spawn } from 'node:child_process';
 import { constants, copyFileSync, cpSync, existsSync, linkSync, mkdirSync, readFileSync, readdirSync, realpathSync, renameSync, rmSync, statSync, symlinkSync, utimesSync, writeFileSync } from 'node:fs';
@@ -212,14 +213,31 @@ function sweep(): void {
         if (at && Date.now() - at.mtimeMs > 3600e3) rmSync(dir, { recursive: true, force: true });
     }
 }
+/** SOE_LAB_GATE=2: so many games at once on this machine, whoever starts them. One game draws on four cores: three reviewers with one worker each were a load of 16. A slot is a folder with its owner's pid. */
+const GATE = Number(process.env.SOE_LAB_GATE ?? 0), SLOTS = join(REPO, 'out/locks/games');
+async function slot(): Promise<() => void> {
+    if (!(GATE > 0)) return () => {};
+    mkdirSync(SLOTS, { recursive: true });
+    for (;;) {
+        for (let k = 0; k < GATE; k++) {
+            const mine = join(SLOTS, `${k}`), owner = join(mine, 'pid');
+            try { mkdirSync(mine); writeFileSync(owner, `${process.pid}`); return () => rmSync(mine, { recursive: true, force: true }); } catch { /* somebody has it */ }
+            const at = statSync(mine, { throwIfNoEntry: false }); if (!at || Date.now() - at.mtimeMs < 2000) continue;       // just taken: its pid may not be written yet
+            let alive = false; try { process.kill(Number(readFileSync(owner, 'utf8')), 0); alive = true; } catch { /* died, or left this moment */ }
+            if (!alive) rmSync(mine, { recursive: true, force: true });
+        }
+        await new Promise(done => setTimeout(done, 60 + Math.random() * 60));
+    }
+}
 export async function run(job: Run): Promise<string> {
     sweep();
     const kept = runDir(job.name), rom = job.rom ?? defaultRom();
     rmSync(kept, { recursive: true, force: true });
     if (!rom) throw new Error('no ROM: rom.cfg or SNESRECOMP_ROM');
     if (job.state && !existsSync(job.state)) throw new Error(`no state ${basename(job.state)}: run \`lab.mts go ${basename(job.state, '.sav')}\` first`);
-    const place = takePlace(), dir = place.dir;
+    const leave = await slot(), place = takePlace(), dir = place.dir;
     try { await inPlace(job, dir, rom); } finally {
+        leave();
         mkdirSync(kept, { recursive: true });
         for (const f of readdirSync(dir)) if (f !== 'game') renameSync(join(dir, f), join(kept, f));
         place.free();
