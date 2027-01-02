@@ -2,7 +2,21 @@
  * know. Written by hand. { room, kind, x0, y0, x1, y1, pixels }: a rectangle of room pixels, all zero for the whole room; a later line
  * beats an earlier one. */
 { 0x0E, kRoughTall, 0, 0, 0, 0, 160 },   /* the hall and its windows */
-{ 0x6F, kRoughTall, 0, 0, 0, 0, 160 },
+{ 0x6F, kRoughTall, 128, 0, 352, 464, 160 },
+{ 0x6F, kRoughWindow, 159, 60, 192, 162, 35 },   /* the hall's stained glass */
+{ 0x6F, kRoughWindow, 207, 46, 273, 162, 35 },
+{ 0x6F, kRoughWindow, 288, 60, 321, 162, 35 },
+{ 0x6F, kRoughHall, 128, 0, 352, 464, 160 },
+{ 0x6F, kRoughCard, 176, 288, 192, 320, 0, 0 },   /* the chairs before it */
+{ 0x6F, kRoughCard, 176, 224, 192, 240, 0, 0 },   /* and behind it, with the throne */
+{ 0x6F, kRoughCard, 112, 256, 128, 304, 0, 0 },   /* candlesticks */
+{ 0x6F, kRoughCard, 64, 320, 80, 352, 0, 0 },
+{ 0x6F, kRoughCard, 128, 352, 144, 384, 0, 0 },
+{ 0x6F, kRoughCard, 160, 352, 176, 384, 0, 0 },
+{ 0x6F, kRoughCard, 32, 144, 48, 176, 40, 1 << 3 | 1 << 5 },   /* torches at the side walls, holder and flame: the flames lay on the carpet */
+{ 0x6F, kRoughCard, 32, 288, 48, 320, 40, 1 << 3 | 1 << 5 },
+{ 0x6F, kRoughFlat, 16, 112, 32, 352, 0 },   /* the painted edge along both sides lies on the floor: it hung on the walls in slats */
+{ 0x6F, kRoughFlat, 448, 112, 464, 352, 0 },
 { 0x10, kRoughTall, 0, 0, 0, 0, 176 },   /* the wall of windows */
 { 0x11, kRoughTall, 0, 0, 0, 0, 160 },   /* hall with the great fire */
 { 0x78, kRoughTall, 0, 0, 0, 0, 160 },
@@ -129,6 +143,17 @@
 { 0x75, kRoughDrop, 304, 256, 320, 450, 96 },
 { 0x75, kRoughDrop, 320, 272, 336, 450, 96 },
 { 0x75, kRoughDrop, 336, 288, 352, 450, 96 },
+{ 0x75, kRoughSlit, 54, 20, 90, 75, 98, 11 },
+{ 0x75, kRoughSlit, 230, 100, 266, 155, 98, 11 },
+{ 0x75, kRoughSlit, 374, 180, 410, 235, 98, 11 },
+{ 0x75, kRoughFlat, 352, 320, 368, 464, 0 },   /* the rails of the southern stairs: straight, on the level of the steps */
+{ 0x75, kRoughFlat, 416, 320, 432, 464, 0 },
+{ 0x75, kRoughBlock, 352, 320, 368, 464, 14 },
+{ 0x75, kRoughBlock, 416, 352, 432, 384, 14 },   /* the piece with the torch */
+{ 0x75, kRoughBlock, 416, 320, 432, 464, 14 },
+{ 0x75, kRoughBlock, 112, 144, 128, 256, 12 },   /* the rail of the upper floor */
+{ 0x75, kRoughCard, 320, 160, 336, 192, -1, 0 },   /* torches on the wall */
+{ 0x75, kRoughCard, 176, 80, 192, 112, -1, 0 },
 /* Terraces (docs/renderer/terraces.md). A level is a point of the floor; a ramp climbs from its low end to its high end. */
 { 0x25, kRoughCliff, 0, 0, 0, 0, 48 },   /* village on its hill: ground 0 (3 huts), mid 32 (1 hut), split-right 48 (2 huts), split-left/north 80 (2 huts) */
 { 0x25, kRoughLevel, 560, 700, 0, 0, 0 },
@@ -466,7 +491,26 @@
 { 0x0E, kRoughCard, 208, 272, 224, 288, 16 },   /* what stands on it: a bowl, */
 { 0x0E, kRoughCard, 176, 176, 192, 207, 0 },   /* chairs at the wall */
 // Castles of act 3 and the station of act 4: halls between upright walls, v = the wall's height in px.
-{ 0x73, kRoughHall, 0, 0, 0, 0, 40 },
+{ 0x73, kRoughShine, 272, 80, 304, 112, -88 },
+{ 0x73, kRoughShine, 784, 80, 816, 112, -88 },
+{ 0x73, kRoughShine, 784, 368, 816, 400, -88 },
+{ 0x73, kRoughShine, 944, 368, 976, 400, -88 },
+{ 0x73, kRoughShine, 1744, 368, 1776, 400, -88 },
+{ 0x73, kRoughShine, 48, 416, 80, 448, -88 },
+{ 0x73, kRoughShine, 32, 640, 64, 672, -88 },
+{ 0x73, kRoughShine, 688, 640, 720, 672, -88 },
+{ 0x73, kRoughShine, 944, 640, 976, 672, -88 },
+{ 0x73, kRoughShine, 48, 864, 80, 896, -88 },
+{ 0x73, kRoughShine, 1168, 304, 1200, 336, -88 },
+{ 0x73, kRoughShine, 1232, 128, 1264, 160, -88 },
+{ 0x73, kRoughShine, 1376, 128, 1408, 160, -88 },
+{ 0x73, kRoughShine, 1488, 320, 1520, 352, -88 },
+{ 0x73, kRoughShine, 1648, 48, 1680, 80, -88 },
+{ 0x73, kRoughShine, 1984, 400, 2016, 432, -88 },
+{ 0x73, kRoughShine, 1184, 608, 1216, 640, -88 },
+{ 0x73, kRoughShine, 1440, 672, 1472, 704, -88 },
+{ 0x73, kRoughShine, 1984, 848, 2016, 880, -88 },
+{ 0x73, kRoughShine, 976, 1040, 1008, 1072, -88 },
 { 0x7D, kRoughHall, 0, 0, 0, 0, 56 },   /* as high as its walls are painted, with their rim */
 { 0x43, kRoughHall, 0, 0, 0, 0, 96 },
 { 0x7E, kRoughHall, 0, 0, 0, 0, 80 },
@@ -512,26 +556,6 @@
 { 0x42, kRoughShine, 160, 480, 192, 512, 144 },
 { 0x42, kRoughShine, 512, 192, 528, 208, 0 },   /* the display of the great machine: so its parts stand on one foot */
 { 0x42, kRoughShine, 272, 464, 288, 480, 0 },   /* that of the console: so the bottles beside it stand in one piece */
-{ 0x73, kRoughShine, 272, 80, 304, 112, -88 },
-{ 0x73, kRoughShine, 784, 80, 816, 112, -88 },
-{ 0x73, kRoughShine, 784, 368, 816, 400, -88 },
-{ 0x73, kRoughShine, 944, 368, 976, 400, -88 },
-{ 0x73, kRoughShine, 1744, 368, 1776, 400, -88 },
-{ 0x73, kRoughShine, 48, 416, 80, 448, -88 },
-{ 0x73, kRoughShine, 32, 640, 64, 672, -88 },
-{ 0x73, kRoughShine, 688, 640, 720, 672, -88 },
-{ 0x73, kRoughShine, 944, 640, 976, 672, -88 },
-{ 0x73, kRoughShine, 48, 864, 80, 896, -88 },
-{ 0x73, kRoughShine, 1168, 304, 1200, 336, -88 },
-{ 0x73, kRoughShine, 1232, 128, 1264, 160, -88 },
-{ 0x73, kRoughShine, 1376, 128, 1408, 160, -88 },
-{ 0x73, kRoughShine, 1488, 320, 1520, 352, -88 },
-{ 0x73, kRoughShine, 1648, 48, 1680, 80, -88 },
-{ 0x73, kRoughShine, 1984, 400, 2016, 432, -88 },
-{ 0x73, kRoughShine, 1184, 608, 1216, 640, -88 },
-{ 0x73, kRoughShine, 1440, 672, 1472, 704, -88 },
-{ 0x73, kRoughShine, 1984, 848, 2016, 880, -88 },
-{ 0x73, kRoughShine, 976, 1040, 1008, 1072, -88 },
 { 0x16, kRoughShine, 0, 0, 832, 1360, 0, 1 },   /* white claws and bubbles, no lamp */
 { 0x45, kRoughShine, 144, 64, 176, 96, 0 },
 { 0x45, kRoughShine, 208, 64, 240, 96, 0 },
@@ -570,9 +594,6 @@
 { 0x71, kRoughShine, 1184, 624, 1216, 656, 0 },
 { 0x71, kRoughShine, 416, 1024, 448, 1056, 0 },
 { 0x71, kRoughShine, 1408, 1024, 1440, 1056, 0 },
-{ 0x6F, kRoughWindow, 159, 60, 192, 162, 35 },   /* the hall's stained glass */
-{ 0x6F, kRoughWindow, 207, 46, 273, 162, 35 },
-{ 0x6F, kRoughWindow, 288, 60, 321, 162, 35 },
 { 0x71, kRoughSlit, 326, 52, 362, 91, 140, 16 },
 { 0x71, kRoughSlit, 406, 52, 442, 91, 140, 16 },
 { 0x71, kRoughSlit, 550, 52, 586, 91, 140, 16 },
@@ -595,9 +616,6 @@
 { 0x72, kRoughSlit, 838, 68, 874, 107, 108, 16 },
 { 0x72, kRoughWindow, 320, 30, 352, 148, 35 },
 { 0x72, kRoughWindow, 624, 30, 656, 148, 35 },
-{ 0x75, kRoughSlit, 54, 20, 90, 75, 98, 11 },
-{ 0x75, kRoughSlit, 230, 100, 266, 155, 98, 11 },
-{ 0x75, kRoughSlit, 374, 180, 410, 235, 98, 11 },
 { 0x7E, kRoughAcid, 192, 240, 960, 416, 0 },   /* the lake of acid */
 { 0x7E, kRoughCard, 304, 256, 368, 288, 73, 1 << 1 | 1 << 4 },   /* the first machine in the lake: its eyes are painted on BG2, */
 { 0x7E, kRoughCard, 224, 208, 416, 272, 89, 1 << 1 },   /* it stands upright, one piece on one foot, */
@@ -673,16 +691,6 @@
 { 0x71, kRoughCard, 1200, 1088, 1232, 1136, 0 },
 { 0x71, kRoughCard, 320, 96, 352, 128, 0, 0 },
 { 0x71, kRoughCard, 400, 96, 432, 128, 0, 0 },
-{ 0x75, kRoughTube, 176, 272, 224, 432, -110, 1 << 2 },   /* the giant pipes */
-{ 0x75, kRoughTube, 288, 336, 336, 432, -110, 1 << 2 },
-{ 0x75, kRoughFlat, 352, 320, 368, 464, 0 },   /* the rails of the southern stairs: straight, on the level of the steps */
-{ 0x75, kRoughFlat, 416, 320, 432, 464, 0 },
-{ 0x75, kRoughBlock, 352, 320, 368, 464, 14 },
-{ 0x75, kRoughBlock, 416, 352, 432, 384, 14 },   /* the piece with the torch */
-{ 0x75, kRoughBlock, 416, 320, 432, 464, 14 },
-{ 0x75, kRoughBlock, 112, 144, 128, 256, 12 },   /* the rail of the upper floor */
-{ 0x75, kRoughCard, 320, 160, 336, 192, -1, 0 },   /* torches on the wall */
-{ 0x75, kRoughCard, 176, 80, 192, 112, -1, 0 },
 { 0x0D, kRoughTree, 256, 608, 336, 800, 0, 1 << 7 },   /* the great pillar, on both layers as a tree is, */
 { 0x0D, kRoughTree, 64, 672, 112, 848, 0, 1 << 7 },   /* the pillars at the sides */
 { 0x0D, kRoughTree, 480, 672, 528, 848, 0, 1 << 7 },
@@ -941,20 +949,19 @@
 { 0x5F, kRoughFlat, 672, 752, 752, 788, 0 },
 { 0x5F, kRoughFlat, 144, 512, 180, 544, 0 },
 { 0x60, kRoughHall, 0, 0, 0, 0, 96 },
-{ 0x63, kRoughHall, 0, 0, 0, 0, 64 },
+{ 0x63, kRoughCard, 560, 96, 576, 128, 0 },   /* a chair */
+{ 0x63, kRoughCard, 544, 112, 560, 128, 0 },   /* a tub */
+{ 0x63, kRoughCard, 592, 96, 624, 128, 0 },   /* a red cloth over a trestle */
+{ 0x63, kRoughCard, 624, 96, 672, 128, 0 },   /* two beds */
+{ 0x63, kRoughCard, 544, 128, 592, 160, 0 },
+{ 0x63, kRoughCard, 640, 128, 672, 160, 0 },   /* barrels */
+{ 0x63, kRoughCard, 544, 160, 560, 192, 0 },
+{ 0x63, kRoughCard, 656, 160, 672, 192, 0 },
+{ 0x63, kRoughCard, 640, 176, 656, 192, 0 },   /* a chair at the table */
+{ 0x63, kRoughCard, 656, 192, 672, 208, 10 },   /* a tub on the table */
+{ 0x63, kRoughBlock, 624, 192, 672, 232, 10 },   /* the table */
+{ 0x63, kRoughBlock, 544, 192, 576, 272, 16 },   /* a row of crates */
 { 0x64, kRoughHall, 0, 0, 0, 0, 128 },
-{ 0x6F, kRoughHall, 0, 0, 0, 0, 160 },
-{ 0x6F, kRoughCard, 176, 288, 192, 320, 0, 0 },   /* the chairs before it */
-{ 0x6F, kRoughCard, 176, 224, 192, 240, 0, 0 },   /* and behind it, with the throne */
-{ 0x6F, kRoughCard, 112, 256, 128, 304, 0, 0 },   /* candlesticks */
-{ 0x6F, kRoughCard, 64, 320, 80, 352, 0, 0 },
-{ 0x6F, kRoughCard, 128, 352, 144, 384, 0, 0 },
-{ 0x6F, kRoughCard, 160, 352, 176, 384, 0, 0 },
-{ 0x6F, kRoughCard, 32, 144, 48, 176, 40, 1 << 3 | 1 << 5 },   /* torches at the side walls, holder and flame: the flames lay on the carpet */
-{ 0x6F, kRoughCard, 32, 288, 48, 320, 40, 1 << 3 | 1 << 5 },
-{ 0x6F, kRoughFlat, 16, 112, 32, 352, 0 },   /* the painted edge along both sides lies on the floor: it hung on the walls in slats */
-{ 0x6F, kRoughFlat, 448, 112, 464, 352, 0 },
-{ 0x6F, kRoughSide, 96, 80, 112, 176, 0 },   /* a pillar, not battlements, for the sides nobody painted */
 { 0x74, kRoughHall, 0, 0, 0, 0, 96 },
 { 0x74, kRoughSide, 146, 212, 178, 268, 0 },   /* bare rock for the sides: a gate's grid hung on the wall above the western pipe */
 { 0x74, kRoughBlock, 160, 304, 192, 336, 16 },   /* a crate: it stood on a stone column */
@@ -1159,22 +1166,6 @@
 { 0x5E, kRoughBlock, 320, 0, 352, 432, 102 },
 { 0x5E, kRoughBlock, 336, 432, 352, 528, 36 },
 { 0x5E, kRoughBlock, 320, 528, 352, 832, 36 },
-{ 0x63, kRoughFlat, 544, 112, 672, 272, 0 },   /* the sleeping room: one level floor between straight walls; the furniture had bent them */
-{ 0x63, kRoughFlat, 576, 272, 592, 288, 64 },   /* the wall's top beside the doorway: half of its drawing counts as ground */
-{ 0x63, kRoughFlat, 624, 272, 656, 288, 64 },
-{ 0x63, kRoughCard, 560, 96, 576, 128, 0 },   /* a chair */
-{ 0x63, kRoughCard, 544, 112, 560, 128, 0 },   /* a tub */
-{ 0x63, kRoughCard, 592, 96, 624, 128, 0 },   /* a red cloth over a trestle */
-{ 0x63, kRoughCard, 624, 96, 672, 128, 0 },   /* two beds */
-{ 0x63, kRoughCard, 544, 128, 592, 160, 0 },
-{ 0x63, kRoughCard, 640, 128, 672, 160, 0 },   /* barrels */
-{ 0x63, kRoughCard, 544, 160, 560, 192, 0 },
-{ 0x63, kRoughCard, 656, 160, 672, 192, 0 },
-{ 0x63, kRoughCard, 640, 176, 656, 192, 0 },   /* a chair at the table */
-{ 0x63, kRoughCard, 656, 192, 672, 208, 10 },   /* a tub on the table */
-{ 0x63, kRoughBlock, 624, 192, 672, 232, 10 },   /* the table */
-{ 0x63, kRoughBlock, 544, 192, 576, 272, 16 },   /* a row of crates */
-{ 0x63, kRoughSide, 592, 64, 624, 96 },   /* the side walls look like the wall between the windows */
 { 0x66, kRoughPost, 48, 416, 64, 432, 468 },   /* bright tips at the edge of the dark leaves: they hang as high as these (44), or long blades ran from one to the other */
 { 0x66, kRoughPost, 64, 432, 80, 448, 484 },
 { 0x66, kRoughPost, 80, 448, 112, 464, 500 },

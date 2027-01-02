@@ -70,7 +70,7 @@ Which drawing has which body, and which program builds it: [meshes.md](meshes.md
 | `far` | a picture far behind everything: sky, a land deep below |
 
 **Canopy** is what one walks beneath and is hidden by: crowns, leaves over a path, awnings, the upper half of an arch. The graphics of class `canopy` are what the key *Canopy* of the mod shows
-(`src/soe_maps3d_canopy.inc`, written by `tiles.mts index`). A tree's trunk is `fixture`; undergrowth that stands on shut ground and hides nobody is `ground`.
+(`src/soe_maps3d_canopy.inc`, written by `tiles.mts index`). A room's program asks the same words: `canopyOf` in `tools/renderer/rooms/canopy.mts` says cell by cell what is canopy, and the program only how high it hangs (`0x1F`). A tree's trunk is `fixture`; undergrowth that stands on shut ground and hides nobody is `ground`.
 **All other classes** say what is wall, floor, decoration and widget: `src/soe_maps3d_says.inc`, written by the same call (`saysOf` in `tools/renderer/tiles/book.mts`). A wrong word here hides the wrong piece there.
 In six rooms (`22 31 38 41 5b 6a`) the whole front layer drifts over the room at a pace of its own: there all of it is canopy, whatever its graphics are elsewhere, and no cell of it says anything of the ground below.
 

@@ -922,7 +922,7 @@ static uint32_t Dot(const Painting *p, int x, int y)
     const float off = (float)(y - shore - s.sunk[there]), up = (float)shore - 1 - off * 0.85f - gy * reach;
     float clear = 1, far;
     const uint32_t planks = Planks(p, x, y, gx, gy, &far), figure = Figure(p->w, x, y, gx, gy, far, &clear);
-    const uint32_t art = figure ? figure : planks ? planks : shore && off >= 0 /* below what stands there itself it hung as a second one, upright */ && up < (float)shore && !(s.tall && s.tall[there] && up < (float)(shore - s.tall[there]))      /* level ground behind the bank's edge is not to be seen from down there */ ? Art(p, x + (int)floorf(gx * reach + 0.5f), (int)floorf(up)) : 0;
+    const uint32_t art = figure ? figure : planks ? planks : shore && off >= 0 /* below what stands there itself it hung as a second one, upright */ && !M3dFaceTakes(p->w, x, y, 1) /* water behind a rock, which the game's picture hides: what stands north of it is not the rock in front */ && up < (float)shore && !(s.tall && s.tall[there] && up < (float)(shore - s.tall[there]))      /* level ground behind the bank's edge is not to be seen from down there */ ? Art(p, x + (int)floorf(gx * reach + 0.5f), (int)floorf(up)) : 0;
     const float see = figure ? clear : planks ? 1 - far / 200 : art ? M3dClamp(1 - off / (kFar * (1 - 0.65f * s_sort.foam)), 0, 1) : 0, lit = planks && !figure ? 0.5f : 0.92f /* planks from below */, mirror = M3dClamp((figure || planks ? 0.50f : 0.32f) + s_sort.mirror - gy * 2.4f, figure ? 0.30f : 0.10f, 0.70f) * (1 - 0.75f * s.murk);
     const float flank = M3dSmoothstep((-gx * 0.75f - gy * 1.25f - 0.03f) * 7) * 0.15f * (1 - 0.8f * s.murk);
     const int show_foam = !SoeFluidsOn() || SoeFluidsShoreline();

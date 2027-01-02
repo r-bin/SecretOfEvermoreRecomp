@@ -253,7 +253,7 @@ Every thing of this folder, set by set. What the columns mean: [README.md](READM
 |---|---|---|---|---|
 | [black-crown](woods/black-crown.json) | The crown of a tree as a black outline of pointed leaves, light falling through; people vanish under it | canopy, leaves, canopy | hang | 16 |
 | [black-ferns](woods/black-ferns.json) | Black ferns in the foreground, only their outline with a thin edge of light; they stand before everything | canopy, leaves, canopy | hang | 8 |
-| [black-tree](woods/black-tree.json) | A bare black tree in the foreground, only its outline with a thin violet edge of light: a knotted trunk that forks into heavy limbs. Whoever walks behind it is hidden | fixture, bark, tree | round | 18 |
+| [black-tree](woods/black-tree.json) | A bare black tree in the foreground, only its outline with a thin violet edge of light: a knotted trunk, heavy limbs. It hangs high over the ground with the black crowns and hides whoever walks beneath | canopy, bark, canopy | hang | 18 |
 | [brown-mushroom](woods/brown-mushroom.json) | A brown mushroom with a broad cap that grows out of a thicket: first a sprout, then small, then as wide as a tile | decoration, mushroom, undergrowth | round | 3 |
 | [clearing-grass](woods/clearing-grass.json) | Short dull green grass of the dark wood, strewn with light tips and small flowers; clearings and strips along the path | ground, grass, floor | level | 18 |
 | [crowned-statue](woods/crowned-statue.json) | A chess piece as high as a house: a crowned figure of pale stone, seated in profile against a tall slab with its knees drawn up, on a stepped base | fixture, stone, statue | round | 30 |

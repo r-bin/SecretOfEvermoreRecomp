@@ -219,44 +219,44 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 | Room | What it is | Before | Reviewed | Repaired | Works | What is left |
 |---|---|---|---|---|---|---|
 | `0x12` | Sewers: dry red pipes between stone blocks | 23 / 100; carried upright | very close, 4 / 4 (r20), before the walls | – | – | 2027-01-01: walls of the pyramid (`sloped-walls.mts`), combs and square holes gone, not judged yet. Open: a dark slit where a pipe goes on behind a stump (`End` in the gutter code), short dark seams on the tops at row 320 |
-| `0x13` | A clearing before the sewers | 0 / 2; apart there | no, 2 / 4 (r20); repaired | – | – | repaired 2026-12-31 (`f39`): rocks upright on three sides, one goes in below the crowns, the scaffold is a wall with a coping and leaning beams, the way below is level without it. Not seen by a fresh eye. Left (C): in the pipe his feet are 8 above its floor |
+| `0x13` | A clearing before the sewers | 0 / 2; apart there | **8 of 10**, fresh reviewer, 01-02 | – | – | repaired 2026-12-31 (`f39`): rocks upright on three sides, one goes in below the crowns, the scaffold is a wall with a coping and leaning beams, the way below is level without it. Not seen by a fresh eye. Left (C): in the pipe his feet are 8 above its floor |
 | `0x40` | A crossing between cliffs | 0 / 5; apart | no, 2 / 3 (r20) | – | – | repaired 2026-12-31 (`f39`): both shores have upright rocks with crests and peaks, closed from all sides; the fold and the bars are gone. Not seen by a fresh eye. Left (C): the mirror image of the northern rocks is stronger than in 2D |
-| `0x37` | Three towers of planks, ropes and scrap in the sky | 0 / 26 to 45 a place | no, 2 / 3 (12-31, three reviewers, before the towers were straight); not judged again | 12-31 | – | built anew on the owner's word (P34). Left: a faint line across the wood at row 1856, jumps up to 19 px where a rope bends inwards, a hair of sky beside a few walls |
-| `0x20` | A clearing in the dark wood | 1 / 3 | – | – | – | rebuilt 2027-01-02; a fresh reviewer: 8.5 of 10 |
+| `0x37` | Three towers of planks, ropes and scrap in the sky | 0 / 26 to 45 a place | **8 of 10**, fresh reviewer, 01-02 | 12-31 | – | built anew on the owner's word (P34). Left: a faint line across the wood at row 1856, jumps up to 19 px where a rope bends inwards, a hair of sky beside a few walls |
+| `0x20` | A clearing in the dark wood | 1 / 3 | **8.5 of 10**, fresh reviewer, 01-02 | – | – | rebuilt 2027-01-02; a fresh reviewer: 8.5 of 10 |
 | `0x1F` | A bridge over a gorge | 0 / 17; cliffs stands | – | – | – | rebuilt 2027-01-02; a fresh reviewer: 9 of 10 |
 | `0x22` | The wood as a kit of pieces | 6 / 42; even | – | – | – | |
-| `0x21` | A cave beside a waterfall | 1 / 4; canopy stands | – | – | – | rebuilt 2027-01-02; a fresh reviewer: 8.5 of 10 |
-| `0x6C` | A garden with a well | 11 / 5; height apart | – | – | – | |
+| `0x21` | A cave beside a waterfall | 1 / 4; canopy stands | **8.5 of 10**, fresh reviewer, 01-02 | – | – | rebuilt 2027-01-02; a fresh reviewer: 8.5 of 10 |
+| `0x6C` | A garden with a well | 11 / 5; height apart | **8.5 of 10**, fresh reviewer, 01-02 | 01-02 | – | 2027-01-02: the dark leaves are a wood far below the cliff |
 | `0x76` | A castle garden on a cliff | 14 / 24 | – | – | – | |
 | `0x7B` | A town street on two levels | 21 / 72; upright square apart | – | – | – | |
 | `0x7C` | The town below the castle | 10 / 73; there | – | – | – | |
 | `0x7D` | Inside the town’s houses | 12 / 95 | – | – | – | |
-| `0x4E` | A long lane in the town | 12 / 34; upright apart there | – | – | – | |
+| `0x4E` | A long lane in the town | 12 / 34; upright apart there | **8 of 10**, fresh reviewer, 01-02 | – | – | |
 | `0x62` | The fair in a walled yard | 0 / 13; upright | – | – | – | |
-| `0x63` | Inside two wagons | 0 / 9; there | – | – | – | |
-| `0x19` | A hedge maze on a rock | 23 / 61; upright height | – | – | – | |
+| `0x63` | Inside two wagons | 0 / 9; there | **8.5 of 10**, fresh reviewer, 01-02 | 01-02 | – | 2027-01-02: both rooms closed bodies |
+| `0x19` | A hedge maze on a rock | 23 / 61; upright height | **8 of 10**, fresh reviewer, 01-02 | – | – | |
 | `0x1A` | A wooden stair tower at night | 14 / 76 | – | – | – | |
 | `0x74` | Caves below the castle | 6 / 15; round height apart there | – | – | – | |
 | `0x0D` | Castle: a stair shaft and a ruined hall | 5 / 26 | – | – | – | |
 | `0x0F` | Castle: a corridor with six pillars and its chambers | 10 / 42; round upright square height stands | – | – | – | 2027-01-02: built by `castle.mts` with furniture, closed, railing on the stairs; not judged yet |
 | `0x11` | Castle: the entrance hall on four levels | 4 / 13; round upright square height apart | – | – | – | |
-| `0x10` | Castle: the council hall | 0 / 2; square | – | – | – | |
+| `0x10` | Castle: the council hall | 0 / 2; square | **8 of 10**, fresh reviewer, 01-02 | – | – | |
 | `0x14` | A workshop above the roofs | 5 / 16; round there | – | – | – | |
-| `0x39` | A castle’s roof terrace with a clock tower | 4 / 14 | – | – | – | |
-| `0x0E` | Castle: the dining hall | 7 / 7; round | – | – | – | 2027-01-02: walls and furniture by `castle.mts`, stairs and windows by the general rules (`leave`); judged 7 on 2027-01-02, then the carpet behind tables, the southern rim and a pillar that was none; waits for a fresh reviewer |
-| `0x5D` | The castle’s forecourt | 0 / 8 | – | – | – | |
+| `0x39` | A castle’s roof terrace with a clock tower | 4 / 14 | **8 of 10**, fresh reviewer, 01-02 | – | – | |
+| `0x0E` | Castle: the dining hall | 7 / 7; round | **8 of 10**, fresh reviewer, 01-02 | – | – | 2027-01-02: walls and furniture by `castle.mts`, stairs and windows by the general rules (`leave`); judged 7 on 2027-01-02, then the carpet behind tables, the southern rim and a pillar that was none; waits for a fresh reviewer |
+| `0x5D` | The castle’s forecourt | 0 / 8 | **8 of 10**, fresh reviewer, 01-02 | – | – | |
 | `0x5E` | Castle: a hall on three floors | 7 / 14; round | – | – | – | 2027-01-02: judged 6; the wall over the arch is closed when the crates are gone. Left: slabs in the rubble, low walls at the side doors |
-| `0x5F` | A black maze with invisible walls | 0 / 3 | – | – | – | |
+| `0x5F` | A black maze with invisible walls | 0 / 3 | **8 of 10**, fresh reviewer, 01-02 | – | – | |
 | `0x60` | A cellar | 1 / 4; round | – | – | – | furniture 2027-01-02 |
 | `0x6E` | The bright castle: stair shaft and hall | 1 / 27; round upright square height carried | – | – | – | |
-| `0x6F` | The bright castle: the dining hall, twin of `0x0E` | 1 / 22; round upright square height carried | – | – | – | as `0x0E`. The northwestern curtain hangs in strips, black beside the landings |
+| `0x6F` | The bright castle: the dining hall, twin of `0x0E` | 1 / 22; round upright square height carried | **8 of 10**, fresh reviewer, 01-02 | 01-02 | – | 2027-01-02: landings, windows and chairs by the general rules. Left: dashes on the carpet at 208,200, side walls read as bark, no frame at the east door 448,215 |
 | `0x70` | A bridge between two castles | 8 / 44; apart | – | – | – | |
 | `0x71` | The bright castle: corridors and seventeen chambers | 15 / 87; square apart | – | – | – | rebuilt 2027-01-02 from closed blocks (`blocks.mts`): all seventeen chambers closed, southern walls straight, landings as wide as drawn; waits for a fresh reviewer; second repair the same day after a strict review (4): side flights, passages under arches, shafts beside walls, open chests; waits for a fresh reviewer |
 | `0x72` | The bright castle: two galleries | 11 / 24; round height apart there | – | – | – | rebuilt 2027-01-02 after the owner's review (side doors, balconies, troughs, vents); waits for a fresh reviewer; second repair the same day after a strict review (7): low walls beside the ways |
-| `0x73` | A black maze of brick | 2 / 62; apart there | – | – | – | |
-| `0x75` | A stair along a tall wall | 6 / 22; round upright square | – | – | – | |
+| `0x73` | A black maze of brick | 2 / 62; apart there | **8.5 of 10**, fresh reviewer, 01-02 | 01-02 | – | 2027-01-02: all black walls one height, closed |
+| `0x75` | A stair along a tall wall | 6 / 22; round upright square | **8.5 of 10**, fresh reviewer, 01-02 | 01-02 | – | 2027-01-02: flights, rails, pipes as bodies |
 | `0x79` | Sewers: pipes full of green slime | 21 / 125; carried upright | – | – | – | 2027-01-01: as `0x12`, not judged yet. Open: the pipe behind a stump is dry, a dark corner at 540,96 |
-| `0x7A` | A rock ledge in the dark | 0 / 3; round apart | – | – | – | |
+| `0x7A` | A rock ledge in the dark | 0 / 3; round apart | **8 of 10**, fresh reviewer, 01-02 | – | – | |
 | `0x78` | The bright castle: the entrance hall | 7 / 11; height stands there | – | – | – | |
 | `0x77` | A theatre | 1 / 16; round height apart there | – | – | – | |
 
@@ -377,6 +377,8 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
   southern wall moved one by one (a side wall became a fan), a stair railing taken for a wall, rock columns that ended before the one behind. Now one is left (`0x79`, bug 178). `review.mts`, first version to last: `0x0F` 200 to 91, `0x6F` 135 to 126, `0x0E` 87 to 110, `0x60` 47 to 55, `0x12` 122 to 189 and `0x79` 122 to 188 (why: `reviewing.md`, *Old beside new*). No fresh reviewer has judged any of them.
   The score of `0x0E` is worse than before though nothing is open and it looks better: its findings are to be gone through first.
 - 2027-01-02 (paused): **Act 0–2 fresh review round** (`act02-review`) started with frozen lab and paused by the owner after finishing `0x15` (`very close`, 4 / 4, 8/10) and `0x31` (`no`, 2 / 4, 5.5/10). Resume from `0x61`, `0x02`, `0x32`, `0x03`, then Acts 1–2 (set `SNESRECOMP_ROM` explicitly when `rom.cfg` points at a missing path; use a single-prefix launcher to avoid parallel permission prompt timeouts).
+
+- 2027-01-02, evening: **Act 3, every room to 8 of 10 first** (`act3-polish`, the owner's order), then higher. A room is done when a reviewer who has not seen it before gives it 8; who repairs never judges. Seventeen of 41 are there (their rows say so); merged with this entry: `0x6C` `0x6F` `0x63` `0x73` `0x75`. The owner looked at `0x72` `0x40` `0x6C` `0x1A` `0x1F` `0x62` in between; what they said stands in [owner-rules.md](owner-rules.md) and outranks a reviewer's score, and new for all rooms: no invented textures.
 
 ## Next
 

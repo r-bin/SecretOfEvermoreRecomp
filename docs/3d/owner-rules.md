@@ -62,6 +62,7 @@ What the owner asked of every room when the polish round began ([polish.md](poli
 
 | Rule | Where |
 |---|---|
+| **No invented textures where they can be avoided: a side wall wears the northern wall's texture, or the side as drawn with its perspective corrected, where there is one (2027-01-02)** | `0x62`, `0x72`; `sides()` in `tools/renderer/rooms/hall.mts` |
 | A walled place is two outlines: the inner one is the floor, the outer one the walls' top. Side walls are trapezoids between them, straight and whole up to their top | [shape-language.md](shape-language.md), *Rules of thumb* |
 | The floor ends **behind** the southern wall, not on top of it | `lift` |
 | Who stands behind a house is hidden by it, never drawn on its roof | `lift`, `deep`, `ridge` |
@@ -83,6 +84,19 @@ What the owner asked of every room when the polish round began ([polish.md](poli
 | In the dark wood every tree is a body and the grass at the border has volume; signs are 3D | the same |
 | The hedges of the mazes are full cubes, rather higher than drawn: nobody may think one can walk through | the same |
 | A castle's wall is equally high all along, with the door carved into it (`0x0F`) | `poly` of a wall in [shape-language.md](shape-language.md) |
+| **A column keeps the form of its head** (2027-01-02, `0x72`, holds for most columns of act 3): what the tiles at its top or side show is a slice through it, and it has that slice down to its foot | `hall.mts`, [lessons.md](lessons.md) |
+| **What the game draws on top of a wall lies on top of it** in 3D: rims, notches, the frame over a side door (2027-01-02, `0x72`) | `hall.mts` |
+| The castles' side walls are very high, only the cross walls between chambers are lower (2027-01-02, `0x72`) | `hall.mts` |
+| An open door is one thing, leaf and bands together; a flag hangs whole; a small stone railing is a body with its knob on top (2027-01-02, `0x72`) | `0x72` |
+| A tree of which a wall leaves only the tip stands whole before that wall (2027-01-02, `0x72`) | `0x72` |
+| A column that starts in the middle of a room pierces the tile it stands on and goes on below. The platform round it and its railings are bodies, alike on all sides; the cliff with torches behind is modelled too (2027-01-02, `0x1A`) | `0x1A` |
+| Dark tree tops beyond a clearing are far away, down a steep cliff, never a mountain (2027-01-02, `0x6C`) | `0x6C` |
+| **Canopy stands out in the foreground.** Its tiles are marked as canopy once, in the book of tiles, and every room uses that (2027-01-02, `0x1F`) | [classes.md](classes.md) |
+| A board drawn along the edge of a deck is the upper beam of the frame below it, seen from above: it lies flat, and no stick points up. Crossed frames have a depth and stand on every side of a stage (2027-01-02, `0x62`) | `0x62` |
+| Wheels belong to a wagon: an axle from wheel to wheel, and the wagon's beams on it (2027-01-02, `0x62`) | `0x62` |
+| A town wall that runs north to south is a flat wall of the same stones as the northern one, leaning as Nobilia's do; the blocks drawn in a row along its upper edge stick out of it (2027-01-02, `0x62`) | `0x62` |
+| A yard has its southern wall too, though the game shows only its crown (2027-01-02, `0x62`) | `0x62` |
+| A rock is no sheet: it has volume, ridges and tips, and natural rock has no wall at 90° (2027-01-02, `0x40`) | `0x40` |
 | The whole ship before the cliff (`0x68`) is a 3D model | [faces.md](../renderer/faces.md) |
 | Pipes, tables and chairs are bodies, a slab is a cuboid | [props.md](../renderer/props.md) |
 | Gourds look like the drawing, in every room | [props.md](../renderer/props.md) |
@@ -272,6 +286,7 @@ What the owner asked of every room when the polish round began ([polish.md](poli
 | Water knows storeys: whoever walks through a tunnel or a whole pipe makes no ripples on the water that lies above or below that way, and the mirror image in a whole pipe follows its round (2026-12-30, `0x3D` `0x3E`) | [water.md](../renderer/water.md), [pipes.md](../renderer/pipes.md) |
 | **The spirit of the original fluid stays; the new one takes its properties from it.** Where 2D shows tiles inside the water, so does ours. **No tiles are invented under water** (2026-12-31; not carried out yet: Living Water still copies a floor there) | [fluids/target.md](../fluids/target.md) |
 | Snow comes from the snowy weather only; ice waits until liquids look 10 of 10 (2026-12-31) | the same |
+| Swampy water lies one tile below the ground; islands and bridges are level with the ground and mirrored in it, lilies and stones stand out of it (2027-01-02, `0x40`, as the swamp of act 1) | `0x40` |
 
 ## How we work
 
