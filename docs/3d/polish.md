@@ -222,10 +222,10 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 | `0x13` | A clearing before the sewers | 0 / 2; apart there | no, 2 / 4 (r20); repaired | – | – | repaired 2026-12-31 (`f39`): rocks upright on three sides, one goes in below the crowns, the scaffold is a wall with a coping and leaning beams, the way below is level without it. Not seen by a fresh eye. Left (C): in the pipe his feet are 8 above its floor |
 | `0x40` | A crossing between cliffs | 0 / 5; apart | no, 2 / 3 (r20) | – | – | repaired 2026-12-31 (`f39`): both shores have upright rocks with crests and peaks, closed from all sides; the fold and the bars are gone. Not seen by a fresh eye. Left (C): the mirror image of the northern rocks is stronger than in 2D |
 | `0x37` | Three towers of planks, ropes and scrap in the sky | 0 / 26 to 45 a place | no, 2 / 3 (12-31, three reviewers, before the towers were straight); not judged again | 12-31 | – | built anew on the owner's word (P34). Left: a faint line across the wood at row 1856, jumps up to 19 px where a rope bends inwards, a hair of sky beside a few walls |
-| `0x20` | A clearing in the dark wood | 1 / 3 | – | – | – | |
-| `0x1F` | A bridge over a gorge | 0 / 17; cliffs stands | – | – | – | |
+| `0x20` | A clearing in the dark wood | 1 / 3 | – | – | – | rebuilt 2027-01-02; a fresh reviewer: 8.5 of 10 |
+| `0x1F` | A bridge over a gorge | 0 / 17; cliffs stands | – | – | – | rebuilt 2027-01-02; a fresh reviewer: 9 of 10 |
 | `0x22` | The wood as a kit of pieces | 6 / 42; even | – | – | – | |
-| `0x21` | A cave beside a waterfall | 1 / 4; canopy stands | – | – | – | |
+| `0x21` | A cave beside a waterfall | 1 / 4; canopy stands | – | – | – | rebuilt 2027-01-02; a fresh reviewer: 8.5 of 10 |
 | `0x6C` | A garden with a well | 11 / 5; height apart | – | – | – | |
 | `0x76` | A castle garden on a cliff | 14 / 24 | – | – | – | |
 | `0x7B` | A town street on two levels | 21 / 72; upright square apart | – | – | – | |

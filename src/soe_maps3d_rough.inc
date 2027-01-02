@@ -55,8 +55,8 @@
 { 0x21, kRoughFlat, 208, 260, 272, 304, 0 },   /* the rocks in the southern corner */
 { 0x21, kRoughTree, 0, 112, 48, 224, 0, 1 << 2 },   /* the black trees at the western border stand upright: mist lay across the crown with a straight edge */
 { 0x21, kRoughTree, 0, 224, 112, 304, 0, 1 << 2 },
-{ 0x61, kRoughHeaven, 0, 0, 768, 176, 0 },   /* the sky over the towers and the logo on it: no lamp on them */
 { 0x21, kRoughHeaven, 64, 64, 112, 108, 0 },   /* the cave's dark: no mist and no lamp in it */
+{ 0x61, kRoughHeaven, 0, 0, 768, 176, 0 },   /* the sky over the towers and the logo on it: no lamp on them */
 { 0x27, kRoughFlat, 96, 224, 672, 656, 0 },   /* the ground between them */
 { 0x27, kRoughFlat, 160, 144, 240, 176, 0 },   /* a rib cage: a wedge of cracked floor 12 high stood behind it */
 { 0x27, kRoughFlat, 624, 640, 704, 688, 0, 1 << 2 | 1 << 3 },   /* ribs half in the leaves */
@@ -385,22 +385,9 @@
 { 0x14, kRoughTube, 136, 448, 176, 480, 0, 1 << 1 },   /* and below them */
 { 0x14, kRoughTube, 336, 448, 376, 480, 0, 1 << 1 },
 { 0x1B, kRoughEndless, 208, 480, 1232, 1504, 16, 104 },   /* the desert goes round: seventeen times to the north, for ever to the sides */
-{ 0x1F, kRoughFlat, 624, 0, 736, 64, 0 },   /* the rocky banks: painted cliffs down to the river, */
-{ 0x1F, kRoughFlat, 640, 64, 720, 224, 0 },
-{ 0x1F, kRoughFlat, 352, 32, 464, 208, 0 },
-{ 0x1F, kRoughFlat, 256, 288, 352, 400, 0 },
-{ 0x1F, kRoughFlat, 352, 208, 736, 400, 0 },   /* and the bridge between them, */
-{ 0x1F, kRoughPost, 368, 208, 672, 224, 224 },   /* its two railings upright */
-{ 0x1F, kRoughPost, 368, 240, 672, 256, 256 },
-{ 0x1F, kRoughBlock, 288, 208, 352, 288, -16 },   /* the pale slab before the bridge */
-{ 0x1F, kRoughTube, 80, 128, 128, 208, 0, 1 << 4 },   /* the six stumps of rock, round and upright: on the sheets they buckled */
-{ 0x1F, kRoughTube, 144, 128, 192, 208, 0, 1 << 4 },
-{ 0x1F, kRoughTube, 208, 128, 256, 208, 0, 1 << 4 },
-{ 0x1F, kRoughTube, 80, 240, 128, 320, 0, 1 << 4 },
-{ 0x1F, kRoughTube, 144, 240, 192, 320, 0, 1 << 4 },
-{ 0x1F, kRoughTube, 208, 240, 256, 320, 0, 1 << 4 },
-{ 0x1F, kRoughPlane, 72, 112, 264, 160, 76, 0 },   /* who leaps up there is on no plane, and stands on them */
-{ 0x1F, kRoughPlane, 72, 224, 264, 272, 76, 0 },
+{ 0x1F, kRoughPlane, 72, 112, 264, 160, 64, 0 },   /* who leaps up there is on no plane, and stands on them */
+{ 0x1F, kRoughPlane, 72, 224, 264, 272, 64, 0 },
+{ 0x1F, kRoughFlat, 0, 0, 0, 0, 0 },   /* its shape.json says all heights; without this the dark wood's shade lay on the river as dark bars */
 { 0x19, kRoughBlock, 400, 480, 480, 528, 24 },   /* two statues, each on its plinth */
 { 0x19, kRoughCard, 408, 400, 468, 503, 24, 1 << 4 },
 { 0x19, kRoughBlock, 720, 576, 800, 624, 24 },
