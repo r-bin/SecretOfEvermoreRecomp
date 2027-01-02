@@ -6,7 +6,7 @@
 import type { Corner, Face, Gone, Rect } from './shape.mts';
 import type { Plan } from './castle.mts';
 
-const S = 16, G = 8, LAP = 0.4; // lids lie that far over each other, or light shines through their joints
+const S = 16, G = 8, LIP = 14 /* he walks up to 12 rows past the drawn edge, and would stand on the black to his waist */, LAP = 0.4; // lids lie that far over each other, or light shines through their joints
 /** Floor as far as the back layer has it under black caps of the front layer. Changes `floor`; gives the cells whose cap leaves the front layer. */
 export function caps(plan: Plan, dark = 130): Rect[] {
     const { room, floor, cell } = plan, { w, cw, ch } = room, out: Rect[] = [];
@@ -20,6 +20,16 @@ export function caps(plan: Plan, dark = 130): Rect[] {
     }
     return out;
 }
+
+/** Sills and wall tops the front layer draws across a floor's southern edge, over paving the back layer has whole: with the edge straight they would lie flat on that paving. */
+export function sills({ room, cell }: Plan): Rect[] {
+    const out: Rect[] = [];
+    for (let cy = 0; cy < room.ch; cy++) for (let cx = 0; cx < room.cw; cx++) if (/near-wall-top|south-door/.test(cell(1, cx, cy)) && /stone-floor|chequered|carpet/.test(cell(2, cx, cy))) out.push([cx * S, cy * S, S, S]);
+    return out;
+}
+
+/** How far a floor that ends in row `b` goes on, hidden by its southern wall, when the next one begins in row `n`: no passage may come up through it. */
+export const southEnd = (b: number, n: number, high: number): number => Math.min(b + Math.max(12, Math.min(high, Math.min(high, n - b - 8) - 2)) + LIP, n - 4);
 
 export interface Blocks { high: number; side: { rect: Rect; layers: '1' | '2' | '12' }; black: Rect; /** a piece of bare paving: it goes on behind a southern wall */ paving: Rect; /** a cell whose front layer stands before the wall as a thing of its own */ own: (cx: number, cy: number) => boolean; /** from caps(): there the edge lies in the row of its neighbours' drawn trim */ capped?: Rect[]; /** thinner than this is no wall */ thin?: number }
 interface Run { a: number; b: number /* floor from row a to row b, as drawn */; to: number /* it goes on to here, hidden */; low: number /* the height of the wall that ends it */; n: number /* the next floor's first row, or Infinity */; z: number /* how high the lid is there */ }
@@ -37,9 +47,9 @@ export function blocks(plan: Plan, { high: H, side, black, paving, own, capped =
     const under = (c: number, r: Run): boolean => capped.some(([x, y, rw, rh]) => c * G >= x && c * G < x + rw && r.b > y && r.b <= y + rh + 1), group = new Map<Run, Run[]>();
     for (let c = 0; c < N; c++) for (const r of cols[c]) { const g = group.get(r) ?? [r]; group.set(r, g); for (const q of cols[c + 1] ?? []) if (q.a < r.b && r.a < q.b && Math.abs(q.b - r.b) <= 48) { const o = group.get(q); if (o && o !== g) { g.push(...o); for (const t of o) group.set(t, g); } else if (!o) g.push(q), group.set(q, g); } }
     const capOf = new Set<Run>(); cols.forEach((runs, c) => runs.forEach(r => under(c, r) && capOf.add(r)));
-    for (const g of new Set(group.values())) { const n = new Map<number, number>(); for (const r of g) if (!capOf.has(r)) n.set(r.b, (n.get(r.b) ?? 0) + 1); const best = [...n].sort((p, q) => q[1] - p[1])[0]; if (best && best[1] >= 4) for (const r of g) if ((capOf.has(r) || Math.abs(r.b - best[0]) < 6) && best[0] > r.a) r.b = best[0]; }
+    for (const g of new Set(group.values())) { const n = new Map<number, number>(); for (const r of g) if (!capOf.has(r)) n.set(r.b, (n.get(r.b) ?? 0) + 1); const best = [...n].sort((p, q) => q[1] - p[1])[0]; if (best && best[1] >= 4) for (const r of g) if ((capOf.has(r) || Math.abs(r.b - best[0]) < 12 /* and the bay of a window below */) && best[0] > r.a) r.b = best[0]; }
     for (const runs of cols) {
-        runs.forEach((r, k) => { r.n = runs[k + 1]?.a ?? Infinity; r.z = Math.min(H, r.n - r.b - 8); r.low = r.n === Infinity ? H : Math.max(12, Math.min(H, r.z - 2)); r.to = r.b >= h - 1 ? r.b : r.b + r.low + 6 /* the lid's edge a little south of the drawn one: the camera stands a little south of him as often as north */; if (r.n !== Infinity && r.to > r.n - 4) r.to = r.n - 4; });
+        runs.forEach((r, k) => { r.n = runs[k + 1]?.a ?? Infinity; r.z = Math.min(H, r.n - r.b - 8); r.low = r.n === Infinity ? H : Math.max(12, Math.min(H, r.z - 2)); r.to = r.b >= h - 1 ? r.b : r.b + r.low + LIP /* the lid's edge a little south of the drawn one: the camera stands a little south of him as often as north */; if (r.n !== Infinity && r.to > r.n - 4) r.to = r.n - 4; });
     }
 
     /** What a column is at a row: floor, or rock of this height. */

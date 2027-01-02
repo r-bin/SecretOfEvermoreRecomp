@@ -12,7 +12,7 @@ import { namer } from '../tiles/facts.mts';
 import type { Corner, Face, Gone, Point, Rect, Shape, ShapeFile } from './shape.mts';
 import { loadRoom, type Room } from './room.mts';
 import { furnish } from './furnish.mts';
-import { blocks, caps, joined } from './blocks.mts';
+import { blocks, caps, joined, sills, southEnd } from './blocks.mts';
 import { follows, walls, type Paint, type Said } from './walls.mts';
 
 const S = 16;
@@ -84,9 +84,9 @@ export function planOf(d: Decoder, id: number): Plan {
     const rails: Rect[] = [];
     for (const f of flights) for (const side of [-1, 1]) {
         const cx = (side < 0 ? f[0] - S : f[0] + f[2]) / S, rail = (y: number): boolean => /railing/.test(cell(1, cx, y) + cell(2, cx, y));
-        let t = f[1] / S, e = (f[1] + f[3]) / S; while (t < e && !rail(t)) t++; if (t === e) continue;
+        let t = f[1] / S, e = (f[1] + f[3]) / S; if (!rail(t) && rail(t - 1)) t--; while (t < e && !rail(t)) t++; if (t === e) continue; const rail1 = /railing/.test(cell(1, cx, t));
         while (t > 0 && rail(t - 1)) t--; e = t; while (e < room.ch && rail(e)) e++;
-        if (!rail(e) && /columns/.test(cell(2, cx, e)) && floor[((e + 1) * S + 8) * w + cx * S + 8]) e++;      // the foot of its last post
+        if (!rail(e) && /columns/.test(cell(rail1 ? 1 : 2, cx, e)) && floor[((e + 1) * S + 8) * w + cx * S + 8]) e++;      // the foot of its last post
         rails.push([cx * S, t * S, S, (e - t) * S]);
         for (let q = Math.min(t * S, f[1]); q < e * S; q++) floor.fill(1, q * w + cx * S, q * w + cx * S + S);
     }
@@ -112,8 +112,16 @@ export function castle(d: Decoder, { room: text, high, paint, black, more = {}, 
     /* Stairs to the north climb half a dot a row, as everywhere; what lies above them, a landing or the rubble that fell on it, is as high as their head. */
     const wide = ([x, y, fw, fh]: Rect): Rect => { const mine = plan.rails.filter(q => (q[0] + S === x || q[0] === x + fw) && q[1] < y + fh && q[1] + q[3] > y), a = Math.min(x, ...mine.map(q => q[0])); return [a, y, Math.max(x + fw, ...mine.map(q => q[0] + S)) - a, fh]; };
     const climbs = plan.flights.map(wide).map(at => { const [x, y, fw, fh] = at; let top = y; while (top > 0 && [2, fw / 2, fw - 3].some(u => plan.floor[(top - 1) * w + x + u])) top--; return { at, top, up: fh / 2, a: 0 }; });
+    /* A landing is wider than its stairs: the floor beside their head hangs together with it and ends in a front as high as they are. */
+    interface Wing { x0: number; x1: number; top: number; foot: number; z: number }
+    const wings = boxes ? climbs.flatMap(({ at: [x, y, fw], up, a: z0 }): Wing[] => ([[x - 1, -1], [x + fw, 1]] as const).flatMap(([u0, step]): Wing[] => {
+        for (const r of [y - 20, y - 10]) { let u = u0; while (u >= 0 && u < w && plan.floor[r * w + u]) u += step; const wide = Math.abs(u - u0); if (wide < 6) continue;
+            const x0 = step < 0 ? u + 1 : u0, x1 = step < 0 ? u0 + 1 : u; let top = r; while (top > 0 && plan.floor[(top - 1) * w + (x0 + x1 >> 1)]) top--; if (climbs.some(({ at: [a, t, bw, bh], top: n }) => x0 < a + bw && x1 > a && r >= n && r < t + bh)) return [];      /* the next stairs of the same landing */
+            return [{ x0, x1, top, foot: y + up - (up > 8 ? 8 : 0) /* a high one has its rim drawn on the last rows of the floor */, z: z0 + up }]; }
+        return []; })) : [];
+    for (const { x0, x1, top, foot } of wings) for (let q = top; q < foot; q++) for (let u = x0; u < x1; u++) plan.floor[q * w + u] = 1;
     /** How high the floor lies that is drawn there. */
-    const levelAt = (x: number, row: number): number => { const c = climbs.find(({ at: [a, y, fw, fh], top }) => x >= a - 2 && x <= a + fw + 2 && row >= top - 4 && row < y + fh); return !c ? 0 : row < c.at[1] ? c.a + c.up : c.a + c.up * (c.at[1] + c.at[3] - row) / c.at[3]; };
+    const levelAt = (x: number, row: number): number => { const c = climbs.find(({ at: [a, y, fw, fh], top }) => x >= a - 2 && x <= a + fw + 2 && row >= top - 4 && row < y + fh); const g = !c && wings.find(o => x >= o.x0 && x < o.x1 && row >= o.top - 4 && row < o.foot - o.z); if (g) return g.z; return !c ? 0 : row < c.at[1] ? c.a + c.up : c.a + c.up * (c.at[1] + c.at[3] - row) / c.at[3]; };
     /* The picture's middle where he stands: he walks only inside his own room, so it never lies nearer to its sides than 56. */
     const eye = (x: number, row: number): [number, number, number] => { const q = plan.boxes.find(([a, t, bw, bh]) => x >= a - 4 && x <= a + bw + 4 && row >= t - 4 && row <= t + bh + 4) ?? [0, 0, w, h], in_ = (v: number, a: number, z: number): number => Math.max(a, Math.min(z, v));
         const lo = in_(q[0] + Math.min(56, q[2] / 2), 128, w - 128), hi = in_(q[0] + q[2] - Math.min(56, q[2] / 2), 128, w - 128); const at = follows([Math.min(lo, hi), Math.max(lo, hi)], [112, h - 112])(x, row); if (middle !== undefined) at[2] = in_(row + middle, 112, h - 112); return at; };
@@ -122,7 +130,7 @@ export function castle(d: Decoder, { room: text, high, paint, black, more = {}, 
     const from = (cx: number, cy: number): Point | undefined => {
         /* Under a table neither layer has floor: then the floor beside it in the same row says which one goes on below. */
         const own = (x: number): string => plan.cell(1, x, cy) + plan.cell(2, x, cy), any = /carpet|stone-floor|chequered/, beside = (step: number): string => { for (let k = 1; k <= 16; k++) if (any.test(own(cx + k * step))) return own(cx + k * step); return ''; };
-        const sides = any.test(own(cx)) ? [own(cx)] : [beside(-1), beside(1)].filter(Boolean), is = sides.length && sides.every(t => /carpet/.test(t)) ? /carpet/ : /stone-floor|chequered/;
+        const sides = any.test(own(cx)) ? [own(cx)] : [beside(-1), beside(1)].filter(Boolean), is = [/carpet/, /stone-floor/, /chequered/].find(t => sides.length && sides.every(q => t.test(q))) ?? /stone-floor|chequered/;
         let best: Point | undefined, near = 1e9;
         for (let dy = -16; dy <= 16; dy += 2) for (let dx = -16; dx <= 16; dx += 2) { const far = dx * dx + dy * dy; if (far && far < near && whole(cx + dx, cy + dy, is)) near = far, best = [(cx + dx) * S, (cy + dy) * S]; }
         return best;
@@ -136,10 +144,10 @@ export function castle(d: Decoder, { room: text, high, paint, black, more = {}, 
         let paving: Rect | undefined; for (const n of [4, 2, 1]) for (let cy = 0; cy + n <= room.ch && !paving; cy++) for (let cx = 0; cx + n <= room.cw && !paving; cx++) if (Array.from({ length: n * n }, (_, k) => whole(cx + k % n, cy + (k / n | 0), /stone-floor|chequered/)).every(Boolean)) paving = [cx * S, cy * S, n * S, n * S];
         if (!paving) throw new Error(`${text}: no bare paving`);
         b.faces = [...b.faces.filter(f => f.id.startsWith('ground-')), ...blocks(plan, { high, side: paint, black, paving, capped: lids, own: (cx, cy) => made.cells.has(cy * room.cw + cx) || HUNG.test(plan.cell(1, cx, cy)) || STANDS.test(plan.cell(1, cx, cy)) || /suit-of-armour/.test(plan.cell(1, cx, cy)) })];
-        for (const at of lids) b.gone.push({ layers: '1', at });
+        for (const at of [...lids, ...sills(plan)]) b.gone.push({ layers: '1', at });
     }
     const { floor } = plan, H = high, BONE = { part: 'bone' as const };
-    for (const p of plan.pillars) { pillar(p, black, b.faces, b.gone); const [x, y, pw, ph] = p.at, at: Rect = [x - 4, Math.floor(y / S) * S, pw + 8, Math.ceil((y + ph) / S) * S - Math.floor(y / S) * S + S]; for (const layers of ['1', '2'] as const) b.shapes.push({ id: `under-${x}-${y}-${layers}`, kind: 'floor', at, h: 0, layers }); }
+    for (const p of plan.pillars) { if (plan.rails.some(([x, y, rw, rh]) => p.at[0] < x + rw && p.at[0] + p.at[2] > x && p.at[1] < y + rh && p.at[1] + p.at[3] > y)) continue; /* the post of a railing */ pillar(p, black, b.faces, b.gone); const [x, y, pw, ph] = p.at, at: Rect = [x - 4, Math.floor(y / S) * S, pw + 8, Math.ceil((y + ph) / S) * S - Math.floor(y / S) * S + S]; for (const layers of ['1', '2'] as const) b.shapes.push({ id: `under-${x}-${y}-${layers}`, kind: 'floor', at, h: 0, layers }); }
     /* Stairs to the north climb half a dot a row, as everywhere; what lies above them, a landing or the rubble that fell on it, is as high as their head. */
     /* Light on the floor belongs to its window: the mod takes it off and casts its own, unless a level of the back layer holds it there. */
     const beams: Rect[] = []; for (let c = 0; c < room.cw * room.ch; c++) if (/light-beam/.test(plan.cell(2, c % room.cw, c / room.cw | 0))) beams.push([c % room.cw * S, (c / room.cw | 0) * S, S, S]);
@@ -158,14 +166,18 @@ export function castle(d: Decoder, { room: text, high, paint, black, more = {}, 
         for (const layers of ['1', '2'] as const) { b.shapes.push({ id: `flight-${x}-${y}-${layers}`, kind: 'ramp', ...(layers === '2' ? { stand: true } : {}), at: [x, y, fw, fh], a: [x + fw / 2, y + fh, z0], b: [x + fw / 2, y, z0 + up], layers });
             if (top < y) b.shapes.push({ id: `landing-${x}-${y}-${layers}`, kind: 'floor', ...(layers === '2' ? { stand: true } : {}), at: [x, top, fw, y - top], h: z0 + up, layers }); }
     }
+    for (const { x0, x1, top, foot, z } of wings) {
+        for (const layers of ['1', '2'] as const) b.shapes.push({ id: `wing-${x0}-${top}-${layers}`, kind: 'floor', ...(layers === '2' ? { stand: true } : {}), at: [x0, top, x1 - x0, foot - z - top], h: z, layers });
+        b.faces.push({ id: `wing-${x0}-${top}-front`, corners: [[x0, foot, z], [x1, foot, z], [x1, foot, 0], [x0, foot, 0]], layers: '12', ...BONE });
+    }
     /* A railing: as high over its steps all along, its drawn top on top, stone down to the steps, a post at its foot. */
     const RAIL = 12;
     for (const [x, y, rw, rh] of plan.rails) {
-        const top = (row: number): Point => { const z = levelAt(x + 8, Math.min(y + rh - 1, row + RAIL)) + RAIL; return [row + z, z]; }, end = y + rh - RAIL, id = `rail-${x}-${y}`, stone = { paint: [x, end, rw, RAIL] as Rect, layers: '2' as const, casts: 'solid' as const, ...BONE };
+        const on = /railing/.test(plan.cell(1, x / S, y / S)) ? '1' as const : '2' as const, top = (row: number): Point => { const z = levelAt(x + 8, Math.min(y + rh - 1, row + RAIL)) + RAIL; return [row + z, z]; }, end = y + rh - RAIL, id = `rail-${x}-${y}`, stone = { paint: [x, end, rw, RAIL] as Rect, layers: on, casts: 'solid' as const, ...BONE };
         for (let q = y; q < end; q += S) { const e = Math.min(end, q + S), [n, zn] = top(q), [f, zf] = top(e);
-            b.faces.push({ id: `${id}-${q}`, corners: [[x, n, zn], [x + rw, n, zn], [x + rw, f, zf], [x, f, zf]], layers: '2', ...BONE });
+            b.faces.push({ id: `${id}-${q}`, corners: [[x, n, zn], [x + rw, n, zn], [x + rw, f, zf], [x, f, zf]], layers: on, ...BONE });
             for (const [k, u] of [['w', x], ['e', x + rw]] as const) b.faces.push({ id: `${id}-${k}-${q}`, corners: k === 'w' ? [[u, n, zn], [u, f, zf], [u, f, zf - RAIL], [u, n, zn - RAIL]] : [[u, f, zf], [u, n, zn], [u, n, zn - RAIL], [u, f, zf - RAIL]], ...stone }); }
-        const [f, z] = top(end); b.faces.push({ id: `${id}-post`, corners: [[x, f, z], [x + rw, f, z], [x + rw, f, z - RAIL], [x, f, z - RAIL]], layers: '2', ...BONE });
+        const [f, z] = top(end); b.faces.push({ id: `${id}-post`, corners: [[x, f, z], [x + rw, f, z], [x + rw, f, z - RAIL], [x, f, z - RAIL]], layers: on, ...BONE });
     }
     /** The row where the wall a dot is drawn on meets the floor. */
     const foot = (x: number, y: number): number => { let q = y; while (q < h && !floor[q * w + x]) q++; const door = plan.doors.find(o => x >= o.x0 && x < o.x1 && y < o.top); return door ? door.foot : q; };
@@ -174,7 +186,7 @@ export function castle(d: Decoder, { room: text, high, paint, black, more = {}, 
     for (const { x0, x1, foot: F, top } of plan.doors) {
         /* A passage one sees through and walks through: the front layer's stones with their opening, a vault that follows the drawn arch, paving as far as one sees in, and the dark of the next room at its end.
          * It reaches north as far as that room's floor, and no dot of it is drawn over that floor. */
-        const id = `door-${x0}-${top}`, edge = rim(x0 + 16, top), N = Math.max(F - 112, edge + 2), [px, py, pw, ph] = paint.rect, rock = { paint: [px, py + ph - H, Math.min(pw, 32), 32] as Rect, layers: paint.layers, casts: 'solid' as const, ...BONE };
+        const id = `door-${x0}-${top}`, edge = rim(x0 + 16, top), N = Math.max(F - 112, edge + 2, boxes ? southEnd(edge, F, H) : 0), [px, py, pw, ph] = paint.rect, rock = { paint: [px, py + ph - H, Math.min(pw, 32), 32] as Rect, layers: paint.layers, casts: 'solid' as const, ...BONE };
         b.faces = b.faces.filter(f => !(/^(wall|upper)/.test(f.id) && f.corners.every(c => c[0] >= x0 - 2.5 && c[0] <= x1 + 2.5 && Math.abs(c[1] - F) < 6)));
         for (let x = x0; x < x1; x += S) b.faces.push({ id: `${id}-${x}`, corners: [[x, F, H], [x + S, F, H], [x + S, F, 0], [x, F, 0]], layers: '1', ...BONE });
         /** How high the opening is at a column: the front layer's own gap. */
@@ -189,7 +201,8 @@ export function castle(d: Decoder, { room: text, high, paint, black, more = {}, 
             /* The paving one sees through the arch is the back layer's; further in the same goes on. */
             b.faces.push({ id: `${name}-floor`, corners: [[x0, n0, 0], [x1, n0, 0], [x1, s0, 0], [x0, s0, 0]], ...(s0 > top + 16 && n0 >= top + 16 ? {} : { paint: [x0, top + 16, x1 - x0, Math.min(32, F - top - 16)] as Rect }), layers: '2', ...BONE });
         }
-        b.faces.push({ id: `${id}-end`, corners: [[x0, N, low(N, H)], [x1, N, low(N, H)], [x1, N, 0], [x0, N, 0]], paint: black, fit: 'stretch', layers: '1', black: true, ...BONE });
+        const back = low(N, Math.max(...at.map(q => q.z)) + 2);      /* no higher than the vault, or it stands over the black behind it */
+        b.faces.push({ id: `${id}-end`, corners: [[x0, N, back], [x1, N, back], [x1, N, 0], [x0, N, 0]], paint: black, fit: 'stretch', layers: '1', black: true, ...BONE });
         b.shapes.push({ id: `${id}-way`, kind: 'floor', stand: true, at: [x0, N, x1 - x0, F - N], h: 0 });
     }
     for (const { at: [x, y, hw, hh], layer } of plan.hung) for (let u = x; u < x + hw; u += S) for (let v = y; v < y + hh; v += S) {

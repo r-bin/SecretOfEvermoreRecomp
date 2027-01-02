@@ -243,16 +243,16 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 | `0x10` | Castle: the council hall | 0 / 2; square | – | – | – | |
 | `0x14` | A workshop above the roofs | 5 / 16; round there | – | – | – | |
 | `0x39` | A castle’s roof terrace with a clock tower | 4 / 14 | – | – | – | |
-| `0x0E` | Castle: the dining hall | 7 / 7; round | – | – | – | 2027-01-02: walls and furniture by `castle.mts`, stairs and windows by the general rules (`leave`); not judged yet |
+| `0x0E` | Castle: the dining hall | 7 / 7; round | – | – | – | 2027-01-02: walls and furniture by `castle.mts`, stairs and windows by the general rules (`leave`); judged 7 on 2027-01-02, then the carpet behind tables, the southern rim and a pillar that was none; waits for a fresh reviewer |
 | `0x5D` | The castle’s forecourt | 0 / 8 | – | – | – | |
-| `0x5E` | Castle: a hall on three floors | 7 / 14; round | – | – | – | |
+| `0x5E` | Castle: a hall on three floors | 7 / 14; round | – | – | – | 2027-01-02: judged 6; the wall over the arch is closed when the crates are gone. Left: slabs in the rubble, low walls at the side doors |
 | `0x5F` | A black maze with invisible walls | 0 / 3 | – | – | – | |
 | `0x60` | A cellar | 1 / 4; round | – | – | – | furniture 2027-01-02 |
 | `0x6E` | The bright castle: stair shaft and hall | 1 / 27; round upright square height carried | – | – | – | |
 | `0x6F` | The bright castle: the dining hall, twin of `0x0E` | 1 / 22; round upright square height carried | – | – | – | as `0x0E`. The northwestern curtain hangs in strips, black beside the landings |
 | `0x70` | A bridge between two castles | 8 / 44; apart | – | – | – | |
-| `0x71` | The bright castle: corridors and seventeen chambers | 15 / 87; square apart | – | – | – | furniture 2027-01-02; walls still torn, see *Next* |
-| `0x72` | The bright castle: two galleries | 11 / 24; round height apart there | – | – | – | furniture 2027-01-02; walls still torn, see *Next* |
+| `0x71` | The bright castle: corridors and seventeen chambers | 15 / 87; square apart | – | – | – | rebuilt 2027-01-02 from closed blocks (`blocks.mts`): all seventeen chambers closed, southern walls straight, landings as wide as drawn; waits for a fresh reviewer |
+| `0x72` | The bright castle: two galleries | 11 / 24; round height apart there | – | – | – | rebuilt 2027-01-02 after the owner's review (side doors, balconies, troughs, vents); waits for a fresh reviewer |
 | `0x73` | A black maze of brick | 2 / 62; apart there | – | – | – | |
 | `0x75` | A stair along a tall wall | 6 / 22; round upright square | – | – | – | |
 | `0x79` | Sewers: pipes full of green slime | 21 / 125; carried upright | – | – | – | 2027-01-01: as `0x12`, not judged yet. Open: the pipe behind a stump is dry, a dark corner at 540,96 |

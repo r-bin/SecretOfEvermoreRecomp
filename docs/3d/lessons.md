@@ -301,4 +301,8 @@ nothing to do with it. Found by a build with `-fsanitize=address`; then the line
 - **What stands out of a wall is no part of it.** Plain stone is the default wall, columns are the exception; a balcony, its thicket, a trough's tree and a vent each have a depth of their own. A door in a side wall looks and works like one in a back wall: arch, pillars, and the open leaf at the jamb where the game draws it.
 - **Clip a wall's piece where something cuts it, never drop it.** Every dropped piece was a gap beside a door or a bay.
 - **Floor under furniture comes from the floor beside it.** Behind tables the back layer is empty or has the wrong paving, and a black strip or a cut carpet shows from any other camera.
+- **The lid of a southern wall begins 14 rows past the drawn edge** (`LIP` in `blocks.mts`): one walks up to 12 rows over it, and stood in the black to his waist.
+- **Light painted on the floor is no thing.** Where the back layer shows a beam, the front layer holds the paving, and the program took the pair for something 26 high: bookcases sank into it. `kRoughFlat` at 0 for these cells.
+- **A landing is as wide as its floor, not as its stairs**, and a door's vault ends where the floor of the next chamber ends, or it comes up through it.
+- **Foot of a railing, free in the room, is no rock.** The outline walled it 160 high (`0x0E`): a wall of a few dots that stands alone is a mistake, look for it in the plan.
 - **One game draws on four cores.** Several agents with one worker each were a load of 16: `SOE_LAB_GATE=2` lets so many games run at once, whoever starts them.
