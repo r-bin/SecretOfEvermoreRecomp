@@ -88,7 +88,12 @@ export function furnish(d: Decoder, plan: Plan, { level = () => 0, from, high, c
             }
             if (!THING.test(thing(layer, cx, cy))) continue;
             done.add(k), out.gone.push({ layers: `${layer}`, at: [cx * S, cy * S, S, S], ...held });
-            if (layer === 1) { out.cells.add(cy * cw + cx); continue; }
+            if (layer === 1) {
+                out.cells.add(cy * cw + cx);
+                /* The back layer has nothing at all under it: floor is laid there, or a black strip shows behind a table (0x0F). */
+                if (!lay && key(2, cx, cy) < 0 && open(cx, cy)) { const bed = from?.(cx, cy), X = cx * S, Y = cy * S, z = level(X + 8, Y + 8); if (bed && level(X + 8, Y + 1) === z) out.gone.push({ layers: '12', hole: true, at: [X, Y, S, S], ...held }), out.faces.push({ id: `bed-${cx}-${cy}`, corners: [[X, Y + z, z], [X + S, Y + z, z], [X + S, Y + S + z, z], [X, Y + S + z, z]], paint: [...bed, S, S], fit: 'stretch', layers: '2', part: 'bone', ...held }); }
+                continue;
+            }
             const clean = from?.(cx, cy); if (clean) out.clean.push({ to: [cx * S, cy * S, S, S], from: clean, under: true });
         }
     };

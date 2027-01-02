@@ -12,6 +12,7 @@ import { namer } from '../tiles/facts.mts';
 import type { Corner, Face, Gone, Point, Rect, Shape, ShapeFile } from './shape.mts';
 import { loadRoom, type Room } from './room.mts';
 import { furnish } from './furnish.mts';
+import { blocks, caps, joined } from './blocks.mts';
 import { follows, walls, type Paint, type Said } from './walls.mts';
 
 const S = 16;
@@ -104,10 +105,10 @@ export function planOf(d: Decoder, id: number): Plan {
     return { room, floor, pillars, torches, stands, boxes, flights, rails, doors, hung: [...groups(HUNG, 1).map(at => ({ at, layer: 1 as const })), ...groups(/wall-lamp/, 2).map(at => ({ at, layer: 2 as const }))], armour: groups(/suit-of-armour/, 1).flatMap(([x, y, gw, gh]): Rect[] => gw === 64 ? [[x, y, 32, gh], [x + 32, y, 32, gh]] : [[x, y, gw, gh]]), cell };
 }
 
-export interface Castle { room: string; high: number; paint: Paint; black: Rect; more?: Partial<Said>; also?: Partial<ShapeFile> /* what only this room has: ground to repaint */; leave?: Rect[] /* chambers this cannot build yet (low walls round a podium): they keep what they had */ }
+export interface Castle { room: string; high: number; paint: Paint; black: Rect; more?: Partial<Said>; also?: Partial<ShapeFile> /* what only this room has: ground to repaint */; middle?: number /* the picture's middle, in rows from his feet, where the southern rim is made for: -24 is the mean. Nearer to 8 for a high wall with the way out below it: whoever came from there stood on the black (0x0E) */; boxes?: true /* walls, lids and hidden floor from blocks.mts: for a room whose floors are rectangles on the back layer */; leave?: Rect[] /* chambers this cannot build yet (low walls round a podium): they keep what they had */ }
 
-export function castle(d: Decoder, { room: text, high, paint, black, more = {}, also = {}, leave = [] }: Castle): ShapeFile {
-    const id = parseInt(text, 16), plan = planOf(d, id), { room } = plan, { w, h } = room;
+export function castle(d: Decoder, { room: text, high, paint, black, more = {}, also = {}, leave = [], middle, boxes }: Castle): ShapeFile {
+    const id = parseInt(text, 16), plan = planOf(d, id), { room } = plan, { w, h } = room, lids = boxes ? caps(plan) : [];
     /* Stairs to the north climb half a dot a row, as everywhere; what lies above them, a landing or the rubble that fell on it, is as high as their head. */
     const wide = ([x, y, fw, fh]: Rect): Rect => { const mine = plan.rails.filter(q => (q[0] + S === x || q[0] === x + fw) && q[1] < y + fh && q[1] + q[3] > y), a = Math.min(x, ...mine.map(q => q[0])); return [a, y, Math.max(x + fw, ...mine.map(q => q[0] + S)) - a, fh]; };
     const climbs = plan.flights.map(wide).map(at => { const [x, y, fw, fh] = at; let top = y; while (top > 0 && [2, fw / 2, fw - 3].some(u => plan.floor[(top - 1) * w + x + u])) top--; return { at, top, up: fh / 2, a: 0 }; });
@@ -115,11 +116,13 @@ export function castle(d: Decoder, { room: text, high, paint, black, more = {}, 
     const levelAt = (x: number, row: number): number => { const c = climbs.find(({ at: [a, y, fw, fh], top }) => x >= a - 2 && x <= a + fw + 2 && row >= top - 4 && row < y + fh); return !c ? 0 : row < c.at[1] ? c.a + c.up : c.a + c.up * (c.at[1] + c.at[3] - row) / c.at[3]; };
     /* The picture's middle where he stands: he walks only inside his own room, so it never lies nearer to its sides than 56. */
     const eye = (x: number, row: number): [number, number, number] => { const q = plan.boxes.find(([a, t, bw, bh]) => x >= a - 4 && x <= a + bw + 4 && row >= t - 4 && row <= t + bh + 4) ?? [0, 0, w, h], in_ = (v: number, a: number, z: number): number => Math.max(a, Math.min(z, v));
-        const lo = in_(q[0] + Math.min(56, q[2] / 2), 128, w - 128), hi = in_(q[0] + q[2] - Math.min(56, q[2] / 2), 128, w - 128); return follows([Math.min(lo, hi), Math.max(lo, hi)], [112, h - 112])(x, row); };
+        const lo = in_(q[0] + Math.min(56, q[2] / 2), 128, w - 128), hi = in_(q[0] + q[2] - Math.min(56, q[2] / 2), 128, w - 128); const at = follows([Math.min(lo, hi), Math.max(lo, hi)], [112, h - 112])(x, row); if (middle !== undefined) at[2] = in_(row + middle, 112, h - 112); return at; };
     /* What goes on behind a wall or a lamp: the nearest whole tile of the same paving, in step with its pattern. Carpet only where there is carpet, or its edge lies in strips beside the wall. */
     const whole = (cx: number, cy: number, is: RegExp): boolean => { if (!is.test(plan.cell(2, cx, cy)) || plan.cell(1, cx, cy)) return false; for (let k = 0; k < 256; k++) if (!plan.floor[(cy * S + (k >> 4)) * w + cx * S + (k & 15)]) return false; return true; };
     const from = (cx: number, cy: number): Point | undefined => {
-        const is = /carpet/.test(plan.cell(1, cx, cy) + plan.cell(2, cx, cy)) ? /carpet/ : /stone-floor|chequered/;
+        /* Under a table neither layer has floor: then the floor beside it in the same row says which one goes on below. */
+        const own = (x: number): string => plan.cell(1, x, cy) + plan.cell(2, x, cy), any = /carpet|stone-floor|chequered/, beside = (step: number): string => { for (let k = 1; k <= 16; k++) if (any.test(own(cx + k * step))) return own(cx + k * step); return ''; };
+        const sides = any.test(own(cx)) ? [own(cx)] : [beside(-1), beside(1)].filter(Boolean), is = sides.length && sides.every(t => /carpet/.test(t)) ? /carpet/ : /stone-floor|chequered/;
         let best: Point | undefined, near = 1e9;
         for (let dy = -16; dy <= 16; dy += 2) for (let dx = -16; dx <= 16; dx += 2) { const far = dx * dx + dy * dy; if (far && far < near && whole(cx + dx, cy + dy, is)) near = far, best = [(cx + dx) * S, (cy + dy) * S]; }
         return best;
@@ -128,6 +131,13 @@ export function castle(d: Decoder, { room: text, high, paint, black, more = {}, 
     const b = walls(d, id, { high, rock: [MASONRY], paint, black: { rect: black, layers: '1' }, mask: plan.floor, from, before: [1, 2, 3, 4, 5], stay: [1, 2, 3, 4, 5], exact: true, full: true,
         stands: new Set([...made.cells, ...plan.stands.flatMap(({ at: [x, y, , sh] }) => Array.from({ length: Math.ceil(sh / S) }, (_, k) => (y / S + k) * room.cw + x / S))]),
         seen: { eye, out: 9, past: 4 }, ...more });
+    if (boxes) {
+        /* The largest piece of bare paving, for what goes on behind the walls. */
+        let paving: Rect | undefined; for (const n of [4, 2, 1]) for (let cy = 0; cy + n <= room.ch && !paving; cy++) for (let cx = 0; cx + n <= room.cw && !paving; cx++) if (Array.from({ length: n * n }, (_, k) => whole(cx + k % n, cy + (k / n | 0), /stone-floor|chequered/)).every(Boolean)) paving = [cx * S, cy * S, n * S, n * S];
+        if (!paving) throw new Error(`${text}: no bare paving`);
+        b.faces = [...b.faces.filter(f => f.id.startsWith('ground-')), ...blocks(plan, { high, side: paint, black, paving, capped: lids, own: (cx, cy) => made.cells.has(cy * room.cw + cx) || HUNG.test(plan.cell(1, cx, cy)) || STANDS.test(plan.cell(1, cx, cy)) || /suit-of-armour/.test(plan.cell(1, cx, cy)) })];
+        for (const at of lids) b.gone.push({ layers: '1', at });
+    }
     const { floor } = plan, H = high, BONE = { part: 'bone' as const };
     for (const p of plan.pillars) { pillar(p, black, b.faces, b.gone); const [x, y, pw, ph] = p.at, at: Rect = [x - 4, Math.floor(y / S) * S, pw + 8, Math.ceil((y + ph) / S) * S - Math.floor(y / S) * S + S]; for (const layers of ['1', '2'] as const) b.shapes.push({ id: `under-${x}-${y}-${layers}`, kind: 'floor', at, h: 0, layers }); }
     /* Stairs to the north climb half a dot a row, as everywhere; what lies above them, a landing or the rubble that fell on it, is as high as their head. */
@@ -206,7 +216,7 @@ export function castle(d: Decoder, { room: text, high, paint, black, more = {}, 
     let mine = 0;      // the floor of the wall in hand: its own northern walls are in nobody's way
     const next = (u: number, y: number): number => { let n = Math.max(1, Math.round(y) - H + 24); while (n < y && !(n < h && floor[n * w + u] && of[n * w + u] !== mine && !floor[(n - 1) * w + u])) n++; return n; };      // the foot of the northern wall it would stand before
     const at = (x: number, y: number): number => { const u = Math.max(0, Math.min(w - 1, Math.round(x))); return next(u, y) < y - 2 ? Math.min(...[-12, -6, 0, 6, 12].map(k => next(Math.max(0, Math.min(w - 1, u + k)), y))) - 8 : Infinity; };
-    b.faces = b.faces.flatMap((f): Face[] => {
+    if (!boxes) b.faces = b.faces.flatMap((f): Face[] => {
         if (!/^(wall|rim)-/.test(f.id)) return [f];
         mine = owners.get(loop(f)) ?? 0;
         const c = f.corners as Corner[], n = c.map(([x, y]) => at(x, y)), cuts = c.map(([, y], k) => n[k] < y - 2); if (!cuts.some(Boolean)) return [f];
@@ -226,6 +236,7 @@ export function castle(d: Decoder, { room: text, high, paint, black, more = {}, 
         /* Stairs and the landing at their head stay one piece: half of them by another rule was a step of 31 under whoever came up (0x0E). */
         b.shapes = b.shapes.flatMap((q): Shape[] => /^(flight|landing)-/.test(q.id) ? [q] : q.kind === 'floor' ? without(q.at as Rect, leave).map((at, n) => ({ ...q, at, id: n ? `${q.id}-${n}` : q.id } as Shape)) : inside((q.at as Rect)[0] + 1, (q.at as Rect)[1] + 1) ? [] : [q]);
     }
+    if (boxes) b.gone = joined(b.gone);
     console.log(`${text}: ${b.faces.length} faces, ${b.gone.length} gone, ${plan.pillars.length} pillars ${JSON.stringify(plan.pillars.map(p => [...p.at, p.head]))}; ${b.log.slice(0, 6).join(' | ')}; open: ${b.ends.join(' ')}`);
     return { room: text, partly: true, notes: ['Made by gen.mts beside it out of tools/renderer/rooms/castle.mts.'], clean: [...b.clean, ...(also.clean ?? [])], gone: b.gone, shapes: b.shapes, faces: b.faces };
 }

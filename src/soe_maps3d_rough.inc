@@ -480,7 +480,6 @@
 { 0x0E, kRoughCard, 176, 176, 192, 207, 0 },   /* chairs at the wall */
 // Castles of act 3 and the station of act 4: halls between upright walls, v = the wall's height in px.
 { 0x71, kRoughHall, 0, 0, 0, 0, 112 },
-{ 0x72, kRoughHall, 0, 0, 0, 0, 160 },
 { 0x73, kRoughHall, 0, 0, 0, 0, 40 },
 { 0x7D, kRoughHall, 0, 0, 0, 0, 56 },   /* as high as its walls are painted, with their rim */
 { 0x43, kRoughHall, 0, 0, 0, 0, 96 },
@@ -600,6 +599,10 @@
 { 0x71, kRoughSlit, 838, 36, 874, 75, 60, 16 },
 { 0x71, kRoughSlit, 1014, 36, 1050, 75, 60, 16 },
 { 0x71, kRoughSlit, 1062, 36, 1098, 75, 60, 16 },
+{ 0x72, kRoughFlat, 320, 160, 352, 224, 0 },   /* the windows' light and the two ways out in the south: level with their gallery */
+{ 0x72, kRoughFlat, 624, 160, 656, 224, 0 },
+{ 0x72, kRoughFlat, 320, 832, 352, 880, 0 },
+{ 0x72, kRoughFlat, 624, 832, 656, 880, 0 },
 { 0x72, kRoughSlit, 102, 68, 138, 107, 108, 16 },
 { 0x72, kRoughSlit, 150, 68, 186, 107, 108, 16 },
 { 0x72, kRoughSlit, 790, 68, 826, 107, 108, 16 },
@@ -673,32 +676,6 @@
 { 0x72, kRoughCard, 368, 576, 384, 608, 104, 1 << 3 | 1 << 4 },
 { 0x72, kRoughCard, 592, 576, 608, 608, 104, 1 << 3 | 1 << 4 },
 { 0x72, kRoughCard, 672, 576, 688, 608, 104, 1 << 3 | 1 << 4 },
-{ 0x72, kRoughFlat, 56, 256, 232, 288, 0 },   /* as in 0x71: the southern rims lie on the floor, the black behind them a little lower */
-{ 0x72, kRoughFlat, 56, 288, 232, 312, -2 },
-{ 0x72, kRoughFlat, 744, 256, 920, 288, 0 },
-{ 0x72, kRoughFlat, 744, 288, 920, 312, -2 },
-{ 0x72, kRoughFlat, 56, 528, 232, 560, 18 },
-{ 0x72, kRoughFlat, 56, 560, 232, 584, 16 },
-{ 0x72, kRoughFlat, 744, 528, 920, 560, 18 },
-{ 0x72, kRoughFlat, 744, 560, 920, 584, 16 },
-{ 0x72, kRoughFlat, 56, 800, 232, 832, 0 },
-{ 0x72, kRoughFlat, 744, 800, 920, 832, 0 },
-{ 0x72, kRoughFlat, 240, 784, 432, 880, 18 },
-{ 0x72, kRoughFlat, 544, 784, 736, 880, 18 },
-{ 0x72, kRoughFlat, 0, 832, 240, 928, -2 },
-{ 0x72, kRoughFlat, 240, 880, 736, 928, 16 },
-{ 0x72, kRoughFlat, 432, 832, 544, 880, 16 },
-{ 0x72, kRoughFlat, 736, 832, 976, 928, -2 },
-{ 0x72, kRoughFlat, 32, 184, 64, 288, 0 },   /* the dark behind the side doors, down to the southern rim: a block stood there, and south of it lay a second carpet */
-{ 0x72, kRoughFlat, 32, 288, 56, 312, -2 },
-{ 0x72, kRoughFlat, 32, 456, 64, 560, 18 },
-{ 0x72, kRoughFlat, 32, 560, 56, 584, 16 },
-{ 0x72, kRoughFlat, 32, 728, 64, 832, 0 },
-{ 0x72, kRoughFlat, 912, 184, 944, 288, 0 },
-{ 0x72, kRoughFlat, 920, 288, 944, 312, -2 },
-{ 0x72, kRoughFlat, 912, 456, 944, 560, 18 },
-{ 0x72, kRoughFlat, 920, 560, 944, 584, 16 },
-{ 0x72, kRoughFlat, 912, 728, 944, 832, 0 },
 { 0x72, kRoughCard, 864, 224, 880, 272, 0, 0 },   /* a candlestick beside the pillar: with the dark behind the door level it was torn in two */
 { 0x71, kRoughCard, 704, 288, 736, 336, 0 },   /* suits of armour */
 { 0x71, kRoughCard, 1376, 288, 1408, 336, 0 },
@@ -1521,16 +1498,4 @@
 { 0x71, kRoughFlat, 992, 928, 1040, 976, 26 },   /* shaft: a model stands there */
 { 0x71, kRoughFlat, 1216, 928, 1264, 976, 26 },   /* shaft: a model stands there */
 { 0x71, kRoughFlat, 912, 1488, 960, 1536, 26 },   /* shaft: a model stands there */
-{ 0x72, kRoughFlat, 176, 112, 192, 128, 0 },   /* barrel: a model stands there */
-{ 0x72, kRoughFlat, 784, 656, 848, 672, 0 },   /* pile of barrels: a model stands there */
-{ 0x72, kRoughFlat, 96, 656, 128, 672, 0 },   /* bookcase: a model stands there */
-{ 0x72, kRoughFlat, 160, 656, 192, 672, 0 },   /* bookcase: a model stands there */
-{ 0x72, kRoughFlat, 864, 112, 880, 128, 0 },   /* chair: a model stands there */
-{ 0x72, kRoughFlat, 864, 688, 880, 720, 0 },   /* chair: a model stands there */
-{ 0x72, kRoughFlat, 128, 256, 176, 288, 0 },   /* shaft: a model stands there */
-{ 0x72, kRoughFlat, 800, 256, 848, 288, 0 },   /* shaft: a model stands there */
-{ 0x72, kRoughFlat, 128, 528, 176, 560, 18 },   /* shaft: a model stands there */
-{ 0x72, kRoughFlat, 128, 800, 176, 832, 0 },   /* shaft: a model stands there */
-{ 0x72, kRoughFlat, 800, 800, 848, 832, 0 },   /* shaft: a model stands there */
 { 0x60, kRoughSide, 64, 64, 112, 128, 0 },   /* the sides are of the masonry of the north wall */
-{ 0x72, kRoughSide, 256, 336, 272, 400, 0 },   /* the sides are of the masonry of the north wall */
