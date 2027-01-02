@@ -129,9 +129,9 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 
 | Room | What it is | Before | Reviewed | Repaired | Works | What is left |
 |---|---|---|---|---|---|---|
-| `0x15` | The makers’ test map | 0 / 0 | – | – | – | |
+| `0x15` | The makers’ test map | 0 / 0 | very close, 4 / 4, 8/10 (01-02) | – | – | flat, marks shine and do not smoke. Left (B): two NW/NE corner tabs extend north past 384×384 with duplicated marks and triangular gaps from low views; (C): yellow marks tagged as widgets vs `decoration` in `room.json`, minor coplanar z-fight in card skeleton view |
 | `0x61` | A still picture | – | – | 12-30, 4 / 5 by its builder | – | lab and towers told by other words than in the station |
-| `0x31` | The street of the first scene | 4 / 5; square carried apart | no, 3 / 3 | 12-30 | – | bushes at the lower edge sink out of the picture (C: a crown's height per room); behind a hidden awning the wall is a hole (C) |
+| `0x31` | The street of the first scene | 4 / 5; square carried apart | no, 2 / 4, 5.5/10 (01-02) | 12-30 | – | `review.mts` A 4 / B 6 (`square` 66%, `carried`, `apart`). Bare: cavities behind hidden booth/signs, awnings stay visible; roofs not closed cuboids (facade tiles/hole on Blotz, spiky dormers on Al's, open Bijou back); east end wall stops above dark ramp with jagged ground border; extra bright west awning on Blotz (and dark east awning on Smith's) absent in 2D; marquee shadow blocker 146 vs 101; vertical trim seams (B). Not looked at: marked, canopy, dramatic light, card |
 | `0x02` | The mansion’s front, years before | 14 / 12; square carried stands | no, 2 / 2 | 12-30 | – | bushes at the lower edge |
 | `0x32` | The same street years later | 1 / 4; square stands | no, 3 / 4 | 12-30 | – | the topmost keg behind the fence lighter than in 2D |
 | `0x03` | The mansion’s front, years later | 12 / 12; upright square carried | no, 2 / 2 | 12-30 | – | three of five bushes at the lower edge |
@@ -376,6 +376,7 @@ reviewer says so. *No, 3 / 4*: does not work, shape 3 and picture 4 of 5.
 - 2027-01-02: **Act 3, castles and sewers** (`act3-castles`), stopped by the owner for the day. Merged: `0x12` `0x79` (the pyramid's walls), `0x0F`, walls and furniture of `0x0E` `0x6F`, furniture of `0x60` `0x71` `0x72`. The first version had opened 28 holes where there had been none; the owner saw them. Causes: corners of a
   southern wall moved one by one (a side wall became a fan), a stair railing taken for a wall, rock columns that ended before the one behind. Now one is left (`0x79`, bug 178). `review.mts`, first version to last: `0x0F` 200 to 91, `0x6F` 135 to 126, `0x0E` 87 to 110, `0x60` 47 to 55, `0x12` 122 to 189 and `0x79` 122 to 188 (why: `reviewing.md`, *Old beside new*). No fresh reviewer has judged any of them.
   The score of `0x0E` is worse than before though nothing is open and it looks better: its findings are to be gone through first.
+- 2027-01-02 (paused): **Act 0–2 fresh review round** (`act02-review`) started with frozen lab and paused by the owner after finishing `0x15` (`very close`, 4 / 4, 8/10) and `0x31` (`no`, 2 / 4, 5.5/10). Resume from `0x61`, `0x02`, `0x32`, `0x03`, then Acts 1–2 (set `SNESRECOMP_ROM` explicitly when `rom.cfg` points at a missing path; use a single-prefix launcher to avoid parallel permission prompt timeouts).
 
 ## Next
 
