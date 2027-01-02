@@ -1,5 +1,7 @@
 # The pipeline: three agents and a tool
 
+**For rooms no kit covers** ([kits.md](kits.md)); all others are put together from shared parts. When a room is finished: [done.md](done.md). The scores below are for the description alone, before it is in the game.
+
 ```text
  look ──▶ map-separator ──▶ things.json ──▶ build ──▶ map-3d-judge ──▶ verdict.json ──▶ map-modeller ──▶ shape.json ──▶ build, judge
           the five classes   one picture per class      pass, or one more round          heights of what is ground

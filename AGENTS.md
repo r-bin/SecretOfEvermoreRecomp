@@ -41,10 +41,10 @@ Skills are `.agents/skills/<name>/SKILL.md`, personas `.agents/agents/<name>.md`
 | the game misbehaves, or a comparison parted | `recomp-debugging` |
 | run a routine as reconstructed C | `c-bindings` (also a persona) |
 | a mod or its MesenCE twin | `mods` |
-| the 3D maps mod | `maps3d` |
-| describe a room for it | `rooms-3d`, personas `map-separator`, `map-3d-judge`, `map-modeller`; `docs/3d/rooms/` |
-| faults of 3D rooms | state: `docs/3d/polish.md`; how: `docs/3d/reviewing.md`, personas `map-3d-reviewer`, `map-3d-fixer`; `map-3d-tester` plays: `docs/3d/bugs.md` |
-| tiles, meshes, what changes, tunnels | `docs/3d/` `tiles/` (`meshes.md`), `library/`, `objects.md`, `tunnels.md`, `../3d-models/` |
+| the 3D maps mod, its C code | `maps3d` |
+| **a 3D room or a shared part** | `rooms-3d` first; `docs/3d/kits.md`, `docs/3d/done.md`. Personas `kit-builder`, `map-3d-reviewer`, `map-3d-fixer` |
+| a 3D room no kit covers; a full audit | `map-separator`, `map-3d-judge`, `map-modeller`; `map-3d-tester` |
+| tiles, what changes, tunnels, state | `docs/3d/`: `tiles/`, `objects.md`, `tunnels.md`, `polish.md` |
 | a version | `release`; `release-manager` judges it |
 
 ## Where things are

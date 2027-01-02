@@ -3,6 +3,8 @@
 Begun on 2026-12-30 at the owner's word: *polish the game to 10/10.* This page is the state of that round. **Stopped somewhere? Go on at *Next* below.** The rules: [owner-rules.md](owner-rules.md), *The finished
 room*. How agents share the work: [reviewing.md](reviewing.md), *Many rooms at once*.
 
+**Since 2027-01-02 the work goes kit by kit, not room by room:** [kits.md](kits.md) says in which order, [done.md](done.md) when a room is finished. The tables below stay the state of each room; *works* there means finished.
+
 **Goal.** In play and in cutscenes the game looks and feels as in 2D, with light, depth and a slight parallax. Only walkable ground is flat. Walls stand where the collision begins, all of one height, black up to the
 ceiling outside. Every tile is tagged as what it is; decoration and widgets can be hidden without a trace. Tilted, a room still makes sense.
 

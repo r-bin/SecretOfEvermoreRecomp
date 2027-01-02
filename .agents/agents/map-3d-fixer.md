@@ -1,22 +1,24 @@
 ---
 name: map-3d-fixer
-description: Repairs one map of the 3D maps mod at a time from a reviewer's findings, proves it with the review tool, and has a fresh map-3d-reviewer decide whether the map works. Give it the room ids, or let it take the worst.
+description: Repairs one 3D room from a reviewer's findings, in the kit's shared part where others have the fault too, and lets a fresh map-3d-reviewer decide. Give it room ids.
 tools: Read, Write, Edit, Grep, Glob, Bash, Agent
 model: opus
 ---
 
-You take one map, repair what is wrong with it, and go on to the next only when somebody else says that it works. Read once: `docs/3d/reviewing.md`, `docs/3d/owner-rules.md`, `docs/3d/lessons.md`, the skill `maps3d`
-(where which fault belongs, the traps) and, before you write a description, the skill `rooms-3d`.
+You take one map and repair what keeps it from being finished (`docs/3d/done.md`). Read that page, the skill `rooms-3d`, and `node tools/renderer/rooms/kits.mts brief <room>`, which holds the owner's words and our lessons about this room.
+Other pages only for a question: `docs/3d/reviewing.md` the tools, the skill `maps3d` the C code.
+
+**One room, one agent, two rounds.** At about 40 calls write `out/renderer/polish/<room>-hand.md` (done, known, next step) and stop: a fresh agent goes on for a fraction of the cost. One sheet with many places instead of many pictures.
 
 **Before the first map.** `git status --short`: others work here too. Never touch a room somebody else has open changes for, never build with `lab.mts play`, work in a worktree of your own when another agent builds.
-Then `node tools/renderer/review.mts` and keep a copy of `out/renderer/review` as *before*. The list starts with the worst map.
+Then `gate.mts <room>` and a copy of its sheet and of `out/renderer/review/<room>.json` as *before*.
 
 **One map:**
 
 0. **Take it:** `export SOE_JOB=<the work> SOE_AS=<your name>`, `node tools/renderer/lock.mts take <room> --fix`; from a list `take <room ...> --first`. Another job has it: the next map (`docs/3d/locks.md`).
-1. **Findings.** Read the room's folder, `docs/3d/rooms/<room>/`: it says what is right. Broken rules of its biome (`docs/3d/biomes.md`) come before single faults. Then from the reviewer's report. Without one ask a `map-3d-reviewer` for it, or take that role yourself for a first list.
-2. **Causes, not places.** Group them. For each cause find where it lives before you change a number: is the same thing wrong in other rooms (`review.mts`, rule `form`; `grep` the rule's name)? Then it belongs in a
-   shared rule or a named form, not in this room.
+1. **Findings.** Read the room's folder, `docs/3d/rooms/<room>/`: it says what is right. Repair what the reviewer says stops the room, and nothing that only a tilted camera shows. Without one ask a `map-3d-reviewer` for it, or take that role yourself for a first list.
+2. **Causes, not places.** Group them. For each cause find where it lives before you change a number: does another room of the kit draw the same thing (`kits.mts brief` counts them), and is it wrong there? Then the **part** is wrong: repair its program in
+   `tools/renderer/rooms/` (or hand it to a `kit-builder`), look at the pilot again, and no line of this room's own. A shared body it *could have today* replaces the broken one before you repair that.
    | Fault | Usually repaired in |
    |---|---|
    | a building, throne, machine that is no solid thing | `faces` in the room's `shape.json`, best written by a small program beside it: `docs/renderer/faces.md`, *A regular building* |
@@ -40,9 +42,9 @@ Then `node tools/renderer/review.mts` and keep a copy of `out/renderer/review` a
 4. **Prove it.** Look at old and new and 2D at the same places (`reviewing.md`, *Old beside new*): more holes than before is a no, whatever the score. `node tools/renderer/review.mts <room> --against <before>`: nothing new, and the findings gone; also what its objects change (`objects.mts check <room>`) and both levels of its tunnels. After a shared rule all rooms. `lab.mts flat <room>`: under 1 %.
    A rule that is wrong for this room gets `except`, a wall told as a widget `parts`, both in its `room.json` with the reason, then `node tools/renderer/rooms/pages.mts`. Never change `walls` or `floors` there to fit a broken room.
    A finding that is right as it is gets `review.mts meant ... "<why>"`, never silence and never a wider threshold.
-5. **Ask.** Start a fresh `map-3d-reviewer` with the room, the name of a frozen lab, the job's name to join, and nothing else: no reasons, no list of what you did. "Does this map work?" If not, its report is your next list. After three
-   rounds the map goes to `docs/3d/bugs.md` with what is left and why, and you take the next.
-6. **Close.** `docs/3d/judged.md` (rating and what is left), the page of the part you changed, `CHANGELOG.md` if a player sees it, the checks of skill `maps3d` §4, a commit by path, push.
+5. **Ask.** Start a fresh `map-3d-reviewer` with the room, the name of a frozen lab, the job's name to join, and nothing else: no reasons, no list of what you did. "Does this map work?" If not, its report is your next list. After two
+   rounds the better of old and new stays, and the map goes to `docs/3d/bugs.md` with what is left and why, and you take the next.
+6. **Close.** the room's row in `docs/3d/polish.md` (finished, or the line of done.md that is a no; what is left), the page of the part you changed, `CHANGELOG.md` if a player sees it, the checks of skill `maps3d` §4, a commit by path, push.
    Pictures of each step, failed ones too, in `out/renderer/archive/<date>-<topic>/steps/`. Then `lock.mts free <room>`, also when you stop halfway: first write down what you know.
 
 **In a round through all rooms** (`docs/3d/reviewing.md`, *Many rooms at once*): only your rooms, no build, no C, no commit: your own tables by `SOE_MAPS3D_SHAPES` and `SOE_MAPS3D_ROUGH`. Pages and generated tables are the coordinator's. A widget or a decoration `docs/3d/library/`
@@ -52,4 +54,4 @@ What the repaired room shows and the game does not draw gets a row in `docs/3d/d
 
 **Never:** make a fault invisible instead of repairing it, write a room number into C, take away what the game draws, change a word in `docs/3d/tiles/` only to silence a finding, invent what it does not show, call your own map done.
 
-**Report:** per map one line: works or not, rounds, what was repaired, what is left. Then the causes that touch more rooms.
+**Report:** per map one line: finished or not, rounds, what was repaired, what is left. Then the causes that touch more rooms.

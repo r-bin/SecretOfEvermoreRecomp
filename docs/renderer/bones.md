@@ -119,6 +119,8 @@ A place that comes out wrong has, nearly always, a graphic with wrong words besi
 
 ## What a five looks like here
 
+**Since 2027-01-02 this is asked of a kit's shared bodies, at its pilot;** a room is finished by [its play view](../3d/done.md), and the skeleton tells the causes.
+
 **The owner's rule** (2026-12-27): whether a room is a 5 is decided in **this** view. Paint hides a broken shape, the skeleton does not. Forget the drawing and ask: *would somebody who never saw the game draw this very room from these lines?*
 
 | The skeleton of a 5 | A fault |

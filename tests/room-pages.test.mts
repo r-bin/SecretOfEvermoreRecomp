@@ -9,6 +9,8 @@ import { bonesOf, closedBy, type Bones } from '../tools/renderer/review/bones.mt
 import { ROOMS, faults, follows, kinds, pages, twins } from '../tools/renderer/rooms/pages.mts';
 import { canopy, says, table, withTable } from '../tools/renderer/tiles.mts';
 import * as book from '../tools/renderer/tiles/book.mts';
+import * as kits from '../tools/renderer/rooms/kits.mts';
+import { pairs, verdict } from '../tools/renderer/rooms/gate.mts';
 import * as library from '../tools/renderer/library.mts';
 
 let failed = 0;
@@ -40,6 +42,28 @@ test('the list of bodies is up to date, and drawings of the ceiling lie (node to
     for (const e of marks) assert.ok(book.formsIn(e.form).some(f => ['top', 'hole', 'round', 'level'].includes(f)), `${e.thing} ${e.tile}: ${e.form}`);
 });
 test('index, facts, tables and the parts in C are up to date (node tools/renderer/rooms/pages.mts)', () => assert.deepEqual(follows(all).filter(([f, s]) => !existsSync(f) || readFileSync(f, 'utf8') !== s).map(([f]) => f), []));
+test('every room is in one kit, and a kit names what exists (docs/3d/kits.md)', () => {
+    const list = kits.kits(), rooms = all.map(p => p.room);
+    assert.deepEqual(kits.faults(list, rooms), []);
+    const bad = { a: { ...list.castle, rooms: '00 01', pilot: '02', programs: ['nothing'] }, b: { ...list.castle, rooms: '01', pilot: '01' } };
+    assert.equal(kits.faults(bad, ['00', '01', '02']).length, 4);       // the program, the pilot, 01 twice, 02 nowhere
+});
+test('the next part is the one most rooms wait for', () => {
+    const thing = (form: string, rooms: string, mesh?: object) => ({ is: 'fixture', form, rooms, mesh, tiles: {} }) as unknown as book.ThingFile;
+    const list = kits.parts([['k/floor', thing('level', '01 02 03')], ['k/wall', thing('wall', '01 02 03')], ['k/barrel', thing('round', '01 02', { kind: 'built', by: 'x.mts', as: 'a', in: '01' })]]);
+    assert.deepEqual(kits.ranked(list).map(p => [p.thing, p.waits.length]), [['k/wall', 3], ['k/barrel', 1]]);
+    assert.deepEqual(kits.ranked(list, ['01']).map(p => p.thing), ['k/wall']);
+});
+test('a brief is short enough to start with', () => { for (const p of all) { const n = kits.brief(p.room).length; assert.ok(n > 300 && n < 9000, `${p.room}: ${n} letters`); } });
+test('the gate stops what costs the player something, and only points at the rest', () => {
+    const f = (rule: string, severity: string) => ({ rule, severity, at: [0, 0, 8, 8], says: 's' }) as unknown as Parameters<typeof verdict>[0][number];
+    assert.equal(verdict([f('crooked', 'A'), f('hole', 'B')], 0.2).go, true); assert.equal(verdict([f('hole', 'A')], 0.2).go, false);
+    assert.equal(verdict([], 1.5).go, false); assert.equal(verdict([], null).go, false);
+});
+test('the sheet puts each place beside itself', () => {
+    const sheet = (from: number) => ({ width: 3, data: Buffer.from(Array.from({ length: 3 }, (_, i) => [from + i, 0, 0, 0]).flat()) }), made = pairs(sheet(1), sheet(11), 3);
+    assert.equal(made.width, 4); assert.deepEqual([...made.data].filter((_, i) => i % 4 === 0), [1, 11, 2, 12, 3, 13, 90, 90]);
+});
 test('rules are known, and each is asked somewhere', () => {
     const asked = new Set([...Object.values(BIOMES).flatMap(b => b.rules), ...Object.values(TAGS).flatMap(t => t.adds ?? [])]);
     for (const r of [...asked, ...Object.values(TAGS).flatMap(t => t.drops ?? [])]) assert.ok(RULES[r], `there is no rule ${r}`);

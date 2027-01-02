@@ -4,7 +4,7 @@ The mod [3D maps](../mods/maps3d.md) guesses a room's shape while it runs, from 
 rectangle is a wall and the one beside it a crate. Here every room gets a **description**: what is ground, canopy, fixture, decoration or
 a painted character, what lies behind each of them, and how high the ground is. Agents write it by looking at the room, a tool turns it into heights, another agent judges the result.
 
-**Where the work stands: [progress.md](progress.md).** To work on it, use the skills: `rooms-3d` (`.agents/skills/rooms-3d/SKILL.md`) describes rooms, `maps3d`
+**Where the work stands: [progress.md](progress.md).** To work on it, use the skills: `rooms-3d` (`.agents/skills/rooms-3d/SKILL.md`) builds rooms from kits, `maps3d`
 (`.agents/skills/maps3d/SKILL.md`) changes the mod and tests it in the game.
 
 ## What happens to a room
@@ -19,10 +19,12 @@ The game's own dots are the paint, read anew each frame; nothing of the art is s
 
 | Page | Answers |
 |---|---|
+| [kits.md](kits.md) | **How rooms are made:** the shared parts of each place, which to build next, a 4 KB brief for each room |
+| [done.md](done.md) | **When a room is finished,** the gate, the play view, when to stop |
 | [analysis.md](analysis.md) | Why this way: what the ROM gives, what it does not, what was measured |
 | [classes.md](classes.md) | **The five classes** and how to tell them apart; why the layers cannot be trusted. The core of it all |
 | [shape-language.md](shape-language.md) | How a room is written down: things, plate, shapes. The reference for whoever describes a room |
-| [pipeline.md](pipeline.md) | The three agents, the tool, the files, when a room is done, how to go on after a break |
+| [pipeline.md](pipeline.md) | The three agents, the tool, the files, when a room is done, how to go on after a break. For rooms no kit covers |
 | [tiles.md](tiles.md) | How the descriptions reach the running game: a table by tile graphic |
 | [tiles/](tiles/README.md) | **What every drawing is:** contents, material, use, the whole it belongs to, and how it has to stand in 3D: wall, half pipe, canopy. Asked with `tools/renderer/tiles.mts` |
 | [library/](library/README.md) | **Every widget and every decoration:** description, colour, form, size, the collision it should have, what is left when it is hidden |

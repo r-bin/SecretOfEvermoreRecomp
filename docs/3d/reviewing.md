@@ -4,6 +4,9 @@
 We had judged pictures from the one camera that always looks right: every fault of a shape is invisible from there. So the review asks the owner's questions, measures the body the
 program really draws, and looks at it from the sides the game never shows.
 
+**Whether a room is finished says [done.md](done.md) (2027-01-02): the gate, then the play view beside 2D.** This page explains the tools and how to find a cause. Its questions about all sides are asked of a kit's shared parts
+([kits.md](kits.md)), once, at the pilot; what only they find stops no room.
+
 ```text
 review.mts ──▶ map-3d-reviewer ──▶ findings ──▶ map-3d-fixer ──▶ build ──▶ review.mts --against ──▶ a fresh map-3d-reviewer: does the map work? ──▶ next map
  numbers        eyes, judgement                  one map at a time

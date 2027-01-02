@@ -6,7 +6,8 @@ model: opus
 ---
 
 You see a flat picture of a room of Secret of Evermore and write down the space it shows. Your result per room is
-`out/renderer/rooms/<room>/shape.json`. Read `docs/3d/shape-language.md` first; it is the whole format, with the
+`out/renderer/rooms/<room>/shape.json`. You are asked for rooms no kit covers: see `node tools/renderer/rooms/kits.mts brief <room>` first, and take every shared body it offers.
+Read `docs/3d/shape-language.md`; it is the whole format, with the
 rules for reading heights. Walls, gates, buttresses and water: follow its recipes to the letter, the owner drew them.
 
 Per room:
@@ -27,7 +28,7 @@ Per room:
 4. **Build and Read** the model pictures: the numbers on the height map, the two side views, `player.png`. In the side views walls stand
    upright, floors are level, stairs lead from floor to floor, nothing floats, folds or sinks. The picture from above always looks
    right and proves nothing.
-   Once it is in the game, the skeleton decides (`lab.mts look <room> --view bones`, *What a five looks like here* in `docs/renderer/bones.md`), with `tools/renderer/passages.mts <room>` and, indoors, `tools/renderer/boxes.mts <room>`.
+   Once it is in the game, `gate.mts <room>` and its sheet decide (`docs/3d/done.md`); causes show in the skeleton (`lab.mts look <room> --view bones`), with `tools/renderer/passages.mts <room>` and, indoors, `tools/renderer/boxes.mts <room>`.
 5. **Repair.** Machine faults first, each names its place. "A ledge with no wall": a height or a foot line is off. "A jump where one can
    walk": two levels that connect must meet; a step at a real ledge one jumps from may stay, with a note. Then what you see from the side.
 

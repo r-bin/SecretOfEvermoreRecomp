@@ -5,9 +5,8 @@ description: Change or debug the 3D maps mod (src/soe_maps3d*) and see it in the
 
 # Skill: the 3D maps mod
 
-The mod redraws the game's 2D rooms in 3D and writes no guest state. Before changing anything read what is wanted, [owner-rules](../../../docs/3d/owner-rules.md),
-and what already went wrong, [lessons](../../../docs/3d/lessons.md). State of the work: [progress](../../../docs/3d/progress.md).
-How to describe a room instead of changing code: skill `rooms-3d`. **Take the map first** (`tools/renderer/lock.mts`, [locks](../../../docs/3d/locks.md)).
+The mod redraws the game's 2D rooms in 3D and writes no guest state. Before changing a part of it `grep` its name in what is wanted, [owner-rules](../../../docs/3d/owner-rules.md),
+and in what already went wrong, [lessons](../../../docs/3d/lessons.md): 100 KB together, not for reading through. Rooms are built from kits, without C: skill `rooms-3d`. **Take the map first** (`tools/renderer/lock.mts`, [locks](../../../docs/3d/locks.md)).
 
 ## 1. Code or description?
 
@@ -15,7 +14,8 @@ Look at the place first (§3). Then:
 
 | The fault | Belongs in |
 |---|---|
-| one room or one drawing: wrong height, a hole, a statue lying flat | that room's description, skill `rooms-3d` |
+| one drawing, in every room that has it: a wall, a column, a barrel | its kit's part: [kits.md](../../../docs/3d/kits.md), persona `kit-builder` |
+| one room only: wrong height, a hole | that room's description, skill `rooms-3d` |
 | the same fault in rooms nobody described | the general rule, `src/soe_maps3d_world.c` or `src/soe_maps3d_class.c` |
 | a described thing is ignored or drawn wrongly | `src/soe_maps3d_tiles.c`, `src/soe_maps3d_world.c` |
 | light, shadow, water | their files below |
@@ -78,7 +78,7 @@ What one picture does not show, each under a minute: `tools/renderer/scenes.mts 
 **What is that tile?** `node tools/renderer/tiles.mts <room>@<x>,<y>`: contents, material, how it stands in 3D ([tiles/](../../../docs/3d/tiles/README.md)); wrong words are corrected with `tiles.mts say <hash> form=wall …` and `tiles.mts move <hash> <set/thing>`, then `index`. Leaves in the way: `look … --canopy hidden` (or `marked`), the key right of 0 in the game.
 **Before and after any change of shape:** `node tools/renderer/review.mts <room ...>`, then `--against <copy>` ([reviewing.md](../../../docs/3d/reviewing.md)). *What a five looks like*: [bones.md](../../../docs/renderer/bones.md).
 What a room should be: its folder in [docs/3d/rooms/](../../../docs/3d/rooms/README.md), the rules of its [biome](../../../docs/3d/biomes.md); `rooms/card.mts <room>` shows it whole. `node tools/renderer/rooms/facts.mts <room> --from <everscript>` says what a room is made of: palettes, floors, rims, currents, doors, where to look from.
-To test rooms: persona `map-3d-tester`; open faults: [bugs.md](../../../docs/3d/bugs.md). All switches are environment variables, listed in [the mod's page](../../../docs/mods/maps3d.md); the lab passes them on, e.g. `SOE_MAPS3D_LIGHT=off`.
+Is a room finished? `rooms/gate.mts <room>`, then persona `map-3d-reviewer` ([done.md](../../../docs/3d/done.md)); open faults: [bugs.md](../../../docs/3d/bugs.md). All switches are environment variables, listed in [the mod's page](../../../docs/mods/maps3d.md); the lab passes them on, e.g. `SOE_MAPS3D_LIGHT=off`.
 A run leaves its log, dumps and shots in `out/renderer/lab/runs/`.
 
 ## 4. Before a commit
